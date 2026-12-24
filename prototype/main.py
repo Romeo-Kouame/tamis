@@ -101,6 +101,7 @@ def base() -> dict[str, object]:
 @app.get("/stockage", dependencies=[Depends(check_token)])
 def stockage() -> dict[str, object]:
     import boto3
+    from botocore.config import Config
 
     s3 = boto3.client(
         "s3",
@@ -108,6 +109,7 @@ def stockage() -> dict[str, object]:
         aws_access_key_id=os.environ["S3_ACCESS_KEY"],
         aws_secret_access_key=os.environ["S3_SECRET_KEY"],
         region_name="auto",
+        config=Config(s3={"addressing_style": "virtual"}),
     )
     target = {"Bucket": os.environ["S3_BUCKET"], "Key": f"prototype/{secrets.token_hex(8)}"}
     content, start = os.urandom(5_000_000), time.perf_counter()
