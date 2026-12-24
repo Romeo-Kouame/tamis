@@ -9,5 +9,5 @@ dependencies = ["fastapi>=0.168", "tamis-engine", "uvicorn>=0.58"]
 tamis-engine = { workspace = true }
 
 [build-system]
-requires = ["uv_build>=0.11,<0.12"]
+requires = ["uv_build>=0.11,<0.15"]
 build-backend = "uv_build"
