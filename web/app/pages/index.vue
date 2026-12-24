@@ -71,7 +71,7 @@ const REFERENCES = [
 .hero .w > * { pointer-events: auto; }
 .hero h1 { font-size: clamp(34px, 5.6vw, 58px); max-width: 15ch; }
 .hero p { max-width: 50ch; margin-block: 18px 26px; font-size: 18px; color: #dfe2ff; }
-.hero .etat { margin-block: 14px 0; font-size: 14px; }
+.hero .etat { max-width: none; margin-block: 14px 0; font-size: 14px; }
 .rang { display: flex; gap: 12px; flex-wrap: wrap; }
 .citron { background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
 .citron:hover { background: #e4f97a; }

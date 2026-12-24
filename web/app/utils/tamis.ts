@@ -16,7 +16,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
   let montre = 0, cible = 0, large = false
 
   /* Zone du titre, où aucun grain ne doit gêner la lecture. */
-  const cache = (x: number, y: number) => large && y < maille - 36 && x < w * .6
+  const cache = (x: number) => large && x < Math.max(w * .03, (w - 1160) / 2) + 590
 
   function mesurer() {
     w = cv.clientWidth
@@ -36,7 +36,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
     const n = w / (large ? 3.4 : 5)
     for (let i = 0; i < n; i++) {
       const g = { x: alea() * w, y: alea() ** .8 * (maille - 16), r: 2 + alea() * pas * .42, c: COULEURS[Math.floor(alea() * 4)]!, carre: alea() < .3, angle: alea() * 1.5, v: .4 + alea() * .6, ordre: alea() }
-      if (!cache(g.x, g.y)) haut.push(g)
+      if (!cache(g.x)) haut.push(g)
     }
     const nb = Math.floor(w / pas), rangs = Math.floor((h - maille - 34) / pas), l = nb / 12
     for (let i = 0; i < nb; i++) {
@@ -65,7 +65,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
       const taille = mode === 'progres' ? Math.min(1, Math.max(0, (g.ordre * .95 + .05 - p) * 12)) : 1
       if (!taille) continue
       let x = g.x, y = g.y - (1 - k) * (g.y + 60)
-      if (cache(x, y)) continue
+      if (cache(x)) continue
       const dx = x - sx, dy = y - sy, d = Math.hypot(dx, dy) || 1
       if (d < 120 && force > 0) {
         const u = (1 - d / 120) * 46 * force
