@@ -34,3 +34,7 @@ La base locale demande un fichier `.env`, créé à partir de `.env.example`, pu
 | [UX/UI](docs/04-UX-UI.md) | Charte graphique |
 | [Schéma backend](docs/05-SCHEMA-BACKEND.md) | Données et règles d'accès |
 | [Plan](docs/06-PLAN-IMPLEMENTATION.md) | Étapes de construction |
+
+## Licence
+
+[MIT](LICENSE)
