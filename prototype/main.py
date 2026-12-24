@@ -67,16 +67,20 @@ async def analyse(request: Request, format: Literal["csv", "xlsx"]) -> dict[str,
                 "envoi_s": round(received - start, 1),
                 "traitement_s": round(time.perf_counter() - received, 1),
                 "api_ram_max_mo": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1000),
-                "conteneur_ram_max_mo": container_peak(),
+                "conteneur": container_memory(),
                 **json.loads(output),
             }
 
 
-def container_peak() -> int | None:
-    try:
-        return round(int(Path("/sys/fs/cgroup/memory.peak").read_text()) / 1e6)
-    except OSError:
-        return None
+def container_memory() -> dict[str, str]:
+    """Le pic du conteneur compte aussi le cache de fichiers, que Linux libère au besoin."""
+    values = {}
+    for name in ("memory.max", "memory.peak", "memory.events"):
+        try:
+            values[name] = (Path("/sys/fs/cgroup") / name).read_text().strip().replace("\n", ", ")
+        except OSError:
+            values[name] = "inconnu"
+    return values
 
 
 @app.get("/base", dependencies=[Depends(check_token)])
