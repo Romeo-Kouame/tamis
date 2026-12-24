@@ -86,7 +86,21 @@ Test sur le PC du projet, avec DuckDB limité à 200 Mo et un seul thread. Il co
 | CSV de 10 Mo | 109 917 | 151 Mo | 3,7 s |
 | Excel de 8,6 Mo | 150 000 | 217 Mo | 4,9 s |
 
-L'API au repos, bibliothèques chargées, occupe environ 89 Mo. Le total d'environ 306 Mo tient dans 0,5 Go. **À confirmer sur Railway** : le test a été fait sous Windows, avec un processeur plus rapide et un pipeline simplifié.
+L'API au repos, bibliothèques chargées, occupe environ 89 Mo. Le total d'environ 306 Mo tient dans 0,5 Go. Ce test a été fait sous Windows, avec un processeur plus rapide et un pipeline simplifié.
+
+**Mesures sur Railway (24 décembre 2026, prototype, 0,5 Go et 1 vCPU)** :
+
+| Vérification | Résultat |
+|---|---|
+| CSV de 10 Mo | 1,9 s |
+| Excel de 9,5 Mo | 3,3 à 3,6 s |
+| Pic de mémoire du conteneur | 427 à 433 Mo, cache disque compris, aucun arrêt par manque de mémoire |
+| Mise en veille | Effective après 12,5 minutes sans appel |
+| Réveil | 3,2 s pour le premier appel, puis 0,4 s |
+
+Le pipeline du prototype est simplifié : ces mesures seront refaites avec le vrai moteur.
+
+**Réglages à contrôler après chaque changement de configuration** : `limitOverride` et `sleepApplication`, écrits dans `railway.json`, n'ont pas été appliqués au premier déploiement. Ils ont été posés par l'API de Railway. `railway.json` est de plus déprécié et accepté jusqu'au 1er janvier 2027 : la version finale utilisera `.railway/railway.ts`.
 
 ## 5. Organisation du code
 
