@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import json
 import os
 import resource
@@ -6,6 +7,7 @@ import secrets
 import sys
 import tempfile
 import time
+from collections import deque
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -16,6 +18,12 @@ MAX_BYTES = 10 * 1024 * 1024
 STARTED = time.time()
 TOKEN = os.environ["PROTO_TOKEN"]
 one_at_a_time = asyncio.Lock()
+
+# Essai public : le navigateur envoie un fichier fictif connu d'avance, et rien d'autre.
+ESSAI_SHA256 = "143379b6db45fc90b0d31e7bff9a67b585761de0d8b0a597a19a2d83c8f2802b"
+ESSAIS_PAR_HEURE = 12
+jetons: dict[str, float] = {}
+emissions: deque[float] = deque()
 
 
 def check_token(authorization: Annotated[str, Header()] = "") -> None:
@@ -39,17 +47,54 @@ def health() -> dict[str, object]:
 
 @app.post("/analyse", dependencies=[Depends(check_token)])
 async def analyse(request: Request, format: Literal["csv", "xlsx"]) -> dict[str, object]:
+    return await traiter(request, format)
+
+
+@app.post("/essai/jeton", dependencies=[Depends(check_token)])
+async def creer_jeton() -> dict[str, str]:
+    now = time.monotonic()
+    while emissions and emissions[0] < now - 3600:
+        emissions.popleft()
+    if len(emissions) >= ESSAIS_PAR_HEURE:
+        raise HTTPException(429, "Trop d'essais cette heure-ci.")
+    for old in [j for j, fin in jetons.items() if fin < now]:
+        del jetons[old]
+    emissions.append(now)
+    jeton = secrets.token_urlsafe(32)
+    jetons[jeton] = now + 300
+    return {"jeton": jeton}
+
+
+@app.post("/essai")
+async def essai(
+    request: Request, authorization: Annotated[str, Header()] = ""
+) -> dict[str, object]:
+    if jetons.pop(authorization.removeprefix("Bearer "), 0) < time.monotonic():
+        raise HTTPException(401, "Autorisation d'envoi expirée ou déjà utilisée.")
+    result = await traiter(request, "csv", ESSAI_SHA256)
+    return {k: result[k] for k in ("lignes", "doublons", "envoi_s", "traitement_s")}
+
+
+async def traiter(request: Request, format: str, sha256: str = "") -> dict[str, object]:
     if one_at_a_time.locked():
         raise HTTPException(429, "Une analyse est déjà en cours.")
     async with one_at_a_time:
         with tempfile.TemporaryDirectory() as folder:
             start, size = time.perf_counter(), 0
-            with (Path(folder) / "source").open("wb") as file:
-                async for chunk in request.stream():
-                    size += len(chunk)
-                    if size > MAX_BYTES:
-                        raise HTTPException(413, "Ce fichier dépasse 10 Mo.")
-                    file.write(chunk)
+            digest = hashlib.sha256()
+            try:
+                async with asyncio.timeout(240):
+                    with (Path(folder) / "source").open("wb") as file:
+                        async for chunk in request.stream():
+                            size += len(chunk)
+                            if size > MAX_BYTES:
+                                raise HTTPException(413, "Ce fichier dépasse 10 Mo.")
+                            digest.update(chunk)
+                            file.write(chunk)
+            except TimeoutError:
+                raise HTTPException(408, "Envoi trop long.") from None
+            if sha256 and digest.hexdigest() != sha256:
+                raise HTTPException(422, "Seul le fichier de l'essai est accepté.")
             received = time.perf_counter()
             process = await asyncio.create_subprocess_exec(
                 sys.executable, "traitement.py", folder, format, stdout=asyncio.subprocess.PIPE

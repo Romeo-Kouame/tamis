@@ -100,6 +100,20 @@ L'API au repos, bibliothèques chargées, occupe environ 89 Mo. Le total d'envir
 
 Le pipeline du prototype est simplifié : ces mesures seront refaites avec le vrai moteur.
 
+**Mesures depuis Vercel (24 décembre 2026, <https://tamis-mocha.vercel.app/essai>)** :
+
+| Vérification | Résultat |
+|---|---|
+| Relais Nuxt vers Railway, service déjà réveillé | 0,5 s |
+| Cookie de session | `HttpOnly`, `Secure`, `SameSite=Strict`, invisible pour le JavaScript |
+| Envoi direct de 9,4 Mo, du navigateur à Railway | 16,4 s sur la connexion du projet |
+| Analyse de 200 200 lignes | 4,9 s, 200 doublons sur 200 retrouvés |
+| Jeton absent ou déjà utilisé | Refusé (401) |
+| Fichier différent de celui de l'essai | Refusé (422) |
+| Origine inconnue | Refusée par CORS |
+
+L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
+
 **Réglages à contrôler après chaque changement de configuration** : `limitOverride` et `sleepApplication`, écrits dans `railway.json`, n'ont pas été appliqués au premier déploiement. Ils ont été posés par l'API de Railway. `railway.json` est de plus déprécié et accepté jusqu'au 1er janvier 2027 : la version finale utilisera `.railway/railway.ts`.
 
 ## 5. Organisation du code

@@ -59,7 +59,7 @@ Code minimal, destiné à répondre à des questions.
 - [ ] Traiter un CSV et un Excel de 10 Mo : mesurer mémoire, durée et crédit consommé
 - [ ] Exécuter `schema.sql` sur Neon et créer les deux rôles
 - [ ] Écrire, lire et effacer un fichier dans le bucket
-- [ ] Déployer un écran Nuxt sur Vercel : cookie, relais vers l'API, envoi direct de 10 Mo
+- [x] Déployer un écran Nuxt sur Vercel : cookie, relais vers l'API, envoi direct de 10 Mo
 - [ ] Observer la mise en veille et le temps de réveil
 - [ ] Lire les quotas du compte Groq et tester une réponse au format JSON strict
 

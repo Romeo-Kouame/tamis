@@ -1,0 +1,88 @@
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-mono/wght.css";
+
+:root {
+  color-scheme: light dark;
+  --fond: light-dark(#ffffff, #0e1024);
+  --surface: light-dark(#ffffff, #171a33);
+  --brume: light-dark(#f1f2fb, #1f2342);
+  --encre: light-dark(#14173a, #eef0ff);
+  --gris: light-dark(#565a78, #a9aed0);
+  --trait: light-dark(#dcdeee, #2f3459);
+  --champ: light-dark(#8085a6, #6f749c);
+  --action: light-dark(#2a349f, #a5aeff);
+  --sur-action: light-dark(#ffffff, #0e1024);
+  --indigo: light-dark(#2a349f, #1c2370);
+  --citron: #d8f24a;
+  --sur-citron: #14173a;
+  --ok: light-dark(#146c43, #7fdcaa);
+  --ok-f: light-dark(#e3f5ea, #12352a);
+  --att: light-dark(#7a4a00, #f6cf7a);
+  --att-f: light-dark(#fdf0d3, #3a2c10);
+  --err: light-dark(#b3202c, #ffb0b0);
+  --err-f: light-dark(#fdeaea, #451c26);
+  --s1: light-dark(#3a45c9, #7c88f5);
+  --s2: light-dark(#eb6834, #e06a2c);
+  --mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, Consolas, monospace;
+  --sortie: cubic-bezier(.2, .8, .2, 1);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 16px/1.55 "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
+}
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+h1, h2 { letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(30px, 4.4vw, 44px); }
+h2 { font-size: clamp(28px, 3.6vw, 38px); }
+h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+a { color: var(--action); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+
+.w { max-width: 1160px; margin-inline: auto; padding-inline: max(16px, 3vw); box-sizing: content-box; }
+.muet { color: var(--gris); }
+.petit { font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 20px;
+  border: 1px solid var(--champ); border-radius: 10px;
+  background: var(--surface); color: var(--encre);
+  font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+.btn:hover { background: var(--brume); }
+.btn:active { transform: scale(.97); }
+.btn.principal { background: var(--action); border-color: var(--action); color: var(--sur-action); }
+.btn.principal:hover { background: color-mix(in oklab, var(--action) 88%, var(--encre)); }
+.btn:disabled { background: var(--brume); border-color: var(--trait); color: var(--gris); cursor: not-allowed; }
+
+.passer-au-contenu { position: absolute; left: 16px; top: -80px; z-index: 20; }
+.passer-au-contenu:focus { top: 12px; }
+
+/* Changement de page : fondu et légère montée. */
+::view-transition-old(root) { animation: part .14s both; }
+::view-transition-new(root) { animation: vient .28s var(--sortie) both; }
+@keyframes part { to { opacity: 0; } }
+@keyframes vient { from { opacity: 0; transform: translateY(10px); } }
+/* Changement de thème : le nouveau thème s'ouvre en cercle depuis le bouton. */
+.change-theme::view-transition-old(root) { animation: none; }
+.change-theme::view-transition-new(root) { animation: ouvre .5s var(--sortie) both; }
+@keyframes ouvre { from { clip-path: circle(0 at var(--tx) var(--ty)); } to { clip-path: circle(150% at var(--tx) var(--ty)); } }
+
+@media (max-width: 480px) { .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important; transition: none !important;
+  }
+}
