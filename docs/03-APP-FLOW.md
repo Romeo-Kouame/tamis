@@ -1,0 +1,248 @@
+# Tamis : parcours de l'application (App Flow)
+
+| | |
+|---|---|
+| **Version** | 1.1 |
+| **Date** | 24 décembre 2026 |
+| **Documents de référence** | [PRD 1.0](01-PRD.md), [TRD 1.0](02-TRD.md) |
+| **Document suivant** | UX/UI |
+
+Ce document décrit les écrans et ce qui se passe après chaque action. L'apparence est traitée dans le document UX/UI.
+
+---
+
+## 1. Plan de l'application
+
+| Adresse | Écran | Accès |
+|---|---|---|
+| `/` | Accueil | Public |
+| `/demo` | Démo | Public |
+| `/documentation` | Guide de l'API | Public |
+| `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales | Public |
+| `/connexion` | Connexion | Public |
+| `/analyses` | Liste des analyses | Propriétaire |
+| `/analyses/nouvelle` | Nouvelle analyse | Propriétaire |
+| `/analyses/{id}` | Une analyse, de l'import au résultat | Propriétaire |
+| `/cles` | Clés API | Propriétaire |
+| Toute autre adresse | Page 404 | Public |
+
+**Menu public** : Démo, Documentation, Connexion.
+**Menu connecté** : Analyses, Clés API, Documentation, Déconnexion. Le bouton principal est « Nouvelle analyse ».
+**Pied de page** : pages légales et lien vers le code source.
+
+## 2. Vue d'ensemble des parcours
+
+```
+Recruteur     : Accueil -> Démo -> Documentation ou code source
+Propriétaire  : Connexion -> Analyses -> Nouvelle -> Vérification
+                -> Corrections -> Résultat -> Export
+Ami ou projet : reçoit une clé -> Documentation -> appels API
+```
+
+## 3. Écrans publics
+
+### 3.1 Accueil
+
+Présente Tamis en une phrase, les 8 étapes et le principe « le code calcule, l'IA explique ».
+
+| Action | Résultat |
+|---|---|
+| « Voir la démo » (bouton principal) | Ouvre `/demo` |
+| « Documentation de l'API » | Ouvre `/documentation` |
+| « Connexion » | Ouvre `/connexion`, ou `/analyses` si la session est active |
+
+### 3.2 Démo
+
+Un bandeau permanent indique : « Données fictives, résultats calculés à l'avance ». Le visiteur suit les mêmes étapes que le propriétaire.
+
+| Action | Résultat |
+|---|---|
+| « Étape suivante », « Étape précédente » | Change d'étape sans appel au serveur |
+| Accepter ou refuser une correction | Le choix s'affiche. Un message précise que le résultat de la démo n'est pas recalculé. |
+| Utiliser le tableau de bord | Toutes les interactions fonctionnent, sans appel au serveur |
+| Télécharger le rapport d'exemple | Télécharge un PDF déjà prêt |
+
+### 3.3 Documentation
+
+Contient un exemple complet en `curl` et en Python, les états d'une tâche, les erreurs, les quotas et le délai de réveil du serveur. Un lien ouvre la documentation interactive de l'API, hébergée sur Railway. Si le serveur est arrêté, le guide reste lisible.
+
+### 3.4 Connexion
+
+| Action ou situation | Résultat |
+|---|---|
+| Identifiants corrects | Ouvre la page demandée au départ, sinon `/analyses` |
+| Email ou mot de passe faux | « Identifiants incorrects. » L'email reste rempli. |
+| 5 échecs en 15 minutes | « Trop de tentatives. Réessayez plus tard. » |
+| Serveur en veille | « Démarrage du serveur… », avec nouvelles tentatives automatiques pendant 1 minute |
+
+Il n'y a ni inscription ni lien « Mot de passe oublié » : le mot de passe se change en ligne de commande.
+
+## 4. Écrans du propriétaire
+
+### 4.1 Liste des analyses
+
+Chaque ligne affiche le nom du fichier, l'objectif, la date, l'état et le score de qualité. La liste est paginée par 20, les plus récentes en premier.
+
+Le propriétaire ne voit que ses propres analyses, pas celles lancées avec les clés de ses amis.
+
+| Action ou situation | Résultat |
+|---|---|
+| Aucune analyse | Explication courte et bouton « Lancer ma première analyse » |
+| « Nouvelle analyse » | Ouvre `/analyses/nouvelle` |
+| Clic sur une ligne | Ouvre l'analyse à l'étape où elle se trouve |
+| « Supprimer » | Demande confirmation, puis efface l'analyse et ses fichiers |
+| Analyse expirée | Reste visible avec la mention « Fichiers supprimés » ; elle ne s'ouvre plus |
+
+### 4.2 Nouvelle analyse
+
+| Champ | Détail |
+|---|---|
+| Fichier | Obligatoire. Glisser-déposer ou sélection. Formats et taille maximale affichés. |
+| Objectif | Facultatif. Exemple : « Quels produits dois-je arrêter ? » |
+| Mode | « Je valide les corrections » (par défaut) ou « Automatique » |
+| Explications par IA | Activées par défaut. Texte affiché : « L'objectif et les noms de colonnes sont envoyés à un service externe. Vos lignes de données ne le sont pas. » |
+
+| Action ou situation | Résultat |
+|---|---|
+| Mauvais format ou fichier trop lourd | Message sous le champ avant tout envoi |
+| « Lancer l'analyse » | Bouton désactivé, barre de progression de l'envoi, puis ouverture de `/analyses/{id}` |
+| Coupure pendant l'envoi | « L'envoi a échoué. » et bouton « Réessayer ». Aucun doublon n'est créé. |
+| Déjà 5 tâches en attente | « Le serveur est occupé. Réessayez dans quelques minutes. » |
+
+### 4.3 Page d'une analyse
+
+Une seule adresse, dont le contenu suit l'état de la tâche. On peut fermer la page et revenir plus tard.
+
+```
+queued -> running -> awaiting_review (feuille, si le classeur en a plusieurs)
+                  -> awaiting_review (types)
+                  -> awaiting_review (corrections)
+                  -> completed
+
+En mode automatique : queued -> running -> completed
+À tout moment       : failed (erreur) ou expired (après 7 jours)
+```
+
+#### A. En attente et en cours
+
+- `queued` : « En attente », avec la position dans la file.
+- `running` : liste des étapes, avec celle en cours. Mise à jour toutes les 2 secondes.
+- « Annuler » demande confirmation, puis supprime la tâche et revient à la liste.
+
+#### B. Vérification du fichier
+
+Affiche les 20 premières lignes et le type détecté de chaque colonne.
+
+| Action | Résultat |
+|---|---|
+| Choisir une feuille (si plusieurs) | Relance la lecture et affiche l'aperçu de cette feuille |
+| Changer le type d'une colonne | Affiche combien de valeurs ne pourraient pas être converties |
+| Marquer une colonne comme sensible, ou l'inverse | Une colonne sensible n'est jamais transmise à l'IA, nom compris |
+| « Continuer » | Lance le diagnostic, puis affiche les corrections |
+
+#### C. Diagnostic et corrections
+
+En haut : score de qualité et détail des quatre critères. Ensuite, deux listes :
+
+1. **Corrections sans risque** : appliquées automatiquement, pour information.
+2. **Corrections à valider** : raison, lignes touchées, exemple avant/après. Aucun choix n'est coché d'avance.
+
+| Action | Résultat |
+|---|---|
+| « Accepter » ou « Refuser » | Enregistre le choix dans la page ; il reste modifiable |
+| Choisir une méthode (pour les valeurs manquantes : médiane, valeur la plus fréquente, suppression) | L'exemple avant/après est mis à jour |
+| « Tout refuser » | Refuse toutes les corrections restantes |
+| « Appliquer et analyser » | Actif quand chaque correction a une réponse. Lance le nettoyage et l'analyse. |
+| Aucune correction à valider | Message « Rien à valider » et bouton « Analyser » |
+| Quitter la page avant d'appliquer | Avertissement : les choix non envoyés seront perdus |
+
+Il n'y a pas de bouton « Tout accepter » : une correction à risque mérite d'être lue.
+
+#### D. Résultat
+
+Quatre onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
+
+| Onglet | Contenu |
+|---|---|
+| **Décisions** | Recommandations triées par confiance : constat, preuve, action, niveau de confiance |
+| **Tableau de bord** | Indicateurs, graphiques et filtres |
+| **Qualité** | Score avant et après nettoyage, journal des corrections, corrections refusées |
+| **Exports** | Données propres, rapport PDF, journal |
+
+| Action ou situation | Résultat |
+|---|---|
+| « Voir la preuve » | Ouvre le tableau de bord déjà filtré sur le constat, avec la bonne mesure |
+| Cliquer sur une barre | Filtre tout le tableau de bord sur cette valeur. Plusieurs choix possibles ; un second clic la retire. |
+| Glisser sur la courbe | Sélectionne une période. Deux listes « De » et « à » font la même chose au clavier. |
+| Changer de mesure (ventes, marge…) | Les graphiques se transforment et les barres se reclassent |
+| Survoler un point | Affiche la valeur exacte |
+| Cliquer sur l'étiquette d'un filtre actif | Retire ce filtre. « Tout effacer » les retire tous. |
+| « Annuler le dernier filtre » | Revient à la sélection précédente |
+| Recharger ou partager l'adresse | Les filtres sont conservés dans l'adresse de la page |
+| Tout filtre | Les indicateurs affichent aussi leur part du total. Un message rappelle que les décisions portent sur toutes les données. |
+| Filtre sans résultat | « Aucune donnée pour cette sélection » et bouton « Effacer les filtres » |
+| « Voir en tableau » | Remplace le graphique par ses valeurs |
+| Aucune conclusion fiable | « Les données ne permettent pas de conclure », avec les raisons |
+| IA indisponible ou désactivée | Mention « Textes standards, sans IA ». Les chiffres sont identiques. |
+| Mode automatique | Bandeau indiquant le nombre de corrections non appliquées, avec un lien vers l'onglet Qualité |
+| Télécharger | Lance le téléchargement ; en cas d'échec, propose de réessayer |
+
+La date de suppression des fichiers est toujours visible.
+
+#### E. Échec
+
+Affiche l'étape concernée, une cause compréhensible, une piste de solution et l'identifiant de l'erreur. Boutons : « Nouvelle analyse » et « Supprimer ».
+
+### 4.4 Clés API
+
+Liste : nom, début de la clé, date de création, dernière utilisation, analyses du jour sur le quota.
+
+| Action | Résultat |
+|---|---|
+| Aucune clé | Explication et bouton « Créer une clé » |
+| « Créer une clé » | Demande un nom et un quota (20 par défaut) |
+| Validation | Affiche la clé **une seule fois**, avec « Copier » et un avertissement |
+| « J'ai copié la clé » | Ferme la fenêtre ; la clé complète n'est plus récupérable |
+| « Révoquer » | Confirmation avec le nom de la clé, puis coupure immédiate |
+
+Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une autre.
+
+## 5. Parcours par API
+
+1. L'ami envoie son fichier avec `POST /v1/jobs`. Il reçoit `202` et un numéro.
+2. Il interroge `GET /v1/jobs/{id}` toutes les 2 à 5 secondes.
+3. Si l'état est `awaiting_review`, le champ `waiting_for` vaut `sheet`, `types` ou `corrections`. Il répond avec `POST /v1/jobs/{id}/decisions`.
+4. Quand l'état est `completed`, il lit le résultat et télécharge les fichiers.
+
+En mode automatique, l'étape 3 disparaît. Pour un classeur à plusieurs feuilles, la première est utilisée, sauf si le paramètre `sheet` en indique une autre ; le résultat précise laquelle.
+
+| Situation | Code | Ce que l'ami doit faire |
+|---|---|---|
+| Clé absente, fausse ou révoquée | `401` | Vérifier la clé ou en demander une autre |
+| Tâche inexistante ou appartenant à une autre clé | `404` | Vérifier le numéro |
+| Action impossible dans l'état actuel | `409` | Relire l'état de la tâche |
+| Fichiers expirés | `410` | Renvoyer le fichier |
+| Fichier trop lourd | `413` | Réduire le fichier |
+| Format non accepté | `415` | Envoyer un CSV ou un `.xlsx` |
+| Données de requête invalides | `422` | Corriger le champ indiqué |
+| Quota ou limite atteint | `429` | Attendre la durée de l'en-tête `Retry-After` |
+| Serveur en réveil | `502` | Réessayer après quelques secondes, avec la même `Idempotency-Key` |
+
+Une analyse compte dans le quota dès la création de sa tâche. Un fichier refusé à l'envoi ne compte pas.
+
+## 6. Règles communes
+
+- **Session expirée** : retour à la connexion, puis à la page en cours. L'analyse continue sur le serveur.
+- **Page privée sans session** : renvoi vers `/connexion`.
+- **Adresse inconnue** : page 404 avec un lien vers l'accueil ou les analyses.
+- **Chargement** : emplacement grisé pour les listes et graphiques, jamais d'écran blanc.
+- **Panne du serveur** : message clair, bouton « Réessayer » et lien vers la démo.
+- **Action irréversible** : confirmation qui nomme l'élément concerné. Le bouton de départ est « Annuler ».
+- **Clavier** : ordre logique, focus visible, touche Échap pour fermer une fenêtre.
+- **Mobile** : mêmes parcours ; les corrections s'affichent en cartes plutôt qu'en tableau.
+
+## 7. Choix validés le 24 décembre 2026
+
+1. L'onglet **Décisions** s'ouvre avant le tableau de bord.
+2. Il n'y a **pas de bouton « Tout accepter »** pour les corrections à risque.
+3. Le propriétaire **ne voit pas les analyses de ses amis**, seulement leur consommation.

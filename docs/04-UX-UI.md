@@ -1,0 +1,232 @@
+# Tamis : design et charte graphique (UX/UI)
+
+| | |
+|---|---|
+| **Version** | 1.0 |
+| **Date** | 24 décembre 2026 |
+| **Documents de référence** | [PRD 1.0](01-PRD.md), [App Flow 1.0](03-APP-FLOW.md) |
+| **Maquette cliquable** | [maquettes/index.html](maquettes/index.html) |
+| **Document suivant** | Schéma backend |
+
+La maquette montre l'accueil, les corrections, les décisions, le tableau de bord et la charte. En cas d'écart avec ce document, **ce document fait foi**.
+
+---
+
+## 1. Direction
+
+**Idée : le tamis.** Des grains en désordre traversent une maille et en ressortent triés. Ce motif raconte le produit sans texte. Il sert au logo, à l'accueil, aux chargements et aux états vides.
+
+**Personnalité** : précis, franc, calme.
+
+| Tamis est | Tamis n'est pas |
+|---|---|
+| Net, avec une hiérarchie forte | Un mur de graphiques |
+| Coloré avec intention | Décoratif |
+| Honnête sur ses limites | Spectaculaire ou « magique » |
+
+### Principes d'expérience
+
+1. **La réponse d'abord.** Le premier élément du résultat répond à la question posée.
+2. **La preuve à un clic.** Toute recommandation mène à ses chiffres.
+3. **Une action principale par écran.**
+4. **Rien n'est modifié en silence.** Avant et après sont toujours visibles.
+5. **Le doute se voit.** Une piste fragile ne ressemble jamais à une certitude.
+
+## 2. Logo
+
+Neuf grains en carré, trois par trois. Celui du centre est citron : c'est le grain retenu. Le nom « Tamis » suit, en gras.
+
+- Espace libre autour : la largeur d'un grain.
+- Taille minimale : 20 px pour le symbole. En dessous, et pour le favicon, utiliser quatre grains dont un citron.
+- Une couleur : les huit grains pleins, celui du centre en contour.
+- À éviter : déformer, incliner, ajouter une ombre, changer la place du citron.
+
+## 3. Couleurs
+
+L'application suit le thème clair ou sombre de l'appareil.
+
+| Rôle | Nom technique | Clair | Sombre |
+|---|---|---|---|
+| Fond de page | `fond` | `#FFFFFF` | `#0E1024` |
+| Cartes | `surface` | `#FFFFFF` | `#171A33` |
+| Zone discrète | `brume` | `#F1F2FB` | `#1F2342` |
+| Texte principal | `encre` | `#14173A` | `#EEF0FF` |
+| Texte secondaire | `gris` | `#565A78` | `#A9AED0` |
+| Séparateur | `trait` | `#DCDEEE` | `#2F3459` |
+| Bordure de champ | `champ` | `#8085A6` | `#6F749C` |
+| Action et liens | `action` | `#2A349F` | `#A5AEFF` |
+| Texte sur action | `sur-action` | `#FFFFFF` | `#0E1024` |
+| Aplat de marque | `indigo` | `#2A349F` | `#1C2370` |
+| Résultat retenu | `citron` | `#D8F24A` | `#D8F24A` |
+
+**Règle du citron** : il désigne ce que Tamis retient. Une seule zone citron par écran : la décision principale, ou le bouton principal de l'accueil. Son texte est toujours `#14173A`. Le citron ne sert jamais de couleur de texte sur fond clair.
+
+### États
+
+| État | Texte clair / fond clair | Texte sombre / fond sombre | Signe |
+|---|---|---|---|
+| Réussi | `#146C43` / `#E3F5EA` | `#7FDCAA` / `#12352A` | ✓ |
+| À vérifier | `#7A4A00` / `#FDF0D3` | `#F6CF7A` / `#3A2C10` | ! |
+| Échec | `#B3202C` / `#FDEAEA` | `#FFB0B0` / `#451C26` | × |
+
+Un état associe toujours couleur, signe et mot.
+
+### Graphiques
+
+| Série | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Clair | `#3A45C9` | `#EB6834` | `#0D9488` | `#C98500` | `#D55181` |
+| Sombre | `#7C88F5` | `#E06A2C` | `#16A08F` | `#C98A14` | `#E0568C` |
+
+- Ordre fixe, une couleur par élément, conservée après filtrage.
+- Au-delà de 5 séries : regrouper en « Autres » ou faire plusieurs petits graphiques.
+- Une seule série : toujours la couleur 1.
+
+**Contrôles effectués** : tous les couples texte/fond testés dépassent 4,5:1, le minimum recommandé (WCAG AA). Les bordures de champ dépassent 3:1. Les deux palettes de graphiques passent un contrôle automatique de distinction entre couleurs voisines, y compris pour les daltonismes simulés.
+
+## 4. Typographie
+
+**Atkinson Hyperlegible Next** pour toute l'interface, et sa version **Mono** pour les données brutes et le code. Elle a été conçue pour distinguer les caractères proches, comme `O` et `0` ou `l` et `1` : un vrai avantage quand on corrige des données. Licence libre (SIL OFL) ; fichiers hébergés avec l'application, sans appel à Google.
+
+| Usage | Taille | Graisse | Interligne |
+|---|---|---|---|
+| Titre d'accueil | 34 à 58 px | 700 | 1,08 |
+| Titre de page | 30 à 44 px | 700 | 1,08 |
+| Titre de section | 24 px | 700 | 1,2 |
+| Titre de carte | 18 px | 700 | 1,3 |
+| Texte | 16 px | 400 | 1,55 |
+| Texte secondaire | 14 px | 400 | 1,5 |
+| Indicateur clé | 30 px | 700 | 1,15 |
+
+- Minimum : 13 px, réservé aux axes des graphiques.
+- Chiffres à largeur fixe dans les tableaux et indicateurs.
+- Format français : `1 248`, `12,6 %`, `3 avril 2025`.
+- Pas de texte tout en majuscules.
+
+## 5. Mise en page
+
+- **Largeur** : 1160 px maximum, marges de 16 px au moins.
+- **Espacements** : 4, 8, 12, 16, 24, 32, 48, 64 px.
+- **Arrondis** : boutons et champs 10 px, cartes 14 px, grandes zones 18 px.
+- **Relief** : bordures fines et aplats, pas d'ombre, sauf sous une fenêtre de dialogue.
+
+| Écran | Adaptation |
+|---|---|
+| Plus de 820 px | Plusieurs colonnes |
+| 820 px ou moins | Une colonne, indicateurs par deux |
+| 480 px ou moins | Boutons d'action sur toute la largeur |
+
+## 6. Composants
+
+| Composant | Règles |
+|---|---|
+| **Bouton principal** | Plein, couleur `action`. Un seul par écran. |
+| **Bouton secondaire** | Contour. |
+| **Bouton destructeur** | Contour et texte rouges, plein seulement dans la confirmation. |
+| **Tous les boutons** | 44 px de haut minimum. Verbe précis : « Appliquer et analyser », jamais « OK ». Pendant l'action : désactivé, avec texte d'avancement. |
+| **Champ** | Étiquette toujours visible au-dessus. Erreur dessous, avec la solution. |
+| **Zone d'import** | Grande zone en pointillés, utilisable au clavier. Au survol d'un fichier : fond `brume`, bordure `action`. |
+| **Confiance** | Trois points, remplis selon le niveau, suivis du mot : élevée, moyenne, faible. |
+| **Correction** | Titre avec le nombre touché, raison, avant barré, après en gras, « Refuser » et « Accepter » de même poids visuel. |
+| **Score de qualité** | Grand nombre et quatre barres. Pas de cadran. |
+| **Tableau de données** | Police Mono, en-tête fixe. Une valeur manquante s'affiche « vide », en gris. |
+| **Fenêtre de dialogue** | Titre en question, conséquence, deux boutons. Départ sur « Annuler ». |
+| **Message temporaire** | Pour les réussites simples. Une erreur reste affichée jusqu'à sa résolution. |
+
+**Icônes** : Lucide, trait de 1,75 px, taille 20 px, toujours avec un texte. Pas d'émoji.
+
+## 7. Graphiques
+
+| Question | Forme |
+|---|---|
+| Évolution dans le temps | Courbe |
+| Comparaison entre catégories | Barres horizontales triées |
+| Répartition d'une valeur | Histogramme |
+| Lien entre deux mesures | Nuage de points |
+| Chiffre unique | Indicateur, sans graphique |
+
+- Le titre dit ce qui est mesuré ; l'unité est dessous.
+- Les barres partent toujours de zéro. Jamais deux échelles verticales.
+- Pas de camembert, de 3D ni de jauge circulaire.
+- Au survol et au clavier : valeur exacte. Bouton « Voir en tableau » sur chaque graphique.
+- Quadrillage discret. Seules les valeurs utiles sont écrites.
+
+### Interactions
+
+- **Graphiques liés** : une sélection dans l'un filtre tous les autres.
+- **Contexte conservé** : dans le graphique utilisé pour filtrer, les valeurs non choisies pâlissent mais restent visibles et cliquables.
+- **Rien n'est caché** : chaque filtre actif a son étiquette, retirable d'un clic.
+- **Sans risque** : « Annuler le dernier filtre » et « Tout effacer ».
+- **Clavier et tactile** : tout geste à la souris a un équivalent.
+- **Réponse** : le graphique réagit en moins de 100 ms.
+
+## 8. Écrans
+
+| Écran | Élément dominant | Points clés |
+|---|---|---|
+| **Accueil** | Grains et tamis sur aplat indigo | « Voir la démo » en citron, puis les 8 étapes |
+| **Démo** | Le résultat lui-même | Bandeau « Données fictives » permanent |
+| **Documentation** | Exemple de code copiable | Sommaire à gauche, en haut sur mobile |
+| **Connexion** | Formulaire centré | Une colonne, rien d'autre |
+| **Analyses** | Liste | État visible, objectif sous le nom du fichier |
+| **Nouvelle analyse** | Zone d'import | Une seule colonne, options ensuite |
+| **Vérification** | Tableau des données | Type modifiable dans l'en-tête de colonne |
+| **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant |
+| **Décisions** | Carte citron avec la preuve intégrée | Les autres décisions en dessous, plus discrètes |
+| **Tableau de bord** | Indicateurs, puis courbe | Graphiques liés et cliquables, filtres actifs toujours visibles |
+| **Qualité** | Score avant et après | Journal des corrections en tableau |
+| **Exports** | Trois lignes de téléchargement | Contenu, format et taille de chaque fichier |
+| **Clés API** | Tableau | Clé nouvelle dans une fenêtre, bouton « Copier » |
+| **404** | Un grain resté sur le tamis | Lien de retour |
+
+Si aucune décision n'a une confiance élevée, la zone principale devient `brume` au lieu de citron. **Le citron n'est pas donné à une conclusion fragile.**
+
+## 9. Mouvement
+
+Le mouvement raconte le produit : **les données tombent, passent la maille et se rangent.** Le départ est rapide et l'arrivée douce, sans rebond : `cubic-bezier(.2, .8, .2, 1)`.
+
+| Moment | Mouvement | Durée |
+|---|---|---|
+| Accueil | Les grains tombent, traversent le tamis et forment les colonnes, puis s'arrêtent. Ils s'écartent au passage du curseur. | 3,6 s, une fois |
+| Changement d'écran | Fondu et légère montée ; le menu reste fixe, l'onglet actif glisse | 280 ms |
+| Arrivée des décisions | La carte principale d'abord, puis les autres ; les barres poussent depuis zéro | 500 à 600 ms |
+| Filtre du tableau de bord | La courbe se transforme, les nombres défilent, les barres se reclassent | 480 à 500 ms |
+| Correction acceptée ou refusée | La valeur retenue avance ou s'efface, la progression s'allonge | 300 ms |
+| Attente | Le tamis en réduction, avec le nom réel de l'étape en cours | Durée du traitement |
+| Boutons | Changement de couleur, léger enfoncement | 150 ms |
+
+**Règles** :
+- Une animation ne retarde jamais une action : un nouveau clic l'interrompt et repart de l'état affiché.
+- Une courbe se transforme depuis ses valeurs précédentes ; elle ne repart pas de zéro à chaque filtre.
+- Pas de mouvement permanent, de défilement détourné ni de texte qui apparaît lettre par lettre.
+- L'attente suit la vraie progression. On n'ajoute jamais de délai pour montrer l'animation.
+- Si l'appareil demande moins d'animations, le résultat s'affiche immédiatement.
+- Objectif : 60 images par seconde sur le PC du projet, 30 au minimum sur un téléphone modeste.
+
+## 10. Ton des textes
+
+On vouvoie, avec des phrases courtes et sans jargon. On dit ce qui se passe et quoi faire.
+
+| À éviter | À écrire |
+|---|---|
+| « Erreur 413 : payload too large » | « Ce fichier dépasse 10 Mo. Réduisez-le ou traitez-le en local. » |
+| « Oups ! Une erreur est survenue » | « La lecture du fichier a échoué. Vérifiez qu'il s'ouvre dans Excel. » |
+| « Notre IA a découvert que… » | « Le savon parfumé est vendu à perte. » |
+| « Imputation par la médiane » | « Remplir les vides par la valeur médiane » |
+
+## 11. Accessibilité
+
+Objectif : WCAG 2.2, niveau AA.
+
+- Contour visible de 3 px sur tout élément sélectionné au clavier.
+- Aucune information donnée par la couleur seule.
+- Zones cliquables de 44 px.
+- Changements d'état annoncés aux lecteurs d'écran.
+- Texte agrandi à 200 % sans perte de contenu.
+- Vérification au clavier et avec un outil automatique avant chaque version.
+
+## 12. Choix validés le 24 décembre 2026
+
+1. Thèmes clair et sombre dès la V1.
+2. Vouvoiement dans l'interface.
+3. Tableau de bord très interactif, site animé et fluide.

@@ -1,0 +1,288 @@
+# Tamis : exigences techniques (TRD)
+
+| | |
+|---|---|
+| **Version** | 1.2 |
+| **Date** | 24 décembre 2026 |
+| **Document de référence** | [PRD 1.0](01-PRD.md) |
+| **Document suivant** | App Flow |
+
+Les références F1 à F11 renvoient aux fonctionnalités du PRD. Ce document couvre la V1.
+
+---
+
+## 1. Vue d'ensemble
+
+```
+ Navigateur du propriétaire        Projets et amis
+          |                              |
+          v                              |
+ Vercel : interface Nuxt (Vue)           |
+ + démo statique (F11)                   |
+          |                              |
+          +--------- HTTPS --------------+
+                       |
+                       v
+ Railway : conteneur Docker
+   API FastAPI ---> processus d'analyse (un à la fois)
+        |                  |              |
+        v                  v              v
+ Neon : PostgreSQL   Bucket Railway   Groq (IA)
+ comptes, clés,      fichiers         textes seulement
+ tâches
+```
+
+En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et Ollama. Seule la configuration change.
+
+## 2. Principes
+
+1. **Le moteur est indépendant.** Il ne connaît ni l'API, ni la base, ni l'IA. Il s'utilise et se teste seul.
+2. **Le code calcule, l'IA rédige.** Tous les chiffres viennent de DuckDB ou de Python.
+3. **Chaque service externe est remplaçable** : IA, stockage et hébergeur sont derrière une interface.
+4. **Le minimum de services**, pour respecter 0 FCFA et 0,5 Go de RAM : ni Redis, ni Celery, ni Kubernetes.
+
+## 3. Stack
+
+| Rôle | Choix | Raison | Écarté |
+|---|---|---|---|
+| Langage du moteur | Python 3.14 | Déjà installé ; dépendances testées sur cette version | |
+| Calcul | DuckDB 2.0 | Mémoire plafonnable, débordement sur disque, SQL | pandas : charge tout en RAM |
+| Stockage intermédiaire | Parquet | Compact et typé | |
+| Lecture Excel | python-calamine | Rapide et léger | openpyxl : plus lent |
+| API | FastAPI, Pydantic | Validation et documentation automatiques | Django : trop large |
+| Accès à la base | SQLAlchemy, psycopg 3, Alembic | Standard, migrations versionnées | |
+| File de tâches | Table PostgreSQL | Pas de service en plus | Redis et Celery |
+| PDF | fpdf2, matplotlib | Pas de dépendance système sous Windows | WeasyPrint : bibliothèques natives |
+| Interface | Vue 3 avec Nuxt 4, TypeScript | Choix du propriétaire ; pages publiques générées à l'avance, bon pour la démo et le référencement | Vue seul : ni pages prégénérées ni relais serveur intégrés |
+| Graphiques | Apache ECharts, vue-echarts | Compatible Vue, transitions et sélection de période intégrées | Recharts : réservé à React |
+| Animations | CSS, transitions de Vue, View Transitions, Canvas pour les grains | Aucune bibliothèque à charger | GSAP, Motion : inutiles pour ces besoins |
+| Tests | pytest, Playwright | Moteur et API, puis parcours web | |
+| Qualité | Ruff, mypy, ESLint | Vérifications automatiques | |
+
+Les versions exactes sont figées par un fichier de verrouillage (`uv.lock`, `package-lock.json`).
+
+## 4. Services et limites vérifiées
+
+Limites relevées le 24 décembre 2026. Elles peuvent changer.
+
+| Service | Offre gratuite | Conséquence |
+|---|---|---|
+| [Railway](https://docs.railway.com/pricing/free-plan) | 5 $ par mois, 1 vCPU et 0,5 Go de RAM par service, mise en veille, 1 bucket de 10 Go | Un seul conteneur, une analyse à la fois |
+| [Neon](https://neon.com/pricing) | 1 Go par projet, 100 heures de calcul, historique de 6 heures | Sauvegarde à faire nous-mêmes |
+| [Vercel](https://vercel.com/docs/functions/limitations) | Corps de requête limité à 4,5 Mo dans les fonctions | Les fichiers vont directement à Railway |
+| [Groq](https://console.groq.com/docs/rate-limits) | Quotas par modèle, à lire dans le compte | Deux appels d'IA maximum par analyse |
+
+- **Crédit Railway** : le prix est de 10 $ par Go de RAM et par mois. Un conteneur de 0,5 Go actif en permanence consommerait donc les 5 $ à lui seul, sans compter le processeur. **La mise en veille est indispensable.**
+- **Mise en veille** : tout trafic sortant maintient le service éveillé, y compris une connexion ouverte à la base. L'API ferme donc ses connexions après chaque requête, sans pool permanent.
+- **Neon plutôt que Supabase** : Supabase met en pause les projets gratuits après une semaine d'inactivité, Neon non.
+- **Groq plutôt que Gemini** : l'offre gratuite de Gemini [réutilise les contenus envoyés](https://ai.google.dev/gemini-api/terms) pour améliorer les produits Google. Groq indique [ne pas conserver les données d'inférence par défaut](https://console.groq.com/docs/your-data), sauf journaux temporaires de 30 jours maximum en cas de panne ou d'abus. L'option de non-conservation (ZDR) sera activée.
+
+### Test de mémoire réalisé
+
+Test sur le PC du projet, avec DuckDB limité à 200 Mo et un seul thread. Il couvre l'import, la conversion en Parquet, les statistiques, la recherche de doublons, un graphique et un PDF.
+
+| Fichier | Lignes | Pic de RAM | Durée |
+|---|---|---|---|
+| CSV de 10 Mo | 109 917 | 151 Mo | 3,7 s |
+| Excel de 8,6 Mo | 150 000 | 217 Mo | 4,9 s |
+
+L'API au repos, bibliothèques chargées, occupe environ 89 Mo. Le total d'environ 306 Mo tient dans 0,5 Go. **À confirmer sur Railway** : le test a été fait sous Windows, avec un processeur plus rapide et un pipeline simplifié.
+
+## 5. Organisation du code
+
+```
+pipeline/
+  docs/              les 6 documents de cadrage
+  engine/            moteur Python, sans dépendance à l'API
+  api/               FastAPI, tâches, accès, stockage, IA
+  web/               interface Nuxt et démo
+  datasets/          jeux de test fictifs avec erreurs connues
+  .github/workflows/ tests, sauvegarde, purge
+  docker-compose.yml PostgreSQL local
+  .env.example       variables attendues, sans valeur secrète
+```
+
+## 6. Moteur
+
+### 6.1 Étapes
+
+Chaque étape reçoit et renvoie des objets typés, et écrit son résultat. Une tâche reprend donc après validation sans tout recalculer.
+
+| Étape | Entrée | Sortie |
+|---|---|---|
+| Import (F2) | Fichier | `raw.parquet` (tout en texte), types proposés |
+| Diagnostic (F3) | `raw.parquet` | Problèmes, score de qualité |
+| Proposition (F4) | Problèmes | Liste de corrections, avec niveau de risque |
+| Nettoyage (F4) | Corrections acceptées | `clean.parquet`, journal |
+| Analyse (F5) | `clean.parquet`, objectif | Résultats numérotés |
+| Tableau de bord (F6) | Résultats | Description des graphiques en JSON |
+| Décisions (F7) | Résultats | Recommandations et preuves |
+| Export (F8) | Tout | CSV, Parquet, PDF, JSON |
+
+Importer tout en texte évite qu'une conversion silencieuse abîme les données, par exemple un code postal `01000` devenu `1000`.
+
+### 6.2 Reproductibilité
+
+- Les lignes reçoivent un numéro d'origine et chaque requête a un tri explicite.
+- Tout tirage aléatoire utilise une graine fixe.
+- Le résultat enregistre la version du moteur et l'empreinte SHA-256 du fichier.
+
+### 6.3 Score de qualité
+
+| Critère | Poids | Mesure |
+|---|---|---|
+| Complétude | 40 | Part de cellules remplies |
+| Validité | 30 | Part de valeurs conformes au type de leur colonne |
+| Cohérence | 15 | Part de catégories sans variante d'écriture |
+| Unicité | 15 | Part de lignes non dupliquées |
+
+Les valeurs aberrantes sont signalées sans baisser le score, car elles peuvent être réelles. La méthode de détection est l'écart interquartile.
+
+### 6.4 Analyses et niveau de confiance
+
+- **Corrélation** : Pearson et Spearman.
+- **Comparaison de segments** : écart de moyennes avec intervalle de confiance à 95 %, à partir de 30 lignes par segment.
+- **Tendance** : pente sur au moins 8 périodes.
+- **Tests multiples** : correction de Benjamini-Hochberg, pour limiter les fausses découvertes.
+
+| Confiance | Règle (toutes les conditions sont requises) |
+|---|---|
+| **Élevée** | Qualité d'au moins 85, 200 lignes ou plus, effet significatif et d'ampleur au moins moyenne |
+| **Moyenne** | Qualité d'au moins 60, 30 lignes ou plus, effet significatif |
+| **Faible** | Autres cas ; présenté comme une piste, pas comme une décision |
+
+Ces seuils sont des points de départ, à ajuster sur les jeux de test.
+
+### 6.5 Cube du tableau de bord
+
+Pour que chaque clic réponde immédiatement, le moteur prépare un **cube** : des sommes et des effectifs déjà regroupés par période et par catégorie, sans aucune ligne d'origine. Le navigateur filtre ce cube sans appeler le serveur.
+
+- **Contenu** : une dimension de temps, 3 catégories au plus et 4 mesures au plus. Au-delà de 12 valeurs, une catégorie est réduite aux 11 principales et à « Autres ».
+- **Limite** : 50 000 cases non vides. Au-delà, une catégorie est retirée du cube et passe par `/query`.
+- **Exactitude** : sommes, moyennes et taux se recalculent depuis les sommes et les effectifs. Les médianes et le nombre de valeurs distinctes ne le permettent pas et passent par `/query`.
+- **Contrôle** : un test compare des filtres tirés au hasard avec le même calcul fait par DuckDB.
+- **Démo** : elle embarque son cube, donc tous ses filtres fonctionnent sans serveur.
+
+Cela évite aussi de réveiller Railway et de consommer son crédit à chaque filtre.
+
+## 7. API
+
+Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
+
+| Méthode et chemin | Rôle |
+|---|---|
+| `POST /v1/jobs` | Envoyer un fichier, un objectif et un mode ; renvoie `202` et un numéro |
+| `GET /v1/jobs` | Lister ses tâches, par pages |
+| `GET /v1/jobs/{id}` | État et étape en cours |
+| `GET /v1/jobs/{id}/preview` | Aperçu et types détectés |
+| `GET /v1/jobs/{id}/corrections` | Corrections proposées |
+| `POST /v1/jobs/{id}/decisions` | Feuille choisie, types corrigés, corrections acceptées ou refusées |
+| `GET /v1/jobs/{id}/result` | Résultat JSON |
+| `POST /v1/jobs/{id}/query` | Données filtrées, si le cube ne suffit pas (section 6.5) |
+| `GET /v1/jobs/{id}/files/{type}` | Télécharger un export |
+| `DELETE /v1/jobs/{id}` | Supprimer la tâche et ses fichiers |
+| `POST /v1/keys`, `GET /v1/keys`, `DELETE /v1/keys/{id}` | Gérer les clés (propriétaire) |
+| `POST /v1/file-tokens` | Jeton à usage unique pour un envoi ou un téléchargement (propriétaire) |
+| `POST /v1/session`, `DELETE /v1/session` | Connexion et déconnexion (propriétaire) |
+| `GET /health` | État du service |
+
+- **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
+- **Attente** : avec `awaiting_review`, le champ `waiting_for` précise ce qui est attendu : `sheet`, `types` ou `corrections`.
+- **Double envoi** : l'en-tête `Idempotency-Key` renvoie la tâche existante.
+- **Erreurs** : format unique avec code, message lisible et identifiant de requête.
+- **Filtres** : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.
+
+### Exécution des tâches
+
+1. L'API enregistre le fichier et ajoute la tâche dans PostgreSQL.
+2. Un répartiteur prend la plus ancienne (`FOR UPDATE SKIP LOCKED`) et lance **un processus séparé**, ce qui libère la mémoire à la fin.
+3. Le processus est arrêté après 4 minutes, avant la mise en veille possible du service (5 à 10 minutes sans trafic sortant).
+4. Au démarrage, les tâches interrompues sont relancées une fois, puis marquées en échec.
+
+## 8. IA
+
+| | En ligne | En local |
+|---|---|---|
+| Fournisseur | Groq | Ollama |
+| Modèle | `openai/gpt-oss-20b` | `qwen2.5:3b` |
+| Réponse | Schéma JSON strict | Schéma JSON |
+
+**Deux appels maximum par analyse** :
+1. **Planifier** : objectif et structure du fichier en entrée, choix dans la liste des analyses du moteur en sortie.
+2. **Rédiger** : résultats numérotés en entrée, explications et actions en sortie.
+
+**Protections** :
+- Aucune ligne de données envoyée. Catégories remplacées par des codes. Colonnes sensibles exclues.
+- L'IA insère des références (`{{r12}}`) à la place des chiffres ; le code les remplace par les valeurs calculées. Un texte contenant un autre nombre ou une référence inconnue est rejeté.
+- Les noms de colonnes et l'objectif sont traités comme des données non fiables. L'IA n'a accès à aucun outil et ne peut que choisir dans une liste fermée.
+- Délai maximal de 20 secondes, une nouvelle tentative, puis textes standards.
+- Un compteur quotidien arrête les appels avant le quota du fournisseur.
+
+## 9. Sécurité
+
+| Sujet | Mesure |
+|---|---|
+| Clés API | 256 bits aléatoires, préfixe visible `tamis_`, seule l'empreinte SHA-256 est stockée |
+| Mot de passe | Argon2id ; compte créé en ligne de commande, pas d'inscription |
+| Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures, révocable côté serveur |
+| Connexion | 5 essais par quart d'heure, message unique |
+| Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
+| Fichiers | Limite appliquée pendant l'envoi, contenu réel vérifié, taille décompressée des Excel plafonnée à 100 Mo, nom de fichier jamais utilisé comme chemin |
+| DuckDB | Accès aux fichiers externes et installation d'extensions désactivés après l'import |
+| Export CSV | Cellules texte commençant par `=`, `+`, `-` ou `@` neutralisées |
+| Journaux | Identifiants et durées seulement, jamais de données ni de clés |
+| Dépendances | Alertes et mises à jour automatiques par Dependabot |
+
+**Session et domaines** : Vercel et Railway sont sur des domaines différents. Une route serveur Nuxt relaie donc les appels ordinaires vers l'API, et le cookie reste sur le domaine de l'interface. Pour envoyer ou télécharger un fichier, l'interface obtient un jeton à usage unique valable 5 minutes, puis échange directement avec Railway, car les fonctions Vercel limitent les requêtes et les réponses à 4,5 Mo. CORS n'autorise que le domaine de l'interface.
+
+**Quotas** : 20 analyses par jour et par clé, 60 requêtes par minute, 5 tâches en attente au total.
+
+## 10. Données et conservation
+
+- **PostgreSQL** : propriétaire, sessions, clés, tâches, réponses aux validations, compteurs. Détail dans le [schéma backend](05-SCHEMA-BACKEND.md).
+- **Bucket** : fichiers, corrections et résultats, rangés par tâche. Aucune valeur issue des fichiers n'est copiée dans PostgreSQL. Accès uniquement par l'API.
+- **Expiration à 7 jours** : l'accès est refusé dès l'échéance. La suppression réelle est faite par une purge quotidienne, lancée par GitHub Actions car le plan gratuit de Railway n'a pas de tâches planifiées.
+- **Local** : pas d'expiration ; les fichiers restent sur le PC.
+
+## 11. Déploiement et exploitation
+
+- **Tests automatiques** à chaque envoi de code ; déploiement seulement s'ils passent.
+- **Sauvegarde** : export quotidien de la base par GitHub Actions, chiffré avant stockage, conservé 14 jours. Restauration testée avant la mise en ligne, puis chaque trimestre.
+- **Surveillance** : contrôle de `/health` deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard.
+- **Erreurs** : journaux JSON avec identifiant de requête. L'utilisateur ne voit que cet identifiant.
+- **Dépenses** : aucune carte bancaire enregistrée chez Railway, donc aucun dépassement facturable.
+
+### Variables d'environnement
+
+`APP_ENV`, `DATABASE_URL_API`, `DATABASE_URL_SYSTEM`, `DATABASE_URL_MIGRATION` (absente du serveur), `RELAY_SECRET`, `IP_HASH_SECRET`, `STORAGE_BACKEND`, `STORAGE_PATH`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `LLM_PROVIDER`, `LLM_MODEL`, `GROQ_API_KEY`, `OLLAMA_URL`, `WEB_ORIGIN`, `MAX_UPLOAD_MB`, `DUCKDB_MEMORY_LIMIT`, `MAINTENANCE_TOKEN`
+
+Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement par le serveur Nuxt, et `NUXT_PUBLIC_FILES_URL`, publique.
+
+## 12. Tests
+
+| Niveau | Contenu |
+|---|---|
+| Moteur | Chaque règle de détection et de correction, reproductibilité, cas limites (fichier vide, une colonne, encodages) |
+| Qualité | Erreurs injectées dans les jeux fictifs ; 90 % de détection minimum |
+| API | Isolation entre deux clés, quotas, révocation, double envoi, fichiers piégés |
+| IA | Réponse invalide, nombre inventé, panne, quota épuisé |
+| Mémoire | Fichiers de 10 Mo dans un conteneur Docker limité à 0,5 Go |
+| Interface | Parcours complet, mobile, clavier, démo avec l'API arrêtée |
+
+## 13. Risques techniques
+
+| Risque | Vérification prévue |
+|---|---|
+| Mémoire ou vitesse insuffisante sur Railway | Déployer un prototype du moteur dès le début du développement |
+| Premier appel lent ou en erreur `502` au réveil | Nouvelle tentative automatique et message « Démarrage du serveur » ; à documenter pour les amis |
+| Relais Nuxt vers l'API sur Vercel | Tester connexion et cookie dès le prototype |
+| Quota Groq gratuit trop faible | Lire les limites dans le compte avant de coder ; textes standards sinon |
+| Textes de `qwen2.5:3b` médiocres en français | Comparer avec `phi4-mini` sur les jeux de test |
+| Cube trop lourd pour un téléphone | Mesurer sa taille et le temps de filtrage sur un appareil modeste |
+| Animations saccadées sur un PC ou téléphone modeste | Mesurer la fluidité ; réduire le nombre de grains si besoin |
+
+## 14. Évolutions prévues
+
+- **V2** : la connexion PostgreSQL devient une nouvelle source de l'étape d'import. Les identifiants seront chiffrés et les adresses internes bloquées.
+- **V3** : les prédictions deviennent une nouvelle famille d'analyses. La mémoire devra être mesurée à nouveau.
+- **V4** : les analyses planifiées devront être déclenchées depuis l'extérieur, comme la purge.

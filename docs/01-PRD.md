@@ -1,0 +1,236 @@
+# Tamis : exigences produit (PRD)
+
+| | |
+|---|---|
+| **Version** | 1.1, validée |
+| **Date** | 24 décembre 2026 |
+| **Document suivant** | TRD (exigences techniques) |
+
+---
+
+## 1. Résumé
+
+Tamis transforme un jeu de données brut en décisions justifiées. L'utilisateur fournit un fichier et la question qu'il se pose. Tamis diagnostique les données, propose un nettoyage, les analyse, puis produit un tableau de bord et des recommandations.
+
+Tamis s'utilise depuis une interface web ou une API, ce qui permet de l'intégrer à d'autres projets, quel que soit leur domaine.
+
+**Principe central : le code calcule, l'IA explique.** Aucun chiffre affiché ne vient d'un modèle de langage.
+
+## 2. Problème
+
+- Nettoyer un jeu de données est long, répétitif et à refaire pour chaque projet.
+- Les outils automatiques modifient souvent les données sans dire clairement ce qu'ils ont changé.
+- Un graphique montre une situation, mais ne dit pas quoi décider ni avec quel degré de certitude.
+- Un modèle de langage utilisé seul peut inventer des chiffres.
+
+## 3. Objectifs
+
+1. **Apprendre** : comprendre et maîtriser chaque étape d'un pipeline de données.
+2. **Réutiliser** : disposer d'un moteur unique pour tous les projets du propriétaire.
+3. **Partager** : donner un accès contrôlé à quelques amis.
+4. **Démontrer** : présenter un projet solide à des recruteurs.
+
+**Contraintes** : budget de 0 FCFA, développement par une seule personne, PC de 8 Go de RAM sans carte graphique dédiée. Pas d'échéance fixe, mais une V1 présentable le plus tôt possible.
+
+## 4. Utilisateurs
+
+| Profil | Besoin | Accès en V1 |
+|---|---|---|
+| **Propriétaire** | Analyser ses données, gérer les accès | Interface web et API |
+| **Ami** | Utiliser Tamis dans son propre travail | API, avec une clé personnelle |
+| **Projet tiers** | Envoyer des données et récupérer un résultat | API, avec une clé dédiée |
+| **Recruteur** | Comprendre le projet en quelques minutes | Démo publique, sans compte |
+
+Il n'y a pas d'inscription publique. Le propriétaire crée lui-même chaque accès.
+
+## 5. Fonctionnalités de la V1
+
+### F1. Cadrage
+
+L'utilisateur indique la décision à prendre ou la question à résoudre.
+
+- Le champ est facultatif. Sans objectif, Tamis fait une analyse exploratoire et le signale.
+- L'objectif oriente le choix des analyses, des graphiques et des recommandations.
+
+### F2. Import
+
+- Formats acceptés : CSV et Excel (`.xlsx`).
+- Détection automatique de l'encodage, du séparateur et du type de chaque colonne.
+- Aperçu des premières lignes ; les types détectés sont modifiables.
+- Si un classeur contient plusieurs feuilles, l'utilisateur en choisit une.
+- Taille maximale : 10 Mo en ligne. En local, la limite dépend du PC et sera fixée après des tests.
+- Un fichier vide, illisible, trop lourd ou de type non autorisé est refusé avec un message clair.
+
+### F3. Diagnostic
+
+- Score de qualité sur 100, avec le détail de son calcul.
+- Détection des valeurs manquantes, doublons, types incohérents, valeurs aberrantes et variantes d'une même catégorie (« Abidjan », « abidjan »).
+- Signalement des colonnes qui semblent contenir des données personnelles.
+- Chaque problème indique la colonne, le nombre de lignes touchées et sa gravité.
+
+### F4. Nettoyage validé
+
+Chaque correction proposée affiche sa raison, le nombre de lignes touchées et un exemple avant/après.
+
+| Sans risque : appliquée automatiquement | À risque : demande un accord |
+|---|---|
+| Espaces inutiles en début et fin de texte | Suppression de lignes, y compris les doublons exacts |
+| Marqueurs de vide unifiés (`N/A`, `-`, vide) | Remplissage des valeurs manquantes |
+| Conversion de type si toutes les valeurs sont converties sans ambiguïté | Traitement des valeurs aberrantes |
+| | Fusion de catégories proches |
+| | Dates ambiguës (`03/04/2026`) |
+
+- **Mode validation** : l'utilisateur accepte ou refuse chaque correction à risque.
+- **Mode automatique** : seules les corrections sans risque sont appliquées. Les autres sont listées dans le résultat.
+- Le fichier original n'est jamais modifié.
+- Toutes les corrections, automatiques ou non, figurent dans un journal.
+- Le même fichier avec les mêmes choix produit toujours les mêmes données nettoyées.
+
+### F5. Analyse
+
+- Statistiques descriptives, répartitions, comparaisons entre segments, corrélations et anomalies.
+- Tendances dans le temps si une colonne de date existe.
+- Une analyse impossible ou peu fiable (trop peu de lignes, par exemple) est écartée, avec la raison.
+- Une corrélation n'est jamais présentée comme une cause.
+
+### F6. Tableau de bord
+
+- Indicateurs clés en tête, puis graphiques choisis selon le type de données et l'objectif.
+- Filtres par période et par catégorie, appliqués à tout le tableau de bord.
+- Graphiques liés : cliquer sur une barre ou glisser sur une courbe filtre tous les autres éléments, avec retour en arrière.
+- Chaque graphique a un titre explicite et une version en tableau.
+- Lisible sur mobile et utilisable au clavier.
+
+### F7. Décisions
+
+Chaque recommandation contient :
+
+- **le constat** ;
+- **la preuve** : des chiffres reliés au calcul d'origine ;
+- **l'action suggérée** ;
+- **le niveau de confiance** : faible, moyen ou élevé, selon des règles calculées (volume, qualité des données, force du signal), jamais selon l'avis de l'IA.
+
+Si les données ne permettent pas de conclure, Tamis le dit au lieu de forcer une recommandation.
+
+### F8. Export
+
+- Données nettoyées en CSV et Parquet.
+- Rapport PDF : objectif, qualité, corrections, graphiques et décisions.
+- Journal des modifications en JSON.
+
+### F9. API
+
+- Toutes les étapes sont accessibles par API ; l'interface web utilise cette même API.
+- Traitement asynchrone : le client envoie un fichier, reçoit un numéro de tâche, suit son état, puis récupère le résultat.
+- Le mode validation est aussi disponible : la tâche se met en attente jusqu'à réception des choix.
+- Résultat au format JSON documenté, fichiers téléchargeables à part.
+- Documentation interactive avec exemples.
+
+### F10. Gestion des accès
+
+- Le propriétaire se connecte à l'interface pour créer, nommer et révoquer des clés API.
+- Une clé n'est affichée qu'une fois, puis stockée sous forme hachée.
+- Quota par clé, 20 analyses par jour par défaut.
+- Une clé ne donne accès qu'à ses propres tâches et fichiers.
+- La révocation prend effet immédiatement.
+
+### F11. Démo publique
+
+- Un exemple complet sur des données fictives, sans compte et sans envoi de fichier.
+- Les résultats sont calculés à l'avance et servis avec l'interface : la démo reste disponible même si le moteur en ligne est arrêté.
+- Les données sont clairement présentées comme fictives.
+
+## 6. Place de l'IA
+
+| L'IA fait | L'IA ne fait pas |
+|---|---|
+| Comprendre l'objectif de l'utilisateur | Calculer ou estimer un chiffre |
+| Suggérer des analyses parmi celles du moteur | Modifier les données |
+| Rédiger explications et recommandations | Fixer le niveau de confiance |
+
+- **En ligne** : API d'IA externe gratuite. **En local** : Ollama.
+- L'API externe reçoit l'objectif, la structure du fichier et des statistiques masquées, **jamais de lignes de données**. Les libellés de catégories sont remplacés par des codes (« Catégorie A »), puis rétablis à l'affichage.
+- L'utilisateur est prévenu que son objectif et les noms de colonnes sont transmis, et peut désactiver l'IA.
+- Tout nombre rédigé par l'IA est comparé aux résultats du moteur. S'il n'y figure pas, le texte est rejeté.
+- Si l'IA est indisponible ou son quota épuisé, l'analyse se termine avec des textes standards.
+
+## 7. Versions
+
+| Version | Contenu |
+|---|---|
+| **V1** | F1 à F11, fichiers CSV et Excel |
+| **V2** | Connexion à PostgreSQL en lecture seule, pipelines enregistrés et réutilisables |
+| **V3** | Prédictions, toujours affichées avec leur marge d'erreur et comparées à une méthode simple |
+| **V4** | Analyses planifiées, alertes par email ou Telegram |
+
+**Hors périmètre** : MongoDB et autres bases, inscription publique, paiement, travail collaboratif, données en temps réel, images, sons et textes longs, application mobile.
+
+## 8. Exigences générales
+
+### Sécurité et données personnelles
+
+- Droits vérifiés côté serveur, RLS activée sur PostgreSQL, HTTPS et CORS configurés.
+- Secrets uniquement dans les variables d'environnement.
+- Connexion du propriétaire : mot de passe haché, session qui expire, nombre de tentatives limité, message d'erreur générique.
+- Type réel et taille des fichiers vérifiés, y compris la taille une fois décompressés.
+- Exports CSV protégés contre l'injection de formules dans les tableurs.
+- Fichiers en ligne supprimés après 7 jours, ou à tout moment sur demande de leur propriétaire.
+- Aucune donnée de fichier dans les journaux techniques.
+
+### Fiabilité
+
+- États de chargement, vides et d'erreur prévus sur chaque écran.
+- Une étape qui échoue indique laquelle et pourquoi, sans détail technique.
+- Un double envoi ne crée pas deux tâches.
+- Sauvegarde automatique de la base et test de restauration.
+
+### Performance
+
+- Fichier de 10 Mo traité en ligne en moins de 2 minutes, hors validation et démarrage du serveur. Cet objectif sera confirmé par des tests sur l'hébergement réel.
+- Une seule analyse à la fois en ligne ; les suivantes attendent.
+
+### Légal et accessibilité
+
+- Mentions légales, politique de confidentialité et conditions d'utilisation publiées avec la V1.
+- Pas de cookie de suivi, donc pas de bandeau. À revoir si un outil de mesure en ajoute.
+- Contrastes suffisants, navigation au clavier, textes alternatifs.
+- Interface en français.
+
+Les règles de `CLAUDE.md` sur les paiements, les remboursements, les avis clients et le référencement local ne s'appliquent pas à ce projet.
+
+## 9. Critères de réussite de la V1
+
+- [ ] Au moins 5 jeux de données de domaines différents traités de bout en bout.
+- [ ] Sur un jeu de test contenant des erreurs connues, au moins 90 % sont détectées.
+- [ ] 100 % des chiffres affichés proviennent du moteur de calcul.
+- [ ] Deux exécutions identiques donnent les mêmes données nettoyées et les mêmes chiffres.
+- [ ] Un projet externe obtient un résultat en suivant uniquement la documentation de l'API.
+- [ ] Une clé ne peut pas accéder aux données d'une autre, ce qui est prouvé par un test.
+- [ ] La démo fonctionne avec le moteur en ligne arrêté.
+- [ ] Coût mensuel : 0 FCFA.
+
+## 10. Risques
+
+| Risque | Réponse prévue |
+|---|---|
+| Crédit Railway épuisé, moteur arrêté | Démo indépendante du moteur, mise en veille, quotas, image Docker transférable ailleurs |
+| 0,5 Go de RAM insuffisant en ligne | Fichiers de 10 Mo maximum, une tâche à la fois, tests de charge précoces |
+| Peu de RAM libre sur le PC pour Ollama | Petits modèles, IA désactivable |
+| Offre d'IA gratuite modifiée ou supprimée | Fournisseur interchangeable, fonctionnement sans IA |
+| Recommandation trompeuse | Preuve et confiance affichées, droit de ne pas conclure |
+| V1 trop large | Construction du moteur d'abord, puis de l'API, puis de l'interface |
+
+## 11. Parcours type
+
+1. Le propriétaire importe `ventes.csv` et demande : « Quels produits dois-je arrêter ? »
+2. Tamis affiche un score de qualité et les problèmes trouvés.
+3. Le propriétaire accepte certaines corrections et en refuse d'autres.
+4. Tamis analyse les données et affiche le tableau de bord.
+5. Il consulte les recommandations et les chiffres qui les appuient.
+6. Il télécharge le rapport et les données propres.
+
+## 12. Choix validés le 24 décembre 2026
+
+1. **Accès des amis** : par API uniquement en V1, sans compte sur l'interface web.
+2. **Quota** : 20 analyses par jour et par clé.
+3. **Conservation** : fichiers en ligne supprimés après 7 jours.

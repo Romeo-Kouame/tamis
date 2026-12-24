@@ -1,0 +1,197 @@
+# Tamis : plan d'implémentation
+
+| | |
+|---|---|
+| **Version** | 1.0, validée |
+| **Date** | 24 décembre 2026 |
+| **Documents de référence** | [PRD](01-PRD.md), [TRD](02-TRD.md), [App Flow](03-APP-FLOW.md), [UX/UI](04-UX-UI.md), [Schéma backend](05-SCHEMA-BACKEND.md) |
+
+Ce plan couvre la V1. Les étapes se font dans l'ordre : chacune s'appuie sur la précédente.
+
+---
+
+## 1. Logique de l'ordre
+
+1. **Les risques d'abord.** On vérifie que Railway, Neon, Vercel et Groq fonctionnent ensemble avant de construire dessus.
+2. **Le moteur ensuite.** Il est utile seul, sur le PC, sans site ni API.
+3. **La démo avant la partie privée.** Elle n'a besoin d'aucun serveur : le projet devient montrable aux recruteurs à l'étape 5.
+4. **L'ouverture aux amis en dernier**, une fois la sécurité et les sauvegardes vérifiées.
+
+| Étape | Résultat visible |
+|---|---|
+| 0. Fondations | Projet versionné, tests automatiques |
+| 1. Prototype en ligne | Hébergement et limites confirmés |
+| 2. Import et diagnostic | Score de qualité d'un fichier |
+| 3. Nettoyage | Fichier propre et journal |
+| 4. Analyse et décisions | **Tamis utilisable sur le PC** |
+| 5. Site public et démo | **Projet montrable aux recruteurs** |
+| 6. API | Analyses par clé |
+| 7. IA | Explications rédigées |
+| 8. Interface privée | Parcours complet dans le navigateur |
+| 9. Ouverture | **V1 terminée, accès aux amis** |
+
+## 2. Règles de travail
+
+- Une étape est terminée quand **tous ses critères de fin** sont vérifiés.
+- Chaque règle du moteur a son test, écrit en même temps que le code.
+- Une branche par sujet, fusionnée seulement si les tests passent.
+- Un changement de décision est d'abord reporté dans le document concerné.
+- Aucun secret dans le code ni dans l'historique Git.
+- À la fin de chaque étape, le propriétaire essaie le résultat avant la suite.
+
+## 3. Étapes
+
+### Étape 0. Fondations
+
+- [ ] Initialiser Git, avec `.gitignore` excluant `.env`, données et fichiers générés
+- [ ] Créer `engine/`, `api/`, `web/`, `datasets/` et `.env.example`
+- [ ] Installer les outils : uv, pytest, Ruff, mypy ; Nuxt, ESLint
+- [ ] Préparer PostgreSQL local avec Docker
+- [ ] Configurer les tests automatiques sur GitHub, Dependabot et la détection de secrets
+
+**Terminé quand** : une commande lance les tests sur le PC, et les mêmes passent sur GitHub.
+
+### Étape 1. Prototype en ligne
+
+Code minimal, destiné à répondre à des questions.
+
+- [ ] Déployer une mini-API sur Railway, dans Docker limité à 0,5 Go
+- [ ] Traiter un CSV et un Excel de 10 Mo : mesurer mémoire, durée et crédit consommé
+- [ ] Exécuter `schema.sql` sur Neon et créer les deux rôles
+- [ ] Écrire, lire et effacer un fichier dans le bucket
+- [ ] Déployer un écran Nuxt sur Vercel : cookie, relais vers l'API, envoi direct de 10 Mo
+- [ ] Observer la mise en veille et le temps de réveil
+- [ ] Lire les quotas du compte Groq et tester une réponse au format JSON strict
+
+**Terminé quand** : chaque hypothèse du TRD est confirmée ou le TRD est corrigé.
+
+**Point de décision** : si la mémoire ou le crédit ne suffit pas, réduire la taille maximale ou changer d'hébergeur **avant** l'étape 2.
+
+### Étape 2. Moteur : import et diagnostic
+
+- [ ] Créer 5 jeux de données fictifs de domaines différents, avec erreurs connues et liste des réponses attendues
+- [ ] Lire CSV et Excel : encodage, séparateur, feuilles, limites de taille
+- [ ] Détecter les types sans perdre d'information (`01000` reste `01000`)
+- [ ] Détecter manques, doublons, valeurs aberrantes, variantes et colonnes sensibles
+- [ ] Calculer le score de qualité
+
+**Terminé quand** : au moins 90 % des erreurs injectées sont détectées, et les fichiers vides, abîmés ou piégés sont refusés proprement.
+
+### Étape 3. Moteur : nettoyage
+
+- [ ] Proposer les corrections avec raison, risque et exemple avant/après
+- [ ] Appliquer les choix reçus, en mode validation et automatique
+- [ ] Produire les données propres et le journal
+
+**Terminé quand** : aucune correction à risque ne s'applique sans accord, l'original est intact, et deux exécutions donnent le même résultat.
+
+### Étape 4. Moteur : analyse et décisions
+
+- [ ] Statistiques, segments, corrélations, tendances, anomalies
+- [ ] Niveau de confiance selon les règles du TRD
+- [ ] Recommandations avec textes standards, sans IA
+- [ ] Cube du tableau de bord, vérifié contre DuckDB
+- [ ] Exports CSV, Parquet, JSON et rapport PDF
+- [ ] Commande locale : `tamis analyser fichier.csv --objectif "…"`
+
+**Terminé quand** : les 5 jeux passent de bout en bout, chaque chiffre renvoie à un calcul, et un jeu de données aléatoires ne produit aucune décision de confiance élevée.
+
+### Étape 5. Site public et démo
+
+- [ ] Couleurs, police, thèmes clair et sombre, composants de base
+- [ ] Animation du tamis et transitions, avec mouvement réduit
+- [ ] Écrans d'analyse : corrections, décisions, tableau de bord interactif, qualité, exports
+- [ ] Démo alimentée par de vrais résultats du moteur, calculés à l'avance
+- [ ] Accueil, page 404, mentions légales, confidentialité
+- [ ] Titres et descriptions uniques, plan du site, `robots.txt`, favicon, image de partage
+- [ ] README présentant le projet, avec captures
+
+**Terminé quand** : la démo est en ligne et fonctionne sans l'API, au clavier, sur un vrai téléphone et dans les deux thèmes.
+
+### Étape 6. API
+
+- [ ] Migrations Alembic à partir de `schema.sql`, rôles et RLS
+- [ ] Clés, sessions, limites de connexion, compte créé en ligne de commande
+- [ ] Création de tâche : vérification du fichier, quota, double envoi
+- [ ] Répartiteur, processus séparé, délai maximal, reprise après arrêt
+- [ ] Validation, résultats, filtres, téléchargements, suppression
+- [ ] Stockage local et bucket
+- [ ] Erreurs uniformes et documentation interactive
+
+**Terminé quand** : un script Python externe obtient un résultat avec une clé, en suivant seulement la documentation, et les tests d'isolation, de quota et de demandes simultanées passent.
+
+### Étape 7. IA
+
+- [ ] Interface commune pour Groq et Ollama
+- [ ] Masquage des catégories et exclusion des colonnes sensibles
+- [ ] Appel « planifier », puis appel « rédiger » avec références
+- [ ] Rejet des nombres inventés, délai maximal, compteur quotidien, repli sur les textes standards
+- [ ] Comparer `qwen2.5:3b` et `phi4-mini` en français
+
+**Terminé quand** : les chiffres sont identiques avec et sans IA, une panne de l'IA ne bloque rien, et un test prouve qu'aucune ligne de données ne sort.
+
+### Étape 8. Interface privée
+
+- [ ] Connexion et relais Nuxt
+- [ ] Liste, nouvelle analyse, suivi en direct, vérification du fichier
+- [ ] Relier à l'API les écrans d'analyse construits pour la démo
+- [ ] Gestion des clés
+- [ ] États de chargement, vides et d'erreur ; réveil du serveur
+
+**Terminé quand** : le parcours type du PRD fonctionne en entier, y compris après une coupure réseau, un double clic et une session expirée.
+
+### Étape 9. Ouverture
+
+- [ ] Purge quotidienne et surveillance de `/health`
+- [ ] Sauvegarde chiffrée quotidienne et **restauration réellement testée**
+- [ ] Revue de sécurité : droits, fichiers piégés, secrets, en-têtes, CORS, dépendances
+- [ ] Essai avec plusieurs utilisateurs en même temps
+- [ ] Vitesse des pages et contrôle d'accessibilité
+- [ ] Conditions d'utilisation, guide de l'API avec exemples `curl` et Python
+- [ ] Première clé donnée à un ami, puis corrections selon son retour
+
+**Terminé quand** : les 8 critères de réussite du PRD sont vérifiés.
+
+## 4. Ce que le propriétaire doit préparer
+
+| Quand | Quoi |
+|---|---|
+| Étape 0 | Un dépôt GitHub. Public de préférence : visible des recruteurs. |
+| Étape 1 | Des comptes gratuits Railway, Neon, Vercel et Groq, **sans carte bancaire** |
+| Étape 5 | Les informations des mentions légales : nom et moyen de contact |
+| Étape 9 | Un ami prêt à essayer l'API |
+
+Les clés et mots de passe sont saisis par le propriétaire dans `.env` ou dans les réglages des services, jamais dans une conversation.
+
+## 5. Règles du projet : où elles sont traitées
+
+| Section de `CLAUDE.md` | Étape |
+|---|---|
+| Sécurité | 0, 6 et 9 |
+| Légal et conformité | 5 et 9 |
+| Robustesse et erreurs | 6 et 8 |
+| Performance et coûts | 1, 6 et 9 |
+| Surveillance et sauvegardes | 9 |
+| SEO et accessibilité | 5 et 9 |
+
+**Non applicables à ce projet** : paiement, remboursement, avis clients, fiche d'entreprise locale, inscription publique et emails, donc confirmation d'inscription et désinscription. Les emails arrivent en V4 avec les alertes.
+
+**Écart volontaire** : pas d'outil de mesure d'audience en V1, pour éviter les cookies de suivi. À réexaminer après l'ouverture.
+
+## 6. Si le temps manque
+
+À réduire dans cet ordre, sans toucher à la fiabilité des chiffres ni à la sécurité :
+
+1. Export PDF : le remplacer d'abord par l'impression de la page
+2. Animations secondaires, en gardant celle de l'accueil
+3. Classeurs Excel à plusieurs feuilles : lire seulement la première
+
+## 7. Après la V1
+
+| Version | Premier travail |
+|---|---|
+| **V2** | Connexion PostgreSQL en lecture seule, puis pipelines réutilisables |
+| **V3** | Prédictions comparées à une méthode simple |
+| **V4** | Analyses planifiées, puis alertes |
+
+Chaque version commence par la mise à jour des six documents.

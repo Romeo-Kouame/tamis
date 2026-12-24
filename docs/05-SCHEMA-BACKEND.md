@@ -1,0 +1,189 @@
+# Tamis : schéma backend
+
+| | |
+|---|---|
+| **Version** | 1.0, validée |
+| **Date** | 24 décembre 2026 |
+| **Documents de référence** | [TRD 1.2](02-TRD.md), [App Flow 1.1](03-APP-FLOW.md) |
+| **SQL complet** | [schema.sql](schema.sql) |
+| **Document suivant** | Plan d'implémentation |
+
+Ce document explique l'organisation des données et les règles d'accès. En cas d'écart sur un type ou une contrainte, **le fichier SQL fait foi**.
+
+---
+
+## 1. Ce qui est stocké, et où
+
+**Règle principale : aucune valeur issue des fichiers n'est copiée dans PostgreSQL.** Les données restent dans le bucket, ce qui permet de les effacer vraiment au bout de 7 jours. Copiées en base, elles survivraient dans les sauvegardes.
+
+| Lieu | Contenu |
+|---|---|
+| **PostgreSQL** | Clients, sessions, état des tâches, réponses aux validations, compteurs |
+| **Bucket** (dossier local sur le PC) | Fichier d'origine, données nettoyées, exemples avant/après, résultats, exports |
+
+PostgreSQL contient tout de même le nom du fichier, l'objectif et les noms de colonnes cités dans les réponses. L'interface conseille de ne pas y écrire d'information personnelle.
+
+## 2. Vue d'ensemble
+
+```mermaid
+erDiagram
+  clients  ||--o{ jobs : "lance"
+  clients  ||--o{ sessions : "ouvre"
+  clients  ||--o{ usage_daily : "consomme"
+  clients  ||--o{ file_tokens : "obtient"
+  jobs     ||--o{ job_reviews : "reçoit"
+  jobs     ||--o{ file_tokens : "concerne"
+```
+
+`login_failures` et `llm_usage_daily` sont indépendantes.
+
+## 3. Tables
+
+| Table | Une ligne représente | Points importants |
+|---|---|---|
+| `clients` | Le propriétaire **ou** une clé API | Un seul propriétaire possible. Une clé a un nom, un quota et une date de révocation. |
+| `sessions` | Une connexion à l'interface | Expire après 12 heures. La supprimer déconnecte. |
+| `login_failures` | Un échec de connexion | Adresse IP hachée avec une clé secrète, effacée après 24 heures |
+| `jobs` | Une analyse | État, étape, options, empreinte du fichier, scores, dates |
+| `job_reviews` | Une réponse de validation | Une seule par type : feuille, types, corrections |
+| `file_tokens` | Un droit d'envoi ou de téléchargement | Valable 5 minutes, supprimé dès son utilisation |
+| `usage_daily` | Les analyses d'un client pour un jour | Sert au quota. Supprimer une analyse ne rend pas de crédit. |
+| `llm_usage_daily` | Les appels d'IA d'un jour | Sert à s'arrêter avant le quota de Groq |
+
+**Une seule table `clients`** : une tâche appartient toujours à un client, que ce soit le propriétaire ou une clé. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.
+
+### Contenu de `job_reviews.answer`
+
+| Type | Exemple |
+|---|---|
+| `sheet` | `{"sheet": "Ventes 2025"}` |
+| `types` | `{"columns": {"date": "date"}, "sensitive": ["telephone"]}` |
+| `corrections` | `{"c1": {"accept": true}, "c2": {"accept": true, "method": "median"}}` |
+
+L'API vérifie chaque réponse avec un modèle strict : colonnes et corrections inconnues refusées.
+
+## 4. Fichiers d'une tâche
+
+Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origine n'est jamais utilisé comme chemin.
+
+| Fichier | Contenu |
+|---|---|
+| `source` | Fichier d'origine, jamais modifié |
+| `raw.parquet`, `clean.parquet` | Données importées, puis nettoyées |
+| `preview.json`, `corrections.json` | Aperçu, diagnostic et corrections proposées avec exemples |
+| `result.json`, `cube.json` | Analyses et décisions, puis cube du tableau de bord |
+| `clean.csv`, `report.pdf`, `journal.json` | Exports |
+
+## 5. Vie d'une tâche
+
+| De | Vers | Déclencheur |
+|---|---|---|
+| (création) | `queued` | Fichier accepté |
+| `queued` | `running` | Le répartiteur prend la plus ancienne |
+| `running` | `awaiting_review` | Une réponse est nécessaire ; `waiting_for` dit laquelle |
+| `awaiting_review` | `queued` | Réponse reçue ; reprise à l'étape enregistrée |
+| `running` | `completed` ou `failed` | Fin normale, ou erreur avec son code |
+| `running` | `queued` | Serveur redémarré pendant le premier essai |
+| Tout état | `expired` | Fichiers effacés après 7 jours |
+
+- **Essais** : `attempts` augmente à chaque prise en charge et revient à 0 à chaque pause de validation. Une même partie du traitement est donc essayée 2 fois au maximum.
+- **Changement d'état** : toujours conditionné à l'état attendu (`WHERE status = …`). Si aucune ligne ne change, l'API répond `409`.
+- **Pas d'interrogation en boucle** : le répartiteur est réveillé par l'API et au démarrage. Sinon, il empêcherait la mise en veille de Railway.
+
+### Création, dans une seule transaction
+
+1. Vérifier l'`Idempotency-Key`. Même demande : renvoyer la tâche existante. Demande différente (`request_hash`) : refuser avec `409`.
+2. Augmenter le compteur du jour, seulement s'il est sous le quota. Sinon : `429`.
+3. Créer la tâche.
+
+Si une étape échoue, tout est annulé, y compris le compteur. Le fichier déjà reçu est alors effacé.
+
+## 6. Authentification
+
+### Propriétaire
+
+1. Le compte est créé en ligne de commande. Le mot de passe est haché avec Argon2id.
+2. À la connexion, l'API compte les échecs de l'adresse IP. Au-delà de 5 en 15 minutes : `429`.
+3. Email inconnu ou mot de passe faux : même message et même durée, grâce à un hachage fictif.
+4. En cas de succès, l'API crée un jeton aléatoire de 256 bits. Le navigateur le garde en cookie ; la base n'en garde que l'empreinte.
+
+L'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le relais transmet donc l'adresse du visiteur avec un secret partagé (`RELAY_SECRET`). Sans ce secret, l'adresse transmise est ignorée.
+
+### Clés API
+
+- Format : `tamis_` suivi de 43 caractères aléatoires. Affichée une seule fois.
+- La base garde le début de la clé, pour la reconnaître, et son empreinte SHA-256. Un hachage lent est inutile : la clé est aléatoire, pas choisie par un humain.
+- Une clé révoquée est refusée dès la requête suivante. Ses analyses restent soumises à l'expiration normale.
+
+## 7. Règles d'accès
+
+### Trois rôles PostgreSQL
+
+| Rôle | Usage | Limites |
+|---|---|---|
+| **Migration** | Créer et modifier les tables | Jamais utilisé par l'application |
+| `tamis_api` | Requêtes faites au nom d'un client | Soumis à la RLS ; ne peut lire aucune empreinte ni mot de passe |
+| `tamis_system` | Authentification, file de tâches, purge | Voit toutes les lignes, mais ne peut pas modifier les clés |
+
+Au début de chaque transaction, l'API indique le client avec `set_config('app.client_id', …, true)`. **Si elle l'oublie, aucune ligne n'est visible** : l'erreur bloque l'accès au lieu de l'ouvrir.
+
+### Qui peut faire quoi
+
+| Donnée | Propriétaire | Clé API |
+|---|---|---|
+| Ses propres analyses | Voir, créer, répondre, supprimer | Voir, créer, répondre, supprimer |
+| Analyses des autres | **Rien** | **Rien** |
+| Clés | Voir, créer, renommer, changer le quota, révoquer | Voir la sienne |
+| Consommation | Voir celle de tous | Voir la sienne |
+
+**Limite à connaître** : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.
+
+La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une prise de contrôle complète du serveur, qui détient les accès des deux rôles.
+
+## 8. Conservation
+
+| Donnée | Durée en ligne |
+|---|---|
+| Fichiers et résultats dans le bucket | 7 jours |
+| Réponses aux validations | 7 jours, effacées avec les fichiers |
+| Fiche de l'analyse (nom, objectif, état, scores) | 90 jours |
+| Compteurs d'utilisation | 90 jours |
+| Sessions et jetons expirés, échecs de connexion | 24 heures au plus après expiration |
+| Sauvegardes chiffrées de la base | 14 jours |
+
+- **Purge quotidienne** : effacer les fichiers, puis passer la tâche en `expired`. Si l'effacement échoue, la tâche reste à purger le lendemain.
+- **Fichiers orphelins** : la purge efface aussi les dossiers sans tâche correspondante.
+- **Suppression demandée** : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.
+- **En local** : `expires_at` est vide, donc rien n'expire.
+
+## 9. Index
+
+| Index | Requête servie |
+|---|---|
+| `jobs_by_client` | Liste paginée, plus récentes en premier |
+| `jobs_queue` | Prochaine tâche à traiter |
+| `jobs_to_purge` | Tâches dont les fichiers sont à effacer |
+| `login_failures_recent` | Échecs récents d'une adresse |
+| Index des dates d'expiration | Nettoyage des sessions et jetons |
+
+La liste utilise une pagination par curseur (date et identifiant), stable même si une analyse s'ajoute entre deux pages.
+
+## 10. Ce qui n'a pas de table
+
+| Élément | Raison |
+|---|---|
+| Limite de 60 requêtes par minute | Gardée en mémoire : un seul serveur, et une écriture par requête serait inutile |
+| Corrections, analyses, graphiques | Contiennent des valeurs du fichier : ils restent dans le bucket |
+| Journal technique | Géré par Railway |
+| Connexions PostgreSQL, pipelines, alertes | Prévus en V2 et V4 ; ajoutés par migration le moment venu |
+
+## 11. Vérifications effectuées
+
+Le fichier SQL a été exécuté dans PostgreSQL 19 (PGlite), avec 34 contrôles réussis : isolation entre clients, absence d'identité, secrets illisibles, quota arrêté à la 21e demande, double envoi, jeton à usage unique, reprise après validation et purge.
+
+**Reste à vérifier sur Neon** : la version de PostgreSQL proposée, la création des deux rôles et plusieurs tâches demandées exactement en même temps. Ces contrôles deviendront des tests automatiques du projet.
+
+## 12. Choix validés le 24 décembre 2026
+
+1. La fiche d'une analyse reste visible **90 jours**, sans ses fichiers.
+2. Supprimer une analyse **ne rend pas de crédit** sur le quota du jour.
