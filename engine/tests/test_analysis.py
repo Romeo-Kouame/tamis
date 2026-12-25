@@ -2,8 +2,11 @@
 
 import datetime as dt
 import json
+import os
 import random
 import re
+import subprocess
+import sys
 from math import isclose
 from pathlib import Path
 from typing import Any
@@ -358,6 +361,41 @@ def test_five_datasets_end_to_end(tmp_path: Path, name: str) -> None:
     # Aucune donnée personnelle dans ce qui servira aux textes et au tableau de bord
     shown = json.dumps([result["decisions"], result["dashboard"], cube], ensure_ascii=False)
     assert not re.search(r"@example\.org|\b0[157]( \d\d){4}", shown)
+
+
+TWICE = """
+import sys
+from pathlib import Path
+from tamis_engine.cleaning import Decision
+from tamis_engine.pipeline import complete, prepare
+source, folder = map(Path, sys.argv[1:])
+prepared = prepare(source, folder)
+complete(folder, prepared, {c.id: Decision(True) for c in prepared.corrections if not c.safe},
+         name=source.name)
+"""
+
+
+@pytest.mark.parametrize("name", FILES)
+def test_two_runs_give_the_same_files(tmp_path: Path, name: str) -> None:
+    """Deux programmes séparés : l'ordre interne de Python change de l'un à l'autre."""
+    runs = []
+    for seed in ("1", "2"):
+        folder = tmp_path / seed
+        folder.mkdir()
+        subprocess.run(  # noqa: S603
+            [sys.executable, "-c", TWICE, str(DATASETS / name), str(folder)],
+            env=os.environ | {"PYTHONHASHSEED": seed},
+            check=True,
+        )
+        files = {f.name: f.read_bytes() for f in folder.iterdir() if f.is_file()}
+        # Le PDF porte sa date de création, à la seconde, et une empreinte qui en dépend.
+        files["report.pdf"] = re.sub(
+            rb"/CreationDate \(.*?\)|/ID \[.*?\]", b"", files["report.pdf"]
+        )
+        runs.append(files)
+    first, second = runs
+    assert {"clean.parquet", "clean.csv", "result.json", "cube.json"} <= first.keys()
+    assert [n for n in first if first[n] != second.get(n)] == []
 
 
 @pytest.mark.parametrize("accept", [True, False, None])

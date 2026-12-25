@@ -43,11 +43,11 @@ Ce plan couvre la V1. Les étapes se font dans l'ordre : chacune s'appuie sur la
 
 ### Étape 0. Fondations
 
-- [ ] Initialiser Git, avec `.gitignore` excluant `.env`, données et fichiers générés
-- [ ] Créer `engine/`, `api/`, `web/`, `datasets/` et `.env.example`
-- [ ] Installer les outils : uv, pytest, Ruff, mypy ; Nuxt, ESLint
-- [ ] Préparer PostgreSQL local avec Docker
-- [ ] Configurer les tests automatiques sur GitHub, Dependabot et la détection de secrets
+- [x] Initialiser Git, avec `.gitignore` excluant `.env`, données et fichiers générés
+- [x] Créer `engine/`, `api/`, `web/`, `datasets/` et `.env.example`
+- [x] Installer les outils : uv, pytest, Ruff, mypy ; Nuxt, ESLint
+- [x] Préparer PostgreSQL local avec Docker
+- [x] Configurer les tests automatiques sur GitHub, Dependabot et la détection de secrets
 
 **Terminé quand** : une commande lance les tests sur le PC, et les mêmes passent sur GitHub.
 
@@ -158,9 +158,9 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Purge quotidienne et surveillance de `/health`
 - [x] Sauvegarde chiffrée quotidienne et **restauration réellement testée**
 - [x] Revue de sécurité : droits, fichiers piégés, secrets, en-têtes, CORS, dépendances
-- [ ] Essai avec plusieurs utilisateurs en même temps
+- [x] Essai avec plusieurs utilisateurs en même temps : 7 envois au même instant, aucune donnée mélangée, dernière analyse finie en 37 s
 - [x] Vitesse des pages (à relancer dans GitHub, onglet Actions, « Vitesse ») et contrôle d'accessibilité
-- [ ] Conditions d'utilisation, guide de l'API avec exemples `curl` et Python
+- [x] Conditions d'utilisation, guide de l'API avec exemples `curl` et Python
 - [ ] Première clé donnée à un ami, puis corrections selon son retour
 
 **Terminé quand** : les 8 critères de réussite du PRD sont vérifiés.

@@ -57,6 +57,7 @@ def formulaire(fichier: Path, champs: dict[str, str]) -> tuple[bytes, str]:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # sinon Windows refuse certains caractères
     if not CLE or len(sys.argv) < 2:
         sys.exit(__doc__)
     fichier, objectif = Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else ""
