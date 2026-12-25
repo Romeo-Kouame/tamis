@@ -78,7 +78,7 @@ test('du fichier au résultat, avec validation', async () => {
   await p.getByRole('button', { name: 'Lancer l\'analyse' }).click()
   await p.waitForURL(/analyses\/[0-9a-f-]{36}$/, { timeout: 60_000 })
   await garder('suivi')
-  await lire('Tamis a-t-il bien compris vos colonnes ?')
+  await lire('Vérifiez la lecture des colonnes')
   await garder('types')
   await p.getByRole('button', { name: 'Continuer' }).click()
   await lire('Que faut-il corriger ?')

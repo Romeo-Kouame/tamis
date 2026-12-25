@@ -139,7 +139,7 @@ const titre = computed(() => {
   if (t.status === 'failed') return 'L\'analyse n\'a pas abouti'
   if (t.status === 'expired') return 'Cette analyse a expiré'
   if (t.waiting_for === 'sheet') return 'Quelle feuille analyser ?'
-  if (t.waiting_for === 'types') return 'Tamis a-t-il bien compris vos colonnes ?'
+  if (t.waiting_for === 'types') return 'Vérifiez la lecture des colonnes'
   if (t.waiting_for === 'corrections') return 'Que faut-il corriger ?'
   if (t.status === 'completed') return resultat.value?.objective || 'Ce que disent vos données'
   return t.objective || 'Analyse en cours'

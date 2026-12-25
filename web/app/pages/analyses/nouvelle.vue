@@ -93,7 +93,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
 <template>
   <div class="w page">
-    <h1>Que voulez-vous savoir ?</h1>
+    <h1>Que <span class="lie">voulez-vous</span> savoir ?</h1>
     <form @submit.prevent="lancer">
       <fieldset class="saisie" :disabled="actif">
         <legend class="cache">Votre analyse</legend>
@@ -124,6 +124,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
 <style scoped>
 .page { display: grid; gap: 36px; max-width: 820px; padding-block: clamp(32px, 5vw, 64px) 96px; }
+.lie { white-space: nowrap; }
 form { display: grid; gap: 32px; }
 fieldset { margin: 0; padding: 0; border: 0; }
 .saisie { display: grid; gap: 32px; transition: opacity .2s; }
