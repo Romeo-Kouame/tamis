@@ -5,11 +5,17 @@ const { appeler, patienter } = useApi()
 const { public: { analyseUrl } } = useRuntimeConfig()
 const id = String(useRoute().params.id)
 
+/* Venue de la liste, la page connaît déjà son titre : il se déplace au lieu de disparaître. */
+const ouverte = useState<{ id: string, titre: string } | null>('analyse-ouverte', () => null)
+const connu = ouverte.value?.id === id ? ouverte.value.titre : ''
+const relie = ref(!!connu)
+if (connu) setTimeout(() => relie.value = false, 900)
+
 const tache = ref<Tache>(), souci = ref(''), occupe = ref(false), dort = ref(false)
 const feuilles = ref<string[]>(), feuille = ref('')
 const apercu = shallowRef<Apercu>(), propositions = shallowRef<Propositions>()
 const resultat = shallowRef<Resultat>(), cube = shallowRef<Cube>()
-useSeoMeta({ title: () => tache.value ? tache.value.objective || tache.value.file.name : 'Analyse', robots: 'noindex' })
+useSeoMeta({ title: () => tache.value ? tache.value.objective || tache.value.file.name : connu || 'Analyse', robots: 'noindex' })
 
 let minuteur: ReturnType<typeof setTimeout> | undefined
 let parti = false
@@ -155,12 +161,13 @@ const titre = computed(() => {
     </div>
     <div v-else-if="!tache" class="chargement" role="status">
       <p>{{ dort ? 'Démarrage du serveur…' : 'Ouverture de l\'analyse…' }}</p>
-      <div class="squelette" style="height: 54px; width: min(560px, 90%)" /><div class="squelette" style="height: 320px" />
+      <h1 v-if="connu" :style="{ viewTransitionName: relie ? 'analyse' : undefined }">{{ connu }}</h1>
+      <div v-else class="squelette" style="height: 54px; width: min(560px, 90%)" /><div class="squelette" style="height: 320px" />
     </div>
     <template v-else>
       <nav aria-label="Fil d'Ariane"><NuxtLink to="/analyses">Analyses</NuxtLink><span aria-hidden="true">/</span><span class="muet">{{ tache.file.name }}</span></nav>
       <div ref="haut" class="haut" tabindex="-1">
-        <h1>{{ titre }}</h1>
+        <h1 :style="{ viewTransitionName: relie ? 'analyse' : undefined }">{{ titre }}</h1>
         <p class="muet">
           {{ tache.objective && tache.status !== 'completed' && titre !== tache.objective ? `${lier(`« ${tache.objective} »`)} ` : '' }}{{ poids(tache.file.bytes) }}{{ resultat ? `, ${nombre(resultat.rows)} lignes après nettoyage` : tache.rows ? `, ${nombre(tache.rows)} lignes` : '' }}.
           <template v-if="tache.expires_at && tache.status !== 'expired'">Résultats accessibles jusqu'au {{ dateLongue(tache.expires_at) }}.</template>

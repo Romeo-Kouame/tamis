@@ -41,6 +41,28 @@ export function regrouper(cube: Cube, mesure: string, par: string | null, sel: C
 export const valeurDe = (role: Role, g: Groupe | undefined): number | null =>
   !g ? null : role === 'sum' ? g.somme : g.remplies ? g.somme / g.remplies : null
 
+/** La période de même durée, juste avant. Null si le fichier ne remonte pas assez loin. */
+export function periodeAvant(p: [number, number] | null): [number, number] | null {
+  if (!p) return null
+  const duree = p[1] - p[0] + 1
+  return p[0] >= duree ? [p[0] - duree, p[0] - 1] : null
+}
+
+/** Une valeur par ligne (« a ») et par colonne (« b » : une catégorie ou « t »). Les filtres posés sur ces deux axes sont ignorés. */
+export function croiser(cube: Cube, mesure: Mesure, a: string, b: string, sel: Choix): Map<number, Map<number, number>> {
+  const sans = { valeurs: { ...sel.valeurs, [a]: [], ...(b === 't' ? {} : { [b]: [] }) }, periode: b === 't' ? null : sel.periode }
+  const lignes = new Map<number, Map<number, number>>()
+  for (const i of [...regrouper(cube, mesure.id, a, sans).keys()] as number[]) {
+    const g = regrouper(cube, mesure.id, b, { ...sans, valeurs: { ...sans.valeurs, [a]: [i] } })
+    const valeurs = [...g].flatMap(([j, x]): [number, number][] => {
+      const v = valeurDe(mesure.role, x)
+      return j === null || v === null ? [] : [[j, v]]
+    })
+    if (valeurs.length) lignes.set(i, new Map(valeurs))
+  }
+  return lignes
+}
+
 /** Graduations rondes qui couvrent les valeurs. */
 export function graduer(bas: number, haut: number, pas = 4): number[] {
   if (!(haut > bas)) haut = bas + 1

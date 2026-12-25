@@ -34,6 +34,10 @@ const selection = computed<Choix>({
     void router.replace({ query: { ...route.query, ...requete(s) } })
   },
 })
+const lien = computed<[string, string] | null>({
+  get: () => typeof q.value.l === 'string' && q.value.l.includes('.') ? q.value.l.split('.').slice(0, 2) as [string, string] : null,
+  set: l => void router.replace({ query: { ...route.query, l: l?.join('.') } }),
+})
 const requete = (s: Choix) => ({
   ...Object.fromEntries(cube.dimensions.map(d => [d.id, s.valeurs[d.id]?.join('.') || undefined])),
   p: s.periode?.join('.'),
@@ -46,13 +50,14 @@ async function prouver(d: Decision) {
   const i = dim ? dim.values.findIndex(v => v.label === d.filter.value) : -1
   const bornes = d.filter.period?.map(p => cube.periods.indexOf(p)) as [number, number] | undefined
   const entiere = !bornes || bornes.includes(-1) || (bornes[0] === 0 && bornes[1] === cube.periods.length - 1)
-  await router.push({ query: { ...route.query, vue: 'tableau', m: d.filter.measure, ...requete({ valeurs: dim && i >= 0 ? { [dim.id]: [i] } : {}, periode: entiere ? null : bornes }) } })
+  const paire = lienProuve(res, d)
+  await router.push({ query: { ...route.query, vue: 'tableau', m: d.filter.measure, l: paire?.join('.'), ...requete({ valeurs: dim && i >= 0 ? { [dim.id]: [i] } : {}, periode: entiere ? null : bornes }) } })
   await nextTick()
   // Le changement d'onglet dure un court instant : la preuve n'existe qu'ensuite.
   setTimeout(() => {
     contenu.value?.focus({ preventScroll: true })
-    const nuage = d.finding.startsWith('correlation') && document.getElementById('nuage')
-    if (nuage) nuage.scrollIntoView({ block: 'center' })
+    const grains = paire && document.getElementById('grains')
+    if (grains) grains.scrollIntoView({ block: 'start' })
     else contenu.value?.scrollIntoView({ block: 'start' })
   }, 160)
 }
@@ -74,15 +79,19 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">
         <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" @prouver="prouver" /></section>
-        <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:selection="selection" :cube="cube" :resultat="res" /></section>
+        <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
         <section v-else-if="onglet === 'qualite'" key="qualite" class="pile">
           <ScoreQualite :qualite="res.quality.after" :avant="res.quality.before" />
+          <template v-if="res.cleaning">
+            <CarteNettoyage :impact="res.cleaning" :colonnes="res.columns" />
+            <FluxNettoyage :flux="res.cleaning.flow" />
+          </template>
           <p v-if="refus" class="etroit">{{ refus > 1 ? `${refus} corrections ont été refusées` : 'Une correction a été refusée' }}. Une case laissée vide vaut mieux qu'une valeur inventée, qui fausserait les totaux.</p>
           <div v-if="tri.length" class="defile" tabindex="0" role="region" aria-label="Journal des corrections">
             <table>
               <thead><tr><th scope="col">Correction</th><th scope="col">Décision</th><th scope="col">Changements</th></tr></thead>
               <tbody>
-                <tr v-for="j in tri" :key="j.id"><td>{{ j.title }}</td><td><strong :class="j.status">{{ STATUTS[j.status] }}</strong></td><td class="num">{{ nombre(j.count) }}</td></tr>
+                <tr v-for="j in tri" :key="j.id"><td>{{ j.title }}<span class="raison petit muet">{{ j.reason }}</span></td><td><strong :class="j.status">{{ STATUTS[j.status] }}</strong></td><td class="num">{{ nombre(j.count) }}</td></tr>
               </tbody>
             </table>
           </div>
@@ -120,7 +129,9 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: 12px 16px 12px 0; text-align: left; border-bottom: 1px solid var(--trait); }
 th { color: var(--gris); font-weight: 400; }
 td:first-child { min-width: 200px; }
+td { vertical-align: top; }
 th:last-child, td:last-child { padding-right: 0; text-align: right; }
+.raison { display: block; max-width: 68ch; }
 .applied { color: var(--ok); }
 .not_answered { color: var(--att); }
 .refused { color: var(--gris); }

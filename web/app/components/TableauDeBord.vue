@@ -3,9 +3,11 @@
 const { cube, resultat: res } = defineProps<{ cube: Cube, resultat: Resultat }>()
 const mesureId = defineModel<string>('mesure', { required: true })
 const selection = defineModel<Choix>('selection', { required: true })
+const lien = defineModel<[string, string] | null>('lien', { default: null })
 
 const mesures = computed(() => [EFFECTIF, ...cube.measures])
 const mesure = computed(() => mesures.value.find(m => m.id === mesureId.value) ?? cube.measures[0] ?? EFFECTIF)
+const NBSP = '\u00a0'
 const VIDE: Choix = { valeurs: {}, periode: null }
 
 const nomMesure = (m: Mesure) => m.role === 'rate' ? lier(`Part « ${m.value ?? 'Oui'} »`) : m.label
@@ -16,10 +18,22 @@ const filtre = computed(() => !!selection.value.periode || Object.values(selecti
 const tout = computed(() => mesures.value.map(m => regrouper(cube, m.id, null, VIDE).get(null)))
 const totaux = computed(() => mesures.value.map(m => regrouper(cube, m.id, null, selection.value).get(null)))
 const lignes = computed(() => totaux.value[0]?.lignes ?? 0)
-const affiches = useGlisse(() => mesures.value.map((m, i) => valeurDe(m.role, totaux.value[i]) ?? 0))
+/* Une période choisie se compare à la précédente, de même durée, avec les mêmes autres filtres. */
+const avant = computed(() => {
+  const p = periodeAvant(selection.value.periode)
+  return p && mesures.value.map(m => valeurDe(m.role, regrouper(cube, m.id, null, { ...selection.value, periode: p }).get(null)))
+})
+const evolution = (m: Mesure, ici: number, passe: number) => {
+  const signe = (v: number, suite: string) => v ? `${v > 0 ? '+' : '−'}${nombre(Math.abs(v))}${suite}` : 'stable'
+  if (m.role === 'rate') return signe(Math.round((ici - passe) * 1000) / 10, `${NBSP}points`)
+  // Un pourcentage n'a de sens que depuis une valeur positive.
+  return passe > 0 ? signe(Math.round((ici / passe - 1) * 100), `${NBSP}%`) : signe(ici - passe, '')
+}
 const contexte = (m: Mesure, i: number) => {
   const total = valeurDe(m.role, tout.value[i]) ?? 0, ici = valeurDe(m.role, totaux.value[i])
   if (!filtre.value || ici === null) return { sum: 'Total', mean: 'Moyenne', rate: m.label }[m.role]
+  const passe = avant.value?.[i]
+  if (passe != null) return `${evolution(m, ici, passe)} sur la période d'avant`
   if (m.role !== 'sum') return `${ecrire(m, total)} sur l'ensemble`
   // La part n'a de sens que si les deux totaux sont positifs.
   return total > 0 && ici >= 0 ? `${nombre(Math.round(ici / total * 1000) / 10)}\u00a0% du total` : `sur ${ecrire(m, total)} au total`
@@ -41,7 +55,16 @@ const cartes = computed(() => cube.dimensions.map((d) => {
   return { d, m, barres, choix: selection.value.valeurs[d.id] ?? [] }
 }))
 const histogramme = computed(() => res.dashboard.charts.find((c): c is Histogramme => c.type === 'histogram' && (c as Histogramme).measure === mesure.value.id))
-const nuage = computed(() => res.dashboard.charts.find((c): c is Nuage => c.type === 'scatter'))
+/* Les grands graphiques du bas suivent deux images plus tard : le clic répond d'abord là où l'on regarde. */
+const suite = shallowRef({ mesure: mesure.value, selection: selection.value })
+watch([mesure, selection], ([m, s]) => requestAnimationFrame(() => requestAnimationFrame(() => {
+  if (m === mesure.value && s === selection.value) suite.value = { mesure: m, selection: s }
+})))
+const matrice = computed(() => (res.dashboard.matrix?.measures.length ?? 0) > 3 ? res.dashboard.matrix! : null)
+function ouvrirLien(l: [string, string]) {
+  lien.value = l
+  document.getElementById('grains')?.scrollIntoView({ block: 'start', behavior: calme() ? 'auto' : 'smooth' })
+}
 
 /* --- Sélection, avec retour en arrière --- */
 const passe = ref<Choix[]>([])
@@ -78,7 +101,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
     <div class="mesures" role="group" aria-label="Mesure affichée">
       <button v-for="(m, i) in mesures" :key="m.id" type="button" :aria-pressed="m.id === mesure.id" @click="mesureId = m.id">
         <span class="nom">{{ nomMesure(m) }}</span>
-        <strong class="num">{{ valeurDe(m.role, totaux[i]) === null ? 'vide' : ecrire(m, m.role === 'sum' ? Math.round(affiches[i]!) : affiches[i]!, false) }}</strong>
+        <strong class="num"><NombreAnime v-if="valeurDe(m.role, totaux[i]) !== null" :valeur="valeurDe(m.role, totaux[i])!" :ecrire="v => ecrire(m, m.role === 'sum' ? Math.round(v) : v, false)" /><template v-else>vide</template></strong>
         <span class="muet petit num">{{ contexte(m, i) }}{{ m.unit && m.role !== 'rate' && !filtre ? `, en ${m.unit.toUpperCase()}` : '' }}</span>
       </button>
     </div>
@@ -109,7 +132,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
     <template v-else>
       <CadreGraphique
         v-if="cube.period" :titre="`${nomMesure(mesure)} par ${parPeriode}`" :detail="detailMesure(mesure)" :entetes="[cube.time_label ?? 'Période', nomMesure(mesure)]"
-        :lignes="courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])"
+        :lignes="() => courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])"
       >
         <GrapheCourbe
           :valeurs="courbe" :periodes="cube.periods" :unite="cube.period" :role="mesure.role" :choix="selection.periode" :ecrire="v => ecrire(mesure, v)"
@@ -119,28 +142,25 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <div class="grille">
         <CadreGraphique
           v-for="c in cartes" :key="c.d.id" :titre="`${nomMesure(c.m)} par ${c.d.label.toLowerCase()}`" :detail="detailMesure(c.m)" :entetes="[c.d.label, nomMesure(c.m)]"
-          :lignes="[...c.barres].sort((a, b) => b.valeur - a.valeur).map(b => [b.nom, ecrire(c.m, b.valeur)])"
+          :lignes="() => [...c.barres].sort((a, b) => b.valeur - a.valeur).map(b => [b.nom, ecrire(c.m, b.valeur)])"
         >
           <GrapheBarres :barres="c.barres" :choix="c.choix" :ecrire="v => ecrire(c.m, v, false)" @basculer="i => basculer(c.d.id, i)" />
         </CadreGraphique>
       </div>
+      <GrapheCroise v-if="cube.dimensions.length > 1 || (cube.dimensions.length && cube.periods.length > 1 && cube.periods.length <= 24)" :cube="cube" :mesure="suite.mesure" :selection="suite.selection" :nom="nomMesure" :detail="detailMesure" :ecrire="ecrire" @choisir="choisir" />
+      <GrapheGrains v-if="res.dashboard.sample" id="grains" v-model:lien="lien" :cube="cube" :echantillon="res.dashboard.sample" :matrice="res.dashboard.matrix" :mesure="suite.mesure.id" :selection="suite.selection" />
     </template>
 
-    <template v-if="histogramme || nuage">
+    <template v-if="histogramme || matrice">
       <h2 class="sous-titre">Sur toutes les lignes, sans filtre</h2>
       <div class="grille large">
         <CadreGraphique
           v-if="histogramme" balise="h3" :titre="lier(`Répartition de « ${histogramme.label} »`)" detail="Nombre de lignes par tranche" :entetes="['Tranche', 'Lignes']"
-          :lignes="histogramme.bins.map(b => [`${nombre(b[0], histogramme!.unit)} à ${nombre(b[1], histogramme!.unit)}`, nombre(b[2])])"
+          :lignes="() => histogramme!.bins.map(b => [`${nombre(b[0], histogramme!.unit)} à ${nombre(b[1], histogramme!.unit)}`, nombre(b[2])])"
         >
           <GrapheHistogramme :key="histogramme.measure" :tranches="histogramme.bins" :unite="histogramme.unit" />
         </CadreGraphique>
-        <CadreGraphique
-          v-if="nuage" id="nuage" balise="h3" :titre="lier(`« ${nuage.y.label} » selon « ${nuage.x.label} »`)" :detail="nuage.sample ? `Échantillon de ${nombre(nuage.points.length)} lignes sur ${nombre(res.rows)}. Un lien n'est pas une cause.` : 'Un point par ligne. Un lien n\'est pas une cause.'"
-          :entetes="[nuage.x.label, nuage.y.label]" :lignes="nuage.points.map(p => [nombre(p[0], nuage!.x.unit), nombre(p[1], nuage!.y.unit)])"
-        >
-          <GrapheNuage :nuage="nuage" />
-        </CadreGraphique>
+        <MatriceLiens v-if="matrice" :matrice="matrice" @ouvrir="ouvrirLien" />
       </div>
     </template>
   </div>
@@ -148,6 +168,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
 
 <style scoped>
 .tdb { display: grid; gap: 20px; }
+.tdb > .cadre { margin-top: 28px; scroll-margin-top: 16px; }
 /* Une seule bande : la mesure choisie est pleine, les autres se lisent sur le fond. */
 .mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); overflow: hidden; border-radius: 18px; background: var(--brume); }
 .mesures button { display: grid; align-content: start; gap: 4px; padding: 18px 20px; border: 0; background: none; text-align: left; cursor: pointer; transition: background .25s, color .25s; }

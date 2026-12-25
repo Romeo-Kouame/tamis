@@ -92,6 +92,7 @@ def result_document(
     analysis: Analysis,
     conclusion: Conclusion,
     dashboard: dict[str, Any],
+    cleaning: dict[str, Any],
 ) -> dict[str, Any]:
     pending = sum(entry.status == "not_answered" for entry in cleaned.journal)
     return {
@@ -109,6 +110,7 @@ def result_document(
         ],
         "quality": {"before": cleaned.quality_before, "after": cleaned.quality_after},
         "corrections": {"pending": pending, "journal": cleaned.journal},
+        "cleaning": cleaning,
         "decisions": conclusion.decisions,
         "message": conclusion.message,
         "answer": conclusion.answer,

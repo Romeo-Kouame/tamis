@@ -71,7 +71,7 @@ Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origi
 | `source` | Fichier d'origine, jamais modifié |
 | `raw.parquet`, `import.json`, `clean.parquet` | Données importées et leur description, puis données nettoyées |
 | `preview.json`, `corrections.json` | Aperçu, diagnostic et corrections proposées avec exemples |
-| `result.json`, `cube.json` | Analyses et décisions, puis cube du tableau de bord |
+| `result.json`, `cube.json` | Analyses, décisions, bilan du nettoyage, matrice des liens et échantillon de 400 lignes au plus ; puis cube du tableau de bord |
 | `changes.parquet` | Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant |
 | `error.json` | Cause d'un échec, telle qu'affichée |
 | `clean.csv`, `export.parquet`, `report.pdf`, `journal.json` | Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes. |

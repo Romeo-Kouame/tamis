@@ -158,10 +158,12 @@ Un état associe toujours couleur, signe et mot.
 | Évolution dans le temps | Courbe |
 | Comparaison entre catégories | Barres horizontales triées |
 | Répartition d'une valeur | Histogramme |
-| Lien entre deux mesures | Nuage de points |
+| Lien entre deux mesures | Nuage de points : un grain par ligne réelle, 400 au plus |
+| Liens entre toutes les mesures | Matrice, à partir de 4 mesures |
 | Chiffre unique | Indicateur, sans graphique |
-| Deux catégories croisées | Carte de chaleur |
-| Étapes d'un traitement | Flux |
+| Deux catégories croisées | Carte de chaleur, ou surfaces si aucun total n'est négatif |
+| Étapes d'un traitement | Flux : largeur proportionnelle au nombre de lignes |
+| Emplacement des problèmes d'un fichier | Carte : colonnes du fichier, lignes regroupées par tranches |
 
 - Le titre dit ce qui est mesuré ; l'unité est dessous.
 - Les barres partent toujours de zéro. Jamais deux échelles verticales.
@@ -194,7 +196,7 @@ Un état associe toujours couleur, signe et mot.
 | **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant |
 | **Décisions** | Carte citron avec la preuve intégrée | Les autres décisions en dessous, plus discrètes |
 | **Tableau de bord** | Indicateurs, puis courbe | Graphiques liés et cliquables, filtres actifs toujours visibles |
-| **Qualité** | Score avant et après | Journal des corrections en tableau |
+| **Qualité** | Score avant et après | Carte du nettoyage traversée par la maille, trajet des lignes, journal en tableau |
 | **Exports** | Trois lignes de téléchargement | Contenu, format et taille de chaque fichier |
 | **Clés API** | Tableau | Clé nouvelle dans une fenêtre, bouton « Copier » |
 | **404** | Un grain resté sur le tamis | Lien de retour |
@@ -213,6 +215,10 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 | Changement d'écran | Fondu et légère montée ; le menu reste fixe, l'onglet actif glisse | 280 ms |
 | Arrivée des décisions | La carte principale d'abord, puis les autres ; les barres poussent depuis zéro | 500 à 600 ms |
 | Filtre du tableau de bord | La courbe se transforme, les nombres défilent, les barres se reclassent | 480 à 500 ms |
+| Changement de forme d'un graphique | Chaque case ou grain glisse de son ancienne place à la nouvelle | 620 à 760 ms |
+| Première apparition d'un graphique | La courbe se trace, les barres poussent, les grains se posent | 900 ms au plus, une fois |
+| Carte du nettoyage | La maille traverse les données et retire les problèmes | 1,9 s, ou au curseur |
+| Ouverture d'une analyse de la liste | Le nom du fichier se déplace jusqu'au titre de la page | 420 ms |
 | Correction acceptée ou refusée | La valeur retenue avance ou s'efface, la progression s'allonge | 300 ms |
 | Attente | Le tamis en réduction, avec le nom réel de l'étape en cours | Durée du traitement |
 | Boutons | Changement de couleur, léger enfoncement | 150 ms |
@@ -220,6 +226,7 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 **Règles** :
 - Une animation ne retarde jamais une action : un nouveau clic l'interrompt et repart de l'état affiché.
 - Une courbe se transforme depuis ses valeurs précédentes ; elle ne repart pas de zéro à chaque filtre.
+- Un graphique hors de l'écran se met à jour sans s'animer.
 - Pas de mouvement permanent, de défilement détourné ni de texte qui apparaît lettre par lettre.
 - Une scène liée à la lecture suit le défilement normal de la page, dans les deux sens. Elle ne le bloque ni ne l'accélère, et ne dessine rien quand elle est immobile.
 - L'attente suit la vraie progression. On n'ajoute jamais de délai pour montrer l'animation.

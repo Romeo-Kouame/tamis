@@ -15,6 +15,7 @@ from tamis_engine.database import connect
 from tamis_engine.decisions import Conclusion, decide
 from tamis_engine.diagnosis import Diagnosis, diagnose, load_tidy
 from tamis_engine.export import export_data, result_document, write_json
+from tamis_engine.impact import impact
 from tamis_engine.importer import Imported, OverflowRow, import_file
 from tamis_engine.report import write_report
 
@@ -134,6 +135,7 @@ def complete(
         conclusion = decide(analysis, cleaned.quality_after.score, objective)
         cube = build_cube(db, analysis, conclusion)
         charts = dashboard(db, analysis, cube)
+        changed = impact(db, folder, cleaned)
         if explain:
             conclusion = explain(analysis, conclusion)
         progress("export")
@@ -146,6 +148,7 @@ def complete(
         analysis=analysis,
         conclusion=conclusion,
         dashboard=charts,
+        cleaning=changed,
     )
     write_json(folder / "result.json", result)
     write_json(folder / "cube.json", cube)

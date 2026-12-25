@@ -54,7 +54,7 @@ En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et 
 | File de tâches | Table PostgreSQL | Pas de service en plus | Redis et Celery |
 | PDF | fpdf2, graphiques dessinés en vectoriel | Pas de dépendance système sous Windows ; léger en mémoire | WeasyPrint : bibliothèques natives |
 | Interface | Vue 3 avec Nuxt 4, TypeScript | Choix du propriétaire ; pages publiques générées à l'avance, bon pour la démo et le référencement | Vue seul : ni pages prégénérées ni relais serveur intégrés |
-| Graphiques | Apache ECharts, vue-echarts | Compatible Vue, transitions et sélection de période intégrées | Recharts : réservé à React |
+| Graphiques | SVG et moteur Canvas maison (`toile.ts`), `d3-hierarchy` pour les surfaces | Chaque forme garde son identité et glisse d'une disposition à l'autre | Apache ECharts : plus lourd et transitions moins libres |
 | Animations | CSS, transitions de Vue, View Transitions, animations du navigateur | Aucune bibliothèque à charger | Motion : 62 Ko pour deux glissements ; GSAP : double emploi |
 | Scènes 3D | Three.js, chargé après le texte et seulement si WebGL 2 existe | Seule voie réaliste ; 137 Ko compressés à part | TresJS : inutile pour deux scènes ; repli sur le tamis en Canvas |
 | Icônes | Lucide pour Vue | Chaque icône est importée seule | |
@@ -250,7 +250,13 @@ Pour que chaque clic réponde immédiatement, le moteur prépare un **cube** : d
 - **Contrôle** : un test compare des filtres tirés au hasard avec le même calcul fait par DuckDB.
 - **Démo** : elle embarque son cube, donc tous ses filtres fonctionnent sans serveur.
 
-Cela évite aussi de réveiller Railway et de consommer son crédit à chaque filtre.
+Le résultat contient aussi trois éléments que le cube ne permet pas de calculer :
+
+- **Matrice** : corrélation de chaque paire de mesures, avec le nombre de lignes utilisées. Une paire dont une mesure se déduit de l'autre est signalée, pas présentée comme une découverte.
+- **Échantillon** : 400 lignes au plus, tirées au hasard, réduites à 6 mesures et aux catégories et périodes du cube. Ni identifiant, ni texte libre, ni donnée personnelle détectée. C'est la seule partie du tableau de bord où figurent des lignes, avec leurs valeurs nettoyées.
+- **Nettoyage** : lignes reçues, retirées et gardées, puis problèmes par colonne et par tranche du fichier, avant et après.
+
+Le cube évite aussi de réveiller Railway et de consommer son crédit à chaque filtre.
 
 ## 7. API
 

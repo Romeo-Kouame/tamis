@@ -167,7 +167,7 @@ Quatre onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse
 |---|---|
 | **Décisions** | Recommandations triées par confiance : constat, preuve, action, niveau de confiance |
 | **Tableau de bord** | Indicateurs, graphiques et filtres |
-| **Qualité** | Score avant et après nettoyage, journal des corrections, corrections refusées |
+| **Qualité** | Score avant et après nettoyage, carte des problèmes, trajet des lignes, journal des corrections avec leurs raisons, corrections refusées |
 | **Exports** | Données propres, rapport PDF, journal |
 
 | Action ou situation | Résultat |
@@ -177,9 +177,17 @@ Quatre onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse
 | Glisser sur la courbe | Sélectionne une période. Deux listes « De » et « à » font la même chose au clavier. |
 | Changer de mesure (ventes, marge…) | Les graphiques se transforment et les barres se reclassent |
 | Survoler un point | Affiche la valeur exacte |
+| « Voir la preuve » d'un lien entre deux mesures | Ouvre le tableau de bord sur les lignes de ces deux mesures |
+| Cliquer sur une case du croisement | Filtre sur les deux valeurs de la case. Les flèches et Entrée font la même chose au clavier. |
+| « Chaleur » ou « Surfaces » | Les cases du croisement changent de taille et de place, sans changer de valeur |
+| Agrandir la courbe | Montre les périodes en détail et compare à la période précédente, si elle existe |
+| « Lien », « Par catégorie », « Répartition » | Les mêmes lignes se rangent autrement. Au-delà de 400 lignes, un échantillon tiré au hasard est affiché et annoncé. |
+| Cliquer sur une case de la matrice des liens | Ouvre les lignes des deux mesures. La matrice apparaît à partir de 4 mesures. |
+| Onglet Qualité : déplacer le curseur ou « Revoir le nettoyage » | La maille traverse la carte et montre les données avant puis après |
 | Cliquer sur l'étiquette d'un filtre actif | Retire ce filtre. « Tout effacer » les retire tous. |
 | « Annuler le dernier filtre » | Revient à la sélection précédente |
 | Recharger ou partager l'adresse | Les filtres sont conservés dans l'adresse de la page |
+| Filtre sur une période | Les indicateurs affichent l'évolution par rapport à la période d'avant, de même durée |
 | Tout filtre | Les indicateurs affichent aussi leur part du total. Un message rappelle que les décisions portent sur toutes les données. |
 | Filtre sans résultat | « Aucune donnée pour cette sélection » et bouton « Effacer les filtres » |
 | « Voir en tableau » | Remplace le graphique par ses valeurs |
