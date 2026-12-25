@@ -2,7 +2,8 @@
 
     uv run scripts/demo.py
 
-Écrit datasets/demo.csv, web/app/data/ (résultats lus par la page) et web/public/demo/ (fichiers).
+Écrit datasets/demo.csv, web/app/data/ (résultats lus par la page), web/public/demo/ (fichiers) et
+demo_cube.json dans l'API.
 """
 
 import csv
@@ -111,6 +112,8 @@ def main() -> None:
         result = complete(folder, prepared, answers, name="ventes-2025.csv", objective=OBJECTIVE)
         for file in ("preview", "corrections", "result", "cube"):
             shutil.copyfile(folder / f"{file}.json", DATA / f"{file}.json")
+        # L'API répond aux questions des visiteurs sur la même démo.
+        shutil.copyfile(folder / "cube.json", ROOT / "api" / "src" / "tamis_api" / "demo_cube.json")
         for internal, public in {
             "report.pdf": "rapport.pdf", "clean.csv": "donnees-propres.csv",
             "journal.json": "journal.json",

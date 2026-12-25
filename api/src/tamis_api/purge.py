@@ -22,6 +22,9 @@ OLD_ROWS = (
     "DELETE FROM usage_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
     "DELETE FROM llm_usage_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
     "DELETE FROM sessions WHERE expires_at < now()",
+    "DELETE FROM visitors WHERE day < (now() AT TIME ZONE 'UTC')::date",
+    "DELETE FROM shares WHERE expires_at < now()",
+    "DELETE FROM key_requests WHERE created_at < now() - interval '60 days'",
     "DELETE FROM file_tokens WHERE expires_at < now()",
     "DELETE FROM login_failures WHERE failed_at < now() - interval '1 day'",
 )

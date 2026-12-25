@@ -10,7 +10,7 @@ from alembic import command
 from alembic.config import Config
 from helpers import Tamis
 from pyrage import x25519
-from tamis_api import admin
+from tamis_api import admin, backup
 from tamis_api.backup import TABLES
 
 TOKEN = "jeton-de-maintenance"  # noqa: S105
@@ -70,6 +70,7 @@ def test_back_up_then_restore(
         job, '{"Téléphone": "text", "vide": "", "a,b": "\\"\\n"}',
     )  # fmt: skip
     tamis.sql("INSERT INTO llm_usage_daily (provider, calls, tokens) VALUES ('groq', 3, 900)")
+    tamis.sql("INSERT INTO visits_daily (day, visits) VALUES ('2026-12-25', 7)")
 
     answer = tamis.http.post(PATH, headers=HEADERS)
     assert answer.status_code == 200, answer.text
@@ -87,10 +88,25 @@ def test_back_up_then_restore(
             ]
 
     before = everything(tamis.url)
-    assert [len(rows) for rows in before] == [2, 2, 1, 1, 1]
+    assert [len(rows) for rows in before] == [2, 2, 1, 1, 1, 1]
     with psycopg.connect(empty) as db:
         assert admin._restore(db, key[0], file) == 0
     assert everything(empty) == before
+
+
+def test_an_older_backup_still_opens(
+    tamis: Tamis, key: tuple[Path, str], empty: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Faite avant l'ajout du compteur de visites."""
+    tamis.key()
+    with monkeypatch.context() as before:
+        before.setattr(backup, "TABLES", TABLES[:-1])
+        tamis.http.post(PATH, headers=HEADERS)
+    file = tmp_path / "copie.zip.age"
+    file.write_bytes(tamis.http.get(PATH, headers=HEADERS).content)
+    with psycopg.connect(empty) as db:
+        assert admin._restore(db, key[0], file) == 0
+        assert db.execute("SELECT count(*) FROM clients").fetchone() == (1,)
 
 
 def test_never_over_existing_rows(
