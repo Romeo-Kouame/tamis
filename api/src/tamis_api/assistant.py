@@ -18,7 +18,7 @@ log = logging.getLogger("tamis")
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MAX_QUESTION = 30_000  # caractères
 MAX_REPLY = 200_000  # octets
-MAX_TOKENS = 3000
+MAX_TOKENS = 4000
 LONGEST_WAIT = 10  # secondes acceptées avant un nouvel essai
 
 
@@ -48,7 +48,7 @@ class Groq:
                 "model": self._model,
                 "messages": _messages(question),
                 "temperature": 0.2,
-                "reasoning_effort": "low",
+                "reasoning_effort": "medium",
                 "max_completion_tokens": MAX_TOKENS,
                 "response_format": {
                     "type": "json_schema",
@@ -155,7 +155,7 @@ def open_assistant(settings: Settings, database: Database) -> Assistant | None:
     provider: Groq | Ollama
     match settings.ai_provider:
         case "groq" if settings.groq_key:
-            provider = Groq(settings.ai_model or "openai/gpt-oss-20b", settings.groq_key)
+            provider = Groq(settings.ai_model or "openai/gpt-oss-120b", settings.groq_key)
         case "ollama":
             provider = Ollama(settings.ai_model or "qwen2.5:3b", settings.ollama_url)
         case _:

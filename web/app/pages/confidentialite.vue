@@ -18,7 +18,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>La base de données est copiée chaque nuit, sans vos fichiers. Cette copie est chiffrée et effacée au bout de 14 jours : une trace de votre analyse peut donc y rester jusque-là.</li>
       <li>Chaque clé ne voit que ses propres analyses.</li>
       <li>L'auteur de Tamis administre le serveur. Il a techniquement accès aux fichiers, mais ne les consulte pas.</li>
-      <li>Si une IA externe est active et que vous ne l'avez pas désactivée, elle reçoit votre question, le nom des colonnes non sensibles et la nature des constats. Elle ne reçoit ni vos lignes ni aucun chiffre. Le service prévu est Groq ; il n'est pas activé aujourd'hui.</li>
+      <li>Si vous laissez cochées les explications par IA, le service Groq reçoit votre question, le nom des colonnes non sensibles et la nature des constats. Il ne reçoit ni vos lignes ni aucun chiffre du fichier.</li>
     </ul>
     <p>N'envoyez pas de données personnelles sans en avoir le droit, et jamais de données de mineurs sans l'accord de leurs parents.</p>
     <p>Après une connexion refusée à l'espace privé, le serveur garde une empreinte de l'adresse IP, pour limiter le nombre d'essais.</p>
@@ -30,7 +30,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     </ul>
     <p>Ces éléments sont nécessaires à une fonction que vous demandez. Il n'y a aucun traceur, donc aucun bandeau de consentement.</p>
     <h2>Pays de traitement</h2>
-    <p>Vercel, Railway et Neon sont des entreprises américaines : des données techniques comme l'adresse IP peuvent être traitées aux États-Unis. Leurs politiques : <a href="https://vercel.com/legal/privacy-policy">Vercel</a>, <a href="https://railway.com/legal/privacy">Railway</a>, <a href="https://neon.com/privacy-policy">Neon</a>.</p>
+    <p>Vercel, Railway, Neon et Groq sont des entreprises américaines : des données techniques comme l'adresse IP peuvent être traitées aux États-Unis. Leurs politiques : <a href="https://vercel.com/legal/privacy-policy">Vercel</a>, <a href="https://railway.com/legal/privacy">Railway</a>, <a href="https://neon.com/privacy-policy">Neon</a>, <a href="https://groq.com/privacy-policy">Groq</a>.</p>
     <h2>Vos droits</h2>
     <p>Pour consulter, corriger ou faire supprimer des données vous concernant, écrivez à Romeo Kouame, responsable du traitement : <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>. Votre message ne servira qu'à vous répondre. Vous pouvez aussi vous adresser à l'autorité de protection des données de votre pays.</p>
   </PageTexte>

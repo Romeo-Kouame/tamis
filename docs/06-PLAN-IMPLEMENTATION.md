@@ -61,7 +61,7 @@ Code minimal, destiné à répondre à des questions.
 - [x] Écrire, lire et effacer un fichier dans le bucket
 - [x] Déployer un écran Nuxt sur Vercel : cookie, relais vers l'API, envoi direct de 10 Mo
 - [x] Observer la mise en veille et le temps de réveil
-- [ ] Lire les quotas du compte Groq et tester une réponse au format JSON strict (reporté à l'étape 7 : compte Groq non créé)
+- [x] Lire les quotas du compte Groq et tester une réponse au format JSON strict (fait à l'étape 7)
 
 **Terminé quand** : chaque hypothèse du TRD est confirmée ou le TRD est corrigé.
 
@@ -127,7 +127,7 @@ Code minimal, destiné à répondre à des questions.
 - [x] Classer selon l'objectif et rédiger avec des repères, en un seul appel (TRD, section 8)
 - [x] Rejet des nombres inventés, délai maximal, compteur quotidien, repli sur les textes standards
 - [x] Comparer `qwen2.5:3b` et `phi4-mini` en français
-- [ ] Vérifier avec le vrai service Groq, puis l'activer en ligne (attend la clé)
+- [x] Vérifier avec le vrai service Groq, puis l'activer en ligne
 
 **Terminé quand** : les chiffres sont identiques avec et sans IA, une panne de l'IA ne bloque rien, et un test prouve qu'aucune ligne de données ne sort.
 

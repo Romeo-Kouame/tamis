@@ -72,7 +72,7 @@ Limites relevées le 24 décembre 2026. Elles peuvent changer.
 | [Railway](https://docs.railway.com/pricing/free-plan) | 5 $ par mois, 1 vCPU et 0,5 Go de RAM par service, mise en veille, 1 bucket de 10 Go | Un seul conteneur, une analyse à la fois |
 | [Neon](https://neon.com/pricing) | 1 Go par projet, 100 heures de calcul, historique de 6 heures | Sauvegarde à faire nous-mêmes |
 | [Vercel](https://vercel.com/docs/functions/limitations) | Corps de requête limité à 4,5 Mo dans les fonctions | Les fichiers vont directement à Railway |
-| [Groq](https://console.groq.com/docs/rate-limits) | 100 appels et 200 000 jetons par jour pour `openai/gpt-oss-20b`, relevé le 25 décembre | Un seul appel d'IA par analyse |
+| [Groq](https://console.groq.com/docs/rate-limits) | 100 appels et 200 000 jetons par jour pour `openai/gpt-oss-120b`, relevé sur le compte le 25 décembre | Un seul appel d'IA par analyse |
 
 - **Crédit Railway** : le prix est de 10 $ par Go de RAM et par mois. Un conteneur de 0,5 Go actif en permanence consommerait donc les 5 $ à lui seul, sans compter le processeur. **La mise en veille est indispensable.**
 - **Mise en veille** : tout trafic sortant maintient le service éveillé, y compris une connexion ouverte à la base. L'API ferme donc ses connexions après chaque requête, sans pool permanent.
@@ -310,7 +310,7 @@ Le processus d'analyse ne reçoit aucun secret : ni adresse de base, ni clé. Un
 | | En ligne | En local |
 |---|---|---|
 | Fournisseur | Groq | Ollama |
-| Modèle | `openai/gpt-oss-20b` | `qwen2.5:3b` |
+| Modèle | `openai/gpt-oss-120b`, réflexion moyenne | `qwen2.5:3b` |
 | Réponse | Schéma JSON strict | Schéma JSON |
 
 **Un seul appel par analyse.** Il était prévu d'en faire deux (planifier, puis rédiger). L'offre gratuite de Groq ne permet plus que 100 appels par jour : un seul appel double le nombre d'analyses expliquées. L'IA classe les constats selon l'objectif et rédige leurs explications en même temps.
