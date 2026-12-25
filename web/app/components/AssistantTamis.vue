@@ -4,7 +4,7 @@ import { ArrowUp, MessageCircleQuestion, X } from '@lucide/vue'
 
 interface Tour { question: string, reponse: string, page?: string, etat: 'attente' | 'ia' | 'ecrite' | 'inconnue' | 'panne' }
 const { appeler, patienter } = useApi(), route = useRoute()
-const boite = useTemplateRef('boite'), bouton = useTemplateRef('bouton'), champ = useTemplateRef('champ'), fil = useTemplateRef('fil')
+const boite = useTemplateRef('boite'), bouton = useTemplateRef('bouton'), champ = useTemplateRef('champ'), fil = useTemplateRef('fil'), corps = useTemplateRef('corps')
 const id = useId()
 const ouvert = ref(false), dort = ref(false), texte = ref(''), tours = ref<Tour[]>([])
 const occupe = computed(() => tours.value.at(-1)?.etat === 'attente')
@@ -28,8 +28,10 @@ function fermee() {
 watch(() => route.path, () => ouvert.value && petit() && fermer())
 
 async function montrer() {
+  // La dernière question en haut du panneau : on lit la réponse depuis son début.
   await nextTick()
-  fil.value?.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: calme() ? 'auto' : 'smooth' })
+  const dernier = fil.value?.lastElementChild as HTMLElement | null | undefined
+  if (dernier) corps.value?.scrollTo({ top: dernier.offsetTop - 18, behavior: calme() ? 'auto' : 'smooth' })
 }
 function frequente(f: typeof FREQUENTES[number]) {
   if (occupe.value) return
@@ -73,7 +75,7 @@ async function envoyer() {
         <h2 :id="`${id}-titre`">Une question sur Tamis ?</h2>
         <button type="button" class="croix" aria-label="Fermer l'assistant" @click="fermer"><X :size="24" :stroke-width="1.75" aria-hidden="true" /></button>
       </div>
-      <div class="corps">
+      <div ref="corps" class="corps">
         <p class="muet petit">Une IA répond aux questions libres et peut se tromper. Votre question est envoyée à Groq : n'écrivez rien de personnel.</p>
         <div role="log" aria-label="Conversation"><ol ref="fil">
           <li v-for="(t, i) in tours" :key="i">
@@ -106,7 +108,7 @@ async function envoyer() {
 .bulle:hover { background: var(--brume); }
 .bulle:active { transform: scale(.97); }
 /* Le panneau sort du bouton et y retourne. */
-dialog { position: fixed; inset: auto max(16px, env(safe-area-inset-right)) calc(var(--libre, 0px) + 80px) auto; z-index: 9; width: 410px; height: min(620px, calc(100svh - 104px - var(--libre, 0px))); max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--champ); border-radius: 18px 18px 4px; background: var(--surface); color: var(--encre); opacity: 0; clip-path: inset(88% 0 0 62% round 14px); transition: clip-path .38s var(--sortie), opacity .2s, display .38s allow-discrete, overlay .38s allow-discrete; }
+dialog { position: fixed; inset: auto max(16px, env(safe-area-inset-right)) calc(var(--libre, 0px) + 80px) auto; z-index: 9; width: 410px; height: min(620px, calc(100svh - 104px - var(--libre, 0px))); max-width: none; max-height: none; margin: 0; padding: 0; overflow: clip; border: 1px solid var(--champ); border-radius: 18px 18px 4px; background: var(--surface); color: var(--encre); opacity: 0; clip-path: inset(88% 0 0 62% round 14px); transition: clip-path .38s var(--sortie), opacity .2s, display .38s allow-discrete, overlay .38s allow-discrete; }
 dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; opacity: 1; clip-path: inset(0 0 0 0 round 18px 18px 4px); }
 @starting-style { dialog[open] { opacity: 0; clip-path: inset(88% 0 0 62% round 14px); } }
 dialog::backdrop { background: var(--fond); }
@@ -115,7 +117,7 @@ h2 { font-size: 20px; line-height: 1.2; }
 .croix { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
 .croix:hover { background: #ffffff1f; }
 .croix:focus-visible { outline-color: #fff; outline-offset: -3px; }
-.corps { display: flex; flex-direction: column; gap: 18px; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px; }
+.corps { position: relative; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px; }
 p { text-align: left; }
 ol { display: grid; gap: 22px; }
 ol li { display: grid; gap: 12px; animation: monte .32s var(--sortie); }
