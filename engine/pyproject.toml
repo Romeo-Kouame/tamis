@@ -3,7 +3,14 @@ name = "tamis-engine"
 version = "0.1.0"
 description = "Moteur de Tamis : du fichier brut aux décisions justifiées"
 requires-python = ">=3.14"
-dependencies = ["duckdb>=2.0.1", "python-calamine>=0.11"]
+dependencies = [
+    "duckdb>=2.0.1",
+    "fpdf2>=2.9.0",
+    "python-calamine>=0.11",
+]
+
+[project.scripts]
+tamis = "tamis_engine.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]

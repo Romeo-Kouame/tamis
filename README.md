@@ -4,7 +4,7 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 
 **Principe : le code calcule, l'IA explique.** Aucun chiffre affiché ne vient d'un modèle de langage.
 
-> Projet en cours de construction. Les fondations sont posées ; le moteur n'est pas encore écrit. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
+> Projet en cours de construction. Le moteur fonctionne en local ; l'API et les écrans restent à construire. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
 
 ## Technologies
 
@@ -19,6 +19,14 @@ uv sync
 npm ci --prefix web
 uv run scripts/check.py
 ```
+
+Pour analyser un fichier sur votre ordinateur, sans rien envoyer en ligne :
+
+```
+uv run tamis analyser datasets/ventes.csv --objectif "Augmenter les ventes" --valider
+```
+
+Le dossier créé contient les données propres, un rapport PDF, le journal des corrections et les résultats en JSON. Sans `--valider`, seules les corrections sans risque sont appliquées.
 
 Pour lancer l'interface : `npm run dev --prefix web`. Pour l'API : `uv run uvicorn tamis_api.main:app --reload`.
 
