@@ -154,7 +154,7 @@ pipeline/
   api/               FastAPI, tâches, accès, stockage, IA
   web/               interface Nuxt et démo
   datasets/          jeux de test fictifs avec erreurs connues
-  .github/workflows/ tests, sauvegarde, purge
+  .github/workflows/ tests, purge, surveillance, vitesse, sauvegarde (à venir)
   docker-compose.yml PostgreSQL local
   .env.example       variables attendues, sans valeur secrète
 ```
@@ -366,14 +366,16 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 
 - **PostgreSQL** : propriétaire, sessions, clés, tâches, réponses aux validations, compteurs. Détail dans le [schéma backend](05-SCHEMA-BACKEND.md).
 - **Bucket** : fichiers, corrections et résultats, rangés par tâche. Aucune valeur issue des fichiers n'est copiée dans PostgreSQL. Accès uniquement par l'API.
-- **Expiration à 7 jours** : l'accès est refusé dès l'échéance. La suppression réelle est faite par une purge quotidienne, lancée par GitHub Actions car le plan gratuit de Railway n'a pas de tâches planifiées.
+- **Expiration à 7 jours** : l'accès est refusé dès l'échéance. La suppression réelle est faite par une purge quotidienne, lancée par GitHub Actions car le plan gratuit de Railway n'a pas de tâches planifiées. Elle appelle `POST /v1/maintenance/purge` avec `MAINTENANCE_TOKEN`, un secret connu seulement du serveur et de GitHub.
 - **Local** : pas d'expiration ; les fichiers restent sur le PC.
 
 ## 11. Déploiement et exploitation
 
 - **Tests automatiques** à chaque envoi de code ; déploiement seulement s'ils passent.
 - **Sauvegarde** : export quotidien de la base par GitHub Actions, chiffré avant stockage, conservé 14 jours. Restauration testée avant la mise en ligne, puis chaque trimestre.
-- **Surveillance** : contrôle de `/health` deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard.
+- **Surveillance** : contrôle du site, de `/health` et de la base deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard.
+- **Alerte** : un contrôle ou une purge qui échoue envoie un e-mail de GitHub au propriétaire. Pour vérifier qu'il arrive : onglet Actions, « Surveillance », « Run workflow », cocher « Simuler une panne ».
+- **Limite à connaître** : GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans activité. Il faut alors les réactiver dans l'onglet Actions. L'accès aux fichiers expirés reste refusé, mais ils ne sont plus effacés.
 - **Erreurs** : journaux JSON avec identifiant de requête. L'utilisateur ne voit que cet identifiant.
 - **Dépenses** : aucune carte bancaire enregistrée chez Railway, donc aucun dépassement facturable.
 
