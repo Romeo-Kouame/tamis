@@ -1,4 +1,4 @@
-# Deux fois par jour : le site, l'API et la base répondent-ils ? Un échec envoie un e-mail.
+# Deux fois par jour : le site, l'API et la base répondent-ils ? Un échec envoie un e-mail qui l'explique.
 # Pas plus souvent : chaque contrôle réveille le serveur, qui dort pour rester gratuit.
 name: Surveillance
 on:
@@ -8,10 +8,13 @@ on:
     inputs:
       panne:
         description: Simuler une panne, pour vérifier que l'alerte arrive
-        type: boolean
-        default: false
+        type: choice
+        options: [aucune, site, api, base]
+        default: aucune
 
-permissions: {}
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   controler:
@@ -21,12 +24,18 @@ jobs:
       SITE: https://tamis-mocha.vercel.app
       API: https://tamis-api-production.up.railway.app
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Contrôler le site, l'API et la base
+        id: controle
+        continue-on-error: true
+        timeout-minutes: 12
         run: |
           panne=0
-          controler() { # nom, code attendu, adresse, options de curl
-            local nom=$1 attendu=$2 adresse=$3 code
-            shift 3
+          controler() { # nom court, nom, code attendu, adresse, options de curl
+            local court=$1 nom=$2 attendu=$3 adresse=$4 code
+            shift 4
             for essai in 1 2 3 4; do
               code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 60 "$@" "$adresse") || true
               if [ "$code" = "$attendu" ]; then echo "$nom : ok"; return; fi
@@ -34,15 +43,33 @@ jobs:
               if [ "$essai" -lt 4 ]; then sleep 30; fi
             done
             echo "::error::$nom ne répond pas correctement (réponse $code, $attendu attendu)."
+            echo "$court $code" >> pannes.txt
             panne=1
           }
-          controler "Site" 200 "$SITE/"
-          controler "API" 200 "$API/health"
+          controler site "Site" 200 "$SITE/"
+          controler api "API" 200 "$API/health"
           # Une clé bien formée mais inconnue : l'API doit interroger la base pour la refuser.
-          controler "Base" 401 "$API/v1/me" --header "Authorization: Bearer tamis_$(printf '0%.0s' {1..43})"
+          controler base "Base" 401 "$API/v1/me" --header "Authorization: Bearer tamis_$(printf '0%.0s' {1..43})"
           exit "$panne"
       - name: Panne simulée
-        if: inputs.panne
+        id: essai
+        continue-on-error: true
+        if: steps.controle.outcome == 'success' && inputs.panne && inputs.panne != 'aucune'
+        env:
+          PANNE: ${{ inputs.panne }}
         run: |
+          echo "$PANNE 503" >> pannes.txt
+          echo "ESSAI=--essai" >> "$GITHUB_ENV"
           echo "::error::Panne simulée : tout va bien, c'est un essai de l'alerte."
           exit 1
+      # Le ticket part par e-mail, avec les gestes à faire. Son texte : scripts/alerte.py.
+      # S'il est créé, la tâche finit en vert : GitHub n'ajoute pas son message standard, en anglais.
+      # S'il ne peut pas l'être, elle finit en rouge et ce message sert de secours.
+      - name: Prévenir, ou annoncer le retour à la normale
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSSI: ${{ steps.controle.outcome == 'success' && steps.essai.outcome != 'failure' }}
+        run: |
+          if [ "$REUSSI" = true ]; then python3 scripts/alerte.py surveillance --reussi
+          else python3 scripts/alerte.py surveillance --pannes pannes.txt ${ESSAI:-}; fi

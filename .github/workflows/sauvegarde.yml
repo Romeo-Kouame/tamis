@@ -1,12 +1,14 @@
 # Chaque nuit, avant la purge : l'API copie la base, chiffre la copie et la range chez Railway.
-# Un échec envoie un e-mail. Ce journal est public : il n'affiche rien de la base.
+# Un échec envoie un e-mail qui l'explique. Ce journal est public : il n'affiche rien de la base.
 name: Sauvegarde
 on:
   schedule:
     - cron: "47 2 * * *"
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
+  issues: write
 concurrency: sauvegarde
 
 jobs:
@@ -14,14 +16,39 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Copier, chiffrer et ranger la base
+        id: sauvegarde
+        continue-on-error: true
+        timeout-minutes: 12
         env:
           JETON: ${{ secrets.MAINTENANCE_TOKEN }}
         run: |
           # Le jeton passe par l'entrée de curl, pas par sa ligne de commande.
-          printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
-            curl --config - --silent --show-error --fail --request POST \
+          code=$(printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
+            curl --config - --silent --show-error --request POST \
               --retry 4 --retry-delay 20 --retry-all-errors --max-time 180 \
-              --output reponse.json https://tamis-api-production.up.railway.app/v1/maintenance/backup
-          jq --exit-status '.bytes > 0 and .kept > 0' reponse.json > /dev/null
-          echo "Sauvegarde enregistrée."
+              --output reponse.json --write-out '%{http_code}' \
+              https://tamis-api-production.up.railway.app/v1/maintenance/backup) || true
+          if [ "$code" = 200 ] && jq --exit-status '.bytes > 0 and .kept > 0' reponse.json > /dev/null; then
+            echo "Sauvegarde enregistrée."
+            exit
+          fi
+          # Deux refus ont leur propre explication ; pour le reste, le code suffit.
+          raison=$(jq --raw-output '.error.code | select(. == "no_backup_key" or . == "empty_database")' reponse.json 2> /dev/null) || true
+          echo "sauvegarde ${raison:-$code}" >> pannes.txt
+          echo "::error::Sauvegarde non faite (${raison:-réponse $code})."
+          exit 1
+      # Le ticket part par e-mail, avec les gestes à faire. Son texte : scripts/alerte.py.
+      # S'il est créé, la tâche finit en vert : GitHub n'ajoute pas son message standard, en anglais.
+      # S'il ne peut pas l'être, elle finit en rouge et ce message sert de secours.
+      - name: Prévenir, ou annoncer le retour à la normale
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSSI: ${{ steps.sauvegarde.outcome == 'success' }}
+        run: |
+          if [ "$REUSSI" = true ]; then python3 scripts/alerte.py sauvegarde --reussi
+          else python3 scripts/alerte.py sauvegarde --pannes pannes.txt; fi

@@ -1,6 +1,6 @@
 # Sauvegarde et restauration
 
-Chaque nuit à 2 h 47 (UTC), GitHub Actions demande à l'API de copier la base. L'API chiffre la copie, puis la range dans l'espace de fichiers privé de Railway, dossier `sauvegardes/`. Les copies sont gardées 14 jours. Si l'opération échoue, GitHub envoie un e-mail.
+Chaque nuit à 2 h 47 (UTC), GitHub Actions demande à l'API de copier la base. L'API chiffre la copie, puis la range dans l'espace de fichiers privé de Railway, dossier `sauvegardes/`. Les copies sont gardées 14 jours. Si l'opération échoue, un e-mail dit pourquoi et quoi faire.
 
 ## Ce qui est sauvegardé
 
@@ -39,3 +39,11 @@ La dernière sauvegarde est téléchargée, ouverte et restaurée dans une base 
 Si l'API ne répond plus, téléchargez le fichier depuis Railway, puis ajoutez `--fichier CHEMIN` à la commande de l'étape 4.
 
 Le format est ouvert : sans Tamis, l'outil [age](https://age-encryption.org) ouvre le fichier, qui contient une archive zip avec un CSV par table.
+
+## Les alertes par e-mail
+
+La surveillance, la sauvegarde et la purge préviennent de la même façon. Un échec ouvre un ticket dans l'onglet « Issues » du dépôt, et GitHub en envoie le texte par e-mail : ce qui ne va pas en une phrase, puis les gestes à faire pour lever la panne. Si la panne dure, chaque contrôle complète le même ticket. Dès que tout remarche, le ticket se ferme et un dernier e-mail le dit.
+
+- **Les tickets sont publics**, comme le dépôt. Les textes sont écrits d'avance dans `scripts/alerte.py` : rien de ce que répond le serveur n'y est recopié.
+- **Pour recevoir ces e-mails** : [réglages de GitHub](https://github.com/settings/notifications), « Participating, @mentions and custom » avec « Email ». Gardez aussi « Actions » avec « Email » : c'est le secours. Si le ticket ne peut pas être créé, GitHub envoie son message standard, en anglais. Sinon la tâche apparaît en vert dans « Actions », et le ticket fait foi.
+- **Pour essayer** : `gh workflow run surveillance.yml -f panne=api` (ou `site`, `base`), puis `gh workflow run surveillance.yml` pour le retour à la normale.
