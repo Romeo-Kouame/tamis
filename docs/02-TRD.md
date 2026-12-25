@@ -112,6 +112,17 @@ Le pipeline du prototype est simplifié : ces mesures seront refaites avec le vr
 | Fichier différent de celui de l'essai | Refusé (422) |
 | Origine inconnue | Refusée par CORS |
 
+**Mesures avec Neon (25 décembre 2026)** :
+
+| Vérification | Résultat |
+|---|---|
+| Offre | Gratuite, PostgreSQL 18, Francfort, historique de 6 heures |
+| Connexion depuis Railway, base éveillée | 0,06 à 0,11 s |
+| Première réponse, API et base endormies | 4,8 s, dont 1,2 s de connexion à la base |
+| Crédit Railway consommé par tous les essais | Environ 0,0025 $, calculé avec les tarifs publics |
+
+Le compte Neon est géré par Vercel : la base `tamis-db` a été créée depuis Vercel et se gère depuis son tableau de bord. Elle n'est pas reliée au projet web, qui ne doit pas accéder aux données. Railway ne reçoit que l'accès `tamis_api`.
+
 L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
 
 **Réglages à contrôler après chaque changement de configuration** : `limitOverride` et `sleepApplication`, écrits dans `railway.json`, n'ont pas été appliqués au premier déploiement. Ils ont été posés par l'API de Railway. `railway.json` est de plus déprécié et accepté jusqu'au 1er janvier 2027 : la version finale utilisera `.railway/railway.ts`.

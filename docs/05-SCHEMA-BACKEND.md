@@ -181,7 +181,7 @@ La liste utilise une pagination par curseur (date et identifiant), stable même 
 
 Le fichier SQL a été exécuté dans PostgreSQL 19 (PGlite), avec 34 contrôles réussis : isolation entre clients, absence d'identité, secrets illisibles, quota arrêté à la 21e demande, double envoi, jeton à usage unique, reprise après validation et purge.
 
-**Reste à vérifier sur Neon** : la version de PostgreSQL proposée, la création des deux rôles et plusieurs tâches demandées exactement en même temps. Ces contrôles deviendront des tests automatiques du projet.
+**Sur Neon (25 décembre 2026, PostgreSQL 18.7)** : schéma installé, deux rôles créés sans privilège spécial, 17 contrôles réussis. Parmi eux : 25 demandes simultanées avec un quota de 20 donnent exactement 20 tâches, le même envoi reçu 8 fois en même temps crée une seule tâche, et 6 preneurs simultanés ne prennent jamais deux fois la même. Ces contrôles deviendront des tests automatiques du projet.
 
 ## 12. Choix validés le 24 décembre 2026
 

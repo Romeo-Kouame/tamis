@@ -55,13 +55,13 @@ Ce plan couvre la V1. Les étapes se font dans l'ordre : chacune s'appuie sur la
 
 Code minimal, destiné à répondre à des questions.
 
-- [ ] Déployer une mini-API sur Railway, dans Docker limité à 0,5 Go
-- [ ] Traiter un CSV et un Excel de 10 Mo : mesurer mémoire, durée et crédit consommé
-- [ ] Exécuter `schema.sql` sur Neon et créer les deux rôles
-- [ ] Écrire, lire et effacer un fichier dans le bucket
+- [x] Déployer une mini-API sur Railway, dans Docker limité à 0,5 Go
+- [x] Traiter un CSV et un Excel de 10 Mo : mesurer mémoire, durée et crédit consommé
+- [x] Exécuter `schema.sql` sur Neon et créer les deux rôles
+- [x] Écrire, lire et effacer un fichier dans le bucket
 - [x] Déployer un écran Nuxt sur Vercel : cookie, relais vers l'API, envoi direct de 10 Mo
-- [ ] Observer la mise en veille et le temps de réveil
-- [ ] Lire les quotas du compte Groq et tester une réponse au format JSON strict
+- [x] Observer la mise en veille et le temps de réveil
+- [ ] Lire les quotas du compte Groq et tester une réponse au format JSON strict (reporté à l'étape 7 : compte Groq non créé)
 
 **Terminé quand** : chaque hypothèse du TRD est confirmée ou le TRD est corrigé.
 
