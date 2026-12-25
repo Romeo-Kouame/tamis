@@ -374,6 +374,32 @@ def test_processing_receives_no_secret(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "secret" not in json.loads(shown.stdout).values()
 
 
+@pytest.mark.skipif(sys.platform != "linux", reason="/proc n'existe que sous Linux")
+def test_processing_cannot_read_the_server_secrets() -> None:
+    """Le programme qui lit les fichiers ne peut pas retrouver les secrets du serveur dans /proc."""
+    child = (
+        "import os\n"
+        "try: print(open(f'/proc/{os.getppid()}/environ').read())\n"
+        "except PermissionError: print('refus')\n"
+        "open('/proc/self/oom_score_adj', 'w').write('1000')"
+    )
+    server = (
+        "import subprocess, sys\n"
+        "from tamis_api import dispatcher\n"
+        "if sys.argv[2] == 'protege': dispatcher._hide_memory()\n"
+        "subprocess.run([sys.executable, '-c', sys.argv[1]], env={}, check=True)"
+    )
+
+    def seen(mode: str) -> str:
+        return subprocess.run(  # noqa: S603
+            [sys.executable, "-c", server, child, mode],
+            env={"SECRET": "visible"}, capture_output=True, text=True, check=True,
+        ).stdout  # fmt: skip
+
+    assert "visible" in seen("ouvert")  # sans protection, le secret se lit
+    assert seen("protege").strip() == "refus"
+
+
 @pytest.mark.parametrize("name", ["consultations.xlsx", "notes.csv", "livraisons.csv"])
 def test_other_datasets(tamis: Tamis, name: str) -> None:
     awa = tamis.key()

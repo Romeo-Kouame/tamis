@@ -5,6 +5,7 @@ onMounted(() => {
   const racine = document.documentElement
   addEventListener('pointerdown', () => racine.dataset.souris = '', { capture: true, passive: true })
   addEventListener('keydown', () => delete racine.dataset.souris, { capture: true, passive: true })
+  animerBoutons()
 })
 const route = useRoute()
 /* Une visite par personne et par jour, comptée par le serveur sans rien garder sur l'appareil. Les pages privées et les robots n'en font pas partie. */

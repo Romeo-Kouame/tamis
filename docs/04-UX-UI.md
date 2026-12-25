@@ -159,6 +159,7 @@ Un état associe toujours couleur, signe et mot.
 | **Retour en haut** | Bouton rond en bas à droite, après un écran de défilement. Un anneau montre la progression dans la page. |
 | **Cookies** | Carte au bas de l'écran à la première visite. « Refuser » et « Accepter » de même taille et de même couleur. La page reste utilisable sans répondre ; « Cookies », en pied de page, rouvre la question. |
 | **Bouton destructeur** | Contour et texte rouges, plein seulement dans la confirmation. |
+| **Relief** | Les boutons sont épais : ils se soulèvent au survol et s'enfoncent au clic. Une lumière suit la souris, une onde part du point touché. Le bouton citron laisse échapper quatre grains au survol. Effets inspirés de [Evil Buttons](https://evilbuttons.com) (Apache 2.0), refaits en CSS sans dépendance. Ses boutons qui fuient ou culpabilisent sont exclus. |
 | **Tous les boutons** | 44 px de haut minimum. Verbe précis : « Appliquer et analyser », jamais « OK ». Pendant l'action : désactivé, avec texte d'avancement. |
 | **Champ** | Étiquette toujours visible au-dessus. Erreur dessous, avec la solution. |
 | **Scène des lignes** | Un grain est une ligne, 1 400 au plus ; au-delà, un échantillon régulier et sa taille sont écrits. Le citron marque ce que vise la décision, blanc si sa confiance n'est pas élevée. Chaque colonne garde son nom et son nombre en texte. |
@@ -255,7 +256,10 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 | Ouverture d'une analyse de la liste | Le nom du fichier se déplace jusqu'au titre de la page | 420 ms |
 | Correction acceptée ou refusée | La valeur retenue avance ou s'efface, la progression s'allonge | 300 ms |
 | Attente | Le tamis en réduction, avec le nom réel de l'étape en cours | Durée du traitement |
-| Boutons | Changement de couleur, léger enfoncement | 150 ms |
+| Boutons | Soulèvement, enfoncement, onde au point touché | 150 à 500 ms |
+| Copier | L'icône devient une coche, une lumière passe sur le texte copié | 600 ms environ |
+| Réponse aux cookies | Accepter : le cookie est croqué. Refuser : il roule. Même durée pour les deux | Moins d'une seconde |
+| Demande envoyée | L'avion décolle quand l'envoi part vraiment | Moins d'une seconde |
 
 **Règles** :
 - Une animation ne retarde jamais une action : un nouveau clic l'interrompt et repart de l'état affiché.

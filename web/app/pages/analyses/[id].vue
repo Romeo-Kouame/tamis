@@ -185,7 +185,7 @@ const titre = computed(() => {
           <template v-if="tache.expires_at && tache.status !== 'expired'">Résultats accessibles jusqu'au {{ dateLongue(tache.expires_at) }}.</template>
         </p>
         <div v-if="resultat && tache.status === 'completed'" class="rang gestes">
-          <PartagerAnalyse :id="id" :expire="tache.expires_at" />
+          <PartagerAnalyse :id="id" :expire="tache.expires_at" :colonnes="cube?.dimensions.map(d => d.label) ?? []" />
           <NuxtLink class="btn" :to="{ path: '/comparer', query: { apres: id } }"><Scale :size="20" :stroke-width="1.75" aria-hidden="true" />Comparer</NuxtLink>
         </div>
       </div>

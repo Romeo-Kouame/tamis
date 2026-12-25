@@ -1,6 +1,5 @@
-"""Pipeline simplifié : import, Parquet, statistiques, doublons, graphique et PDF."""
+"""Traitement de l'essai : import, Parquet, statistiques, doublons, graphique et PDF."""
 
-import csv
 import json
 import resource
 import sys
@@ -8,16 +7,8 @@ from pathlib import Path
 
 import duckdb
 
-folder, file_format = Path(sys.argv[1]), sys.argv[2]
+folder = Path(sys.argv[1])
 source = folder / "source"
-if file_format == "xlsx":
-    from python_calamine import CalamineWorkbook
-
-    sheet = CalamineWorkbook.from_path(str(source)).get_sheet_by_index(0)
-    source = folder / "source.csv"
-    with source.open("w", newline="", encoding="utf-8") as file:
-        csv.writer(file).writerows(sheet.iter_rows())
-    del sheet
 
 db = duckdb.connect(
     config={"memory_limit": "200MB", "threads": 1, "temp_directory": str(folder / "tmp")}

@@ -216,7 +216,7 @@ onBeforeUnmount(() => taille?.disconnect())
 .texte > p { max-width: 46ch; font-size: 18px; }
 .action { font-weight: 600; }
 .carte:not(.ouvert) :focus-visible { outline-color: var(--sur-citron); }
-.carte:not(.ouvert) .btn { background: var(--sur-citron); border-color: var(--sur-citron); color: #fff; }
+.carte:not(.ouvert) .btn { --plein: var(--sur-citron); --socle: #6f7f1c; background: var(--sur-citron); border-color: var(--sur-citron); color: #fff; }
 .carte:not(.ouvert) .btn:hover { background: #2a2f63; }
 .zone { min-height: 250px; }
 .ouvert .zone { height: clamp(360px, 44vw, 460px); }

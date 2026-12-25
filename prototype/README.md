@@ -1,17 +1,15 @@
-# Prototype en ligne (étape 1)
+# Serveur de l'essai en direct
 
-Code jetable. Il vérifie les hypothèses du [TRD](../docs/02-TRD.md) : mémoire, durée, base, stockage, mise en veille. Il sera supprimé à la fin de l'étape.
+Né comme prototype de l'étape 1, il ne sert plus qu'à la page « Essai en direct » du site : recevoir un fichier fictif, le traiter et mesurer les durées.
+
+Il n'accepte qu'**un seul fichier**, reconnu à son empreinte, avec un jeton à usage unique. Il n'a **aucun accès** à la base de données ni aux fichiers des analyses.
 
 ```sh
-docker build -t tamis-proto prototype
-uv run --with xlsxwriter prototype/fichiers_test.py data
-docker run --rm -p 127.0.0.1:18080:8080 --memory 512m --memory-swap 512m --cpus 1 -e PROTO_TOKEN=local tamis-proto
-curl -H "Authorization: Bearer local" --data-binary @data/test.csv "http://127.0.0.1:18080/analyse?format=csv"
+docker build -t tamis-essai prototype
+docker run --rm -p 127.0.0.1:18080:8080 --memory 512m --memory-swap 512m --cpus 1 -e PROTO_TOKEN=local tamis-essai
 ```
 
 | Variable | Rôle |
 |---|---|
-| `PROTO_TOKEN` | Obligatoire : protège toutes les routes sauf `/health` |
-| `DATABASE_URL_API` | Pour tester `/base` |
-| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | Pour tester `/stockage` |
+| `PROTO_TOKEN` | Obligatoire : seul le serveur du site peut demander un jeton d'envoi |
 | `WEB_ORIGIN` | Origine autorisée pour l'envoi direct depuis le navigateur |

@@ -15,6 +15,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/node" # suit la version de Node : 24
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip # le serveur de l'essai en direct
+    directory: /prototype
+    schedule: { interval: weekly }
+    groups: { essai: { patterns: ["*"] } }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

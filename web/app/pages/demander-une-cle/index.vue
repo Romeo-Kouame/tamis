@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Send } from '@lucide/vue'
+
 useSeoMeta({ title: 'Demander une clé gratuite', description: 'Demandez une clé d\'API gratuite pour faire analyser vos propres fichiers par Tamis.' })
 const { appeler, patienter } = useApi()
 const nom = ref(''), email = ref(''), raison = ref(''), accord = ref(false), piege = ref('')
@@ -40,7 +42,7 @@ async function envoyer() {
       <label class="piege" aria-hidden="true">Site web<input v-model="piege" type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <label class="accord"><input v-model="accord" type="checkbox" required><span>J'accepte que mon nom, mon e-mail et ma demande servent à me répondre. Ils sont effacés après la réponse, au plus tard au bout de 60 jours. <NuxtLink to="/confidentialite#demande-cle">En savoir plus</NuxtLink></span></label>
       <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
-      <button class="btn principal" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? 'Envoi…' : 'Envoyer ma demande' }}</button>
+      <button class="btn principal envoi" :class="{ parti: occupe }" type="submit" :disabled="occupe"><Send :size="20" :stroke-width="1.75" aria-hidden="true" />{{ dort ? 'Démarrage du serveur…' : occupe ? 'Envoi…' : 'Envoyer ma demande' }}</button>
     </form>
   </div>
 </template>
@@ -56,6 +58,10 @@ textarea { resize: vertical; }
 .accord input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--action); }
 .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 form .btn { width: auto; }
+/* L'avion décolle quand la demande part vraiment, et revient si elle échoue. */
+.envoi svg { transition: transform .45s var(--sortie); }
+.envoi:hover:enabled svg { transform: translate(3px, -3px) rotate(6deg); }
+.envoi.parti svg { transform: translate(90px, -60px) rotate(14deg) scale(.6); opacity: 0; transition: transform .7s cubic-bezier(.5, -.3, .7, .4), opacity .25s .4s; }
 @media (max-width: 480px) { form .btn { width: 100%; } }
 @media (min-width: 1000px) {
   .page { padding-top: 0; }
