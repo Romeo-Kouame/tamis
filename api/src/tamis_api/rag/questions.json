@@ -150,13 +150,13 @@
   ]
  },
  "fiche#formats-et-taille-des-fichiers-acceptés": {
-  "mark": "dc573d7013d7",
+  "mark": "98e43900b2a8",
   "questions": [
-   "Quel type de document puis-je charger ?",
-   "Y a-t-il une limite de poids pour le fichier ?",
-   "Je dépasse les 200 champs, que faire ?",
-   "Est-ce que les illustrations sont acceptées ?",
-   "Comment importer un tableau depuis Google Docs ?"
+   "Quel type de document puis-je importer ?",
+   "Je peux charger un tableau Excel ?",
+   "Quelle est la taille maximale autorisée ?",
+   "Si mon document dépasse la limite, comment le réduire ?",
+   "Est-ce que les images ou les feuilles Google sont acceptées ?"
   ]
  },
  "fiche#nombre-danalyses-par-jour": {

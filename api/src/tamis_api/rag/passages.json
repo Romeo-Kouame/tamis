@@ -245,15 +245,15 @@
   "title": "Formats et taille des fichiers acceptés",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#formats-et-taille-des-fichiers-acceptés",
   "page": "/documentation",
-  "text": "Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. Pas de PDF, d'image, de photo, de Google Sheets ni de connexion directe à une base de données : il faut exporter en CSV ou en Excel.",
+  "text": "Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image, de photo ni de Google Sheets, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.",
   "questions": [
-   "Quel type de document puis-je charger ?",
-   "Y a-t-il une limite de poids pour le fichier ?",
-   "Je dépasse les 200 champs, que faire ?",
-   "Est-ce que les illustrations sont acceptées ?",
-   "Comment importer un tableau depuis Google Docs ?"
+   "Quel type de document puis-je importer ?",
+   "Je peux charger un tableau Excel ?",
+   "Quelle est la taille maximale autorisée ?",
+   "Si mon document dépasse la limite, comment le réduire ?",
+   "Est-ce que les images ou les feuilles Google sont acceptées ?"
   ],
-  "vectors": "Jvb28vzmBPn29+rx6/IT8wb2APcF8Pj1/w7z/fH+CfcD//sL7grr8goI3hUB7PMJ/vwB/vED8/MP/AT/BREDBv4KB//8AfEMCPUE+/728gQD8+/59/MF/v7uEPz7CgPvAwEDAvv+9gIIAAb48gUOAwH98ez+BfP9+vn/DPry/QwVDgPlBvAJEAYE5Ob29vj2DPkC/gL8+eb9Cuz95Q8ICAkC+gn9/u0EBwrvDfz8CwL9A/gL9QbmBA78APYIDuvx9wQEEAHt/vwRAP0HAQX9EhDv8xL99xIADvsLAg8I9fQJAAv4DQMD8wT4//EIAwPz/Pn7/f/8A+/89/7/DwTvBOz4BOf9CPX/8vYIEP4BAOT+9wLrC/D48wYHAhDq+gMOGAD6HQUT/QMUD/oI8+8AEhL4CfcFCfHyCvf0AgQO//wA/wIJ7PYKBwT9+AH2/fXzA/X6AOj0//wPBxL3AQHz/PACBwsCBv78GP389/z7FQgPBAD1AQLwBvsK+RIC7wMMEvz/BOH9Fvr2CQIC/wT//f4PD/399/nqCvL4/PD/AxD1EQn36RMAAAPw8fkR8vALCQEAGPUD+AIEBfT6Egj8BAv5CPf7Bfj+8/rwBfoP++4G9eL2/f0D9QsBAP0F/gX3EQYBBf4R+fcb/SH6A/YEAvwEC/n7G/gB9Ab0DAPv/AEyJvMCEfUJ/vQW//f2BQP9/Af7BwwF5PkA+PsCEgP7+fn99Obu9wX6DO3+AwgB/RP//An6/wr9/Qr8+g3+FQQDBwn5Bwr2CAsM7gH76wj+/gb4+PACBPTvA/D79Qn+CvDrCAYBAgTz8/QHBPP3BAb8/AD1/Qb7Afj3+wcJ+/4QEA38BPAJ8RbyAAro8PT//v4e8AHy+AX37gP36/T4Cfjz9vPm/QL79An5At7/7PEHBf/5+/8FDuz5EP4E8v8G8/H7BRoRBAf8Bg35+/H99/kBA/H2BwntCAEH9gb8/gQQ/gLuB/YRDAoIDw0K+/wPAgQHAAED/w7z+Pj38AT7/QcD"
+  "vectors": "LPn19P/rBvvz9ejy7PIU9Af1AfoG8vf1AA30/fIBCPUG//wI7wrq9QwL3hMB7PUIAAAA/O8D8PUP/QUABxMEBv8HBf77APMKCPcE+/z39AYD8fD4+fMH/v3rDv36CAPwAQMEAv389gIHAAj49QcMAgL/7ur+BfH99/oAC/zy/AwUCQHnDvQF/fz05/QB7/v8FeX/AwMABeoEAOcH7Qb/AQD58Pz9CPAMEAfsCvj8BQr3/wD+/wTu+g/0BPoEDOb19AD/Aw7y9AQL8/v6AAv1DQvv8wkP4Q4DDvYL9Bb+/Pb89P/q/AH/Awf+B/UEDQUG+/oC/fYFBvP37/b7B/P5/AT5+ub58BUHDRfo6PENAwYDAA/5Bgze7AAX5v7yEwUAC/QMBf8A6/L9CO0H/PP/CA4LAQj5BvX+Cw8O8BEE8/LxDAULCv8I9wb1APcF8QT//+r8D/0FDPsKAQH++wkB/v35Dv8ZBv0DCv8C/f8CCu8C/gH+BATy/fgCBQcD/wYPAxHoCvsD+ADqAgT5BwcP/PTy//8R5/T5A+0J/OntBRIL8gsL7Pjy6wkG+fMZCggQAf8BCP4EAPsK/vj9BfwD/PcTAwT3+gT++AYH+977APb/A/jx+P7+9AoGCfMN/QXl+A/38QP8+gYT+f/oBfwJC/L8/vnv8fUD7wMDEAgA9g35DevuDQD0BvD46v0F7gHt+gH4+g/nC/QD6vL67fX0DwIG9wH5Dv37CQrvDPf/8yH/AvcI/gf6CAb0+u4L+QDu/AoI9/cN//j6+fL37f78+QL56wD97wP8DAcC+xzr/vYLCAMDEALr+BADCOj8/gEFBPwEAQP9BfLuBPP+Dfz3DCcb8gkK+f399gD4BfILEfr+A/oB+AXh7vT5BvsCAxX//fvv8O329/H/9u4U8/vwD/34BP3+Cfr7Evj9B/IYBQsIBw8PCPUEBAzr/Ab3BPYIEezn+fXpAu/+7vwCAQ0N+PEBBvsJ/v739AP7/ff+/AD9Bvj7AQH1//35/An7//0L"
  },
  {
   "id": "fiche#nombre-danalyses-par-jour",

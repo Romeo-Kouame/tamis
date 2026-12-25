@@ -80,7 +80,7 @@ Tamis est gratuit. Rien n'est vendu : ni abonnement, ni paiement, ni carte banca
 ## Formats et taille des fichiers acceptés
 page: /documentation
 
-Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. Pas de PDF, d'image, de photo, de Google Sheets ni de connexion directe à une base de données : il faut exporter en CSV ou en Excel.
+Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image, de photo ni de Google Sheets, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.
 
 ## Nombre d'analyses par jour
 page: /documentation

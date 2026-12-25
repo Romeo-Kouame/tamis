@@ -294,7 +294,7 @@ test('l\'assistant répond aux questions fréquentes, et reste utile sans IA', a
   await page.keyboard.press('Enter')
   // Sans clé d'IA, les passages trouvés dans la documentation remplacent la réponse rédigée.
   await boite.getByText(/Réponse rédigée par une IA|dit de plus proche/).waitFor({ timeout: 30_000 })
-  await boite.getByText(/Pas de PDF/).first().waitFor({ state: 'attached' })
+  await boite.getByText(/ne peut pas envoyer de PDF/).first().waitFor({ state: 'attached' })
   // La conversation suit le visiteur d'une page à l'autre ; Échap rend la main au bouton.
   await boite.getByRole('link', { name: 'Lire les conditions' }).click()
   await page.waitForURL('**/conditions')

@@ -13,12 +13,13 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from tamis_api.access import RelayOnly, Shared, address, limit
 from tamis_api.explain import Question
-from tamis_api.rag.search import Passage, open_index
+from tamis_api.rag.search import Passage, open_index, terms
 
 router = APIRouter(include_in_schema=False)
 
 MAX_ANSWER = 900
 GIVEN = 7  # passages lus par l'IA : assez pour trouver, assez peu pour tenir dans le quota
+OWN = 4  # dont ceux de la recherche principale, quand la question en suit une autre
 SHOWN = 3  # passages montrés au visiteur
 INTRODUCTION = "fiche#à-quoi-sert-tamis"
 
@@ -105,9 +106,9 @@ def find(asked: Asked) -> list[Passage]:
     found = index.search(asked.question, GIVEN)
     if asked.previous:
         both = index.search(f"{asked.previous[-1].question} {asked.question}", GIVEN)
-        # Les deux recherches se partagent les places, sans doublon.
-        found = list({p.id: p for pair in zip(found, both, strict=False) for p in pair}.values())
-        found = found[:GIVEN] or both
+        # Un seul mot utile (« Pourquoi ? ») : c'est une suite. Sinon, le sujet a pu changer.
+        first, then = (both, found) if len(terms(asked.question)) < 2 else (found, both)
+        found = list({p.id: p for p in [*first[:OWN], *then]}.values())[:GIVEN]
     # « C'est quoi ce site ? » n'a aucun mot utile : la présentation est toujours là.
     if all(p.id != INTRODUCTION for p in found):
         found = [*found[: GIVEN - 1], *(p for p in index.passages if p.id == INTRODUCTION)]

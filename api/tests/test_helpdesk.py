@@ -92,6 +92,14 @@ def test_a_follow_up_is_understood(ask: Callable[..., Any]) -> None:
     assert len(titles) == GIVEN
 
 
+def test_a_change_of_subject_is_understood(tamis: Tamis) -> None:
+    """La question précédente ne passe pas devant la nouvelle, surtout sans IA."""
+    before = {"question": "Est-ce gratuit ?", "answer": "Oui."}
+    body = {"question": "Puis-je envoyer un PDF ?", "previous": [before]}
+    answer = tamis.http.post("/v1/questions", json=body, headers=RELAY).json()
+    assert "Formats et taille des fichiers acceptés" in [s["title"] for s in answer["sources"]]
+
+
 def test_a_question_without_useful_words(ask: Callable[..., Any]) -> None:
     _, fake = ask(GOOD, {"question": "C'est quoi ce truc ?"})
     titles = [p["titre"] for p in json.loads(fake.questions[0].content)["passages"]]
