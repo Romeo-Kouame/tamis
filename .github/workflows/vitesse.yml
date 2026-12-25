@@ -1,0 +1,26 @@
+# Note de vitesse du vrai site sur un téléphone simulé. À lancer à la main : onglet Actions, « Vitesse ».
+name: Vitesse
+on:
+  workflow_dispatch:
+  push:
+    branches: [mesure-vitesse]
+
+permissions:
+  contents: read
+
+jobs:
+  mesurer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        page: ["", "demo?vue=tableau", "documentation"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/vitesse.mjs "https://tamis-mocha.vercel.app/$PAGE"
+        env:
+          PAGE: ${{ matrix.page }}
