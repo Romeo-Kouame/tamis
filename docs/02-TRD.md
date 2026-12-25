@@ -175,7 +175,22 @@ Importer tout en texte évite qu'une conversion silencieuse abîme les données,
 | Cohérence | 15 | Part de catégories sans variante d'écriture |
 | Unicité | 15 | Part de lignes non dupliquées |
 
-Les valeurs aberrantes sont signalées sans baisser le score, car elles peuvent être réelles. La méthode de détection est l'écart interquartile.
+Les notes sont arrondies vers le bas : 100 signifie sans défaut. Les valeurs aberrantes sont signalées sans baisser le score, car elles peuvent être réelles. La méthode de détection est l'écart interquartile, appliqué aussi aux ordres de grandeur (logarithme) pour les montants, à partir de 20 valeurs.
+
+**Résultats du diagnostic (25 décembre 2026)** :
+
+| Vérification | Résultat |
+|---|---|
+| 5 jeux fictifs de `datasets/`, 562 erreurs connues | 562 trouvées |
+| 25 variantes aléatoires, erreurs plus discrètes | 2 761 trouvées sur 2 811, soit 98 % |
+| 15 tableaux sans erreur | Aucune fausse alerte, score de 100 |
+| Pire mémoire, conteneur limité à 440 Mo | 171 Mo |
+| CSV de 111 335 lignes, import et diagnostic | 5,4 s |
+| Excel de 165 000 lignes, import et diagnostic | 13,4 s |
+
+**Limite connue** : une valeur seulement 10 fois trop grande passe inaperçue dans une colonne aux montants très variés. Ces jeux étant fictifs, les résultats sur de vrais fichiers peuvent être moins bons ; ils serviront à compléter les tests.
+
+**Types proposés** : nombre, date, oui/non, catégorie, identifiant, texte. Une colonne reçoit un type si 80 % de ses valeurs le suivent. Un code à zéro initial est un identifiant, jamais un nombre. Un nombre ou une date lisible de deux façons (`1,234`, `03/04/2025`) est signalé comme ambigu.
 
 ### 6.4 Analyses et niveau de confiance
 

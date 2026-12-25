@@ -1,0 +1,893 @@
+commande,expedie_le,code_postal,transporteur,poids_kg,distance_km,statut,commentaire
+CMD10000,2025-11-15 10:47:00,13008,Rapido,23.59,259,Livré,"Laisser au gardien, 2e porte n°0"
+CMD10001,2025-02-27 11:30:00,06200,Navette du Sud,15.41,591,Livré,n°1
+CMD10002,2025-04-21 12:17:00,06200,Navette du Sud,4.81,77,Livré,"Colis dit ""fragile"" n°2"
+CMD10003,2025-03-06 08:00:00,01000,TransEx,21.75,173,Livré,"Appeler avant
+de livrer n°3"
+CMD10004,2025-06-10 09:34:00,06200,TransEx,26.37,711,Livré,"Colis dit ""fragile"" n°4"
+CMD10005,2025-06-02 06:23:00,59000,TransEx,26.23,274,Livré,"Appeler avant
+de livrer n°5"
+CMD10006,2025-06-04 19:38:00,75011,Rapido,16.85,728,Livré,n°6
+CMD10007,2025-06-08 11:52:00,13008,Navette du Sud,19.62,193,En cours,"Colis dit ""fragile"" n°7"
+CMD10008,2025-12-27 08:03:00,13008,Rapido,26.60,370,Livré,n°8
+CMD10009,2025-10-09 18:26:00,13008,Navette du Sud,16.37,13,En cours,n°9
+CMD10010,2025-12-29 08:39:00,06200,Rapido,21.26,477,Livré,"Appeler avant
+de livrer n°10"
+CMD10011,2025-09-26 10:49:00,59000,Rapido,16.68,380,Livré,n°11
+CMD10012,2025-08-10 07:13:00,13008,Colis Plus,25.74,352,Livré,n°12
+CMD10013,2025-06-09 16:20:00,13008,TransEx,22.45,645,Livré,"Appeler avant
+de livrer n°13"
+CMD10014,2025-09-05 08:46:00,01000,Rapido,27.63,550,Livré,n°14
+CMD10015,2025-05-02 17:38:00,13008,Colis Plus,12.98,435,Livré,n°15
+CMD10016,2025-11-23 06:51:00,59000,Colis Plus,23.54,137,Retourné,"Laisser au gardien, 2e porte n°16"
+CMD10017,2025-11-19 20:50:00,59000,Rapido,5.06,385,Livré,n°17
+CMD10018,2025-08-04 10:09:00,59000,TransEx,27.34,468,En cours,"Appeler avant
+de livrer n°18"
+CMD10019,2025-09-03 10:18:00,59000,Navette du Sud,25.29,119,Livré,"Laisser au gardien, 2e porte n°19"
+CMD10020,2025-11-18 20:31:00,13008,TransEx,2.86,282,En cours,"Appeler avant
+de livrer n°20"
+CMD10021,2025-02-02 18:50:00,13008,Rapido,21.37,376,En cours,"Appeler avant
+de livrer n°21"
+CMD10022,2025-09-06 10:49:00,13008,Colis Plus,18.33,598,,"Colis dit ""fragile"" n°22"
+CMD10023,2025-10-08 18:16:00,13008,Colis Plus,13.18,516,Livré,"Appeler avant
+de livrer n°23"
+CMD10024,2025-05-21 16:22:00,59000,Colis Plus,25.86,180,En cours,"Appeler avant
+de livrer n°24"
+CMD10025,2025-06-21 14:09:00,75011,TransEx,5.88,374,En cours,"Appeler avant
+de livrer n°25"
+CMD10026,2025-12-21 07:46:00,59000,TransEx,17.42,598,En cours,"Colis dit ""fragile"" n°26"
+CMD10027,2025-06-04 15:35:00,13008,Rapido,5.80,604,En cours,"Laisser au gardien, 2e porte n°27"
+CMD10028,2025-04-23 18:43:00,06200,Rapido,27.63,235,Livré,n°28
+CMD10029,2025-03-10 07:20:00,06200,  Navette du Sud,5.74,40,Livré,"Colis dit ""fragile"" n°29"
+CMD10030,2025-06-29 12:42:00,75011,Rapido,16.69,45000,Livré,n°30
+CMD10031,2025-06-29 12:17:00,59000,Rapido,19.41,564,Livré,n°31
+CMD10032,2025-10-09 15:19:00,01000,Colis Plus,15.45,351,Retourné,"Appeler avant
+de livrer n°32"
+CMD10033,2025-06-30 19:08:00,59000,Navette du Sud,22.84,661,En cours,"Appeler avant
+de livrer n°33"
+CMD10034,2025-08-28 08:10:00,75011,Navette du Sud,15.96,207,Livre,n°34
+CMD10035,2025-06-29 19:57:00,01000,Navette du Sud,3.38,583,Retourné,"Laisser au gardien, 2e porte n°35"
+CMD10036,2025-06-16 16:56:00,75011,Navette du Sud,12.25,235,En cours,"Appeler avant
+de livrer n°36"
+CMD10037,2025-09-03 17:24:00,59000,TransEx,16.84,270,Livré,"Colis dit ""fragile"" n°37"
+CMD10038,2025-05-09 12:01:00,13008,Colis Plus,13.97,297,Livré,"Colis dit ""fragile"" n°38"
+CMD10039,2025-01-13 07:42:00,75011,Navette du Sud,7.18,44,Livré,"Colis dit ""fragile"" n°39"
+CMD10040,2025-01-07 13:34:00,75011,Colis Plus,7.12,489,Livré,"Laisser au gardien, 2e porte n°40"
+CMD10041,2025-09-08 10:54:00,06200,Colis Plus,8.49,626,En cours,n°41
+CMD10042,2025-01-09 18:08:00,13008,Colis Plus,15.12,348,Retourné,"Appeler avant
+de livrer n°42"
+CMD10043,2025-09-29 06:29:00,13008,Colis Plus,19.22,608,Livré,n°43
+CMD10044,2025-01-02 10:35:00,59000,Rapido,24.91,562,Livré,n°44
+CMD10045,2025-08-08 18:51:00,59000,Navette du Sud,24.10,398,En cours,"Colis dit ""fragile"" n°45"
+CMD10046,2025-12-16 19:46:00,06200,Colis Plus,null,780,Livré,"Appeler avant
+de livrer n°46"
+CMD10047,2025-01-02 17:49:00,59000,Colis Plus,18.30,487,Livré,"Laisser au gardien, 2e porte n°47"
+CMD10048,2025-03-26 13:44:00,75011,Navette du Sud,27.25,554,Livré,"Colis dit ""fragile"" n°48"
+CMD10049,2025-10-27 14:51:00,01000,Rapido,20.62,277,Livré,n°49
+CMD10050,2025-12-06 06:21:00,59000,Rapido,27.95,722,En cours,n°50
+CMD10051,2025-03-05 19:07:00,06200,Rapido,,141,Livré,"Colis dit ""fragile"" n°51"
+CMD10052,2025-03-18 08:39:00,06200,Navette du Sud,22.54,72,Retourné,"Laisser au gardien, 2e porte n°52"
+CMD10053,2025-01-23 14:06:00,59000,Rapido,8.12,588,Retourné,n°53
+CMD10054,2025-07-24 20:39:00,06200,Rapido,12.31,326,Retourné,"Colis dit ""fragile"" n°54"
+CMD10055,2025-09-08 11:41:00,13008,Rapido,4.22,305,Livré,"Appeler avant
+de livrer n°55"
+CMD10056,2025-10-12 14:39:00,06200,Colis Plus,2.14,245,,"Appeler avant
+de livrer n°56"
+CMD10057,2025-09-22 08:51:00,06200,Colis Plus,12.91,402,Livré,"Laisser au gardien, 2e porte n°57"
+CMD10058,2025-01-10 16:21:00,01000,Rapido,2.92,131,En cours,"Colis dit ""fragile"" n°58"
+CMD10059,2025-05-03 12:56:00,59000,Navette du Sud,26.99,114,En cours,n°59
+CMD10060,2025-10-05 17:24:00,01000,TransEx,26.47,443,Livré,n°60
+CMD10061,2025-02-12 20:42:00,59000,TransEx,4.26,643,Livré,"Appeler avant
+de livrer n°61"
+CMD10062,2025-05-01 10:21:00,75011,Colis Plus,22.37,391,Livré,"Appeler avant
+de livrer n°62"
+CMD10063,2025-11-28 10:51:00,59000,Colis Plus,14.68,610,Retourné,"Laisser au gardien, 2e porte n°63"
+CMD10064,2025-04-03 12:04:00,01000,Rapido,1.32,211,livré,n°64
+CMD10065,2025-09-08 20:59:00,59000,Colis Plus,0.41,485,Livré,"Colis dit ""fragile"" n°65"
+CMD10066,2025-06-15 13:29:00,01000,TransEx,4.67,166,Livré,"Appeler avant
+de livrer n°66"
+CMD10067,2025-07-17 19:56:00,59000,TransEx,15.64,116,Livré,"Laisser au gardien, 2e porte n°67"
+CMD10068,2025-05-27 16:15:00,01000,Naette du Sud,25.14,356,Livré,"Appeler avant
+de livrer n°68"
+CMD10069,2025-01-31 17:01:00,59000,Navstte du Sud,23.83,163,Livré,"Appeler avant
+de livrer n°69"
+CMD10070,2025-05-30 13:43:00,06200,TransEx,1.33,735,Livré,"Laisser au gardien, 2e porte n°70"
+CMD10071,2025-12-03 07:39:00,59000,Colis Plus,19.18,192,En cours,"Appeler avant
+de livrer n°71"
+CMD10072,2025-05-25 07:46:00,59000,TransEx,21.81,183,Livré,n°72
+CMD10073,2025-11-27 15:27:00,13008,Rapido,13.15,467,Livré,"Laisser au gardien, 2e porte n°73"
+CMD10074,2025-01-24 06:35:00,75011,Colis Plus,26.33,737,Livré,"Laisser au gardien, 2e porte n°74"
+CMD10075,2025-09-09 07:59:00,59000,Rapido,19.25,663,Livré,"Colis dit ""fragile"" n°75"
+CMD10076,2025-07-23 18:03:00,01000,Colis Plus,23.40,460,Livré,n°76
+CMD10077,2025-01-20 09:11:00,75011,Navette du Sud,5.59,243,Livré,"Appeler avant
+de livrer n°77"
+CMD10078,2025-02-25 07:34:00,06200,Rapido,24.05,223,Retourné,n°78
+CMD10079,2025-08-14 14:22:00,59000,Navette du Sud,16.17,389,En cours,"Laisser au gardien, 2e porte n°79"
+CMD10080,2025-01-07 20:48:00,13008,Navette du Sud,25.01,233,En cours,n°80
+CMD10081,2025-03-13 10:30:00,01000,Colis Plus,23.02,324,Livré,"Laisser au gardien, 2e porte n°81"
+CMD10082,demain,06200,Rapido,22.45,594,Livré,"Appeler avant
+de livrer n°82"
+CMD10083,2025-02-01 13:44:00,06200,Rapido,19.82,296,Livré,n°83
+CMD10084,2025-02-06 12:49:00,13008,Navette du Sud,21.16,573,Livré,"Appeler avant
+de livrer n°84"
+CMD10085,2025-12-01 18:08:00,75011,Rapido,12.60,708,Livré,n°85
+CMD10086,2025-12-26 12:17:00,01000,Navette du Sud,-7.50,332,Livré,"Appeler avant
+de livrer n°86"
+CMD10087,2025-03-28 08:16:00,59000,Colis Plus,8.28,69,En cours,n°87
+CMD10088,2025-01-15 07:03:00,06200,Colis Plus,12.43,268,Retourné,n°88
+CMD10089,2025-04-29 14:27:00,06200,Colis Plus,5.95,370,Livré,"Laisser au gardien, 2e porte n°89"
+CMD10090,2025-10-27 15:52:00,06200,  Rapido,7.80,624,Livré,"Laisser au gardien, 2e porte n°90"
+CMD10091,2025-08-17 18:27:00,59000,Rapido,9.60,460,Livré,"Colis dit ""fragile"" n°91"
+CMD10092,2025-11-02 12:10:00,59000,Rapido,21.58,168,En cours,"Colis dit ""fragile"" n°92"
+CMD10093,2025-09-09 15:00:00,01000,TransEx,22.87,433,Livré,"Laisser au gardien, 2e porte n°93"
+CMD10094,2025-01-01 06:58:00,75011,TransEx,13.70,366,Livré,"Colis dit ""fragile"" n°94"
+CMD10095,2025-04-21 09:17:00,06200,Colis Plus,15.92,369,Livré,"Appeler avant
+de livrer n°95"
+CMD10096,2025-06-30 18:15:00,01000,Navette du Sud,11.46,150,Livré,"Laisser au gardien, 2e porte n°96"
+CMD10097,2025-09-08 12:02:00,01000,TransEx,11.36,775,Livré,"Laisser au gardien, 2e porte n°97"
+CMD10098,2025-06-15 13:43:00,59000,Rapido,22.49,389,Livré,n°98
+CMD10099,2025-09-20 15:37:00,75011,TransEx,22.85,26,Livré,n°99
+CMD10100,2025-11-09 10:32:00,59000,Navetet du Sud,15.46,711,Livré,"Colis dit ""fragile"" n°100"
+CMD10101,2025-10-24 20:59:00,75011,Rapido,15.21,430,Livré,n°101
+CMD10102,2025-12-14 18:33:00,06200,Colis Plus,8.30,31,Livré,"Appeler avant
+de livrer n°102"
+CMD10103,2025-11-09 15:55:00,59000,Colis Plus,27.13,18,Livré,"Laisser au gardien, 2e porte n°103"
+CMD10104,2025-02-06 06:48:00,01000,Colis Plus,25.16,708,Retourné,"Laisser au gardien, 2e porte n°104"
+CMD10105,2025-09-05 14:05:00,01000,TransEx,9.84,561,Livré,"Colis dit ""fragile"" n°105"
+CMD10106,2025-01-02 16:24:00,59000,TransEx,21.12,545,Livré,"Appeler avant
+de livrer n°106"
+CMD10107,2025-07-17 11:06:00,75011,Colis Plus,7.27,106,Livré,"Appeler avant
+de livrer n°107"
+CMD10108,2025-06-06 18:17:00,75011,Rapido,25.16,175,Livré,"Colis dit ""fragile"" n°108"
+CMD10109,2025-04-05 09:41:00,01000,Navette du Sud,11.91,439,En cours,"Laisser au gardien, 2e porte n°109"
+CMD10110,2025-06-04 12:17:00,01000,Colis Plus,5.57,35,Livré,n°110
+CMD10111,2025-06-01 15:35:00,75011,TransEx,12.37,337,,n°111
+CMD10112,2025-11-27 18:44:00,13008,Rapido,2.09,500,livré,n°112
+CMD10113,2025-06-13 09:54:00,59000,Navette du Sud,25.98,238,Retourné,"Colis dit ""fragile"" n°113"
+CMD10114,2025-02-21 06:12:00,06200,Rapido,2.96,159,Livré,n°114
+CMD10115,2025-10-22 18:28:00,13008,TransEx,20.08,566,Retourné,n°115
+CMD10116,2025-07-07 07:52:00,01000,TransEx,6.10,387,Livré,"Colis dit ""fragile"" n°116"
+CMD10117,2025-12-15 17:48:00,01000,TransEx,11.53,45000,En cours,"Colis dit ""fragile"" n°117"
+CMD10118,2025-01-03 07:38:00,13008,TransEx,19.27,511,Livré,"Appeler avant
+de livrer n°118"
+CMD10119,2025-02-06 13:48:00,13008,Rapido,3.62,494,Livré,"Laisser au gardien, 2e porte n°119"
+CMD10120,2025-06-25 12:09:00,13008,Navette du Sud,18.13,94,Retourné,n°120
+CMD10121,2025-06-01 12:21:00,01000,  Navette du Sud,1.79,434,Livré,"Appeler avant
+de livrer n°121"
+CMD10122,2025-12-08 17:04:00,06200,Colis Plus,27.10,570,En cours,"Colis dit ""fragile"" n°122"
+CMD10123,2025-04-03 14:54:00,59000,TransEx,2.93,368,Livré,n°123
+CMD10124,2025-01-03 19:49:00,06200,Colis Plus,22.77,25,Livré,"Colis dit ""fragile"" n°124"
+CMD10125,2025-07-16 19:33:00,01000,Rapido,27.21,202,En cours,n°125
+CMD10126,2025-08-30 14:05:00,13008,Navette du Sud,2.5.1,58,Livré,"Colis dit ""fragile"" n°126"
+CMD10127,2025-09-14 12:55:00,75011,Rapido,6.35,435,Livré,"Colis dit ""fragile"" n°127"
+CMD10128,2025-07-13 06:52:00,06200,Colis Plus,4.49,199,Livré,n°128
+CMD10129,2025-07-09 09:25:00,59000,TransEx,7.88,485,Livré,"Appeler avant
+de livrer n°129"
+CMD10130,2025-01-02 16:40:00,01000,TransEx,21.32,82,Livré,"Colis dit ""fragile"" n°130"
+CMD10131,2025-01-19 20:26:00,06200,TransEx,18.29,769,En cours,"Appeler avant
+de livrer n°131"
+CMD10132,2025-11-03 13:08:00,59000,Trans-Ex,2.53,377,Retourné,n°132
+CMD10133,2025-01-08 08:51:00,59000,Rapido,7.76,775,Livré,"Appeler avant
+de livrer n°133"
+CMD10134,2025-04-20 08:18:00,75011,Rapido,8.23,112,N/A,"Appeler avant
+de livrer n°134"
+CMD10135,2025-06-05 11:58:00,59000,Navette du Sud,27.06,250,Retourné,"Laisser au gardien, 2e porte n°135"
+CMD10136,2025-05-15 06:34:00,01000,Navette du Sud,2500.00,496,Livré,n°136
+CMD10012,2025-08-10 07:13:00,13008,Colis Plus,25.74,352,Livré,n°12
+CMD10137,2025-01-08 18:13:00,59000,TransEx,14.31,98000,Livré,"Appeler avant
+de livrer n°137"
+CMD10138,2025-01-29 18:32:00,06200,Rapido,19.51,358,Livré,"Appeler avant
+de livrer n°138"
+CMD10139,2025-08-14 13:06:00,01000,Colis Plus,16.10,286,Retourné,"Colis dit ""fragile"" n°139"
+CMD10140,2025-07-13 10:54:00,06200,Rapido,18.19,60,Livré,"Colis dit ""fragile"" n°140"
+CMD10141,2025-02-20 20:32:00,13008,Colis Plus,23.30,145,En cours,"Appeler avant
+de livrer n°141"
+CMD10142,2025-02-02 13:00:00,75011,TransEx,16.04,47,Livré,n°142
+CMD10143,2025-03-01 11:56:00,06200,Colis Plus,27.10,273,Livré,"Colis dit ""fragile"" n°143"
+CMD10144,2025-03-15 17:07:00,13008,Colis Plus,23.29,644,Livré,"Colis dit ""fragile"" n°144"
+CMD10145,2025-03-27 16:50:00,06200,Colis Plus,16.74,453,Livré,"Laisser au gardien, 2e porte n°145"
+CMD10146,2025-10-17 06:57:00,13008,Rapido,0.67,48,Retourné,"Colis dit ""fragile"" n°146"
+CMD10147,2025-12-12 19:41:00,01000,Rapido,16.65,124,Livré,"Colis dit ""fragile"" n°147"
+CMD10148,2025-11-10 15:14:00,75011,Rapido,19.88,740,Retourné,n°148
+CMD10149,2025-01-22 07:45:00,59000,Colis Plus,18.31,558,Livré,"Appeler avant
+de livrer n°149"
+CMD10150,2025-03-03 12:48:00,13008,Colis Plus,12.91,310,Livré,"Appeler avant
+de livrer n°150"
+CMD10151,2025-09-22 16:57:00,59000,Navette du Sud,10.91,675,Livré,"Appeler avant
+de livrer n°151"
+CMD10152,2025-06-11 15:13:00,59000,Rapido,4.55,85,Livré,"Colis dit ""fragile"" n°152"
+CMD10153,2025-11-15 14:41:00,59000,TransEx,5.83,506,Livré,"Colis dit ""fragile"" n°153"
+CMD10154,2025-10-21 11:58:00,01000,TransEx,12.37,580,En cours,"Laisser au gardien, 2e porte n°154"
+CMD10155,2025-10-12 09:42:00,06200,Navette du Sud,15.64,261,Livré,"Appeler avant
+de livrer n°155"
+CMD10156,2025-11-12 07:12:00,13008,Navette du Sud,10.27,532,Livré,"Colis dit ""fragile"" n°156"
+CMD10157,2025-11-19 17:41:00,01000,Rapido,19.44,117,Livré,n°157
+CMD10158,2025-02-22 19:40:00,13008,TransEx,1.78,560,Livré,"Laisser au gardien, 2e porte n°158"
+CMD10159,2025-11-22 11:46:00,13008,Rapido,11.67,341,Livré,"Appeler avant
+de livrer n°159"
+CMD10160,2025-02-02 10:45:00,13008,Navette du Sud,27.97,422,Livré,n°160
+CMD10161,2025-06-04 07:11:00,01000,Rapido,22.22,522,Livré,n°161
+CMD10162,2025-08-25 12:04:00,06200,Navette du Sud,1.14,582,En cours,"Appeler avant
+de livrer n°162"
+CMD10163,2025-11-30 07:43:00,75011,Colis Plus,26.16,81,En cours,"Colis dit ""fragile"" n°163"
+CMD10164,2025-02-22 08:49:00,06200,Rapido,17.38,101,Livré,"Colis dit ""fragile"" n°164"
+CMD10165,2025-08-12 07:17:00,13008,Navette du Sud,27.25,442,Livré,"Laisser au gardien, 2e porte n°165"
+CMD10166,2025-09-21 20:08:00,59000,TransEx,25.76,337,En cours,n°166
+CMD10167,2025-03-13 10:03:00,59000,Colis Plus,12.63,591,En cours,"Appeler avant
+de livrer n°167"
+CMD10168,2025-05-26 08:47:00,13008,Navette du Sud,13.39,780,Retourné,n°168
+CMD10169,2025-03-10 15:12:00,59000,Rapido,12.69,243,Livré,"Laisser au gardien, 2e porte n°169"
+CMD10170,2025-03-27 16:05:00,59000,Colis Plus,17.50,697,Livré,"Colis dit ""fragile"" n°170"
+CMD10171,2025-02-23 10:37:00,13008,Colis Plus,19.66,559,En cours,n°171
+CMD10172,2025-04-16 18:01:00,13008,Navette du Sud,18.04,504,En cours,"Appeler avant
+de livrer n°172"
+CMD10173,2025-11-06 11:03:00,13008,TransEx,,305,Livré,"Appeler avant
+de livrer n°173"
+CMD10174,2025-03-07 10:41:00,06200,Rapido,0.43,167,Livré,"Colis dit ""fragile"" n°174"
+CMD10175,2025-12-05 10:26:00,75011,  Navette du Sud,9.78,753,En cours,"Appeler avant
+de livrer n°175"
+CMD10176,2025-12-31 17:39:00,01000,TransEx,16.32,671,Livré,"Colis dit ""fragile"" n°176"
+CMD10177,2025-08-27 19:23:00,01000,TransEx,15.17,494,Livré,"Laisser au gardien, 2e porte n°177"
+CMD10178,2025-03-28 08:54:00,75011,TransEx,18.78,412,Livré,"Colis dit ""fragile"" n°178"
+CMD10179,2025-08-02 16:55:00,06200,Colis Plus,25.79,213,Livré,n°179
+CMD10180,2025-09-15 11:27:00,75011,Colis Plus,6.56,100,Livré,"Colis dit ""fragile"" n°180"
+CMD10181,2025-12-18 17:03:00,13008,Rapido,4.47,62,En cours,n°181
+CMD10182,2025-04-08 18:12:00,01000,TransEx,13.04,452,En cours,"Colis dit ""fragile"" n°182"
+CMD10183,2025-05-29 14:04:00,01000,Navette du Sud,23.44,632,Retourné,"Laisser au gardien, 2e porte n°183"
+CMD10184,2025-01-11 16:56:00,59000,TransEx,27.13,717,Livré,"Laisser au gardien, 2e porte n°184"
+CMD10185,2025-02-21 14:23:00,01000,TransEx.,6.48,7,Livré,"Colis dit ""fragile"" n°185"
+CMD10186,2025-01-30 10:12:00,59000,Navette du Sud,4.98,121,Livré,"Laisser au gardien, 2e porte n°186"
+CMD10187,2025-04-22 08:25:00,59000,TransEx,11.68,30,Livré,"Colis dit ""fragile"" n°187"
+CMD10188,2025-09-26 18:12:00,13008,Rapido,24.43,436,Livré,"Colis dit ""fragile"" n°188"
+CMD10189,2025-04-08 09:20:00,75011,Colis Plus,20.16,51,Livré,"Laisser au gardien, 2e porte n°189"
+CMD10190,2025-07-07 16:06:00,75011,Navette du Sud,10.40,151,Livré,"Laisser au gardien, 2e porte n°190"
+CMD10191,2025-01-04 14:09:00,59000,Rapido,20.90,721,En cours,"Colis dit ""fragile"" n°191"
+CMD10192,2025-06-16 17:59:00,01000,Navette du Sud,4.55,10,Livré,"Appeler avant
+de livrer n°192"
+CMD10193,2025-09-02 10:51:00,75011,Navette du Sud,24.86,341,Retourné,"Colis dit ""fragile"" n°193"
+CMD10194,2025-03-29 12:27:00,75011,Navette du Sud,27.39,20,Livré,"Colis dit ""fragile"" n°194"
+CMD10195,2025-05-31 07:52:00,75011,Rapido,21.83,499,Livré,n°195
+CMD10196,2025-12-07 16:38:00,13008,Rapido,2.64,337,Livré,"Laisser au gardien, 2e porte n°196"
+CMD10197,2025-06-14 11:54:00,01000,Colis Plus,17.77,130,En cours,n°197
+CMD10198,2025-11-25 19:58:00,01000,Rapido,13.84,484,Livré,"Colis dit ""fragile"" n°198"
+CMD10199,2025-06-05 08:27:00,13008,Navette du Sud,16.20,694,En cours,"Laisser au gardien, 2e porte n°199"
+CMD10200,2025-05-29 19:05:00,75011,Colis Plus,2.41,389,Livré,"Colis dit ""fragile"" n°200"
+CMD10201,2025-02-19 08:22:00,59000,Rapido,27.68,218,Livré,n°201
+CMD10202,2025-08-25 11:06:00,59000,Colis Plus,2.5.1,467,Livré,"Laisser au gardien, 2e porte n°202"
+CMD10203,2025-05-27 10:16:00,59000,Colis Plus,14.57,99,En cours,"Colis dit ""fragile"" n°203"
+CMD10204,2025-07-31 16:12:00,75011,Navette du Sud,26.18,130,Livré,n°204
+CMD10205,2025-08-13 11:56:00,01000,Colis Plus,22.10,435,Retourné,n°205
+CMD10206,2025-03-31 06:28:00,06200,Colis Plus,1.54,115,Retourné,n°206
+CMD10207,2025-02-04 20:05:00,13008,Colis Plus,8.25,676,Livré,n°207
+CMD10208,2025-08-10 13:18:00,06200,Colis Plus,14.97,526,Retourné,"Colis dit ""fragile"" n°208"
+CMD10209,2025-08-27 15:29:00,01000,TransEx,10.49,331,Retourné,n°209
+CMD10210,2025-02-26 13:56:00,13008,Colis Plus,25.80,352,Livré,"Colis dit ""fragile"" n°210"
+CMD10211,2025-07-25 19:28:00,13008,TransEx,4.39,748,En cours,"Colis dit ""fragile"" n°211"
+CMD10212,2025-07-02 10:11:00,06200,Navette du Sdu,0.66,703,Livré,"Appeler avant
+de livrer n°212"
+CMD10213,2025-05-11 09:39:00,06200,Navette du Sud,25.55,532,En cours,n°213
+CMD10214,2025-05-27 12:02:00,06200,TransEx,18.59,253,En cours,n°214
+CMD10215,2025-02-28 18:35:00,13008,Rapido,9.75,630,Livré,"Laisser au gardien, 2e porte n°215"
+CMD10216,2025-01-07 06:12:00,59000,Rapido,7.94,542,Livré,n°216
+CMD10217,2025-04-25 11:50:00,13008,TransEx,10.56,21,Livré,n°217
+CMD10218,2025-04-09 07:44:00,13008,Rapido,7.24,70,Livré,"Appeler avant
+de livrer n°218"
+CMD10219,2025-06-22 10:26:00,06200,Colis Plus,8.85,404,Livré,"Laisser au gardien, 2e porte n°219"
+CMD10220,2025-09-09 19:00:00,13008,Navette du Sud,23.85,60,En cours,"Laisser au gardien, 2e porte n°220"
+CMD10221,2025-07-16 16:36:00,01000,Colis Plus,13.77,708,Livré,n°221
+CMD10222,2025-08-23 08:07:00,01000,TransEx,9.23,250,Retourné,"Colis dit ""fragile"" n°222"
+CMD10223,2025-01-04 19:44:00,01000,Colis Plus,14.80,365,Livré,"Appeler avant
+de livrer n°223"
+CMD10224,2025-11-21 09:54:00,75011,Colis Plus,-,706,Livré,"Laisser au gardien, 2e porte n°224"
+CMD10225,2025-04-27 20:00:00,75011,Colis Plus,2.86,246,Livré,"Colis dit ""fragile"" n°225"
+CMD10226,2025-12-07 16:37:00,06200,Colis Plus,23.63,145,Livré,"Laisser au gardien, 2e porte n°226"
+CMD10227,2025-03-02 15:37:00,75011,Navette du Sud,6.52,453,Livré,"Appeler avant
+de livrer n°227"
+CMD10228,2025-02-10 15:11:00,75011,Navette du Sud,22.50,669,Livré,"Appeler avant
+de livrer n°228"
+CMD10229,2025-10-18 13:33:00,01000,Colis Plus,0.78,173,Retourné,"Laisser au gardien, 2e porte n°229"
+CMD10230,2025-12-02 18:19:00,59000,Colis Plus,23.53,619,Retourné,"Appeler avant
+de livrer n°230"
+CMD10231,2025-03-10 09:28:00,75011,TransEx,20.87,629,Livré,"Colis dit ""fragile"" n°231"
+CMD10101,2025-10-24 20:59:00,75011,Rapido,15.21,430,Livré,n°101
+CMD10232,2025-04-03 10:34:00,01000,TransEx,7.85,169,Livré,"Colis dit ""fragile"" n°232"
+CMD10233,2025-05-19 07:40:00,13008,Colis Plus,19.58,643,Livré,n°233
+CMD10234,2025-11-06 09:17:00,59000,Navette du Sud,22.70,72,En cours,"Colis dit ""fragile"" n°234"
+CMD10235,2025-09-06 08:25:00,59000,Rapido,21.67,411,Retourné,n°235
+CMD10236,2025-04-14 14:49:00,13008,Colis Plus,,183,Livré,"Colis dit ""fragile"" n°236"
+CMD10237,2025-11-12 18:39:00,06200,Navette du Sud,19.94,730,Livré,n°237
+CMD10238,2025-05-25 18:14:00,59000,Navette du Sud,13.63,743,Livré,"Colis dit ""fragile"" n°238"
+CMD10239,2025-09-04 13:28:00,75011,  TransEx,27.77,335,Livré,"Laisser au gardien, 2e porte n°239"
+CMD10240,2025-02-13 07:49:00,59000,Navette du Sud,15.30,15,Livré,n°240
+CMD10241,2025-09-07 17:39:00,06200,Rapido,22.56,70,Livré,"Colis dit ""fragile"" n°241"
+CMD10242,2025-04-05 07:48:00,01000,Colis Plus,22.16,450,En cours,"Appeler avant
+de livrer n°242"
+CMD10243,2025-04-25 08:31:00,75011,Navette du Sud,23.80,579,Livré,n°243
+CMD10244,2025-10-28 11:00:00,59000,Rapido,6.02,565,Livré,"Appeler avant
+de livrer n°244"
+CMD10245,2025-06-02 09:51:00,06200,Navette du Sud,18.82,586,En cours,"Colis dit ""fragile"" n°245"
+CMD10246,2025-04-30 11:26:00,13008,TransEx,10.44,4,Livré,n°246
+CMD10247,2025-03-18 09:20:00,13008,TransEx,26.40,366,Livré,"Appeler avant
+de livrer n°247"
+CMD10248,2025-02-23 16:35:00,59000,Colis Plus,3.64,540,Livré,n°248
+CMD10249,2025-03-15 16:50:00,01000,Rapido,12.53,152,En cours,"Laisser au gardien, 2e porte n°249"
+CMD10250,2025-06-12 11:11:00,01000,Navette du Sud,25.11,438,Livré,n°250
+CMD10251,2025-02-28 10:53:00,75011,Navette du Sud,20.75,102,Livré,"Appeler avant
+de livrer n°251"
+CMD10252,2025-06-07 14:29:00,06200,TransEx,10.43,571,Livré,"Appeler avant
+de livrer n°252"
+CMD10253,2025-02-12 12:27:00,75011,Rapido,12.91,321,En cours,n°253
+CMD10254,2025-06-07 14:49:00,01000,TransEx,27.77,116,Livré,"Laisser au gardien, 2e porte n°254"
+CMD10255,2025-11-25 14:39:00,59000,TransEx,18.98,692,En cours,"Appeler avant
+de livrer n°255"
+CMD10256,2025-04-14 08:45:00,01000,Rapido,3.74,419,Livré,n°256
+CMD10257,2025-12-12 13:21:00,75011,TransEx,25.17,508,Livré,"Laisser au gardien, 2e porte n°257"
+CMD10258,2025-04-27 19:31:00,59000,Colis Plus,2.29,91,Retourné,"Appeler avant
+de livrer n°258"
+CMD10259,2025-08-10 06:42:00,59000,Rapido,18.74,55,Livré,"Colis dit ""fragile"" n°259"
+CMD10260,2025-09-22 19:55:00,75011,TransEx,6.17,244,Livré,"Colis dit ""fragile"" n°260"
+CMD10261,2025-04-03 09:28:00,59000,TransEx,12.67,170,Livré,"Colis dit ""fragile"" n°261"
+CMD10262,2025-02-28 20:29:00,13008,Rapido,27.46,334,Livré,"Laisser au gardien, 2e porte n°262"
+CMD10263,2025-02-07 14:17:00,13008,Colis Plus,19.19,43,Livré,"Appeler avant
+de livrer n°263"
+CMD10264,2025-06-26 18:10:00,06200,Navette du Sud,14.65,385,Retourné,"Appeler avant
+de livrer n°264"
+CMD10265,2025-08-04 12:53:00,06200,TransEx,21.15,35,Livré,n°265
+CMD10266,2025-02-18 18:12:00,59000,Navette du Sud,18.94,120,Livré,"Laisser au gardien, 2e porte n°266"
+CMD10267,2025-07-09 09:25:00,01000,Rapido,10.84,326,Livré,"Appeler avant
+de livrer n°267"
+CMD10268,2025-03-22 12:21:00,13008,Colis Plus,13.99,178,Livré,n°268
+CMD10269,2025-08-24 11:14:00,01000,Navette du Sud,10.30,309,Livré,"Appeler avant
+de livrer n°269"
+CMD10270,2025-03-17 15:21:00,75011,Navette du Sud,21.50,173,En cours,"Laisser au gardien, 2e porte n°270"
+CMD10271,2025-07-21 13:50:00,13008,Rapido,22.20,732,Retourné,"Laisser au gardien, 2e porte n°271"
+CMD10272,2025-02-24 12:48:00,06200,Rapido,19.92,591,Livré,"Appeler avant
+de livrer n°272"
+CMD10273,2025-01-14 19:01:00,75011,Colis Plus,26.42,707,Livré,"Laisser au gardien, 2e porte n°273"
+CMD10274,2025-12-07 18:11:00,75011,Colis Plus,8.33,212,Retourné,"Colis dit ""fragile"" n°274"
+CMD10275,2025-12-30 08:08:00,75011,Navette du Sud,léger,636,Livré,"Colis dit ""fragile"" n°275"
+CMD10276,2025-06-14 17:16:00,13008,Colis Plus,1.35,295,Livre,"Colis dit ""fragile"" n°276"
+CMD10277,2025-11-08 14:49:00,06200,Colis Plus,22.06,115,Livré,n°277
+CMD10278,2025-11-03 12:41:00,75011,Rapido,23.94,141,En cours,"Colis dit ""fragile"" n°278"
+CMD10279,2025-01-19 13:38:00,13008,Colis Plus,null,593,Livré,n°279
+CMD10280,2025-09-27 18:47:00,75011,TransEx,16.64,593,Livré,"Colis dit ""fragile"" n°280"
+CMD10281,2025-03-08 20:46:00,01000,Colis Plus,8.16,644,Retourné,"Laisser au gardien, 2e porte n°281"
+CMD10282,2025-01-27 12:07:00,06200,Navette du Sud,21.36,224,En cours,n°282
+CMD10283,2025-05-20 17:00:00,01000,TransEx,16.64,686,Livré,"Colis dit ""fragile"" n°283"
+CMD10284,2025-09-16 15:31:00,13008,Rapido,6.76,565,En cours,"Appeler avant
+de livrer n°284"
+CMD10285,2025-11-30 15:54:00,59000,Rapido,18.37,647,Livré,"Appeler avant
+de livrer n°285"
+CMD10286,2025-03-10 16:02:00,59000,Rapido,11.87,371,Retourné,"Colis dit ""fragile"" n°286"
+CMD10287,2025-12-02 13:31:00,59000,TransEx,9.41,363,En cours,"Colis dit ""fragile"" n°287"
+CMD10288,2025-03-03 20:46:00,01000,Rapido,5.73,740,En cours,"Colis dit ""fragile"" n°288"
+CMD10289,2025-03-13 11:20:00,59000,Rapido,9.76,402,Livré,n°289
+CMD10290,2025-02-09 16:04:00,01000,TransEx,2.42,514,Livré,"Appeler avant
+de livrer n°290"
+CMD10291,2025-07-15 09:38:00,13008,TransEx,27.52,200,Livré,"Appeler avant
+de livrer n°291"
+CMD10292,2025-05-17 06:46:00,59000,Navette du Sud,6.47,628,Livré,"Laisser au gardien, 2e porte n°292"
+CMD10293,2025-10-30 15:09:00,01000,TransEx,12.58,204,Livré,n°293
+CMD10294,2025-12-13 11:50:00,13008,Navette du Sud,14.02,79,En cours,n°294
+CMD10295,2025-12-12 19:20:00,06200,Rapido,22.18,594,Livré,n°295
+CMD10296,2025-10-16 11:52:00,01000,Rapido,13.48,12,En cours,"Laisser au gardien, 2e porte n°296"
+CMD10297,2025-11-08 13:54:00,01000,TransEx,10.78,120,Livré,n°297
+CMD10298,2025-12-30 09:30:00,13008,Colis Plus,6.51,583,En cours,"Laisser au gardien, 2e porte n°298"
+CMD10299,2025-05-01 09:59:00,06200,TransEx.,3.84,609,Livré,"Colis dit ""fragile"" n°299"
+CMD10300,2025-01-09 16:56:00,13008,Navette du Sud,6.03,230,Livré,"Colis dit ""fragile"" n°300"
+CMD10301,2025-03-21 08:24:00,13008,TransEx,9.86,112,Livré,"Appeler avant
+de livrer n°301"
+CMD10302,2025-04-13 11:41:00,75011,Colis Plus,5.49,445,Livré,"Colis dit ""fragile"" n°302"
+CMD10303,2025-05-08 18:21:00,01000,TransEx,27.18,539,En cours,"Appeler avant
+de livrer n°303"
+CMD10304,2025-05-11 18:09:00,01000,Navette du Sud,27.14,128,En cours,"Laisser au gardien, 2e porte n°304"
+CMD10305,2025-05-11 17:49:00,13008,Colis Plus,1.94,454,Livré,"Colis dit ""fragile"" n°305"
+CMD10306,2025-04-30 13:11:00,75011,TransEx,7.54,779,Livré,"Laisser au gardien, 2e porte n°306"
+CMD10307,2025-12-29 16:27:00,01000,Rapido,7.81,431,Livré,"Appeler avant
+de livrer n°307"
+CMD10308,2025-02-26 15:56:00,01000,Navette du Sud,20.65,595,Livré,n°308
+CMD10309,2025-06-24 18:50:00,59000,Navette du Sud,11.12,568,Livré,"Appeler avant
+de livrer n°309"
+CMD10310,2025-12-07 15:31:00,06200,Navette du Sud,27.89,48,Livré,"Appeler avant
+de livrer n°310"
+CMD10311,2025-06-23 12:52:00,13008,Colis Plus,5.81,260,Livré,"Appeler avant
+de livrer n°311"
+CMD10312,2025-03-15 17:05:00,06200,Rapido,5.01,638,Livré,"Laisser au gardien, 2e porte n°312"
+CMD10313,2025-10-13 16:38:00,13008,Colis Plus,17.87,124,Livré,"Appeler avant
+de livrer n°313"
+CMD10314,2025-07-20 20:28:00,59000,TransEx,22.46,649,Livré,"Laisser au gardien, 2e porte n°314"
+CMD10315,2025-04-18 15:23:00,06200,  TransEx,7.74,170,En cours,"Appeler avant
+de livrer n°315"
+CMD10316,2025-08-04 19:59:00,59000,TransEx,8.08,356,Livré,"Appeler avant
+de livrer n°316"
+CMD10317,2025-03-24 16:25:00,01000,Navette du Sud,3.54,572,Livré,"Laisser au gardien, 2e porte n°317"
+CMD10318,2025-01-15 14:41:00,59000,TransEx,0.87,514,Livré,"Appeler avant
+de livrer n°318"
+CMD10319,2025-06-18 08:15:00,59000,Rapido,8.62,486,Livré,"Colis dit ""fragile"" n°319"
+CMD10320,2025-11-18 11:56:00,75011,Colis Plus,24.88,156,En cours,"Appeler avant
+de livrer n°320"
+CMD10321,2025-05-05 16:15:00,06200,TransEx,,186,Livré,"Colis dit ""fragile"" n°321"
+CMD10322,2025-09-09 16:28:00,06200,TransEx,11.82,543,Livré,"Laisser au gardien, 2e porte n°322"
+CMD10323,2025-03-31 17:50:00,13008,TransEx,0.44,305,Livré,"Colis dit ""fragile"" n°323"
+CMD10324,2025-11-16 15:39:00,01000,TransEx,17.93,264,Livré,n°324
+CMD10325,2025-08-21 20:21:00,06200,Rapido,15.32,227,En cours,"Laisser au gardien, 2e porte n°325"
+CMD10326,2025-11-20 16:59:00,13008,Navette du Sud,13.09,603,Livré,"Appeler avant
+de livrer n°326"
+CMD10327,2025-12-30 07:59:00,06200,Rapido,3.31,703,Livré,"Colis dit ""fragile"" n°327"
+CMD10328,2025-08-26 09:14:00,59000,Navette du Sud,22.93,74,Livré,"Colis dit ""fragile"" n°328"
+CMD10329,2025-06-07 11:15:00,59000,Rapido,26.96,142,Livré,"Appeler avant
+de livrer n°329"
+CMD10330,2025-06-26 20:56:00,75011,Rapido,12.79,568,Livré,"Laisser au gardien, 2e porte n°330"
+CMD10331,2025-08-27 07:35:00,75011,Navette du Sud,7.27,449,Livré,"Laisser au gardien, 2e porte n°331"
+CMD10332,2025-04-04 11:51:00,13008,TransEx,25.77,209,En cours,n°332
+CMD10333,2025-06-17 16:34:00,59000,Colis Plus,4.29,275,Livré,"Appeler avant
+de livrer n°333"
+CMD10334,2025-07-04 16:39:00,75011,Colis Plus,5.65,56,Livré,"Laisser au gardien, 2e porte n°334"
+CMD10335,2025-12-08 12:36:00,13008,TransEx,0.75,324,Livré,"Laisser au gardien, 2e porte n°335"
+CMD10336,2025-06-22 12:49:00,06200,Colis Plus,24.74,256,Livré,"Appeler avant
+de livrer n°336"
+CMD10337,2025-09-12 08:33:00,06200,Navette du Sud,19.04,151,Retourné,"Appeler avant
+de livrer n°337"
+CMD10338,2025-08-08 20:42:00,01000,Rapido,7.99,605,Livré,"Laisser au gardien, 2e porte n°338"
+CMD10339,2025-08-05 09:44:00,01000,Navette du Sud,21.17,354,Livré,"Appeler avant
+de livrer n°339"
+CMD10340,2025-07-20 19:02:00,06200,Colis Plus,26.45,454,Livré,n°340
+CMD10341,2025-03-30 15:06:00,01000,Rapido,1.56,615,Livré,"Colis dit ""fragile"" n°341"
+CMD10342,2025-10-02 16:17:00,75011,Colis Plus,,45,Livré,n°342
+CMD10343,2025-03-27 09:24:00,75011,Colis Plus,21.06,773,Livré,"Laisser au gardien, 2e porte n°343"
+CMD10344,2025-10-19 19:05:00,06200,Colis Plus,4.22,769,En cours,"Appeler avant
+de livrer n°344"
+CMD10345,2025-07-17 17:18:00,01000,Navette du Sud,23.95,189,Livré,"Appeler avant
+de livrer n°345"
+CMD10346,demain,13008,TransEx,16.19,750,En cours,"Laisser au gardien, 2e porte n°346"
+CMD10347,2025-05-04 20:41:00,75011,Navette du Sud,22.20,519,Livré,"Laisser au gardien, 2e porte n°347"
+CMD10348,2025-04-26 20:54:00,75011,TransEx,27.86,628,Livré,"Laisser au gardien, 2e porte n°348"
+CMD10349,2025-06-16 14:59:00,59000,TransEx,1.29,660,Livré,"Appeler avant
+de livrer n°349"
+CMD10350,2025-09-09 18:29:00,01000,Colis Plus,17.37,504,Livré,n°350
+CMD10351,2025-01-05 17:05:00,06200,TransEx,5.61,277,Livré,"Laisser au gardien, 2e porte n°351"
+CMD10352,2025-04-29 09:52:00,13008,TransEx,,29,Livré,"Laisser au gardien, 2e porte n°352"
+CMD10353,2025-03-04 16:10:00,13008,Navette du Sud,4.90,677,Livré,n°353
+CMD10354,2025-08-24 10:15:00,59000,Rapido,21.46,149,Retourné,"Laisser au gardien, 2e porte n°354"
+CMD10355,2025-12-19 20:55:00,06200,Navette du Sud,-,448,En cours,"Laisser au gardien, 2e porte n°355"
+CMD10356,2025-04-03 19:28:00,75011,Colis Plus,0.67,290,N/A,"Appeler avant
+de livrer n°356"
+CMD10357,2025-10-14 12:37:00,01000,Rapido,15.08,564,Livré,"Appeler avant
+de livrer n°357"
+CMD10358,2025-06-18 17:05:00,01000,TransEx,15.48,98000,En cours,"Appeler avant
+de livrer n°358"
+CMD10359,2025-04-21 07:02:00,59000,TransEx,6.95,183,Livré,n°359
+CMD10360,2025-01-11 06:05:00,01000,Colis Plus,25.05,433,Livré,n°360
+CMD10361,2025-01-02 12:39:00,75011,Colis Plus,1.94,559,Livré,n°361
+CMD10362,2025-06-02 11:45:00,06200,Navette du Sud,10.18,629,Livré,"Appeler avant
+de livrer n°362"
+CMD10363,2025-03-02 14:15:00,13008,TransEx,18.77,204,Retourné,"Laisser au gardien, 2e porte n°363"
+CMD10364,2025-09-20 13:16:00,13008,Navette du Sud,null,633,Livré,"Appeler avant
+de livrer n°364"
+CMD10365,2025-12-19 10:32:00,13008,Colis Plus,,201,Livré,"Laisser au gardien, 2e porte n°365"
+CMD10366,2025-07-19 09:31:00,01000,Colis Plus,10.36,605,En cours,"Colis dit ""fragile"" n°366"
+CMD10367,2025-07-08 16:29:00,75011,Navette du Sud,22.20,710,Livré,"Colis dit ""fragile"" n°367"
+CMD10368,2025-10-12 17:18:00,13008,TransEx,19.85,678,En cours,"Appeler avant
+de livrer n°368"
+CMD10369,2025-01-08 06:08:00,13008,Navette du Sud,17.97,414,Livré,"Appeler avant
+de livrer n°369"
+CMD10370,2025-04-11 07:09:00,06200,Navette du Sud,22.28,198,Livré,"Appeler avant
+de livrer n°370"
+CMD10371,2025-03-12 13:58:00,59000,TransEx,19.37,377,Retourné,n°371
+CMD10372,2025-10-10 15:01:00,75011,Navette du Sud,24.16,342,Livré,"Colis dit ""fragile"" n°372"
+CMD10373,2025-01-14 09:40:00,59000,Rapido,21.01,737,Livré,"Appeler avant
+de livrer n°373"
+CMD10374,2025-11-24 19:14:00,01000,Navette du Sud,4.95,206,En cours,"Colis dit ""fragile"" n°374"
+CMD10375,2025-11-24 17:03:00,75011,Navette du Sud,,362,Livré,n°375
+CMD10376,2025-04-11 06:10:00,59000,Rapido,11.57,131,Livré,"Laisser au gardien, 2e porte n°376"
+CMD10099,2025-09-20 15:37:00,75011,TransEx,22.85,26,Livré,n°99
+CMD10377,2025-12-17 18:12:00,75011,Colis Plus,25.84,203,Livré,"Colis dit ""fragile"" n°377"
+CMD10378,2025-11-12 14:49:00,59000,TransEx,13.06,779,Retourné,"Laisser au gardien, 2e porte n°378"
+CMD10379,2025-11-30 17:54:00,01000,Navette du Sud,19.22,635,Livré,"Colis dit ""fragile"" n°379"
+CMD10380,2025-07-24 07:12:00,59000,Colis Plus,12.26,534,Livré,"Appeler avant
+de livrer n°380"
+CMD10381,2025-12-18 17:41:00,75011,Navette du Sud,21.71,70,Livré,n°381
+CMD10382,2025-10-29 14:38:00,13008,Rapido,4.60,120,Retourné,n°382
+CMD10383,2025-11-15 17:05:00,59000,Rapido,20.61,113,Livré,"Appeler avant
+de livrer n°383"
+CMD10384,2025-01-15 19:16:00,13008,Navette du Sud,-,735,En cours,n°384
+CMD10385,2025-03-10 14:57:00,13008,Colis Plus,21.88,478,Livré,n°385
+CMD10386,2025-03-12 15:30:00,01000,Colis Plus,5.40,288,Retourné,"Appeler avant
+de livrer n°386"
+CMD10387,2025-05-24 18:25:00,01000,Navette du Sud,25.27,189,Livré,n°387
+CMD10388,2025-08-27 17:10:00,01000,Navette du Sud,24.31,92,Livré,"Appeler avant
+de livrer n°388"
+CMD10389,2025-02-09 19:41:00,01000,Rapido,10.18,372,En cours,"Colis dit ""fragile"" n°389"
+CMD10390,2025-02-10 08:12:00,13008,Colis Plus,16.60,106,Retourné,"Colis dit ""fragile"" n°390"
+CMD10391,2025-03-31 07:49:00,13008,Colis Plus,1.39,377,Livre,n°391
+CMD10392,2025-01-16 20:23:00,06200,Rapido,4.14,174,Livré,"Colis dit ""fragile"" n°392"
+CMD10393,2025-04-26 19:13:00,01000,Rapido,21.50,263,Livré,"Colis dit ""fragile"" n°393"
+CMD10394,2025-10-11 08:37:00,75011,Rapido,15.13,149,Livré,"Laisser au gardien, 2e porte n°394"
+CMD10395,2025-06-03 20:57:00,13008,TransEx,14.07,248,Livré,"Colis dit ""fragile"" n°395"
+CMD10396,2025-08-09 10:09:00,75011,Navette du Sud,15.09,720,En cours,"Appeler avant
+de livrer n°396"
+CMD10397,2025-11-11 17:12:00,06200,Rapido,7.02,727,Livré,"Appeler avant
+de livrer n°397"
+CMD10398,2025-09-25 07:02:00,13008,TransEx,15.34,237,Retourné,n°398
+CMD10399,2025-07-20 20:02:00,13008,Rapido,6.36,412,Livré,"Colis dit ""fragile"" n°399"
+CMD10400,2025-10-07 11:35:00,75011,Rapido,2.01,702,Livré,n°400
+CMD10401,2025-09-27 10:32:00,75011,TransEx,19.10,766,En cours,"Laisser au gardien, 2e porte n°401"
+CMD10402,2025-04-23 19:39:00,13008,TransEx,27.80,478,Retourné,"Appeler avant
+de livrer n°402"
+CMD10403,2025-08-29 11:45:00,13008,TransEx,12.04,255,En cours,"Laisser au gardien, 2e porte n°403"
+CMD10404,2025-04-13 11:07:00,06200,Colis Plus,25.64,10,Retourné,"Appeler avant
+de livrer n°404"
+CMD10405,2025-09-01 11:09:00,13008,TransEx,25.34,268,Livré,"Laisser au gardien, 2e porte n°405"
+CMD10406,2025-10-18 18:03:00,13008,Rapido,11.95,42,Livré,"Colis dit ""fragile"" n°406"
+CMD10407,2025-12-15 20:51:00,59000,Navette du Sud,12.42,147,En cours,"Laisser au gardien, 2e porte n°407"
+CMD10408,2025-03-18 08:48:00,06200,TransEx,24.66,523,,"Appeler avant
+de livrer n°408"
+CMD10409,2025-01-25 10:06:00,59000,TransEx,0.85,709,Livré,"Laisser au gardien, 2e porte n°409"
+CMD10410,2025-02-22 11:01:00,06200,Colis Plus,19.23,581,Livré,"Appeler avant
+de livrer n°410"
+CMD10411,2025-05-11 06:45:00,01000,TransEx,14.45,272,Livré,n°411
+CMD10412,2025-04-01 14:29:00,13008,TransEx,9.55,660,Livré,"Appeler avant
+de livrer n°412"
+CMD10413,2025-11-14 08:56:00,59000,Colis Plus,2.64,511,Livré,"Laisser au gardien, 2e porte n°413"
+CMD10414,2025-10-14 16:02:00,75011,TransEx,13.48,410,Retourné,"Colis dit ""fragile"" n°414"
+CMD10415,2025-07-18 12:21:00,06200,Colis Plus,6.74,480,Livré,"Colis dit ""fragile"" n°415"
+CMD10416,2025-06-09 06:47:00,75011,Rapido,16.64,45,En cours,n°416
+CMD10417,2025-11-06 18:51:00,13008,Rapido,13.27,653,Livré,n°417
+CMD10418,2025-02-10 11:19:00,13008,Rapido,2.78,649,Livré,"Colis dit ""fragile"" n°418"
+CMD10419,2025-12-23 20:48:00,75011,TransEx,5.62,751,Livré,"Appeler avant
+de livrer n°419"
+CMD10420,2025-07-21 14:21:00,06200,Rapido,25.05,314,En cours,"Appeler avant
+de livrer n°420"
+CMD10421,2025-03-09 16:39:00,06200,Colis Plus,0.70,517,Livré,"Appeler avant
+de livrer n°421"
+CMD10422,2025-10-17 11:21:00,13008,Navette du Sud,14.40,214,Livré,"Appeler avant
+de livrer n°422"
+CMD10423,2025-11-13 14:44:00,01000,Navette du Sud,,89,Retourné,"Colis dit ""fragile"" n°423"
+CMD10424,2025-01-06 13:01:00,06200,Rapido,10.06,661,Livré,"Colis dit ""fragile"" n°424"
+CMD10425,2025-01-06 17:03:00,01000,Colis Plus,19.58,116,Livré,"Colis dit ""fragile"" n°425"
+CMD10426,2025-10-18 17:55:00,75011,Navette du Sud,22.08,570,En cours,"Appeler avant
+de livrer n°426"
+CMD10427,2025-10-01 07:52:00,01000,  Navette du Sud,1.68,760,Livré,n°427
+CMD10428,2025-08-28 08:16:00,75011,Navette u Sud,3.21,33,Livré,n°428
+CMD10429,2025-10-06 17:16:00,06200,TransEx,2.5.1,113,En cours,n°429
+CMD10430,2025-06-03 18:04:00,01000,TransEx,3.34,122,En cours,"Colis dit ""fragile"" n°430"
+CMD10431,2025-12-24 17:15:00,06200,TransEx,27.11,524,Livré,"Colis dit ""fragile"" n°431"
+CMD10432,2025-01-17 13:46:00,59000,Navette du Sud,3.14,67,Livré,"Laisser au gardien, 2e porte n°432"
+CMD10433,2025-02-21 20:32:00,59000,Rapido,16.13,212,Livré,"Colis dit ""fragile"" n°433"
+CMD10434,2025-12-16 17:41:00,01000,TransEx,null,732,Livré,n°434
+CMD10435,2025-08-21 06:02:00,75011,Navette du Sud,27.27,614,Retourné,"Colis dit ""fragile"" n°435"
+CMD10436,2025-08-16 20:16:00,59000,Rapido,1.36,303,Livré,"Appeler avant
+de livrer n°436"
+CMD10437,2025-10-25 14:38:00,13008,TransEx,27.61,311,Livré,"Colis dit ""fragile"" n°437"
+CMD10438,2025-09-14 12:50:00,13008,Rapido,17.26,713,En cours,"Laisser au gardien, 2e porte n°438"
+CMD10439,2025-04-03 11:52:00,75011,Colis Plus,9.09,760,LIVRE,n°439
+CMD10440,2025-03-25 14:21:00,59000,Colis Plus,3.35,79,Livré,"Appeler avant
+de livrer n°440"
+CMD10441,2025-01-16 14:53:00,01000,Colis Plus,13.51,150,LIVRE,n°441
+CMD10442,2025-09-13 17:12:00,13008,TransEx,22.71,733,Retourné,"Appeler avant
+de livrer n°442"
+CMD10443,2025-05-01 11:56:00,06200,Rapido,3.34,97,Livré,"Appeler avant
+de livrer n°443"
+CMD10444,2025-02-12 19:53:00,13008,Colis Plus,18.12,320,,n°444
+CMD10445,2025-04-11 07:44:00,01000,Navette du Sud,4.64,460,Livré,"Colis dit ""fragile"" n°445"
+CMD10446,2025-01-09 17:51:00,06200,Navette du Sud,21.91,39,Livré,"Colis dit ""fragile"" n°446"
+CMD10447,2025-04-08 12:15:00,01000,Rapido,10.97,624,livré,"Colis dit ""fragile"" n°447"
+CMD10448,2025-01-22 14:55:00,13008,Colis Plus,18.95,620,Livré,"Appeler avant
+de livrer n°448"
+CMD10449,2025-03-02 20:55:00,75011,Navette du Sud,12.69,200,Retourné,n°449
+CMD10450,2025-11-06 20:25:00,06200,Rapido,24.15,270,Livré,n°450
+CMD10451,2025-06-02 07:32:00,75011,TransEx,5.25,591,Livré,"Colis dit ""fragile"" n°451"
+CMD10452,2025-12-23 07:32:00,59000,Rapido,24.65,736,Livré,n°452
+CMD10453,2025-10-25 06:46:00,06200,Rapido,8.60,95,Livré,"Appeler avant
+de livrer n°453"
+CMD10454,2025-11-17 16:34:00,01000,Navette du Sud,5.14,639,Livré,"Appeler avant
+de livrer n°454"
+CMD10455,2025-10-26 06:19:00,06200,Rapido,?? kg,483,Livré,"Appeler avant
+de livrer n°455"
+CMD10456,2025-11-05 12:04:00,75011,TransEx,7.35,290,Livré,"Colis dit ""fragile"" n°456"
+CMD10457,2025-06-18 18:30:00,59000,Rapido,23.67,672,Retourné,"Colis dit ""fragile"" n°457"
+CMD10458,2025-11-07 06:26:00,06200,Colis Plus,15.03,721,Livré,n°458
+CMD10459,2025-03-03 13:18:00,06200,Navette du Sud,27.95,286,Livré,"Appeler avant
+de livrer n°459"
+CMD10460,2025-10-28 12:23:00,13008,TransEx,21.07,401,Livré,n°460
+CMD10461,2025-08-09 15:07:00,06200,Colis Plus,9.29,143,En cours,"Laisser au gardien, 2e porte n°461"
+CMD10462,2025-04-15 10:39:00,59000,Navette du Sud,1.05,370,En cours,"Appeler avant
+de livrer n°462"
+CMD10463,2025-02-28 19:52:00,75011,Colis Plus,6.48,533,Livré,"Colis dit ""fragile"" n°463"
+CMD10464,2025-05-18 20:07:00,06200,Colis Plus,null,646,Retourné,"Laisser au gardien, 2e porte n°464"
+CMD10465,2025-04-20 08:24:00,06200,Navette du Sud,14.48,723,En cours,n°465
+CMD10466,2025-09-02 13:10:00,75011,Navette du Sud,15.44,593,Livré,"Laisser au gardien, 2e porte n°466"
+CMD10467,2025-10-29 11:34:00,06200,TransEx,18.34,729,Livré,n°467
+CMD10468,2025-12-15 15:01:00,75011,TransEx,10.41,138,Livré,"Appeler avant
+de livrer n°468"
+CMD10469,2025-07-23 18:38:00,59000,Rapido,10.73,657,Livré,"Laisser au gardien, 2e porte n°469"
+CMD10470,2025-03-23 10:58:00,59000,Rapido,4.47,376,Livré,n°470
+CMD10471,2025-05-14 18:08:00,01000,TransEx,24.97,119,Livré,"Laisser au gardien, 2e porte n°471"
+CMD10472,2025-07-03 14:20:00,01000,Colis Plus,26.51,489,Livré,"Colis dit ""fragile"" n°472"
+CMD10473,2025-12-30 12:00:00,01000,Rapido,10.19,119,Livré,"Laisser au gardien, 2e porte n°473"
+CMD10474,2025-12-10 11:47:00,59000,Navette du Sud,11.44,645,Retourné,"Laisser au gardien, 2e porte n°474"
+CMD10475,2025-09-05 20:42:00,13008,Rapido,6.06,268,Livré,"Laisser au gardien, 2e porte n°475"
+CMD10476,2025-03-31 09:06:00,06200,Rapido,13.92,579,Livré,"Appeler avant
+de livrer n°476"
+CMD10477,2025-01-04 19:03:00,59000,Colis Plus,1.01,4,Livré,"Laisser au gardien, 2e porte n°477"
+CMD10478,2025-05-11 06:22:00,59000,TransEx,14.71,383,En cours,"Appeler avant
+de livrer n°478"
+CMD10479,2025-08-01 09:48:00,75011,TransEx,26.67,722,Livré,"Laisser au gardien, 2e porte n°479"
+CMD10480,2025-10-17 08:13:00,06200,TransEx,3.27,403,Retourné,"Colis dit ""fragile"" n°480"
+CMD10481,2025-04-17 14:05:00,13008,Rapido,13.03,511,Livré,n°481
+CMD10482,2025-05-14 06:52:00,13008,Colis Plus,27.06,551,En cours,"Laisser au gardien, 2e porte n°482"
+CMD10483,2025-02-07 14:16:00,13008,TransEx,13.75,251,Livré,"Laisser au gardien, 2e porte n°483"
+CMD10484,2025-01-05 06:28:00,75011,Colis Plus,17.93,262,Livré,"Appeler avant
+de livrer n°484"
+CMD10485,2025-12-06 19:18:00,06200,Rapido,18.81,551,Livré,"Appeler avant
+de livrer n°485"
+CMD10486,2025-10-11 14:31:00,75011,TransEx,15.39,551,En cours,"Laisser au gardien, 2e porte n°486"
+CMD10487,2025-03-28 14:07:00,13008,TransEx,17.97,741,Retourné,"Laisser au gardien, 2e porte n°487"
+CMD10488,2025-11-09 19:01:00,06200,Navette du Sud,17.38,121,Livré,n°488
+CMD10489,2025-11-16 18:45:00,75011,Rapido,6.23,250,Livré,"Colis dit ""fragile"" n°489"
+CMD10490,2025-11-05 12:36:00,01000,TransEx,-,203,Livré,"Appeler avant
+de livrer n°490"
+CMD10491,2025-02-10 20:07:00,13008,Navette du Sud,14.87,15,Livré,n°491
+CMD10492,2025-12-05 16:08:00,06200,Rapido,-,428,Livré,"Colis dit ""fragile"" n°492"
+CMD10493,2025-08-09 06:18:00,06200,Navette du Sud,26.30,235,En cours,n°493
+CMD10494,2025-07-31 16:44:00,01000,Navette du Sud,3.31,86,Retourné,"Colis dit ""fragile"" n°494"
+CMD10495,2025-12-19 08:56:00,13008,Navette du Sud,15.93,661,Livré,n°495
+CMD10496,2025-03-27 06:56:00,59000,TransEx,9.96,297,Livré,n°496
+CMD10497,2025-04-01 07:06:00,06200,TransEx.,15.25,384,LIVRE,"Colis dit ""fragile"" n°497"
+CMD10498,2025-11-10 08:31:00,75011,Rapido,6.48,260,Livré,"Appeler avant
+de livrer n°498"
+CMD10499,2025-11-30 18:06:00,13008,TransEx,21.03,571,Livré,n°499
+CMD10500,2025-03-13 20:54:00,75011,Colis Plus,10.99,472,Livré,n°500
+CMD10501,2025-12-24 07:02:00,75011,TransEx,6.41,425,Livré,"Colis dit ""fragile"" n°501"
+CMD10502,2025-12-24 15:40:00,13008,Colis Plus,1.84,408,Livré,"Laisser au gardien, 2e porte n°502"
+CMD10503,2025-11-18 09:01:00,01000,Rapido,18.13,631,En cours,"Laisser au gardien, 2e porte n°503"
+CMD10504,2025-12-25 07:27:00,01000,TransEx,3.19,677,Livré,"Colis dit ""fragile"" n°504"
+CMD10505,2025-01-15 10:36:00,75011,Colis Plus,5.61,629,En cours,n°505
+CMD10506,2025-12-25 15:50:00,59000,Rapido,,321,Livré,"Laisser au gardien, 2e porte n°506"
+CMD10020,2025-11-18 20:31:00,13008,TransEx,2.86,282,En cours,"Appeler avant
+de livrer n°20"
+CMD10507,2025-02-20 11:33:00,75011,Colis Plus,18.20,314,,"Appeler avant
+de livrer n°507"
+CMD10508,2025-07-31 17:49:00,06200,TransEx,23.75,698,En cours,"Appeler avant
+de livrer n°508"
+CMD10509,2025-11-13 20:01:00,01000,TransEx,23.48,357,Retourné,"Colis dit ""fragile"" n°509"
+CMD10510,2025-02-19 20:59:00,75011,Navette du Sud,22.24,231,Livré,"Colis dit ""fragile"" n°510"
+CMD10511,2025-09-25 06:18:00,59000,Colis Plus,0.89,520,Livré,"Colis dit ""fragile"" n°511"
+CMD10512,2025-01-13 08:40:00,59000,Rapido,6.14,742,Livré,n°512
+CMD10513,2025-09-01 16:55:00,06200,Rapido,25.32,115,Retourné,"Appeler avant
+de livrer n°513"
+CMD10514,2025-11-16 13:02:00,59000,TransEx.,21.58,613,Livré,"Laisser au gardien, 2e porte n°514"
+CMD10515,2025-10-06 20:00:00,06200,Navette du Sud,15.61,646,En cours,"Colis dit ""fragile"" n°515"
+CMD10516,2025-11-29 13:26:00,13008,Navette du Sud,2500.00,134,Livré,"Laisser au gardien, 2e porte n°516"
+CMD10517,2025-04-18 06:14:00,59000,Rapido,0.40,325,Livré,"Appeler avant
+de livrer n°517"
+CMD10518,2025-11-26 18:39:00,01000,Rapido,26.03,289,Livré,n°518
+CMD10519,2025-11-22 19:31:00,06200,Colis Plus,20.73,567,En cours,"Colis dit ""fragile"" n°519"
+CMD10520,2025-08-20 20:43:00,01000,Navette du Sud,14.58,183,Livré,n°520
+CMD10521,2025-05-19 15:28:00,59000,TransEx,21.42,762,En cours,"Appeler avant
+de livrer n°521"
+CMD10522,2025-02-16 17:49:00,13008,TransEx,7.29,577,Livré,"Appeler avant
+de livrer n°522"
+CMD10523,2025-01-08 07:58:00,75011,TransEx,23.44,529,Livré,"Colis dit ""fragile"" n°523"
+CMD10524,2025-09-02 14:07:00,01000,Rapido,3.53,195,Retourné,"Colis dit ""fragile"" n°524"
+CMD10525,2025-05-13 14:12:00,01000,Rapido,7.91,59,Livré,"Appeler avant
+de livrer n°525"
+CMD10526,2025-03-28 11:36:00,13008,Colis Plus,18.05,610,En cours,"Appeler avant
+de livrer n°526"
+CMD10527,2025-09-14 14:00:00,06200,Navette du Sud,19.99,399,En cours,"Appeler avant
+de livrer n°527"
+CMD10528,2025-11-10 16:22:00,13008,TransEx,7.40,4,Livré,"Laisser au gardien, 2e porte n°528"
+CMD10529,2025-07-08 16:32:00,13008,Rapido,15.10,259,En cours,"Laisser au gardien, 2e porte n°529"
+CMD10530,2025-09-21 11:43:00,59000,Colis Plus,21.57,670,Livré,n°530
+CMD10531,2025-05-10 17:56:00,75011,Rapido,14.24,650,Livré,"Appeler avant
+de livrer n°531"
+CMD10532,2025-03-28 09:22:00,06200,Colis Plus,10.87,286,En cours,n°532
+CMD10533,2025-02-17 18:17:00,06200,Rapido,13.69,116,Livré,n°533
+CMD10534,2025-09-23 09:28:00,59000,TransEx,2.42,168,Livré,"Laisser au gardien, 2e porte n°534"
+CMD10535,2025-06-16 12:44:00,75011,TransEx,8.70,565,Livré,"Appeler avant
+de livrer n°535"
+CMD10536,2025-06-06 13:12:00,06200,Navette du Sud,12.56,342,En cours,n°536
+CMD10537,2025-03-16 18:59:00,13008,Colis Plus,25.46,266,Livré,"Appeler avant
+de livrer n°537"
+CMD10538,2025-10-13 09:43:00,01000,Colis Plus,13.59,452,Livré,"Colis dit ""fragile"" n°538"
+CMD10539,2025-12-19 16:17:00,75011,Colis Plus,20.34,175,Livré,"Appeler avant
+de livrer n°539"
+CMD10540,2025-03-15 17:03:00,75011,Rapido,5.04,361,Livré,"Colis dit ""fragile"" n°540"
+CMD10541,2025-06-17 12:10:00,01000,Narette du Sud,22.40,58,Livré,n°541
+CMD10542,2025-02-15 12:09:00,59000,Colis Plus,26.75,768,Livré,"Laisser au gardien, 2e porte n°542"
+CMD10543,2025-07-05 19:21:00,06200,TransEx,15.18,278,Livré,"Colis dit ""fragile"" n°543"
+CMD10544,2025-09-21 17:18:00,01000,Colis Plus,19.57,364,En cours,n°544
+CMD10545,2025-04-19 13:49:00,75011,TransEx,21.16,713,Livré,"Laisser au gardien, 2e porte n°545"
+CMD10546,2025-08-14 18:33:00,01000,Rapido,23.01,557,Livré,n°546
+CMD10547,2025-09-24 19:51:00,59000,TransEx,16.14,413,Livré,"Laisser au gardien, 2e porte n°547"
+CMD10548,2025-08-06 11:09:00,06200,Rapido,23.96,329,Livré,"Laisser au gardien, 2e porte n°548"
+CMD10549,2025-10-13 19:40:00,59000,TransEx,17.28,410,Livré,"Appeler avant
+de livrer n°549"
+CMD10550,2025-09-24 07:00:00,01000,Navette du Sud,8.97,558,En cours,"Appeler avant
+de livrer n°550"
+CMD10551,2025-10-24 20:57:00,59000,TransEx,26.82,346,Livré,"Appeler avant
+de livrer n°551"
+CMD10552,2025-01-30 08:59:00,75011,Navette du Sud,24.84,388,Livré,"Colis dit ""fragile"" n°552"
+CMD10553,2025-02-07 17:12:00,59000,Rapido,2.35,223,Livré,"Colis dit ""fragile"" n°553"
+CMD10554,2025-11-02 18:31:00,75011,Navette du Sdu,25.44,438,En cours,"Laisser au gardien, 2e porte n°554"
+CMD10555,2025-02-05 15:41:00,06200,TransEx,15.67,574,Livré,"Appeler avant
+de livrer n°555"
+CMD10556,2025-01-15 20:28:00,13008,TransEx,20.87,10,Livré,"Colis dit ""fragile"" n°556"
+CMD10557,2025-11-15 09:00:00,13008,TransEx,-,761,Livré,"Colis dit ""fragile"" n°557"
+CMD10558,2025-08-07 15:18:00,01000,TransEx,4.09,188,Livré,"Appeler avant
+de livrer n°558"
+CMD10559,2025-03-13 18:31:00,75011,Rapido,2.96,355,Livré,"Laisser au gardien, 2e porte n°559"
+CMD10560,2025-12-31 13:34:00,75011,Colis Plus,13.13,477,Livré,"Laisser au gardien, 2e porte n°560"
+CMD10561,2025-12-15 20:07:00,13008,Colis Plus,2.81,71,,"Laisser au gardien, 2e porte n°561"
+CMD10562,2025-05-23 11:38:00,59000,Navette du Sud,-,615,Livré,"Appeler avant
+de livrer n°562"
+CMD10563,2025-08-19 18:59:00,59000,Colis Plus,1.10,669,Retourné,n°563
+CMD10564,2025-07-01 10:12:00,06200,Colis Plus,14.54,118,Retourné,"Laisser au gardien, 2e porte n°564"
+CMD10565,2025-09-14 17:08:00,01000,Colis Plus,20.65,489,Livré,"Laisser au gardien, 2e porte n°565"
+CMD10566,2025-04-10 17:06:00,59000,Navette du Sud,12.90,624,Livré,"Laisser au gardien, 2e porte n°566"
+CMD10567,2025-10-29 16:37:00,06200,Colis Plus,10.62,767,Livré,"Laisser au gardien, 2e porte n°567"
+CMD10568,2025-08-22 10:19:00,13008,Navette du Sud,19.28,390,Livré,"Appeler avant
+de livrer n°568"
+CMD10569,2025-10-25 14:58:00,59000,Rapido,16.98,484,Livré,n°569
+CMD10570,2025-02-13 07:59:00,75011,Navette du Sud,20.99,616,Livré,"Appeler avant
+de livrer n°570"
+CMD10571,demain,06200,Colis Plus,4.09,735,En cours,"Colis dit ""fragile"" n°571"
+CMD10572,2025-02-26 15:41:00,01000,TransEx,3.14,507,Livré,"Colis dit ""fragile"" n°572"
+CMD10573,2025-05-10 07:30:00,59000,Navette du Sud,2.26,270,Livré,n°573
+CMD10574,2025-07-22 14:57:00,75011,TransEx,24.71,283,Livré,"Laisser au gardien, 2e porte n°574"
+CMD10575,2025-07-13 06:00:00,75011,Colis Plus,24.95,430,Livré,"Appeler avant
+de livrer n°575"
+CMD10576,2025-06-05 11:01:00,06200,TransEx,11.60,27,Livré,"Appeler avant
+de livrer n°576"
+CMD10577,2025-06-15 13:14:00,06200,Colis Plus,23.59,199,Livré,"Colis dit ""fragile"" n°577"
+CMD10578,2025-09-23 12:32:00,01000,Rapido,10.13,111,En cours,"Colis dit ""fragile"" n°578"
+CMD10579,2025-07-13 13:26:00,06200,Colis Plus,7.31,562,Livré,"Laisser au gardien, 2e porte n°579"
+CMD10580,2025-09-15 17:00:00,06200,Rapido,11.11,397,En cours,"Laisser au gardien, 2e porte n°580"
+CMD10581,2025-03-27 11:48:00,75011,Navette du Sud,15.59,360,Retourné,"Colis dit ""fragile"" n°581"
+CMD10582,2025-07-09 14:53:00,01000,Colis Plus,3.50,65,En cours,"Colis dit ""fragile"" n°582"
+CMD10583,2025-06-16 09:19:00,13008,Rapido,-7.50,558,Livré,"Colis dit ""fragile"" n°583"
+CMD10584,2025-09-18 17:19:00,59000,TransEx,23.28,338,En cours,n°584
+CMD10585,2025-01-20 09:50:00,06200,Rapido,18.03,697,Livré,"Laisser au gardien, 2e porte n°585"
+CMD10586,2025-01-12 20:59:00,01000,Rapido,16.01,118,,n°586
+CMD10587,2025-07-08 13:19:00,06200,Navette du Sud,3.92,293,Livré,"Laisser au gardien, 2e porte n°587"
+CMD10588,2025-01-26 19:27:00,75011,Rapido,16.26,613,Livré,"Appeler avant
+de livrer n°588"
+CMD10589,2025-10-04 20:33:00,01000,TransEx,25.98,471,Livré,"Colis dit ""fragile"" n°589"
+CMD10590,2025-01-10 13:17:00,75011,Colis Plus,9.03,161,En cours,"Appeler avant
+de livrer n°590"
+CMD10591,2025-09-01 19:43:00,13008,Colis Plus,8.24,204,Retourné,n°591
+CMD10592,2025-05-08 07:58:00,75011,Rapido,17.83,393,Livré,n°592
+CMD10593,2025-10-08 06:45:00,13008,Colis Plus,1.03,217,Retourné,"Laisser au gardien, 2e porte n°593"
+CMD10252,2025-06-07 14:29:00,06200,TransEx,10.43,571,Livré,"Appeler avant
+de livrer n°252"
+CMD10594,2025-02-12 19:53:00,75011,TransEx,9.08,33,Livré,n°594
+CMD10595,2025-06-24 17:10:00,59000,TransEx,10.33,625,Livré,n°595
+CMD10596,2025-11-27 09:08:00,06200,Colis Plus,16.64,195,Livré,n°596
+CMD10597,2025-04-28 11:15:00,01000,TransEx,25.23,118,Livré,n°597
+CMD10598,2025-01-30 11:07:00,59000,Colis Plus,27.67,726,Livré,"Colis dit ""fragile"" n°598"
+CMD10599,2025-01-18 17:05:00,59000,TransEx,15.23,552,Livré,"Laisser au gardien, 2e porte n°599"
+CMD10600,2025-11-03 13:02:00,01000,Rapido,0.61,570,Livré,n°600
+CMD10601,2025-10-31 19:00:00,59000,TransEx,26.87,334,Livré,"Laisser au gardien, 2e porte n°601"
+CMD10602,2025-04-18 13:50:00,75011,  Rapido,2.12,761,Livré,"Colis dit ""fragile"" n°602"
+CMD10603,2025-12-08 14:43:00,13008,Navette du Sud,26.16,160,Livré,"Colis dit ""fragile"" n°603"
+CMD10291,2025-07-15 09:38:00,13008,TransEx,27.52,200,Livré,"Appeler avant
+de livrer n°291"
+CMD10604,2025-11-05 15:03:00,59000,TransEx,23.40,212,Livré,n°604
+CMD10605,2025-03-28 14:28:00,59000,Navette du Sud,3.93,600,En cours,"Laisser au gardien, 2e porte n°605"
+CMD10606,2025-11-27 10:01:00,59000,Navette du Sud,21.60,206,En cours,"Laisser au gardien, 2e porte n°606"
+CMD10607,2025-03-24 12:17:00,13008,Colis Plus,21.37,482,En cours,n°607
+CMD10608,2025-08-06 20:02:00,13008,Colis Plus,7.62,93,Livré,"Laisser au gardien, 2e porte n°608"
+CMD10609,2025-10-13 15:12:00,75011,Navette du Sud,6.36,478,Livré,"Laisser au gardien, 2e porte n°609"
+CMD10610,2025-04-13 09:58:00,06200,Colis Plus,6.66,503,Livré,"Laisser au gardien, 2e porte n°610"
+CMD10611,2025-05-28 07:34:00,06200,Rapido,3.74,220,Retourné,"Appeler avant
+de livrer n°611"
+CMD10612,2025-07-01 17:07:00,75011,TransEx,14.96,591,Livré,"Colis dit ""fragile"" n°612"
+CMD10613,2025-05-09 19:42:00,59000,TransEx,11.65,589,Livré,"Colis dit ""fragile"" n°613"
+CMD10614,2025-11-24 16:06:00,59000,Navette du Sud,12.68,207,Livré,"Colis dit ""fragile"" n°614"
+CMD10615,2025-03-12 17:18:00,06200,Rapido,14.06,777,Retourné,"Colis dit ""fragile"" n°615"
+CMD10616,2025-02-30 10:00:00,13008,Colis Plus,15.22,278,Livré,"Appeler avant
+de livrer n°616"
+CMD10617,2025-12-13 17:57:00,75011,Rapido,16.65,386,Livré,n°617
+CMD10618,2025-04-13 09:00:00,13008,Colis Plus,13.02,364,Livré,"Colis dit ""fragile"" n°618"
+CMD10619,2025-10-17 06:29:00,75011,TransEx,10.33,582,En cours,"Laisser au gardien, 2e porte n°619"
+CMD10620,2025-04-05 16:51:00,13008,TransEx,11.24,45,Livré,"Colis dit ""fragile"" n°620"
+CMD10621,2025-06-13 19:16:00,75011,Rapido,3.76,317,En cours,"Colis dit ""fragile"" n°621"
+CMD10622,2025-09-30 18:37:00,01000,TransEx,3.54,449,En cours,"Laisser au gardien, 2e porte n°622"
+CMD10623,2025-10-02 07:40:00,13008,Navette du Sud,11.51,526,Retourné,n°623
+CMD10624,2025-07-14 06:03:00,01000,Rapido,23.56,482,Livré,n°624
+CMD10625,2025-06-09 18:20:00,01000,Transex,4.15,211,En cours,"Laisser au gardien, 2e porte n°625"
+CMD10626,2025-11-01 10:09:00,13008,Colis Plus,6.86,472,En cours,"Laisser au gardien, 2e porte n°626"
+CMD10627,2025-05-26 15:37:00,06200,Navette du Sud,27.56,61,Livré,"Appeler avant
+de livrer n°627"
+CMD10628,2025-07-19 12:23:00,01000,TransEx,21.52,374,Livré,n°628
+CMD10629,2025-10-31 14:34:00,13008,Colis Plus,19.03,75,Livré,"Laisser au gardien, 2e porte n°629"
+CMD10630,2025-09-14 16:26:00,13008,TransEx,22.33,633,Livré,"Appeler avant
+de livrer n°630"
+CMD10631,2025-10-27 20:54:00,06200,TransEx,,239,Livré,n°631
+CMD10632,2025-04-24 17:39:00,75011,TransEx,12.21,662,Livré,n°632
+CMD10633,2025-02-14 11:08:00,13008,Navette du Sud,1.75,66,Livré,"Colis dit ""fragile"" n°633"
+CMD10634,2025-12-31 07:27:00,59000,Navette du Sud,18.90,497,Livré,"Appeler avant
+de livrer n°634"
+CMD10635,2025-03-02 11:37:00,75011,TransEx,18.48,723,Livré,"Appeler avant
+de livrer n°635"
+CMD10636,2025-11-29 06:30:00,06200,Navette du Sud,9.74,640,Livré,"Colis dit ""fragile"" n°636"
+CMD10637,2025-03-23 09:30:00,75011,TransEx,18.07,274,En cours,"Colis dit ""fragile"" n°637"
+CMD10638,2025-06-11 10:51:00,59000,TransEx.,27.22,379,En cours,"Colis dit ""fragile"" n°638"
+CMD10639,2025-12-16 11:31:00,75011,Rapido,24.89,244,Livré,"Colis dit ""fragile"" n°639"
+CMD10640,2025-04-25 13:29:00,75011,TransEx,2.91,648,Livré,"Colis dit ""fragile"" n°640"
+CMD10641,2025-10-18 11:25:00,13008,Rapido,26.52,637,Livré,"Laisser au gardien, 2e porte n°641"
+CMD10642,2025-02-19 15:40:00,01000,Rapido,16.16,50,Livré,n°642
+CMD10643,2025-02-21 15:12:00,13008,TransEx,10.88,270,Livré,"Colis dit ""fragile"" n°643"
+CMD10644,2025-09-19 16:18:00,59000,Rapido,27.21,760,Livré,n°644
+CMD10000,2025-10-27 07:46:00,06200,Rapido,12.86,521,Livré,"Appeler avant
+de livrer n°645"
+CMD10646,2025-04-20 17:24:00,06200,Rapido,25.59,717,Retourné,n°646
+CMD10154,2025-10-21 11:58:00,01000,TransEx,12.37,580,En cours,"Laisser au gardien, 2e porte n°154"
+CMD10647,2025-04-07 10:37:00,01000,Navette du Sud,11.93,286,Livré,"Colis dit ""fragile"" n°647"
+CMD10648,2025-06-04 20:44:00,06200,Trans-Ex,17.61,219,Livré,"Colis dit ""fragile"" n°648"
+CMD10649,2025-03-13 16:25:00,06200,Colis Plus,27.91,93,Livré,"Appeler avant
+de livrer n°649"
+CMD10650,2025-11-29 15:47:00,59000,Colis Plus,11.91,571,En cours,"Laisser au gardien, 2e porte n°650"
+CMD10651,2025-05-28 18:42:00,75011,Rapido,2500.00,205,Livré,"Appeler avant
+de livrer n°651"
+CMD10652,2025-08-06 15:59:00,01000,Navette du Sud,25.82,675,Livré,n°652
+CMD10653,2025-04-30 09:42:00,13008,Rapido,27.52,552,Livré,"Appeler avant
+de livrer n°653"
+CMD10654,2025-03-10 09:32:00,01000,TransEx,27.52,641,Livré,"Laisser au gardien, 2e porte n°654"
+CMD10655,2025-10-14 12:19:00,06200,Navette du Sud,19.07,406,Livré,"Laisser au gardien, 2e porte n°655"
+CMD10656,2025-04-29 09:57:00,06200,TransEx,9.10,430,Livré,"Colis dit ""fragile"" n°656"
+CMD10657,2025-01-03 08:16:00,13008,Colis Plus,18.89,567,Livré,"Colis dit ""fragile"" n°657"
+CMD10105,2025-09-05 14:05:00,01000,TransEx,9.84,561,Livré,"Colis dit ""fragile"" n°105"
+CMD10658,2025-04-26 10:56:00,59000,Rapido,26.83,522,Retourné,"Appeler avant
+de livrer n°658"
+CMD10659,2025-10-04 12:55:00,06200,Navette du Sud,17.76,114,Livré,"Appeler avant
+de livrer n°659"
+CMD10660,2025-12-01 14:32:00,06200,Colis Plus,6.60,371,En cours,"Colis dit ""fragile"" n°660"
+CMD10661,2025-03-02 10:38:00,01000,Colis Plus,23.97,229,En cours,n°661
+CMD10662,2025-03-28 16:37:00,59000,Trans-Ex,11.74,455,Livré,"Laisser au gardien, 2e porte n°662"
+CMD10663,2025-01-13 08:55:00,13008,Colis Plus,6.14,490,Livré,"Colis dit ""fragile"" n°663"
+CMD10664,2025-11-19 08:44:00,59000,Colis Plus,1.08,455,Livré,n°664
+CMD10665,2025-04-01 07:47:00,59000,Colis Plus,14.02,250,Livré,n°665
+CMD10666,2025-06-28 06:23:00,01000,TransEx,18.02,312,Livré,n°666
+CMD10667,2025-01-21 18:12:00,06200,TransEx,6.75,348,Livré,"Colis dit ""fragile"" n°667"
+CMD10668,2025-07-06 06:44:00,59000,Colis Plus,11.97,780,Retourné,"Appeler avant
+de livrer n°668"
+CMD10669,2025-12-12 06:57:00,01000,Rapido,2.34,23,Livré,"Appeler avant
+de livrer n°669"
+CMD10670,2025-07-23 15:08:00,59000,Navette du Sud,9.35,304,Livré,n°670
+CMD10671,2025-04-30 15:34:00,13008,Navette du Sud,5.46,205,Livré,"Colis dit ""fragile"" n°671"
+CMD10672,2025-07-10 10:35:00,06200,Navette du Sud,0.94,614,Retourné,"Laisser au gardien, 2e porte n°672"
+CMD10673,2025-09-22 11:13:00,13008,Colis Plus,19.02,226,Livré,n°673
+CMD10674,2025-01-27 12:28:00,59000,TransEx,11.38,78,Livré,"Appeler avant
+de livrer n°674"
+CMD10675,2025-02-04 19:01:00,13008,TransEx,8.95,354,Livré,"Laisser au gardien, 2e porte n°675"
+CMD10676,2025-07-03 13:13:00,01000,Rapido,13.35,759,En cours,n°676
+CMD10677,2025-03-04 06:29:00,13008,Colis Plus,12.23,192,Livré,"Appeler avant
+de livrer n°677"
+CMD10678,2025-09-30 17:29:00,75011,Navette du Sud,11.65,370,Livré,"Laisser au gardien, 2e porte n°678"
+CMD10679,2025-08-22 14:54:00,06200,Colis Plus,10.43,576,Livré,n°679
+CMD10680,2025-11-02 09:21:00,01000,TransEx,7.98,129,Livré,n°680
+CMD10681,2025-04-21 17:30:00,13008,TransEx,25.05,167,En cours,"Colis dit ""fragile"" n°681"
+CMD10682,2025-11-17 18:34:00,75011,TransEx,12.73,705,Livré,n°682
+CMD10127,2025-09-14 12:55:00,75011,Rapido,6.35,435,Livré,"Colis dit ""fragile"" n°127"
+CMD10683,2025-11-23 11:06:00,13008,TransEx,19.19,144,Livré,n°683
+CMD10684,2025-10-21 07:23:00,59000,Colis Plus,7.24,56,Livré,"Appeler avant
+de livrer n°684"
+CMD10685,2025-06-08 12:11:00,59000,Navette du Sud,?? kg,484,Livré,"Laisser au gardien, 2e porte n°685"
+CMD10686,2025-11-05 16:47:00,01000,Colis Plus,22.65,202,Livré,"Appeler avant
+de livrer n°686"
+CMD10687,2025-02-15 07:15:00,75011,TransEx,18.05,633,Livré,"Laisser au gardien, 2e porte n°687"
+CMD10688,2025-01-23 15:18:00,75011,Colis Plus,20.21,418,En cours,n°688
+CMD10689,2025-11-09 15:54:00,59000,Navette du Sud,8.03,399,Livré,"Appeler avant
+de livrer n°689"
+CMD10690,2025-09-18 19:29:00,06200,TransEx,6.70,458,Livré,"Laisser au gardien, 2e porte n°690"
+CMD10691,2025-09-27 06:32:00,75011,Colis Plus,13.12,583,Livré,"Colis dit ""fragile"" n°691"
+CMD10692,2025-07-27 08:04:00,01000,Rapido,,631,Livré,n°692
+CMD10693,2025-03-08 07:30:00,75011,  TransEx,8.44,346,En cours,"Appeler avant
+de livrer n°693"
+CMD10694,2025-04-23 11:57:00,06200,Colis Plus,13.22,676,Livré,"Colis dit ""fragile"" n°694"
+CMD10695,2025-09-20 06:04:00,06200,Rapido,15.34,676,Livré,"Laisser au gardien, 2e porte n°695"
+CMD10696,2025-04-09 15:54:00,59000,TransEx,21.18,30,En cours,"Colis dit ""fragile"" n°696"
+CMD10697,2025-03-03 20:32:00,59000,Rapido,25.45,755,Retourné,n°697
+CMD10698,2025-08-26 16:55:00,59000,Colis Plus,22.93,11,Retourné,"Laisser au gardien, 2e porte n°698"
+CMD10699,2025-07-15 14:58:00,01000,TransEx,25.69,627,Livré,"Colis dit ""fragile"" n°699"

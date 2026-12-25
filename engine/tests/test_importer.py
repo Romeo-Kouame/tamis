@@ -1,0 +1,234 @@
+import struct
+import zipfile
+from pathlib import Path
+
+import duckdb
+import openpyxl
+import pytest
+from tamis_engine.errors import FileRejected, SheetRequired
+from tamis_engine.importer import Imported, import_file
+from tamis_engine.readers import Limits
+
+type Table = list[tuple[object, ...]]
+
+
+def load(folder: Path, content: bytes | str, **options: object) -> tuple[Imported, Table]:
+    path = folder / "source"
+    path.write_bytes(content.encode() if isinstance(content, str) else content)
+    return load_path(folder, path, **options)
+
+
+def load_path(folder: Path, path: Path, **options: object) -> tuple[Imported, Table]:
+    imported = import_file(path, folder, **options)  # type: ignore[arg-type]
+    raw = str(folder / "raw.parquet")
+    return imported, duckdb.execute("FROM read_parquet(?) ORDER BY n", [raw]).fetchall()
+
+
+def workbook(folder: Path, sheets: dict[str, list[list[object]]]) -> Path:
+    book = openpyxl.Workbook()
+    book.remove(book.worksheets[0])
+    for name, rows in sheets.items():
+        sheet = book.create_sheet(name)
+        for row in rows:
+            sheet.append(row)
+    path = folder / "classeur.xlsx"
+    book.save(path)
+    return path
+
+
+def rejected(folder: Path, content: bytes | str | Path, **options: object) -> str:
+    with pytest.raises(FileRejected) as error:
+        if isinstance(content, Path):
+            load_path(folder, content, **options)
+        else:
+            load(folder, content, **options)
+    assert error.value.message
+    assert not (folder / "normalized.csv").exists()
+    return error.value.code
+
+
+# --- Lecture fidèle ---
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "cp1252", "utf-16"])
+@pytest.mark.parametrize("delimiter", [",", ";", "\t", "|"])
+def test_encodings_and_delimiters(tmp_path: Path, encoding: str, delimiter: str) -> None:
+    text = "ville,prix\nBouaké,5\nGôh,7\n".replace(",", delimiter)
+    imported, rows = load(tmp_path, text.encode(encoding))
+    assert imported.columns == ("ville", "prix")
+    assert imported.delimiter == delimiter
+    assert rows == [(2, "Bouaké", "5"), (3, "Gôh", "7")]
+
+
+def test_decimal_comma_is_not_the_delimiter(tmp_path: Path) -> None:
+    imported, rows = load(tmp_path, "a;b;c\n1,5;2,5;3,5\n4,5;5,5;6,5\n")
+    assert imported.delimiter == ";"
+    assert rows[0] == (2, "1,5", "2,5", "3,5")
+
+
+def test_text_is_kept_exactly(tmp_path: Path) -> None:
+    tricky = [
+        'deux\nlignes, avec "guillemets"',
+        "a\r\nb",
+        "\\",
+        "'; DROP TABLE data; --",
+        '"',
+        "é€😀",
+    ]
+    body = "".join(f'{i},"{t.replace(chr(34), chr(34) * 2)}",01000\n' for i, t in enumerate(tricky))
+    imported, rows = load(tmp_path, "id,texte,cp\n" + body)
+    assert imported.rows == len(tricky)
+    assert [row[2] for row in rows] == [t.replace("\r\n", "\n") for t in tricky]
+    assert {row[3] for row in rows} == {"01000"}
+
+
+def test_header_names(tmp_path: Path) -> None:
+    imported, _ = load(tmp_path, 'Ville,ville,,"x"" ; DROP"\na,b,c,d\n')
+    assert imported.columns == ("Ville", "ville (2)", "colonne_3", 'x" ; DROP')
+
+
+def test_title_rows_are_skipped_and_reported(tmp_path: Path) -> None:
+    imported, rows = load(tmp_path, "Rapport 2025,,\n,,\nville,2024,2025\nMan,1,2\nDaloa,3,4\n")
+    assert imported.skipped_top_rows == 1
+    assert imported.columns == ("ville", "2024", "2025")
+    assert rows[0] == (4, "Man", "1", "2")
+
+
+def test_missing_header_keeps_the_first_row(tmp_path: Path) -> None:
+    imported, rows = load(tmp_path, "Man,12\nDaloa,15\n")
+    assert not imported.header_found
+    assert rows[0] == (1, "Man", "12")
+
+
+def test_uneven_rows_lose_nothing(tmp_path: Path) -> None:
+    lines = "".join(f"{i},x\n" for i in range(50))
+    imported, rows = load(tmp_path, f"a,b\n{lines}seul\n1,2,en trop\n")
+    assert imported.short_rows == 1
+    assert [(o.row, o.values) for o in imported.overflow_rows] == [(53, ("en trop",))]
+    assert rows[50] == (52, "seul", None)
+
+
+def test_excel_values(tmp_path: Path) -> None:
+    import datetime as dt
+
+    path = workbook(tmp_path, {"Données": [
+        ["code", "entier", "decimal", "date", "heure", "oui"],
+        ["01000", 12, 0.1 + 0.2, dt.date(2025, 4, 3), dt.datetime(2025, 4, 3, 8, 30), True],
+    ]})  # fmt: skip
+    imported, rows = load_path(tmp_path, path)
+    assert imported.sheet == "Données"
+    assert rows == [(2, "01000", "12", "0.3", "2025-04-03", "2025-04-03 08:30:00", "true")]
+
+
+def test_several_sheets_require_a_choice(tmp_path: Path) -> None:
+    table: list[list[object]] = [["a", "b"], [1, 2]]
+    path = workbook(tmp_path, {"Un": table, "Vide": [], "Deux": table})
+    with pytest.raises(SheetRequired) as error:
+        import_file(path, tmp_path)
+    assert error.value.sheets == ["Un", "Deux"]
+    assert load_path(tmp_path, path, sheet="Deux")[0].sheet == "Deux"
+    assert rejected(tmp_path, path, sheet="Trois") == "unknown_sheet"
+
+
+def test_same_file_gives_the_same_result(tmp_path: Path) -> None:
+    path = Path(__file__).parents[2] / "datasets" / "notes.csv"
+    results = []
+    for name in ("a", "b"):
+        (tmp_path / name).mkdir()
+        results.append(load_path(tmp_path / name, path))
+    assert results[0] == results[1]
+
+
+# --- Refus propres ---
+
+
+@pytest.mark.parametrize(
+    ("content", "code"),
+    [
+        (b"", "empty_file"),
+        (b"  \n \n", "empty_file"),
+        (b"\xef\xbb\xbf", "empty_file"),
+        (b",,,\n,,,\n", "empty_file"),
+        (b"ville,prix\n", "no_data"),
+        (b"%PDF-1.7 ...", "unsupported"),
+        (b"\x89PNG\r\n\x1a\n....", "unsupported"),
+        (b"<html><table><tr><td>1</td></tr></table></html>", "unsupported"),
+        (b'[{"a": 1}]', "unsupported"),
+        (b"a,b\n\x00\x01\x02\x03,4\n", "unreadable"),
+        (b"\x81\x8d\x8f,\x90\n1,2\n", "unreadable"),
+        (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\0" * 600, "old_or_protected"),
+        (b"PK\x03\x04 abime", "damaged"),
+        (b'a,b\n1,"jamais ferme\n' + b"x" * 200_000, "malformed"),
+        (b"c," * 299 + b"c\n" + b"x," * 299 + b"x\n", "too_many_columns"),
+    ],
+)  # fmt: skip
+def test_bad_files(tmp_path: Path, content: bytes, code: str) -> None:
+    assert rejected(tmp_path, content) == code
+
+
+def test_size_limits(tmp_path: Path) -> None:
+    assert rejected(tmp_path, "a,b\n1,2\n", limits=Limits(file_bytes=5)) == "too_large"
+    assert rejected(tmp_path, "a,b\n1,2\n3,4\n", limits=Limits(cells=3)) == "too_many_cells"
+
+
+def test_truncated_workbook(tmp_path: Path) -> None:
+    path = workbook(tmp_path, {"A": [["a", "b"], [1, 2]]})
+    path.write_bytes(path.read_bytes()[:-400])
+    assert rejected(tmp_path, path) == "damaged"
+
+
+def test_corrupted_workbook(tmp_path: Path) -> None:
+    path = workbook(tmp_path, {"A": [["a", "b"], *([i, i] for i in range(500))]})
+    content = bytearray(path.read_bytes())
+    with zipfile.ZipFile(path) as archive:
+        start = archive.getinfo("xl/worksheets/sheet1.xml").header_offset
+    for i in range(start + 200, start + 230):
+        content[i] ^= 0xFF
+    path.write_bytes(content)
+    assert rejected(tmp_path, path) == "damaged"
+
+
+def test_other_archive(tmp_path: Path) -> None:
+    path = tmp_path / "autre.xlsx"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("word/document.xml", "<x/>")
+    assert rejected(tmp_path, path) == "unsupported"
+
+
+def _replace_sheet(path: Path, sheet: bytes) -> Path:
+    target = path.with_name("piege.xlsx")
+    with zipfile.ZipFile(path) as old, zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as new:
+        for name in old.namelist():
+            new.writestr(name, sheet if name.endswith("sheet1.xml") else old.read(name))
+    return target
+
+
+def test_zip_bomb(tmp_path: Path) -> None:
+    path = _replace_sheet(workbook(tmp_path, {"A": [["a"], [1]]}), b"<x>" + b" " * 120_000_000)
+    assert path.stat().st_size < 200_000
+    assert rejected(tmp_path, path) == "too_large_unzipped"
+
+
+def test_zip_bomb_with_a_false_size(tmp_path: Path) -> None:
+    path = _replace_sheet(workbook(tmp_path, {"A": [["a"], [1]]}), b"<x>" + b" " * 120_000_000)
+    content = bytearray(path.read_bytes())
+    size = struct.pack("<I", 120_000_003)
+    assert content.count(size) == 2
+    path.write_bytes(bytes(content).replace(size, struct.pack("<I", 500)))
+    assert rejected(tmp_path, path) == "damaged"
+
+
+@pytest.mark.parametrize(
+    "far",
+    [
+        '<row r="1048576"><c r="XFD1048576"><v>1</v></c></row>',
+        "<row r='1048576'><c s='0' r='XFD1048576' ><v>1</v></c></row>",
+    ],
+)
+def test_far_cell(tmp_path: Path, far: str) -> None:
+    sheet = (
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+        f'<row r="1"><c r="A1"><v>1</v></c></row>{far}</sheetData></worksheet>'
+    )
+    path = _replace_sheet(workbook(tmp_path, {"A": [["a"], [1]]}), sheet.encode())
+    assert rejected(tmp_path, path) == "too_large_unzipped"

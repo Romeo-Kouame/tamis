@@ -5,7 +5,13 @@ requires-python = ">=3.14"
 dependencies = ["tamis-engine", "tamis-api"]
 
 [dependency-groups]
-dev = ["httpx2", "mypy", "pytest", "ruff"]
+dev = [
+    "httpx2",
+    "mypy",
+    "openpyxl>=3.1.5",
+    "pytest",
+    "ruff",
+]
 
 [tool.uv]
 package = false
@@ -26,7 +32,7 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
-per-file-ignores = { "**/tests/*" = ["S101"] }
+per-file-ignores = { "**/tests/*" = ["S101", "S608"], "**/sql.py" = ["E501"], "datasets/*" = ["E501"] }
 
 [tool.mypy]
 strict = true

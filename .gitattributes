@@ -2,3 +2,4 @@
 *.xlsx binary
 *.png binary
 *.woff2 binary
+datasets/*.csv -text
