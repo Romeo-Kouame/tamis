@@ -3,17 +3,17 @@ useSeoMeta({ title: 'Conditions d\'utilisation', description: 'Ce que Tamis prop
 </script>
 
 <template>
-  <PageTexte titre="Conditions d'utilisation" maj="25 décembre 2026">
+  <PageTexte titre="Conditions d'utilisation" maj="25 décembre 2026" forme="balance">
     <h2>Ce que propose le site</h2>
-    <p>Une démo sur des données fictives, un essai technique du serveur, et une API pour les personnes à qui l'auteur a donné une clé. L'accès est gratuit. Rien n'est vendu ici : il n'y a donc ni paiement ni remboursement.</p>
+    <p>Une démo sur des données fictives, un essai technique du serveur, et une API pour les personnes à qui l'auteur a donné une clé. <mark>L'accès est gratuit.</mark> Rien n'est vendu ici : il n'y a donc ni paiement ni remboursement.</p>
     <h2>Limites</h2>
     <p>Tamis est un projet personnel. Le site peut changer, ralentir ou s'arrêter sans préavis. Les résultats de la démo servent d'exemple : ils ne constituent pas un conseil pour votre activité.</p>
-    <p>Une analyse automatique peut se tromper. Relisez toujours les corrections, les preuves et le niveau de confiance avant de décider.</p>
+    <p><mark>Une analyse automatique peut se tromper.</mark> Relisez toujours les corrections, les preuves et le niveau de confiance avant de décider.</p>
     <h2>Règles de l'API</h2>
     <ul>
       <li>Votre clé est personnelle. Si elle fuit, demandez sa révocation.</li>
       <li>N'envoyez que des fichiers que vous avez le droit d'utiliser.</li>
-      <li>Le nombre d'analyses est limité à 20 par jour, sauf accord. Une clé utilisée pour nuire au service est révoquée.</li>
+      <li>Le nombre d'analyses est limité à <mark>20 par jour</mark>, sauf accord. Une clé utilisée pour nuire au service est révoquée.</li>
     </ul>
     <h2>Règles de l'essai en direct</h2>
     <p>Le nombre d'essais par heure est limité pour que le serveur reste disponible. Ne cherchez pas à contourner cette limite ni à perturber le service.</p>

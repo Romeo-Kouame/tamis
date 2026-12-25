@@ -35,7 +35,7 @@ const phrase = computed(() => t.status === 'queued'
 
 <style scoped>
 .suivi { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; }
-.scene { overflow: clip; border-radius: 18px; background: var(--indigo); color: #fff; }
+.scene { overflow: clip; border-radius: 18px; border: 1px solid light-dark(transparent, #272d55); background: radial-gradient(70% 120% at 50% 40%, var(--lueur), transparent 75%), var(--indigo); color: #fff; }
 .toile { display: block; width: 100%; height: clamp(260px, 36vw, 420px); }
 .scene p { padding: 18px 24px; background: #14173a; font-size: 18px; font-weight: 600; }
 .cote { display: grid; justify-items: start; gap: 24px; }

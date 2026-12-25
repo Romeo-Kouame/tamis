@@ -1,16 +1,6 @@
 <script setup lang="ts">
-const sombre = ref<boolean>()
+const sombre = useSombre()
 const nom = computed(() => sombre.value ? 'Passer au thème clair' : 'Passer au thème sombre')
-const lire = () => {
-  const choix = document.documentElement.dataset.theme
-  sombre.value = choix ? choix === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-}
-onMounted(() => {
-  lire()
-  const systeme = matchMedia('(prefers-color-scheme: dark)')
-  systeme.addEventListener('change', lire)
-  onBeforeUnmount(() => systeme.removeEventListener('change', lire))
-})
 
 function changer(e: MouseEvent) {
   const racine = document.documentElement
@@ -20,7 +10,7 @@ function changer(e: MouseEvent) {
       localStorage.setItem('theme', racine.dataset.theme)
     }
     catch { /* stockage refusé : le choix dure le temps de la visite */ }
-    lire()
+    sombre.value = !sombre.value
     await nextTick()
   }
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return appliquer()

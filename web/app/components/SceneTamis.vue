@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .scene { position: relative; background: var(--indigo); color: #fff; }
 /* Une lumière derrière le tamis donne la profondeur ; elle rejoint l'indigo des bords. */
-.fond::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 75% at 73% 46%, color-mix(in oklab, var(--indigo) 72%, #8f9bff), transparent 72%), linear-gradient(transparent 62%, color-mix(in oklab, var(--indigo) 78%, #05082b)); }
+.fond::before { content: ""; position: absolute; inset: 0; background: radial-gradient(48% 62% at 73% 50%, var(--lueur), transparent 78%), linear-gradient(transparent 62%, color-mix(in oklab, var(--indigo) 78%, #05082b)); }
 .fond > * { position: relative; }
 .fil { display: none; }
 /* Sans 3D, seul le premier écran reste : la suite décrit une scène absente. */
@@ -160,12 +160,12 @@ onBeforeUnmount(() => {
   .textes :deep(> *) { padding-bottom: 84px; }
   .fil li { white-space: nowrap; position: absolute; top: 18px; left: calc(max(16px, 3vw) + (100% - 2 * max(16px, 3vw)) * var(--i)); transform: translateX(calc(var(--i) * -100%)); }
   .fil button { min-height: 48px; padding: 0 4px; border: 0; border-radius: 6px; background: none; color: #dfe2ff; cursor: pointer; }
-  .fil button:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+  .fil button:hover { color: #fff; background: #ffffff1f; }
   .fil [aria-current] { color: #fff; font-weight: 700; }
   .fil :focus-visible { outline-color: #fff; }
 }
 @media (max-width: 899px) and (orientation: portrait), (max-width: 599px) {
-  .textes :deep(> *) { justify-content: flex-start; padding-top: clamp(20px, 5svh, 40px); }
+  .textes :deep(> *) { justify-content: flex-start; padding-top: calc(var(--nav) + clamp(16px, 4svh, 36px)); }
 }
 @media (max-width: 899px) {
   .etiquettes :deep(span) { font-size: 13px; }

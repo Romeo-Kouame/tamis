@@ -60,9 +60,10 @@ async function revoquer() {
     <div class="tete une">
       <div>
         <h1>Clés API</h1>
-        <p class="muet">Une clé par personne ou par projet. Chacune ne voit que ses propres analyses.</p>
+        <p class="muet"><mark>Une clé par personne</mark> ou par projet. Chacune ne voit que ses propres analyses.</p>
+        <button v-if="actives.length" class="btn principal" type="button" @click="ouvrir">Créer une clé</button>
       </div>
-      <button v-if="actives.length" class="btn principal" type="button" @click="ouvrir">Créer une clé</button>
+      <div class="dessin"><SculptureGrains forme="cle" accent="#ffffff" /></div>
     </div>
 
     <div v-if="souci" class="avis erreur" role="alert">{{ souci }} <button class="lien" type="button" @click="charger">Réessayer</button></div>
@@ -108,9 +109,9 @@ async function revoquer() {
 
 <style scoped>
 .page { display: grid; gap: 32px; padding-block: clamp(32px, 5vw, 64px) 96px; }
-@media (min-width: 1000px) { .page { padding-top: 0; } .tete { padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); } }
-.tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
-.tete > div { display: grid; gap: 10px; }
+@media (min-width: 1000px) { .page { padding-top: 0; } .tete { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); padding-block: 24px 42px; } }
+.tete { display: grid; align-items: center; gap: 20px; }
+.tete > div:first-child { display: grid; justify-items: start; gap: 18px; }
 .liste { margin: 0; padding: 0; list-style: none; }
 .liste li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; padding-block: 20px; border-top: 1px solid var(--trait); }
 .liste h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }

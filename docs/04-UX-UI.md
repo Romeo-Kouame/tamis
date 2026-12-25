@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 2.1, refonte en cours (phase 6 : téléphones, clavier et vitesse) |
+| **Version** | 2.2 : sculptures de grains, thème sombre plus net, menu fixe |
 | **Date** | 25 décembre 2026 |
 | **Documents de référence** | [PRD 1.0](01-PRD.md), [App Flow 1.0](03-APP-FLOW.md) |
 | **Référence de la refonte** | Accueil et démo du site |
@@ -17,7 +17,7 @@ En cas d'écart entre la maquette, le prototype et ce document, **ce document fa
 
 **Idée : le tamis.** Des grains en désordre traversent une maille et en ressortent triés. Ce motif raconte le produit sans texte. Il sert au logo, à l'accueil, aux chargements et aux états vides.
 
-**Un grain, une ligne.** Un grain représente toujours une vraie ligne du fichier. Il tombe à l'import, reste sur la maille s'il pose problème, puis devient une barre, un point ou une case. Un décor de grains sans données derrière est interdit.
+**Un grain, une ligne.** Un grain représente toujours une vraie ligne du fichier. Il tombe à l'import, reste sur la maille s'il pose problème, puis devient une barre, un point ou une case. Seule exception : la sculpture du haut de page, dont les grains dessinent le sujet de la page et ne prétendent pas être des données.
 
 **Personnalité** : précis, franc, calme.
 
@@ -50,25 +50,30 @@ L'application suit le thème clair ou sombre de l'appareil.
 
 | Rôle | Nom technique | Clair | Sombre |
 |---|---|---|---|
-| Fond de page | `fond` | `#FFFFFF` | `#0E1024` |
-| Cartes | `surface` | `#FFFFFF` | `#171A33` |
-| Zone discrète | `brume` | `#F1F2FB` | `#1F2342` |
-| Texte principal | `encre` | `#14173A` | `#EEF0FF` |
-| Texte secondaire | `gris` | `#565A78` | `#A9AED0` |
-| Séparateur | `trait` | `#DCDEEE` | `#2F3459` |
-| Bordure de champ | `champ` | `#8085A6` | `#6F749C` |
-| Action et liens | `action` | `#2A349F` | `#A5AEFF` |
-| Texte sur action | `sur-action` | `#FFFFFF` | `#0E1024` |
-| Aplat de marque | `indigo` | `#2A349F` | `#1C2370` |
+| Fond de page | `fond` | `#FFFFFF` | `#04050C` |
+| Cartes | `surface` | `#FFFFFF` | `#0D1022` |
+| Zone discrète | `brume` | `#EEF0FB` | `#161A35` |
+| Texte principal | `encre` | `#14173A` | `#F5F6FF` |
+| Texte secondaire | `gris` | `#565A78` | `#B0B6DE` |
+| Séparateur | `trait` | `#DCDEEE` | `#272D55` |
+| Bordure de champ | `champ` | `#8085A6` | `#7780B8` |
+| Action et liens | `action` | `#2A349F` | `#98A4FF` |
+| Texte sur action | `sur-action` | `#FFFFFF` | `#04050C` |
+| Bouton secondaire | `bouton` | `#E2E5FB` | `#232956` |
+| Mot important | `marque` | `#E0E4FF` | `#2A3270` |
+| Aplat de marque | `indigo` | `#2A349F` | `#080A1C` |
+| Lumière dans l'aplat | `lueur` | `#4A57D6` | `#3440D6` |
 | Résultat retenu | `citron` | `#D8F24A` | `#D8F24A` |
 
-**Règle du citron** : il désigne ce que Tamis retient. Une seule zone citron par écran : la décision principale, ou le bouton principal de l'accueil. Son texte est toujours `#14173A`. Le citron ne sert jamais de couleur de texte sur fond clair.
+**Thème sombre** : l'indigo ne s'assombrit pas, il s'éteint. L'aplat devient noir bleuté et une lumière bleue vive éclaire le dessin. C'est ce contraste qui fait sentir la nuit.
+
+**Règle du citron** : il désigne ce que Tamis retient. Une seule zone citron par écran : la décision principale, ou le bouton principal de l'accueil. L'accent des sculptures s'y ajoute. Son texte est toujours `#14173A`. Le citron ne sert jamais de couleur de texte sur fond clair.
 
 ### États de la donnée
 
 | État | Couleur des grains | Sens |
 |---|---|---|
-| Brut | `#8B91B8`, taille irrégulière | Pas encore vérifié |
+| Brut | `#7F89E6`, taille irrégulière | Pas encore vérifié |
 | Propre | `indigo`, ou `#B4BBFF` sur l'aplat de marque | Vérifié et compté |
 | Conclusion | `citron` | Une seule zone par écran |
 | Écarté ou négatif | `#FF8A4C` | Toujours avec un mot ou un signe |
@@ -118,13 +123,16 @@ Un état associe toujours couleur, signe et mot.
 - Format français : `1 248`, `12,6 %`, `3 avril 2025`.
 - Pas de texte tout en majuscules.
 - Un signe double (« : », « ? », « ! ») ne passe jamais seul à la ligne : l'espace insécable est posée à la construction du site.
+- **Nom du projet** : « Tamis » est en gras dans chaque phrase. Le gras est posé à la construction du site.
+- **Mots à retenir** : surlignés (`<mark>`, fond `marque`, graisse 650), un ou deux par paragraphe, jamais une phrase longue.
 - **Paragraphes justifiés**, avec coupure des mots. Les titres, les colonnes étroites et les valeurs restent alignés à gauche : justifiés, ils s'étireraient.
 
 ## 5. Mise en page
 
 - **Une scène dominante par écran**, en pleine largeur ; les détails en retrait. Pas de cadre systématique autour de chaque bloc.
 - **Largeur** : 82 % de l'écran, entre 1160 et 1520 px (`--large`) ; marges de 16 px au moins.
-- **Haut de page** : à partir de 1000 px, un aplat indigo de bord à bord porte le menu, le titre et les vrais chiffres de la page. La maille en marque le bas.
+- **Menu** : il reste en haut de l'écran, sur toutes les pages. Transparent en haut de l'accueil. Sur un écran très bas (430 px ou moins), il défile avec la page.
+- **Haut de page** : à partir de 1000 px, un aplat indigo de bord à bord porte le titre, une sculpture de grains et les vrais chiffres de la page. La maille en marque le bas. En dessous, la sculpture tient dans un cadre arrondi.
 - **Espacements** : 4, 8, 12, 16, 24, 32, 48, 64 px.
 - **Arrondis** : boutons et champs 10 px, cartes 14 px, grandes zones 18 px.
 - **Relief** : bordures fines et aplats, pas d'ombre, sauf sous une fenêtre de dialogue.
@@ -144,7 +152,12 @@ Un état associe toujours couleur, signe et mot.
 | Composant | Règles |
 |---|---|
 | **Bouton principal** | Plein, couleur `action`. Un seul par écran. |
-| **Bouton secondaire** | Contour. |
+| **Bouton secondaire** | Fond teinté `bouton`, sans contour. |
+| **Petit bouton dans une page** | Fond teinté léger, jamais souligné. |
+| **Lien dans un texte** | Gras, couleur `action`, souligné en permanence pour ne pas dépendre de la couleur. Au survol, le fond se teinte ; aucun trait n'apparaît. |
+| **Onglets** | Une pastille pleine glisse sous l'onglet actif. |
+| **Retour en haut** | Bouton rond en bas à droite, après un écran de défilement. Un anneau montre la progression dans la page. |
+| **Cookies** | Carte au bas de l'écran à la première visite. « Refuser » et « Accepter » de même taille et de même couleur. La page reste utilisable sans répondre ; « Cookies », en pied de page, rouvre la question. |
 | **Bouton destructeur** | Contour et texte rouges, plein seulement dans la confirmation. |
 | **Tous les boutons** | 44 px de haut minimum. Verbe précis : « Appliquer et analyser », jamais « OK ». Pendant l'action : désactivé, avec texte d'avancement. |
 | **Champ** | Étiquette toujours visible au-dessus. Erreur dessous, avec la solution. |
@@ -178,7 +191,7 @@ Un état associe toujours couleur, signe et mot.
 - Le titre dit ce qui est mesuré ; l'unité est dessous.
 - Les barres partent toujours de zéro. Jamais deux échelles verticales.
 - Pas de camembert, de radar ni de jauge circulaire.
-- **3D** : interdite, sauf dans deux scènes validées, l'accueil et l'exploration à trois mesures. Elles ne remplacent jamais la preuve à plat, et une version légère existe toujours. De face, de dessus et de côté, le volume perd sa perspective : les distances y sont exactes.
+- **3D** : interdite pour montrer des chiffres, sauf dans deux scènes validées, l'accueil et l'exploration à trois mesures. Elles ne remplacent jamais la preuve à plat, et une version légère existe toujours. De face, de dessus et de côté, le volume perd sa perspective : les distances y sont exactes.
 - Un graphique qui change de forme déplace ses éléments : une case devient une barre, elle n'est pas remplacée.
 - Au survol et au clavier : valeur exacte. Bouton « Voir en tableau » sur chaque graphique.
 - Quadrillage discret. Seules les valeurs utiles sont écrites.
@@ -223,7 +236,9 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 | Volume à trois mesures | Le nuage à plat prend de la profondeur, tourne vers la vue choisie, puis revient à plat | 1,7 s |
 | Ouverture d'une preuve | La carte de décision s'agrandit, ses barres rejoignent celles des autres produits | 620 ms |
 | Lancement d'une analyse | Le bouton s'étire et devient la barre de progression, puis le bouton du résultat | 500 ms |
-| Changement d'écran | Fondu et légère montée ; le menu reste fixe, l'onglet actif glisse | 280 ms |
+| Changement d'écran | L'aplat du haut se transforme, le texte se fond ; le menu reste fixe, l'onglet actif glisse | 280 à 600 ms |
+| Sculpture | Les mêmes grains quittent une forme et composent la suivante : d'une page à l'autre, d'une étape à l'autre, d'une section à l'autre | 1,5 s |
+| D'une section à la suivante | Le bloc arrive arrondi puis s'ouvre jusqu'aux bords, ou monte à sa place | Suit le défilement |
 | Arrivée des décisions | La carte principale d'abord, puis les autres ; les barres poussent depuis zéro | 500 à 600 ms |
 | Filtre du tableau de bord | La courbe se transforme, les nombres défilent, les barres se reclassent | 480 à 500 ms |
 | Changement de forme d'un graphique | Chaque case ou grain glisse de son ancienne place à la nouvelle | 620 à 760 ms |
@@ -264,7 +279,7 @@ On vouvoie, avec des phrases courtes et sans jargon. On dit ce qui se passe et q
 
 Objectif : WCAG 2.2, niveau AA.
 
-- Contour visible de 3 px sur tout élément sélectionné au clavier.
+- Contour visible de 3 px sur tout élément sélectionné au clavier. Il ne s'affiche pas après un clic à la souris.
 - Aucune information donnée par la couleur seule.
 - Zones cliquables de 44 px.
 - Changements d'état annoncés aux lecteurs d'écran.
@@ -285,5 +300,9 @@ Objectif : WCAG 2.2, niveau AA.
 3. Deux scènes 3D, malgré la règle de la version 1.
 4. Three.js, D3 par morceaux et Lucide ; ni GSAP, ni ECharts, ni Lenis, ni Lottie.
 5. Écrans privés construits directement dans le nouveau style.
+
+6. Une sculpture 3D en haut de chaque page, une seule scène partagée ; dessin à plat si la 3D manque, si l'économie de données est active, sans mouvement si l'appareil le demande.
+7. Menu fixe, bouton de retour en haut, mots importants surlignés, boutons distincts du texte.
+8. Mesure des visites seulement après accord.
 
 Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissements, réalisables avec les animations du navigateur.

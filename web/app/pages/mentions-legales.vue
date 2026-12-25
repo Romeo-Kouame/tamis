@@ -3,7 +3,7 @@ useSeoMeta({ title: 'Mentions légales', description: 'Éditeur, hébergeurs et 
 </script>
 
 <template>
-  <PageTexte titre="Mentions légales" maj="25 décembre 2026">
+  <PageTexte titre="Mentions légales" maj="25 décembre 2026" forme="carte">
     <h2>Éditeur</h2>
     <p>Tamis est un projet personnel et gratuit, édité et publié par Romeo Kouame.<br>Contact : <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a></p>
     <h2>Hébergement</h2>
@@ -14,7 +14,7 @@ useSeoMeta({ title: 'Mentions légales', description: 'Éditeur, hébergeurs et 
     </ul>
     <h2>Droits d'utilisation</h2>
     <p>Le code est public, sous <a href="https://github.com/Romeo-Kouame/tamis/blob/main/LICENSE">licence MIT</a>. Les polices Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono et Mona Sans (version réduite et renommée « Tamis Titres ») sont sous licence SIL Open Font License 1.1.</p>
-    <p>Les ventes, produits et clients montrés sur ce site sont fictifs.</p>
+    <p>Les ventes, produits et clients montrés sur ce site sont <mark>fictifs</mark>.</p>
     <p>Voir aussi la <NuxtLink to="/confidentialite">politique de confidentialité</NuxtLink> et les <NuxtLink to="/conditions">conditions d'utilisation</NuxtLink>.</p>
   </PageTexte>
 </template>

@@ -2,7 +2,7 @@
 /* Deux colonnes croisées. Les cases d'une carte de chaleur deviennent des surfaces : la même donnée, lue par sa couleur puis par sa taille. */
 import { Grid3x3, LayoutDashboard } from '@lucide/vue'
 import { hierarchy, treemap } from 'd3-hierarchy'
-import type { Forme } from '~/utils/toile'
+import type { Trace } from '~/utils/toile'
 
 const { cube, mesure: demandee, selection, nom, detail, ecrire } = defineProps<{
   cube: Cube, mesure: Mesure, selection: Choix, nom: (m: Mesure) => string, detail: (m: Mesure) => string, ecrire: (m: Mesure, v: number, unite?: boolean) => string
@@ -53,7 +53,7 @@ const pave = computed(() => {
 const formes = computed(() => {
   const { l } = taille.value, pas = (l - marge.value) / cols.value.length, rang = (hauteur.value - 26) / rangs.value.length
   const places = new Map(pave.value?.leaves().map(n => [n.data.cle, n]))
-  return cases.value.map((c): Forme => {
+  return cases.value.map((c): Trace => {
     const n = places.get(`${c.a}-${c.b}`), v = c.v ?? 0
     const place = vue.value === 'chaleur'
       ? { x: marge.value + c.c * pas + 1.5, y: c.r * rang + 1.5, l: pas - 3, h: rang - 3 }

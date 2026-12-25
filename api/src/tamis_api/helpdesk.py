@@ -80,7 +80,8 @@ ou en Excel. Pas d'application mobile, mais le site marche sur téléphone.
 
 Données. Un fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi ; on peut tout \
 effacer avant. Chaque clé ne voit que ses analyses. L'auteur administre le serveur : il a \
-techniquement accès aux fichiers mais ne les consulte pas. Pas de traceur ni de publicité. Il ne \
+techniquement accès aux fichiers mais ne les consulte pas. Pas de publicité. Les visites ne \
+sont comptées que si le visiteur accepte les cookies. Il ne \
 faut pas envoyer de données personnelles sans en avoir le droit.
 
 Lenteur. Le serveur s'endort quand personne ne l'utilise : la première réponse peut prendre \

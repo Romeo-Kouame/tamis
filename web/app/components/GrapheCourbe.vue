@@ -145,7 +145,6 @@ stop.bas { stop-opacity: .02; }
 .axe-x { position: relative; grid-column: 2; height: 24px; margin: 8px 14px 0 0; color: var(--gris); font-size: 13px; }
 .axe-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .suite { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 10px; }
-.suite .lien { margin: 0; }
 .legende { display: flex; flex-wrap: wrap; gap: 2px 20px; }
 .legende span { display: inline-flex; align-items: center; gap: 8px; }
 .legende i { width: 24px; border-top: 3px solid var(--s1); }

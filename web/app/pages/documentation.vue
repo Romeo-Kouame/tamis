@@ -4,6 +4,21 @@ useSeoMeta({
   description: 'Envoyer un fichier à Tamis depuis un programme, suivre l\'analyse, valider les corrections et lire les décisions. Exemples en curl et en Python.',
 })
 const SOMMAIRE = [['commencer', 'Commencer'], ['envoyer', 'Envoyer un fichier'], ['suivre', 'Suivre l\'analyse'], ['lire', 'Lire le résultat'], ['valider', 'Valider les corrections'], ['ia', 'Ce que l\'IA reçoit'], ['limites', 'Limites'], ['erreurs', 'Erreurs']] as const
+/* Le dessin quitte le haut de page, suit la lecture et prend une forme par section. */
+const FORMES_SECTIONS: Forme[] = ['cle', 'depot', 'chrono', 'barres', 'coche', 'bouclier', 'balance', 'question']
+const haut = useTemplateRef('haut'), corps = useTemplateRef('corps'), rang = ref(0), enHaut = ref(true)
+const suivre = () => {
+  const large = matchMedia('(min-width: 1000px) and (min-height: 700px)').matches
+  enHaut.value = !large || !haut.value || haut.value.getBoundingClientRect().bottom > 90
+  const sections = [...corps.value?.children ?? []]
+  const fin = innerHeight + scrollY > document.documentElement.scrollHeight - 40
+  rang.value = fin ? sections.length - 1 : Math.max(0, sections.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * 0.35))
+}
+onMounted(() => {
+  addEventListener('scroll', suivre, { passive: true })
+  suivre()
+})
+onBeforeUnmount(() => removeEventListener('scroll', suivre))
 const AUTORISATION = '-H "Authorization: Bearer $TAMIS_CLE"'
 
 const PYTHON = `curl -O https://raw.githubusercontent.com/Romeo-Kouame/tamis/main/scripts/exemple_api.py
@@ -84,17 +99,26 @@ const ERREURS = [
 <template>
   <div class="w doc">
     <header class="une">
-      <h1>Un fichier, une question, trois appels</h1>
-      <p>Envoyez un CSV ou un classeur Excel depuis votre programme. Tamis nettoie les données, les analyse, puis renvoie des décisions avec leurs preuves.</p>
+      <div class="mots">
+        <h1>Un fichier, une question, trois appels</h1>
+        <p>Envoyez un <mark>CSV</mark> ou un <mark>classeur Excel</mark> depuis votre programme. Tamis nettoie les données, les analyse, puis renvoie des décisions <mark>avec leurs preuves</mark>.</p>
+      </div>
+      <div ref="haut" class="dessin"><SculptureGrains forme="code" :actif="enHaut" /></div>
     </header>
     <nav aria-label="Sommaire">
-      <ul><li v-for="[id, nom] in SOMMAIRE" :key="id"><a :href="`#${id}`">{{ nom }}</a></li></ul>
+      <div class="colle">
+        <ul>
+          <i class="marqueur" :style="{ transform: `translateY(${rang * 44}px)` }" aria-hidden="true" />
+          <li v-for="([id, nom], i) in SOMMAIRE" :key="id"><a :href="`#${id}`" :aria-current="rang === i ? 'location' : undefined">{{ nom }}</a></li>
+        </ul>
+        <div class="petit-dessin"><SculptureGrains :forme="FORMES_SECTIONS[rang]!" :actif="!enHaut" /></div>
+      </div>
     </nav>
-    <div class="corps">
+    <div ref="corps" class="corps">
       <section id="commencer">
         <h2>Commencer</h2>
-        <p>Il vous faut une clé, qui commence par <code>tamis_</code>. L'auteur la donne à la main : écrivez à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>. Gardez-la dans une variable d'environnement, jamais dans votre code. Si elle fuit, demandez sa révocation.</p>
-        <p>Ce script fait tout : envoi, suivi, résultat et rapport PDF. Il ne demande aucune installation en dehors de Python.</p>
+        <p>Il vous faut <mark>une clé, gratuite</mark>, qui commence par <code>tamis_</code>. L'auteur la donne à la main : écrivez à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>. Gardez-la dans une variable d'environnement, <mark>jamais dans votre code</mark>. Si elle fuit, demandez sa révocation.</p>
+        <p><mark>Ce script fait tout</mark> : envoi, suivi, résultat et rapport PDF. Il ne demande aucune installation en dehors de Python.</p>
         <BlocCode titre="Python, en une minute" :code="PYTHON" />
         <p>Sous Windows (PowerShell), remplacez la deuxième ligne par <code>$env:TAMIS_CLE = "tamis_…"</code>. Vous pouvez aussi essayer chaque appel dans la <a :href="`${API}/docs`">documentation interactive</a> ; elle met quelques secondes à s'ouvrir si le serveur dort.</p>
       </section>
@@ -103,12 +127,12 @@ const ERREURS = [
         <h2>Envoyer un fichier</h2>
         <BlocCode titre="Envoi avec curl" :code="ENVOI" />
         <ListeTermes :lignes="CHAMPS" />
-        <p>La réponse contient un <code>id</code>, à reprendre dans les appels suivants. Si la connexion coupe, renvoyez la même demande avec la même <code>Idempotency-Key</code> : aucune deuxième analyse n'est créée.</p>
+        <p>La réponse contient un <code>id</code>, à reprendre dans les appels suivants. Si la connexion coupe, renvoyez la même demande avec la même <code>Idempotency-Key</code> : <mark>aucune deuxième analyse</mark> n'est créée.</p>
       </section>
 
       <section id="suivre">
         <h2>Suivre l'analyse</h2>
-        <p>Demandez l'état toutes les 2 à 5 secondes.</p>
+        <p>Demandez l'état <mark>toutes les 2 à 5 secondes</mark>.</p>
         <BlocCode titre="Suivi" :code="SUIVI" />
         <ListeTermes :lignes="ETATS" />
       </section>
@@ -117,7 +141,7 @@ const ERREURS = [
         <h2>Lire le résultat</h2>
         <BlocCode titre="Décisions et rapport" :code="RESULTAT" />
         <ListeTermes :lignes="LECTURES" />
-        <p>Chaque décision donne un constat (<code>title</code>), les chiffres qui le prouvent (<code>evidence</code>), une action possible (<code>action</code>) et un niveau de confiance (<code>confidence</code>) avec ses raisons. Si aucune conclusion n'est fiable, <code>message</code> l'explique.</p>
+        <p>Chaque décision donne un constat (<code>title</code>), les chiffres qui le prouvent (<code>evidence</code>), une action possible (<code>action</code>) et un niveau de confiance (<code>confidence</code>) avec ses raisons. <mark>Si aucune conclusion n'est fiable</mark>, <code>message</code> l'explique.</p>
       </section>
 
       <section id="valider">
@@ -129,21 +153,21 @@ const ERREURS = [
 
       <section id="ia">
         <h2>Ce que l'IA reçoit</h2>
-        <p>Votre objectif, le nom des colonnes non sensibles et les constats, sans aucun chiffre ni nom de catégorie. Vos lignes de données ne partent jamais. Les chiffres sont les mêmes avec ou sans IA.</p>
+        <p>Votre objectif, le nom des colonnes non sensibles et les constats, sans aucun chiffre ni nom de catégorie. <mark>Vos lignes de données ne partent jamais.</mark> Les chiffres sont les mêmes avec ou sans IA.</p>
         <p>N'écrivez pas de donnée personnelle dans <code>objective</code>. Pour ne rien envoyer du tout, utilisez <code>ai=false</code>.</p>
       </section>
 
       <section id="limites">
         <h2>Limites</h2>
         <ListeTermes :lignes="LIMITES" />
-        <p><code>GET /v1/me</code> donne votre consommation du jour. Le serveur s'endort quand personne ne l'utilise : le premier appel peut prendre quelques secondes.</p>
+        <p><code>GET /v1/me</code> donne votre consommation du jour. <mark>Le serveur s'endort</mark> quand personne ne l'utilise : le premier appel peut prendre quelques secondes.</p>
       </section>
 
       <section id="erreurs">
         <h2>Erreurs</h2>
         <BlocCode titre="Toutes les erreurs ont cette forme" :code="ERREUR" />
         <ListeTermes :lignes="ERREURS" />
-        <p>En cas de problème, transmettez le <code>request_id</code>, jamais votre clé ni votre fichier.</p>
+        <p>En cas de problème, transmettez le <code>request_id</code>, <mark>jamais votre clé ni votre fichier</mark>.</p>
       </section>
     </div>
   </div>
@@ -152,31 +176,40 @@ const ERREURS = [
 <style scoped>
 .doc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px 72px; padding-block: clamp(40px, 6vw, 80px); }
 header { grid-column: 1 / -1; display: grid; gap: 18px; }
+.mots { display: grid; gap: 22px; }
 header h1 { max-width: 15ch; }
 header p { max-width: 60ch; font-size: 18px; }
-nav ul { position: sticky; top: 24px; margin: 0; padding: 0; list-style: none; }
+.colle { position: sticky; top: calc(var(--nav) + 20px); display: grid; gap: 20px; }
+nav ul { position: relative; margin: 0; padding: 0; list-style: none; }
+.marqueur { position: absolute; inset: 0 0 auto; height: 44px; border-radius: 10px; background: var(--marque); transition: transform .45s var(--sortie); }
+.petit-dessin { display: none; }
 nav li { text-align: left; }
-nav a { display: flex; align-items: center; min-height: 44px; color: var(--encre); text-decoration: none; border-radius: 6px; }
-nav a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--encre); text-decoration: none; border-radius: 10px; transition: color .15s, background .15s; }
+nav a:hover { color: var(--action); }
+nav [aria-current] { font-weight: 650; }
 .corps { display: grid; gap: 72px; }
-section { display: grid; gap: 20px; scroll-margin-top: 24px; }
+section { display: grid; gap: 20px; scroll-margin-top: 0; }
 section h2 { font-size: clamp(26px, 3vw, 36px); }
 section > p { max-width: 68ch; }
 code { padding: 1px 6px; border-radius: 5px; background: var(--brume); font-family: var(--mono); font-size: .94em; overflow-wrap: anywhere; }
 @media (min-width: 1000px) {
   .doc { padding-top: 0; }
-  header { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); margin-bottom: 24px; }
+  header { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; padding-block: 24px 42px; margin-bottom: 24px; }
+}
+@media (min-width: 1000px) and (min-height: 700px) {
+  .petit-dessin { display: block; height: 180px; border-radius: 18px; background: radial-gradient(75% 90% at 50% 45%, var(--lueur), transparent 78%), var(--indigo); }
 }
 /* Grand écran : l'explication à gauche, l'exemple à droite, qui reste en vue pendant la lecture. */
 @media (min-width: 1600px) {
   .doc { grid-template-columns: 180px minmax(0, 1fr); }
   section:has(> figure) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 48px; align-items: start; }
   section h2 { grid-column: 1 / -1; }
-  section > figure { grid-area: 2 / 2 / span 3; position: sticky; top: 24px; }
+  section > figure { grid-area: 2 / 2 / span 3; position: sticky; top: calc(var(--nav) + 24px); }
   section:has(> figure) > :not(h2, figure) { grid-column: 1; }
 }
 @media (max-width: 820px) {
   .doc { grid-template-columns: minmax(0, 1fr); }
+  .marqueur { display: none; }
   nav ul { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; border-block: 1px solid var(--trait); }
 }
 </style>

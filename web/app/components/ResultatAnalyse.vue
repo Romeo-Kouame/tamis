@@ -43,7 +43,8 @@ const requete = (s: Choix) => ({
   p: s.periode?.join('.'),
 })
 
-const contenu = useTemplateRef('contenu')
+const contenu = useTemplateRef('contenu'), barre = useTemplateRef('barre')
+const pastille = usePastille(barre, '[aria-current]', () => onglet.value)
 const aller = (vue: Onglet) => router.push({ query: { ...route.query, vue } })
 async function prouver(d: Decision) {
   const dim = cube.dimensions.find(x => x.id === d.filter.dimension)
@@ -68,7 +69,8 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 
 <template>
   <div>
-    <nav class="onglets" aria-label="Parties du résultat">
+    <nav ref="barre" class="onglets" aria-label="Parties du résultat">
+      <i class="pastille" :class="{ vue: pastille }" :style="pastille" aria-hidden="true" />
       <button v-for="(nom, id) in ONGLETS" :key="id" type="button" :aria-current="onglet === id ? 'true' : undefined" @click="aller(id)">{{ nom }}</button>
     </nav>
     <p v-if="attente && onglet !== 'qualite'" class="avis attente bas">
@@ -114,14 +116,16 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 </template>
 
 <style scoped>
-.onglets { display: flex; gap: 4px 32px; overflow-x: auto; border-bottom: 1px solid var(--trait); }
-.onglets button { flex: none; min-height: 52px; padding: 0 2px; border: 0; background: none; color: var(--gris); font-size: 17px; cursor: pointer; box-shadow: inset 0 0 0 var(--action); transition: box-shadow .25s var(--sortie), color .15s; }
+.onglets { position: relative; display: flex; gap: 4px; width: fit-content; max-width: 100%; margin-top: 24px; padding: 5px; overflow-x: auto; border-radius: 16px; background: var(--brume); scrollbar-width: none; }
+.onglets button { position: relative; flex: none; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: none; color: var(--gris); font-size: 17px; font-weight: 600; cursor: pointer; transition: color .2s; }
+.pastille { position: absolute; inset: 5px auto 5px 0; border-radius: 12px; background: var(--action); opacity: 0; transition: transform .5s var(--sortie), width .5s var(--sortie), opacity .2s; }
+.pastille.vue { opacity: 1; }
 .onglets button:hover { color: var(--encre); }
 .onglets button:focus-visible { outline-offset: -3px; }
-.onglets [aria-current] { color: var(--encre); font-weight: 600; box-shadow: inset 0 -3px 0 var(--action); }
+.onglets .vue ~ [aria-current] { color: var(--sur-action); }
 .bas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 20px; }
-.bas .lien { margin: 0; color: inherit; }
-.contenu { outline: none; min-height: 60svh; padding-block: 32px clamp(56px, 8vw, 104px); scroll-margin-top: 12px; }
+.bas .lien { color: inherit; }
+.contenu { outline: none; min-height: 60svh; padding-block: 32px clamp(56px, 8vw, 104px); scroll-margin-top: calc(var(--nav) + 12px); }
 .pile { display: grid; gap: 32px; }
 .etroit { max-width: 68ch; }
 .defile { overflow-x: auto; }
@@ -143,8 +147,9 @@ th:last-child, td:last-child { padding-right: 0; text-align: right; }
 .vue-enter-from { opacity: 0; transform: translateY(12px); }
 .vue-leave-to { opacity: 0; }
 @media (max-width: 600px) {
-  .onglets { gap: 4px 14px; justify-content: space-between; }
-  .onglets button { font-size: 15px; }
+  .onglets { width: auto; justify-content: space-between; }
+  .onglets { gap: 0; padding: 4px; }
+  .onglets button { padding: 0 8px; font-size: 14px; }
   .exports li { grid-template-columns: minmax(0, 1fr); }
   th, td { padding-right: 10px; }
   td:first-child { min-width: 150px; }

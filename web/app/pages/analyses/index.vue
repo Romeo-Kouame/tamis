@@ -223,8 +223,9 @@ async function supprimer() {
 /* --- La scène : un aplat de bord à bord, la toile du tamis derrière, les lignes à droite --- */
 .scene {
   --encre: #fff; --gris: #d3d8ff; --action: #d3d8ff; --brume: #ffffff1f; --surface: transparent; --champ: #aab1ff;
+  --bouton: #ffffff24; --sur-bouton: #fff;
   --bord: max(16px, 3vw, (100% - var(--large)) / 2);
-  position: relative; display: grid; gap: 8px; padding: 40px var(--bord) 36px; overflow: clip; background: var(--indigo); color: #fff;
+  position: relative; display: grid; gap: 8px; padding: 40px var(--bord) 36px; overflow: clip; background: radial-gradient(46vw 66% at 70% 50%, var(--lueur), transparent 76%), var(--indigo); color: #fff;
 }
 :root:not(.change-theme) .scene { view-transition-name: scene; }
 .scene :focus-visible { outline-color: #fff; }
@@ -237,7 +238,6 @@ async function supprimer() {
 .reponse h2 { font-size: clamp(21px, 1.7vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
 .reponse .titre { font-size: clamp(18px, 1.2vw, 21px); line-height: 1.4; text-align: left; color: #fff; }
 .rang { margin-top: 6px; }
-.btn { border-color: #aab1ff; }
 .plein { background: #fff; border-color: #fff; color: #14173a; }
 .plein:hover { background: #e2e5ff; }
 :root:not(.change-theme) .depot { view-transition-name: depot; }
@@ -245,8 +245,7 @@ async function supprimer() {
 .survol .glisser { color: #fff; font-weight: 600; }
 .texte .refus { padding: 12px 16px; border-radius: 10px; background: var(--err-f); color: var(--err); }
 .refus :is(p, .lien) { color: inherit; }
-.refus .lien { margin: 4px -8px -6px; }
-.refus .lien:hover { background: #0000000f; }
+.refus .lien { margin-top: 10px; background: color-mix(in oklab, var(--err) 14%, transparent); }
 .scene:has(.refus .lien) { min-height: 0; }
 .scene:has(.refus .lien) .illustration { min-height: 320px; }
 .illustration { min-height: 470px; display: grid; }

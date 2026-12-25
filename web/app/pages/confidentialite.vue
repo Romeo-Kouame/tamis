@@ -3,8 +3,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
 </script>
 
 <template>
-  <PageTexte titre="Politique de confidentialité" maj="25 décembre 2026">
-    <p>En bref : pas d'inscription, pas de publicité, pas de mesure d'audience. L'envoi de vrais fichiers est réservé à l'auteur et aux personnes à qui il a donné une clé.</p>
+  <PageTexte titre="Politique de confidentialité" maj="25 décembre 2026" forme="bouclier">
+    <p>En bref : pas d'inscription, pas de publicité, et <mark>aucune mesure des visites sans votre accord</mark>. L'envoi de vrais fichiers est réservé à l'auteur et aux personnes à qui il a donné une clé.</p>
     <h2>Quand vous visitez le site</h2>
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
     <h2>Quand vous utilisez la démo</h2>
@@ -16,21 +16,24 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <h2>Quand vous envoyez un fichier avec une clé</h2>
     <p>Le fichier est envoyé au serveur d'analyse, hébergé par Railway. Le serveur garde aussi votre question, le nom et la taille du fichier, l'état de l'analyse et votre consommation du jour, dans une base de données hébergée par Neon.</p>
     <ul>
-      <li>Le fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi. Vous pouvez tout effacer avant, avec une seule demande.</li>
+      <li>Le fichier et ses résultats ne sont plus accessibles <mark>7 jours</mark> après l'envoi. Vous pouvez tout effacer avant, avec une seule demande.</li>
       <li>La base de données est copiée chaque nuit, sans vos fichiers. Cette copie est chiffrée et effacée au bout de 14 jours : une trace de votre analyse peut donc y rester jusque-là.</li>
-      <li>Chaque clé ne voit que ses propres analyses.</li>
+      <li>Chaque clé <mark>ne voit que ses propres analyses</mark>.</li>
       <li>L'auteur de Tamis administre le serveur. Il a techniquement accès aux fichiers, mais ne les consulte pas.</li>
-      <li>Si vous laissez cochées les explications par IA, le service Groq reçoit votre question, le nom des colonnes non sensibles et la nature des constats. Il ne reçoit ni vos lignes ni aucun chiffre du fichier.</li>
+      <li>Si vous laissez cochées les explications par IA, le service Groq reçoit votre question, le nom des colonnes non sensibles et la nature des constats. Il ne reçoit <mark>ni vos lignes ni aucun chiffre</mark> du fichier.</li>
     </ul>
-    <p>N'envoyez pas de données personnelles sans en avoir le droit, et jamais de données de mineurs sans l'accord de leurs parents.</p>
+    <p><mark>N'envoyez pas de données personnelles sans en avoir le droit</mark>, et jamais de données de mineurs sans l'accord de leurs parents.</p>
     <p>Après une connexion refusée à l'espace privé, le serveur garde une empreinte de l'adresse IP, pour limiter le nombre d'essais.</p>
+    <h2 id="cookies">Cookies et mesure des visites</h2>
+    <p>À votre première visite, le site vous demande votre accord. <mark>Sans accord, aucune mesure n'est faite.</mark> Si vous acceptez, l'outil de Vercel compte les pages publiques vues, avec le type d'appareil, le navigateur, le pays et le site d'où vous venez. Il ne dépose pas de cookie et ne vous suit pas sur d'autres sites. Les pages privées, les filtres et vos fichiers ne sont jamais mesurés. Le lien « Cookies », en bas de chaque page, permet de changer d'avis à tout moment.</p>
     <h2>Ce qui est gardé sur votre appareil</h2>
     <ul>
+      <li>Votre réponse sur les cookies, pendant six mois, dans le stockage du navigateur. Elle ne nous est jamais envoyée.</li>
       <li>Votre choix de thème clair ou sombre, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.</li>
       <li>Un cookie nommé <code>tamis_session</code>, seulement si vous vous connectez à l'espace privé. Il dure 12 heures au plus.</li>
       <li>Un cookie nommé <code>tamis-essai</code>, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.</li>
     </ul>
-    <p>Ces éléments sont nécessaires à une fonction que vous demandez. Il n'y a aucun traceur, donc aucun bandeau de consentement.</p>
+    <p>Ces éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.</p>
     <h2>Pays de traitement</h2>
     <p>Vercel, Railway, Neon et Groq sont des entreprises américaines : des données techniques comme l'adresse IP peuvent être traitées aux États-Unis. Leurs politiques : <a href="https://vercel.com/legal/privacy-policy">Vercel</a>, <a href="https://railway.com/legal/privacy">Railway</a>, <a href="https://neon.com/privacy-policy">Neon</a>, <a href="https://groq.com/privacy-policy">Groq</a>.</p>
     <h2>Vos droits</h2>
