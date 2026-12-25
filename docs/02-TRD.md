@@ -242,7 +242,7 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/jobs/{id}/corrections` | Corrections proposées |
 | `POST /v1/jobs/{id}/decisions` | Feuille choisie, types corrigés, corrections acceptées ou refusées |
 | `GET /v1/jobs/{id}/result` | Résultat JSON |
-| `POST /v1/jobs/{id}/query` | Données filtrées, si le cube ne suffit pas (section 6.5) |
+| `POST /v1/jobs/{id}/query` | Données filtrées, si le cube ne suffit pas (section 6.6) |
 | `GET /v1/jobs/{id}/files/{type}` | Télécharger un export |
 | `DELETE /v1/jobs/{id}` | Supprimer la tâche et ses fichiers |
 | `POST /v1/keys`, `GET /v1/keys`, `DELETE /v1/keys/{id}` | Gérer les clés (propriétaire) |
