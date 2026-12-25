@@ -1,11 +1,38 @@
+const api = process.env.NUXT_PUBLIC_FILES_URL ?? 'http://127.0.0.1:18080'
+
+const entetes = {
+  'Content-Security-Policy': `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${api}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`,
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  // Prototype : à retirer à l'ouverture, quand les pages légales existeront.
+  'X-Robots-Tag': 'noindex',
+}
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
+  css: ['~/assets/main.css'],
   compatibilityDate: '2026-12-01',
   telemetry: false,
+  experimental: { viewTransition: true },
+  runtimeConfig: {
+    apiUrl: 'http://127.0.0.1:18080',
+    relaySecret: '',
+    sessionPassword: '',
+    public: { filesUrl: api },
+  },
+  routeRules: {
+    '/**': { headers: process.env.NODE_ENV === 'production' ? entetes : {} },
+    '/': { prerender: true },
+    '/essai': { prerender: true },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
-      title: 'Tamis',
+      titleTemplate: '%s | Tamis',
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      // Avant l'affichage, pour éviter un éclair de l'autre thème.
+      script: [{ innerHTML: 'try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}' }],
     },
   },
 })

@@ -86,7 +86,46 @@ Test sur le PC du projet, avec DuckDB limité à 200 Mo et un seul thread. Il co
 | CSV de 10 Mo | 109 917 | 151 Mo | 3,7 s |
 | Excel de 8,6 Mo | 150 000 | 217 Mo | 4,9 s |
 
-L'API au repos, bibliothèques chargées, occupe environ 89 Mo. Le total d'environ 306 Mo tient dans 0,5 Go. **À confirmer sur Railway** : le test a été fait sous Windows, avec un processeur plus rapide et un pipeline simplifié.
+L'API au repos, bibliothèques chargées, occupe environ 89 Mo. Le total d'environ 306 Mo tient dans 0,5 Go. Ce test a été fait sous Windows, avec un processeur plus rapide et un pipeline simplifié.
+
+**Mesures sur Railway (24 décembre 2026, prototype, 0,5 Go et 1 vCPU)** :
+
+| Vérification | Résultat |
+|---|---|
+| CSV de 10 Mo | 1,9 s |
+| Excel de 9,5 Mo | 3,3 à 3,6 s |
+| Pic de mémoire du conteneur | 427 à 433 Mo, cache disque compris, aucun arrêt par manque de mémoire |
+| Mise en veille | Effective après 12,5 minutes sans appel |
+| Réveil | 3,2 s pour le premier appel, puis 0,4 s |
+
+Le pipeline du prototype est simplifié : ces mesures seront refaites avec le vrai moteur.
+
+**Mesures depuis Vercel (24 décembre 2026, <https://tamis-mocha.vercel.app/essai>)** :
+
+| Vérification | Résultat |
+|---|---|
+| Relais Nuxt vers Railway, service déjà réveillé | 0,5 s |
+| Cookie de session | `HttpOnly`, `Secure`, `SameSite=Strict`, invisible pour le JavaScript |
+| Envoi direct de 9,4 Mo, du navigateur à Railway | 16,4 s sur la connexion du projet |
+| Analyse de 200 200 lignes | 4,9 s, 200 doublons sur 200 retrouvés |
+| Jeton absent ou déjà utilisé | Refusé (401) |
+| Fichier différent de celui de l'essai | Refusé (422) |
+| Origine inconnue | Refusée par CORS |
+
+**Mesures avec Neon (25 décembre 2026)** :
+
+| Vérification | Résultat |
+|---|---|
+| Offre | Gratuite, PostgreSQL 18, Francfort, historique de 6 heures |
+| Connexion depuis Railway, base éveillée | 0,06 à 0,11 s |
+| Première réponse, API et base endormies | 4,8 s, dont 1,2 s de connexion à la base |
+| Crédit Railway consommé par tous les essais | Environ 0,0025 $, calculé avec les tarifs publics |
+
+Le compte Neon est géré par Vercel : la base `tamis-db` a été créée depuis Vercel et se gère depuis son tableau de bord. Elle n'est pas reliée au projet web, qui ne doit pas accéder aux données. Railway ne reçoit que l'accès `tamis_api`.
+
+L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
+
+**Réglages à contrôler après chaque changement de configuration** : `limitOverride` et `sleepApplication`, écrits dans `railway.json`, n'ont pas été appliqués au premier déploiement. Ils ont été posés par l'API de Railway. `railway.json` est de plus déprécié et accepté jusqu'au 1er janvier 2027 : la version finale utilisera `.railway/railway.ts`.
 
 ## 5. Organisation du code
 
