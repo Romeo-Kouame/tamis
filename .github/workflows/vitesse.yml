@@ -2,8 +2,6 @@
 name: Vitesse
 on:
   workflow_dispatch:
-  push:
-    branches: [mesure-vitesse]
 
 permissions:
   contents: read
