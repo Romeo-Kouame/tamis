@@ -1,0 +1,261 @@
+"""Lecture d'un CSV ou d'un Excel, ligne par ligne et tout en texte."""
+
+import codecs
+import csv
+import datetime as dt
+import re
+import zipfile
+import zlib
+from collections import Counter
+from collections.abc import Iterator
+from dataclasses import dataclass
+from pathlib import Path
+
+from python_calamine import CalamineError, CalamineSheet, CalamineWorkbook, SheetVisibleEnum
+
+from tamis_engine.errors import FileRejected, SheetRequired
+
+Row = tuple[int, list[str]]  # numéro de ligne dans le fichier d'origine, cellules
+
+
+@dataclass(frozen=True)
+class Limits:
+    """Valeurs en ligne. En local, elles peuvent être relevées selon le PC."""
+
+    file_bytes: int = 10 * 1024 * 1024
+    unzipped_bytes: int = 100 * 1024 * 1024
+    cells: int = 3_000_000
+    columns: int = 200
+
+
+@dataclass(frozen=True)
+class Source:
+    file_format: str  # "csv" ou "xlsx"
+    rows: Iterator[Row]
+    encoding: str | None = None
+    delimiter: str | None = None
+    sheet: str | None = None
+
+
+NOT_A_TABLE = {
+    b"%PDF": "un PDF",
+    b"\x89PNG": "une image",
+    b"\xff\xd8\xff": "une image",
+    b"GIF8": "une image",
+    b"Rar!": "une archive",
+    b"7z\xbc\xaf": "une archive",
+    b"\x1f\x8b": "une archive",
+    b"MZ": "un programme",
+    b"PAR1": "un fichier Parquet",
+}
+
+
+def open_source(path: Path, limits: Limits, sheet: str | None = None) -> Source:
+    """Reconnaît le vrai type du fichier par son contenu, jamais par son nom."""
+    size = path.stat().st_size
+    if size == 0:
+        raise FileRejected("empty_file", "Ce fichier est vide. Vérifiez votre export.")
+    if size > limits.file_bytes:
+        limit = f"{limits.file_bytes // 1024**2} Mo"
+        raise FileRejected("too_large", f"Ce fichier dépasse {limit}. Réduisez-le.")
+    with path.open("rb") as file:
+        head = file.read(8)
+    if head.startswith(b"PK"):
+        return _open_excel(path, limits, sheet)
+    if head == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+        raise FileRejected(
+            "old_or_protected",
+            "Ce fichier Excel est protégé par un mot de passe ou dans l'ancien format .xls."
+            " Enregistrez-le en .xlsx, sans mot de passe.",
+        )
+    for signature, what in NOT_A_TABLE.items():
+        if head.startswith(signature):
+            raise FileRejected("unsupported", f"Ce fichier est {what}. Envoyez un CSV ou un .xlsx.")
+    return _open_csv(path)
+
+
+# --- CSV ---
+
+
+def _open_csv(path: Path) -> Source:
+    content = path.read_bytes()
+    encoding = _encoding(content)
+    start = content[:400_000].decode(encoding, errors="ignore")
+    if not start.strip():
+        raise FileRejected("empty_file", "Ce fichier est vide. Vérifiez votre export.")
+    if start.lstrip()[:1] in "<{" or start.lstrip()[:2] in ("[{", "[["):
+        raise FileRejected(
+            "unsupported", "Ce fichier est une page web ou du JSON. Envoyez un CSV ou un .xlsx."
+        )
+    del content
+    declared = re.match(r"sep=(.)\r?\n", start, re.IGNORECASE)  # ligne ajoutée par Excel
+    delimiter = declared[1] if declared else _delimiter(start)
+    return Source("csv", _csv_rows(path, encoding, delimiter, bool(declared)), encoding, delimiter)
+
+
+def _encoding(content: bytes) -> str:
+    if content.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        encodings = ["utf-16"]
+    elif b"\0" in content:
+        encodings = []
+    else:
+        encodings = ["utf-8-sig", "cp1252"]
+    for encoding in encodings:
+        try:
+            text = content.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+        controls = len(re.findall(r"[\x00-\x08\x0e-\x1f]", text))
+        if controls * 1000 <= len(text):
+            return encoding
+    raise FileRejected(
+        "unreadable", "Ce fichier n'est pas un texte lisible. Réexportez-le en CSV UTF-8 ou .xlsx."
+    )
+
+
+def _delimiter(start: str) -> str:
+    """Le bon séparateur donne le même nombre de colonnes partout, le plus grand possible."""
+    sample = start.splitlines()[:200]
+    if len(start) >= 400_000 and len(sample) < 200:
+        sample = sample[:-1] or sample
+    best, best_score = ",", (0.0, 0)
+    for delimiter in ",;\t|":
+        try:
+            widths = Counter(len(row) for row in csv.reader(sample, delimiter=delimiter) if row)
+        except csv.Error:
+            continue
+        width, count = max(widths.items(), key=lambda w: (w[1], w[0]), default=(1, 0))
+        # Arrondi : quelques lignes abîmées ne doivent pas faire changer de séparateur.
+        score = (round(count / max(1, widths.total()), 1), width)
+        if width > 1 and score > best_score:
+            best, best_score = delimiter, score
+    return best
+
+
+def _csv_rows(path: Path, encoding: str, delimiter: str, skip_first: bool) -> Iterator[Row]:
+    with path.open(encoding=encoding, newline="") as file:
+        reader = csv.reader(file, delimiter=delimiter)
+        try:
+            # Numéro de ligne tel qu'Excel l'affiche : un texte sur deux lignes n'en compte qu'une.
+            for number, row in enumerate(reader, start=1):
+                if not (skip_first and number == 1):
+                    yield number, row
+        except csv.Error:
+            raise FileRejected(
+                "malformed",
+                f"La lecture s'est arrêtée vers la ligne {reader.line_num} : un guillemet n'est"
+                " sans doute pas refermé. Corrigez cette ligne, puis renvoyez le fichier.",
+            ) from None
+
+
+# --- Excel ---
+
+CELL = re.compile(rb"<(?:\w+:)?c\b[^>]*?\br=[\"']([A-Z]{1,3})(\d{1,7})[\"'][^>]*(?<!/)>")
+CELL_WITHOUT_REF = re.compile(rb"<(?:\w+:)?c(?:\s(?![^>]*\br=)[^>]*)?(?<!/)>")
+ROW = re.compile(rb"<(?:\w+:)?row\b[^>]*?\br=[\"'](\d{1,7})[\"']")
+
+
+def _open_excel(path: Path, limits: Limits, sheet: str | None) -> Source:
+    _check_archive(path, limits)
+    try:
+        book = CalamineWorkbook.from_path(str(path))
+        visible = [
+            m.name for m in book.sheets_metadata if m.visible == SheetVisibleEnum.Visible
+        ] or book.sheet_names
+        if sheet is not None:
+            if sheet not in book.sheet_names:
+                raise FileRejected("unknown_sheet", "Cette feuille n'existe pas dans le classeur.")
+            return Source("xlsx", _excel_rows(book.get_sheet_by_name(sheet)), sheet=sheet)
+        filled: dict[str, CalamineSheet] = {}
+        for name in visible:
+            candidate = book.get_sheet_by_name(name)
+            if candidate.start is not None and candidate.height > 1:
+                filled[name] = candidate
+        if not filled:
+            raise FileRejected("no_data", "Aucune feuille de ce classeur ne contient de tableau.")
+        if len(filled) > 1:
+            raise SheetRequired(list(filled))
+        name, only = filled.popitem()
+        return Source("xlsx", _excel_rows(only), sheet=name)
+    except CalamineError:
+        raise _damaged() from None
+
+
+def _damaged() -> FileRejected:
+    return FileRejected(
+        "damaged",
+        "Ce fichier Excel est abîmé. Ouvrez-le dans Excel, puis enregistrez-le à nouveau.",
+    )
+
+
+def _check_archive(path: Path, limits: Limits) -> None:
+    """Un .xlsx est une archive : on mesure son contenu réel avant de l'ouvrir."""
+    too_big = FileRejected(
+        "too_large_unzipped",
+        "Ce classeur est trop volumineux une fois ouvert. Gardez seulement la feuille utile.",
+    )
+    try:
+        with zipfile.ZipFile(path) as archive:
+            names = archive.namelist()
+            if "xl/workbook.xml" not in names:
+                raise FileRejected(
+                    "unsupported",
+                    "Cette archive n'est pas un classeur .xlsx. Envoyez un CSV ou un .xlsx.",
+                )
+            if sum(i.file_size for i in archive.infolist()) > limits.unzipped_bytes:
+                raise too_big
+            # Relit tout : une taille annoncée fausse ou un contenu abîmé est découvert ici.
+            if archive.testzip():
+                raise _damaged()
+            for name in names:
+                if name.startswith("xl/worksheets/") and name.endswith(".xml"):
+                    height, width = _extent(archive, name)
+                    if height * width > limits.cells:
+                        raise too_big
+    except zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError, RuntimeError, OSError:
+        raise _damaged() from None
+
+
+def _extent(archive: zipfile.ZipFile, name: str) -> tuple[int, int]:
+    """Dernière cellule remplie. Une seule cellule très éloignée suffirait à saturer la mémoire."""
+    height = width = 0
+    tail = b""
+    with archive.open(name) as file:
+        while chunk := file.read(1 << 20):
+            text = tail + chunk
+            cells = CELL.findall(text)
+            height = max([height, *map(int, {row for _, row in cells})])
+            width = max([width, *map(_column_number, {column for column, _ in cells})])
+            if CELL_WITHOUT_REF.search(text):
+                height = max([height, *map(int, ROW.findall(text))])
+                width = max(width, 1)
+            tail = text[-300:]
+    return height, width
+
+
+def _column_number(letters: bytes) -> int:
+    number = 0
+    for letter in letters:
+        number = number * 26 + letter - 64
+    return number
+
+
+def _excel_rows(sheet: CalamineSheet) -> Iterator[Row]:
+    for number, row in enumerate(sheet.iter_rows(), start=1):
+        yield number, [_excel_text(value) for value in row]
+
+
+def _excel_text(value: object) -> str:
+    match value:
+        case bool():
+            return "true" if value else "false"
+        case float() if value.is_integer() and abs(value) < 1e15:
+            return str(int(value))
+        case float():
+            return format(value, ".15g")  # la précision d'Excel
+        case dt.datetime():
+            return value.isoformat(sep=" ")
+        case dt.date() | dt.time():
+            return value.isoformat()
+        case _:
+            return str(value)

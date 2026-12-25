@@ -1,0 +1,911 @@
+﻿matricule,prenom,classe,matiere,note,date_devoir,email_parent,appreciation
+00061,Koffi,6e B,Physique-Chimie,"11,0",31-08-2025,parent61@example.org,Assez bien
+00149,Moussa,3e,Mathématiques,"11,5",07-11-2025,parent149@example.org,Assez bien
+00004,Fatou,4e,Physique-Chimie,"14,5",30-04-2025,parent4@example.org,Bien
+00050,Awa,5e A,Histoire-Géographie,"10,5",04-10-2025,parent50@example.org,Passable
+00141,Koffi,5e B,Français,"8,5",29-04-2025,parent141@example.org,Passable
+00039,Moussa,5e B,Physique-Chimie,"12,5",19/07/2025,parent39@example.org,Assez bien
+00004,Fatou,4e,Physique-Chimie,"11,5",22-01-2025,parent4@example.org,Assez bien
+00078,Ines,6e A,Mathématiques,"11,0",18-05-2025,parent78@example.org,Assez bien
+00122,Mariam,5e A,Histoire-Géographie,"7,5",07-08-2025,parent122@example.org,Insuffisant
+00102,Mariam,6e A,Physique-Chimie,"9,0",16-08-2025,parent102@example.org,Passable
+00035,Serge,3e,Français,"13,0",11-09-2025,parent35@example.org,Assez bien
+00056,Aminata,5e A,Anglasi,,11-12-2025,parent56@example.org,Assez bien
+00112,Mariam,4e,Histoire-Géographie,"13,0",17-09-2025,parent112@example.org,Assez bien
+00099,Moussa,5e B,Physique-Chimie,"7,5",29-06-2025,parent99@example.org,Insuffisant
+00137,Didier,3e,Anglais,"9,5",16-12-2025,parent137@example.org,Passable
+00008,Ines,5e A,Anglais,"10,5",07-11-2025,parent8@example.org,Passable
+00042,Mariam,6e A,Physique-Chimie,"11,5",20-10-2025,parent42@example.org,Assez bien
+00146,Aminata,5e A,Mathématiques,"10,0",02-12-2025,parent146@example.org,Passable
+00055,Serge,6e B,Anglais,"7,0",26-05-2025,parent55@example.org,Insuffisant
+00032,Mariam,5e A,Mathématiques,"6,5",04-09-2025,parent32@example.org,Insuffisant
+00124,Fatou,4e,Histoire-Géographie,"15,5",19-03-2025,parent124@example.org,Bien
+00006,Aminata,6e A,Anglais,"14,5",07-08-2025,parent6@example.org,Bien
+00107,Didier,3e,Physique-Chimie,"12,5",24-01-2025,parent107@example.org,Assez bien
+00097,Didier,6e B,Physique-Chimie,"11,5",19-06-2025,parent97@example.org,Assez bien
+00142,Mariam,4e,Physique-Chimie,"17,0",01-05-2025,parent142@example.org,Très bien
+00010,Awa,4e,Anglais,"7,5",04-01-2025,parent10@example.org,Insuffisant
+00020,Awa,5e A,Français,"14,5",28-07-2025,parent20@example.org,Bien
+00075,Serge,5e B,Physique-Chimie,"14,0",15-05-2025,parent75@example.org,Bien
+00040,Awa,4e,anglais,"9,5",10-06-2025,parent40@example.org,Passable
+00093,Yao,5e B,Français,"6,0",13-07-2025,parent93@example.org,Insuffisant
+00097,Didier,6e B,Physique-Chimie,"9,0",15-12-2025,parent97@example.org,Passable
+00144,Fatou,6e A,Mathématiques,"12,5",14-11-2025,parent144@example.org,Assez bien
+00130,Awa,4e,Français,"11,5",04-06-2025,,Assez bien
+00112,Mariam,4e,Anglais,"15,5",24-09-2025,parent112@example.org,Bien
+00078,Ines,6e A,Histoire-Géographie,"11,5",24-10-2025,parent78@example.org,Assez bien
+00081,Koffi,5e B,Mathématiques,"12,0",12-07-2025,parent81@example.org,Assez bien
+00035,Serge,3e,Histoire-Géographie,"15,0",30-06-2025,parent35@example.org,Bien
+00091,Koffi,6e B,Physique-Chimie,"13,0",28-12-2025,parent91@example.org,Assez bien
+00072,Mariam,6e A,Mathématiques,"12,0",13-12-2025,parent72@example.org,Assez bien
+00006,Aminata,6e A,Anglais,"11,5",09-05-2025,parent6@example.org,Assez bien
+00117,Didier,5e B,Français,"11,0",06-07-2025,parent117@example.org,Assez bien
+00048,Ines,6e A,Anglais,"15,0",09-07-2025,parent48@example.org,Bien
+00068,Ines,5e A,Mathématiques,"11,5",19-10-2025,parent68@example.org,Assez bien
+00034,Fatou,4e,Anglais,"14,0",14-09-2025,parent34@example.org,Bien
+00057,Didier,5e B,Anglais,"11,0",06-04-2025,parent57@example.org,Assez bien
+00112,Mariam,4e,Mathématiques,"10,5",22-02-2025,parent112@example.org,Passable
+00083,Yao,3e,Français,"15,5",13-08-2025,parent83@example.org,Bien
+00044,Fatou,5e A,Mathématiques,"11,0",22-06-2025,parent44@example.org,Assez bien
+00056,Aminata,5e A,Français,"14,0",03-03-2025,parent56@example.org,Bien
+00009,Moussa,5e B,Physique-Chimie,"10,5",08-04-2025,parent9@example.org,Passable
+00081,Koffi,5e B,Français,"13,5",23-05-2025,parent81@example.org,Bien
+00088,Ines,4e,Mathématiques,"7,5",14-11-2025,parent88@example.org,Insuffisant
+00089,Moussa,3e,Physique-Chimie,"10,0",19-05-2025,parent89@example.org,Passable
+00119,Moussa,3e,Anglais,"10,5",21-11-2025,parent119@example.org,Passable
+00107,Didier,3e,Mathématiques,"145,0",31-07-2025,parent107@example.org,Assez bien
+00040,Awa,4e,Français,"15,0",03-01-2025,parent40@example.org,Bien
+00123,Yao,5e B,Physique-Chimie,"16,5",11-08-2025,parent123@example.org,Très bien
+00144,Fatou,6e A,Français,"10,5",17-01-2025,parent144@example.org,Passable
+00117,Didier,5e B,Physique-Chimie,"14,0",28-05-2025,parent117@example.org,Bien
+00140,Awa,5e A,Anglais,"9,0",27-04-2025,parent140@example.org,Passable
+00018,Ines,6e A,Mathématiques,"16,0",06-05-2025,parent18@example.org,Très bien
+00012,Mariam,6e A,Mathématiques,"7,0",22-12-2025,parent12@example.org,Insuffisant
+00132,Mariam,6e A,Histoire-Géographie,"16,5",23-10-2025,parent132@example.org,Très bien
+00013,Yao,6e B,Mathématiques,"9,5",04-09-2025,parent13@example.org,Passable
+00031,Koffi,6e B,Mathématiques,"13,0",26-09-2025,parent31@example.org,Assez bien
+00138,Ines,6e A,Histoire Géographie,"14,0",28-01-2025,parent138@example.org,Bien
+00030,Awa,6e A,Physique-Chimie,"11,0",02-09-2025,parent30@example.org,Assez bien
+00016,Aminata,4e,Anglais,"13,5",24-04-2025,parent16@example.org,Bien
+00051,Koffi,5e B,Mathématiques,"15,5",29-03-2025,parent51@example.org,Bien
+00062,Mariam,5e A,Anglais,"15,5",07-03-2025,parent62@example.org,Bien
+00002,Mariam,5e A,Histoire-Géographie,"9,0",26-01-2025,parent2@example.org,Passable
+00070,Awa,4e,Français,"12,0",18-05-2025,parent70@example.org,Assez bien
+00135,Serge,5e B,Anglais,"11,0",01-01-2025,parent135@example.org,Assez bien
+00015,Serge,5e B,Français,"12,0",24-01-2025,parent15@example.org,Assez bien
+00032,Mariam,5e A,Mathématiques,"14,5",31-12-2025,,Bien
+00023,Yao,3e,Physique-Chimie,"13,0",15-09-2025,parent23@example.org,Assez bien
+00126,Aminata,6e A,Anglais,"11,0",17-07-2025,parent126@example.org,Assez bien
+00100,Awa,4e,Physique-Chimie,"14,0",05-06-2025,parent100@example.org,Bien
+00093,Yao,5e B,Histoire-Géographie,"11,5",05-03-2025,parent93@example.org,Assez bien
+00033,Yao,5e B,Physique-Chimie,"19,0",02-01-2025,parent33@example.org,Très bien
+00098,Ines,5e A,Mathématiques,"13,0",11-07-2025,parent98@example.org,Assez bien
+00118,Ines,4e,Physique-Chimie,"9,0",29-11-2025,,Passable
+00139,Moussa,6e B,Physique-Chimie,"9,0",09-08-2025,parent139@example.org,Passable
+00014,Fatou,5e A,Anglais,"15,0",18-11-2025,parent14@example.org,Bien
+00128,Ines,5e A,Histoire Géographie,"12,0",24-08-2025,parent128@example.org,Assez bien
+00005,Serge,3e,Français,"10,0",22-04-2025,parent5@example.org,Passable
+00138,Ines,6e A,Histoire-Géographie,"11,5",25-04-2025,parent138@example.org,Assez bien
+00110,Awa,5e A,Français,"15,0",15-01-2025,parent110@example.org,Bien
+00084,Fatou,6e A,Anglais,"8,5",04-03-2025,parent84@example.org,Passable
+00119,Moussa,3e,Mathéamtiques,"15,5",06-12-2025,parent119@example.org,Bien
+00136,Aminata,4e,Anglais,"13,0",16-10-2025,parent136@example.org,Assez bien
+00137,Didier,3e,Mathématiques,"8,5",28-10-2025,parent137@example.org,Passable
+00002,Mariam,5e A,Histoire-Géographie,"10,5",23-01-2025,parent2@example.org,Passable
+00135,Serge,5e B,Mathématiques,"12,5",16-10-2025,parent135@example.org,Assez bien
+00026,Aminata,5e A,Mathématiques  ,"10,5",24-06-2025,parent26@example.org,Passable
+00032,Mariam,5e A,Mathématiques,,28-02-2025,parent32@example.org,Passable
+00124,Fatou,4e,Physique-Chimie,"15,0",03-06-2025,parent124@example.org,Bien
+00023,Yao,3e,Mathématiques,"7,0",16-10-2025,parent23@example.org,Insuffisant
+00131,Koffi,3e,Physique-Chimie,"10,5",21-02-2025,parent131@example.org,Passable
+00142,Mariam,4e,Mathématiues,"11,5",09-10-2025,parent142@example.org,Assez bien
+00084,Fatou,6e A,Mathématiques,"13,0",04-05-2025,parent84@example.org,Assez bien
+00047,Didier,3e,Français,"11,0",21-08-2025,parent47@example.org,Assez bien
+00101,Koffi,3e,Anglais,"12,0",12-10-2025,parent101@example.org,Assez bien
+00108,Ines,6e A,Mathématiques,"15,0",12-07-2025,parent108@example.org,Bien
+00129,Moussa,5e B,Français,"12,5",01-08-2025,parent129@example.org,Assez bien
+00146,Aminata,5e A,Physique-Chimie,"17,5",12-12-2025,parent146@example.org,Très bien
+00133,Yao,6e B,Histoire-Géographie,"11,5",18-03-2025,parent133@example.org,Assez bien
+00042,Mariam,6e A,Mathématiques,"10,5",12-09-2025,parent42@example.org,Passable
+00124,Fatou,4e,Histoire-Géographie,"14,5",28-10-2025,parent124@example.org,Bien
+00048,Ines,6e A,Français,dispensé,17-05-2025,parent48@example.org,Passable
+00051,Koffi,5e B,Français,"13,5",20-12-2025,parent51@example.org,Bien
+00138,Ines,6e A,Anglais,"14,5",10-12-2025,parent138@example.org,Bien
+00106,Aminata,4e,Anglais,"9,5",22-04-2025,parent106@example.org,Passable
+00079,Moussa,6e B,Mathématiques,"10,0",18-05-2025,parent79@example.org,Passable
+00123,Yao,5e B,Physique-Chimie,"12,5",04-07-2025,parent123@example.org,Assez bien
+00062,Mariam,5e A,Anglais,"10,5",05-09-2025,parent62@example.org,Passable
+00012,Mariam,6e A,Mathématiques,"7,0",22-12-2025,parent12@example.org,Insuffisant
+00037,Didier,6e B,Physique-Chimie,"9,0",16-04-2025,parent37@example.org,Passable
+00120,Awa,6eA ,Physique-Chimie,"14,0",01-12-2025,parent120@example.org,Bien
+00143,Yao,3e,Mathématiques,"19,5",24-07-2025,parent143@example.org,Très bien
+00012,Mariam,6e A,Histoire-Géographie,"13,5",28-04-2025,parent12@example.org,Bien
+00061,Koffi,6e B,Mathématiques,"9,5",22-04-2025,parent61@example.org,Passable
+00066,Aminata,6e A,Français,"8,5",08-04-2025,parent66@example.org,Passable
+00067,Didier,6e B,Mathématiques,"14,0",11-05-2025,parent67@example.org,Bien
+00044,Fatou,5e A,Mathématiques,"14,5",10-06-2025,parent44@example.org,Bien
+00047,Didier,3e,Mathématiques,"8,5",02-03-2025,parent47@example.org,Passable
+00024,Fatou,6e A,Anglais,N/A,30-05-2025,parent24@example.org,Bien
+00010,Awa,4e,Anglais,"10,0",04-01-2025,parent10@example.org,Passable
+00008,Ines,5e A,Anglais,"14,5",19-06-2025,parent8@example.org,Bien
+00112,Mariam,4e,Physique-Chimie,"11,5",08-09-2025,parent112@example.org,Assez bien
+00101,Koffi,3e,Français,"12,5",06-10-2025,parent101@example.org,Assez bien
+00082,Mariam,4e,Histoire-Géographie,"13,5",27-02-2025,parent82@example.org,Bien
+00113,Yao,3e,Physique-Chimie,"13,5",09-05-2025,parent113@example.org,Bien
+00025,Serge,6e B,Anglais,"8,5",19-08-2025,parent25@example.org,Passable
+00076,Aminata,4e,Anglais,"11,5",24-02-2025,parent76@example.org,Assez bien
+00087,Didier,5e B,Mathématiques,"10,5",08-12-2025,parent87@example.org,Passable
+00127,Didier,6e B,Physique-Chimie,"9,5",30-06-2025,parent127@example.org,Passable
+00016,Aminata,4e,Physique-Chimie,"11,5",04-04-2025,parent16@example.org,Assez bien
+00039,Moussa,5e B,Français,"8,5",09-07-2025,parent39@example.org,Passable
+00117,Didier,5e B,Français,"16,0",19-06-2025,parent117@example.org,Très bien
+00108,Ines,6e A,Physique-Chimie,"16,0",03-06-2025,parent108@example.org,Très bien
+00048,Ines,6e A,Français,"10,0",28-12-2025,parent48@example.org,Passable
+00018,Ines,6e A,Mathématiques,"12,5",03-04-2025,parent18@example.org,Assez bien
+00142,Mariam,4e,Anglais,"8,0",21-02-2025,parent142@example.org,Insuffisant
+00069,Moussa,5e B,Anglais,nd,16-07-2025,parent69@example.org,Assez bien
+00014,Fatou,5e A,Physique-Chimie,"12,5",19-05-2025,parent14@example.org,Assez bien
+00064,Fatou,4e,Physique-Chimie,dispensé,01-07-2025,parent64@example.org,Assez bien
+00086,Aminata,5e A,Mathématiques,"14,5",30-06-2025,parent86@example.org,Bien
+00128,Ines,5e A,Mathématiques,"11,0",19-03-2025,parent128@example.org,Assez bien
+00070,Awa,4e,Physique-Chimie,"9,0",27-02-2025,parent70@example.org,Passable
+00048,Ines,6e A,Français,"10,0",18-10-2025,parent48@example.org,Passable
+00107,Didier,3e,Français,"11,0",31-10-2025,parent107@example.org,Assez bien
+00038,Ines,5e A,Histoire-Géographie,"10,0",10-04-2025,parent38@example.org,Passable
+00140,Awa,5e A,Français,"9,0",09-05-2025,parent140@example.org,Passable
+00095,Serge,3e,Anglais,"11,5",16-01-2025,parent95@example.org,Assez bien
+00114,Fatou,6e A,Histoire-Géographie,"16,5",11-06-2025,parent114@example.org,Très bien
+00142,Mariam,4e,Physique-Chimie,"8,5",08-06-2025,parent142@example.org,Passable
+00128,Ines,5e A,Anglais,"15,5",08-12-2025,parent128@example.org,Bien
+00124,Fatou,4e,Mathématiques,"11,5",04-11-2025,parent124@example.org,Assez bien
+00049,Moussa,6e B,Français,"12,0",09-09-2025,parent49@example.org,Assez bien
+00045,Serge,5e B,Physique-Chimie,"12,0",17-11-2025,parent45@example.org,Assez bien
+00118,Ines,4e,Français,"13,5",19-01-2025,parent118@example.org,Bien
+00129,Moussa,5e B,Histoire-Géographie,"16,0",27-02-2025,parent129@example.org,Très bien
+00145,Serge,6e B,Français,"11,5",11-03-2025,parent145@example.org,Assez bien
+00120,Awa,6e A,Mathématiques,"15,5",16-11-2025,parent120@example.org,Bien
+00013,Yao,6e B,Physique-Chimie,"15,5",09-02-2025,parent13@example.org,Bien
+00128,Ines,5e A,Physique-Chimie,"12,5",10-01-2025,parent128@example.org,Assez bien
+00087,Didier,5e B,Français,"10,0",11-02-2025,parent87@example.org,Passable
+00009,Moussa,5e B,Mathématiques,"16,5",25-06-2025,parent9@example.org,Très bien
+00053,Yao,3e,Histoire-Géographie,"16,5",24-12-2025,parent53@example.org,Très bien
+00057,Didier,5e B,Histoire-Géographie,"10,0",11-06-2025,parent57@example.org,Passable
+00028,Ines,4e,Français,nd,28-12-2025,parent28@example.org,Assez bien
+00042,Mariam,6e A,Histoire Géographie,"9,5",12-09-2025,parent42@example.org,Passable
+00122,Mariam,5e A,Histoire-Géographie,"11,0",17-04-2025,parent122@example.org,Assez bien
+00126,Aminata,6e A,Anglais,"9,0",12-01-2025,parent126@example.org,Passable
+00119,Moussa,3e,Histoire-Géographie,"8,5",03-04-2025,parent119@example.org,Passable
+00117,Didier,5e B,Mathématiques,"13,0",12-05-2025,parent117@example.org,Assez bien
+00094,Fatou,4e,Anglais,"13,5",02-11-2025,parent94@example.org,Bien
+00103,Yao,6e B,Français,"10,0",02-01-2025,parent103@example.org,Passable
+00054,Fatou,6e A,Histoire-Géographie,"12,0",01-10-2025,parent54@example.org,Assez bien
+00050,Awa,5e A,Français,"14,5",18-04-2025,parent50@example.org,Bien
+00006,Aminata,6e A,Français,"13,0",22-11-2025,,Assez bien
+00008,Ines,5e A,Français,N/A,26-02-2025,parent8@example.org,Bien
+00044,Fatou,5e A,Mathématiques,"10,5",26-07-2025,parent44@example.org,Passable
+00115,Serge,6e B,Anglais,"12,5",28-07-2025,parent115@example.org,Assez bien
+00009,Moussa,5e B,Histoire-Géographie,"12,0",21-01-2025,parent9@example.org,Assez bien
+00102,Mariam,6e A,Histoire-Géographie,"11,5",14-01-2025,,Assez bien
+00057,Didier,5e B,Français,"12,0",26-03-2025,,Assez bien
+00086,Aminata,5e A,Physique-Chimie,"14,5",01-03-2025,parent86@example.org,Bien
+00089,Moussa,3e,Anglais,"15,0",21-05-2025,parent89@example.org,Bien
+00120,Awa,6e A,Anglais,"10,5",08-09-2025,parent120@example.org,Passable
+00064,Fatou,4e,Anglais,"11,5",19-11-2025,parent64@example.org,Assez bien
+00089,Moussa,3e,Anglais,"12,0",17-02-2025,parent89@example.org,Assez bien
+00015,Serge,5e B,Physique-Chimie,"9,5",13-11-2025,parent15@example.org,Passable
+00001,Koffi,6e B,Mathématiques,"6,0",16-01-2025,parent1@example.org,Insuffisant
+00024,Fatou,6e A,Histoire-Géographie,"15,0",28-01-2025,parent24@example.org,Bien
+00049,Moussa,6e B,Physique-Chimie,"12,5",19-06-2025,parent49@example.org,Assez bien
+00052,Mariam,4e,Anglais,"15,5",03-09-2025,parent52@example.org,Bien
+00090,Awa,6e A,Mathématiques,"9,5",15-07-2025,parent90@example.org,Passable
+00079,Moussa,6e B,Histoire-Géographie,"12,0",14-02-2025,parent79@example.org,Assez bien
+00076,Aminata,4e,Français,"8,5",31-07-2025,parent76@example.org,Passable
+00030,Awa,6e A,Physique-Chimie,"125,0",15-12-2025,parent30@example.org,Passable
+00104,Fatou,5e A,Français,"12,0",17-07-2025,parent104@example.org,Assez bien
+00142,Mariam,4e,Histoire-Géographie,"11,0",13-08-2025,parent142@example.org,Assez bien
+00059,Moussa,3e,Histoire-Géographie,"13,0",26-12-2025,parent59@example.org,Assez bien
+00124,Fatou,4e,Physiqeu-Chimie,"9,5",07-11-2025,parent124@example.org,Passable
+00100,Awa,4e,Histoire-Géographie,"15,5",22-01-2025,parent100@example.org,Bien
+00040,Awa,4e,Histoire-Géographie,"14,0",17-02-2025,parent40@example.org,Bien
+00025,Serge,6e B,Anglais,"15,5",02-05-2025,parent25@example.org,Bien
+00015,Serge,5e B,Histoire-Géographie,"15,5",27-08-2025,parent15@example.org,Bien
+00086,Aminata,5e A,Anglais,"8,5",01-01-2025,parent86@example.org,Passable
+00019,Moussa,6e B,Mathématiques,"13,5",23/06/2025,parent19@example.org,Bien
+00146,Aminata,5e A,Anglais,"16,0",26-02-2025,parent146@example.org,Très bien
+00116,Aminata,5e A,Français,"15,0",19-12-2025,parent116@example.org,Bien
+00013,Yao,6e B,Français,"13,5",27-11-2025,parent13@example.org,Bien
+00037,Didier,6e B,Français,"11,5",28-05-2025,parent37@example.org,Assez bien
+00054,Fatou,6e A,Français,"12,0",15-10-2025,parent54@example.org,Assez bien
+00132,Mariam,6e A,Physique-Chimie,"8,5",13-06-2025,parent132@example.org,Passable
+00138,Ines,6e A,Français,"14,0",28-08-2025,parent138@example.org,Bien
+00046,Aminata,4e,Mathématiques,"11,5",03/11/2025,parent46@example.org,Assez bien
+00007,Didier,6e B,Mathématiques,"11,5",13-04-2025,parent7@example.org,Assez bien
+00066,Aminata,6e A,Français,"14,5",15-12-2025,parent66@example.org,Bien
+00028,Ines,4e,Histoire-Géographie,"13,5",09-12-2025,parent28@example.org,Bien
+00089,Moussa,3e,Mathématiques,"9,0",30/05/2025,parent89@example.org,Passable
+00114,Fatou,6e A,Histoire-Géographie,"14,0",16-04-2025,parent114@example.org,Bien
+00030,Awa,6e A,Mathématiques,"9,5",24-06-2025,parent30@example.org,Passable
+00089,Moussa,3e,Français,"11,5",06-09-2025,parent89@example.org,Assez bien
+00019,Moussa,6e B,Anglais,"15,0",05-08-2025,parent19@example.org,Bien
+00018,Ines,6e a,Physique-Chimie,"10,5",23-09-2025,parent18@example.org,Passable
+00055,Serge,6e B,Mathématiques,"12,0",21-06-2025,parent55@example.org,Assez bien
+00061,Koffi,6e B,Histoire-Géographie,"16,5",13-08-2025,parent61@example.org,Très bien
+00022,Mariam,4e,Français,"12,0",22-04-2025,parent22@example.org,Assez bien
+00037,Didier,6e B,Physique-Chimie,"9,0",16-04-2025,parent37@example.org,Passable
+00119,Moussa,3e,Physique-Chimie,"14,0",03-08-2025,parent119@example.org,Bien
+00095,Serge,3e,Histoire-Géographie,"17,0",05-09-2025,parent95@example.org,Très bien
+00105,Serge,5e B,Histoire-Géographie,"10,5",28-10-2025,parent105@example.org,Passable
+00009,Moussa,5e B,Français,"10,5",19-02-2025,parent9@example.org,Passable
+00008,Ines,5e A,Français,"17,5",31-05-2025,parent8@example.org,Très bien
+00129,Moussa,5e B,Mathématiques,"8,5",10-04-2025,parent129@example.org,Passable
+00054,Fatou,6e A,Anglais,"11,5",09-09-2025,parent54@example.org,Assez bien
+00111,Koffi,5e B,Fiançais,"14,5",28-05-2025,parent111@example.org,Bien
+00037,Didier,6e B,Mathématiques,"12,5",16-08-2025,parent37@example.org,Assez bien
+00077,Didier,3e,Français,"14,0",20-03-2025,parent77@example.org,Bien
+00125,Serge,3e,Anglais,"10,5",12-07-2025,parent125@example.org,Passable
+00096,Aminata,6e A,Histoire-Géographie,"14,5",31-08-2025,parent96@example.org,Bien
+00135,Serge,5e B,Physique-Chimie,"11,0",24-04-2025,parent135@example.org,Assez bien
+00093,Yao,5e B,Mathématiques,nd,26-08-2025,parent93@example.org,Bien
+00096,Aminata,6e A,Anglais,"11,5",02-06-2025,parent96@example.org,Assez bien
+00063,Yao,5e B,Mathématiques,"14,5",09-03-2025,parent63@example.org,Bien
+00136,Aminata,4e,Français,"11,0",02-10-2025,parent136@example.org,Assez bien
+00006,Aminata,6e A,Français,"12,5",27-08-2025,parent6@example.org,Assez bien
+00091,Koffi,6e B,Anglais,"12,5",10-10-2025,parent91@example.org,Assez bien
+00009,Moussa,5e B,Anglais,N/A,10-08-2025,parent9@example.org,Passable
+00087,Didier,5e B,Mathématiques,"12,0",05-11-2025,parent87@example.org,Assez bien
+00140,Awa,5e A,Anglais,"13,0",07-05-2025,parent140@example.org,Assez bien
+00128,Ines,5e A,Histoire-Géographie,"9,5",14-05-2025,parent128@example.org,Passable
+00087,Didier,5e B,Français,"14,5",16-10-2025,parent87@example.org,Bien
+00064,Fatou,4e,Français,"12,5",31-07-2025,parent64@example.org,Assez bien
+00131,Koffi,3e,Français,"12,0",24-05-2025,parent131@example.org,Assez bien
+00005,Serge,3e,Français,nd,24-01-2025,parent5@example.org,Passable
+00005,Serge,3e,Histoire-Géographie,"11,0",28-08-2025,parent5@example.org,Assez bien
+00134,Fatou,5e A,Physique-Chimie,"12,0",21-09-2025,parent134@example.org,Assez bien
+00107,Didier,3e,Anglais,"9,5",04-04-2025,parent107@example.org,Passable
+00019,Moussa,6e B,Français,"14,5",08-10-2025,parent19@example.org,Bien
+00027,Didier,5e B,Histoire-Géographie,"10,0",23-05-2025,parent27@example.org,Passable
+00066,Aminata,6eA ,Histoire-Géographie,"13,0",25-05-2025,parent66@example.org,Assez bien
+00136,Aminata,4e,Physique-Chimie,"13,0",20-01-2025,parent136@example.org,Assez bien
+00106,Aminata,4e,Histoire-Géographie,"13,5",29-04-2025,parent106@example.org,Bien
+00118,Ines,4e,Mathématiques,"15,0",12-06-2025,parent118@example.org,Bien
+00148,Ines,4e,Physique-Chimie,,09-10-2025,parent148@example.org,Passable
+00030,Awa,6e A,Anglais,,22-02-2025,parent30@example.org,Passable
+00112,Mariam,4e,Mathématiques,"12,0",10-07-2025,parent112@example.org,Assez bien
+00009,Moussa,5e B,Histoire-Géographie,"7,0",10-04-2025,parent9@example.org,Insuffisant
+00080,Awa,5e A,Anglais,"11,5",03-04-2025,parent80@example.org,Assez bien
+00099,Moussa,5e B,Mathématiques,"14,5",19-05-2025,parent99@example.org,Bien
+00055,Serge,6e B,Mathématiques,"11,0",12-06-2025,parent55@example.org,Assez bien
+00082,Mariam,4e,Mathématiques,"9,5",09-03-2025,parent82@example.org,Passable
+00107,Didier,3e,Anglais,"10,0",31-07-2025,parent107@example.org,Passable
+00021,Koffi,5e B,Mathématiques,"6,0",24-12-2025,parent21@example.org,Insuffisant
+00135,Serge,5e B,mathématiques,"12,0",20-11-2025,parent135@example.org,Assez bien
+00032,Mariam,5e A,Mathématiques,"9,0",25-05-2025,parent32@example.org,Passable
+00018,Ines,6e A,Histoire-Géographie,"9,0",18-05-2025,parent18@example.org,Passable
+00124,Fatou,4e,Physique-Chimie,"10,0",25-01-2025,parent124@example.org,Passable
+00045,Serge,5e B,Français,"12,5",07-09-2025,parent45@example.org,Assez bien
+00044,Fatou,5e A,Français,"15,0",20-12-2025,parent44@example.org,Bien
+00120,Awa,6e A,Histoire-Géographie,"16,0",28-11-2025,parent120@example.org,Très bien
+00003,Yao,5e B,Français,"12,5",09-06-2025,parent3@example.org,Assez bien
+00049,Moussa,6e B,Français,"12,5",17-03-2025,parent49@example.org,Assez bien
+00013,Yao,6e B,Français,"10,5",15-07-2025,parent13@example.org,Passable
+00028,Ines,4e,Histoire-Géographie,"12,0",19-07-2025,parent28@example.org,Assez bien
+00047,Didier,3e,français,"14,0",28-02-2025,parent47@example.org,Bien
+00038,Ines,5e A,Anglais,"12,0",06-03-2025,parent38@example.org,Assez bien
+00099,Moussa,5e B,Mathématiques,"9,0",09-04-2025,parent99@example.org,Passable
+00002,Mariam,5e A,Anglais,"16,5",14-03-2025,parent2@example.org,Très bien
+00123,Yao,5e B,Histoire Géographie,"12,0",23-02-2025,parent123@example.org,Assez bien
+00081,Koffi,5e B,Histoire-Géographie  ,"14,0",11-01-2025,parent81@example.org,Bien
+00089,Moussa,3e,Histoire-Géographie,"7,5",19-10-2025,parent89@example.org,Insuffisant
+00105,Serge,5e B,Histoire-Géographie,"11,0",03-10-2025,parent105@example.org,Assez bien
+00138,Ines,6e A,Histoire-Géographie,"11,5",16-07-2025,parent138@example.org,Assez bien
+00052,Mariam,4e,Physique-Chimie,"13,5",01-06-2025,parent52@example.org,Bien
+00046,Aminata,4e,français,"10,5",12-06-2025,parent46@example.org,Passable
+00069,Moussa,5e B,Français,"16,5",08-03-2025,parent69@example.org,Très bien
+00014,Fatou,5e A,Physique-Chimie,"11,5",02-04-2025,parent14@example.org,Assez bien
+00030,Awa,6e A,Physique-Chimie,"11,5",08-01-2025,parent30@example.org,Assez bien
+00041,Koffi,3e,Physique-Chimie,"15,0",17-12-2025,parent41@example.org,Bien
+00096,Aminata,6e A,Physique-Chimie,"9,0",23-12-2025,parent96@example.org,Passable
+00071,Koffi,3e,Histoire-Géographie,"14,5",16-06-2025,parent71@example.org,Bien
+00038,Ines,5e A,Physique-Chimie,"13,5",04-11-2025,parent38@example.org,Bien
+00056,Aminata,5e A,Anglais,"10,5",23-11-2025,parent56@example.org,Passable
+00082,Mariam,4e,Physique-Chimie,"14,5",03-07-2025,parent82@example.org,Bien
+00089,Moussa,3e,Anglais,N/A,02-06-2025,parent89@example.org,Bien
+00070,Awa,4e,Français,"8,5",05-03-2025,parent70@example.org,Passable
+00129,Moussa,5e B,Français,"13,5",25-05-2025,parent129@example.org,Bien
+00112,Mariam,4e,Anglais,"20,0",20-08-2025,parent112@example.org,Très bien
+00034,Fatou,4e,français,"9,0",14-11-2025,parent34@example.org,Passable
+00136,Aminata,4e,Physique-Chimie,"12,5",15-08-2025,parent136@example.org,Assez bien
+00014,Fatou,5e A,Physique-Chimie,"14,5",30-05-2025,parent14@example.org,Bien
+00016,Aminata,4e,Français,"13,0",15-07-2025,parent16@example.org,Assez bien
+00099,Moussa,5e B,Physique-Chimie,"12,0",20-04-2025,parent99@example.org,Assez bien
+00015,Serge,5e B,Physique-Chimie,"13,0",10-09-2025,parent15@example.org,Assez bien
+00031,Koffi,6e B,Physique-Chimie,"7,5",05-07-2025,parent31@example.org,Insuffisant
+00004,Fatou,4e,Anglais,"14,0",10-07-2025,parent4@example.org,Bien
+00130,Awa,4e,Mathématiques,"10,0",27-10-2025,parent130@example.org,Passable
+00127,Didier,6e B,Français,,15-06-2025,parent127@example.org,Bien
+00057,Didier,5e B,Mathématiques,"13,0",13-03-2025,parent57@example.org,Assez bien
+00021,Koffi,5e B,Français,"12,0",14-06-2025,parent21@example.org,Assez bien
+00112,Mariam,4e,Physique-Chimie,"12,0",10-06-2025,parent112@example.org,Assez bien
+00137,Didier,3e,Histoire-Géographie,"12,5",06-07-2025,parent137@example.org,Assez bien
+00055,Serge,6e B,Mathématiques,"8,5",18-09-2025,parent55@example.org,Passable
+00097,Didier,6e B,Français,"13,5",01-09-2025,parent97@example.org,Bien
+00036,Aminata,6e A,Français,"13,5",02-03-2025,parent36@example.org,Bien
+00045,Serge,5e B,Physique-Chimie,nd,13-02-2025,parent45@example.org,Passable
+00111,Koffi,5e B,Mathématiques,"14,0",08-09-2025,parent111@example.org,Bien
+00048,Ines,6e A,Histoire-Géographie,"12,5",21-05-2025,parent48@example.org,Assez bien
+00036,Aminata,6e A,Histoire-Géographie,"145,0",28-10-2025,parent36@example.org,Passable
+00077,Didier,3e,Histoire-Géographie,"14,0",27-05-2025,parent77@example.org,Bien
+00025,Serge,6e B,Mathématiques,"9,5",02-02-2025,parent25@example.org,Passable
+00114,Fatou,6e A,Anglais,"9,0",03-02-2025,parent114@example.org,Passable
+00003,Yao,5e B,Mathématiques,"9,5",04-12-2025,parent3@example.org,Passable
+00085,Serge,6e B,Histoire-Géographie,"16,5",26-10-2025,parent85@example.org,Très bien
+00058,Ines,4e,Histoire-Géographie,"13,0",15-02-2025,parent58@example.org,Assez bien
+00014,Fatou,5e A,Physique-Chimie,"11,0",14-01-2025,parent14@example.org,Assez bien
+00131,Koffi,3e,Mathématiques,"9,0",03-04-2025,parent131@example.org,Passable
+00060,Awa,6e A,Histoire-Géographie,"11,5",03-10-2025,parent60@example.org,Assez bien
+00102,Mariam,6e A,Physique-Chimie,"10,5",27-04-2025,parent102@example.org,Passable
+00052,Mariam,4e,Physique-Chimie,"18,5",02-06-2025,parent52@example.org,Très bien
+00088,Ines,4e,Physique-Chimie,"13,0",06-07-2025,parent88@example.org,Assez bien
+00133,Yao,6e B,Anglais,"11,0",11-06-2025,parent133@example.org,Assez bien
+00150,Awa,6e A,Français,"14,5",17-08-2025,parent150@example.org,Bien
+00016,Aminata,4e,Histoire-Géographie,"9,0",09-06-2025,parent16@example.org,Passable
+00050,Awa,5e A,Français,"7,5",23-02-2025,parent50@example.org,Insuffisant
+00117,Didier,5e B,Mathématiques,"12,0",14-09-2025,parent117@example.org,Assez bien
+00102,Mariam,6e A,Mathématiques,"13,0",17-06-2025,parent102@example.org,Assez bien
+00128,Ines,5e A,Français,"10,5",16-07-2025,parent128@example.org,Passable
+00015,Serge,5e B,Français,"12,0",01-04-2025,parent15@example.org,Assez bien
+00073,Yao,6e B,Anglais,"14,5",26-06-2025,parent73@example.org,Bien
+00068,Ines,5e A,Mathématiques,"18,0",17-04-2025,parent68@example.org,Très bien
+00057,Didier,5e B,Anglais,"14,0",15-08-2025,parent57@example.org,Bien
+00045,Serge,5e B,français,"10,5",21-04-2025,parent45@example.org,Passable
+00094,Fatou,4e,Physique-Chimie,"11,5",29-04-2025,parent94@example.org,Assez bien
+00045,Serge,5e B,Physique-Chimie,"11,0",04-10-2025,parent45@example.org,Assez bien
+00109,Moussa,6e B,Physique-Chimie,"9,5",01-04-2025,parent109@example.org,Passable
+00078,Ines,6e A,Physique-Chimie,"11,0",23-08-2025,parent78@example.org,Assez bien
+00126,Aminata,6e A,Mathématiques,"12,5",24-10-2025,parent126@example.org,Assez bien
+00046,Aminata,4e,Histoire-Géographie,"11,5",24-04-2025,parent46@example.org,Assez bien
+00100,Awa,4e,Physique-Chimie,"17,0",06-09-2025,parent100@example.org,Très bien
+00089,Moussa,3e,Françasi,"9,0",28-02-2025,parent89@example.org,Passable
+00108,Ines,6E A,Anglais,"14,0",15-03-2025,,Bien
+00150,Awa,6e A,Français,"11,0",02-06-2025,parent150@example.org,Assez bien
+00123,Yao,5e B,Physique-Chimie,"14,0",19/03/2025,parent123@example.org,Bien
+00115,Serge,6e B,Anglais,"11,5",21-11-2025,parent115@example.org,Assez bien
+00052,Mariam,4e,Physique-Chimie,"12,5",17-02-2025,parent52@example.org,Assez bien
+00142,Mariam,4e,Anglais,"9,5",05-10-2025,,Passable
+00083,Yao,3e,Histoire-Géographie,"10,0",30-11-2025,parent83@example.org,Passable
+00075,Serge,5e B,Physique-Chimie,"14,0",29-06-2025,,Bien
+00109,Moussa,6e B,Histoire-Géographie,"11,0",09-07-2025,parent109@example.org,Assez bien
+00146,Aminata,5e A,Français,"13,0",16-10-2025,parent146@example.org,Assez bien
+00099,Moussa,5e B,Mathématiques,"14,0",15-06-2025,parent99@example.org,Bien
+00142,Mariam,4e,Histoire-Géographie,"15,0",30-03-2025,parent142@example.org,Bien
+00139,Moussa,6e B,Histoire-Géographie,"16,5",27-08-2025,parent139@example.org,Très bien
+00051,Koffi,5e B,Anglais,"14,5",24-02-2025,parent51@example.org,Bien
+00015,Serge,5e B,Physique-Chimie,"10,5",04-09-2025,parent15@example.org,Passable
+00052,Mariam,4e,Mathématiques,"14,0",21-02-2025,parent52@example.org,Bien
+00142,Mariam,4e,Physique-Chimie,"15,0",02/03/2025,parent142@example.org,Bien
+00100,Awa,4e,Histoire-Géographie,"14,0",21-05-2025,parent100@example.org,Bien
+00017,Didier,3e,Histoire-Géographie,"10,0",22-05-2025,parent17@example.org,Passable
+00081,Koffi,5e B,Français,"12,0",26-02-2025,parent81@example.org,Assez bien
+00123,Yao,5e B,Anglais,"14,0",11-08-2025,parent123@example.org,Bien
+00038,Ines,5e A,Français,"11,5",16-05-2025,parent38@example.org,Assez bien
+00147,Didier,5e B,Physique-Chimie,"18,0",13-04-2025,parent147@example.org,Très bien
+00058,Ines,4e,Anglais,"12,0",25-06-2025,parent58@example.org,Assez bien
+00028,Ines,4e,Mathématiques,"14,0",27-12-2025,parent28@example.org,Bien
+00035,Serge,3e,Histoire-Géographie,"12,0",20-06-2025,parent35@example.org,Assez bien
+00030,Awa,6e A,Anglais,"10,5",14-03-2025,parent30@example.org,Passable
+00043,Yao,6e B,Physique-Chimie,"14,5",10-03-2025,parent43@example.org,Bien
+00096,Aminata,6e A,Histoire-Géographie,"12,5",08-08-2025,parent96@example.org,Assez bien
+00130,Awa,4e,Histoire-Géographie,"9,0",12-05-2025,parent130@example.org,Passable
+00076,Aminata,4e,Physique-Chimie,"10,5",20-05-2025,parent76@example.org,Passable
+00150,Awa,6e A,Mathématiques,"13,0",29-03-2025,parent150@example.org,Assez bien
+00111,Koffi,5e B,Mathématiques,"11,0",19-04-2025,parent111@example.org,Assez bien
+00034,Fatou,4e,Anglais,"6,0",12-05-2025,parent34@example.org,Insuffisant
+00012,Mariam,6e A,Physique-Chimie,"12,0",16-10-2025,parent12@example.org,Assez bien
+00092,Mariam,5e A,Mathématiques,"12,5",06-09-2025,parent92@example.org,Assez bien
+00110,Awa,5e A,Anglais,"13,5",18-03-2025,parent110@example.org,Bien
+00030,Awa,6e A,Physique-Chimie,"8,5",24-03-2025,parent30@example.org,Passable
+00067,Didier,6e B,Français,"11,0",14-02-2025,parent67@example.org,Assez bien
+00021,Koffi,5e B,Mathématiques,"13,0",24-12-2025,parent21@example.org,Assez bien
+00022,Mariam,4e,Physique-Chimie,"11,0",20-07-2025,parent22@example.org,Assez bien
+00117,Didier,5e B,Histoire-Géographie,"8,5",15-05-2025,parent117@example.org,Passable
+00046,Aminata,4e,Mathématiques,"11,0",05-02-2025,parent46@example.org,Assez bien
+00073,Yao,6e B,Mathématiques,"11,0",17-01-2025,parent73@example.org,Assez bien
+00087,Didier,5e B,Physique-Chimie,"9,5",17-06-2025,parent87@example.org,Passable
+00093,Yao,5e B,Histoire-Géographie,"15,5",06-01-2025,parent93@example.org,Bien
+00138,Ines,6e A,Histoire-Géographie,"14,5",08-12-2025,parent138@example.org,Bien
+00084,Fatou,6e A,Français,"10,0",03-01-2025,parent84@example.org,Passable
+00089,Moussa,3e,Français,"10,0",28-04-2025,parent89@example.org,Passable
+00041,Koffi,3e,Anglais,"11,0",21-10-2025,parent41@example.org,Assez bien
+00030,Awa,6e a,Physique-Chimie,"12,5",08-12-2025,parent30@example.org,Assez bien
+00063,Yao,5e B,Mathématiques,"12,0",29-10-2025,parent63@example.org,Assez bien
+00087,Didier,5e B,Français,"12,5",11-04-2025,,Assez bien
+00117,Didier,5e B,Physique-Chimie,"10,5",15-07-2025,parent117@example.org,Passable
+00054,Fatou,6e A,Physique-Chimie,"11,0",28-10-2025,parent54@example.org,Assez bien
+00110,Awa,5e A,Français,"9,0",20-08-2025,parent110@example.org,Passable
+00129,Moussa,5e B,Physique-Chimie,"8,5",21-02-2025,parent129@example.org,Passable
+00073,Yao,6e B,Physique-Chimie,"15,0",17-03-2025,parent73@example.org,Bien
+00113,Yao,3e,Physique-Chimie,"10,5",06-03-2025,parent113@example.org,Passable
+00079,Moussa,6e B,Anglais,"13,5",27-09-2025,parent79@example.org,Bien
+00076,Aminata,4e,Mathématiques,"12,0",07-02-2025,parent76@example.org,Assez bien
+00128,Ines,5e A,Histoire-Géographie,"16,0",11-01-2025,parent128@example.org,Très bien
+00003,Yao,5e B,Mathématiques,"14,0",31-08-2025,parent3@example.org,Bien
+00002,Mariam,5e A,Histoire-Géographie,"14,5",07-01-2025,parent2@example.org,Bien
+00013,Yao,6e B,Anglais,"13,0",12-12-2025,parent13@example.org,Assez bien
+00076,Aminata,4e,Anglais,"11,0",06-06-2025,parent76@example.org,Assez bien
+00034,Fatou,4e,Anglais,"14,5",17-11-2025,,Bien
+00145,Serge,6e B,Mathématiques,"17,5",28-02-2025,parent145@example.org,Très bien
+00050,Awa,5e A,Français,"15,5",12-02-2025,parent50@example.org,Bien
+00041,Koffi,3e,Physique-Chimie,"12,0",13-03-2025,,Assez bien
+00043,Yao,6e B,Mathématiques,"9,0",12-12-2025,parent43@example.org,Passable
+00078,Ines,6e A,Mathématiques,"6,0",11-09-2025,parent78@example.org,Insuffisant
+00018,Ines,6e A,Anglais,"11,5",13-12-2025,parent18@example.org,Assez bien
+00128,Ines,5e A,Anglais,"14,0",14-10-2025,parent128@example.org,Bien
+00101,Koffi,3e,Histoire-Géographie,nd,27-08-2025,parent101@example.org,Assez bien
+00088,Ines,4e,Anglais,"11,5",04-09-2025,parent88@example.org,Assez bien
+00067,Didier,6e B,Histoire-Géographie,"11,5",12-05-2025,,Assez bien
+00053,Yao,3e,Histoire-Géographie,"10,0",04-08-2025,parent53@example.org,Passable
+00123,Yao,5e B,Français,"14,5",22-06-2025,parent123@example.org,Bien
+00015,Serge,5e B,Mathématiques,"7,5",09-11-2025,parent15@example.org,Insuffisant
+00103,Yao,6e B,Français,"12,5,0",17-07-2025,parent103@example.org,Insuffisant
+00078,Ines,6e A,Mathématiques,"6,0",11-09-2025,parent78@example.org,Insuffisant
+00047,Didier,3e,Physique-Chimie,"10,5",20-08-2025,parent47@example.org,Passable
+00066,Aminata,6e A,Histoire-Gégoraphie,"15,0",04-08-2025,parent66@example.org,Bien
+00145,Serge,6e B,Mathématiques,"10,0",06-07-2025,parent145@example.org,Passable
+00101,Koffi,3e,Anglais,"11,0",20-07-2025,parent101@example.org,Assez bien
+00070,Awa,4e,Français,"10,5",07-11-2025,parent70@example.org,Passable
+00008,Ines,5e A,Histoire-Géographie,"12,0",23-02-2025,parent8@example.org,Assez bien
+00103,Yao,6e B,physique-chimie,"9,5",13-10-2025,parent103@example.org,Passable
+00111,Koffi,5e B,Physique-Chimie,"12,5",13-04-2025,parent111@example.org,Assez bien
+00122,Mariam,5e A,Français,"9,5",12-01-2025,parent122@example.org,Passable
+00050,Awa,5e A,Physique-Chimie,"14,0",17-12-2025,parent50@example.org,Bien
+00025,Serge,6e B,Physique-Chimie,"13,5",01-03-2025,parent25@example.org,Bien
+00032,Mariam,5e A,Mathématiques,"12,0",01-11-2025,parent32@example.org,Assez bien
+00055,Serge,6e B,Français,"14,0",05-08-2025,parent55@example.org,Bien
+00112,Mariam,4e,Français,"11,5",22-03-2025,parent112@example.org,Assez bien
+00056,Aminata,5e A,Histoire-Géographie,"11,0",11-06-2025,parent56@example.org,Assez bien
+00114,Fatou,6e A,Physique-Chimie,"9,0",15-01-2025,parent114@example.org,Passable
+00066,Aminata,6e A,Anglais,"9,0",12-06-2025,parent66@example.org,Passable
+00142,Mariam,4e,Histoire-Géographie,"11,0",20-04-2025,parent142@example.org,Assez bien
+00032,Mariam,5e A,Histoire-Géographie,"12,0",05-05-2025,parent32@example.org,Assez bien
+00057,Didier,5e B,Anglais,"13,0",28-04-2025,parent57@example.org,Assez bien
+00024,Fatou,6e A,Français,"11,0",05-10-2025,parent24@example.org,Assez bien
+00054,Fatou,6e A,Physique-Chimie,"14,0",23-07-2025,parent54@example.org,Bien
+00001,Koffi,6e B,Français,"10,0",16-03-2025,parent1@example.org,Passable
+00072,Mariam,6e A,Physique-Chimie,"12,0",06-02-2025,parent72@example.org,Assez bien
+00065,Serge,3e,Anglais,"11,0",21-04-2025,parent65@example.org,Assez bien
+00052,Mariam,4e,Physique-Chimie,"13,5",01-03-2025,parent52@example.org,Bien
+00117,Didier,5e B,Histoire-Géographie,"11,5",16-05-2025,parent117@example.org,Assez bien
+00149,Moussa,3e,Anglais,"12,5",27-09-2025,parent149@example.org,Assez bien
+00052,Mariam,4e,Anglais,"10,5",07-12-2025,parent52@example.org,Passable
+00023,Yao,3e,Mathéatiques,"12,5",04-08-2025,parent23@example.org,Assez bien
+00103,Yao,6e B,Physique-Chimie,"11,0",02-05-2025,parent103@example.org,Assez bien
+00065,Serge,3e,Mathmatiques,"8,0",08-11-2025,parent65@example.org,Insuffisant
+00148,Ines,4e,Anglais,"13,0",26-06-2025,parent148@example.org,Assez bien
+00044,Fatou,5e A,Français,"13,0",17-06-2025,parent44@example.org,Assez bien
+00013,Yao,6e B,Physique-Chimie,"13,5",04-02-2025,parent13@example.org,Bien
+00105,Serge,5e B,Anglais,"13,5",12-10-2025,parent105@example.org,Bien
+00075,Serge,5e B,Histoire-Géographie,"14,5",28-03-2025,parent75@example.org,Bien
+00124,Fatou,4e,Mathématiques,"12,5",03-03-2025,parent124@example.org,Assez bien
+00044,Fatou,5e A,Anglais,"9,0",15-07-2025,parent44@example.org,Passable
+00133,Yao,6e B,Français,"15,5",24-08-2025,parent133@example.org,Bien
+00097,Didier,6e B,Mathématiques,"8,5",06-10-2025,parent97@example.org,Passable
+00085,Serge,6e B,Histoire-Géographie,"12,5",16-10-2025,parent85@example.org,Assez bien
+00127,Didier,6e B,Mathématiques,"11,5",06-06-2025,parent127@example.org,Assez bien
+00048,Ines,6e A,Français,"12,0",30-09-2025,parent48@example.org,Assez bien
+00030,Awa,6e A,Anglais,"11,0",10-06-2025,parent30@example.org,Assez bien
+00021,Koffi,5e B,Anglais,"11,0",04-10-2025,parent21@example.org,Assez bien
+00002,Mariam,5e A,Mathématiques,"14,5",09-11-2025,parent2@example.org,Bien
+00014,Fatou,5e A,Histoire-Géographie,"8,0",26-03-2025,parent14@example.org,Insuffisant
+00028,Ines,4e,Anglais,"10,0",06-09-2025,parent28@example.org,Passable
+00003,Yao,5e B,Histoire-Géographie,absent,13-12-2025,parent3@example.org,Passable
+00112,Mariam,4e,Mathématiques,"14,0",25-02-2025,parent112@example.org,Bien
+00024,Fatou,6e A,Mathématiques,"10,0",14/04/2025,parent24@example.org,Passable
+00027,Didier,5e B,Mathématiques,"11,5",18-04-2025,parent27@example.org,Assez bien
+00013,Yao,6e B,Histoire-Géographie,"15,5",20-01-2025,parent13@example.org,Bien
+00032,Mariam,5e A,Français,"6,5",17-06-2025,parent32@example.org,Insuffisant
+00114,Fatou,6e A,Physique-Chimie  ,"11,5",05-06-2025,parent114@example.org,Assez bien
+00083,Yao,3e,Français  ,"12,0",26-12-2025,parent83@example.org,Assez bien
+00138,Ines,6e A,Mathématiques,"11,5",22-04-2025,parent138@example.org,Assez bien
+00112,Mariam,4e,Histoire-Géographie,"15,0",23-09-2025,parent112@example.org,Bien
+00134,Fatou,5e A,Histoire-Géographie,"15,5",09-12-2025,parent134@example.org,Bien
+00121,Koffi,6e B,Anglais,"14,5",19-11-2025,parent121@example.org,Bien
+00073,Yao,6e B,Mathématiques,"15,0",30-04-2025,parent73@example.org,Bien
+00043,Yao,6e B,Histoire-Géographie,"10,0",04-05-2025,parent43@example.org,Passable
+00134,Fatou,5e A,Physique-Chimie,"11,5",12-06-2025,parent134@example.org,Assez bien
+00075,Serge,5e B,Français,"10,0",01-06-2025,parent75@example.org,Passable
+00096,Aminata,6e A,Mathématiques,"15,5",05-04-2025,parent96@example.org,Bien
+00099,Moussa,5e B,Histoire-Géographie,"11,5",19-09-2025,parent99@example.org,Assez bien
+00111,Koffi,5e B,Français,"9,0",21-02-2025,parent111@example.org,Passable
+00090,Awa,6e A,Histoire-Géographie,"16,0",29-01-2025,parent90@example.org,Très bien
+00118,Ines,4e,Physique-Chimie  ,"12,0",05-12-2025,parent118@example.org,Assez bien
+00065,Serge,3e,Physique-Chimie,"10,0",09-09-2025,parent65@example.org,Passable
+00050,Awa,5e A,Anglais,"10,0",14-02-2025,parent50@example.org,Passable
+00019,Moussa,6e B,Histoire Géographie,"13,5",31-12-2025,parent19@example.org,Bien
+00043,Yao,6e B,Français,"8,0",15-05-2025,parent43@example.org,Insuffisant
+00035,Serge,3e,Anglais,"17,0",01-01-2025,parent35@example.org,Très bien
+00046,Aminata,4e,Français,"10,5",17-11-2025,parent46@example.org,Passable
+00061,Koffi,6e B,Anglais,"9,0",08-07-2025,parent61@example.org,Passable
+00050,Awa,5e A,Physique-Chimie,"13,0",10-12-2025,parent50@example.org,Assez bien
+00026,Aminata,5e A,Histoire-Géographie,"14,5",03-11-2025,parent26@example.org,Bien
+00012,Mariam,6e A,Anglais,"12,0",31-05-2025,parent12@example.org,Assez bien
+00046,Aminata,4e,Histoire-Géographie,N/A,09-06-2025,parent46@example.org,Passable
+00133,Yao,6e B,Histoire-Géographie,"9,5",25-06-2025,parent133@example.org,Passable
+00062,Mariam,5e A,Anglais,,02-10-2025,parent62@example.org,Bien
+00019,Moussa,6e B,Anelais,"13,0",04-01-2025,parent19@example.org,Assez bien
+00046,Aminata,4e,Mathématiques,"13,5",29-03-2025,parent46@example.org,Bien
+00094,Fatou,4e,Physique-Chimie,,03-05-2025,parent94@example.org,Assez bien
+00122,Mariam,5e A,Mathématiques,"11,0",06-01-2025,parent122@example.org,Assez bien
+00140,Awa,5e A,Français,"8,5",14-12-2025,parent140@example.org,Passable
+00082,Mariam,4e,Français,"13,0",28-06-2025,parent82@example.org,Assez bien
+00090,Awa,6e A,Physique-Chimie,nd,12-07-2025,parent90@example.org,Bien
+00039,Moussa,5e B,Histoire-Géographie,"8,5",30-01-2025,parent39@example.org,Passable
+00119,Moussa,3e,Histoire-Géographie,"13,0",12-01-2025,parent119@example.org,Assez bien
+00021,Koffi,5e B,Anglais,"14,0",06-07-2025,parent21@example.org,Bien
+00032,Mariam,5e A,Mathématiques,"11,5",03-04-2025,parent32@example.org,Assez bien
+00025,Serge,6e B,Histoire-Géographie,"11,5",08-05-2025,parent25@example.org,Assez bien
+00020,Awa,5e A,Histoire-Géographie,"12,5",22-01-2025,parent20@example.org,Assez bien
+00068,Ines,5e A,Anglais,"13,5",31-07-2025,parent68@example.org,Bien
+00006,Aminata,6e A,Français,"11,5",23-12-2025,parent6@example.org,Assez bien
+00092,Mariam,5e A,Histoire-Géographie,"13,5",09-07-2025,parent92@example.org,Bien
+00091,Koffi,6e B,Anglais,"11,5",11-11-2025,parent91@example.org,Assez bien
+00041,Koffi,3e,Mathématiques,"12,5",06-05-2025,parent41@example.org,Assez bien
+00041,Koffi,3e,Histoire-Géographie,"17,0",15-05-2025,parent41@example.org,Très bien
+00050,Awa,5e A,Physique-Chimie,"15,0",28-10-2025,parent50@example.org,Bien
+00114,Fatou,6e A,Français,"15,5",27-07-2025,parent114@example.org,Bien
+00066,Aminata,6e A,Histoire-Géographie,"16,0",17-02-2025,parent66@example.org,Très bien
+00014,Fatou,5e A,Physique-Chimie,"11,5",02-04-2025,parent14@example.org,Assez bien
+00053,Yao,3e,Histoire-Géographie,"12,0",01-12-2025,parent53@example.org,Assez bien
+00028,Ines,4e,Physique-Chimie,"13,0",05-07-2025,parent28@example.org,Assez bien
+00092,Mariam,5e A,Anglais,"125,0",05-06-2025,parent92@example.org,Très bien
+00097,Didier,6e B,Français,"9,5",26-11-2025,parent97@example.org,Passable
+00089,Moussa,3e,Physique-Chimie,"8,5",08-02-2025,parent89@example.org,Passable
+00074,Fatou,5e A,Physique-Chimie,"14,0",23-05-2025,parent74@example.org,Bien
+00050,Awa,5e A,Français,"12,0",22-12-2025,parent50@example.org,Assez bien
+00102,Mariam,6e A,Français,"11,0",25-09-2025,parent102@example.org,Assez bien
+00060,Awa,6e A,anglais,"10,5",29-10-2025,parent60@example.org,Passable
+00068,Ines,5e A,Mathématiques,"8,5",26-02-2025,parent68@example.org,Passable
+00132,Mariam,6e A,Physique-Chimie,"13,0",10-01-2025,parent132@example.org,Assez bien
+00149,Moussa,3e,Physique-Chimie,"8,0",07-10-2025,parent149@example.org,Insuffisant
+00150,Awa,6e A,Anglais,"14,5",09-06-2025,parent150@example.org,Bien
+00092,Mariam,5e A,Anglais,"14,0",30-03-2025,parent92@example.org,Bien
+00122,Mariam,5e A,Histoire-Géographie  ,"14,0",14-05-2025,parent122@example.org,Bien
+00135,Serge,5e B,Physique-Chimie,"12,0",03-09-2025,parent135@example.org,Assez bien
+00022,Mariam,4e,Français,"15,5",01-07-2025,parent22@example.org,Bien
+00004,Fatou,4e,Mathématiques,"15,5",13-10-2025,parent4@example.org,Bien
+00108,Ines,6e A,Histoire-Géographie,"11,5",01-03-2025,parent108@example.org,Assez bien
+00101,Koffi,3e,Anglais,"10,5",22-11-2025,parent101@example.org,Passable
+00150,Awa,6e A,Histoire-Géographie,"16,0",09-02-2025,parent150@example.org,Très bien
+00119,Moussa,3e,Anglais,"13,0",13-08-2025,parent119@example.org,Assez bien
+00030,Awa,6e A,Anglais,"12,0",06-10-2025,parent30@example.org,Assez bien
+00018,Ines,6e A,Anglais,"14,0",23-05-2025,parent18@example.org,Bien
+00064,Fatou,4e,Physique-Chimie,"9,5",14-12-2025,parent64@example.org,Passable
+00083,Yao,3e,Mathématiques,"12,5",21-10-2025,parent83@example.org,Assez bien
+00001,Koffi,6e B,Français,"11,5",11-04-2025,parent1@example.org,Assez bien
+00058,Ines,4e,Anglais,"11,5",28-03-2025,parent58@example.org,Assez bien
+00137,Didier,3e,Mathématiques,"11,0",28-03-2025,parent137@example.org,Assez bien
+00102,Mariam,6e A,Mathématiques,"14,5",15-06-2025,parent102@example.org,Bien
+00054,Fatou,6e A,Histoire-Géographie,"11,5",01-08-2025,parent54@example.org,Assez bien
+00057,Didier,5e B,Mathématiques,"13,0",15-10-2025,parent57@example.org,Assez bien
+00078,Ines,6e A,Français,"12,5",04-04-2025,parent78@example.org,Assez bien
+00114,Fatou,6e A,Mathématiques,"13,5",06-09-2025,parent114@example.org,Bien
+00129,Moussa,5e B,Français,"15,5",14-03-2025,parent129@example.org,Bien
+00061,Koffi,6e B,Histoire-Géographie,"12,5",11-12-2025,parent61@example.org,Assez bien
+00016,Aminata,4e,Français,"14,5",15-11-2025,parent16@example.org,Bien
+00077,Didier,3e,Mathématiques,"13,0",24-11-2025,parent77@example.org,Assez bien
+00045,Serge,5e B,Français,"10,0",17-11-2025,parent45@example.org,Passable
+00007,Didier,6e B,Français,"8,0",25-02-2025,parent7@example.org,Insuffisant
+00045,Serge,5e B,Français,"13,5",12-10-2025,parent45@example.org,Bien
+00081,Koffi,5e B,Histoire-Géographie,"11,0",13-01-2025,parent81@example.org,Assez bien
+00076,Aminata,4e,Mathématiques,"9,0",13-08-2025,parent76@example.org,Passable
+00064,Fatou,4e,Histoire-Géographie,"10,0",23-10-2025,parent64@example.org,Passable
+00042,Mariam,6e A,Français,"12,0",05-12-2025,parent42@example.org,Assez bien
+00136,Aminata,4e,Histoire-Géographie,"12,0",14-01-2025,,Assez bien
+00099,Moussa,5e B,Mathématiques,"13,0",01-05-2025,parent99@example.org,Assez bien
+00140,Awa,5e A,Mathématiques,dispensé,09-02-2025,parent140@example.org,Passable
+00122,Mariam,5e A,Mathématiques,"14,0",31-03-2025,parent122@example.org,Bien
+00061,Koffi,6e B,Anglais,"10,5",29-08-2025,parent61@example.org,Passable
+00118,Ines,4e,Anglais,"15,0",09-02-2025,parent118@example.org,Bien
+00028,Ines,4e,Physique-Chimie,dispensé,01-02-2025,parent28@example.org,Assez bien
+00006,Aminata,6e A,Anglais,"10,0",11-06-2025,parent6@example.org,Passable
+00010,Awa,4e,Mathématiques,"13,5",25-05-2025,parent10@example.org,Bien
+00121,Koffi,6e B,Mathématiques,"13,0",04-08-2025,parent121@example.org,Assez bien
+00099,Moussa,5e B,Physique-Chimie,"14,0",30-06-2025,parent99@example.org,Bien
+00053,Yao,3e,Mathématiques,"12,5",14-06-2025,parent53@example.org,Assez bien
+00149,Moussa,3e,Histoire-Géographie,"11,0",21-03-2025,parent149@example.org,Assez bien
+00100,Awa,4e,Anglais,"125,0",12-02-2025,parent100@example.org,Très bien
+00150,Awa,6e A,Mathématiques,"13,0",19-07-2025,parent150@example.org,Assez bien
+00079,Moussa,6e B,Mathématiques,,11-11-2025,parent79@example.org,Bien
+00135,Serge,5e B,Français,"10,0",10-04-2025,parent135@example.org,Passable
+00057,Didier,5e B,Physique-Chimie,"11,5",25-10-2025,parent57@example.org,Assez bien
+00101,Koffi,3e,Anglais  ,"8,5",22-12-2025,parent101@example.org,Passable
+00037,Didier,6e B,Français,"13,0",27-12-2025,parent37@example.org,Assez bien
+00145,Serge,6e B,Histoire-Géographie,"13,5",10-07-2025,parent145@example.org,Bien
+00107,Didier,3e,Physique-Chimie,"12,0",23-07-2025,parent107@example.org,Assez bien
+00113,Yao,3e,Histoire-Géographie,nd,01-10-2025,parent113@example.org,Passable
+00098,Ines,5e A,Anglais,"12,0",10-02-2025,parent98@example.org,Assez bien
+00081,Koffi,5e B,Histoire-Géographie,N/A,09-11-2025,parent81@example.org,Assez bien
+00109,Moussa,6e B,Anglais,"11,5",29-12-2025,parent109@example.org,Assez bien
+00119,Moussa,3e,Histoire-Géographie,"9,5",19-10-2025,parent119@example.org,Passable
+00124,Fatou,4e,Français,"20,0",25-02-2025,parent124@example.org,Très bien
+00150,Awa,6e A,Histoire-Géographie,"10,0",02-06-2025,parent150@example.org,Passable
+00006,Aminata,6eA ,Physique-Chimie,"14,0",28-05-2025,parent6@example.org,Bien
+00075,Serge,5e B,Français,"15,0",22-01-2025,parent75@example.org,Bien
+00011,Koffi,3e,Histoire-Géographie,"13,5",30-07-2025,parent11@example.org,Bien
+00134,Fatou,5e A,Histoire-Géographie,"8,5",08-01-2025,parent134@example.org,Passable
+00040,Awa,4e,Mathématiques,"15,0",12-07-2025,,Bien
+00106,Aminata,4e,Français,"10,5",26-11-2025,parent106@example.org,Passable
+00096,Aminata,6e A,Mathématiques,"12,5",13-12-2025,parent96@example.org,Assez bien
+00146,Aminata,5e A,Anglais,"10,0",17-11-2025,parent146@example.org,Passable
+00007,Didier,6e B,Anglais,"15,0",05-07-2025,parent7@example.org,Bien
+00013,Yao,6e B,Histoire-Géographie,"10,0",18-06-2025,parent13@example.org,Passable
+00001,Koffi,6e B,Français,"9,5",13-07-2025,parent1@example.org,Passable
+00010,Awa,4e,Mathématiques,"16,0",12-02-2025,parent10@example.org,Très bien
+00064,Fatou,4e,Anglais,"8,0",25-10-2025,parent64@example.org,Insuffisant
+00122,Mariam,5e A,Mathématiques,"15,0",12-07-2025,parent122@example.org,Bien
+00005,Serge,3e,Anglais,"13,5",20-08-2025,parent5@example.org,Bien
+00143,Yao,3e,Français,"13,5",11-08-2025,parent143@example.org,Bien
+00129,Moussa,5e B,Mathématiques,"14,0",04-02-2025,parent129@example.org,Bien
+00019,Moussa,6e B,Mathématiques,"13,0",07-05-2025,parent19@example.org,Assez bien
+00083,Yao,3e,Anglais,"10,5",17-08-2025,parent83@example.org,Passable
+00142,Mariam,4e,Mathématiques,"13,5",24-06-2025,parent142@example.org,Bien
+00002,Mariam,5e A,Histoire-Géographie,"10,5",23-01-2025,parent2@example.org,Passable
+00029,Moussa,3e,Histoire-Géographie,"12,5",01-12-2025,parent29@example.org,Assez bien
+00063,Yao,5e B,Anglais,"8,5",29-03-2025,parent63@example.org,Passable
+00092,Mariam,5e A,Anglais,"15,0",13-10-2025,parent92@example.org,Bien
+00086,Aminata,5e A,Français,"16,0",15-08-2025,parent86@example.org,Très bien
+00022,Mariam,4e,Anglais,"9,0",01-04-2025,parent22@example.org,Passable
+00090,Awa,6e A,Français,"12,5",29-08-2025,parent90@example.org,Assez bien
+00142,Mariam,4e,Anglais,"17,0",16-11-2025,parent142@example.org,Très bien
+00119,Moussa,3e,Histoire-Géographie,"9,0",03-02-2025,parent119@example.org,Passable
+00050,Awa,5e A,Mathématiques,"11,5",07-02-2025,parent50@example.org,Assez bien
+00145,Serge,6e B,Français,"12,0",30-03-2025,parent145@example.org,Assez bien
+00021,Koffi,5e B,Mathématiques,"13,0",24-12-2025,parent21@example.org,Assez bien
+00044,Fatou,5e A,Physique-Chimie,"14,0",26-09-2025,parent44@example.org,Bien
+00029,Moussa,3e,Français,"10,5",25-06-2025,parent29@example.org,Passable
+00083,Yao,3e,Français,"7,5",08-02-2025,parent83@example.org,Insuffisant
+00045,Serge,5e B,Anglais,"11,5",08-06-2025,parent45@example.org,Assez bien
+00013,Yao,6e B,Anglais,"12,0",21-08-2025,parent13@example.org,Assez bien
+00095,Serge,3e,Physique-Chimie,"11,0",14-08-2025,parent95@example.org,Assez bien
+00146,Aminata,5e A,Mathématiques,"14,0",23-06-2025,parent146@example.org,Bien
+00050,Awa,5e A,Histoire-Géographie,"11,5",26-04-2025,parent50@example.org,Assez bien
+00146,Aminata,5e A,Histoire-Géographie,"10,0",06-06-2025,parent146@example.org,Passable
+00051,Koffi,5e B,Mathématiques,"10,0",01-09-2025,parent51@example.org,Passable
+00030,Awa,6e A,Physique-Chimie,"6,0",12-09-2025,parent30@example.org,Insuffisant
+00047,Didier,3e,Anglais,"11,5",01-02-2025,parent47@example.org,Assez bien
+00071,Koffi,3e,Mathématiques,"13,0",01-05-2025,parent71@example.org,Assez bien
+00078,Ines,6e A,Physique-Chimie,"10,5",16-08-2025,parent78@example.org,Passable
+00033,Yao,5e B,Français,nd,11-06-2025,parent33@example.org,Bien
+00134,Fatou,5e A,Physique-Chimie,"15,0",21-04-2025,parent134@example.org,Bien
+00080,Awa,5e A,Anglais,"11,5",06-08-2025,parent80@example.org,Assez bien
+00021,Koffi,5e B,Physique-Chimie,"12,5",05-03-2025,parent21@example.org,Assez bien
+00066,Aminata,6e A,Physique-Chimie,"10,5",25-02-2025,parent66@example.org,Passable
+00036,Aminata,6E A,Anglais,"9,0",14-06-2025,parent36@example.org,Passable
+00073,Yao,6e B,Français,"11,5",27-05-2025,parent73@example.org,Assez bien
+00103,Yao,6e B,Mathématiques,"12,5",02-03-2025,parent103@example.org,Assez bien
+00110,Awa,5e A,Mathématiques,"11,0",28-09-2025,parent110@example.org,Assez bien
+00038,Ines,5e A,Physique-Chimie,"12,0",20-08-2025,parent38@example.org,Assez bien
+00062,Mariam,5e A,Anglais,"10,5",18-06-2025,parent62@example.org,Passable
+00110,Awa,5e A,Français,,06-01-2025,parent110@example.org,Assez bien
+00097,Didier,6e B,Physique-Chimie,"11,0",12-10-2025,parent97@example.org,Assez bien
+00071,Koffi,3e,Français,"11,0",30-06-2025,parent71@example.org,Assez bien
+00005,Serge,3e,Français,"18,0",10-02-2025,parent5@example.org,Très bien
+00045,Serge,5e B,Mathématiques,"13,0",02/08/2025,parent45@example.org,Assez bien
+00003,Yao,5e B,Histoire-Géographie,"13,0",29-07-2025,parent3@example.org,Assez bien
+00134,Fatou,5e A,Anglais,"12,0",16-09-2025,parent134@example.org,Assez bien
+00067,Didier,6e B,Physique-Chimie,"10,0",27-06-2025,parent67@example.org,Passable
+00007,Didier,6e B,Physique-Chimie,"12,5",31-10-2025,parent7@example.org,Assez bien
+00115,Serge,6e B,Physique-Chimie,"13,5",30-08-2025,parent115@example.org,Bien
+00006,Aminata,6e A,Anglais,"12,0",27-03-2025,parent6@example.org,Assez bien
+00087,Didier,5e B,Mathématiques,"9,0",29-06-2025,parent87@example.org,Passable
+00007,Didier,6e B,Anglais,"12,0",11-07-2025,parent7@example.org,Assez bien
+00026,Aminata,5e A,Mathématiques,"15,0",23-10-2025,parent26@example.org,Bien
+00141,Koffi,5e B,Physique-Chimie,"12,0",18-02-2025,parent141@example.org,Assez bien
+00075,Serge,5e B,Histoire-Géographie,"16,0",31-05-2025,parent75@example.org,Très bien
+00115,Serge,6e B,Anglais,"9,0",27-01-2025,parent115@example.org,Passable
+00092,Mariam,5e A,Histoire-Géographie,"12,0",22-05-2025,parent92@example.org,Assez bien
+00058,Ines,4e,Français,"15,0",03-05-2025,parent58@example.org,Bien
+00122,Mariam,5e A,Français,"10,5",13-10-2025,parent122@example.org,Passable
+00096,Aminata,6e A,Physique-Chimie,"12,5",08-09-2025,parent96@example.org,Assez bien
+00109,Moussa,6e B,anglais,"12,0",05-12-2025,parent109@example.org,Assez bien
+00150,Awa,6eA ,Physique-Chimie,"13,0",12-07-2025,parent150@example.org,Assez bien
+00070,Awa,4e,Anglais,"10,0",21-08-2025,parent70@example.org,Passable
+00014,Fatou,5e A,Mathématiques,"13,5",04-04-2025,parent14@example.org,Bien
+00150,Awa,6e A,Français,"10,0",19-03-2025,parent150@example.org,Passable
+00081,Koffi,5e B,Anglais,"11,0",15-09-2025,parent81@example.org,Assez bien
+00134,Fatou,5e A,Histoire-Géographie,"13,5",13-05-2025,parent134@example.org,Bien
+00090,Awa,6e A,Mathématiques,"15,5",16-09-2025,parent90@example.org,Bien
+00005,Serge,3e,Physique-Chimie,"11,0",19-08-2025,parent5@example.org,Assez bien
+00023,Yao,3e,Histoire-Géographie,"10,5",25-02-2025,parent23@example.org,Passable
+00034,Fatou,4e,Physique-Chimie,"15,0",23-12-2025,parent34@example.org,Bien
+00032,Mariam,5e A,Français,"11,5",11-11-2025,parent32@example.org,Assez bien
+00150,Awa,6e A,Français,"13,0",12-10-2025,parent150@example.org,Assez bien
+00049,Moussa,6e B,Histoire-Géographie,"10,5",05-06-2025,parent49@example.org,Passable
+00054,Fatou,6e A,Physique-Chimie,"9,0",12-06-2025,parent54@example.org,Passable
+00079,Moussa,6e B,Anglais,"9,0",18-12-2025,parent79@example.org,Passable
+00148,Ines,4e,Physique-Chimie,"16,0",25-11-2025,parent148@example.org,Très bien
+00050,Awa,5e A,Anglais,"10,5",17-11-2025,,Passable
+00071,Koffi,3e,Français,"13,5",03-08-2025,parent71@example.org,Bien
+00093,Yao,5e B,Mathématiques,"8,5",11-02-2025,parent93@example.org,Passable
+00004,Fatou,4e,Histoire-Géographie,"13,0",10-12-2025,parent4@example.org,Assez bien
+00113,Yao,3e,Physique-Chimie,"7,5",16-08-2025,parent113@example.org,Insuffisant
+00092,Mariam,5e A,Anglais,"13,5",27-08-2025,parent92@example.org,Bien
+00092,Mariam,5e A,Mathématiques,"14,0",26-01-2025,parent92@example.org,Bien
+00023,Yao,3e,Mathématiques,"12,5",26-05-2025,parent23@example.org,Assez bien
+00096,Aminata,6e A,Anglais,"9,5",03-01-2025,parent96@example.org,Passable
+00001,Koffi,6e B,Français,"13,0",08/06/2025,parent1@example.org,Assez bien
+00149,Moussa,3e,Physique-Chimie,"10,5",12-07-2025,parent149@example.org,Passable
+00060,Awa,6e A,Physique-Chimie,"10,5",14-06-2025,parent60@example.org,Passable
+00103,Yao,6e B,Français,"14,0",23-11-2025,parent103@example.org,Bien
+00127,Didier,6e B,Français,"8,5",08-04-2025,parent127@example.org,Passable
+00129,Moussa,5e B,Français,"17,5",04-02-2025,parent129@example.org,Très bien
+00068,Ines,5e A,Histoire Géographie,"9,5",02-06-2025,parent68@example.org,Passable
+00035,Serge,3e,Mathématiques,"9,5",04-08-2025,parent35@example.org,Passable
+00097,Didier,6e B,Histoire-Géographie,"12,0",29-05-2025,parent97@example.org,Assez bien
+00030,Awa,6e A,Anglais,"10,5",14-03-2025,parent30@example.org,Passable
+00061,Koffi,6e B,Anglais,"13,0",08-02-2025,parent61@example.org,Assez bien
+00062,Mariam,5e A,Histoire-Géographie,nd,12-01-2025,parent62@example.org,Assez bien
+00114,Fatou,6e A,Mathématiques,N/A,27-02-2025,parent114@example.org,Bien
+00128,Ines,5e A,Histoire-Géographie,"14,0",19-11-2025,parent128@example.org,Bien
+00110,Awa,5e A,Mathématiques,"10,5",07-01-2025,parent110@example.org,Passable
+00070,Awa,4e,Physique-Chimie,"15,0",03-07-2025,parent70@example.org,Bien
+00071,Koffi,3e,Physique-Chimie,,03-07-2025,parent71@example.org,Bien
+00133,Yao,6e B,Physique-Chimie,"10,5",06-02-2025,parent133@example.org,Passable
+00122,Mariam,5e A,Physique-Chimie  ,"12,0",20-11-2025,parent122@example.org,Assez bien
+00114,Fatou,6e A,Mathématiques,"13,0",02-01-2025,parent114@example.org,Assez bien
+00080,Awa,5e A,Anglais,"14,0",26-07-2025,parent80@example.org,Bien
+00036,Aminata,6e A,Anglais,"11,0",07-07-2025,parent36@example.org,Assez bien
+00072,Mariam,6e A,Physique-Chimie,"8,5",22-08-2025,parent72@example.org,Passable
+00029,Moussa,3e,Français,"9,0",19-09-2025,parent29@example.org,Passable
+00091,Koffi,6e B,Physique-Chimie,"12,5",13-02-2025,parent91@example.org,Assez bien
+00146,Aminata,5e A,Anglais,"10,5",16-04-2025,parent146@example.org,Passable
+00078,Ines,6e A,Français,"11,5",29-09-2025,,Assez bien
+00040,Awa,4e,Mathématiques,"8,0",13-02-2025,parent40@example.org,Insuffisant
+00135,Serge,5e B,Physique-Chimie,"14,5",20-07-2025,parent135@example.org,Bien
+00139,Moussa,6e B,Physique-Chimie,"9,0",01-03-2025,parent139@example.org,Passable
+00015,Serge,5e B,Physique-Chimie,"13,5",10-09-2025,parent15@example.org,Bien
+00107,Didier,3e,Physique-Chimie,"12,0",29-06-2025,parent107@example.org,Assez bien
+00094,Fatou,4e,Physique-Chimie,"12,5",25-07-2025,parent94@example.org,Assez bien
+00020,Awa,5e A,Histoire-Géographie,"16,0",12-07-2025,parent20@example.org,Très bien
+00051,Koffi,5e B,Français,"12,0",01-01-2025,parent51@example.org,Assez bien
+00096,Aminata,6e A,Anglais,"9,5",22-01-2025,parent96@example.org,Passable
+00016,Aminata,4e,Physique-Chimie,"11,5",27-08-2025,parent16@example.org,Assez bien
+00049,Moussa,6e B,Anglais,"13,0",27-10-2025,parent49@example.org,Assez bien
+00083,Yao,3e,Histoire-Géographie,"10,0",06-12-2025,parent83@example.org,Passable
+00132,Mariam,6e A,Physique-Chimie,"11,5",27-07-2025,parent132@example.org,Assez bien
+00048,Ines,6e A,Physique-Chimie,"10,5",22-07-2025,parent48@example.org,Passable
+00127,Didier,6e B,Physique-Chimie,"13,5",01-06-2025,parent127@example.org,Bien
+00005,Serge,3e,Mathématiques,"14,5",20-02-2025,parent5@example.org,Bien
+00029,Moussa,3e,Anglais,"13,5",08-09-2025,parent29@example.org,Bien
+00066,Aminata,6e A,Français,"12,0",16-10-2025,parent66@example.org,Assez bien
+00025,Serge,6e B,histoire-géographie,"10,0",27-10-2025,parent25@example.org,Passable
+00124,Fatou,4e,Physique-Chimie,"8,0",10-11-2025,parent124@example.org,Insuffisant
+00074,Fatou,5e A,Histoire-Géographie,"11,0",22-10-2025,parent74@example.org,Assez bien
+00006,Aminata,6e A,Histoire-Géographie,"13,5",07-07-2025,parent6@example.org,Bien
+00115,Serge,6e B,Physique-Chimie,"12,0",19-03-2025,parent115@example.org,Assez bien
+00081,Koffi,5e B,Français,"8,5",27-03-2025,parent81@example.org,Passable
+00068,Ines,5e A,Mathématiques,"11,5",14-09-2025,,Assez bien
+00106,Aminata,4e,Mathématiques,"13,0",07-11-2025,parent106@example.org,Assez bien
+00047,Didier,3e,Histoire-Géographie,nd,16-06-2025,parent47@example.org,Assez bien
+00058,Ines,4e,Mathématiques,"11,0",21-01-2025,parent58@example.org,Assez bien
+00067,Didier,6e B,Français,"7,5",26-12-2025,parent67@example.org,Insuffisant
+00012,Mariam,6e A,Physique-Chimie,"8,5",25-02-2025,parent12@example.org,Passable
+00020,Awa,5e A,Anglais,"9,0",07-11-2025,parent20@example.org,Passable
+00087,Didier,5e B,Mathématiques,"13,5",29-08-2025,parent87@example.org,Bien
+00070,Awa,4e,Physique-Chimie,"18,0",09-02-2025,parent70@example.org,Très bien
+00052,Mariam,4e,Physique-Chimie,"13,5",27-09-2025,parent52@example.org,Bien
+00102,Mariam,6e A,Mathématiques,"12,5",22-11-2025,parent102@example.org,Assez bien
+00027,Didier,5e B,Anglais,"14,5",01-09-2025,parent27@example.org,Bien
+00058,Ines,4e,Français,"12,5",23-11-2025,parent58@example.org,Assez bien
+00093,Yao,5e B,Anglais,"9,5",22-08-2025,parent93@example.org,Passable
+00071,Koffi,3e,Physique-Chimie,"8,0",24-11-2025,parent71@example.org,Insuffisant
+00095,Serge,3e,Mathématiques,"15,5",24-07-2025,parent95@example.org,Bien
+00117,Didier,5e B,Physique-Chimie,"12,0",19-02-2025,parent117@example.org,Assez bien
+00144,Fatou,6e A,Anglais,"11,0",14-04-2025,parent144@example.org,Assez bien
+00047,Didier,3e,Mathématiques,"13,0",16-05-2025,parent47@example.org,Assez bien
+00036,Aminata,6e A,Physique-Chimie,"11,5",29-10-2025,parent36@example.org,Assez bien
+00069,Moussa,5e B,Mathématiques,"10,5",30-09-2025,parent69@example.org,Passable
+00044,Fatou,5e A,Français,"14,0",17-09-2025,parent44@example.org,Bien
+00006,Aminata,6e A,Physique-Chimie,"11,5",31-05-2025,parent6@example.org,Assez bien
+00125,Serge,3e,Histoire-Géographie,"14,0",18-09-2025,parent125@example.org,Bien
+00006,Aminata,6e A,Histoire-Géographie,"10,0",12-04-2025,parent6@example.org,Passable
+00067,Didier,6e B,Histoire-Géographie,"9,5",01-06-2025,parent67@example.org,Passable
+00088,Ines,4e,Histoire-Géographie,"12,5",28-09-2025,parent88@example.org,Assez bien
+00056,Aminata,5e A,Français,"12,0",12-02-2025,parent56@example.org,Assez bien
+00023,Yao,3e,Physique-Chimie,"11,0",03-02-2025,parent23@example.org,Assez bien
+00053,Yao,3e,Histoire-Géographie,"15,0",20-02-2025,parent53@example.org,Bien
+00056,Aminata,5e A,Français,dispensé,14-11-2025,parent56@example.org,Assez bien
+00046,Aminata,4e,anglais,"14,5",08-02-2025,parent46@example.org,Bien
+00046,Aminata,4e,anglais,"10,5",05-06-2025,parent46@example.org,Passable
+00039,Moussa,5e B,Mathématiques,"6,5",07-04-2025,parent39@example.org,Insuffisant
+00091,Koffi,6e B,Physique-Chimie,"13,5",19-08-2025,parent91@example.org,Bien
+00087,Didier,5e B,Anglais,"8,0",12-07-2025,parent87@example.org,Insuffisant
+00132,Mariam,6e A,Mathématiques,"11,0",09-10-2025,parent132@example.org,Assez bien
+00007,Didier,6e B,Histoire-Géographie,"12,0",12-02-2025,parent7@example.org,Assez bien
+00045,Serge,5e B,Français,"12,0",17-11-2025,parent45@example.org,Assez bien
+00037,Didier,6e B,Physique-Chimie,"13,5",22-02-2025,parent37@example.org,Bien
+00045,Serge,5e B,Histoire Géographie,"13,5",01-05-2025,parent45@example.org,Bien
+00100,Awa,4e,Mathématiques,"15,5",23-05-2025,parent100@example.org,Bien
+00052,Mariam,4e,Histoire-Géographie,"15,0",02-11-2025,parent52@example.org,Bien
+00077,Didier,3e,Français,"8,5",19-05-2025,parent77@example.org,Passable
+00118,Ines,4e,Histoire-Géographie,"10,5",01-04-2025,parent118@example.org,Passable
+00081,Koffi,5e B,Français,"13,0",05-11-2025,parent81@example.org,Assez bien
+00103,Yao,6e B,Français,"11,0",07-08-2025,parent103@example.org,Assez bien
+00030,Awa,6e A,Anglais,"9,0",23-12-2025,parent30@example.org,Passable
+00041,Koffi,3e,Français,"12,0",28-04-2025,parent41@example.org,Assez bien
+00121,Koffi,6e B,Physique-Chimie,"13,5",05-04-2025,parent121@example.org,Bien
+00059,Moussa,3e,Histoire-Géographie,"11,5",23-05-2025,parent59@example.org,Assez bien
+00128,Ines,5e A,Mathématiques,"11,0",19-03-2025,parent128@example.org,Assez bien
+00085,Serge,6e B,Anglais,"11,5",12-04-2025,parent85@example.org,Assez bien
+00074,Fatou,5e A,Physique-Chimie,"13,5",04-07-2025,parent74@example.org,Bien
+00132,Mariam,6e A,Histoire-Géographie,"12,0",12-07-2025,parent132@example.org,Assez bien
+00140,Awa,5e A,Anglais,"6,5",28-04-2025,parent140@example.org,Insuffisant
+00116,Aminata,5e A,Français,"10,5",29-06-2025,parent116@example.org,Passable
+00013,Yao,6e B,Anglais,"13,0",04-02-2025,parent13@example.org,Assez bien
+00066,Aminata,6e A,Mathématiques,"13,0",27-02-2025,parent66@example.org,Assez bien
+00056,Aminata,5e A,Français,"7,0",18-11-2025,parent56@example.org,Insuffisant
+00087,Didier,5e B,Mathématiques,"12,5",24-11-2025,parent87@example.org,Assez bien
+00072,Mariam,6e A,Anglais,"13,5",28-10-2025,parent72@example.org,Bien
+00054,Fatou,6e A,Français,"14,0",24-01-2025,parent54@example.org,Bien
+00079,Moussa,6e B,Anglais,"6,0",25-06-2025,parent79@example.org,Insuffisant
+00045,Serge,5e B,Physique-Chimie,"12,0",14-05-2025,parent45@example.org,Assez bien
+00057,Didier,5e B,Français,,13-05-2025,parent57@example.org,Insuffisant
+00032,Mariam,5e A,Physique-Chimie,"13,5",07-12-2025,parent32@example.org,Bien
+00095,Serge,3e,Histoire-Géographie,"14,5",15-08-2025,parent95@example.org,Bien
+00098,Ines,5e A,Français,"12,5,0",20-01-2025,parent98@example.org,Assez bien
+00097,Didier,6e B,Histoire-Géographie,"10,0",05-06-2025,parent97@example.org,Passable
+00100,Awa,4e,Physique-Chimie,"11,0",18-08-2025,parent100@example.org,Assez bien
+00141,Koffi,5e B,Mathématiques,"12,0",08-02-2025,parent141@example.org,Assez bien
+00044,Fatou,5e A,Anglais,"12,5",24-04-2025,parent44@example.org,Assez bien
+00037,Didier,6e B,Anglais,"4,5",16-03-2025,parent37@example.org,Insuffisant
+00079,Moussa,6e B,Anglais,"15,5",19-11-2025,parent79@example.org,Bien
+00093,Yao,5e B,Anglais,"10,0",03-02-2025,parent93@example.org,Passable
+00085,Serge,6e B,Anglais,"14,0",14-10-2025,parent85@example.org,Bien
+00097,Didier,6e B,Français,"13,5",01-09-2025,parent97@example.org,Bien
+00146,Aminata,5e A,Anglais,"16,0",18-01-2025,parent146@example.org,Très bien
+00121,Koffi,6e B,Physique-Chimie,"16,5",24-08-2025,parent121@example.org,Très bien
+00076,Aminata,4e,Mathématiques,"11,5",02-04-2025,parent76@example.org,Assez bien
+00010,Awa,4e,Français,"12,0",04-11-2025,parent10@example.org,Assez bien
+00125,Serge,3e,Histoire-Géographie,"6,0",31-05-2025,parent125@example.org,Insuffisant
+00031,Koffi,6e B,Français,"12,5",02-11-2025,parent31@example.org,Assez bien
+00087,Didier,5e B,Mathématiques,"15,0",26-11-2025,parent87@example.org,Bien
+00101,Koffi,3e,Français,"6,5",28-09-2025,parent101@example.org,Insuffisant
+00050,Awa,5e A,Mathématiques,"15,0",03-11-2025,parent50@example.org,Bien
+00075,Serge,5e B,Histoire-Géographie,"14,5",08-10-2025,parent75@example.org,Bien
+00067,Didier,6e B,Mathématiques,"10,0",03-10-2025,parent67@example.org,Passable
+00057,Didier,5e B,Histoire-Géographie,"15,5",02-10-2025,parent57@example.org,Bien
+00009,Moussa,5e B,Physique-Chimie,"16,5",22-12-2025,parent9@example.org,Très bien
+00075,Serge,5e B,Anglais,"12,0",15-12-2025,parent75@example.org,Assez bien
+00006,Aminata,6e A,Français,"14,0",11-03-2025,parent6@example.org,Bien
+00145,Serge,6e B,Mathématiques,"17,5",28-02-2025,parent145@example.org,Très bien
+00064,Fatou,4e,Physique-Chimie,"9,5",03-12-2025,parent64@example.org,Passable
+00039,Moussa,5e B,Anglais,"12,0",24-10-2025,parent39@example.org,Assez bien
+00118,Ines,4e,Mathématiques,"14,0",21-08-2025,,Bien
+00064,Fatou,4e,Français,"13,5",19-05-2025,parent64@example.org,Bien
+00055,Serge,6e B,Anglais,"11,5",06-02-2025,parent55@example.org,Assez bien
+00001,Koffi,6e B,Anglais,"12,0",13-08-2025,parent1@example.org,Assez bien
+00025,Serge,6e B,Anglais,"13,0",15-03-2025,parent25@example.org,Assez bien
+00097,Didier,6e B,Anglais,"13,5",17-10-2025,parent97@example.org,Bien
+00129,Moussa,5e B,Français,N/A,25-12-2025,,Assez bien
+00016,Aminata,4e,Mathématiques,"15,0",31-07-2025,parent16@example.org,Bien
+00062,Mariam,5e A,Français,"11,0",30-04-2025,parent62@example.org,Assez bien
+00116,Aminata,5e A,Français,"12,0",21-02-2025,parent116@example.org,Assez bien
+00138,Ines,6e A,Histoire-Géographie,"13,5",24-01-2025,parent138@example.org,Bien
+00007,Didier,6e B,Physique-Chimie  ,"8,0",13-01-2025,parent7@example.org,Insuffisant
+00012,Mariam,6e A,Anglais,"13,0",16-01-2025,parent12@example.org,Assez bien
+00067,Didier,6e B,Mathématiques,"8,5",12-11-2025,parent67@example.org,Passable
+00031,Koffi,6e B,Histoire-Géographie,"17,0",07-11-2025,parent31@example.org,Très bien
+00030,Awa,6e A,Français,"11,5",04-12-2025,parent30@example.org,Assez bien
+00104,Fatou,5e A,Histoire-Géographie,"125,0",26-11-2025,parent104@example.org,Passable
+00023,Yao,3e,Histoire-Géographie,"8,5",15-09-2025,parent23@example.org,Passable
+00013,Yao,6e B,Français,"12,5",12-12-2025,parent13@example.org,Assez bien
+00074,Fatou,5e A,Histoire-Géographie,"13,5",08-07-2025,parent74@example.org,Bien
+00082,Mariam,4e,Physique-Chimie,"13,0",23-12-2025,parent82@example.org,Assez bien
+00140,Awa,5e A,Mathématiques,"8,5",07-08-2025,parent140@example.org,Passable
+00121,Koffi,6e B,Physique-Chimie,"10,0",18-10-2025,parent121@example.org,Passable
+00127,Didier,6e B,Anglais,"13,5",06-02-2025,parent127@example.org,Bien
+00095,Serge,3e,Français,"10,0",30-08-2025,parent95@example.org,Passable
+00069,Moussa,5e B,Physique-Chimie,"10,5",16-05-2025,parent69@example.org,Passable
+00113,Yao,3e,Mathématiques,"9,0",13-01-2025,parent113@example.org,Passable
+00017,Didier,3e,Français,"12,0",11-07-2025,,Assez bien
+00142,Mariam,4e,Mathématiques,"11,5",02-10-2025,,Assez bien
+00063,Yao,5e B,Français,"9,5",10-04-2025,parent63@example.org,Passable

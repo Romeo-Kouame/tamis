@@ -69,11 +69,11 @@ Code minimal, destiné à répondre à des questions.
 
 ### Étape 2. Moteur : import et diagnostic
 
-- [ ] Créer 5 jeux de données fictifs de domaines différents, avec erreurs connues et liste des réponses attendues
-- [ ] Lire CSV et Excel : encodage, séparateur, feuilles, limites de taille
-- [ ] Détecter les types sans perdre d'information (`01000` reste `01000`)
-- [ ] Détecter manques, doublons, valeurs aberrantes, variantes et colonnes sensibles
-- [ ] Calculer le score de qualité
+- [x] Créer 5 jeux de données fictifs de domaines différents, avec erreurs connues et liste des réponses attendues
+- [x] Lire CSV et Excel : encodage, séparateur, feuilles, limites de taille
+- [x] Détecter les types sans perdre d'information (`01000` reste `01000`)
+- [x] Détecter manques, doublons, valeurs aberrantes, variantes et colonnes sensibles
+- [x] Calculer le score de qualité
 
 **Terminé quand** : au moins 90 % des erreurs injectées sont détectées, et les fichiers vides, abîmés ou piégés sont refusés proprement.
 
