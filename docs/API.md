@@ -53,7 +53,7 @@ curl https://tamis-api-production.up.railway.app/v1/jobs/ID -H "Authorization: B
 | `awaiting_review` | Votre réponse est attendue ; `waiting_for` dit laquelle |
 | `completed` | Terminée |
 | `failed` | Échec ; `error` donne la cause |
-| `expired` | Fichiers supprimés, 7 jours après l'envoi |
+| `expired` | Fichiers inaccessibles, 7 jours après l'envoi |
 
 **3. Lire le résultat**
 

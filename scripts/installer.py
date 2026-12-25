@@ -39,6 +39,7 @@ def main() -> int:
         "POSTGRES_PASSWORD": password["migration"],
         "RELAY_SECRET": relay,
         "NUXT_RELAY_SECRET": relay,
+        "NUXT_ANALYSE_SECRET": relay,
         "IP_HASH_SECRET": secrets.token_urlsafe(32),
         "NUXT_SESSION_PASSWORD": secrets.token_urlsafe(32),
     } | {

@@ -1,0 +1,97 @@
+"""Parcours complet dans un vrai navigateur : uv run scripts/parcours.py
+
+Prépare une base jetable, démarre l'API et le site déjà construit, puis lance web/tests/parcours.
+TEST_DATABASE_URL désigne un serveur PostgreSQL de test : sa base « parcours » est effacée.
+"""
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import psycopg
+from alembic import command
+from alembic.config import Config
+from tamis_api.security import hash_password
+
+ROOT = Path(__file__).parent.parent
+SITE, API = "http://127.0.0.1:3111", "http://127.0.0.1:8000"
+EMAIL, PASSWORD, SECRET = "moi@exemple.test", "mot-de-passe-test", "secret-du-relais-de-test"
+
+
+def prepare(server: str) -> dict[str, str]:
+    """Une base neuve à chaque fois, avec le compte du propriétaire."""
+    with psycopg.connect(server, autocommit=True) as db:
+        db.execute("DROP DATABASE IF EXISTS parcours WITH (FORCE)")
+        db.execute("CREATE DATABASE parcours")
+    base = re.sub(r"/[^/]*$", "/parcours", server)
+    os.environ["DATABASE_URL_MIGRATION"] = base
+    command.upgrade(Config(ROOT / "api" / "alembic.ini"), "head")
+    with psycopg.connect(base) as db:
+        db.execute("ALTER ROLE tamis_api PASSWORD 'test'")
+        db.execute("ALTER ROLE tamis_system PASSWORD 'test'")
+        db.execute(
+            "INSERT INTO clients (kind, name, email, password_hash)"
+            " VALUES ('owner', 'Propriétaire', %s, %s)",
+            [EMAIL, hash_password(PASSWORD)],
+        )
+    return {
+        f"DATABASE_URL_{role.upper()}": re.sub(r"//[^@]*@", f"//tamis_{role}:test@", base)
+        for role in ("api", "system")
+    }
+
+
+def wait(url: str) -> None:
+    for _ in range(60):
+        try:
+            urllib.request.urlopen(url, timeout=2).close()  # noqa: S310
+            return
+        except urllib.error.URLError, OSError:
+            time.sleep(0.5)
+    raise SystemExit(f"{url} ne répond pas.")
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    server, node = os.environ.get("TEST_DATABASE_URL"), shutil.which("node")
+    built = ROOT / "web" / ".output" / "server" / "index.mjs"
+    if not server or not node or not built.exists():
+        print("Il faut TEST_DATABASE_URL, Node et le site construit (npm run build dans web/).")
+        return 1
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as storage:
+        api = {
+            **os.environ, **prepare(server), "APP_ENV": "local", "STORAGE_BACKEND": "local",
+            "STORAGE_PATH": storage, "LLM_PROVIDER": "", "RELAY_SECRET": SECRET,
+            "IP_HASH_SECRET": "adresses-de-test", "WEB_ORIGIN": SITE,
+        }  # fmt: skip
+        web = {
+            **os.environ, "HOST": "127.0.0.1", "PORT": "3111",
+            "NUXT_ANALYSE_URL": API, "NUXT_ANALYSE_SECRET": SECRET,
+        }  # fmt: skip
+        serve = [sys.executable, "-m", "uvicorn", "--factory", "tamis_api.main:create_app"]
+        started = [
+            subprocess.Popen([*serve, "--port", "8000", "--no-access-log"], cwd=ROOT, env=api),  # noqa: S603
+            subprocess.Popen([node, str(built)], cwd=ROOT, env=web),  # noqa: S603
+        ]
+        try:
+            wait(API + "/health")
+            wait(SITE)
+            test = [node, "--test", "tests/parcours/parcours.test.ts"]
+            access = {"SITE": SITE, "EMAIL": EMAIL, "MOT_DE_PASSE": PASSWORD}
+            return subprocess.run(  # noqa: S603
+                test, cwd=ROOT / "web", env={**os.environ, **access}
+            ).returncode
+        finally:
+            for program in started:
+                program.terminate()
+                program.wait(timeout=15)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

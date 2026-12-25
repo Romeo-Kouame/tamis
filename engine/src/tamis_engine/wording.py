@@ -38,6 +38,8 @@ GOOD = re.compile(
     r"montant|vente|sales|chiffre|\bca\b|revenu|revenue|recette|marge|profit|benefice|production"
     r"|rendement|quantite|\bnote\b|score|satisf|\blivre|reussi|valide|\bpaye|success|paid|amount"
 )
+# Ce qui reste à la fin : l'emporte sur les volumes quand deux mesures se contredisent.
+RESULT = re.compile(r"marge|profit|benefice|rentab|margin")
 OUTCOME = re.compile(
     r"statut|status|\betat\b|resultat|result|issue|satisf|decision|reponse|outcome|conclusion"
     r"|livraison|delivery|paiement|payment"

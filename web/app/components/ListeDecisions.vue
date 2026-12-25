@@ -10,8 +10,10 @@ const visible = (d: Decision) => d.finding.startsWith('correlation')
   ? res.dashboard.charts.some(c => c.type === 'scatter' && (c as Nuage).finding === d.finding)
   : d.filter.measure === 'rows' || cube.measures.some(m => m.id === d.filter.measure)
 
-/* Preuve dessinée dans la carte principale : la mesure, pour chaque valeur de la catégorie. */
+/* La carte principale contient sa preuve quand la mesure se découpe dans le temps ; sinon, un graphique simple. */
+const vivante = computed(() => phare.value && preuveDe(cube, phare.value))
 const preuve = computed(() => {
+  if (vivante.value) return null
   const f = phare.value?.filter
   const m = cube.measures.find(x => x.id === f?.measure), d = cube.dimensions.find(x => x.id === f?.dimension)
   if (!m || !d) return null
@@ -30,15 +32,25 @@ const preuve = computed(() => {
 
 <template>
   <div class="decisions">
-    <div v-if="res.message" class="message">
-      <p>{{ res.message }}</p>
+    <div v-if="res.answer" class="reponse">
+      <p>{{ res.answer }}</p>
+      <p class="petit muet">Réponse rédigée par une IA à partir des constats ci-dessous. Les chiffres viennent du calcul.</p>
     </div>
-    <article v-if="phare" class="phare" :class="{ seul: !preuve }">
+    <div v-if="!res.decisions.length" class="rien">
+      <h2>Rien d'assez solide pour décider</h2>
+      <p>{{ res.message }}</p>
+      <p>Tamis préfère se taire plutôt que conclure au hasard. Plus de lignes, ou des corrections acceptées, peuvent changer ce résultat. Le tableau de bord reste utilisable.</p>
+    </div>
+    <p v-else-if="res.message" class="avis">{{ res.message }}</p>
+
+    <PreuveVivante v-if="phare && vivante" :key="phare.id" balise="h2" :cube="cube" :decision="phare" :preuve="vivante" @prouver="emit('prouver', phare)" />
+    <article v-else-if="phare" class="phare" :class="{ seul: !preuve }">
       <div class="texte">
-        <NiveauConfiance :niveau="phare.confidence" />
         <h2>{{ phare.title }}</h2>
+        <p v-if="phare.explanation">{{ phare.explanation }}</p>
         <p>{{ phare.evidence }}</p>
         <p class="action">{{ phare.action }}</p>
+        <NiveauConfiance :niveau="phare.confidence" />
         <button v-if="visible(phare)" class="btn" type="button" @click="emit('prouver', phare)">Voir la preuve</button>
       </div>
       <div v-if="preuve" class="preuve">
@@ -52,22 +64,27 @@ const preuve = computed(() => {
       </div>
     </article>
 
-    <div class="autres">
-      <article v-for="(d, i) in autres" :key="d.id" :style="{ '--n': i }">
-        <NiveauConfiance :niveau="d.confidence" />
-        <h3>{{ d.title }}</h3>
-        <p>{{ d.evidence }}</p>
-        <p class="action">{{ d.action }}</p>
-        <details>
-          <summary>Pourquoi ce niveau de confiance</summary>
-          <ul class="raisons"><li v-for="r in d.reasons" :key="r">{{ r }}</li></ul>
-          <dl><div v-for="c in chiffres(d)" :key="c.id"><dt>{{ c.label }}</dt><dd class="num">{{ c.text }}</dd></div></dl>
-        </details>
-        <button v-if="visible(d)" class="lien" type="button" :aria-label="`Voir la preuve : ${d.title}`" @click="emit('prouver', d)">Voir la preuve</button>
-      </article>
-    </div>
-    <p class="muet petit">Textes standards, sans IA. {{ nombre(res.tests) }} comparaisons, liens et tendances ont été testés ; seuls ceux qui se distinguent du hasard sont présentés.</p>
-    <details v-if="res.skipped.length" class="ecarte">
+    <ol v-if="autres.length" class="autres">
+      <li v-for="d in autres" :key="d.id">
+        <div>
+          <h2>{{ d.title }}</h2>
+          <NiveauConfiance :niveau="d.confidence" />
+        </div>
+        <div class="suite">
+          <p v-if="d.explanation">{{ d.explanation }}</p>
+          <p>{{ d.evidence }}</p>
+          <p class="action">{{ d.action }}</p>
+          <details>
+            <summary>Pourquoi ce niveau de confiance</summary>
+            <ul class="raisons"><li v-for="r in d.reasons" :key="r">{{ r }}</li></ul>
+            <dl><div v-for="c in chiffres(d)" :key="c.id"><dt>{{ c.label }}</dt><dd class="num">{{ c.text }}</dd></div></dl>
+          </details>
+          <button v-if="visible(d)" class="lien" type="button" :aria-label="`Voir la preuve : ${d.title}`" @click="emit('prouver', d)">Voir la preuve</button>
+        </div>
+      </li>
+    </ol>
+    <p class="muet petit">{{ res.texts === 'ai' ? 'Explications rédigées par une IA, chiffres calculés par le code.' : 'Textes standards, sans IA.' }}<template v-if="res.decisions.length"> {{ nombre(res.tests) }} comparaisons, liens et tendances ont été testés ; seuls ceux qui se distinguent du hasard sont présentés.</template></p>
+    <details v-if="res.skipped.length" class="ecarte" :open="!res.decisions.length">
       <summary>Ce que Tamis a volontairement laissé de côté</summary>
       <dl><div v-for="s in res.skipped" :key="s.subject"><dt>{{ s.subject }}</dt><dd>{{ s.reason }}</dd></div></dl>
     </details>
@@ -75,13 +92,15 @@ const preuve = computed(() => {
 </template>
 
 <style scoped>
-.decisions { display: grid; gap: 20px; }
-.message { padding: 24px; border-radius: 18px; background: var(--brume); font-size: 18px; }
-.phare { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px 56px; padding: clamp(20px, 3.4vw, 40px); border-radius: 18px; background: var(--citron); color: var(--sur-citron); animation: monte .5s var(--sortie) both; }
+.decisions { display: grid; gap: 28px; }
+.rien { display: grid; gap: 14px; padding: clamp(24px, 4vw, 48px); border-radius: 18px; background: var(--brume); }
+.rien p { max-width: 64ch; font-size: 18px; }
+.reponse { display: grid; gap: 8px; max-width: 70ch; font-size: 20px; line-height: 1.5; }
+.phare { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px 56px; padding: clamp(20px, 3.4vw, 40px); border-radius: 18px; background: var(--citron); color: var(--sur-citron); }
 .phare.seul { grid-template-columns: minmax(0, 1fr); }
 .phare :focus-visible { outline-color: var(--sur-citron); }
 .texte { display: grid; align-content: center; justify-items: start; gap: 14px; }
-.phare h2 { font-size: clamp(24px, 2.7vw, 32px); line-height: 1.15; }
+.phare h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.12; }
 .phare .btn { background: var(--sur-citron); border-color: var(--sur-citron); color: #fff; margin-top: 6px; }
 .phare .btn:hover { background: #2a2f63; }
 .action { font-weight: 600; }
@@ -91,10 +110,11 @@ const preuve = computed(() => {
 .piste { grid-column: 1 / -1; position: relative; height: 12px; }
 .piste i { position: absolute; inset-block: 0; min-width: 2px; border-radius: 3px; background: color-mix(in oklab, var(--sur-citron) 38%, var(--citron)); transform-origin: left; animation: pousse .55s var(--sortie) calc(.12s + var(--n) * 45ms) both; }
 .vise .piste i { background: var(--sur-citron); }
-.autres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
-.autres article { display: flex; flex-direction: column; align-items: start; gap: 10px; padding: 22px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); animation: monte .5s var(--sortie) calc(.15s + var(--n) * 50ms) both; }
-.autres h3 { font-size: 18px; line-height: 1.3; }
-.autres .lien { margin: auto 0 -8px -8px; }
+.autres > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px 56px; padding-block: 28px; border-top: 1px solid var(--trait); }
+.autres > li > div { display: grid; align-content: start; justify-items: start; gap: 10px; }
+.autres h2 { font-size: clamp(20px, 2vw, 25px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.suite > p { max-width: 62ch; }
+.suite .lien { margin: 0 0 -8px -8px; }
 details { width: 100%; }
 summary { min-height: 44px; display: flex; align-items: center; color: var(--gris); cursor: pointer; }
 summary::before { content: "+"; width: 20px; font-weight: 700; }
@@ -103,7 +123,6 @@ summary::before { content: "+"; width: 20px; font-weight: 700; }
 dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 6px; border-top: 1px solid var(--trait); }
 dt { color: var(--gris); }
 dd { text-align: right; }
-@keyframes monte { from { opacity: 0; transform: translateY(16px); } }
 @keyframes pousse { from { transform: scaleX(0); } }
-@media (max-width: 820px) { .phare { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 820px) { .phare, .autres > li { grid-template-columns: minmax(0, 1fr); } }
 </style>

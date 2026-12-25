@@ -1,31 +1,32 @@
 <script setup lang="ts">
 /* La carte de décision s'ouvre et devient son graphique : les douze barres de la carte sont les mêmes que celles de la preuve. */
-import { ArrowLeft, BarChart3, Grid3x3, Sigma, Table2 } from '@lucide/vue'
+import { ArrowLeft, BarChart3, Grid3x3, Sigma, SlidersHorizontal, Table2 } from '@lucide/vue'
 
-type Forme = 'chaleur' | 'mois' | 'annee'
-const { cube, decision } = defineProps<{ cube: Cube, decision: Decision }>()
+type Forme = 'chaleur' | 'periodes' | 'total'
+const { cube, decision, preuve, balise = 'h3', explorer = 'Explorer dans le tableau de bord' } = defineProps<{ cube: Cube, decision: Decision, preuve: Preuve, balise?: 'h2' | 'h3', explorer?: string }>()
+const emit = defineEmits<{ prouver: [] }>()
 
+const { mesure, dimension, series, cachees } = preuve
+const UNITE = ({ day: 'jour', week: 'semaine', month: 'mois', year: 'année' } as Record<string, string>)[cube.period ?? ''] ?? 'période'
+/* Des moyennes ou des parts ne s'additionnent pas : pas de total pour elles. */
 const FORMES = [
-  { id: 'chaleur', nom: 'Chaleur', icone: Grid3x3 },
-  { id: 'mois', nom: 'Mois par mois', icone: BarChart3 },
-  { id: 'annee', nom: 'Total de l\'année', icone: Sigma },
-] as const
+  { id: 'chaleur' as const, nom: 'Chaleur', icone: Grid3x3 },
+  { id: 'periodes' as const, nom: `Par ${UNITE}`, icone: BarChart3 },
+  ...(mesure.role === 'sum' ? [{ id: 'total' as const, nom: 'Total', icone: Sigma }] : []),
+]
+const ecrire = (v: number | null, unite = true) => v === null ? 'vide' : mesure.role === 'rate' ? `${nombre(Math.round(v * 1000) / 10)}\u00a0%` : nombre(v, unite ? mesure.unit : null)
+const nomMesure = mesure.role === 'rate' ? lier(`Part « ${mesure.value ?? 'Oui'} »`) : mesure.label
 
-const mesure = cube.measures.find(m => m.id === decision.filter.measure)!
-const dimension = cube.dimensions.find(d => d.id === decision.filter.dimension)!
-const cible = dimension.values.findIndex(v => v.label === decision.filter.value)
 const N = cube.periods.length
-const lignes = dimension.values.map((v, i) => {
-  const g = regrouper(cube, mesure.id, 't', { valeurs: { [dimension.id]: [i] }, periode: null })
-  const mois = cube.periods.map((_, m) => g.get(m)?.somme ?? 0)
-  return { i, nom: v.label, mois, total: mois.reduce((s, x) => s + x, 0) }
-}).sort((a, b) => b.total - a.total)
-const cases = lignes.flatMap((l, rang) => l.mois.map((v, m) => ({ rang, m, v, nom: l.nom, vise: l.i === cible })))
-const plafond = Math.max(...cases.map(c => c.v)), plancher = Math.min(0, ...cases.map(c => c.v))
-const force = Math.max(plafond, -plancher)
-const totalCible = lignes.find(l => l.i === cible)!
-const negatifs = totalCible.mois.filter(v => v < 0).length
+const cases = series.flatMap((l, rang) => l.valeurs.map((v, m) => ({ rang, m, v, nom: l.nom, vise: l.vise })))
+const toutes = cases.map(c => c.v ?? 0)
+const plafond = Math.max(0, ...toutes), plancher = Math.min(0, ...toutes), force = Math.max(plafond, -plancher) || 1
+const visee = series.find(l => l.vise)!
+const negatifs = visee.valeurs.filter(v => v !== null && v < 0).length
 const mois = cube.periods.map(p => periode(p, cube.period, true))
+/* Échelle de la carte fermée, qui ne montre que la valeur visée. */
+const haute = Math.max(0, ...visee.valeurs.map(v => v ?? 0)), etendue = haute - Math.min(0, ...visee.valeurs.map(v => v ?? 0)) || 1
+const abreger = (t: string) => t.length > 17 ? `${t.slice(0, 16)}…` : t
 
 const ouvert = ref(false)
 const forme = ref<Forme>('chaleur')
@@ -47,34 +48,32 @@ const geometrie = computed(() => {
   const { x, y, l, h, carte } = cadre.value, sortie: number[] = []
   const etroit = l < 560, marge = etroit ? 106 : 128, pied = 26
   if (!ouvert.value) {
-    const pas = l / N, haut = h - pied
-    const base = 4 + haut * (0.04), echelle = haut * 0.9 / -plancher
+    const pas = l / N, echelle = (h - pied) * 0.94 / etendue, zero = y + haute * echelle
     for (const c of cases) {
-      // Fermée, la carte ne montre que les douze barres du produit visé.
-      const taille = Math.abs(c.v) * echelle
-      sortie.push(x + c.m * pas + pas * 0.12, c.vise ? y + base : y + haut * 0.5, pas * 0.76, c.vise ? taille : 0, c.vise ? 1 : 0)
+      const v = c.v ?? 0, taille = c.vise ? Math.max(2, Math.abs(v) * echelle) : 0
+      sortie.push(x + c.m * pas + pas * 0.12, c.vise ? (v < 0 ? zero : zero - taille) : y + (h - pied) / 2, pas * 0.76, taille, c.vise && c.v !== null ? 1 : 0)
     }
   }
   else {
-    const large = l - marge, rang = (h - pied) / lignes.length, pas = large / N
+    const large = l - marge, rang = (h - pied) / series.length, pas = large / N
     if (forme.value === 'chaleur') {
-      for (const c of cases) sortie.push(x + marge + c.m * pas + 1.5, y + c.rang * rang + 1.5, pas - 3, rang - 3, 1)
+      for (const c of cases) sortie.push(x + marge + c.m * pas + 1.5, y + c.rang * rang + 1.5, pas - 3, rang - 3, c.v === null ? 0 : 1)
     }
-    else if (forme.value === 'mois') {
-      const echelle = rang * 0.92 / (plafond - plancher), zero = rang * 0.04 + plafond * echelle
+    else if (forme.value === 'periodes') {
+      const echelle = rang * 0.92 / (plafond - plancher || 1), zero = rang * 0.04 + plafond * echelle
       for (const c of cases) {
-        const taille = Math.max(1, Math.abs(c.v) * echelle)
-        sortie.push(x + marge + c.m * pas + pas * 0.14, y + c.rang * rang + (c.v < 0 ? zero : zero - taille), pas * 0.72, taille, 1)
+        const v = c.v ?? 0, taille = Math.max(1, Math.abs(v) * echelle)
+        sortie.push(x + marge + c.m * pas + pas * 0.14, y + c.rang * rang + (v < 0 ? zero : zero - taille), pas * 0.72, taille, c.v === null ? 0 : 1)
       }
     }
     else {
       const bord = etroit ? 0 : 124
-      const max = Math.max(...lignes.map(r => r.total)), min = Math.min(0, ...lignes.map(r => r.total))
-      const echelle = (large - bord) / (max - min), zero = -min * echelle
-      const cumul = lignes.map(() => 0)
+      const max = Math.max(0, ...series.map(r => r.total)), min = Math.min(0, ...series.map(r => r.total))
+      const echelle = (large - bord) / (max - min || 1), zero = -min * echelle
+      const cumul = series.map(() => 0)
       for (const c of cases) {
-        const debut = cumul[c.rang]!, fin = cumul[c.rang] = debut + c.v
-        sortie.push(x + marge + zero + Math.min(debut, fin) * echelle, y + c.rang * rang + rang * 0.2, Math.max(1, Math.abs(c.v) * echelle - 1.5), rang * 0.6, 1)
+        const v = c.v ?? 0, debut = cumul[c.rang]!, fin = cumul[c.rang] = debut + v
+        sortie.push(x + marge + zero + Math.min(debut, fin) * echelle, y + c.rang * rang + rang * 0.2, Math.max(1, Math.abs(v) * echelle - 1.5), rang * 0.6, 1)
       }
     }
   }
@@ -101,24 +100,24 @@ watch(vu, poser, { flush: 'post' })
 
 const couleur = (c: typeof cases[number]) => {
   if (!ouvert.value) return 'var(--sur-citron)'
-  const teinte = c.v < 0 ? 'var(--s2)' : 'var(--s1)'
+  const v = c.v ?? 0, teinte = v < 0 ? 'var(--s2)' : 'var(--s1)'
   if (forme.value !== 'chaleur') return teinte
-  return `color-mix(in oklab, ${teinte} ${Math.round(18 + 82 * Math.sqrt(Math.abs(c.v) / force))}%, var(--surface))`
+  return `color-mix(in oklab, ${teinte} ${Math.round(18 + 82 * Math.sqrt(Math.abs(v) / force))}%, var(--surface))`
 }
 const reperes = computed(() => {
-  const { x, y, l, h } = cadre.value, marge = l < 560 ? 106 : 128, rang = (h - 26) / lignes.length
+  const { x, y, l, h } = cadre.value, marge = l < 560 ? 106 : 128, rang = (h - 26) / series.length
   return {
-    noms: lignes.map((r, i) => ({ ...r, x: x + marge - 10, y: y + (i + 0.5) * rang })),
-    totaux: lignes.map((r, i) => ({ texte: nombre(r.total, mesure.unit), y: y + (i + 0.5) * rang, x: x + l })),
+    noms: series.map((r, i) => ({ ...r, x: x + marge - 10, y: y + (i + 0.5) * rang })),
+    totaux: series.map((r, i) => ({ texte: ecrire(r.total), y: y + (i + 0.5) * rang, x: x + l })),
     mois: mois.map((m, i) => ({ m, x: x + marge + (i + 0.5) * (l - marge) / N, y: y + h - 6 })),
     fermes: [0, N - 1].map(i => ({ m: mois[i]!, x: x + (i + 0.5) * l / N, y: y + h - 6 })),
     pas: (l - marge) / N,
-    zeros: lignes.map((_, i) => ({ x1: x + marge, x2: x + l, y: y + i * rang + rang * 0.04 + plafond * rang * 0.92 / (plafond - plancher) })),
+    zeros: series.map((_, i) => ({ x1: x + marge, x2: x + l, y: y + i * rang + rang * 0.04 + plafond * rang * 0.92 / (plafond - plancher || 1) })),
   }
 })
 
 /* Le même titre reste à l'écran : il part de sa place précédente. */
-const titre = useTemplateRef('titre')
+const titre = useTemplateRef<HTMLElement>('titre')
 const formes = useTemplateRef('formes')
 const pastille = ref({ x: 0, l: 0 })
 const marquer = () => {
@@ -149,13 +148,13 @@ watch(tableau, async () => {
 const infos = computed(() => {
   if (actif.value === null || !ouvert.value) return null
   const c = cases[actif.value]!, [x, y, large] = geometrie.value.slice(actif.value * 5) as [number, number, number], l = racine.value?.clientWidth ?? 0
-  return { x: Math.min(l - 100, Math.max(100, x + large / 2)), y, titre: `${c.nom}, ${periode(cube.periods[c.m]!, cube.period)}`, valeur: nombre(c.v, mesure.unit) }
+  return { x: Math.min(l - 100, Math.max(100, x + large / 2)), y, titre: `${c.nom}, ${periode(cube.periods[c.m]!, cube.period)}`, valeur: ecrire(c.v) }
 })
 const phrase = computed(() => ({
-  chaleur: `${totalCible.nom} : marge négative ${negatifs} mois sur ${N}. Une couleur plus forte indique un montant plus grand.`,
-  mois: 'La même échelle pour tous les produits. Les barres sous la ligne sont des pertes.',
-  annee: `Les douze mois mis bout à bout : ${totalCible.nom} termine l'année à ${nombre(totalCible.total, mesure.unit)}.`,
-})[forme.value])
+  chaleur: `${negatifs ? `${visee.nom} : négatif ${negatifs} fois sur ${N}. ` : ''}Une couleur plus forte indique une valeur plus grande.`,
+  periodes: `La même échelle pour toutes les lignes.${plancher < 0 ? ' Les barres sous la ligne sont négatives.' : ''}`,
+  total: `Toutes les périodes mises bout à bout : ${visee.nom} termine à ${ecrire(visee.total)}.`,
+})[forme.value] + (cachees ? ` ${cachees} valeurs moins fréquentes ne sont pas dessinées.` : ''))
 
 let taille: ResizeObserver | undefined
 onMounted(() => {
@@ -173,10 +172,10 @@ onBeforeUnmount(() => taille?.disconnect())
   <article ref="racine" class="carte" :class="{ ouvert }" @keydown.esc="ouvert && basculer(false)">
     <div ref="contenu" class="contenu">
       <div class="texte">
-        <h3 ref="titre">Le savon parfumé est vendu à perte</h3>
+        <component :is="balise" ref="titre" class="titre">{{ decision.title }}</component>
         <template v-if="!ouvert">
-          <p>Sa marge a été négative {{ negatifs }} mois sur {{ N }}. Sur l'année, la perte atteint {{ nombre(-totalCible.total, mesure.unit) }}.</p>
-          <p class="action">Augmentez son prix, réduisez son coût d'achat ou cessez de le vendre.</p>
+          <p>{{ decision.explanation ?? decision.evidence }}</p>
+          <p class="action">{{ decision.action }}</p>
           <NiveauConfiance :niveau="decision.confidence" />
           <button ref="ouvrir" class="btn" type="button" @click="basculer(true)">Voir la preuve</button>
         </template>
@@ -189,36 +188,40 @@ onBeforeUnmount(() => taille?.disconnect())
             <component :is="f.icone" :size="20" :stroke-width="1.75" aria-hidden="true" /><span>{{ f.nom }}</span>
           </button>
         </div>
-        <p aria-live="polite">{{ phrase }}</p>
+        <p aria-live="polite"><strong>{{ nomMesure }}.</strong> {{ phrase }}</p>
       </div>
       <div ref="zone" class="zone" :class="{ masque: tableau }" />
-      <button v-if="ouvert" class="lien voir" type="button" :aria-expanded="tableau" @click="tableau = !tableau"><Table2 :size="20" :stroke-width="1.75" aria-hidden="true" />{{ tableau ? 'Masquer le tableau' : 'Voir en tableau' }}</button>
-      <div v-if="tableau" class="defile" tabindex="0" role="region" aria-label="Marge par produit et par mois">
+      <div v-if="ouvert" class="voir">
+        <button class="lien" type="button" :aria-expanded="tableau" @click="tableau = !tableau"><Table2 :size="20" :stroke-width="1.75" aria-hidden="true" />{{ tableau ? 'Masquer le tableau' : 'Voir en tableau' }}</button>
+        <button class="lien" type="button" @click="emit('prouver')"><SlidersHorizontal :size="20" :stroke-width="1.75" aria-hidden="true" />{{ explorer }}</button>
+      </div>
+      <p v-if="ouvert" class="muet petit">{{ decision.evidence }}</p>
+      <div v-if="tableau" class="defile" tabindex="0" role="region" :aria-label="`${nomMesure} par ${dimension.label} et par ${UNITE}`">
         <table>
-          <thead><tr><th scope="col">{{ dimension.label }}</th><th v-for="m in mois" :key="m" scope="col">{{ m }}</th><th scope="col">Année</th></tr></thead>
-          <tbody><tr v-for="l in lignes" :key="l.i"><th scope="row">{{ l.nom }}</th><td v-for="(v, m) in l.mois" :key="m" class="num">{{ nombre(v) }}</td><td class="num"><strong>{{ nombre(l.total) }}</strong></td></tr></tbody>
+          <thead><tr><th scope="col">{{ dimension.label }}</th><th v-for="m in mois" :key="m" scope="col">{{ m }}</th><th scope="col">{{ mesure.role === 'sum' ? 'Total' : 'Ensemble' }}</th></tr></thead>
+          <tbody><tr v-for="l in series" :key="l.i"><th scope="row">{{ l.nom }}</th><td v-for="(v, m) in l.valeurs" :key="m" class="num">{{ ecrire(v, false) }}</td><td class="num"><strong>{{ ecrire(l.total, false) }}</strong></td></tr></tbody>
         </table>
       </div>
     </div>
 
-    <svg v-if="cadre.l" class="dessin" :role="ouvert ? undefined : 'img'" :aria-hidden="ouvert" :aria-label="ouvert ? undefined : `Marge mensuelle de ${totalCible.nom} : négative ${negatifs} mois sur ${N}`" @pointerleave="actif = null">
+    <svg v-if="cadre.l" class="dessin" :role="ouvert ? undefined : 'img'" :aria-hidden="ouvert" :aria-label="ouvert ? undefined : `${nomMesure}, ${visee.nom}, par ${UNITE}${negatifs ? ` : négatif ${negatifs} fois sur ${N}` : ''}`" @pointerleave="actif = null">
       <g class="reperes" :class="{ vu: !ouvert }">
         <text v-for="m in reperes.fermes" :key="m.m" :x="m.x" :y="m.y" text-anchor="middle">{{ m.m }}</text>
       </g>
       <g class="reperes" :class="{ vu: ouvert }">
-        <text v-for="n in reperes.noms" :key="n.i" :x="n.x" :y="n.y" dy=".35em" text-anchor="end" :class="{ vise: n.i === cible }">{{ n.nom }}</text>
+        <text v-for="n in reperes.noms" :key="n.i" :x="n.x" :y="n.y" dy=".35em" text-anchor="end" :class="{ vise: n.vise }">{{ abreger(n.nom) }}</text>
       </g>
-      <g class="reperes" :class="{ vu: ouvert && forme !== 'annee' }">
+      <g class="reperes" :class="{ vu: ouvert && forme !== 'total' }">
         <text v-for="(m, i) in reperes.mois" v-show="reperes.pas > 44 || i % 3 === 0" :key="m.m" :x="m.x" :y="m.y" text-anchor="middle">{{ m.m }}</text>
       </g>
-      <g class="reperes zero" :class="{ vu: ouvert && forme === 'mois' }">
+      <g class="reperes zero" :class="{ vu: ouvert && forme === 'periodes' }">
         <line v-for="z in reperes.zeros" :key="z.y" :x1="z.x1" :x2="z.x2" :y1="z.y" :y2="z.y" />
       </g>
       <rect
         v-for="(c, k) in cases" ref="barres" :key="k" class="case" :class="{ survol: actif === k }"
         :style="{ fill: couleur(c) }" @pointerenter="actif = k" @pointerdown="actif = k"
       />
-      <g class="reperes totaux" :class="{ vu: ouvert && forme === 'annee' && cadre.l >= 560 }">
+      <g class="reperes totaux" :class="{ vu: ouvert && forme === 'total' && cadre.l >= 560 }">
         <text v-for="t in reperes.totaux" :key="t.y" :x="t.x" :y="t.y" dy=".35em" text-anchor="end">{{ t.texte }}</text>
       </g>
     </svg>
@@ -233,7 +236,7 @@ onBeforeUnmount(() => taille?.disconnect())
 .ouvert .contenu { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .texte { display: grid; align-content: center; justify-items: start; gap: 16px; }
 .ouvert .texte { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-h3 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; text-wrap: balance; }
+.titre { font-size: clamp(25px, 3vw, 36px); line-height: 1.12; text-wrap: balance; }
 .texte > p { max-width: 46ch; font-size: 18px; }
 .action { font-weight: 600; }
 .carte:not(.ouvert) :focus-visible { outline-color: var(--sur-citron); }
@@ -242,7 +245,7 @@ h3 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; text-wrap: balance; 
 .zone { min-height: 250px; }
 .ouvert .zone { height: clamp(360px, 44vw, 460px); }
 .lien { gap: 8px; margin: 0; }
-.voir { position: relative; z-index: 1; justify-self: start; margin-left: -8px; }
+.voir { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 20px; margin-left: -8px; }
 .outils { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .outils p { flex: 1 1 320px; color: var(--gris); }
 .formes { position: relative; display: flex; padding: 4px; border-radius: 12px; background: var(--brume); }

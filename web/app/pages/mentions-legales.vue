@@ -9,7 +9,8 @@ useSeoMeta({ title: 'Mentions légales', description: 'Éditeur, hébergeurs et 
     <h2>Hébergement</h2>
     <ul>
       <li>Site : Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. <a href="https://vercel.com">vercel.com</a></li>
-      <li>Serveur de l'essai en direct : Railway Corporation, 548 Market St Suite 68956, San Francisco, CA 94104, États-Unis. <a href="https://railway.com">railway.com</a></li>
+      <li>Serveur d'analyse et fichiers : Railway Corporation, 548 Market St Suite 68956, San Francisco, CA 94104, États-Unis. <a href="https://railway.com">railway.com</a></li>
+      <li>Base de données : Neon, service de Databricks Inc., États-Unis. <a href="https://neon.com">neon.com</a></li>
     </ul>
     <h2>Droits d'utilisation</h2>
     <p>Le code est public, sous <a href="https://github.com/Romeo-Kouame/tamis/blob/main/LICENSE">licence MIT</a>. Les polices Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono et Mona Sans (version réduite et renommée « Tamis Titres ») sont sous licence SIL Open Font License 1.1.</p>

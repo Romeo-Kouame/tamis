@@ -43,12 +43,13 @@ Ami ou projet : reçoit une clé -> Documentation -> appels API
 
 ### 3.1 Accueil
 
-Présente Tamis en une phrase, les 8 étapes et le principe « le code calcule, l'IA explique ».
+Présente Tamis en une phrase, puis en quatre temps par une scène 3D qui suit la lecture : le vrac, la maille, les tours, la grille des pertes. Suivent la décision qui contient sa preuve, le principe « le code calcule, l'IA explique » et un exemple d'appel API.
 
 | Action | Résultat |
 |---|---|
 | « Voir la démo » (bouton principal) | Ouvre `/demo` |
 | « Documentation de l'API » | Ouvre `/documentation` |
+| « Voir la preuve » | La carte de décision devient un graphique : carte de chaleur, barres par période ou total |
 | « Connexion » | Ouvre `/connexion`, ou `/analyses` si la session est active |
 
 ### 3.2 Démo
@@ -91,7 +92,7 @@ Le propriétaire ne voit que ses propres analyses, pas celles lancées avec les 
 | « Nouvelle analyse » | Ouvre `/analyses/nouvelle` |
 | Clic sur une ligne | Ouvre l'analyse à l'étape où elle se trouve |
 | « Supprimer » | Demande confirmation, puis efface l'analyse et ses fichiers |
-| Analyse expirée | Reste visible avec la mention « Fichiers supprimés » ; elle ne s'ouvre plus |
+| Analyse expirée | Reste visible avec la mention « Expirée » ; elle ne s'ouvre plus |
 
 ### 4.2 Nouvelle analyse
 
@@ -187,7 +188,7 @@ Quatre onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse
 | Mode automatique | Bandeau indiquant le nombre de corrections non appliquées, avec un lien vers l'onglet Qualité |
 | Télécharger | Lance le téléchargement ; en cas d'échec, propose de réessayer |
 
-La date de suppression des fichiers est toujours visible.
+La date jusqu'à laquelle les résultats sont accessibles est toujours visible.
 
 #### E. Échec
 

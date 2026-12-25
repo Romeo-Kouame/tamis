@@ -1,0 +1,234 @@
+<script setup lang="ts">
+/* Une seule adresse par analyse : son contenu suit l'état donné par le serveur. */
+definePageMeta({ layout: 'prive', validate: r => /^[0-9a-f-]{36}$/.test(String(r.params.id)) })
+const { appeler, patienter } = useApi()
+const { public: { analyseUrl } } = useRuntimeConfig()
+const id = String(useRoute().params.id)
+
+const tache = ref<Tache>(), souci = ref(''), occupe = ref(false), dort = ref(false)
+const feuilles = ref<string[]>(), feuille = ref('')
+const apercu = shallowRef<Apercu>(), propositions = shallowRef<Propositions>()
+const resultat = shallowRef<Resultat>(), cube = shallowRef<Cube>()
+useSeoMeta({ title: () => tache.value ? tache.value.objective || tache.value.file.name : 'Analyse', robots: 'noindex' })
+
+let minuteur: ReturnType<typeof setTimeout> | undefined
+let parti = false
+const haut = useTemplateRef('haut')
+const moment = (t: Tache) => `${t.status === 'queued' ? 'running' : t.status} ${t.waiting_for}`
+
+/** Charge ce que l'état demande, puis seulement après change l'écran : jamais de page à moitié vide. */
+async function montrer(t: Tache) {
+  const change = !tache.value || moment(t) !== moment(tache.value)
+  if (change) {
+    if (t.waiting_for === 'sheet') {
+      feuilles.value = (await appeler<{ sheets: string[] }>(`jobs/${id}/preview`)).sheets
+      feuille.value = ''
+    }
+    else if (t.waiting_for === 'types') apercu.value = await appeler<Apercu>(`jobs/${id}/preview`)
+    else if (t.waiting_for === 'corrections') {
+      const [a, p] = await Promise.all([appeler<Apercu>(`jobs/${id}/preview`), appeler(`jobs/${id}/corrections`)])
+      apercu.value = a
+      propositions.value = propre<Propositions>(p)
+    }
+    else if (t.status === 'completed') {
+      const [r, c] = await Promise.all([appeler(`jobs/${id}/result`), appeler<Cube>(`jobs/${id}/dashboard`)])
+      resultat.value = propre<Resultat>(r)
+      cube.value = c
+    }
+  }
+  const suite = change && !!tache.value
+  tache.value = t
+  if (!suite) return
+  await nextTick()
+  haut.value?.focus({ preventScroll: true })
+  if (haut.value && haut.value.getBoundingClientRect().top < 0) haut.value.scrollIntoView({ block: 'start' })
+}
+async function suivre() {
+  clearTimeout(minuteur)
+  try {
+    await montrer(await patienter(() => appeler<Tache>(`jobs/${id}`), oui => dort.value = oui))
+    souci.value = ''
+  }
+  catch (e) {
+    souci.value = texteErreur(e)
+    return
+  }
+  if (!parti && (tache.value!.status === 'queued' || tache.value!.status === 'running')) minuteur = setTimeout(suivre, 2000)
+}
+onMounted(suivre)
+onBeforeUnmount(() => {
+  parti = true
+  clearTimeout(minuteur)
+})
+
+/* --- Réponses --- */
+const refus = ref('')
+async function repondre(reponse: object) {
+  if (occupe.value) return
+  occupe.value = true
+  refus.value = ''
+  try {
+    await montrer(await appeler<Tache>(`jobs/${id}/decisions`, { method: 'POST', body: reponse }))
+    minuteur = setTimeout(suivre, 1000)
+  }
+  catch (e) {
+    // Réponse déjà reçue, par exemple depuis un autre onglet : l'état du serveur fait foi.
+    if (e instanceof ErreurApi && e.status === 409) await suivre()
+    else refus.value = texteErreur(e)
+  }
+  finally {
+    occupe.value = false
+  }
+}
+const liste = useTemplateRef('liste'), colonnes = useTemplateRef('colonnes')
+const enSuspens = () => tache.value?.status === 'awaiting_review' && !!(liste.value?.commence || colonnes.value?.commence)
+const retenir = (e: BeforeUnloadEvent) => {
+  if (enSuspens()) e.preventDefault()
+}
+onMounted(() => addEventListener('beforeunload', retenir))
+onBeforeUnmount(() => removeEventListener('beforeunload', retenir))
+onBeforeRouteLeave(to => to.path === '/connexion' || !enSuspens() || confirm('Vos réponses n\'ont pas été envoyées. Quitter la page les efface.'))
+
+/* --- Fichiers et suppression --- */
+const FICHIERS = [
+  { id: 'pdf', titre: 'Rapport', quoi: 'Décisions, graphiques, qualité et corrections, prêts à partager.', format: 'PDF', nom: 'rapport.pdf' },
+  { id: 'csv', titre: 'Données propres', quoi: 'Le fichier nettoyé, à ouvrir dans Excel.', format: 'CSV', nom: 'donnees-propres.csv' },
+  { id: 'parquet', titre: 'Données propres, pour un programme', quoi: 'Les mêmes lignes avec leurs types, pour Python, R ou DuckDB.', format: 'Parquet', nom: 'donnees-propres.parquet' },
+  { id: 'journal', titre: 'Journal des corrections', quoi: 'Chaque correction proposée, appliquée ou refusée, avec sa raison.', format: 'JSON', nom: 'journal.json' },
+]
+const enCours = ref(''), echec = ref('')
+async function telecharger(f: { id: string, nom?: string }) {
+  if (enCours.value) return
+  enCours.value = f.id
+  echec.value = ''
+  try {
+    const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: { job_id: id, type: f.id } }), () => {})
+    const r = await fetch(`${analyseUrl}/v1/jobs/${id}/files/${f.id}?token=${encodeURIComponent(token)}`)
+    if (!r.ok) throw new Error(String(r.status))
+    const adresse = URL.createObjectURL(await r.blob())
+    const lien = Object.assign(document.createElement('a'), { href: adresse, download: `tamis-${tache.value!.file.name.replace(/\.[^.]+$/, '')}-${f.nom}` })
+    lien.click()
+    setTimeout(() => URL.revokeObjectURL(adresse), 10_000)
+  }
+  catch (e) {
+    echec.value = e instanceof ErreurApi ? texteErreur(e) : 'Le téléchargement a échoué. Réessayez.'
+  }
+  finally {
+    enCours.value = ''
+  }
+}
+const confirmation = useTemplateRef('confirmation')
+const avance = computed(() => tache.value?.status === 'queued' || tache.value?.status === 'running')
+async function supprimer() {
+  parti = true
+  clearTimeout(minuteur)
+  try {
+    await appeler(`jobs/${id}`, { method: 'DELETE' })
+  }
+  catch (e) {
+    parti = false
+    if (avance.value) minuteur = setTimeout(suivre, 2000)
+    throw e
+  }
+  tache.value = { ...tache.value!, status: 'expired', waiting_for: null }
+  await navigateTo('/analyses')
+}
+const titre = computed(() => {
+  const t = tache.value
+  if (!t) return ''
+  if (t.status === 'failed') return 'L\'analyse n\'a pas abouti'
+  if (t.status === 'expired') return 'Cette analyse a expiré'
+  if (t.waiting_for === 'sheet') return 'Quelle feuille analyser ?'
+  if (t.waiting_for === 'types') return 'Vérifiez la lecture des colonnes'
+  if (t.waiting_for === 'corrections') return 'Que faut-il corriger ?'
+  if (t.status === 'completed') return resultat.value?.objective || 'Ce que disent vos données'
+  return t.objective || 'Analyse en cours'
+})
+</script>
+
+<template>
+  <div class="w page">
+    <div v-if="souci" class="panne" role="alert">
+      <h1>{{ tache ? 'Le suivi est interrompu' : 'Analyse impossible à ouvrir' }}</h1>
+      <p>{{ souci }}</p>
+      <div class="rang"><button class="btn principal" type="button" @click="suivre">Réessayer</button><NuxtLink class="btn" to="/analyses">Revenir aux analyses</NuxtLink></div>
+    </div>
+    <div v-else-if="!tache" class="chargement" role="status">
+      <p>{{ dort ? 'Démarrage du serveur…' : 'Ouverture de l\'analyse…' }}</p>
+      <div class="squelette" style="height: 54px; width: min(560px, 90%)" /><div class="squelette" style="height: 320px" />
+    </div>
+    <template v-else>
+      <nav aria-label="Fil d'Ariane"><NuxtLink to="/analyses">Analyses</NuxtLink><span aria-hidden="true">/</span><span class="muet">{{ tache.file.name }}</span></nav>
+      <div ref="haut" class="haut" tabindex="-1">
+        <h1>{{ titre }}</h1>
+        <p class="muet">
+          {{ tache.objective && tache.status !== 'completed' && titre !== tache.objective ? `${lier(`« ${tache.objective} »`)} ` : '' }}{{ poids(tache.file.bytes) }}{{ resultat ? `, ${nombre(resultat.rows)} lignes après nettoyage` : tache.rows ? `, ${nombre(tache.rows)} lignes` : '' }}.
+          <template v-if="tache.expires_at && tache.status !== 'expired'">Résultats accessibles jusqu'au {{ dateLongue(tache.expires_at) }}.</template>
+        </p>
+      </div>
+      <p v-if="refus" class="avis erreur" role="alert">{{ refus }}</p>
+
+      <SuiviAnalyse v-if="avance" :tache="tache" @annuler="confirmation?.ouvrir()" />
+
+      <form v-else-if="tache.waiting_for === 'sheet'" class="feuilles" @submit.prevent="repondre({ kind: 'sheet', sheet: feuille })">
+        <fieldset>
+          <legend>Ce classeur en contient {{ feuilles?.length }}. Tamis en analyse une à la fois.</legend>
+          <label v-for="f in feuilles" :key="f" :class="{ pris: feuille === f }"><input v-model="feuille" type="radio" name="feuille" :value="f">{{ f }}</label>
+        </fieldset>
+        <button class="btn principal" type="submit" :disabled="!feuille || occupe">{{ occupe ? 'Envoi…' : 'Continuer' }}</button>
+      </form>
+
+      <div v-else-if="tache.waiting_for === 'types' && apercu" class="pile">
+        <VerifierColonnes ref="colonnes" :apercu="apercu" :occupe="occupe" @continuer="r => repondre({ kind: 'types', ...r })" />
+        <section><h2>Les premières lignes</h2><ApercuFichier :apercu="apercu" /></section>
+      </div>
+
+      <div v-else-if="tache.waiting_for === 'corrections' && propositions" class="pile">
+        <ScoreQualite :qualite="propositions.quality" />
+        <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" @appliquer="r => repondre({ kind: 'corrections', corrections: r })" />
+      </div>
+
+      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="FICHIERS" :en-cours="enCours" :souci="echec" @telecharger="telecharger" />
+
+      <div v-else-if="tache.status === 'failed'" class="panne">
+        <p>{{ tache.error?.message }}</p>
+        <p class="muet">Étape concernée : {{ ETAPES_TACHE[tache.step].toLowerCase() }}. Code à transmettre : <code>{{ tache.error?.code }}</code>.</p>
+        <NuxtLink class="btn principal" to="/analyses/nouvelle">Nouvelle analyse</NuxtLink>
+      </div>
+      <div v-else class="panne">
+        <p>Ses fichiers ne sont plus accessibles. Renvoyez le fichier pour refaire l'analyse.</p>
+        <NuxtLink class="btn principal" to="/analyses/nouvelle">Nouvelle analyse</NuxtLink>
+      </div>
+
+      <p v-if="!avance" class="pied"><button class="lien" type="button" @click="confirmation?.ouvrir()">Supprimer cette analyse</button></p>
+      <ConfirmerAction
+        ref="confirmation" :titre="avance ? 'Annuler cette analyse ?' : 'Supprimer cette analyse ?'" :texte="`« ${tache.objective || tache.file.name} » et tous ses fichiers seront effacés. Cette action est définitive.`"
+        :action="avance ? 'Arrêter et supprimer' : 'Supprimer'" :faire="supprimer"
+      />
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.page { display: grid; gap: 28px; padding-block: 20px 72px; }
+nav { display: flex; align-items: center; gap: 10px; margin-bottom: -16px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+nav .muet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.haut { display: grid; gap: 12px; outline: none; }
+.haut h1 { max-width: 22ch; overflow-wrap: anywhere; }
+.pile { display: grid; gap: 56px; }
+.pile section { display: grid; gap: 20px; }
+.pile section h2 { font-size: clamp(24px, 3vw, 32px); }
+.chargement, .panne { display: grid; justify-items: start; gap: 20px; padding-block: 24px; }
+.chargement .squelette { width: 100%; }
+.panne p { max-width: 62ch; font-size: 18px; }
+code { font-family: var(--mono); }
+.feuilles { display: grid; justify-items: start; gap: 28px; }
+fieldset { display: grid; gap: 10px; width: min(560px, 100%); margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 14px; padding: 0; }
+fieldset label { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 18px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--champ); font-size: 18px; cursor: pointer; transition: box-shadow .2s, background .2s; overflow-wrap: anywhere; }
+.pris { background: var(--brume); box-shadow: inset 0 0 0 2px var(--action); }
+fieldset input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
+.pied { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--trait); }
+.pied .lien { margin: 0 -8px; color: var(--gris); }
+</style>

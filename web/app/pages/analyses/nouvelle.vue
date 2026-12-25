@@ -1,0 +1,152 @@
+<script setup lang="ts">
+import { FileSpreadsheet, FileUp } from '@lucide/vue'
+import type { EtatEnvoi } from '~/components/BoutonProgression.vue'
+
+definePageMeta({ layout: 'prive' })
+useSeoMeta({ title: 'Nouvelle analyse', robots: 'noindex' })
+const { appeler, patienter } = useApi()
+const { public: { analyseUrl } } = useRuntimeConfig()
+
+const fichier = shallowRef<File>(), refus = ref(''), survol = ref(false)
+const objectif = ref(''), mode = ref<'review' | 'auto'>('review'), ia = ref(true)
+const etat = ref<EtatEnvoi>('repos'), envoye = ref(0), message = ref('')
+const actif = computed(() => etat.value === 'envoi')
+/* Même clé pour chaque nouvel essai de la même demande : une coupure ne crée pas deux analyses. */
+const cle = ref('')
+watch([fichier, objectif, mode, ia], () => {
+  cle.value = ''
+  if (etat.value === 'echec') etat.value = 'repos'
+})
+const saisie = useTemplateRef('saisie')
+function choisir(f: File | undefined | null) {
+  survol.value = false
+  if (!f || actif.value) return
+  refus.value = refusFichier(f)
+  fichier.value = refus.value ? undefined : f
+}
+let xhr: XMLHttpRequest | undefined
+/* XMLHttpRequest plutôt que fetch : lui seul donne la progression réelle d'un envoi. */
+const envoyer = (jeton: string) => new Promise<Tache>((ok, non) => {
+  xhr = new XMLHttpRequest()
+  xhr.upload.onprogress = (e) => {
+    envoye.value = e.loaded / e.total
+  }
+  xhr.onload = () => {
+    let corps: (Tache & { error?: { code: string, message: string, request_id?: string, fields?: { message: string }[] } }) | undefined
+    try {
+      corps = JSON.parse(xhr!.responseText)
+    }
+    catch { /* réponse d'un serveur en cours de réveil */ }
+    if (xhr!.status < 300 && corps) return ok(corps)
+    const e = corps?.error as { code: string, message: string, request_id?: string, fields?: { message: string }[] } | undefined
+    non(new ErreurApi(e?.code ?? 'internal', e?.fields?.[0]?.message ?? e?.message ?? 'L\'envoi a échoué. Réessayez.', xhr!.status, e?.request_id))
+  }
+  xhr.onerror = xhr.ontimeout = () => non(new ErreurApi('offline', 'L\'envoi a échoué. Vérifiez votre connexion, puis réessayez : aucune analyse ne sera créée en double.', 0))
+  const formulaire = new FormData()
+  formulaire.append('objective', objectif.value.trim())
+  formulaire.append('mode', mode.value)
+  formulaire.append('ai', String(ia.value))
+  formulaire.append('file', fichier.value!)
+  xhr.open('POST', `${analyseUrl}/v1/jobs`)
+  xhr.timeout = 270_000
+  xhr.setRequestHeader('Authorization', `Bearer ${jeton}`)
+  xhr.setRequestHeader('Idempotency-Key', cle.value)
+  xhr.send(formulaire)
+})
+async function lancer() {
+  if (actif.value) return
+  if (!fichier.value) {
+    refus.value ||= 'Choisissez d\'abord un fichier.'
+    saisie.value?.focus()
+    return
+  }
+  etat.value = 'envoi'
+  envoye.value = 0
+  message.value = 'Préparation de l\'envoi'
+  cle.value ||= crypto.randomUUID()
+  try {
+    const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: {} }), oui => message.value = oui ? 'Démarrage du serveur' : 'Préparation de l\'envoi')
+    message.value = 'Envoi du fichier'
+    const tache = await envoyer(token)
+    await navigateTo(`/analyses/${tache.id}`, { replace: true })
+  }
+  catch (e) {
+    if (e instanceof ErreurApi && e.status === 401 && !e.numero) return
+    // Le fichier lui-même est refusé : réessayer ne servirait à rien, il faut en choisir un autre.
+    if (e instanceof ErreurApi && [413, 415, 422].includes(e.status)) {
+      fichier.value = undefined
+      refus.value = e.message
+      etat.value = 'repos'
+      return
+    }
+    message.value = texteErreur(e)
+    etat.value = 'echec'
+  }
+}
+onBeforeUnmount(() => {
+  if (!xhr) return
+  xhr.onerror = null
+  if (xhr.readyState < 4) xhr.abort()
+})
+onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.path === '/connexion' || confirm('L\'envoi est en cours. Quitter la page l\'arrête.'))
+</script>
+
+<template>
+  <div class="w page">
+    <h1>Que <span class="lie">voulez-vous</span> savoir ?</h1>
+    <form @submit.prevent="lancer">
+      <fieldset class="saisie" :disabled="actif">
+        <legend class="cache">Votre analyse</legend>
+        <label class="champ question">Votre question<textarea v-model="objectif" rows="2" maxlength="500" placeholder="Quels produits dois-je arrêter ?" aria-describedby="aide-question" /><span id="aide-question" class="aide">Facultatif. Tamis place en premier les réponses liées à votre question.</span></label>
+
+        <div>
+          <label class="depot" :class="{ survol, rempli: fichier, faux: refus }" @dragover.prevent="survol = !actif" @dragleave="survol = false" @drop.prevent="choisir($event.dataTransfer?.files[0])">
+            <component :is="fichier ? FileSpreadsheet : FileUp" :size="40" :stroke-width="1.5" aria-hidden="true" />
+            <span v-if="fichier"><strong>{{ fichier.name }}</strong>{{ poids(fichier.size) }}. Cliquez pour en choisir un autre.</span>
+            <span v-else><strong>Déposez votre fichier ici</strong>ou cliquez pour le choisir. CSV ou Excel (.xlsx), 10 Mo au maximum.</span>
+            <input ref="saisie" class="cache" type="file" accept=".csv,.xlsx" :aria-invalid="!!refus" aria-describedby="refus" @change="choisir(($event.target as HTMLInputElement).files?.[0])">
+          </label>
+          <p id="refus" class="erreur" role="alert">{{ refus }}</p>
+        </div>
+
+        <fieldset class="choix">
+          <legend>Corrections</legend>
+          <label :class="{ pris: mode === 'review' }"><input v-model="mode" type="radio" value="review"><span><strong>Je valide les corrections</strong>Tamis s'arrête et vous montre chaque changement risqué.</span></label>
+          <label :class="{ pris: mode === 'auto' }"><input v-model="mode" type="radio" value="auto"><span><strong>Automatique</strong>Seules les corrections sans risque sont appliquées, sans pause.</span></label>
+        </fieldset>
+
+        <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à un service externe, si une IA est active. Vos lignes de données ne le sont pas.</span></label>
+      </fieldset>
+      <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
+    </form>
+  </div>
+</template>
+
+<style scoped>
+.page { display: grid; gap: 36px; max-width: 820px; padding-block: clamp(32px, 5vw, 64px) 96px; }
+.lie { white-space: nowrap; }
+form { display: grid; gap: 32px; }
+fieldset { margin: 0; padding: 0; border: 0; }
+.saisie { display: grid; gap: 32px; transition: opacity .2s; }
+.saisie:disabled { opacity: .6; }
+.question { font-size: 17px; }
+.question textarea { resize: vertical; font-size: 21px; line-height: 1.4; padding: 16px 18px; }
+.depot { display: grid; justify-items: center; gap: 14px; padding: clamp(28px, 6vw, 56px) 20px; border: 2px dashed var(--champ); border-radius: 18px; background: var(--brume); text-align: center; cursor: pointer; transition: background .2s, border-color .2s, transform .3s var(--sortie); }
+.depot span, .choix span, .ia span { display: grid; gap: 2px; }
+.depot strong { font: 700 22px/1.25 var(--titres); overflow-wrap: anywhere; }
+.depot svg { color: var(--action); transition: transform .35s var(--sortie); }
+.depot:hover, .survol { border-color: var(--action); }
+.survol { background: color-mix(in oklab, var(--action) 14%, var(--brume)); }
+.survol svg { transform: translateY(8px); }
+.rempli { border-style: solid; border-color: var(--action); background: var(--surface); }
+.faux { border-color: var(--err); }
+.depot:focus-within { outline: 3px solid var(--action); outline-offset: 3px; }
+#refus:not(:empty) { margin-top: 10px; font-weight: 600; }
+legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
+.choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.choix label, .ia { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; cursor: pointer; }
+.choix label { padding: 18px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--champ); transition: box-shadow .2s, background .2s; }
+.choix .pris { background: var(--brume); box-shadow: inset 0 0 0 2px var(--action); }
+input:is([type="radio"], [type="checkbox"]) { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--action); }
+@media (max-width: 600px) { .choix { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+</style>

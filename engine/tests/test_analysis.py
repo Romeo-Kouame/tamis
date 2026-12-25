@@ -174,7 +174,7 @@ def test_known_signals_are_found(tmp_path: Path) -> None:
     segments = {(f.measure.label, f.segment) for f in analysis.findings if f.id in high}
     assert {("montant", "C"), ("statut", "Rapido")} <= segments
     late = next(d for d in conclusion.decisions if "Rapido" in d.title)
-    assert "« retard »" in late.title and "au-dessus" in late.title
+    assert "« retard »" in late.title and ", contre " in late.title
     assert late.action.startswith("Examinez")
 
 
@@ -218,6 +218,31 @@ def test_every_number_comes_from_a_figure(tmp_path: Path, seed: int) -> None:
 def test_objective_comes_first(tmp_path: Path) -> None:
     _, conclusion, _ = study(tmp_path, signals(), "Réduire les retards par transporteur")
     assert "Rapido" in conclusion.decisions[0].title
+
+
+def test_opposite_measures_never_condemn(tmp_path: Path) -> None:
+    """Moins vendu mais plus cher : ni « à examiner en priorité », ni « à imiter »."""
+    r = random.Random(4)
+    products = [r.choice(["Riz", "Huile", "Savon parfumé"]) for _ in range(900)]
+    scale = {"Riz": (4, 900, 90), "Huile": (10, 400, 80), "Savon parfumé": (10, 400, -90)}
+    table: Table = {
+        "produit": (ColumnType.CATEGORY, products),
+        **{
+            name: (ColumnType.NUMBER, [scale[p][i] + r.gauss(0, noise) for p in products])
+            for i, (name, noise) in enumerate(
+                {"quantité": 1.5, "montant": 200, "Marge": 40}.items()
+            )
+        },
+    }
+    _, conclusion, _ = study(tmp_path, table)
+    soap, rice = (
+        next(d for d in conclusion.decisions if d.filter.value == name)
+        for name in ("Savon parfumé", "Riz")
+    )
+    assert soap.title.startswith("Savon parfumé est en négatif : −") and "de marge" in soap.title
+    assert not soap.mixed and "en priorité" in soap.action
+    assert rice.mixed and rice.action.startswith("Ne décidez pas sur ce seul chiffre")
+    assert conclusion.decisions.index(soap) < conclusion.decisions.index(rice)
 
 
 def test_low_quality_lowers_confidence(tmp_path: Path) -> None:

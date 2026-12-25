@@ -136,20 +136,19 @@ Code minimal, destiné à répondre à des questions.
 Fusion décidée le 25 décembre 2026 : les écrans privés sont construits directement dans le nouveau style. Chaque phase attend l'accord du propriétaire.
 
 - [x] Phase 1 : audit du site
-- [x] Phase 2 : direction, système de design et prototype (page `/prototype`)
-- [ ] Phase 3 : accueil, démo, page API et écrans privés ci-dessous ; titres et conseils des décisions corrigés dans le moteur
+- [x] Phase 2 : direction, système de design et prototype (page retirée en phase 3, remplacée par l'accueil)
+- [x] Phase 3 : accueil, démo, page API et écrans privés ci-dessous ; titres et conseils des décisions corrigés dans le moteur
 - [ ] Phase 4 : transformations, filtres et nouveaux graphiques
 - [ ] Phase 5 : les deux scènes 3D finalisées
-- [ ] Phase 6 : vrais téléphones, clavier, vitesse, tests de parcours automatiques
+- [ ] Phase 6 : vrais téléphones, clavier, vitesse. Le parcours automatique dans un navigateur existe depuis la phase 3 : `scripts/parcours.py`
 
 Écrans privés, en phase 3 :
 
-
-- [ ] Connexion et relais Nuxt
-- [ ] Liste, nouvelle analyse, suivi en direct, vérification du fichier
-- [ ] Relier à l'API les écrans d'analyse construits pour la démo
-- [ ] Gestion des clés
-- [ ] États de chargement, vides et d'erreur ; réveil du serveur
+- [x] Connexion et relais Nuxt
+- [x] Liste, nouvelle analyse, suivi en direct, vérification du fichier
+- [x] Relier à l'API les écrans d'analyse construits pour la démo
+- [x] Gestion des clés
+- [x] États de chargement, vides et d'erreur ; réveil du serveur
 
 **Terminé quand** : le parcours type du PRD fonctionne en entier, y compris après une coupure réseau, un double clic et une session expirée.
 

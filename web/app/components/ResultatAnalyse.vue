@@ -1,0 +1,141 @@
+<script setup lang="ts">
+/* Le résultat d'une analyse, le même pour la démo et pour les vraies données. L'adresse garde l'onglet et les filtres. */
+import { Download } from '@lucide/vue'
+
+export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
+const { resultat: res, cube, fichiers, prete = true, enCours = '', souci = '' } = defineProps<{
+  resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean, enCours?: string, souci?: string
+}>()
+const emit = defineEmits<{ telecharger: [FichierProduit] }>()
+
+const ONGLETS = { decisions: 'Décisions', tableau: 'Tableau de bord', qualite: 'Qualité', exports: 'Exports' } as const
+type Onglet = keyof typeof ONGLETS
+const STATUTS = { applied: 'Appliquée', refused: 'Refusée', not_answered: 'Non appliquée' }
+
+const route = useRoute(), router = useRouter()
+const q = computed(() => prete ? route.query : {})
+const onglet = computed<Onglet>(() => typeof q.value.vue === 'string' && q.value.vue in ONGLETS ? q.value.vue as Onglet : 'decisions')
+const mesure = computed({
+  get: () => typeof q.value.m === 'string' ? q.value.m : cube.measures[0]?.id ?? 'rows',
+  set: m => void router.replace({ query: { ...route.query, m } }),
+})
+const selection = computed<Choix>({
+  get(): Choix {
+    const valeurs: Record<string, number[]> = {}
+    for (const d of cube.dimensions) {
+      const t = q.value[d.id]
+      if (typeof t === 'string') valeurs[d.id] = t.split('.').map(Number).filter(i => Number.isInteger(i) && i >= 0 && i <= d.empty)
+    }
+    const [de, a] = String(q.value.p ?? '').split('.').map(Number)
+    const juste = Number.isInteger(de) && Number.isInteger(a) && de! >= 0 && de! <= a! && a! < cube.periods.length
+    return { valeurs, periode: juste ? [de!, a!] : null }
+  },
+  set(s) {
+    void router.replace({ query: { ...route.query, ...requete(s) } })
+  },
+})
+const requete = (s: Choix) => ({
+  ...Object.fromEntries(cube.dimensions.map(d => [d.id, s.valeurs[d.id]?.join('.') || undefined])),
+  p: s.periode?.join('.'),
+})
+
+const contenu = useTemplateRef('contenu')
+const aller = (vue: Onglet) => router.push({ query: { ...route.query, vue } })
+async function prouver(d: Decision) {
+  const dim = cube.dimensions.find(x => x.id === d.filter.dimension)
+  const i = dim ? dim.values.findIndex(v => v.label === d.filter.value) : -1
+  const bornes = d.filter.period?.map(p => cube.periods.indexOf(p)) as [number, number] | undefined
+  const entiere = !bornes || bornes.includes(-1) || (bornes[0] === 0 && bornes[1] === cube.periods.length - 1)
+  await router.push({ query: { ...route.query, vue: 'tableau', m: d.filter.measure, ...requete({ valeurs: dim && i >= 0 ? { [dim.id]: [i] } : {}, periode: entiere ? null : bornes }) } })
+  await nextTick()
+  // Le changement d'onglet dure un court instant : la preuve n'existe qu'ensuite.
+  setTimeout(() => {
+    contenu.value?.focus({ preventScroll: true })
+    const nuage = d.finding.startsWith('correlation') && document.getElementById('nuage')
+    if (nuage) nuage.scrollIntoView({ block: 'center' })
+    else contenu.value?.scrollIntoView({ block: 'start' })
+  }, 160)
+}
+const refus = computed(() => res.corrections.journal.filter(j => j.status === 'refused').length)
+const attente = computed(() => res.corrections.journal.filter(j => j.status === 'not_answered').length)
+const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.localeCompare(b.status)))
+</script>
+
+<template>
+  <div>
+    <nav class="onglets" aria-label="Parties du résultat">
+      <button v-for="(nom, id) in ONGLETS" :key="id" type="button" :aria-current="onglet === id ? 'true' : undefined" @click="aller(id)">{{ nom }}</button>
+    </nav>
+    <p v-if="attente && onglet !== 'qualite'" class="avis attente bas">
+      {{ attente > 1 ? `${attente} corrections attendaient votre accord et n'ont pas été appliquées.` : 'Une correction attendait votre accord et n\'a pas été appliquée.' }}
+      <button class="lien" type="button" @click="aller('qualite')">Voir lesquelles</button>
+    </p>
+
+    <div ref="contenu" tabindex="-1" class="contenu">
+      <Transition name="vue" mode="out-in">
+        <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" @prouver="prouver" /></section>
+        <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:selection="selection" :cube="cube" :resultat="res" /></section>
+        <section v-else-if="onglet === 'qualite'" key="qualite" class="pile">
+          <ScoreQualite :qualite="res.quality.after" :avant="res.quality.before" />
+          <p v-if="refus" class="etroit">{{ refus > 1 ? `${refus} corrections ont été refusées` : 'Une correction a été refusée' }}. Une case laissée vide vaut mieux qu'une valeur inventée, qui fausserait les totaux.</p>
+          <div v-if="tri.length" class="defile" tabindex="0" role="region" aria-label="Journal des corrections">
+            <table>
+              <thead><tr><th scope="col">Correction</th><th scope="col">Décision</th><th scope="col">Changements</th></tr></thead>
+              <tbody>
+                <tr v-for="j in tri" :key="j.id"><td>{{ j.title }}</td><td><strong :class="j.status">{{ STATUTS[j.status] }}</strong></td><td class="num">{{ nombre(j.count) }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p v-else class="avis">Aucune correction n'était nécessaire.</p>
+        </section>
+        <section v-else key="exports" class="pile">
+          <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
+          <ul class="exports">
+            <li v-for="f in fichiers" :key="f.id">
+              <div><h2>{{ f.titre }}</h2><p class="muet">{{ f.quoi }}</p></div>
+              <p class="num muet">{{ f.format }}{{ f.octets ? `, ${poids(f.octets)}` : '' }}</p>
+              <a v-if="f.href" class="btn" :href="f.href" :download="f.nom"><Download :size="20" :stroke-width="1.75" aria-hidden="true" />Télécharger<span class="cache"> : {{ f.titre }}</span></a>
+              <button v-else class="btn" type="button" :disabled="!!enCours" @click="emit('telecharger', f)"><Download :size="20" :stroke-width="1.75" aria-hidden="true" />{{ enCours === f.id ? 'Téléchargement…' : 'Télécharger' }}<span class="cache"> : {{ f.titre }}</span></button>
+            </li>
+          </ul>
+        </section>
+      </Transition>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.onglets { display: flex; gap: 4px 32px; overflow-x: auto; border-bottom: 1px solid var(--trait); }
+.onglets button { flex: none; min-height: 52px; padding: 0 2px; border: 0; background: none; color: var(--gris); font-size: 17px; cursor: pointer; box-shadow: inset 0 0 0 var(--action); transition: box-shadow .25s var(--sortie), color .15s; }
+.onglets button:hover { color: var(--encre); }
+.onglets button:focus-visible { outline-offset: -3px; }
+.onglets [aria-current] { color: var(--encre); font-weight: 600; box-shadow: inset 0 -3px 0 var(--action); }
+.bas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 20px; }
+.bas .lien { margin: 0; color: inherit; }
+.contenu { outline: none; min-height: 60svh; padding-block: 32px clamp(56px, 8vw, 104px); scroll-margin-top: 12px; }
+.pile { display: grid; gap: 32px; }
+.etroit { max-width: 68ch; }
+.defile { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 16px 12px 0; text-align: left; border-bottom: 1px solid var(--trait); }
+th { color: var(--gris); font-weight: 400; }
+td:first-child { min-width: 200px; }
+th:last-child, td:last-child { padding-right: 0; text-align: right; }
+.applied { color: var(--ok); }
+.not_answered { color: var(--att); }
+.refused { color: var(--gris); }
+.exports { margin: 0; padding: 0; list-style: none; }
+.exports li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px 32px; align-items: center; padding-block: 24px; border-bottom: 1px solid var(--trait); }
+.exports h2 { font-size: 24px; margin-bottom: 6px; }
+.vue-enter-active { transition: opacity .28s, transform .28s var(--sortie); }
+.vue-leave-active { transition: opacity .1s; }
+.vue-enter-from { opacity: 0; transform: translateY(12px); }
+.vue-leave-to { opacity: 0; }
+@media (max-width: 600px) {
+  .onglets { gap: 4px 14px; justify-content: space-between; }
+  .onglets button { font-size: 15px; }
+  .exports li { grid-template-columns: minmax(0, 1fr); }
+  th, td { padding-right: 10px; }
+  td:first-child { min-width: 150px; }
+}
+</style>

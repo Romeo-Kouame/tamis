@@ -4,12 +4,13 @@ Aucun nombre n'est écrit en dur : chacun vient d'une Figure du constat.
 """
 
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
 from tamis_engine.analysis import NEAR_CERTAIN, Analysis, Finding, FindingKind, Measure, Role, Time
 from tamis_engine.columns import plain_name
-from tamis_engine.wording import BAD, GOOD, number, words
+from tamis_engine.wording import BAD, GOOD, RESULT, number, words
 
 MAX_DECISIONS = 8
 # Varier les sujets : dix corrélations à la suite n'aident pas à décider.
@@ -55,6 +56,7 @@ class Decision:
     reasons: tuple[str, ...]  # ce qui fixe le niveau de confiance
     filter: Filter
     explanation: str | None = None  # ajoutée après coup, jamais par le moteur
+    mixed: bool = False  # une autre mesure dit l'inverse : ne pas trancher sur celle-ci seule
 
 
 @dataclass(frozen=True)
@@ -71,15 +73,19 @@ class Conclusion:
 def decide(analysis: Analysis, quality: int, objective: str = "") -> Conclusion:
     wanted = words(objective)
 
-    def rank(pair: tuple[Finding, Decision]) -> tuple[int, int, float, str]:
+    def rank(pair: tuple[Finding, Decision]) -> tuple[int, int, int, int, float, str]:
         finding, decision = pair
         names = [finding.measure.label, finding.measure.value or "", finding.segment or ""]
         names += [part.label for part in (finding.other, finding.dimension) if part]
         related = len(wanted & words(" ".join(names)))
         level = list(Confidence).index(decision.confidence)
-        return level, -related, -abs(finding.effect), finding.id
+        result = not RESULT.search(plain_name(finding.measure.label))
+        return level, decision.mixed, -related, result, -abs(finding.effect), finding.id
 
-    pairs = [(f, _decision(f, quality, analysis.time)) for f in analysis.findings]
+    pairs = [
+        (f, _decision(f, quality, analysis.time, _opposite(f, analysis.findings)))
+        for f in analysis.findings
+    ]
     kinds, segments = Counter[FindingKind](), set[tuple[str, str | None]]()
     kept: list[Decision] = []
     for finding, decision in sorted(pairs, key=rank):
@@ -132,11 +138,32 @@ def confidence(finding: Finding, quality: int) -> tuple[Confidence, tuple[str, .
     return Confidence.MEDIUM, tuple(reasons)
 
 
-def _decision(finding: Finding, quality: int, time: Time | None) -> Decision:
+def _opposite(finding: Finding, findings: Sequence[Finding]) -> Finding | None:
+    """Le constat qui dit l'inverse du même groupe : moins d'unités, mais un plus gros montant."""
+    good = favorable(finding)
+    if finding.kind is not FindingKind.COMPARISON or good is None:
+        return None
+    others = [
+        f
+        for f in findings
+        if f.kind is FindingKind.COMPARISON
+        and (f.dimension, f.segment) == (finding.dimension, finding.segment)
+        and favorable(f) is (not good)
+    ]
+    return min(
+        others,
+        key=lambda f: (not RESULT.search(plain_name(f.measure.label)), -abs(f.effect), f.id),
+        default=None,
+    )
+
+
+def _decision(
+    finding: Finding, quality: int, time: Time | None, opposite: Finding | None
+) -> Decision:
     level, reasons = confidence(finding, quality)
     match finding.kind:
         case FindingKind.COMPARISON:
-            title, evidence, action = _comparison(finding)
+            title, evidence, action = _comparison(finding, opposite)
         case FindingKind.CORRELATION:
             title, evidence, action = _correlation(finding)
         case FindingKind.TREND:
@@ -157,6 +184,7 @@ def _decision(finding: Finding, quality: int, time: Time | None) -> Decision:
             finding.segment,
             finding.period,
         ),
+        mixed=opposite is not None,
     )
 
 
@@ -177,32 +205,54 @@ def favorable(finding: Finding) -> bool | None:
     return None if tone == 0 else tone > 0
 
 
+def _plain(label: str) -> str:
+    """Un nom de colonne dans une phrase : « Marge » devient marge, « CA » reste CA."""
+    return label if label[1:2].isupper() else label[:1].lower() + label[1:]
+
+
+def _of(name: str) -> str:
+    return f"d'{name}" if plain_name(name)[:1] in tuple("aeiou") else f"de {name}"
+
+
 def _subject(measure: Measure) -> str:
     if measure.role is not Role.RATE:
-        return f"« {measure.label} »"
-    return f"part de « {measure.value or 'Oui'} » ({measure.label})"
+        return _plain(measure.label)
+    return f"part de « {measure.value or 'Oui'} » ({_plain(measure.label)})"
 
 
-def _comparison(f: Finding) -> tuple[str, str, str]:
-    assert f.dimension is not None  # noqa: S101
-    where = f"{f.dimension.label} « {f.segment} »"
+def _segment(f: Finding) -> str:
+    """Un nom parle seul. Un code, un nombre ou « Oui » a besoin de sa colonne."""
+    assert f.dimension is not None and f.segment is not None  # noqa: S101
+    clear = len(f.segment) > 3 and f.segment[0].isalpha()
+    return f.segment if clear else f"{f.dimension.label} « {f.segment} »"
+
+
+def _comparison(f: Finding, opposite: Finding | None) -> tuple[str, str, str]:
+    where, about = _segment(f), _subject(f.measure)
     above = f["gap"].value > 0
-    side = "au-dessus" if above else "au-dessous"
-    size = next((x.text for x in f.figures if x.id == "percent"), f["gap"].text)
-    average = "" if f.measure.role is Role.RATE else ", en moyenne par ligne,"
-    title = f"{where} : {_subject(f.measure)}{average} {size} {side} du reste"
-    if f["mean"].value < 0 < f["rest"].value:  # changer de signe dit plus qu'un écart
-        title = (
-            f"{where} : {_subject(f.measure)} négative, {f['mean'].text} en moyenne par ligne,"
-            f" contre {f['rest'].text} pour le reste"
-        )
+    if f.measure.role is Role.RATE:
+        title = f"{where} : {f['mean'].text} de « {f.measure.value or 'Oui'} »"
+        if f.measure.value is None:
+            title += f" ({_plain(f.measure.label)})"
+        title += f", contre {f['rest'].text} ailleurs"
+    elif f["mean"].value < 0 < f["rest"].value:  # changer de signe dit plus qu'un écart
+        title = f"{where} est en négatif : {f['mean'].text} {_of(about)} par ligne, en moyenne"
+    else:
+        size = next((x.text for x in f.figures if x.id == "percent"), f["gap"].text.lstrip("−"))
+        title = f"{where} : {size} {_of(about)} en {'plus' if above else 'moins'} par ligne"
     evidence = (
         f"{f['mean'].text} sur {f['rows'].text} lignes, contre {f['rest'].text} sur"
         f" {f['rest_rows'].text} autres lignes. L'écart réel se situe très probablement entre"
         f" {f['low'].text} et {f['high'].text}."
     )
     good = favorable(f)
-    if good:
+    if opposite:
+        side = "moins bien" if good else "mieux"
+        action = (
+            f"Ne décidez pas sur ce seul chiffre : « {f.segment} » fait {side} que le reste"
+            f" pour « {opposite.measure.label} »."
+        )
+    elif good:
         action = f"Cherchez ce qui réussit pour « {f.segment} », puis testez-le ailleurs."
     elif good is False:
         action = f"Examinez « {f.segment} » en priorité : c'est là que l'écart est défavorable."
@@ -213,12 +263,8 @@ def _comparison(f: Finding) -> tuple[str, str, str]:
 
 def _correlation(f: Finding) -> tuple[str, str, str]:
     assert f.other is not None  # noqa: S101
-    a, b = f.measure.label, f.other.label
-    title = (
-        f"« {a} » et « {b} » augmentent ensemble"
-        if f.effect > 0
-        else f"Quand « {a} » augmente, « {b} » a tendance à baisser"
-    )
+    a, b = f.measure.label, _plain(f.other.label)
+    title = f"{a} et {b} " + ("augmentent ensemble" if f.effect > 0 else "vont en sens contraire")
     evidence = (
         f"Corrélation de {f['pearson'].text} (Pearson) et {f['spearman'].text} (Spearman) sur"
         f" {f['rows'].text} lignes. L'échelle va de −1 à 1 ; 0 veut dire aucun lien."
@@ -238,11 +284,11 @@ def _trend(f: Finding, time: Time | None) -> tuple[str, str, str]:
     how = "total" if f.measure.role is Role.SUM else "moyenne"
     if f.measure.role is Role.RATE:
         how = "part"
-    title = f"{_subject(f.measure)} : {'hausse' if up else 'baisse'}{size} sur la période"
-    title = title[0].upper() + title[1:]
     start, end = f["start"].label.removeprefix("Tendance en "), f["end"].label.removeprefix(
         "Tendance en "
     )  # fmt: skip
+    title = f"{_subject(f.measure)} en {'hausse' if up else 'baisse'}{size}, de {start} à {end}"
+    title = title[0].upper() + title[1:]
     evidence = (
         f"Par {names[time.unit]} ({how}), la tendance passe de {f['start'].text} ({start}) à"
         f" {f['end'].text} ({end}), sur {f['periods'].text} périodes."
