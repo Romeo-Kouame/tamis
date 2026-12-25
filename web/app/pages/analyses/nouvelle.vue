@@ -31,6 +31,10 @@ function choisir(f: File | undefined | null) {
   refus.value = refusFichier(f)
   fichier.value = refus.value ? undefined : f
 }
+onMounted(() => {
+  choisir(depose.fichier)
+  depose.fichier = undefined
+})
 let xhr: XMLHttpRequest | undefined
 /* XMLHttpRequest plutôt que fetch : lui seul donne la progression réelle d'un envoi. */
 const envoyer = (jeton: string) => new Promise<Tache>((ok, non) => {
@@ -159,6 +163,8 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .question { font-size: 17px; }
 .question textarea { resize: vertical; font-size: 21px; line-height: 1.4; padding: 16px 18px; }
 .depot { display: grid; justify-items: center; gap: 14px; padding: clamp(28px, 6vw, 56px) 20px; border: 2px dashed var(--champ); border-radius: 18px; background: var(--brume); text-align: center; cursor: pointer; transition: background .2s, border-color .2s, transform .3s var(--sortie); }
+/* Le bouton « Nouvelle analyse » s'ouvre et devient cette zone. */
+:root:not(.change-theme) .depot { view-transition-name: depot; }
 .depot span, .choix span, .ia span { display: grid; gap: 2px; }
 .depot strong { font: 700 22px/1.25 var(--titres); overflow-wrap: anywhere; }
 .depot svg { color: var(--action); transition: transform .35s var(--sortie); }

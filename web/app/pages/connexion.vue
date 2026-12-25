@@ -62,6 +62,8 @@ form { display: grid; gap: 20px; }
 @media (min-width: 1000px) {
   .page { grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr); gap: 0; max-width: none; padding: 0; min-height: calc(100svh - 80px); align-items: stretch; }
   .texte { --action: #fff; position: relative; align-content: start; padding: clamp(56px, 6vw, 112px) 40px 56px max(3vw, (100vw - var(--large)) / 2); background: var(--indigo); color: #fff; }
+  /* Cette moitié s'étend et devient le haut de la page des analyses. */
+  :root:not(.change-theme) .texte { view-transition-name: scene; }
   .texte > :not(.tamis) { position: relative; max-width: 400px; }
   .texte h1 { font-size: clamp(40px, 3.3vw, 60px); }
   .tamis { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -1,14 +1,19 @@
 <script setup lang="ts">
-import { FileUp, Trash2 } from '@lucide/vue'
+import { Trash2 } from '@lucide/vue'
 
 definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Vos analyses', robots: 'noindex' })
 interface Page { items: Tache[], next: string | null }
 const { appeler } = useApi()
-/* La ligne choisie devient le titre de la page suivante. */
+/* La ligne choisie devient le titre de la page suivante. « haut » : elle a été ouverte depuis la scène, pas depuis la liste. */
+const haut = ref(false)
+function ouvrir(t: Tache, scene: boolean) {
+  ouverte.value = { id: t.id, titre: t.objective || t.file.name }
+  haut.value = scene
+}
 const ouverte = useState<{ id: string, titre: string } | null>('analyse-ouverte', () => null)
 ouverte.value = null
-const taches = ref<Tache[]>(), suite = ref<string | null>(null), souci = ref(''), plus = ref(false)
+const taches = shallowRef<Tache[]>(), suite = ref<string | null>(null), souci = ref(''), plus = ref(false)
 let minuteur: ReturnType<typeof setTimeout> | undefined
 let parti = false
 
@@ -43,6 +48,7 @@ async function rafraichir() {
 async function suivantes() {
   if (plus.value || !suite.value) return
   plus.value = true
+  souci.value = ''
   try {
     const p = await appeler<Page>('jobs', { query: { cursor: suite.value } })
     const connues = new Set(taches.value?.map(t => t.id))
@@ -62,6 +68,80 @@ onBeforeUnmount(() => {
   clearTimeout(minuteur)
 })
 
+/* --- La scène : les lignes de la dernière analyse terminée, ou celles de la démo en attendant --- */
+interface Vue { id: string, resultat: Resultat, cube: Cube }
+const garde = useState<Vue | null>('derniere-analyse', () => shallowRef(null))
+const derniere = computed(() => taches.value?.find(t => t.status === 'completed'))
+const vue = shallowRef<Vue>()
+const lue = computed(() => vue.value && vue.value.id === derniere.value?.id ? vue.value : undefined)
+const decision = computed(() => lue.value?.resultat.decisions[0])
+/* Sans décision, le moteur dit pourquoi : sa première phrase sert de titre. */
+const reponse = computed(() => {
+  if (decision.value) return [decision.value.title, decision.value.evidence]
+  const m = lue.value?.resultat.message ?? 'Aucune décision assez sûre. Le tableau de bord montre ce que contient ce fichier.', fin = m.indexOf('. ') + 1
+  return fin ? [m.slice(0, fin), m.slice(fin + 1)] : [m]
+})
+const exemple = computed(() => vue.value?.id === 'demo')
+async function preparer() {
+  const t = derniere.value
+  if (t && garde.value?.id === t.id) return vue.value = garde.value
+  if (t) {
+    try {
+      const [r, cube] = await Promise.all([appeler(`jobs/${t.id}/result`), appeler<Cube>(`jobs/${t.id}/dashboard`)])
+      if (derniere.value?.id === t.id) vue.value = garde.value = { id: t.id, resultat: propre<Resultat>(r), cube }
+      return
+    }
+    catch { /* analyse expirée entre-temps, ou réseau coupé : la liste reste utilisable, la scène montre l'exemple */ }
+  }
+  const demo = await import('~/utils/demo')
+  if (!parti && derniere.value?.id === t?.id) vue.value = { id: 'demo', resultat: demo.resultatDemo, cube: demo.cubeDemo }
+}
+watch(() => taches.value && (derniere.value?.id ?? 'aucune'), v => v && preparer())
+const visees = computed(() => {
+  const d = vue.value?.resultat.decisions[0]
+  return d ? { vise: { dimension: d.filter.dimension, valeur: d.filter.value }, depart: d.filter.dimension ?? (d.filter.period ? 't' : ''), sur: d.confidence === 'high' } : {}
+})
+const retirees = computed(() => vue.value?.resultat.cleaning?.flow.removed.reduce((a, r) => a + r.count, 0) ?? 0)
+
+/* --- L'arrière-plan, qui se creuse sous le pointeur ou sous un fichier --- */
+const scene = useTemplateRef('scene'), toile = useTemplateRef('toile')
+const taille = useTaille(() => scene.value)
+let etoffe: ReturnType<typeof creerEtoffe> | undefined
+onMounted(() => etoffe = creerEtoffe(toile.value!))
+onBeforeUnmount(() => etoffe?.detruire())
+watch(taille, t => etoffe?.dimensionner(t.l, t.h))
+function peser(e: PointerEvent | DragEvent, p?: number) {
+  const r = scene.value!.getBoundingClientRect()
+  etoffe?.creuser(e.clientX - r.left, e.clientY - r.top, p)
+}
+
+/* --- Un fichier lâché n'importe où sur la page ouvre le formulaire, déjà rempli --- */
+const survol = ref(false), refus = ref('')
+const porte = (e: DragEvent) => !!e.dataTransfer?.types.includes('Files')
+function survoler(e: DragEvent) {
+  if (!porte(e)) return
+  e.preventDefault()
+  survol.value = true
+  peser(e, 0.8)
+}
+function quitter(e: DragEvent) {
+  if (e.relatedTarget && (e.currentTarget as Node).contains(e.relatedTarget as Node)) return
+  survol.value = false
+  etoffe?.relacher()
+}
+function lacher(e: DragEvent) {
+  if (!porte(e)) return
+  e.preventDefault()
+  survol.value = false
+  etoffe?.relacher()
+  const f = e.dataTransfer!.files[0]
+  if (!f) return
+  refus.value = refusFichier(f)
+  if (refus.value) return
+  depose.fichier = f
+  void navigateTo('/analyses/nouvelle')
+}
+
 const visee = ref<Tache>()
 const confirmation = useTemplateRef('confirmation')
 async function demander(t: Tache) {
@@ -76,73 +156,144 @@ async function supprimer() {
 </script>
 
 <template>
-  <div class="w page">
-    <div class="tete une">
-      <h1>Vos analyses</h1>
-      <NuxtLink v-if="taches?.length" class="btn principal" to="/analyses/nouvelle">Nouvelle analyse</NuxtLink>
-    </div>
+  <div class="page" @dragover="survoler" @dragleave="quitter" @drop="lacher">
+    <section ref="scene" class="scene" :class="{ survol }" @pointermove="$event.pointerType === 'mouse' && peser($event)" @pointerleave="etoffe?.relacher()">
+      <canvas ref="toile" class="etoffe" aria-hidden="true" />
+      <div class="texte">
+        <template v-if="taches && !taches.length">
+          <h1>Tout commence par un fichier</h1>
+          <p>Donnez un CSV ou un classeur Excel et la question qui vous préoccupe. Tamis lit chaque ligne, retient les erreurs sur la maille, vous montre ce qu'il corrige, puis range le reste pour en tirer une décision.</p>
+          <div class="rang">
+            <NuxtLink class="btn plein depot" to="/analyses/nouvelle">Lancer ma première analyse</NuxtLink>
+            <NuxtLink class="btn" to="/demo">Voir la démo</NuxtLink>
+          </div>
+        </template>
+        <template v-else>
+          <h1>Vos analyses</h1>
+          <Transition name="reponse">
+            <div v-if="lue && derniere" class="reponse">
+              <TitreLie balise="h2" :texte="derniere.objective || derniere.file.name" :style="{ viewTransitionName: haut && ouverte?.id === derniere.id ? 'analyse' : undefined }" />
+              <p class="titre">{{ reponse[0] }}</p>
+              <p>{{ reponse[1] }}</p>
+              <NiveauConfiance v-if="decision" :niveau="decision.confidence" />
+            </div>
+            <p v-else-if="exemple && taches">Aucune analyse terminée pour l'instant. En attendant, la scène montre l'exemple de la démo ; vos propres lignes prendront sa place dès qu'un résultat sera prêt.</p>
+          </Transition>
+          <div v-if="taches" class="rang">
+            <NuxtLink class="btn plein depot" to="/analyses/nouvelle">Nouvelle analyse</NuxtLink>
+            <NuxtLink v-if="lue && derniere" class="btn" :to="`/analyses/${derniere.id}`" @click="ouvrir(derniere, true)">Lire cette analyse</NuxtLink>
+          </div>
+        </template>
+        <div v-if="souci && !taches" class="refus" role="alert"><p>{{ souci }}</p><button class="lien" type="button" @click="charger">Réessayer</button></div>
+        <p v-if="refus" class="refus" role="alert">{{ refus }}</p>
+        <p v-if="taches" class="glisser">{{ survol ? 'Lâchez votre fichier : le formulaire s\'ouvre avec lui.' : 'Vous pouvez aussi glisser un fichier sur cette page.' }}</p>
+      </div>
+      <div class="illustration">
+        <SceneAnalyse v-if="vue" :key="vue.id" v-bind="visees" :cube="vue.cube" :retirees="retirees" :exemple="exemple" />
+      </div>
+    </section>
 
-    <div v-if="souci" class="avis erreur" role="alert">{{ souci }} <button class="lien" type="button" @click="charger">Réessayer</button></div>
-    <div v-if="!taches && !souci" role="status"><span class="cache">Chargement des analyses</span><div v-for="i in 4" :key="i" class="squelette ligne" /></div>
-    <div v-else-if="taches && !taches.length" class="rien">
-      <FileUp :size="44" :stroke-width="1.5" aria-hidden="true" />
-      <h2>Tout commence par un fichier</h2>
-      <p>Donnez un CSV ou un classeur Excel et la question qui vous préoccupe. Tamis vous montre ce qu'il corrige avant de conclure.</p>
-      <NuxtLink class="btn principal" to="/analyses/nouvelle">Lancer ma première analyse</NuxtLink>
-    </div>
-    <template v-else-if="taches">
+    <div v-if="!taches && !souci" class="w suivies" role="status"><span class="cache">Chargement des analyses</span><div v-for="i in 3" :key="i" class="squelette ligne" /></div>
+    <LazyTroisTemps v-else-if="taches && !taches.length" />
+    <div v-else-if="taches" class="w suivies">
       <TransitionGroup name="ligne" tag="ul" class="liste">
-        <li v-for="t in taches" :key="t.id">
+        <li v-for="(t, i) in taches" :key="t.id" :class="{ attend: t.status === 'awaiting_review' }" :style="{ '--n': Math.min(i, 8) }">
+          <span class="feuille" aria-hidden="true">{{ t.file.format === 'xlsx' ? 'Excel' : 'CSV' }}</span>
           <div class="nom">
-            <h2 :style="{ viewTransitionName: ouverte?.id === t.id ? 'analyse' : undefined }">
-              <NuxtLink v-if="t.status !== 'expired'" :to="`/analyses/${t.id}`" @click="ouverte = { id: t.id, titre: t.objective || t.file.name }">{{ t.objective || t.file.name }}</NuxtLink>
+            <h2 :style="{ viewTransitionName: !haut && ouverte?.id === t.id ? 'analyse' : undefined }">
+              <NuxtLink v-if="t.status !== 'expired'" :to="`/analyses/${t.id}`" @click="ouvrir(t, false)"><TitreLie balise="span" :texte="t.objective || t.file.name" /></NuxtLink>
               <template v-else>{{ t.objective || t.file.name }}</template>
             </h2>
-            <p class="muet petit">{{ t.objective ? `${t.file.name}, ` : '' }}{{ poids(t.file.bytes) }}, le {{ dateHeure(t.created_at) }}</p>
+            <p class="muet petit">{{ t.objective ? `${t.file.name}, ` : '' }}{{ t.rows ? compter(t.rows, 'ligne') : poids(t.file.bytes) }}, le {{ dateHeure(t.created_at) }}</p>
           </div>
-          <EtatAnalyse :tache="t" />
-          <p v-if="t.quality.after !== null || t.quality.before !== null" class="note"><strong class="num">{{ t.quality.after ?? t.quality.before }}</strong><span class="muet petit">{{ t.quality.after !== null ? 'qualité sur 100' : 'avant nettoyage' }}</span></p>
+          <div class="avance"><EtatAnalyse :tache="t" /><BandeAnalyse :tache="t" /></div>
+          <p v-if="t.quality.after !== null || t.quality.before !== null" class="note"><strong class="num">{{ t.quality.after ?? t.quality.before }}</strong><span class="muet petit">{{ t.quality.after === null ? 'avant nettoyage' : t.quality.after === t.quality.before ? 'qualité sur 100' : `qualité, ${t.quality.before} avant` }}</span></p>
           <span v-else class="note" />
           <button class="retirer" type="button" :aria-label="`Supprimer l'analyse « ${t.objective || t.file.name} »`" @click="demander(t)"><Trash2 :size="20" :stroke-width="1.75" aria-hidden="true" /></button>
         </li>
       </TransitionGroup>
+      <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
       <button v-if="suite" class="btn suite" type="button" :disabled="plus" @click="suivantes">{{ plus ? 'Chargement…' : 'Voir les analyses plus anciennes' }}</button>
-    </template>
+    </div>
     <ConfirmerAction ref="confirmation" titre="Supprimer cette analyse ?" :texte="`« ${visee?.objective || visee?.file.name} » et tous ses fichiers seront effacés. Cette action est définitive.`" action="Supprimer" :faire="supprimer" />
   </div>
 </template>
 
 <style scoped>
-.page { display: grid; gap: 32px; padding-block: clamp(32px, 5vw, 64px) 96px; }
-@media (min-width: 1000px) { .page { padding-top: 0; } .tete { padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); } }
-.tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+/* --- La scène : un aplat de bord à bord, la toile du tamis derrière, les lignes à droite --- */
+.scene {
+  --encre: #fff; --gris: #d3d8ff; --action: #d3d8ff; --brume: #ffffff1f; --surface: transparent; --champ: #aab1ff;
+  --bord: max(16px, 3vw, (100% - var(--large)) / 2);
+  position: relative; display: grid; gap: 8px; padding: 40px var(--bord) 36px; overflow: clip; background: var(--indigo); color: #fff;
+}
+:root:not(.change-theme) .scene { view-transition-name: scene; }
+.scene :focus-visible { outline-color: #fff; }
+.etoffe { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(#0003, #000 60%); mask: linear-gradient(#0003, #000 60%); }
+.texte, .illustration { position: relative; }
+.texte { display: grid; align-content: start; justify-items: start; gap: 20px; }
+.texte p { max-width: 46ch; color: #e6e8ff; }
+.texte > p { font-size: clamp(17px, 1.1vw, 20px); }
+.reponse { display: grid; justify-items: start; gap: 12px; }
+.reponse h2 { font-size: clamp(21px, 1.7vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.reponse .titre { font-size: clamp(18px, 1.2vw, 21px); line-height: 1.4; text-align: left; color: #fff; }
+.rang { margin-top: 6px; }
+.btn { border-color: #aab1ff; }
+.plein { background: #fff; border-color: #fff; color: #14173a; }
+.plein:hover { background: #e2e5ff; }
+:root:not(.change-theme) .depot { view-transition-name: depot; }
+.texte .glisser { font-size: 15px; text-align: left; transition: color .2s; }
+.survol .glisser { color: #fff; font-weight: 600; }
+.texte .refus { padding: 12px 16px; border-radius: 10px; background: var(--err-f); color: var(--err); }
+.refus :is(p, .lien) { color: inherit; }
+.refus .lien { margin: 4px -8px -6px; }
+.refus .lien:hover { background: #0000000f; }
+.scene:has(.refus .lien) { min-height: 0; }
+.scene:has(.refus .lien) .illustration { min-height: 320px; }
+.illustration { min-height: 470px; display: grid; }
+.reponse-enter-active { transition: opacity .4s, transform .6s var(--sortie); }
+.reponse-enter-from { opacity: 0; transform: translateY(14px); }
+@media (min-width: 1000px) {
+  .scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(48px, 5vw, 96px); min-height: min(760px, 100svh - 130px); padding-block: 0 28px; }
+  .texte { align-content: center; padding-block: 48px; }
+  .etoffe { -webkit-mask: linear-gradient(90deg, #0002, #000 62%); mask: linear-gradient(90deg, #0002, #000 62%); }
+  .illustration { min-height: 560px; }
+}
+.glisser { display: none; }
+@media (hover: hover) and (pointer: fine) { .glisser { display: block; } }
+
+/* --- La liste --- */
+.suivies { padding-block: clamp(28px, 3.5vw, 56px) 96px; }
 .ligne { height: 84px; margin-top: 12px; }
 .liste { position: relative; margin: 0; padding: 0; list-style: none; }
-.liste li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 230px 110px 44px; gap: 12px 28px; align-items: center; min-height: 96px; padding-block: 18px; border-top: 1px solid var(--trait); text-align: left; }
-.liste li:hover { background: linear-gradient(90deg, transparent, var(--brume) 12% 88%, transparent); }
-h2 { font-size: clamp(19px, 2vw, 23px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.liste li { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) minmax(200px, 270px) 132px 44px; gap: 12px 28px; align-items: center; min-height: 112px; padding-block: 20px; border-bottom: 1px solid var(--trait); text-align: left; animation: arrive .5s var(--sortie) calc(var(--n) * 45ms) backwards; }
+@keyframes arrive { from { opacity: 0; transform: translateY(18px); } }
+.liste li::before { content: ""; position: absolute; inset: 0 -20px; z-index: -1; border-radius: 14px; background: var(--brume); opacity: 0; transition: opacity .2s; }
+.liste li:hover::before { opacity: 1; }
+.page { position: relative; z-index: 0; }
+/* Une feuille au coin plié, avec son format. */
+.feuille { display: grid; place-items: end center; height: 68px; padding-bottom: 9px; border-radius: 6px; background: linear-gradient(225deg, transparent 13px, var(--indigo) 13.5px); color: #fff; font-size: 14px; font-weight: 600; transition: transform .35s var(--sortie); }
+.liste li:hover .feuille { transform: translateY(-4px) rotate(-3deg); }
+.liste h2 { font-size: clamp(19px, 1.6vw, 25px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .nom { display: grid; gap: 4px; }
+.nom p { text-align: left; }
 .nom a { color: inherit; text-decoration: none; }
 /* Toute la ligne ouvre l'analyse, sauf le bouton de suppression. */
 .nom a::after { content: ""; position: absolute; inset: 0; }
-.note { display: grid; text-align: right; }
-.note strong { font: 800 32px/1 var(--titres); letter-spacing: -.02em; }
+.avance { display: grid; gap: 12px; }
+.note { display: grid; gap: 4px; text-align: right; }
+.note strong { font: 800 40px/1 var(--titres); letter-spacing: -.02em; }
 .retirer { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--gris); cursor: pointer; }
 .retirer:hover { background: var(--err-f); color: var(--err); }
-.suite { justify-self: center; }
-.rien { display: grid; justify-items: start; gap: 18px; padding: clamp(32px, 7vw, 88px) clamp(24px, 6vw, 72px); border-radius: 18px; background: var(--indigo); color: #fff; }
-.rien svg { color: var(--citron); }
-.rien h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.05; }
-.rien p { max-width: 52ch; font-size: 18px; color: #dfe2ff; }
-.rien .btn { background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
-.rien :focus-visible { outline-color: #fff; }
+.suite { display: flex; margin: 32px auto 0; }
 .ligne-move, .ligne-leave-active { transition: transform .35s var(--sortie), opacity .2s; }
 .ligne-leave-active { position: absolute !important; width: 100%; }
 .ligne-leave-to { opacity: 0; }
-@media (max-width: 820px) {
-  .liste li { grid-template-columns: minmax(0, 1fr) auto 44px; }
-  .nom { grid-column: 1 / -1; }
-  .note { display: flex; align-items: baseline; gap: 6px; }
-  .note strong { font-size: 24px; }
+@media (max-width: 1000px) {
+  .liste li { grid-template-columns: 50px minmax(0, 1fr) auto 44px; gap: 14px 16px; }
+  .liste li::before { inset-inline: -10px; }
+  .feuille { height: 60px; font-size: 13px; }
+  .nom { grid-column: 2 / -1; }
+  .avance { grid-column: 1 / 3; }
+  .note strong { font-size: 28px; }
 }
 </style>
