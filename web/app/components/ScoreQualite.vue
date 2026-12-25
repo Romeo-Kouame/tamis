@@ -1,0 +1,42 @@
+<script setup lang="ts">
+const { qualite, avant = undefined } = defineProps<{ qualite: Qualite, avant?: Qualite }>()
+const CRITERES = [['completeness', 'Complétude'], ['validity', 'Validité'], ['consistency', 'Cohérence'], ['uniqueness', 'Unicité']] as const
+</script>
+
+<template>
+  <div class="score">
+    <div>
+      <p class="note num"><strong>{{ qualite.score }}</strong> sur 100</p>
+      <p class="muet">{{ avant ? `Score après nettoyage, ${avant.score} avant` : 'Score de qualité du fichier' }}</p>
+    </div>
+    <dl>
+      <div v-for="([cle, nom], i) in CRITERES" :key="cle">
+        <dt>{{ nom }}</dt>
+        <dd>
+          <span class="barre" aria-hidden="true">
+            <i :style="{ width: `${qualite[cle]}%`, '--n': i }" />
+            <b v-if="avant && avant[cle] < qualite[cle]" :style="{ left: `${avant[cle]}%` }" />
+          </span>
+          <span class="num">{{ qualite[cle] }}<span v-if="avant" class="muet petit"> (avant : {{ avant[cle] }})</span></span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</template>
+
+<style scoped>
+.score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 24px 56px; align-items: center; }
+.note { font-size: 20px; }
+.note strong { font-size: 64px; line-height: 1; letter-spacing: -.03em; }
+dl { display: grid; gap: 10px; }
+dl div, dd { display: flex; align-items: center; gap: 16px; }
+dt { width: 100px; flex: none; }
+dd { flex: 1; }
+dd > :last-child { width: 126px; flex: none; }
+.barre { position: relative; flex: 1; height: 10px; border-radius: 5px; background: var(--trait); }
+.barre i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--s1); transform-origin: left; animation: pousse .6s var(--sortie) calc(var(--n) * 60ms) both; }
+.barre b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--encre); }
+@keyframes pousse { from { transform: scaleX(0); } }
+@media (max-width: 820px) { .score { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { dt { width: 88px; } dl div, dd { gap: 10px; } dd > :last-child { width: auto; } }
+</style>

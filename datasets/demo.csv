@@ -1,0 +1,1235 @@
+﻿Date;Ville;Produit;Canal;Quantité;Prix unitaire;Montant;Marge;Livraison
+01/01/2025;Korhogo;Lait en poudre;Boutique;12;3500 FCFA;42000 FCFA;4923 FCFA;À l'heure
+02/01/2025;Bouaké;Sucre 5 kg;Boutique;11;3925 FCFA;43175 FCFA;4749 FCFA;En retard
+02/01/2025;Bouaké;Savon parfumé;Site web;7;2550 FCFA;17850 FCFA;-3252 FCFA;À l'heure
+02/01/2025;San-Pédro;Huile 5 L;WhatsApp;9;7275 FCFA;65475 FCFA;6458 FCFA;À l'heure
+03/01/2025;Abidjan;Lait en poudre;Boutique;7;3450 FCFA;24150 FCFA;4820 FCFA;À l'heure
+04/01/2025;Korhogo;Sucre 5 kg;Site web;6;4225 FCFA;25350 FCFA;3205 FCFA;À l'heure
+04/01/2025;Bouaké;Savon parfumé;WhatsApp;4;2675 FCFA;10700 FCFA;-2663 FCFA;À l'heure
+05/01/2025;Bouaké;Lait en poudre;WhatsApp;10;3400 FCFA;34000 FCFA;8951 FCFA;À l'heure
+05/01/2025;Korhogo;Café;WhatsApp;5;4475 FCFA;22375 FCFA;4965 FCFA;En retard
+05/01/2025;Bouake;Sucre 5 kg;Boutique;11;4100 FCFA;45100 FCFA;2464 FCFA;À l'heure
+06/01/2025;San-Pédro;Savon parfumé;WhatsApp;8;2700 FCFA;21600 FCFA;-3980 FCFA;À l'heure
+07/01/2025;San-Pédro;Savon parfume;WhatsApp;10;2550 FCFA;25500 FCFA;-5645 FCFA;À l'heure
+07/01/2025;Bouaké;Café;WhatsApp;15;4450 FCFA;66750 FCFA;14710 FCFA;En retard
+08/01/2025;Korhogo;Riz 25 kg;Boutique;5;17975 FCFA;89875 FCFA;10694 FCFA;À l'heure
+08/01/2025;Yamoussoukro;Sucre 5 kg;WhatsApp;10;4000 FCFA;40000 FCFA;4016 FCFA;À l'heure
+09/01/2025;Bouaké;Lait en poudre;Site web;12;3525 FCFA;42300 FCFA;4284 FCFA;À l'heure
+09/01/2025;Abidjan;Café;Boutique;8;4325 FCFA;34600 FCFA;6963 FCFA;À l'heure
+09/01/2025;San-Pédro;Riz 25 kg;Boutique;1;18625 FCFA;18625 FCFA;2376 FCFA;À l'heure
+09/01/2025;Korhogo;Huile 5 L;WhatsApp;14;7125 FCFA;99750 FCFA;16177 FCFA;À l'heure
+10/01/2025;Bouaké;Lait en poudre;WhatsApp;6;3525 FCFA;21150 FCFA;3402 FCFA;À l'heure
+10/01/2025;Abidjan;Lait en poudre;WhatsApp;7;3425 FCFA;23975 FCFA;4060 FCFA;À l'heure
+11/01/2025;Bouaké;Riz 25 kg;Boutique;1;19000 FCFA;19000 FCFA;2945 FCFA;À l'heure
+12/01/2025;Bouaké;Sucre 5 kg;Boutique;12;4250 FCFA;51000 FCFA;8749 FCFA;À l'heure
+13/01/2025;Abidjan;Riz 25 kg;Boutique;10;18450 FCFA;184500 FCFA;23904 FCFA;À l'heure
+13/01/2025;Bouaké;Café;Boutique;7;4300 FCFA;30100 FCFA;7038 FCFA;À l'heure
+14/01/2025;Bouaké;Lait en poudre;Site web;12;3475 FCFA;41700 FCFA;4153 FCFA;À l'heure
+15/01/2025;Abidjan;Sucre 5 kg;WhatsApp;8;4150 FCFA;33200 FCFA;5706 FCFA;À l'heure
+16/01/2025;Abidjan;Riz 25 kg;WhatsApp;6;19175 FCFA;115050 FCFA;22647 FCFA;À l'heure
+16/01/2025;Yamoussoukro;Riz 25 kg;Boutique;3;18500 FCFA;55500 FCFA;12429 FCFA;À l'heure
+16/01/2025;Abidjan;Huile 5 L;Boutique;13;7150 FCFA;92950 FCFA;6344 FCFA;En retard
+17/01/2025;Bouaké;Riz 25 kg;WhatsApp;6;19225 FCFA;115350 FCFA;11079 FCFA;À l'heure
+18/01/2025;Abidjan;Huile 5 L;WhatsApp;15;7175 FCFA;107625 FCFA;11469 FCFA;À l'heure
+18/01/2025;Korhogo;Lait en poudre;WhatsApp;12;3375 FCFA;40500 FCFA;5859 FCFA;À l'heure
+18/01/2025;Yamoussoukro;Riz 25 kg;Boutique;9;18200 FCFA;163800 FCFA;17487 FCFA;À l'heure
+19/01/2025;Abidjan;Savon parfumé;Boutique;11;2500 FCFA;27500 FCFA;-5790 FCFA;En retard
+19/01/2025;Yamoussoukro;Café;Boutique;8;4475 FCFA;35800 FCFA;10374 FCFA;À l'heure
+19/01/2025;San-Pédro;Huile 5 L;Boutique;9;7300 FCFA;65700 FCFA;5818 FCFA;À l'heure
+20/01/2025;Abidjan;Huile 5 L;Boutique;8;6925 FCFA;55400 FCFA;9766 FCFA;À l'heure
+2025-01-20;Yamoussoukro;Savon parfumé;Site web;5;2675 FCFA;13375 FCFA;-3126 FCFA;À l'heure
+20/01/2025;Yamoussoukro;Huile 5 L;Boutique;7;7350 FCFA;51450 FCFA;9608 FCFA;À l'heure
+21/01/2025;Abidjan;Café;Boutique;12;4375 FCFA;52500 FCFA;9631 FCFA;À l'heure
+21/01/2025;Abidjan;Café;WhatsApp;7;4425 FCFA;30975 FCFA;8650 FCFA;À l'heure
+21/01/2025;Yamoussoukro;Savon parfumé;WhatsApp;11;2550 FCFA;28050 FCFA;-4681 FCFA;En retard
+22/01/2025;San-Pédro;Lait en poudre;WhatsApp;12;3450 FCFA;41400 FCFA;7633 FCFA;À l'heure
+22/01/2025;Korhogo;Sucre 5 kg;WhatsApp;10;3950 FCFA;39500 FCFA;7312 FCFA;À l'heure
+23/01/2025;Yamoussoukro;Café;WhatsApp;8;4175 FCFA;33400 FCFA;7977 FCFA;À l'heure
+23/01/2025;Abidjan;Huile 5 L;Boutique;9;7250 FCFA;65250 FCFA;5942 FCFA;À l'heure
+24/01/2025;Yamoussoukro;Savon parfumé;Boutique;5;2675 FCFA;13375 FCFA;-4076 FCFA;À l'heure
+24/01/2025;Korhogo;Sucre 5 kg;Boutique;9;4100 FCFA;36900 FCFA;2876 FCFA;En retard
+25/01/2025;Yamoussoukro;Savon parfumé;Boutique;7;2500 FCFA;17500 FCFA;-3081 FCFA;À l'heure
+26/01/2025;Abidjan;Huile 5 L;Boutique;11;7400 FCFA;81400 FCFA;11177 FCFA;À l'heure
+26/01/2025;Bouaké;Café;WhatsApp;9;4325 FCFA;38925 FCFA;11176 FCFA;À l'heure
+26/01/2025;Abidjan;Huile 5 L;Boutique;11;7475 FCFA;82225 FCFA;3210 FCFA;À l'heure
+27/01/2025;Korhogo;Huile 5 L;Boutique;11;7325 FCFA;80575 FCFA;6471 FCFA;À l'heure
+28/01/2025;Abidjan;Sucre 5 kg;Boutique;7;4200 FCFA;29400 FCFA;2102 FCFA;À l'heure
+29/01/2025;Abidjan;Sucre 5 kg;WhatsApp;7;4200 FCFA;29400 FCFA;2928 FCFA;À l'heure
+29/01/2025;Bouaké;Savon parfumé;Boutique;8;2525 FCFA;20200 FCFA;-3165 FCFA;En retard
+29/01/2025;Yamoussoukro;Sucre 5 kg;Site web;6;4050 FCFA;24300 FCFA;-296 FCFA;À l'heure
+29/01/2025;Yamoussoukro;Savon parfumé;Boutique;10;2600 FCFA;26000 FCFA;-4287 FCFA;À l'heure
+30/01/2025;Abidjan;Lait en poudre;WhatsApp;5;3425 FCFA;17125 FCFA;1694 FCFA;À l'heure
+30/01/2025;Abidjan;Café;Site web;6;4400 FCFA;26400 FCFA;4870 FCFA;À l'heure
+30/01/2025;San-Pédro;Sucre 5 kg;WhatsApp;7;4100 FCFA;28700 FCFA;1622 FCFA;À l'heure
+31/01/2025;Korhogo;Savon parfumé;Boutique;7;2550 FCFA;17850 FCFA;-4984 FCFA;À l'heure
+01/02/2025;Abidjan;Riz 25 kg;Site web;6;18375 FCFA;110250 FCFA;22575 FCFA;À l'heure
+01/02/2025;Yamoussoukro;Savon parfumé;Boutique;7;2575 FCFA;18025 FCFA;-2778 FCFA;À l'heure
+01/02/2025;Abidjan;Savon parfumé;Boutique;14;2600 FCFA;36400 FCFA;-7192 FCFA;À l'heure
+02/02/2025;Abidjan;Sucre 5 kg;WhatsApp;11;4125 FCFA;45375 FCFA;-68 FCFA;À l'heure
+03/02/2025;Bouaké;Huile 5 L;Boutique;5;6975 FCFA;34875 FCFA;4057 FCFA;À l'heure
+03/02/2025;Abidjan;Huile 5 L;Boutique;10;7475 FCFA;74750 FCFA;7220 FCFA;À l'heure
+03/02/2025;Bouaké;Savon parfumé;Boutique;12;2575 FCFA;30900 FCFA;-5176 FCFA;À l'heure
+04/02/2025;Abidjan;Riz 25 kg;Boutique;5;19025 FCFA;95125 FCFA;4914 FCFA;À l'heure
+05/02/2025;San-Pédro;Café;Boutique;5;4200 FCFA;21000 FCFA;4020 FCFA;À l'heure
+05/02/2025;San-Pédro;Sucre 5 kg;Boutique;11;4125 FCFA;45375 FCFA;-221 FCFA;À l'heure
+06/02/2025;Abidjan;Lait en poudre;WhatsApp;7;3300 FCFA;23100 FCFA;1891 FCFA;À l'heure
+06/02/2025;Korhogo;Lait en poudre;Site web;8;3525 FCFA;28200 FCFA;6122 FCFA;En retard
+07/02/2025;San-Pédro;Huile 5 L;WhatsApp;10;6925 FCFA;69250 FCFA;8383 FCFA;À l'heure
+07/02/2025;Abidjan;Sucre 5 kg;WhatsApp;10;4175 FCFA;41750 FCFA;4923 FCFA;À l'heure
+07/02/2025;San-Pédro;Café;Boutique;10;4175 FCFA;41750 FCFA;15426 FCFA;À l'heure
+08/02/2025;Abidjan;Huile 5 L;WhatsApp;8;7100 FCFA;56800 FCFA;191 FCFA;À l'heure
+08/02/2025;Abidjan;Savon parfumé;WhatsApp;9;2525 FCFA;22725 FCFA;-5834 FCFA;À l'heure
+09/02/2025;Korhogo;Riz 25 kg;WhatsApp;12;19225 FCFA;230700 FCFA;35837 FCFA;À l'heure
+09/02/2025;Abidjan;Sucre 5 kg;Site web;13;4050 FCFA;52650 FCFA;4929 FCFA;À l'heure
+10/02/2025;Abidjan;Riz 25 kg;Boutique;1;18300 FCFA;18300 FCFA;3281 FCFA;À l'heure
+10/02/2025;San-Pédro;Café;WhatsApp;12;4450 FCFA;53400 FCFA;14243 FCFA;À l'heure
+10/02/2025;Korhogo;Sucre 5 kg;Boutique;9;4200 FCFA;37800 FCFA;4143 FCFA;À l'heure
+11/02/2025;Bouaké;Lait en poudre;Site web;8;3400 FCFA;27200 FCFA;4390 FCFA;À l'heure
+11/02/2025;Abidjan;Riz 25 kg;WhatsApp;4;18550 FCFA;74200 FCFA;19556 FCFA;En retard
+12/02/2025;Abidjan; Savon parfumé ;WhatsApp;;2525 FCFA;27775 FCFA;-6101 FCFA;?
+12/02/2025;Abidjan;Huile 5 L;Boutique;9;7400 FCFA;66600 FCFA;8885 FCFA;À l'heure
+12/02/2025;Abidjan;Riz 25 kg;WhatsApp;1;18475 FCFA;18475 FCFA;3170 FCFA;À l'heure
+13/02/2025;Abidjan;Riz 25 kg;WhatsApp;4;18525 FCFA;74100 FCFA;13549 FCFA;En retard
+13/02/2025;Bouaké;Lait en poudre;Boutique;11;3525 FCFA;38775 FCFA;7495 FCFA;En retard
+13/02/2025;Bouaké;Riz 25 kg;Boutique;11;17925 FCFA;197175 FCFA;44057 FCFA;En retard
+13/02/2025;Abidjan;Riz 25 kg;Boutique;1;18950 FCFA;18950 FCFA;2140 FCFA;À l'heure
+14/02/2025;Bouaké;Sucre 5 kg;Site web;8;4225 FCFA;33800 FCFA;2902 FCFA;À l'heure
+14/02/2025;Korhogo;Lait en poudre;Site web;16;3400 FCFA;54400 FCFA;5954 FCFA;À l'heure
+15/02/2025;Abidjan;Huile 5 L;WhatsApp;10;6950 FCFA;69500 FCFA;11082 FCFA;À l'heure
+15/02/2025;Korhogo;Huile 5 L;WhatsApp;11;7325 FCFA;80575 FCFA;14644 FCFA;En retard
+15/02/2025;Bouaké;Sucre 5 kg;Boutique;8;4000 FCFA;32000 FCFA;3306 FCFA;À l'heure
+16/02/2025;Abidjan;Riz 25 kg;Boutique;1;18600 FCFA;18600 FCFA;2392 FCFA;À l'heure
+16/02/2025;Abidjan;Riz 25 kg;Site web;4;18275 FCFA;73100 FCFA;7572 FCFA;À l'heure
+16/02/2025;San-Pédro;Sucre 5 kg;Boutique;7;4100 FCFA;28700 FCFA;533 FCFA;À l'heure
+16/02/2025;Abidjan;Riz 25 kg;Boutique;7;18325 FCFA;128275 FCFA;15070 FCFA;À l'heure
+17/02/2025;Abidjan;Lait en poudre;Site web;14;3325 FCFA;46550 FCFA;10616 FCFA;À l'heure
+17/02/2025;Korhogo;Lait en poudre;Boutique;9;3325 FCFA;29925 FCFA;4571 FCFA;À l'heure
+17/02/2025;Bouaké;Riz 25 kg;Boutique;1;17900 FCFA;17900 FCFA;1046 FCFA;À l'heure
+17/02/2025;Bouaké;Savon parfumé;Boutique;13;2500 FCFA;32500 FCFA;-6775 FCFA;À l'heure
+18/02/2025;Yamoussoukro;Riz 25 kg;Site web;3;17775 FCFA;53325 FCFA;6307 FCFA;À l'heure
+19/02/2025;Bouaké;Café;WhatsApp;8;4450 FCFA;35600 FCFA;10393 FCFA;À l'heure
+20/02/2025;Abidjan;Café;Site web;7;4475 FCFA;31325 FCFA;11695 FCFA;À l'heure
+20/02/2025;Abidjan;Lait en poudre;Boutique;9;3475 FCFA;31275 FCFA;5817 FCFA;À l'heure
+20/02/2025;Bouaké;Riz 25 kg;Boutique;1;19100 FCFA;19100 FCFA;2262 FCFA;À l'heure
+21/02/2025;Yamoussoukro;Riz 25 kg;WhatsApp;6;18050 FCFA;108300 FCFA;19111 FCFA;À l'heure
+21/02/2025;Bouaké;Huile 5 L;WhatsApp;voir facture;6950 FCFA;62550 FCFA;8301 FCFA;À l'heure
+21/02/2025;Bouaké;Huile 5 L;Site web;6;7475 FCFA;44850 FCFA;3366 FCFA;À l'heure
+22/02/2025;Abidjan;Lait en poudre;Boutique;9;3525 FCFA;31725 FCFA;3138 FCFA;À l'heure
+22/02/2025;Korhogo;Huile 5 L;WhatsApp;11;7125 FCFA;78375 FCFA;8415 FCFA;En retard
+23/02/2025;Abidjan;Huile 5 L;Boutique;4;7275 FCFA;29100 FCFA;3945 FCFA;À l'heure
+23/02/2025;Abidjan;Riz 25 kg;WhatsApp;4;17900 FCFA;71600 FCFA;11105 FCFA;À l'heure
+23/02/2025;Yamoussoukro;Savon parfumé;Boutique;6;2575 FCFA;15450 FCFA;-1758 FCFA;En retard
+23/02/2025;Abidjan;Huile 5 L;Site web;10;7275 FCFA;72750 FCFA;9736 FCFA;À l'heure
+24/02/2025;Abidjan;Riz 25 kg;Site web;1;18100 FCFA;18100 FCFA;3126 FCFA;À l'heure
+24/02/2025;Korhogo;Café;WhatsApp;9;4375 FCFA;39375 FCFA;9744 FCFA;À l'heure
+24/02/2025;Bouaké;Riz 25 kg;Boutique;3;18425 FCFA;55275 FCFA;8197 FCFA;À l'heure
+25/02/2025;Bouaké;Café;WhatsApp;12;4250 FCFA;51000 FCFA;16627 FCFA;À l'heure
+25/02/2025;San-Pédro; Huile 5 L ;WhatsApp;8;7375 FCFA;59000 FCFA;4436 FCFA;À l'heure
+25/02/2025;Bouaké;Lait en poudre;Site web;7;3425 FCFA;23975 FCFA;5984 FCFA;À l'heure
+25/02/2025;Yamoussoukro;Sucre 5 kg;WhatsApp;8;4000 FCFA;32000 FCFA;3085 FCFA;À l'heure
+26/02/2025;Yamoussoukro;Huile 5 L;WhatsApp;7;7350 FCFA;51450 FCFA;5347 FCFA;À l'heure
+26/02/2025;Abidjan;Huile 5 L;WhatsApp;11;7250 FCFA;79750 FCFA;9602 FCFA;À l'heure
+27/02/2025;Bouaké;Lait en poudre;Boutique;6;3375 FCFA;20250 FCFA;3474 FCFA;À l'heure
+27/02/2025;Bouaké;Sucre 5 kg;Boutique;6;4150 FCFA;24900 FCFA;1424 FCFA;À l'heure
+27/02/2025;Abidjan;Huile 5 L;WhatsApp;6;7050 FCFA;42300 FCFA;5329 FCFA;À l'heure
+28/02/2025;abidjan;Sucre 5 kg;Site web;9;4050 FCFA;36450 FCFA;4816 FCFA;À l'heure
+28/02/2025;Abidjan;Riz 25 kg;Site web;6;17875 FCFA;107250 FCFA;21484 FCFA;À l'heure
+28/02/2025;Abidjan;Café;Boutique;5;4350 FCFA;21750 FCFA;5067 FCFA;À l'heure
+01/03/2025;Abidjan;Riz 25 kg;WhatsApp;10;18925 FCFA;189250 FCFA;24465 FCFA;En retard
+01/03/2025;Korhogo;Café;Boutique;9;4375 FCFA;39375 FCFA;5534 FCFA;En retard
+01/03/2025;San-Pédro;Lait en poudre;Boutique;11;3325 FCFA;36575 FCFA;6350 FCFA;À l'heure
+02/03/2025;Bouaké;Riz 25 kg;WhatsApp;5;18600 FCFA;93000 FCFA;7570 FCFA;À l'heure
+02/03/2025;San-Pédro;Huile 5 L;WhatsApp;7;7375 FCFA;51625 FCFA;7069 FCFA;À l'heure
+02/03/2025;Abidjan;Riz 25 kg;Boutique;4;18900 FCFA;75600 FCFA;8946 FCFA;À l'heure
+02/03/2025;Bouaké;Riz 25 kg;WhatsApp;7;17875 FCFA;125125 FCFA;16055 FCFA;À l'heure
+03/03/2025;Bouaké;Huile 5 L;WhatsApp;11;7375 FCFA;81125 FCFA;11020 FCFA;À l'heure
+03/03/2025;Abidjan;Savon parfumé;Boutique;9;2525 FCFA;22725 FCFA;-4199 FCFA;À l'heure
+04/03/2025;Bouaké;Savon parfumé;Boutique;6;2675 FCFA;16050 FCFA;-4002 FCFA;À l'heure
+04/03/2025;Korhogo;Café;WhatsApp;13;4250 FCFA;55250 FCFA;11525 FCFA;À l'heure
+04/03/2025;Abidjan;Savon parfumé;WhatsApp;15;2600 FCFA;39000 FCFA;-11234 FCFA;À l'heure
+05/03/2025;Bouaké;Café;Site web;14;4225 FCFA;59150 FCFA;19365 FCFA;En retard
+05/03/2025;San-Pédro;Riz 25 kg;WhatsApp;5;17900 FCFA;89500 FCFA;14507 FCFA;En retard
+06/03/2025;Abidjan;Huile 5 L;WhatsApp;11;7475 FCFA;82225 FCFA;4569 FCFA;À l'heure
+06/03/2025;Korhogo;Riz 25 kg;WhatsApp;1;18600 FCFA;18600 FCFA;2486 FCFA;En retard
+06/03/2025;Korhogo;Lait en poudre;WhatsApp;13;3325 FCFA;43225 FCFA;5867 FCFA;À l'heure
+07/03/2025;San-Pédro;Lait en poudre;WhatsApp;5;3275 FCFA;16375 FCFA;2885 FCFA;En retard
+07/03/2025;Yamoussoukro;Riz 25 kg;Boutique;3;18350 FCFA;55050 FCFA;3295 FCFA;?
+07/03/2025;Bouaké;Riz 25 kg;Site web;4;18725 FCFA;74900 FCFA;12291 FCFA;En retard
+07/03/2025;Korhogo;Riz 25 kg;Site web;7;18450 FCFA;129150 FCFA;29102 FCFA;En retard
+08/03/2025;Bouaké;Huile 5 L;Boutique;6;7150 FCFA;42900 FCFA;6040 FCFA;À l'heure
+09/03/2025;Bouaké;Sucre 5 kg;Site web;4;4175 FCFA;16700 FCFA;1596 FCFA;À l'heure
+09/03/2025;San-Pédro;Savon parfumé;WhatsApp;3;2650 FCFA;7950 FCFA;-1911 FCFA;À l'heure
+10/03/2025;Abidjan;Huile 5 L;Boutique;9;7150 FCFA;64350 FCFA;6923 FCFA;À l'heure
+10/03/2025;Abidjan;Savon parfumé;WhatsApp;;2525 FCFA;35350 FCFA;-6464 FCFA;À l'heure
+10/03/2025;San-Pédro;Sucre 5 kg;Boutique;4;4225 FCFA;16900 FCFA;1424 FCFA;À l'heure
+2025-03-11;Abidjan;Café;Site web;11;4450 FCFA;48950 FCFA;6706 FCFA;À l'heure
+11/03/2025;Abidjan;Lait en poudre;WhatsApp;12;3350 FCFA;40200 FCFA;10499 FCFA;À l'heure
+11/03/2025;San-Pédro;Savon parfumé;Boutique;12;2700 FCFA;32400 FCFA;-5882 FCFA;À l'heure
+11/03/2025;Bouaké;Riz 25 kg;WhatsApp;1;17900 FCFA;17900 FCFA;3420 FCFA;À l'heure
+12/03/2025;Abidjan;Savon parfumé;Boutique;9;2550 FCFA;22950 FCFA;-4646 FCFA;En retard
+12/03/2025;Bouaké;Savon parfumé;WhatsApp;9;2500 FCFA;22500 FCFA;-6236 FCFA;À l'heure
+13/03/2025;Bouaké;Riz 25 kg;WhatsApp;1;18500 FCFA;18500 FCFA;2763 FCFA;À l'heure
+2025-03-13;Bouaké;Savon parfumé;Boutique;11;2500 FCFA;27500 FCFA;-4921 FCFA;En retard
+14/03/2025;Abidjan;Savon parfumé;Boutique;900;2550 FCFA;22950 FCFA;-4889 FCFA;À l'heure
+14/03/2025;Bouaké;Riz 25 kg;Site web;3;17900 FCFA;53700 FCFA;7496 FCFA;À l'heure
+15/03/2025;Abidjan;Savon parfumé;Boutique;8;2600 FCFA;20800 FCFA;-4400 FCFA;À l'heure
+15/03/2025;Bouaké;Sucre 5 kg;Boutique;10;4225 FCFA;42250 FCFA;1005 FCFA;À l'heure
+15/03/2025;Yamoussoukro;Riz 25 kg;Boutique;3;18500 FCFA;55500 FCFA;1329 FCFA;En retard
+15/03/2025;Bouaké;Riz 25 kg;WhatsApp;2;19025 FCFA;38050 FCFA;4872 FCFA;À l'heure
+15/03/2025;Korhogo;Sucre 5 kg;WhatsApp;11;4125 FCFA;45375 FCFA;5251 FCFA;En retard
+16/03/2025;Korhogo;Huile 5 L;WhatsApp;3;6950 FCFA;20850 FCFA;4166 FCFA;En retard
+16/03/2025;San-Pédro;Café;WhatsApp;14;4300 FCFA;60200 FCFA;14013 FCFA;À l'heure
+17/03/2025;Korhogo;Riz 25 kg;Boutique;9;19075 FCFA;171675 FCFA;21505 FCFA;En retard
+17/03/2025;Korhogo;Savon parfumé;WhatsApp;12;2575 FCFA;30900 FCFA;-4189 FCFA;À l'heure
+17/03/2025;San-Pédro;Savon parfume;Site web;3;2525 FCFA;7575 FCFA;-1728 FCFA;À l'heure
+17/03/2025;Yamoussoukro;Huile 5 L;WhatsApp;8;6925 FCFA;55400 FCFA;9356 FCFA;À l'heure
+18/03/2025;Yamoussoukro;Lait en poudre;Site web;10;3450 FCFA;34500 FCFA;5687 FCFA;À l'heure
+18/03/2025;Yamoussoukro;Savon parfumé;Boutique;11;2600 FCFA;28600 FCFA;-5956 FCFA;À l'heure
+18/03/2025;Abidjan;Riz 25 kg;Boutique;2;18100 FCFA;36200 FCFA;3532 FCFA;À l'heure
+19/03/2025;Bouaké;Savon parfumé;Boutique;11;2700 FCFA;29700 FCFA;-9348 FCFA;En retard
+19/03/2025;Abidjan;Café;Boutique;8;4425 FCFA;35400 FCFA;8984 FCFA;À l'heure
+19/03/2025;Abidjan;Huile 5 L;Boutique;10;6925 FCFA;69250 FCFA;10385 FCFA;À l'heure
+20/03/2025;Abidjan;Riz 25 kg;Site web;5;18475 FCFA;92375 FCFA;2789 FCFA;En retard
+20/03/2025;Korhogo;Riz 25 kg;WhatsApp;8;18300 FCFA;146400 FCFA;22711 FCFA;À l'heure
+20/03/2025;San-Pédro;Savon parfumé;WhatsApp;8;2700 FCFA;21600 FCFA;-6923 FCFA;En retard
+21/03/2025;Abidjan;Savon parfumé;Boutique;11;2625 FCFA;28875 FCFA;-5484 FCFA;À l'heure
+21/03/2025;Bouaké;Café;Boutique;9;4325 FCFA;38925 FCFA;7634 FCFA;À l'heure
+21/03/2025;Korhogo;Riz 25 kg;Boutique;6;19150 FCFA;114900 FCFA;19150 FCFA;En retard
+21/03/2025;Abidjan;Riz 25 kg;Boutique;7;18825 FCFA;131775 FCFA;21225 FCFA;À l'heure
+22/03/2025;Bouaké;Huile 5 L;WhatsApp;10;7400 FCFA;74000 FCFA;10788 FCFA;À l'heure
+23/03/2025;abidjan;Riz 25 kg;WhatsApp;7;18825 FCFA;131775 FCFA;31534 FCFA;À l'heure
+24/03/2025;Korhogo;Sucre 5 kg;WhatsApp;8;4100 FCFA;32800 FCFA;2998 FCFA;En retard
+24/03/2025;Abidjan;Savon parfumé;Boutique;8;2575 FCFA;20600 FCFA;-5109 FCFA;À l'heure
+24/03/2025;Abidjan;Café;WhatsApp;8;4450 FCFA;35600 FCFA;7764 FCFA;À l'heure
+24/03/2025;ABJ;Savon parfumé;Boutique;6;2650 FCFA;15900 FCFA;-3064 FCFA;À l'heure
+25/03/2025;San-Pédro;Huile 5 L;Boutique;8;7300 FCFA;58400 FCFA;9022 FCFA;À l'heure
+25/03/2025;Bouaké;Riz 25 kg;Boutique;4;18250 FCFA;73000 FCFA;12052 FCFA;À l'heure
+25/03/2025;Yamoussoukro;Sucre 5 kg;Boutique;6;4000 FCFA;24000 FCFA;1785 FCFA;À l'heure
+25/03/2025;Bouaké;Savon parfumé;WhatsApp;6;2550 FCFA;15300 FCFA;-2604 FCFA;En retard
+26/03/2025;Abidjan;Café;Site web;11;4425 FCFA;48675 FCFA;13508 FCFA;À l'heure
+26/03/2025;Bouaké;Café;WhatsApp;8;4325 FCFA;34600 FCFA;8781 FCFA;À l'heure
+27/03/2025;Korhogo;Lait en poudre;WhatsApp;N/A;3425 FCFA;34250 FCFA;6430 FCFA;À l'heure
+27/03/2025;Bouaké;Café;WhatsApp;13;4225 FCFA;54925 FCFA;10884 FCFA;À l'heure
+27/03/2025;Bouaké;Riz 25 kg;Boutique;1;18650 FCFA;18650 FCFA;2426 FCFA;À l'heure
+28/03/2025;Korhogo;Café;Boutique;11;4350 FCFA;47850 FCFA;5769 FCFA;À l'heure
+28/03/2025;Abidjan;Huile 5 L;WhatsApp;12;7200 FCFA;86400 FCFA;15638 FCFA;À l'heure
+28/03/2025;Abidjan;Huile 5 L;Boutique;6;6950 FCFA;41700 FCFA;5465 FCFA;À l'heure
+29/03/2025;Yamoussoukro;Riz 25 kg;Boutique;2;19100 FCFA;38200 FCFA;5328 FCFA;À l'heure
+29/03/2025;Abidjan;Sucre 5 kg;WhatsApp;12;4250 FCFA;51000 FCFA;4520 FCFA;À l'heure
+29/03/2025;Bouaké;Lait en poudre;Site web;10;3450 FCFA;34500 FCFA;5045 FCFA;À l'heure
+30/03/2025;Yamoussoukro;Sucre 5 kg;Site web;11;4100 FCFA;45100 FCFA;3613 FCFA;À l'heure
+30/03/2025;Bouaké;Riz 25 kg;Boutique;9;19175 FCFA;172575 FCFA;34451 FCFA;À l'heure
+30/03/2025;Yamoussoukro;Riz 25 kg;WhatsApp;2;19075 FCFA;38150 FCFA;2575 FCFA;À l'heure
+31/03/2025;Bouake;Riz 25 kg;Boutique;2;18225 FCFA;36450 FCFA;4242 FCFA;À l'heure
+31/03/2025;Abidjan;Huile 5 L;Site web;10;7150 FCFA;71500 FCFA;3212 FCFA;À l'heure
+31/03/2025;Korhogo;Riz 25 kg;Boutique;1;17875 FCFA;17875 FCFA;3876 FCFA;En retard
+31/03/2025;Bouaké;Savon parfumé;WhatsApp;7;2575 FCFA;18025 FCFA;-4335 FCFA;À l'heure
+01/04/2025;Abidjan;Café;Boutique;9;4225 FCFA;38025 FCFA;9176 FCFA;À l'heure
+01/04/2025;Abidjan;Sucre 5 kg;WhatsApp;9;3950 FCFA;35550 FCFA;2770 FCFA;À l'heure
+02/04/2025;San-Pédro;Lait en poudre;Site web;12;3475 FCFA;41700 FCFA;5737 FCFA;En retard
+02/04/2025;Bouaké;Riz 25 kg;Site web;6;19175 FCFA;115050 FCFA;7048 FCFA;À l'heure
+03/04/2025;Korhogo;Savon parfumé;WhatsApp;7;2575 FCFA;18025 FCFA;-4878 FCFA;À l'heure
+03/04/2025;Abidjan;Riz 25 kg;WhatsApp;5;18200 FCFA;91000 FCFA;10825 FCFA;À l'heure
+03/04/2025;Yamoussoukro;Riz 25 kg;Site web;1;17850 FCFA;17850 FCFA;1353 FCFA;En retard
+04/04/2025;Abidjan;Riz 25 kg;Boutique;3;18075 FCFA;54225 FCFA;5704 FCFA;À l'heure
+04/04/2025;Abidjan;Café;Site web;7;4475 FCFA;31325 FCFA;8207 FCFA;À l'heure
+04/04/2025;Abidjan;Café;Site web;13;4375 FCFA;56875 FCFA;13923 FCFA;À l'heure
+04/04/2025;Abidjan;Sucre 5 kg;WhatsApp;7;4100 FCFA;28700 FCFA;3806 FCFA;À l'heure
+05/04/2025;Bouaké;Savon parfumé;Boutique;10;2700 FCFA;27000 FCFA;-7003 FCFA;En retard
+05/04/2025;Abidjan;Huile 5 L;WhatsApp;9;7125 FCFA;64125 FCFA;7028 FCFA;À l'heure
+05/04/2025;Bouaké;Café;WhatsApp;7;4350 FCFA;30450 FCFA;5470 FCFA;À l'heure
+05/04/2025;Korhogo;Café;WhatsApp;8;4150 FCFA;33200 FCFA;10493 FCFA;À l'heure
+06/04/2025;Bouaké;Sucre 5 kg;Boutique;6;4075 FCFA;24450 FCFA;1580 FCFA;À l'heure
+06/04/2025;Abidjan;Lait en poudre;WhatsApp;14;3375 FCFA;47250 FCFA;9383 FCFA;À l'heure
+06/04/2025;Korhogo;Riz 25 kg;Boutique;2;18400 FCFA;36800 FCFA;3339 FCFA;À l'heure
+07/04/2025;Korhogo;Sucre 5 kg;Boutique;10;4175 FCFA;41750 FCFA;3680 FCFA;À l'heure
+08/04/2025;abidjan;Savon parfumé;Boutique;8;2650 FCFA;21200 FCFA;-5465 FCFA;À l'heure
+08/04/2025;Korhogo;Savon parfume;Boutique;7;2500 FCFA;17500 FCFA;-3675 FCFA;À l'heure
+08/04/2025;Bouaké;Huile 5 L;WhatsApp;6;7375 FCFA;44250 FCFA;1167 FCFA;À l'heure
+09/04/2025;Bouaké;Café;Site web;9;4300 FCFA;38700 FCFA;11818 FCFA;À l'heure
+09/04/2025;Yamoussoukro;Riz 25 kg;WhatsApp;6;18550 FCFA;111300 FCFA;11498 FCFA;À l'heure
+09/04/2025;Abidjan;Riz 25 kg;Site web;N/A;19200 FCFA;57600 FCFA;10904 FCFA;À l'heure
+09/04/2025;Yamoussoukro;Lait en poudre;Boutique;8;3450 FCFA;27600 FCFA;3065 FCFA;À l'heure
+09/04/2025;Abidjan;Café;Boutique;11;4150 FCFA;45650 FCFA;9847 FCFA;À l'heure
+10/04/2025;Abidjan;Savon parfumé;Boutique;11;2625 FCFA;28875 FCFA;-5812 FCFA;À l'heure
+10/04/2025;Korhogo;Café;Boutique;10;4350 FCFA;43500 FCFA;12296 FCFA;En retard
+10/04/2025;San-Pédro;Riz 25 kg;WhatsApp;9;18450 FCFA;166050 FCFA;19419 FCFA;À l'heure
+11/04/2025;Bouaké;Savon parfumé;WhatsApp;11;2675 FCFA;29425 FCFA;-4354 FCFA;À l'heure
+11/04/2025;Bouaké;Riz 25 kg;WhatsApp;6;19175 FCFA;115050 FCFA;11598 FCFA;À l'heure
+11/04/2025;Abidjan;Huile 5 L;WhatsApp;8;6975 FCFA;55800 FCFA;8398 FCFA;À l'heure
+11/04/2025;Bouaké;Huile 5 L;Boutique;8;7375 FCFA;59000 FCFA;4698 FCFA;À l'heure
+11/04/2025;Abidjan;Riz 25 kg;Site web;4;18000 FCFA;72000 FCFA;5900 FCFA;À l'heure
+12/04/2025;Abidjan;Riz 25 kg;Boutique;4;18425 FCFA;73700 FCFA;16949 FCFA;À l'heure
+12/04/2025;San-Pédro;Riz 25 kg;Site web;1;18175 FCFA;18175 FCFA;2265 FCFA;À l'heure
+12/04/2025;Korhogo;Sucre 5 kg;Site web;10;4200 FCFA;42000 FCFA;6381 FCFA;À l'heure
+13/04/2025;Yamoussoukro;Huile 5 L;Site web;3;7100 FCFA;21300 FCFA;2900 FCFA;En retard
+13/04/2025;Korhogo;Sucre 5 kg;Boutique;11;4050 FCFA;44550 FCFA;6833 FCFA;En retard
+14/04/2025;Abidjan;Sucre 5 kg;Site web;8;3975 FCFA;31800 FCFA;3304 FCFA;À l'heure
+14/04/2025;Bouaké;Savon parfumé;Boutique;13;2575 FCFA;33475 FCFA;-11368 FCFA;À l'heure
+14/04/2025;San-Pédro;Savon parfumé;Boutique;11;2675 FCFA;29425 FCFA;-3776 FCFA;À l'heure
+14/04/2025;Korhogo;Riz 25 kg;Boutique;4;18350 FCFA;73400 FCFA;6417 FCFA;En retard
+15/04/2025;Yamoussoukro;Savon parfumé;Site web;8;2600 FCFA;20800 FCFA;-3420 FCFA;À l'heure
+15/04/2025;Abidjan;Café;WhatsApp;11;4175 FCFA;45925 FCFA;8741 FCFA;À l'heure
+15/04/2025;Abidjan;Savon parfumé;Boutique;7;2575 FCFA;18025 FCFA;-2749 FCFA;À l'heure
+15/04/2025;Abidjan;Riz 25 kg;Boutique;5;18950 FCFA;94750 FCFA;20446 FCFA;À l'heure
+2025-04-15;Abidjan;Sucre 5 kg;WhatsApp;10;4075 FCFA;40750 FCFA;3097 FCFA;À l'heure
+16/04/2025;San-Pédro;Sucre 5 kg;Boutique;8;4025 FCFA;32200 FCFA;5250 FCFA;À l'heure
+16/04/2025;Korhogo;Café;Boutique;12;4400 FCFA;52800 FCFA;10045 FCFA;À l'heure
+17/04/2025;Bouaké;Café;WhatsApp;10;4400 FCFA;44000 FCFA;12670 FCFA;À l'heure
+18/04/2025;Abidjan;Café;WhatsApp;6;4450 FCFA;26700 FCFA;6331 FCFA;À l'heure
+18/04/2025;San-Pédro;Huile 5 L;WhatsApp;10;7475 FCFA;74750 FCFA;4492 FCFA;À l'heure
+18/04/2025;Abidjan;Café;Site web;6;4250 FCFA;25500 FCFA;5325 FCFA;À l'heure
+19/04/2025;San-Pédro;Café;Boutique;9;4300 FCFA;38700 FCFA;9329 FCFA;À l'heure
+19/04/2025;Bouaké;Riz 25 kg;Boutique;4;17950 FCFA;71800 FCFA;12198 FCFA;À l'heure
+19/04/2025;Yamoussoukro;Huile 5 L;Boutique;9;7350 FCFA;66150 FCFA;9597 FCFA;À l'heure
+20/04/2025;Abidjan;Lait en poudre;Boutique;17;3350 FCFA;56950 FCFA;8378 FCFA;En retard
+20/04/2025;Abidjan;Savon parfumé;Site web;9;2575 FCFA;23175 FCFA;-5957 FCFA;À l'heure
+20/04/2025;Abidjan;Café;WhatsApp;8;4350 FCFA;34800 FCFA;6292 FCFA;À l'heure
+20/04/2025;San-Pédro;Sucre 5 kg;WhatsApp;;4100 FCFA;45100 FCFA;1333 FCFA;À l'heure
+21/04/2025;Abidjan;Huile 5 L;Boutique;17;7100 FCFA;120700 FCFA;17547 FCFA;À l'heure
+21/04/2025;Korhogo;Lait en poudre;Boutique;8;3525 FCFA;28200 FCFA;5562 FCFA;À l'heure
+21/04/2025;Bouaké;Café;WhatsApp;6;4300 FCFA;25800 FCFA;3667 FCFA;À l'heure
+22/04/2025;Abidjan;Huile 5 L;Site web;13;7125 FCFA;92625 FCFA;10520 FCFA;À l'heure
+22/04/2025;Yamoussoukro;Riz 25 kg;WhatsApp;2;18125 FCFA;36250 FCFA;5248 FCFA;À l'heure
+22/04/2025;Bouaké;Savon parfumé;Boutique;9;2625 FCFA;23625 FCFA;-4215 FCFA;À l'heure
+23/04/2025;Abidjan;Lait en poudre;Boutique;9;3525 FCFA;31725 FCFA;3877 FCFA;À l'heure
+23/04/2025;Bouaké;Riz 25 kg;Boutique;5;18975 FCFA;94875 FCFA;17570 FCFA;En retard
+24/04/2025;Bouaké;Lait en poudre;WhatsApp;10;3375 FCFA;33750 FCFA;6984 FCFA;En retard
+24/04/2025;San-Pédro;Café;WhatsApp;11;4225 FCFA;46475 FCFA;10682 FCFA;À l'heure
+24/04/2025;Bouaké;Café;WhatsApp;11;4300 FCFA;47300 FCFA;12166 FCFA;À l'heure
+25/04/2025;Yamoussoukro;Sucre 5 kg;Boutique;4;4050 FCFA;16200 FCFA;1959 FCFA;À l'heure
+25/04/2025;Korhogo;Riz 25 kg;Boutique;3;17975 FCFA;53925 FCFA;5614 FCFA;En retard
+26/04/2025;Bouaké;Lait en poudre;WhatsApp;2;3375 FCFA;6750 FCFA;1176 FCFA;À l'heure
+26/04/2025;Bouaké;Riz 25 kg;WhatsApp;5;18575 FCFA;92875 FCFA;6245 FCFA;À l'heure
+26/04/2025;Korhogo;Riz 25 kg;WhatsApp;4;18075 FCFA;72300 FCFA;3149 FCFA;À l'heure
+26/04/2025;Abidjan;Sucre 5 kg;WhatsApp;10;4050 FCFA;40500 FCFA;5105 FCFA;À l'heure
+26/04/2025;Bouaké;Riz 25 kg;WhatsApp;1;19175 FCFA;19175 FCFA;2057 FCFA;À l'heure
+27/04/2025;Yamoussoukro;Sucre 5 kg;WhatsApp;12;4250 FCFA;51000 FCFA;4180 FCFA;À l'heure
+27/04/2025;Korhogo;Savon parfumé;Boutique;12;2550 FCFA;30600 FCFA;-6810 FCFA;À l'heure
+2025-04-27;Korhogo;Café;Boutique;7;4300 FCFA;30100 FCFA;7712 FCFA;À l'heure
+28/04/2025;Bouaké;Sucre 5 kg;Boutique;11;4075 FCFA;44825 FCFA;4881 FCFA;À l'heure
+28/04/2025;Yamoussoukro;Sucre 5 kg;Boutique;10;4100 FCFA;41000 FCFA;2851 FCFA;À l'heure
+28/04/2025;Yamoussoukro;Savon parfumé;WhatsApp;11;2550 FCFA;28050 FCFA;-4008 FCFA;En retard
+29/04/2025;San-Pédro;Huile 5 L;WhatsApp;11;7250 FCFA;79750 FCFA;5391 FCFA;À l'heure
+29/04/2025;Abidjan;Savon parfumé;Boutique;15;2575 FCFA;38625 FCFA;-4046 FCFA;En retard
+29/04/2025;Abidjan;Huile 5 L;Boutique;12;7100 FCFA;85200 FCFA;7315 FCFA;En retard
+30/04/2025;Abidjan;Sucre 5 kg;WhatsApp;11;3975 FCFA;43725 FCFA;3081 FCFA;À l'heure
+30/04/2025;Korhogo;Café;Boutique;17;4375 FCFA;74375 FCFA;17409 FCFA;En retard
+01/05/2025;Abidjan;Huile 5 L;Boutique;7;7200 FCFA;50400 FCFA;6569 FCFA;En retard
+01/05/2025;Yamoussoukro;Savon parfumé;Site web;14;2675 FCFA;37450 FCFA;-8215 FCFA;À l'heure
+01/05/2025;Bouaké;Huile 5 L;WhatsApp;10;7225 FCFA;72250 FCFA;8989 FCFA;En retard
+01/05/2025;Abidjan;Savon parfumé;Boutique;9;2625 FCFA;23625 FCFA;-5371 FCFA;À l'heure
+01/05/2025;Korhogo;Savon parfume;WhatsApp;11;2600 FCFA;28600 FCFA;-5257 FCFA;En retard
+02/05/2025;Abidjan;Savon parfumé;Boutique;6;2650 FCFA;15900 FCFA;-2141 FCFA;À l'heure
+02/05/2025;Bouaké;Huile 5 L;Boutique;9;6975 FCFA;62775 FCFA;4862 FCFA;À l'heure
+02/05/2025;Abidjan;Sucre 5 kg;Site web;10;4250 FCFA;42500 FCFA;3313 FCFA;En retard
+03/05/2025;Abidjan;Riz 25 kg;WhatsApp;2;18250 FCFA;36500 FCFA;6769 FCFA;À l'heure
+03/05/2025;Abidjan;Riz 25 kg;WhatsApp;8;19225 FCFA;153800 FCFA;21523 FCFA;En retard
+03/05/2025;Bouaké;Café;WhatsApp;12;4150 FCFA;49800 FCFA;11288 FCFA;À l'heure
+03/05/2025;Yamoussoukro;Riz 25 kg;WhatsApp;7;18575 FCFA;130025 FCFA;24083 FCFA;À l'heure
+04/05/2025;San-Pédro;Savon parfumé;Boutique;9;2700 FCFA;24300 FCFA;-6012 FCFA;À l'heure
+04/05/2025;San-Pédro;Savon parfumé;Boutique;10;2525 FCFA;25250 FCFA;-5848 FCFA;En retard
+04/05/2025;Bouaké;Riz 25 kg;Boutique;5;18875 FCFA;94375 FCFA;15814 FCFA;À l'heure
+05/05/2025;Bouaké;Huile 5 L;WhatsApp;15;7175 FCFA;107625 FCFA;20733 FCFA;À l'heure
+05/05/2025;San-Pédro;Savon parfumé;WhatsApp;9;2600 FCFA;23400 FCFA;-6882 FCFA;À l'heure
+05/05/2025;Yamoussoukro;Riz 25 kg;Boutique;5;18800 FCFA;94000 FCFA;18176 FCFA;À l'heure
+06/05/2025;Abidjan;Riz 25 kg;Boutique;3;18525 FCFA;55575 FCFA;3928 FCFA;En retard
+06/05/2025;Korhogo;Sucre 5 kg;Site web;11;4075 FCFA;44825 FCFA;5485 FCFA;En retard
+07/05/2025;Korhogo;Sucre 5 kg;Boutique;7;4225 FCFA;29575 FCFA;2286 FCFA;À l'heure
+08/05/2025;Bouaké;Lait en poudre;WhatsApp;11;3400 FCFA;37400 FCFA;9213 FCFA;À l'heure
+08/05/2025;Korhogo;Savon parfumé;Boutique;11;2700 FCFA;29700 FCFA;-1672 FCFA;À l'heure
+08/05/2025;Korhogo;Savon parfumé;Boutique;8;2625 FCFA;21000 FCFA;-4383 FCFA;À l'heure
+09/05/2025;Korhogo;Riz 25 kg;WhatsApp;4;19025 FCFA;76100 FCFA;6800 FCFA;En retard
+09/05/2025;Abidjan;Café;Boutique;6;4425 FCFA;26550 FCFA;8245 FCFA;À l'heure
+09/05/2025;Bouaké;Lait en poudre;Boutique;13;3300 FCFA;42900 FCFA;7665 FCFA;À l'heure
+2025-05-10;Bouaké;Sucre 5 kg;Site web;12;3975 FCFA;47700 FCFA;6540 FCFA;En retard
+10/05/2025;Bouaké;Huile 5 L;Boutique;14;7125 FCFA;99750 FCFA;10042 FCFA;À l'heure
+11/05/2025;Abidjan;Huile 5 L;Boutique;14;7200 FCFA;100800 FCFA;12674 FCFA;?
+11/05/2025;Yamoussoukro;Riz 25 kg;Boutique;8;18500 FCFA;148000 FCFA;7660 FCFA;À l'heure
+12/05/2025;San-Pédro;Riz 25 kg;Site web;5;18975 FCFA;94875 FCFA;8731 FCFA;En retard
+12/05/2025;Bouaké;Huile 5 L;Boutique;11;7050 FCFA;77550 FCFA;10624 FCFA;À l'heure
+12/05/2025;Yamoussoukro;Riz 25 kg;WhatsApp;4;18000 FCFA;72000 FCFA;12187 FCFA;À l'heure
+12/05/2025;Abidjan;Café;Boutique;12;4200 FCFA;50400 FCFA;12656 FCFA;À l'heure
+13/05/2025;San-Pédro;Sucre 5 kg;WhatsApp;13;4150 FCFA;53950 FCFA;1736 FCFA;À l'heure
+13/05/2025;Abidjan;Lait en poudre;Boutique;6;3300 FCFA;19800 FCFA;2753 FCFA;À l'heure
+13/05/2025;Bouaké;Sucre 5 kg;Boutique;14;4100 FCFA;57400 FCFA;5072 FCFA;À l'heure
+14/05/2025;San-Pédro;Riz 25 kg;Boutique;6;18575 FCFA;111450 FCFA;15386 FCFA;À l'heure
+14/05/2025;Yamoussoukro;Huile 5 L;WhatsApp;10;7475 FCFA;74750 FCFA;8922 FCFA;À l'heure
+14/05/2025;Abidjan;Lait en poudre;WhatsApp;13;3275 FCFA;42575 FCFA;9236 FCFA;À l'heure
+15/05/2025;Abidjan;Riz 25 kg;Boutique;4;18175 FCFA;72700 FCFA;5389 FCFA;À l'heure
+15/05/2025;Yamoussoukro;Savon parfumé;WhatsApp;6;2600 FCFA;15600 FCFA;-1971 FCFA;À l'heure
+15/05/2025;Korhogo;Riz 25 kg;Boutique;3;19025 FCFA;57075 FCFA;10075 FCFA;En retard
+16/05/2025;Yamoussoukro;Sucre 5 kg;Boutique;10;4075 FCFA;40750 FCFA;4092 FCFA;À l'heure
+16/05/2025;Abidjan;Lait en poudre;WhatsApp;9;3400 FCFA;30600 FCFA;4736 FCFA;À l'heure
+16/05/2025;San-Pédro;Savon parfume;WhatsApp;9;2500 FCFA;22500 FCFA;-3134 FCFA;À l'heure
+17/05/2025;Abidjan;Huile 5 L;WhatsApp;7;7175 FCFA;50225 FCFA;7056 FCFA;À l'heure
+17/05/2025;Abidjan;Huile 5 L;Boutique;10;7200 FCFA;72000 FCFA;5342 FCFA;À l'heure
+17/05/2025;Abidjan;Sucre 5 kg;Site web;10;4075 FCFA;40750 FCFA;3260 FCFA;À l'heure
+17/05/2025;San-Pédro;Savon parfumé;Boutique;6;2650 FCFA;15900 FCFA;-2540 FCFA;À l'heure
+18/05/2025;Abidjan;Riz 25 kg;WhatsApp;7;18150 FCFA;127050 FCFA;21674 FCFA;À l'heure
+18/05/2025;San-Pédro;Lait en poudre;WhatsApp;9;3525 FCFA;31725 FCFA;2466 FCFA;À l'heure
+18/05/2025;Abidjan;Riz 25 kg;WhatsApp;6;19200 FCFA;115200 FCFA;14450 FCFA;À l'heure
+18/05/2025;San-Pédro;Huile 5 L;Boutique;8;6975 FCFA;55800 FCFA;5848 FCFA;À l'heure
+19/05/2025;Korhogo;Savon parfumé;Boutique;17;2525 FCFA;42925 FCFA;-12890 FCFA;À l'heure
+19/05/2025;Abidjan;Sucre 5 kg;WhatsApp;13;4025 FCFA;52325 FCFA;2441 FCFA;À l'heure
+20/05/2025;Abidjan;Savon parfumé;WhatsApp;8;2625 FCFA;21000 FCFA;-3725 FCFA;À l'heure
+20/05/2025;Abidjan;Savon parfumé;WhatsApp;6;2675 FCFA;16050 FCFA;-3593 FCFA;À l'heure
+20/05/2025;Abidjan;Lait en poudre;WhatsApp;8;3425 FCFA;27400 FCFA;4163 FCFA;À l'heure
+21/05/2025;San-Pédro;Savon parfumé;Site web;10;2650 FCFA;26500 FCFA;-8600 FCFA;À l'heure
+21/05/2025;Abidjan;Riz 25 kg;WhatsApp;2;19225 FCFA;38450 FCFA;4442 FCFA;À l'heure
+21/05/2025;San-Pédro;Huile 5 L;Boutique;8;7325 FCFA;58600 FCFA;6780 FCFA;À l'heure
+21/05/2025;Korhogo;Huile 5 L;Boutique;8;7250 FCFA;58000 FCFA;9496 FCFA;À l'heure
+22/05/2025;Abidjan;Riz 25 kg;Boutique;4;18400 FCFA;73600 FCFA;14632 FCFA;À l'heure
+22/05/2025;Abidjan;Riz 25 kg;Boutique;6;17975 FCFA;107850 FCFA;7577 FCFA;À l'heure
+23/05/2025;Abidjan;Lait en poudre;WhatsApp;10;3425 FCFA;34250 FCFA;5022 FCFA;À l'heure
+23/05/2025;San-Pédro;Huile 5 L;Boutique;17;7075 FCFA;120275 FCFA;7642 FCFA;À l'heure
+24/05/2025;San-Pédro;Huile 5 L;Boutique;10;7200 FCFA;72000 FCFA;12966 FCFA;À l'heure
+24/05/2025;Yamoussoukro;Lait en poudre;Boutique;9;3350 FCFA;30150 FCFA;5005 FCFA;À l'heure
+25/05/2025;San-Pédro;Café;WhatsApp;8;4125 FCFA;33000 FCFA;9276 FCFA;À l'heure
+25/05/2025;Yamoussoukro;Huile 5 L;WhatsApp;1;7075 FCFA;7075 FCFA;660 FCFA;En retard
+25/05/2025;Abidjan;Riz 25 kg;WhatsApp;1;18775 FCFA;18775 FCFA;4535 FCFA;À l'heure
+25/05/2025;Bouaké;Lait en poudre;Boutique;7;3325 FCFA;23275 FCFA;4359 FCFA;À l'heure
+26/05/2025;Bouaké;Café;Site web;5;4475 FCFA;22375 FCFA;3590 FCFA;À l'heure
+26/05/2025;San-Pédro;Café;WhatsApp;12;4125 FCFA;49500 FCFA;12646 FCFA;À l'heure
+27/05/2025;San-Pédro;Riz 25 kg;WhatsApp;1;18175 FCFA;18175 FCFA;4043 FCFA;À l'heure
+27/05/2025;Abidjan;Savon parfumé;WhatsApp;6;2625 FCFA;15750 FCFA;-2665 FCFA;À l'heure
+27/05/2025;Abidjan;Café;Boutique;11;4275 FCFA;47025 FCFA;11219 FCFA;À l'heure
+27/05/2025;Abidjan;Café;Boutique;7;4275 FCFA;29925 FCFA;5674 FCFA;En retard
+27/05/2025;San-Pédro;Lait en poudre;Site web;11;3475 FCFA;38225 FCFA;2253 FCFA;À l'heure
+28/05/2025;San-Pédro;Sucre 5 kg;WhatsApp;11;4050 FCFA;44550 FCFA;3835 FCFA;À l'heure
+28/05/2025;Yamoussoukro;Sucre 5 kg;Boutique;11;4000 FCFA;44000 FCFA;1710 FCFA;À l'heure
+29/05/2025;Korhogo;Huile 5 L;WhatsApp;12;7000 FCFA;84000 FCFA;7139 FCFA;À l'heure
+29/05/2025;Abidjan;Huile 5 L;Site web;17;7300 FCFA;124100 FCFA;7106 FCFA;À l'heure
+30/05/2025;Bouaké;Café;WhatsApp;10;4200 FCFA;42000 FCFA;8492 FCFA;En retard
+30/05/2025;Abidjan;Café;WhatsApp;1;4225 FCFA;4225 FCFA;894 FCFA;À l'heure
+31/05/2025;San-Pédro;Riz 25 kg;Site web;3;17975 FCFA;53925 FCFA;6385 FCFA;À l'heure
+31/05/2025;Korhogo;Riz 25 kg;Site web;3;17825 FCFA;53475 FCFA;3922 FCFA;À l'heure
+01/06/2025;Bouaké;Lait en poudre;Boutique;5;3300 FCFA;16500 FCFA;1940 FCFA;À l'heure
+01/06/2025;ABJ;Savon parfumé;Site web;10;2525 FCFA;25250 FCFA;-4292 FCFA;À l'heure
+01/06/2025;Yamoussoukro;Café;WhatsApp;6;4200 FCFA;25200 FCFA;4946 FCFA;À l'heure
+02/06/2025;San-Pédro;Café;Boutique;6;4325 FCFA;25950 FCFA;6898 FCFA;À l'heure
+02/06/2025;San-Pédro;Lait en poudre;Boutique;9;3475 FCFA;31275 FCFA;7701 FCFA;À l'heure
+03/06/2025;Bouaké;Lait en poudre;WhatsApp;900;3400 FCFA;34000 FCFA;4539 FCFA;À l'heure
+03/06/2025;Korhogo;Savon parfumé;WhatsApp;10;2675 FCFA;26750 FCFA;-6713 FCFA;À l'heure
+03/06/2025;Bouaké;Riz 25 kg;Boutique;8;18725 FCFA;149800 FCFA;15042 FCFA;À l'heure
+03/06/2025;Korhogo;Savon parfumé;Boutique;11;2525 FCFA;27775 FCFA;-3862 FCFA;À l'heure
+04/06/2025;Abidjan;Huile 5 L;Boutique;9;7050 FCFA;63450 FCFA;5668 FCFA;À l'heure
+04/06/2025;Korhogo;Huile 5 L;Boutique;9;7000 FCFA;63000 FCFA;9403 FCFA;En retard
+04/06/2025;Bouaké; Huile 5 L ;WhatsApp;5;7025 FCFA;35125 FCFA;562 FCFA;À l'heure
+05/06/2025;Korhogo;Savon parfumé;Boutique;7;2600 FCFA;18200 FCFA;-1581 FCFA;À l'heure
+05/06/2025;Bouaké;Riz 25 kg;WhatsApp;6;17975 FCFA;107850 FCFA;10684 FCFA;À l'heure
+05/06/2025;Abidjan;Lait en poudre;Boutique;9;3500 FCFA;31500 FCFA;3653 FCFA;En retard
+05/06/2025;Bouaké;Riz 25 kg;Boutique;2;18900 FCFA;37800 FCFA;7315 FCFA;En retard
+05/06/2025;Abidjan;Café;WhatsApp;7;4200 FCFA;29400 FCFA;6798 FCFA;En retard
+06/06/2025;Korhogo;Savon parfumé;Boutique;7;2550 FCFA;17850 FCFA;-5790 FCFA;À l'heure
+06/06/2025;Bouake;Lait en poudre;WhatsApp;8;3375 FCFA;27000 FCFA;5885 FCFA;À l'heure
+06/06/2025;Korhogo;Riz 25 kg;Boutique;5;18150 FCFA;90750 FCFA;8362 FCFA;À l'heure
+06/06/2025;Korhogo;Huile 5 L;WhatsApp;11;7125 FCFA;78375 FCFA;12959 FCFA;En retard
+07/06/2025;Bouaké;Riz 25 kg;WhatsApp;9;18250 FCFA;164250 FCFA;34482 FCFA;En retard
+07/06/2025;Abidjan;Sucre 5 kg;Boutique;9;3975 FCFA;35775 FCFA;4029 FCFA;À l'heure
+07/06/2025;Korhogo;Huile 5 L;WhatsApp;8;7350 FCFA;58800 FCFA;2196 FCFA;En retard
+08/06/2025;Abidjan;Riz 25 kg;Boutique;2;18575 FCFA;37150 FCFA;3913 FCFA;À l'heure
+08/06/2025;Abidjan;Huile 5 L;Boutique;12;7100 FCFA;85200 FCFA;10118 FCFA;En retard
+08/06/2025;ABJ;Savon parfumé;WhatsApp;11;2700 FCFA;29700 FCFA;-6294 FCFA;À l'heure
+09/06/2025;Korhogo;Lait en poudre;Site web;16;3275 FCFA;52400 FCFA;5221 FCFA;En retard
+09/06/2025;Korhogo;Riz 25 kg;WhatsApp;4;18725 FCFA;74900 FCFA;12192 FCFA;À l'heure
+09/06/2025;San-Pédro;Huile 5 L;WhatsApp;7;7450 FCFA;52150 FCFA;7659 FCFA;À l'heure
+10/06/2025;Abidjan;Savon parfumé;Boutique;11;2675 FCFA;29425 FCFA;-4726 FCFA;À l'heure
+10/06/2025;Bouaké;Sucre 5 kg;Boutique;7;3975 FCFA;27825 FCFA;3359 FCFA;À l'heure
+10/06/2025;Bouaké;Huile 5 L;WhatsApp;7;7300 FCFA;51100 FCFA;3950 FCFA;À l'heure
+11/06/2025;Abidjan; Riz 25 kg ;Boutique;1;18925 FCFA;18925 FCFA;3608 FCFA;À l'heure
+11/06/2025;Abidjan;Savon parfumé;Boutique;8;2575 FCFA;20600 FCFA;-3306 FCFA;À l'heure
+11/06/2025;Abidjan;Riz 25 kg;Boutique;4;18200 FCFA;72800 FCFA;10311 FCFA;À l'heure
+11/06/2025;Korhogo;Savon parfumé;Boutique;1;2675 FCFA;2675 FCFA;-550 FCFA;À l'heure
+12/06/2025;Abidjan;Café;Boutique;11;4350 FCFA;47850 FCFA;17779 FCFA;En retard
+12/06/2025;Abidjan;Riz 25 kg;Boutique;1;19125 FCFA;19125 FCFA;4398 FCFA;À l'heure
+12/06/2025;Bouaké;Lait en poudre;Site web;11;3425 FCFA;37675 FCFA;6903 FCFA;À l'heure
+12/06/2025;Yamoussoukro;Riz 25 kg;Boutique;8;18375 FCFA;147000 FCFA;10958 FCFA;À l'heure
+12/06/2025;Abidjan;Café;WhatsApp;4;4300 FCFA;17200 FCFA;5077 FCFA;À l'heure
+13/06/2025;San-Pédro;Riz 25 kg;Site web;3;18700 FCFA;56100 FCFA;5184 FCFA;À l'heure
+13/06/2025;Abidjan;Savon parfumé;Site web;10;2675 FCFA;26750 FCFA;-7928 FCFA;À l'heure
+13/06/2025;Korhogo;Sucre 5 kg;WhatsApp;10;4100 FCFA;41000 FCFA;3040 FCFA;En retard
+13/06/2025;Korhogo;Huile 5 L;WhatsApp;15;7375 FCFA;110625 FCFA;10713 FCFA;À l'heure
+14/06/2025;Bouaké;Huile 5 L;Site web;8;7075 FCFA;56600 FCFA;5410 FCFA;À l'heure
+14/06/2025;Abidjan;Huile 5 L;Boutique;13;7150 FCFA;92950 FCFA;14216 FCFA;À l'heure
+14/06/2025;Yamoussoukro;Sucre 5 kg;Boutique;9;4150 FCFA;37350 FCFA;4874 FCFA;À l'heure
+15/06/2025;Yamoussoukro;Riz 25 kg;WhatsApp;3;17775 FCFA;53325 FCFA;5131 FCFA;À l'heure
+15/06/2025;Bouaké;Riz 25 kg;Boutique;3;18675 FCFA;56025 FCFA;5278 FCFA;À l'heure
+15/06/2025;Abidjan;Savon parfumé;Site web;9;2575 FCFA;23175 FCFA;-3754 FCFA;À l'heure
+15/06/2025;Korhogo;Sucre 5 kg;Boutique;15;4250 FCFA;63750 FCFA;-3355 FCFA;En retard
+16/06/2025;Korhogo;Riz 25 kg;WhatsApp;8;18975 FCFA;151800 FCFA;19504 FCFA;En retard
+16/06/2025;Abidjan;Savon parfumé;Boutique;7;2550 FCFA;17850 FCFA;-3851 FCFA;À l'heure
+16/06/2025;Korhogo;Huile 5 L;Boutique;2;7450 FCFA;14900 FCFA;1226 FCFA;À l'heure
+16/06/2025;Korhogo;Café;Boutique;9;4400 FCFA;39600 FCFA;10985 FCFA;À l'heure
+16/06/2025;Korhogo;Savon parfumé;Site web;11;2500 FCFA;27500 FCFA;-4153 FCFA;En retard
+17/06/2025;ABJ;Café;Boutique;8;4225 FCFA;33800 FCFA;8026 FCFA;À l'heure
+17/06/2025;San-Pédro;Riz 25 kg;WhatsApp;1;18450 FCFA;18450 FCFA;2396 FCFA;À l'heure
+17/06/2025;Korhogo;Riz 25 kg;Site web;11;17850 FCFA;196350 FCFA;28937 FCFA;À l'heure
+17/06/2025;Abidjan;Lait en poudre;WhatsApp;5;3350 FCFA;16750 FCFA;2331 FCFA;À l'heure
+17/06/2025;Korhogo;Sucre 5 kg;WhatsApp;11;4150 FCFA;45650 FCFA;2693 FCFA;En retard
+18/06/2025;Bouaké;Huile 5 L;WhatsApp;9;7225 FCFA;65025 FCFA;8227 FCFA;À l'heure
+18/06/2025;abidjan;Huile 5 L;Boutique;7;6950 FCFA;48650 FCFA;7992 FCFA;À l'heure
+18/06/2025;Abidjan;Café;Boutique;5;4150 FCFA;20750 FCFA;5835 FCFA;À l'heure
+18/06/2025;Bouaké;Huile 5 L;WhatsApp;10;7125 FCFA;71250 FCFA;8753 FCFA;À l'heure
+18/06/2025;Bouaké;Huile 5 L;WhatsApp;10;7425 FCFA;74250 FCFA;7303 FCFA;À l'heure
+19/06/2025;Bouaké;Riz 25 kg;Boutique;7;18725 FCFA;131075 FCFA;25708 FCFA;À l'heure
+19/06/2025;Abidjan;Huile 5 L;WhatsApp;13;7475 FCFA;97175 FCFA;1468 FCFA;À l'heure
+19/06/2025;Korhogo;Riz 25 kg;Boutique;8;17950 FCFA;143600 FCFA;25614 FCFA;À l'heure
+19/06/2025;Yamoussoukro;Café;Boutique;8;4250 FCFA;34000 FCFA;9759 FCFA;À l'heure
+20/06/2025;Korhogo;Huile 5 L;Boutique;9;7450 FCFA;67050 FCFA;5285 FCFA;En retard
+20/06/2025;Bouaké;Savon parfumé;Boutique;10;2525 FCFA;25250 FCFA;-3925 FCFA;À l'heure
+20/06/2025;Yamoussoukro;Riz 25 kg;Boutique;7;19050 FCFA;133350 FCFA;23788 FCFA;À l'heure
+20/06/2025;Korhogo;Café;Boutique;9;4350 FCFA;39150 FCFA;8881 FCFA;En retard
+21/06/2025;Yamoussoukro;Lait en poudre;WhatsApp;9;3375 FCFA;30375 FCFA;4121 FCFA;À l'heure
+21/06/2025;San-Pédro;Café;Boutique;1;4300 FCFA;4300 FCFA;696 FCFA;À l'heure
+21/06/2025;Bouaké;Savon parfumé;WhatsApp;11;2675 FCFA;29425 FCFA;-5165 FCFA;À l'heure
+21/06/2025;Abidjan;Café;Site web;7;4350 FCFA;30450 FCFA;8842 FCFA;À l'heure
+22/06/2025;Abidjan;Sucre 5 kg;Boutique;11;4025 FCFA;44275 FCFA;5457 FCFA;À l'heure
+22/06/2025;Abidjan;Savon parfumé;Site web;7;2675 FCFA;18725 FCFA;-4360 FCFA;À l'heure
+22/06/2025;Korhogo;Savon parfumé;Boutique;voir facture;2675 FCFA;24075 FCFA;-5641 FCFA;À l'heure
+22/06/2025;Abidjan;Café;WhatsApp;5;4475 FCFA;22375 FCFA;5611 FCFA;À l'heure
+22/06/2025;abidjan;Savon parfumé;Boutique;9;2525 FCFA;22725 FCFA;-6305 FCFA;À l'heure
+23/06/2025;Bouaké;Café;Boutique;12;4400 FCFA;52800 FCFA;11153 FCFA;À l'heure
+23/06/2025;Yamoussoukro;Riz 25 kg;Boutique;6;18300 FCFA;109800 FCFA;11150 FCFA;À l'heure
+23/06/2025;Yamoussoukro;Huile 5 L;Boutique;14;7275 FCFA;101850 FCFA;14687 FCFA;À l'heure
+23/06/2025;Korhogo;Café;Site web;7;4325 FCFA;30275 FCFA;8309 FCFA;À l'heure
+23/06/2025;Yamoussoukro;Huile 5 L;WhatsApp;10;7000 FCFA;70000 FCFA;4738 FCFA;En retard
+24/06/2025;Abidjan;Savon parfumé;Boutique;8;2525 FCFA;20200 FCFA;-3987 FCFA;À l'heure
+24/06/2025;San-Pédro;Riz 25 kg;WhatsApp;5;18050 FCFA;90250 FCFA;10259 FCFA;À l'heure
+24/06/2025;Yamoussoukro;Huile 5 L;Boutique;11;7125 FCFA;78375 FCFA;3570 FCFA;À l'heure
+25/06/2025;Bouaké;Sucre 5 kg;Site web;10;4175 FCFA;41750 FCFA;4328 FCFA;À l'heure
+25/06/2025;Yamoussoukro;Café;Boutique;8;4150 FCFA;33200 FCFA;8600 FCFA;En retard
+25/06/2025;Abidjan;Savon parfumé;Boutique;6;2600 FCFA;15600 FCFA;-2343 FCFA;En retard
+26/06/2025;Korhogo;Riz 25 kg;Boutique;6;18225 FCFA;109350 FCFA;15886 FCFA;En retard
+26/06/2025;Korhogo;Riz 25 kg;WhatsApp;2;18125 FCFA;36250 FCFA;6510 FCFA;À l'heure
+26/06/2025;ABJ;Café;Site web;13;4300 FCFA;55900 FCFA;13773 FCFA;À l'heure
+27/06/2025;Abidjan;Savon parfumé;Boutique;9;2625 FCFA;23625 FCFA;-4487 FCFA;À l'heure
+27/06/2025;Abidjan;Riz 25 kg;Boutique;6;17775 FCFA;106650 FCFA;10855 FCFA;À l'heure
+28/06/2025;Yamoussoukro;Café;Boutique;6;4300 FCFA;25800 FCFA;6084 FCFA;À l'heure
+28/06/2025;Abidjan;Riz 25 kg;WhatsApp;2;17825 FCFA;35650 FCFA;7685 FCFA;À l'heure
+28/06/2025;San-Pédro;Lait en poudre;Boutique;8;3375 FCFA;27000 FCFA;3935 FCFA;À l'heure
+28/06/2025;San-Pédro;Huile 5 L;WhatsApp;8;7475 FCFA;59800 FCFA;7714 FCFA;À l'heure
+29/06/2025;Abidjan;Huile 5 L;WhatsApp;13;7025 FCFA;91325 FCFA;12142 FCFA;À l'heure
+29/06/2025;Bouaké;Riz 25 kg;Boutique;1;18525 FCFA;18525 FCFA;2753 FCFA;À l'heure
+30/06/2025;Korhogo;Huile 5 L;Boutique;13;7025 FCFA;91325 FCFA;1051 FCFA;À l'heure
+30/06/2025;San-Pédro;Café;WhatsApp;16;4225 FCFA;67600 FCFA;17285 FCFA;À l'heure
+30/06/2025;Korhogo;Lait en poudre;Boutique;11;3325 FCFA;36575 FCFA;3084 FCFA;En retard
+30/06/2025;Abidjan;Lait en poudre;Boutique;8;3450 FCFA;27600 FCFA;5620 FCFA;À l'heure
+30/06/2025;Abidjan;Sucre 5 kg;WhatsApp;14;4125 FCFA;57750 FCFA;7550 FCFA;À l'heure
+01/07/2025;San-Pédro;Riz 25 kg;WhatsApp;8;18125 FCFA;145000 FCFA;20429 FCFA;À l'heure
+01/07/2025;Abidjan;Huile 5 L;Site web;4;6975 FCFA;27900 FCFA;5963 FCFA;À l'heure
+01/07/2025;abidjan;Sucre 5 kg;WhatsApp;10;4000 FCFA;40000 FCFA;3084 FCFA;À l'heure
+02/07/2025;Abidjan;Huile 5 L;WhatsApp;12;6925 FCFA;83100 FCFA;12407 FCFA;À l'heure
+02/07/2025;Yamoussoukro;Sucre 5 kg;Boutique;6;4125 FCFA;24750 FCFA;2899 FCFA;À l'heure
+02/07/2025;Abidjan;Riz 25 kg;WhatsApp;2;18475 FCFA;36950 FCFA;5738 FCFA;À l'heure
+02/07/2025;ABJ;Sucre 5 kg;Site web;11;3975 FCFA;43725 FCFA;2287 FCFA;À l'heure
+02/07/2025;San-Pédro;Café;Site web;4;4200 FCFA;16800 FCFA;2301 FCFA;À l'heure
+03/07/2025;Bouaké;Savon parfumé;WhatsApp;7;2600 FCFA;18200 FCFA;-3736 FCFA;À l'heure
+03/07/2025;Abidjan;Huile 5 L;Boutique;8;7050 FCFA;56400 FCFA;8661 FCFA;En retard
+04/07/2025;San-Pédro;Café;Boutique;7;4125 FCFA;28875 FCFA;4349 FCFA;À l'heure
+04/07/2025;Abidjan;Riz 25 kg;Boutique;3;18550 FCFA;55650 FCFA;3849 FCFA;À l'heure
+04/07/2025;Abidjan;Riz 25 kg;WhatsApp;4;18900 FCFA;75600 FCFA;8803 FCFA;À l'heure
+04/07/2025;Abidjan;Huile 5 L;WhatsApp;1;6975 FCFA;6975 FCFA;971 FCFA;En retard
+04/07/2025;Yamoussoukro;Riz 25 kg;WhatsApp;4;18750 FCFA;75000 FCFA;10522 FCFA;À l'heure
+05/07/2025;San-Pédro;Sucre 5 kg;WhatsApp;6;4150 FCFA;24900 FCFA;2161 FCFA;À l'heure
+05/07/2025;Abidjan;Huile 5 L;WhatsApp;9;6925 FCFA;62325 FCFA;4373 FCFA;À l'heure
+05/07/2025;Abidjan;Sucre 5 kg;WhatsApp;8;4225 FCFA;33800 FCFA;2670 FCFA;À l'heure
+05/07/2025;Bouaké;Café;WhatsApp;10;4300 FCFA;43000 FCFA;11917 FCFA;À l'heure
+06/07/2025;Korhogo;Huile 5 L;WhatsApp;12;7175 FCFA;86100 FCFA;12550 FCFA;En retard
+06/07/2025;Korhogo;Riz 25 kg;Boutique;4;17800 FCFA;71200 FCFA;14138 FCFA;À l'heure
+06/07/2025;Abidjan;Riz 25 kg;WhatsApp;1;19225 FCFA;19225 FCFA;3360 FCFA;À l'heure
+07/07/2025;Bouaké;Sucre 5 kg;Boutique;13;4100 FCFA;53300 FCFA;5100 FCFA;À l'heure
+07/07/2025;Abidjan;Savon parfumé;Boutique;6;2650 FCFA;15900 FCFA;-3472 FCFA;À l'heure
+08/07/2025;Korhogo;Huile 5 L;Site web;8;7400 FCFA;59200 FCFA;12010 FCFA;À l'heure
+08/07/2025;Bouaké;Savon parfumé;Site web;10;2575 FCFA;25750 FCFA;-3186 FCFA;?
+08/07/2025;Abidjan;Lait en poudre;Site web;3;3275 FCFA;9825 FCFA;2257 FCFA;À l'heure
+09/07/2025;Korhogo;Café;Boutique;5;4225 FCFA;21125 FCFA;5015 FCFA;En retard
+09/07/2025;Bouaké;Huile 5 L;WhatsApp;11;7125 FCFA;78375 FCFA;7432 FCFA;En retard
+09/07/2025;Korhogo;Savon parfumé;WhatsApp;6;2525 FCFA;15150 FCFA;-4834 FCFA;À l'heure
+10/07/2025;Abidjan;Savon parfumé;Boutique;4;2650 FCFA;10600 FCFA;-985 FCFA;À l'heure
+10/07/2025;Abidjan;Riz 25 kg;Site web;4;17800 FCFA;71200 FCFA;6953 FCFA;À l'heure
+10/07/2025;Korhogo;Savon parfumé;WhatsApp;8;2525 FCFA;20200 FCFA;-5242 FCFA;À l'heure
+10/07/2025;Bouaké;Café;Boutique;8;4200 FCFA;33600 FCFA;7581 FCFA;À l'heure
+11/07/2025;San-Pédro;Savon parfumé;WhatsApp;7;2575 FCFA;18025 FCFA;-3324 FCFA;À l'heure
+11/07/2025;Abidjan; Riz 25 kg ;Boutique;7;18525 FCFA;129675 FCFA;10495 FCFA;À l'heure
+11/07/2025;Bouaké;Sucre 5 kg;WhatsApp;7;4050 FCFA;28350 FCFA;2804 FCFA;À l'heure
+12/07/2025;Abidjan;Riz 25 kg;WhatsApp;5;17900 FCFA;89500 FCFA;16840 FCFA;À l'heure
+12/07/2025;Yamoussoukro;Riz 25 kg;WhatsApp;3;17825 FCFA;53475 FCFA;5700 FCFA;À l'heure
+12/07/2025;Korhogo;Riz 25 kg;Site web;2;18350 FCFA;36700 FCFA;7830 FCFA;À l'heure
+12/07/2025;Abidjan;Sucre 5 kg;Boutique;7;4000 FCFA;28000 FCFA;1280 FCFA;À l'heure
+12/07/2025;Bouaké;Huile 5 L;Boutique;13;7150 FCFA;92950 FCFA;13446 FCFA;À l'heure
+13/07/2025;Yamoussoukro;Café;Boutique;7;4200 FCFA;29400 FCFA;5798 FCFA;À l'heure
+13/07/2025;Bouaké;Sucre 5 kg;Boutique;12;4075 FCFA;48900 FCFA;6809 FCFA;À l'heure
+13/07/2025;San-Pédro;Huile 5 L;WhatsApp;9;7175 FCFA;64575 FCFA;5720 FCFA;À l'heure
+13/07/2025;San-Pédro;Sucre 5 kg;WhatsApp;6;4125 FCFA;24750 FCFA;428 FCFA;À l'heure
+13/07/2025;Abidjan;Sucre 5 kg;Boutique;1;4000 FCFA;4000 FCFA;185 FCFA;À l'heure
+14/07/2025;Korhogo;Sucre 5 kg;WhatsApp;6;4000 FCFA;24000 FCFA;925 FCFA;À l'heure
+14/07/2025;Korhogo;Lait en poudre;Boutique;11;3450 FCFA;37950 FCFA;5338 FCFA;À l'heure
+14/07/2025;San-Pédro;Lait en poudre;Boutique;4;3425 FCFA;13700 FCFA;2835 FCFA;À l'heure
+15/07/2025;Bouaké;Huile 5 L;Boutique;14;7300 FCFA;102200 FCFA;11572 FCFA;À l'heure
+15/07/2025;Bouaké;Savon parfumé;WhatsApp;7;2525 FCFA;17675 FCFA;-3164 FCFA;À l'heure
+15/07/2025;Bouaké;Huile 5 L;Boutique;11;7100 FCFA;78100 FCFA;8837 FCFA;À l'heure
+15/07/2025;San-Pédro;Lait en poudre;Boutique;7;3425 FCFA;23975 FCFA;4124 FCFA;À l'heure
+16/07/2025;Bouaké;Riz 25 kg;WhatsApp;1;18700 FCFA;18700 FCFA;1496 FCFA;À l'heure
+16/07/2025;Abidjan;Sucre 5 kg;Boutique;8;4075 FCFA;32600 FCFA;1759 FCFA;À l'heure
+16/07/2025;Abidjan;Riz 25 kg;Boutique;3;18700 FCFA;56100 FCFA;9882 FCFA;À l'heure
+16/07/2025;Abidjan;Café;WhatsApp;9;4400 FCFA;39600 FCFA;11093 FCFA;À l'heure
+17/07/2025;Bouaké;Riz 25 kg;Boutique;6;18950 FCFA;113700 FCFA;13033 FCFA;À l'heure
+17/07/2025;Yamoussoukro;Huile 5 L;Boutique;9;7350 FCFA;66150 FCFA;5517 FCFA;À l'heure
+17/07/2025;San-Pédro;Sucre 5 kg;Boutique;13;4050 FCFA;52650 FCFA;7942 FCFA;À l'heure
+18/07/2025;Abidjan;Huile 5 L;Boutique;3;7100 FCFA;21300 FCFA;2859 FCFA;À l'heure
+18/07/2025;Abidjan;Lait en poudre;Boutique;12;3325 FCFA;39900 FCFA;8294 FCFA;À l'heure
+18/07/2025;Bouaké;Huile 5 L;WhatsApp;7;7325 FCFA;51275 FCFA;4199 FCFA;À l'heure
+19/07/2025;Abidjan;Sucre 5 kg;Boutique;7;3975 FCFA;27825 FCFA;1448 FCFA;À l'heure
+19/07/2025;Abidjan;Riz 25 kg;WhatsApp;7;17850 FCFA;124950 FCFA;23564 FCFA;À l'heure
+19/07/2025;Abidjan;Savon parfumé;Boutique;9;2625 FCFA;23625 FCFA;-3907 FCFA;À l'heure
+20/07/2025;Korhogo;Café;Boutique;4;4300 FCFA;17200 FCFA;2565 FCFA;À l'heure
+20/07/2025;Abidjan;Lait en poudre;WhatsApp;10;3500 FCFA;35000 FCFA;6418 FCFA;En retard
+20/07/2025;Yamoussoukro;Sucre 5 kg;WhatsApp;4;4150 FCFA;16600 FCFA;912 FCFA;À l'heure
+20/07/2025;Bouaké;Lait en poudre;Boutique;9;3350 FCFA;30150 FCFA;8101 FCFA;En retard
+21/07/2025;Bouaké;Savon parfumé;Boutique;9;2625 FCFA;23625 FCFA;-5231 FCFA;À l'heure
+21/07/2025;San-Pédro;Riz 25 kg;WhatsApp;6;18950 FCFA;113700 FCFA;7723 FCFA;À l'heure
+21/07/2025;Abidjan;Lait en poudre;Site web;9;3300 FCFA;29700 FCFA;3491 FCFA;À l'heure
+22/07/2025;Bouaké;Savon parfumé;Site web;12;2525 FCFA;30300 FCFA;-5654 FCFA;À l'heure
+22/07/2025;Abidjan;Sucre 5 kg;Site web;8;4150 FCFA;33200 FCFA;5244 FCFA;À l'heure
+22/07/2025;Korhogo;Huile 5 L;WhatsApp;8;7100 FCFA;56800 FCFA;7504 FCFA;À l'heure
+23/07/2025;Abidjan;Sucre 5 kg;WhatsApp;10;4050 FCFA;40500 FCFA;5122 FCFA;À l'heure
+23/07/2025;Bouaké;Lait en poudre;WhatsApp;6;3325 FCFA;19950 FCFA;3581 FCFA;À l'heure
+23/07/2025;Abidjan;Riz 25 kg;Boutique;4;18675 FCFA;74700 FCFA;6822 FCFA;À l'heure
+24/07/2025;Bouaké;Savon parfumé;WhatsApp;12;2525 FCFA;30300 FCFA;-4417 FCFA;En retard
+24/07/2025;Bouake;Café;WhatsApp;17;4325 FCFA;73525 FCFA;24147 FCFA;À l'heure
+24/07/2025;San-Pédro;Savon parfumé;Boutique;8;2575 FCFA;20600 FCFA;-6992 FCFA;À l'heure
+24/07/2025;Bouaké;Huile 5 L;WhatsApp;7;7350 FCFA;51450 FCFA;9772 FCFA;En retard
+24/07/2025;Abidjan;Café;WhatsApp;9;4175 FCFA;37575 FCFA;7840 FCFA;À l'heure
+25/07/2025;ABJ;Lait en poudre;WhatsApp;9;3500 FCFA;31500 FCFA;5095 FCFA;À l'heure
+25/07/2025;Yamoussoukro;Lait en poudre;Boutique;10;3300 FCFA;33000 FCFA;4090 FCFA;À l'heure
+25/07/2025;Yamoussoukro;Riz 25 kg;Boutique;;19175 FCFA;115050 FCFA;10882 FCFA;À l'heure
+25/07/2025;Korhogo;Riz 25 kg;Boutique;5;18800 FCFA;94000 FCFA;18432 FCFA;À l'heure
+26/07/2025;Abidjan;Café;WhatsApp;13;4400 FCFA;57200 FCFA;6344 FCFA;À l'heure
+26/07/2025;Abidjan;Sucre 5 kg;WhatsApp;15;4200 FCFA;63000 FCFA;7658 FCFA;À l'heure
+27/07/2025;Abidjan;Huile 5 L;Boutique;7;7075 FCFA;49525 FCFA;6874 FCFA;À l'heure
+27/07/2025;San-Pédro;Café;WhatsApp;10;4325 FCFA;43250 FCFA;10486 FCFA;À l'heure
+27/07/2025;Korhogo;Sucre 5 kg;Boutique;10;3975 FCFA;39750 FCFA;-145 FCFA;À l'heure
+27/07/2025;Bouaké;Huile 5 L;Boutique;8;7450 FCFA;59600 FCFA;8296 FCFA;À l'heure
+27/07/2025;Korhogo;Savon parfumé;Boutique;6;2650 FCFA;15900 FCFA;-1944 FCFA;À l'heure
+28/07/2025;Yamoussoukro;Huile 5 L;Boutique;4;7300 FCFA;29200 FCFA;2503 FCFA;En retard
+28/07/2025;Abidjan;Café;Boutique;15;4400 FCFA;66000 FCFA;23750 FCFA;?
+28/07/2025;Korhogo;Huile 5 L;Boutique;10;7250 FCFA;72500 FCFA;16290 FCFA;En retard
+28/07/2025;Abidjan;Huile 5 L;WhatsApp;6;7225 FCFA;43350 FCFA;2333 FCFA;À l'heure
+29/07/2025;Abidjan; Savon parfumé ;Boutique;14;2700 FCFA;37800 FCFA;-9549 FCFA;À l'heure
+29/07/2025;Yamoussoukro;Riz 25 kg;Boutique;5;18650 FCFA;93250 FCFA;3179 FCFA;À l'heure
+29/07/2025;Korhogo;Huile 5 L;Boutique;7;7100 FCFA;49700 FCFA;6321 FCFA;À l'heure
+30/07/2025;Abidjan;Lait en poudre;Site web;11;3375 FCFA;37125 FCFA;3054 FCFA;À l'heure
+30/07/2025;San-Pédro;Savon parfumé;Boutique;9;2600 FCFA;23400 FCFA;-2372 FCFA;À l'heure
+30/07/2025;Bouaké;Café;Boutique;5;4275 FCFA;21375 FCFA;6630 FCFA;À l'heure
+31/07/2025;Abidjan;Huile 5 L;WhatsApp;11;7400 FCFA;81400 FCFA;9844 FCFA;À l'heure
+31/07/2025;Abidjan;Huile 5 L;Boutique;14;7125 FCFA;99750 FCFA;16140 FCFA;À l'heure
+31/07/2025;Bouaké;Huile 5 L;Boutique;9;6975 FCFA;62775 FCFA;4324 FCFA;À l'heure
+31/07/2025;Yamoussoukro;Savon parfumé;Boutique;5;2575 FCFA;12875 FCFA;-2938 FCFA;À l'heure
+01/08/2025;Abidjan;Huile 5 L;WhatsApp;14;7400 FCFA;103600 FCFA;16133 FCFA;À l'heure
+01/08/2025;ABJ;Savon parfumé;WhatsApp;15;2575 FCFA;38625 FCFA;-8138 FCFA;À l'heure
+01/08/2025;Yamoussoukro;Sucre 5 kg;Boutique;7;4175 FCFA;29225 FCFA;3032 FCFA;À l'heure
+01/08/2025;Yamoussoukro;Riz 25 kg;Boutique;3;17850 FCFA;53550 FCFA;5331 FCFA;À l'heure
+02/08/2025;Abidjan;Riz 25 kg;Boutique;3;18100 FCFA;54300 FCFA;9486 FCFA;À l'heure
+02/08/2025;Korhogo;Huile 5 L;Boutique;N/A;7175 FCFA;57400 FCFA;10205 FCFA;En retard
+02/08/2025;Abidjan;Riz 25 kg;Boutique;4;18450 FCFA;73800 FCFA;13281 FCFA;À l'heure
+02/08/2025;San-Pédro;Sucre 5 kg;Site web;7;4025 FCFA;28175 FCFA;2225 FCFA;À l'heure
+02/08/2025;Abidjan;Riz 25 kg;Boutique;7;19125 FCFA;133875 FCFA;12676 FCFA;À l'heure
+03/08/2025;San-Pédro;Savon parfumé;Boutique;9;2525 FCFA;22725 FCFA;-5013 FCFA;En retard
+03/08/2025;Korhogo;Riz 25 kg;WhatsApp;6;18450 FCFA;110700 FCFA;15130 FCFA;En retard
+03/08/2025;Korhogo;Lait en poudre;Site web;3;3325 FCFA;9975 FCFA;1290 FCFA;En retard
+03/08/2025;Yamoussoukro;Huile 5 L;Site web;8;7425 FCFA;59400 FCFA;5284 FCFA;À l'heure
+04/08/2025;Bouaké;Sucre 5 kg;WhatsApp;7;3950 FCFA;27650 FCFA;1921 FCFA;À l'heure
+04/08/2025;Yamoussoukro;Café;Boutique;6;4150 FCFA;24900 FCFA;6616 FCFA;À l'heure
+04/08/2025;Korhogo;Savon parfumé;Boutique;10;2575 FCFA;25750 FCFA;-4390 FCFA;En retard
+04/08/2025;Abidjan;Riz 25 kg;WhatsApp;4;18425 FCFA;73700 FCFA;10180 FCFA;À l'heure
+04/08/2025;Abidjan;Riz 25 kg;Boutique;8;19150 FCFA;153200 FCFA;34548 FCFA;À l'heure
+05/08/2025;Yamoussoukro;Sucre 5 kg;Site web;11;4250 FCFA;46750 FCFA;1467 FCFA;En retard
+05/08/2025;ABJ;Savon parfumé;Boutique;;2600 FCFA;18200 FCFA;-5118 FCFA;En retard
+05/08/2025;Bouaké;Café;Boutique;14;4325 FCFA;60550 FCFA;13486 FCFA;À l'heure
+05/08/2025;Korhogo;Sucre 5 kg;Boutique;14;4200 FCFA;58800 FCFA;9773 FCFA;En retard
+06/08/2025;Bouaké;Riz 25 kg;Boutique;6;18900 FCFA;113400 FCFA;16472 FCFA;À l'heure
+06/08/2025;Abidjan;Huile 5 L;Boutique;1;7150 FCFA;7150 FCFA;1483 FCFA;À l'heure
+06/08/2025;San-Pédro;Riz 25 kg;Boutique;8;18475 FCFA;147800 FCFA;9866 FCFA;À l'heure
+06/08/2025;Abidjan;Savon parfumé;Boutique;9;2625 FCFA;23625 FCFA;-7148 FCFA;À l'heure
+07/08/2025;Korhogo;Savon parfumé;Site web;10;2650 FCFA;26500 FCFA;-7213 FCFA;À l'heure
+07/08/2025;Bouaké;Lait en poudre;WhatsApp;3;3350 FCFA;10050 FCFA;1802 FCFA;À l'heure
+07/08/2025;Abidjan;Huile 5 L;WhatsApp;5;6975 FCFA;34875 FCFA;3184 FCFA;À l'heure
+07/08/2025;Abidjan;Riz 25 kg;Site web;7;17975 FCFA;125825 FCFA;9822 FCFA;À l'heure
+08/08/2025;Abidjan;Sucre 5 kg;WhatsApp;14;4025 FCFA;56350 FCFA;3785 FCFA;À l'heure
+08/08/2025;Abidjan;Savon parfumé;WhatsApp;12;2700 FCFA;32400 FCFA;-7008 FCFA;En retard
+2025-08-08;Korhogo;Sucre 5 kg;WhatsApp;8;3975 FCFA;31800 FCFA;3928 FCFA;En retard
+21/06/2025;Abidjan;Café;Site web;7;4350 FCFA;30450 FCFA;8842 FCFA;À l'heure
+08/08/2025;Abidjan;Riz 25 kg;Site web;7;18250 FCFA;127750 FCFA;32109 FCFA;À l'heure
+09/08/2025;Abidjan;Café;Boutique;15;4375 FCFA;65625 FCFA;14782 FCFA;À l'heure
+09/08/2025;Abidjan;Lait en poudre;Boutique;12;3525 FCFA;42300 FCFA;8743 FCFA;À l'heure
+09/08/2025;Bouaké;Riz 25 kg;Boutique;6;18075 FCFA;108450 FCFA;13545 FCFA;À l'heure
+10/08/2025;Abidjan;Sucre 5 kg;Site web;14;4150 FCFA;58100 FCFA;1943 FCFA;À l'heure
+10/08/2025;Korhogo;Lait en poudre;Boutique;13;3300 FCFA;42900 FCFA;6870 FCFA;À l'heure
+10/08/2025;Yamoussoukro;Riz 25 kg;Boutique;5;19150 FCFA;95750 FCFA;6391 FCFA;À l'heure
+11/08/2025;San-Pédro;Riz 25 kg;Site web;4;18375 FCFA;73500 FCFA;9149 FCFA;À l'heure
+11/08/2025;Abidjan;Savon parfumé;Boutique;11;2700 FCFA;29700 FCFA;-5382 FCFA;À l'heure
+11/08/2025;San-Pédro;Riz 25 kg;WhatsApp;3;19175 FCFA;57525 FCFA;3552 FCFA;À l'heure
+11/08/2025;Abidjan;Sucre 5 kg;Boutique;17;4250 FCFA;72250 FCFA;5751 FCFA;À l'heure
+12/08/2025;Abidjan;Savon parfumé;WhatsApp;4;2525 FCFA;10100 FCFA;-2082 FCFA;À l'heure
+12/08/2025;Abidjan;Savon parfumé;Boutique;11;2575 FCFA;28325 FCFA;-4877 FCFA;À l'heure
+12/08/2025;Yamoussoukro;Café;Boutique;7;4325 FCFA;30275 FCFA;8845 FCFA;À l'heure
+12/08/2025;Abidjan;Sucre 5 kg;Boutique;3;4250 FCFA;12750 FCFA;279 FCFA;À l'heure
+13/08/2025;Bouaké;Savon parfumé;WhatsApp;5;2575 FCFA;12875 FCFA;-3708 FCFA;À l'heure
+13/08/2025;Bouaké;Sucre 5 kg;Boutique;10;4100 FCFA;41000 FCFA;3823 FCFA;À l'heure
+13/08/2025;San-Pédro;Huile 5 L;WhatsApp;5;7125 FCFA;35625 FCFA;3232 FCFA;À l'heure
+14/08/2025;Yamoussoukro;Savon parfumé;Boutique;9;2600 FCFA;23400 FCFA;-5599 FCFA;À l'heure
+14/08/2025;San-Pédro;Huile 5 L;WhatsApp;7;7375 FCFA;51625 FCFA;2647 FCFA;À l'heure
+14/08/2025;Bouaké;Huile 5 L;Boutique;11;7375 FCFA;81125 FCFA;8564 FCFA;À l'heure
+15/08/2025;Bouaké;Lait en poudre;WhatsApp;7;3325 FCFA;23275 FCFA;3114 FCFA;À l'heure
+15/08/2025;Korhogo;Riz 25 kg;WhatsApp;4;18500 FCFA;74000 FCFA;5972 FCFA;En retard
+16/08/2025;Abidjan;Savon parfumé;Boutique;8;2700 FCFA;21600 FCFA;-5867 FCFA;À l'heure
+16/08/2025;Abidjan;Sucre 5 kg;Boutique;12;4250 FCFA;51000 FCFA;5701 FCFA;En retard
+16/08/2025;Abidjan;Café;WhatsApp;10;4150 FCFA;41500 FCFA;10913 FCFA;À l'heure
+16/08/2025;Abidjan;Lait en poudre;Site web;5;3450 FCFA;17250 FCFA;2875 FCFA;À l'heure
+17/08/2025;Bouaké;Sucre 5 kg;WhatsApp;3;4075 FCFA;12225 FCFA;1785 FCFA;À l'heure
+17/08/2025;Abidjan;Savon parfumé;Site web;9;2700 FCFA;24300 FCFA;-3887 FCFA;À l'heure
+17/08/2025;Abidjan;Café;WhatsApp;11;4425 FCFA;48675 FCFA;15152 FCFA;À l'heure
+17/08/2025;Abidjan;Savon parfumé;Boutique;9;2675 FCFA;24075 FCFA;-5780 FCFA;À l'heure
+18/08/2025;Korhogo;Riz 25 kg;Boutique;8;18850 FCFA;150800 FCFA;19026 FCFA;À l'heure
+18/08/2025;Yamoussoukro;Café;WhatsApp;14;4175 FCFA;58450 FCFA;10855 FCFA;À l'heure
+18/08/2025;Abidjan;Huile 5 L;Boutique;10;7075 FCFA;70750 FCFA;10622 FCFA;À l'heure
+19/08/2025;Abidjan;Riz 25 kg;WhatsApp;7;18050 FCFA;126350 FCFA;32851 FCFA;À l'heure
+19/08/2025;Bouaké;Café;Boutique;9;4400 FCFA;39600 FCFA;9542 FCFA;À l'heure
+19/08/2025;Korhogo;Café;Site web;6;4375 FCFA;26250 FCFA;4250 FCFA;En retard
+20/08/2025;Abidjan;Savon parfumé;Boutique;5;2675 FCFA;13375 FCFA;-2728 FCFA;À l'heure
+20/08/2025;Yamoussoukro;Riz 25 kg;Boutique;8;18350 FCFA;146800 FCFA;16856 FCFA;À l'heure
+20/08/2025;Abidjan;Café;Boutique;8;4425 FCFA;35400 FCFA;6712 FCFA;À l'heure
+20/08/2025;Abidjan;Savon parfumé;Boutique;15;2625 FCFA;39375 FCFA;-6936 FCFA;À l'heure
+20/08/2025;Abidjan;Sucre 5 kg;Boutique;9;3950 FCFA;35550 FCFA;4555 FCFA;À l'heure
+21/08/2025;Bouaké;Sucre 5 kg;Boutique;8;4225 FCFA;33800 FCFA;5869 FCFA;À l'heure
+21/08/2025;San-Pédro;Savon parfumé;WhatsApp;10;2675 FCFA;26750 FCFA;-9275 FCFA;À l'heure
+21/08/2025;Yamoussoukro;Café;WhatsApp;11;4200 FCFA;46200 FCFA;12492 FCFA;À l'heure
+21/08/2025;Yamoussoukro;Huile 5 L;Boutique;5;7425 FCFA;37125 FCFA;4451 FCFA;À l'heure
+21/08/2025;Korhogo;Sucre 5 kg;WhatsApp;4;4075 FCFA;16300 FCFA;1835 FCFA;À l'heure
+22/08/2025;Abidjan;Sucre 5 kg;WhatsApp;14;4200 FCFA;58800 FCFA;2879 FCFA;À l'heure
+22/08/2025;Abidjan;Huile 5 L;Site web;9;7150 FCFA;64350 FCFA;4641 FCFA;À l'heure
+22/08/2025;Bouaké;Riz 25 kg;Boutique;2;18750 FCFA;37500 FCFA;3830 FCFA;À l'heure
+23/08/2025;abidjan;Café;Site web;5;4125 FCFA;20625 FCFA;4535 FCFA;En retard
+23/08/2025;Korhogo;Huile 5 L;Boutique;10;7400 FCFA;74000 FCFA;10693 FCFA;En retard
+23/08/2025;Bouaké;Riz 25 kg;Boutique;5;18450 FCFA;92250 FCFA;20116 FCFA;À l'heure
+23/08/2025;ABJ;Sucre 5 kg;WhatsApp;5;3975 FCFA;19875 FCFA;1218 FCFA;À l'heure
+24/08/2025;Abidjan;Lait en poudre;Boutique;12;3375 FCFA;40500 FCFA;5431 FCFA;À l'heure
+24/08/2025;Abidjan;Savon parfumé;Site web;4;2600 FCFA;10400 FCFA;-3684 FCFA;À l'heure
+24/08/2025;Korhogo;Savon parfumé;WhatsApp;10;2675 FCFA;26750 FCFA;-6299 FCFA;En retard
+25/08/2025;Abidjan;Riz 25 kg;Boutique;5;18800 FCFA;94000 FCFA;11934 FCFA;À l'heure
+25/08/2025;Bouaké;Lait en poudre;WhatsApp;10;3300 FCFA;33000 FCFA;6790 FCFA;À l'heure
+25/08/2025;Bouaké;Huile 5 L;Boutique;9;7375 FCFA;66375 FCFA;688 FCFA;À l'heure
+25/08/2025;San-Pédro;Huile 5 L;WhatsApp;13;6975 FCFA;90675 FCFA;7940 FCFA;À l'heure
+25/08/2025;Yamoussoukro;Savon parfumé;Site web;12;2675 FCFA;32100 FCFA;-5777 FCFA;À l'heure
+26/08/2025;Bouaké;Riz 25 kg;Boutique;1;18850 FCFA;18850 FCFA;2320 FCFA;À l'heure
+26/08/2025;Abidjan;Café;WhatsApp;7;4225 FCFA;29575 FCFA;7588 FCFA;À l'heure
+26/08/2025;Korhogo;Lait en poudre;Site web;6;3350 FCFA;20100 FCFA;4497 FCFA;À l'heure
+26/08/2025;Bouaké;Savon parfumé;Site web;5;2625 FCFA;13125 FCFA;-2365 FCFA;À l'heure
+26/08/2025;Korhogo;Sucre 5 kg;WhatsApp;7;3975 FCFA;27825 FCFA;2207 FCFA;En retard
+27/08/2025;Yamoussoukro;Huile 5 L;Boutique;13;7050 FCFA;91650 FCFA;7683 FCFA;À l'heure
+27/08/2025;Yamoussoukro;Lait en poudre;Site web;9;3375 FCFA;30375 FCFA;7826 FCFA;À l'heure
+27/08/2025;Abidjan;Riz 25 kg;Boutique;3;19200 FCFA;57600 FCFA;8472 FCFA;À l'heure
+28/08/2025;Korhogo;Riz 25 kg;WhatsApp;1;18675 FCFA;18675 FCFA;2338 FCFA;À l'heure
+28/08/2025;Bouaké;Café;Boutique;10;4450 FCFA;44500 FCFA;10720 FCFA;À l'heure
+28/08/2025;Bouaké;Riz 25 kg;Site web;4;18975 FCFA;75900 FCFA;8498 FCFA;À l'heure
+28/08/2025;Bouaké;Riz 25 kg;Boutique;4;18275 FCFA;73100 FCFA;9776 FCFA;À l'heure
+29/08/2025;Bouaké;Lait en poudre;Boutique;8;3325 FCFA;26600 FCFA;2882 FCFA;À l'heure
+29/08/2025;Abidjan;Sucre 5 kg;WhatsApp;12;3975 FCFA;47700 FCFA;3734 FCFA;À l'heure
+29/08/2025;Korhogo;Riz 25 kg;WhatsApp;2;18000 FCFA;36000 FCFA;1736 FCFA;À l'heure
+30/08/2025;Abidjan;Huile 5 L;Boutique;7;7275 FCFA;50925 FCFA;6151 FCFA;À l'heure
+30/08/2025;Abidjan;Riz 25 kg;Site web;4;18625 FCFA;74500 FCFA;7315 FCFA;À l'heure
+30/08/2025;Korhogo;Huile 5 L;Boutique;3;7025 FCFA;21075 FCFA;2001 FCFA;En retard
+31/08/2025;Bouaké;Huile 5 L;Site web;9;7175 FCFA;64575 FCFA;7823 FCFA;En retard
+31/08/2025;Korhogo;Riz 25 kg;WhatsApp;5;18575 FCFA;92875 FCFA;3715 FCFA;À l'heure
+31/08/2025;ABJ;Riz 25 kg;WhatsApp;3;18300 FCFA;54900 FCFA;6866 FCFA;À l'heure
+31/08/2025;San-Pédro;Savon parfumé;WhatsApp;4;2700 FCFA;10800 FCFA;-2224 FCFA;À l'heure
+01/09/2025;Bouaké;Savon parfumé;Boutique;7;2675 FCFA;18725 FCFA;-4097 FCFA;À l'heure
+01/09/2025;Korhogo;Sucre 5 kg;Boutique;9;4025 FCFA;36225 FCFA;3752 FCFA;À l'heure
+01/09/2025;San-Pédro;Savon parfumé;Boutique;10;2575 FCFA;25750 FCFA;-4974 FCFA;À l'heure
+01/09/2025;Yamoussoukro;Sucre 5 kg;WhatsApp;10;4075 FCFA;40750 FCFA;3950 FCFA;À l'heure
+02/09/2025;Bouaké;Sucre 5 kg;Site web;12;4100 FCFA;49200 FCFA;6129 FCFA;À l'heure
+02/09/2025;Korhogo;Savon parfumé;Boutique;11;2575 FCFA;28325 FCFA;-6310 FCFA;À l'heure
+02/09/2025;Yamoussoukro;Sucre 5 kg;WhatsApp;11;4175 FCFA;45925 FCFA;3554 FCFA;En retard
+03/09/2025;Abidjan;Lait en poudre;Boutique;11;3275 FCFA;36025 FCFA;6814 FCFA;À l'heure
+03/09/2025;Abidjan;Café;Boutique;8;4425 FCFA;35400 FCFA;7485 FCFA;À l'heure
+03/09/2025;San-Pédro;Huile 5 L;Site web;15;7000 FCFA;105000 FCFA;14506 FCFA;À l'heure
+04/09/2025;Korhogo;Café;Boutique;10;4350 FCFA;43500 FCFA;9200 FCFA;À l'heure
+04/09/2025;Abidjan;Savon parfumé;WhatsApp;2;2500 FCFA;5000 FCFA;-1301 FCFA;À l'heure
+04/09/2025;Korhogo;Riz 25 kg;Boutique;900;18350 FCFA;91750 FCFA;13976 FCFA;En retard
+04/09/2025;Abidjan;Sucre 5 kg;Site web;3;4225 FCFA;12675 FCFA;250 FCFA;À l'heure
+05/09/2025;San-Pédro;Riz 25 kg;Boutique;5;17850 FCFA;89250 FCFA;14942 FCFA;À l'heure
+05/09/2025;Korhogo;Huile 5 L;Boutique;4;7100 FCFA;28400 FCFA;2873 FCFA;À l'heure
+05/09/2025;Abidjan;Lait en poudre;Site web;12;3325 FCFA;39900 FCFA;8096 FCFA;À l'heure
+05/09/2025;Abidjan;Huile 5 L;WhatsApp;7;7425 FCFA;51975 FCFA;5461 FCFA;À l'heure
+06/09/2025;Korhogo;Huile 5 L;Boutique;10;7275 FCFA;72750 FCFA;8780 FCFA;À l'heure
+06/09/2025;Korhogo;Huile 5 L;WhatsApp;7;7325 FCFA;51275 FCFA;3801 FCFA;À l'heure
+06/09/2025;San-Pédro;Café;Boutique;6;4375 FCFA;26250 FCFA;6974 FCFA;À l'heure
+06/09/2025;Bouaké;Savon parfumé;Boutique;9;2675 FCFA;24075 FCFA;-6790 FCFA;À l'heure
+07/09/2025;Abidjan;Riz 25 kg;Boutique;1;17950 FCFA;17950 FCFA;2570 FCFA;À l'heure
+26/02/2025;Abidjan;Huile 5 L;WhatsApp;11;7250 FCFA;79750 FCFA;9602 FCFA;À l'heure
+07/09/2025;San-Pédro;Savon parfumé;Boutique;13;2525 FCFA;32825 FCFA;-7282 FCFA;En retard
+07/09/2025;Abidjan;Savon parfumé;WhatsApp;;2575 FCFA;38625 FCFA;-9007 FCFA;À l'heure
+08/09/2025;Korhogo;Huile 5 L;WhatsApp;8;7150 FCFA;57200 FCFA;10816 FCFA;À l'heure
+08/09/2025;San-Pédro;Sucre 5 kg;Site web;10;4250 FCFA;42500 FCFA;7120 FCFA;À l'heure
+08/09/2025;Abidjan;Savon parfumé;Boutique;15;2600 FCFA;39000 FCFA;-7892 FCFA;À l'heure
+08/09/2025;Abidjan;Huile 5 L;Boutique;9;7150 FCFA;64350 FCFA;8491 FCFA;À l'heure
+23/05/2025;Abidjan;Lait en poudre;WhatsApp;10;3425 FCFA;34250 FCFA;5022 FCFA;À l'heure
+08/09/2025;Abidjan;Lait en poudre;Boutique;13;3350 FCFA;43550 FCFA;5309 FCFA;À l'heure
+09/09/2025;Abidjan;Sucre 5 kg;WhatsApp;12;4225 FCFA;50700 FCFA;1816 FCFA;À l'heure
+09/09/2025;Korhogo;Huile 5 L;Boutique;5;7350 FCFA;36750 FCFA;5357 FCFA;À l'heure
+09/09/2025;Abidjan;Café;WhatsApp;7;4175 FCFA;29225 FCFA;5507 FCFA;À l'heure
+09/09/2025;Abidjan;Riz 25 kg;WhatsApp;2;18850 FCFA;37700 FCFA;5299 FCFA;À l'heure
+10/09/2025;Abidjan;Riz 25 kg;Boutique;1;19050 FCFA;19050 FCFA;2630 FCFA;À l'heure
+10/09/2025;Yamoussoukro;Café;WhatsApp;11;4175 FCFA;45925 FCFA;9139 FCFA;À l'heure
+10/09/2025;Abidjan;Savon parfumé;WhatsApp;4;2525 FCFA;10100 FCFA;-1971 FCFA;À l'heure
+10/09/2025;Abidjan;Savon parfumé;Boutique;12;2600 FCFA;31200 FCFA;-7187 FCFA;À l'heure
+2025-09-10;Yamoussoukro;Riz 25 kg;Site web;4;19100 FCFA;76400 FCFA;11029 FCFA;À l'heure
+11/09/2025;Abidjan;Huile 5 L;Site web;10;7225 FCFA;72250 FCFA;3970 FCFA;À l'heure
+11/09/2025;Yamoussoukro;Huile 5 L;Boutique;9;7175 FCFA;64575 FCFA;5730 FCFA;À l'heure
+11/09/2025;Bouaké;Lait en poudre;Boutique;6;3500 FCFA;21000 FCFA;3585 FCFA;À l'heure
+11/09/2025;Abidjan;Riz 25 kg;Boutique;6;19075 FCFA;114450 FCFA;21857 FCFA;À l'heure
+11/09/2025;Yamoussoukro;Lait en poudre;Boutique;14;3525 FCFA;49350 FCFA;5171 FCFA;À l'heure
+12/09/2025;Abidjan;Riz 25 kg;Boutique;1;17975 FCFA;17975 FCFA;2869 FCFA;À l'heure
+12/09/2025;Abidjan;Savon parfumé;Site web;6;2600 FCFA;15600 FCFA;-3839 FCFA;À l'heure
+12/09/2025;Bouaké;Sucre 5 kg;Boutique;10;4075 FCFA;40750 FCFA;791 FCFA;À l'heure
+12/09/2025;Bouaké;Riz 25 kg;Boutique;4;18600 FCFA;74400 FCFA;3917 FCFA;En retard
+12/09/2025;Abidjan;Savon parfumé;WhatsApp;4;2550 FCFA;10200 FCFA;-1939 FCFA;À l'heure
+13/09/2025;Abidjan;Huile 5 L;WhatsApp;16;7100 FCFA;113600 FCFA;17319 FCFA;À l'heure
+13/09/2025;San-Pédro;Lait en poudre;WhatsApp;11;3400 FCFA;37400 FCFA;7620 FCFA;À l'heure
+13/09/2025;Yamoussoukro;Huile 5 L;WhatsApp;5;7400 FCFA;37000 FCFA;7422 FCFA;À l'heure
+14/09/2025;Abidjan;Savon parfumé;Boutique;10;2525 FCFA;25250 FCFA;-5246 FCFA;À l'heure
+14/09/2025;Abidjan;Lait en poudre;WhatsApp;5;3375 FCFA;16875 FCFA;949 FCFA;À l'heure
+14/09/2025;Abidjan;Sucre 5 kg;WhatsApp;15;4175 FCFA;62625 FCFA;7764 FCFA;À l'heure
+14/09/2025;Abidjan;Huile 5 L;WhatsApp;7;7300 FCFA;51100 FCFA;7619 FCFA;À l'heure
+20/07/2025;Korhogo;Café;Boutique;4;4300 FCFA;17200 FCFA;2565 FCFA;À l'heure
+14/09/2025;Abidjan;Sucre 5 kg;Boutique;7;4225 FCFA;29575 FCFA;1804 FCFA;En retard
+15/09/2025;Yamoussoukro;Riz 25 kg;WhatsApp;2;18050 FCFA;36100 FCFA;3523 FCFA;À l'heure
+15/09/2025;Abidjan;Huile 5 L;Boutique;1;7250 FCFA;7250 FCFA;916 FCFA;À l'heure
+15/09/2025;San-Pédro;Lait en poudre;WhatsApp;14;3350 FCFA;46900 FCFA;8657 FCFA;À l'heure
+26/04/2025;Bouaké;Lait en poudre;WhatsApp;2;3375 FCFA;6750 FCFA;1176 FCFA;À l'heure
+15/09/2025;Yamoussoukro;Huile 5 L;Boutique;11;6950 FCFA;76450 FCFA;7896 FCFA;À l'heure
+15/09/2025;Korhogo;Riz 25 kg;Boutique;7;18425 FCFA;128975 FCFA;14308 FCFA;À l'heure
+16/09/2025;Abidjan;Huile 5 L;Boutique;21;7050 FCFA;148050 FCFA;21179 FCFA;À l'heure
+16/09/2025;Abidjan;Café;Boutique;12;4175 FCFA;50100 FCFA;15241 FCFA;À l'heure
+16/09/2025;Bouaké;Sucre 5 kg;Boutique;15;4050 FCFA;60750 FCFA;5290 FCFA;À l'heure
+17/09/2025;Abidjan;Lait en poudre;WhatsApp;10;3525 FCFA;35250 FCFA;7452 FCFA;À l'heure
+17/09/2025;Abidjan;Sucre 5 kg;Boutique;8;4050 FCFA;32400 FCFA;3085 FCFA;À l'heure
+17/09/2025;Yamoussoukro;Lait en poudre;Boutique;5;3450 FCFA;17250 FCFA;3601 FCFA;À l'heure
+17/09/2025;Abidjan;Lait en poudre;WhatsApp;8;3350 FCFA;26800 FCFA;6069 FCFA;À l'heure
+17/09/2025;Bouaké;Sucre 5 kg;Boutique;3;4175 FCFA;12525 FCFA;1005 FCFA;À l'heure
+18/09/2025;Korhogo;Lait en poudre;WhatsApp;7;3525 FCFA;24675 FCFA;2910 FCFA;À l'heure
+18/09/2025;Abidjan;Riz 25 kg;WhatsApp;3;18525 FCFA;55575 FCFA;4702 FCFA;À l'heure
+18/09/2025;Abidjan;Riz 25 kg;Boutique;7;18825 FCFA;131775 FCFA;20525 FCFA;À l'heure
+18/09/2025;San-Pédro;Lait en poudre;Boutique;12;3300 FCFA;39600 FCFA;7858 FCFA;À l'heure
+15/04/2025;Abidjan;Savon parfumé;Boutique;7;2575 FCFA;18025 FCFA;-2749 FCFA;À l'heure
+19/09/2025;Korhogo;Lait en poudre;WhatsApp;7;3500 FCFA;24500 FCFA;3567 FCFA;En retard
+19/09/2025;Yamoussoukro;Café;WhatsApp;8;4300 FCFA;34400 FCFA;8049 FCFA;À l'heure
+19/09/2025;Bouaké;Huile 5 L;Boutique;6;7300 FCFA;43800 FCFA;3619 FCFA;À l'heure
+05/07/2025;Abidjan;Sucre 5 kg;WhatsApp;8;4225 FCFA;33800 FCFA;2670 FCFA;À l'heure
+20/09/2025;Bouaké;Riz 25 kg;WhatsApp;6;18725 FCFA;112350 FCFA;13476 FCFA;À l'heure
+20/09/2025;Abidjan;Riz 25 kg;Site web;3;17825 FCFA;53475 FCFA;5878 FCFA;À l'heure
+20/09/2025;Bouaké;Sucre 5 kg;Boutique;11;4250 FCFA;46750 FCFA;1614 FCFA;À l'heure
+20/09/2025;Abidjan;Café;WhatsApp;2;4400 FCFA;8800 FCFA;2046 FCFA;À l'heure
+21/09/2025;Bouaké;Sucre 5 kg;Boutique;8;4250 FCFA;34000 FCFA;5193 FCFA;À l'heure
+21/09/2025;Abidjan;Sucre 5 kg;Boutique;12;4125 FCFA;49500 FCFA;2838 FCFA;À l'heure
+21/09/2025;Abidjan;Savon parfumé;Boutique;7;2675 FCFA;18725 FCFA;-4081 FCFA;À l'heure
+22/09/2025;Abidjan;Lait en poudre;WhatsApp;4;3325 FCFA;13300 FCFA;3629 FCFA;À l'heure
+22/09/2025;Abidjan;Lait en poudre;Site web;14;3275 FCFA;45850 FCFA;5389 FCFA;À l'heure
+22/09/2025;Abidjan;Sucre 5 kg;WhatsApp;6;4250 FCFA;25500 FCFA;2791 FCFA;?
+23/09/2025;Yamoussoukro;Huile 5 L;WhatsApp;9;7175 FCFA;64575 FCFA;9365 FCFA;En retard
+23/09/2025;Abidjan;Riz 25 kg;WhatsApp;2;18625 FCFA;37250 FCFA;2385 FCFA;À l'heure
+23/09/2025;Abidjan;Riz 25 kg;WhatsApp;3;18775 FCFA;56325 FCFA;11136 FCFA;À l'heure
+23/09/2025;Korhogo;Sucre 5 kg;WhatsApp;6;4250 FCFA;25500 FCFA;1598 FCFA;À l'heure
+24/09/2025;Korhogo;Sucre 5 kg;WhatsApp;7;4000 FCFA;28000 FCFA;3372 FCFA;En retard
+24/09/2025;Korhogo;Sucre 5 kg;WhatsApp;6;4125 FCFA;24750 FCFA;3549 FCFA;En retard
+24/09/2025;Bouaké;Café;Boutique;11;4175 FCFA;45925 FCFA;6817 FCFA;À l'heure
+25/09/2025;Yamoussoukro;Savon parfumé;WhatsApp;9;2625 FCFA;23625 FCFA;-4933 FCFA;En retard
+25/09/2025;Yamoussoukro; Huile 5 L ;WhatsApp;9;7125 FCFA;64125 FCFA;10768 FCFA;À l'heure
+25/09/2025;Abidjan;Huile 5 L;Boutique;5;7150 FCFA;35750 FCFA;2136 FCFA;À l'heure
+26/09/2025;Korhogo;Savon parfumé;WhatsApp;10;2625 FCFA;26250 FCFA;-5606 FCFA;En retard
+26/09/2025;Korhogo;Savon parfumé;Site web;14;2525 FCFA;35350 FCFA;-7226 FCFA;En retard
+26/09/2025;Yamoussoukro;Savon parfumé;Site web;6;2525 FCFA;15150 FCFA;-4219 FCFA;À l'heure
+26/09/2025;Abidjan;Café;Boutique;12;4425 FCFA;53100 FCFA;11808 FCFA;À l'heure
+27/09/2025;San-Pédro;Riz 25 kg;Boutique;5;18575 FCFA;92875 FCFA;12770 FCFA;À l'heure
+27/09/2025;Korhogo;Huile 5 L;Boutique;10;7075 FCFA;70750 FCFA;9399 FCFA;À l'heure
+27/09/2025;Bouaké;Sucre 5 kg;WhatsApp;8;3950 FCFA;31600 FCFA;4293 FCFA;À l'heure
+27/09/2025;Yamoussoukro;Huile 5 L;Boutique;8;6975 FCFA;55800 FCFA;4978 FCFA;À l'heure
+27/09/2025;Abidjan;Huile 5 L;Boutique;4;7225 FCFA;28900 FCFA;2726 FCFA;À l'heure
+28/09/2025;Bouaké;Café;WhatsApp;10;4150 FCFA;41500 FCFA;11009 FCFA;À l'heure
+28/09/2025;Bouaké;Huile 5 L;Boutique;;7425 FCFA;81675 FCFA;3358 FCFA;À l'heure
+28/09/2025;San-Pédro;Huile 5 L;Boutique;6;7450 FCFA;44700 FCFA;8486 FCFA;À l'heure
+28/09/2025;Abidjan;Lait en poudre;WhatsApp;7;3450 FCFA;24150 FCFA;4551 FCFA;À l'heure
+28/09/2025;Bouake;Huile 5 L;Site web;11;7200 FCFA;79200 FCFA;11560 FCFA;À l'heure
+29/09/2025;Korhogo;Savon parfumé;Site web;11;2625 FCFA;28875 FCFA;-4871 FCFA;En retard
+29/09/2025;Yamoussoukro;Café;Site web;7;4450 FCFA;31150 FCFA;4242 FCFA;En retard
+29/09/2025;Abidjan;Café;Boutique;voir facture;4275 FCFA;42750 FCFA;9758 FCFA;À l'heure
+29/09/2025;Abidjan;Huile 5 L;Boutique;8;7025 FCFA;56200 FCFA;6591 FCFA;À l'heure
+29/09/2025;San-Pédro;Huile 5 L;Boutique;7;7150 FCFA;50050 FCFA;4325 FCFA;À l'heure
+30/09/2025;Bouaké;Huile 5 L;Boutique;11;7175 FCFA;78925 FCFA;3862 FCFA;À l'heure
+30/09/2025;Abidjan;Lait en poudre;Boutique;16;3375 FCFA;54000 FCFA;11754 FCFA;À l'heure
+30/09/2025;Bouaké;Lait en poudre;WhatsApp;8;3525 FCFA;28200 FCFA;5752 FCFA;À l'heure
+30/09/2025;Abidjan;Savon parfumé;Site web;5;2625 FCFA;13125 FCFA;-3344 FCFA;À l'heure
+01/10/2025;San-Pédro;Sucre 5 kg;WhatsApp;11;4025 FCFA;44275 FCFA;9609 FCFA;À l'heure
+01/10/2025;San-Pédro;Savon parfumé;WhatsApp;16;2675 FCFA;42800 FCFA;-11539 FCFA;En retard
+01/10/2025;Bouaké;Riz 25 kg;Site web;1;17850 FCFA;17850 FCFA;1482 FCFA;À l'heure
+02/10/2025;Korhogo;Huile 5 L;Boutique;14;7000 FCFA;98000 FCFA;7938 FCFA;En retard
+02/10/2025;ABJ;Café;Boutique;7;4150 FCFA;29050 FCFA;8800 FCFA;À l'heure
+02/10/2025;Abidjan;Sucre 5 kg;Boutique;10;4175 FCFA;41750 FCFA;4119 FCFA;À l'heure
+02/10/2025;Abidjan; Lait en poudre ;WhatsApp;7;3500 FCFA;24500 FCFA;1938 FCFA;À l'heure
+03/10/2025;Bouaké;Savon parfume;Boutique;17;2575 FCFA;43775 FCFA;-7940 FCFA;À l'heure
+03/10/2025;Abidjan;Sucre 5 kg;Boutique;9;4225 FCFA;38025 FCFA;1758 FCFA;À l'heure
+03/10/2025;San-Pédro;Huile 5 L;Boutique;9;7300 FCFA;65700 FCFA;11185 FCFA;À l'heure
+03/10/2025;Abidjan;Café;Boutique;14;4275 FCFA;59850 FCFA;19660 FCFA;En retard
+04/10/2025;Korhogo;Riz 25 kg;Site web;5;18900 FCFA;94500 FCFA;18291 FCFA;À l'heure
+04/10/2025;Bouaké;Savon parfumé;WhatsApp;4;2525 FCFA;10100 FCFA;-3340 FCFA;À l'heure
+04/10/2025;Abidjan;Savon parfumé;Boutique;7;2625 FCFA;18375 FCFA;-4030 FCFA;À l'heure
+05/10/2025;Korhogo;Sucre 5 kg;Site web;12;4200 FCFA;50400 FCFA;1899 FCFA;À l'heure
+05/10/2025;San-Pédro;Riz 25 kg;Boutique;1;18400 FCFA;18400 FCFA;1851 FCFA;À l'heure
+05/10/2025;Abidjan;Café;WhatsApp;9;4300 FCFA;38700 FCFA;8445 FCFA;À l'heure
+05/10/2025;Bouaké;Sucre 5 kg;WhatsApp;8;3950 FCFA;31600 FCFA;5563 FCFA;À l'heure
+06/10/2025;abidjan;Riz 25 kg;WhatsApp;4;18150 FCFA;72600 FCFA;15261 FCFA;À l'heure
+06/10/2025;Bouaké;Sucre 5 kg;WhatsApp;7;4200 FCFA;29400 FCFA;3937 FCFA;En retard
+06/10/2025;Korhogo;Huile 5 L;Boutique;7;7150 FCFA;50050 FCFA;8213 FCFA;À l'heure
+07/10/2025;Bouaké;Huile 5 L;Boutique;13;6925 FCFA;90025 FCFA;5941 FCFA;À l'heure
+07/10/2025;Abidjan;Café;WhatsApp;6;4200 FCFA;25200 FCFA;5902 FCFA;En retard
+10/04/2025;Abidjan;Savon parfumé;Boutique;11;2625 FCFA;28875 FCFA;-5812 FCFA;À l'heure
+07/10/2025;Abidjan;Riz 25 kg;Site web;3;18550 FCFA;55650 FCFA;9841 FCFA;À l'heure
+08/10/2025;Bouaké;Savon parfume;Boutique;4;2575 FCFA;10300 FCFA;-2817 FCFA;À l'heure
+08/10/2025;Korhogo;Riz 25 kg;WhatsApp;3;18075 FCFA;54225 FCFA;9244 FCFA;En retard
+08/10/2025;Korhogo;Riz 25 kg;WhatsApp;9;18900 FCFA;170100 FCFA;21956 FCFA;À l'heure
+09/10/2025;Korhogo;Huile 5 L;Boutique;8;7275 FCFA;58200 FCFA;5537 FCFA;À l'heure
+09/10/2025;Abidjan;Savon parfumé;Boutique;3;2675 FCFA;8025 FCFA;-903 FCFA;À l'heure
+09/10/2025;Abidjan;Sucre 5 kg;WhatsApp;9;4100 FCFA;36900 FCFA;4353 FCFA;À l'heure
+10/10/2025;Yamoussoukro;Café;WhatsApp;11;4250 FCFA;46750 FCFA;9617 FCFA;À l'heure
+10/10/2025;Bouaké;Riz 25 kg;Boutique;3;18400 FCFA;55200 FCFA;1413 FCFA;À l'heure
+10/10/2025;Abidjan;Sucre 5 kg;Boutique;10;4150 FCFA;41500 FCFA;2531 FCFA;À l'heure
+10/10/2025;Bouaké;Riz 25 kg;Site web;1;18950 FCFA;18950 FCFA;984 FCFA;À l'heure
+11/10/2025;Abidjan;Riz 25 kg;WhatsApp;1;18300 FCFA;18300 FCFA;2134 FCFA;À l'heure
+11/10/2025;Korhogo;Sucre 5 kg;Site web;9;4025 FCFA;36225 FCFA;723 FCFA;En retard
+11/10/2025;Abidjan;Lait en poudre;WhatsApp;11;3400 FCFA;37400 FCFA;7145 FCFA;À l'heure
+11/10/2025;Abidjan;Café;WhatsApp;10;4275 FCFA;42750 FCFA;12531 FCFA;À l'heure
+2025-10-11;Abidjan;Lait en poudre;WhatsApp;7;3300 FCFA;23100 FCFA;4112 FCFA;À l'heure
+25/02/2025;San-Pédro;Huile 5 L;WhatsApp;8;7375 FCFA;59000 FCFA;4436 FCFA;À l'heure
+12/10/2025;Korhogo;Huile 5 L;Boutique;9;7125 FCFA;64125 FCFA;9517 FCFA;À l'heure
+12/10/2025;Abidjan;Savon parfumé;Boutique;11;2625 FCFA;28875 FCFA;-4470 FCFA;À l'heure
+12/10/2025;Bouaké;Riz 25 kg;WhatsApp;4;19000 FCFA;76000 FCFA;14229 FCFA;À l'heure
+12/10/2025;Abidjan;Huile 5 L;Boutique;6;6975 FCFA;41850 FCFA;5730 FCFA;À l'heure
+13/10/2025;Abidjan;Savon parfumé;Site web;10;2675 FCFA;26750 FCFA;-4220 FCFA;À l'heure
+13/10/2025;Abidjan;Huile 5 L;WhatsApp;9;7100 FCFA;63900 FCFA;13413 FCFA;À l'heure
+13/10/2025;Abidjan;Sucre 5 kg;Site web;5;4200 FCFA;21000 FCFA;1975 FCFA;À l'heure
+13/10/2025;Yamoussoukro;Lait en poudre;Site web;14;3500 FCFA;49000 FCFA;6445 FCFA;À l'heure
+12/03/2025;Bouake;Savon parfumé;WhatsApp;9;2500 FCFA;22500 FCFA;-6236 FCFA;À l'heure
+14/10/2025;Abidjan;Huile 5 L;Site web;10;7300 FCFA;73000 FCFA;5581 FCFA;À l'heure
+14/10/2025;Yamoussoukro;Riz 25 kg;WhatsApp;5;18375 FCFA;91875 FCFA;10747 FCFA;À l'heure
+14/10/2025;Yamoussoukro;Café;WhatsApp;7;4350 FCFA;30450 FCFA;6144 FCFA;À l'heure
+14/10/2025;Korhogo;Sucre 5 kg;Boutique;10;4025 FCFA;40250 FCFA;5749 FCFA;À l'heure
+15/10/2025;Abidjan; Huile 5 L ;Boutique;11;7000 FCFA;77000 FCFA;4522 FCFA;En retard
+15/10/2025;Bouaké;Huile 5 L;WhatsApp;7;7275 FCFA;50925 FCFA;7197 FCFA;À l'heure
+15/10/2025;Yamoussoukro;Riz 25 kg;Site web;9;19175 FCFA;172575 FCFA;25814 FCFA;À l'heure
+15/10/2025;Abidjan;Riz 25 kg;Site web;6;18400 FCFA;110400 FCFA;7555 FCFA;À l'heure
+15/10/2025;Bouaké;Riz 25 kg;Boutique;2;18850 FCFA;37700 FCFA;7816 FCFA;À l'heure
+16/10/2025;Abidjan;Huile 5 L;Boutique;7;7175 FCFA;50225 FCFA;5759 FCFA;À l'heure
+16/10/2025;San-Pédro;Riz 25 kg;Boutique;1;19100 FCFA;19100 FCFA;3273 FCFA;À l'heure
+16/10/2025;Bouaké;Huile 5 L;WhatsApp;5;7475 FCFA;37375 FCFA;4287 FCFA;À l'heure
+16/10/2025;San-Pédro;Huile 5 L;WhatsApp;9;7050 FCFA;63450 FCFA;7244 FCFA;À l'heure
+17/10/2025;San-Pédro;Riz 25 kg;WhatsApp;9;18750 FCFA;168750 FCFA;29244 FCFA;À l'heure
+17/10/2025;Abidjan;Riz 25 kg;Boutique;8;18450 FCFA;147600 FCFA;22934 FCFA;À l'heure
+17/10/2025;Yamoussoukro;Savon parfumé;WhatsApp;9;2675 FCFA;24075 FCFA;-2104 FCFA;À l'heure
+18/10/2025;Abidjan;Riz 25 kg;Site web;4;17850 FCFA;71400 FCFA;12990 FCFA;À l'heure
+18/10/2025;Abidjan;Sucre 5 kg;Boutique;N/A;4150 FCFA;24900 FCFA;1810 FCFA;À l'heure
+18/10/2025;Korhogo;Riz 25 kg;Boutique;7;18300 FCFA;128100 FCFA;15501 FCFA;À l'heure
+19/10/2025;Abidjan;Sucre 5 kg;Boutique;13;4175 FCFA;54275 FCFA;4777 FCFA;À l'heure
+19/10/2025;Korhogo;Café;WhatsApp;9;4250 FCFA;38250 FCFA;11843 FCFA;À l'heure
+19/10/2025;Abidjan;Riz 25 kg;Boutique;1;18900 FCFA;18900 FCFA;2100 FCFA;À l'heure
+19/10/2025;Abidjan;Lait en poudre;WhatsApp;4;3475 FCFA;13900 FCFA;2067 FCFA;En retard
+20/10/2025;San-Pédro;Café;Boutique;14;4350 FCFA;60900 FCFA;14074 FCFA;À l'heure
+20/10/2025;Abidjan;Sucre 5 kg;Boutique;10;4100 FCFA;41000 FCFA;4902 FCFA;À l'heure
+20/10/2025;San-Pédro;Savon parfumé;WhatsApp;7;2650 FCFA;18550 FCFA;-4485 FCFA;À l'heure
+20/10/2025;San-Pédro;Lait en poudre;WhatsApp;9;3450 FCFA;31050 FCFA;5250 FCFA;À l'heure
+21/10/2025;Abidjan;Savon parfumé;WhatsApp;10;2700 FCFA;27000 FCFA;-8241 FCFA;À l'heure
+21/10/2025;Bouaké;Huile 5 L;Site web;11;7325 FCFA;80575 FCFA;13193 FCFA;À l'heure
+21/10/2025;Bouaké;Riz 25 kg;Site web;1;17825 FCFA;17825 FCFA;2288 FCFA;À l'heure
+22/10/2025;Abidjan;Lait en poudre;Site web;3;3450 FCFA;10350 FCFA;855 FCFA;À l'heure
+22/10/2025;Abidjan;Huile 5 L;WhatsApp;8;6950 FCFA;55600 FCFA;10650 FCFA;À l'heure
+22/10/2025;Korhogo;Lait en poudre;WhatsApp;6;3500 FCFA;21000 FCFA;3850 FCFA;En retard
+22/10/2025;Korhogo;Huile 5 L;WhatsApp;5;7450 FCFA;37250 FCFA;2719 FCFA;À l'heure
+23/10/2025;ABJ;Riz 25 kg;Site web;9;19075 FCFA;171675 FCFA;30117 FCFA;À l'heure
+23/10/2025;Abidjan;Huile 5 L;WhatsApp;11;7425 FCFA;81675 FCFA;17840 FCFA;À l'heure
+23/10/2025;Bouaké;Huile 5 L;Boutique;8;7100 FCFA;56800 FCFA;3355 FCFA;À l'heure
+23/10/2025;Korhogo;Café;Boutique;13;4125 FCFA;53625 FCFA;12630 FCFA;En retard
+23/10/2025;Yamoussoukro;Savon parfumé;Boutique;7;2675 FCFA;18725 FCFA;-4129 FCFA;À l'heure
+24/10/2025;Yamoussoukro;Lait en poudre;Boutique;11;3375 FCFA;37125 FCFA;6587 FCFA;À l'heure
+24/10/2025;Abidjan;Café;Boutique;7;4425 FCFA;30975 FCFA;6393 FCFA;En retard
+24/10/2025;Abidjan;Lait en poudre;WhatsApp;8;3400 FCFA;27200 FCFA;4978 FCFA;À l'heure
+24/10/2025;Korhogo;Sucre 5 kg;WhatsApp;11;4200 FCFA;46200 FCFA;5507 FCFA;À l'heure
+25/10/2025;Yamoussoukro;Riz 25 kg;Site web;1;18400 FCFA;18400 FCFA;1258 FCFA;À l'heure
+25/10/2025;ABJ;Savon parfumé;WhatsApp;7;2675 FCFA;18725 FCFA;-4213 FCFA;À l'heure
+25/10/2025;Abidjan;Café;Boutique;10;4425 FCFA;44250 FCFA;11725 FCFA;À l'heure
+26/10/2025;Korhogo;Huile 5 L;Boutique;9;7025 FCFA;63225 FCFA;8362 FCFA;À l'heure
+26/10/2025;Abidjan;Café;WhatsApp;11;4150 FCFA;45650 FCFA;12441 FCFA;À l'heure
+26/10/2025;Abidjan;Huile 5 L;Boutique;5;7325 FCFA;36625 FCFA;5352 FCFA;En retard
+27/10/2025;Bouaké;Café;Boutique;7;4350 FCFA;30450 FCFA;5526 FCFA;En retard
+27/10/2025;Bouaké;Sucre 5 kg;WhatsApp;10;3950 FCFA;39500 FCFA;3314 FCFA;À l'heure
+27/10/2025;Bouaké;Savon parfumé;Boutique;10;2625 FCFA;26250 FCFA;-6612 FCFA;À l'heure
+28/10/2025;San-Pédro;Sucre 5 kg;WhatsApp;7;4125 FCFA;28875 FCFA;279 FCFA;À l'heure
+28/10/2025;Korhogo;Huile 5 L;Boutique;10;7075 FCFA;70750 FCFA;5745 FCFA;À l'heure
+2025-10-28;Bouaké;Lait en poudre;WhatsApp;10;3425 FCFA;34250 FCFA;5318 FCFA;À l'heure
+29/10/2025;San-Pédro;Sucre 5 kg;Site web;6;4175 FCFA;25050 FCFA;1990 FCFA;À l'heure
+29/10/2025;Abidjan;Huile 5 L;Boutique;10;7375 FCFA;73750 FCFA;930 FCFA;À l'heure
+29/10/2025;Bouaké;Huile 5 L;WhatsApp;7;7350 FCFA;51450 FCFA;4889 FCFA;À l'heure
+29/10/2025;Yamoussoukro;Café;WhatsApp;5;4250 FCFA;21250 FCFA;5542 FCFA;À l'heure
+29/10/2025;San-Pédro;Huile 5 L;Site web;7;7125 FCFA;49875 FCFA;9198 FCFA;À l'heure
+30/10/2025;Korhogo;Café;Site web;8;4250 FCFA;34000 FCFA;8575 FCFA;À l'heure
+30/10/2025;Bouaké;Riz 25 kg;Site web;5;18350 FCFA;91750 FCFA;11493 FCFA;À l'heure
+30/10/2025;Abidjan;Riz 25 kg;Boutique;1;18925 FCFA;18925 FCFA;1094 FCFA;À l'heure
+30/10/2025;San-Pédro;Savon parfumé;WhatsApp;5;2650 FCFA;13250 FCFA;-3093 FCFA;À l'heure
+30/10/2025;Bouaké;Riz 25 kg;WhatsApp;5;18875 FCFA;94375 FCFA;15386 FCFA;À l'heure
+31/10/2025;Abidjan;Savon parfumé;WhatsApp;9;2525 FCFA;22725 FCFA;-6297 FCFA;À l'heure
+31/10/2025;Yamoussoukro;Huile 5 L;Boutique;9;7025 FCFA;63225 FCFA;7185 FCFA;À l'heure
+31/10/2025;Bouaké;Lait en poudre;Boutique;11;3300 FCFA;36300 FCFA;4767 FCFA;À l'heure
+01/11/2025;Abidjan;Savon parfumé;Site web;14;2650 FCFA;37100 FCFA;-4276 FCFA;À l'heure
+01/11/2025;Yamoussoukro;Savon parfumé;WhatsApp;11;2500 FCFA;27500 FCFA;-6200 FCFA;À l'heure
+01/11/2025;Bouaké;Café;Site web;9;4150 FCFA;37350 FCFA;10980 FCFA;En retard
+02/11/2025;Korhogo;Riz 25 kg;Boutique;4;18800 FCFA;75200 FCFA;11215 FCFA;En retard
+02/11/2025;Abidjan;Café;Boutique;9;4250 FCFA;38250 FCFA;9249 FCFA;À l'heure
+02/11/2025;Bouaké;Sucre 5 kg;Boutique;8;4150 FCFA;33200 FCFA;2908 FCFA;À l'heure
+03/11/2025;Abidjan;Sucre 5 kg;WhatsApp;7;3975 FCFA;27825 FCFA;7178 FCFA;À l'heure
+03/11/2025;Bouaké;Café;WhatsApp;12;4425 FCFA;53100 FCFA;14087 FCFA;À l'heure
+03/11/2025;Bouaké;Café;WhatsApp;12;4150 FCFA;49800 FCFA;10660 FCFA;À l'heure
+04/11/2025;Bouaké;Savon parfumé;WhatsApp;8;2525 FCFA;20200 FCFA;-3963 FCFA;À l'heure
+04/11/2025;Abidjan;Riz 25 kg;WhatsApp;1;19100 FCFA;19100 FCFA;1471 FCFA;À l'heure
+04/11/2025;Abidjan;Huile 5 L;WhatsApp;7;7450 FCFA;52150 FCFA;5204 FCFA;À l'heure
+04/11/2025;San-Pédro;Huile 5 L;Boutique;9;6950 FCFA;62550 FCFA;8973 FCFA;À l'heure
+04/11/2025;Abidjan;Riz 25 kg;Site web;6;18275 FCFA;109650 FCFA;8429 FCFA;À l'heure
+05/11/2025;Bouaké;Huile 5 L;Boutique;11;7375 FCFA;81125 FCFA;12073 FCFA;À l'heure
+05/11/2025;Abidjan;Café;Boutique;9;4225 FCFA;38025 FCFA;9848 FCFA;À l'heure
+05/11/2025;Yamoussoukro;Savon parfumé;Site web;9;2675 FCFA;24075 FCFA;-7524 FCFA;À l'heure
+05/11/2025;Bouaké;Lait en poudre;Boutique;8;3325 FCFA;26600 FCFA;2741 FCFA;À l'heure
+05/11/2025;San-Pédro;Savon parfumé;Boutique;5;2675 FCFA;13375 FCFA;-2797 FCFA;À l'heure
+06/11/2025;Korhogo;Savon parfumé;Site web;4;2500 FCFA;10000 FCFA;-1538 FCFA;À l'heure
+06/11/2025;Abidjan;Lait en poudre;WhatsApp;3;3450 FCFA;10350 FCFA;435 FCFA;À l'heure
+06/11/2025;Bouaké;Savon parfumé;WhatsApp;8;2550 FCFA;20400 FCFA;-5437 FCFA;À l'heure
+07/11/2025;Abidjan;Café;Site web;9;4225 FCFA;38025 FCFA;8059 FCFA;À l'heure
+07/11/2025;Abidjan;Savon parfumé;WhatsApp;17;2500 FCFA;42500 FCFA;-6463 FCFA;À l'heure
+07/11/2025;Abidjan;Savon parfumé;Boutique;5;2525 FCFA;12625 FCFA;-2469 FCFA;À l'heure
+2025-11-07;Korhogo;Café;Site web;7;4400 FCFA;30800 FCFA;6939 FCFA;À l'heure
+08/11/2025;Abidjan;Riz 25 kg;Boutique;1;17975 FCFA;17975 FCFA;1424 FCFA;En retard
+08/11/2025;Korhogo;Riz 25 kg;WhatsApp;5;18525 FCFA;92625 FCFA;15058 FCFA;À l'heure
+08/11/2025;ABJ; Savon parfumé ;WhatsApp;11;2575 FCFA;28325 FCFA;-8018 FCFA;À l'heure
+09/11/2025;Abidjan;Sucre 5 kg;Boutique;9;4225 FCFA;38025 FCFA;6962 FCFA;À l'heure
+09/11/2025;Bouaké;Sucre 5 kg;Boutique;6;4000 FCFA;24000 FCFA;2575 FCFA;À l'heure
+09/11/2025;Abidjan;Riz 25 kg;WhatsApp;7;18000 FCFA;126000 FCFA;11856 FCFA;À l'heure
+26/06/2025;Korhogo;Riz 25 kg;Boutique;6;18225 FCFA;109350 FCFA;15886 FCFA;En retard
+10/11/2025;Abidjan;Huile 5 L;WhatsApp;7;7325 FCFA;51275 FCFA;3241 FCFA;À l'heure
+10/11/2025;Abidjan;Riz 25 kg;Boutique;;18550 FCFA;74200 FCFA;11513 FCFA;À l'heure
+10/11/2025;Abidjan;Café;Boutique;11;4250 FCFA;46750 FCFA;14997 FCFA;À l'heure
+11/11/2025;Abidjan;Huile 5 L;Boutique;8;7225 FCFA;57800 FCFA;2293 FCFA;À l'heure
+11/11/2025;Korhogo;Café;WhatsApp;12;4200 FCFA;50400 FCFA;13344 FCFA;En retard
+11/11/2025;Abidjan;Huile 5 L;Boutique;8;7300 FCFA;58400 FCFA;2712 FCFA;?
+11/11/2025;Abidjan;Sucre 5 kg;WhatsApp;15;4100 FCFA;61500 FCFA;3635 FCFA;À l'heure
+12/11/2025;Abidjan;Huile 5 L;WhatsApp;10;7350 FCFA;73500 FCFA;9898 FCFA;En retard
+12/11/2025;Abidjan;Huile 5 L;WhatsApp;10;7450 FCFA;74500 FCFA;11130 FCFA;À l'heure
+12/11/2025;Abidjan;Riz 25 kg;WhatsApp;3;18975 FCFA;56925 FCFA;7384 FCFA;À l'heure
+13/11/2025;ABJ;Savon parfumé;Boutique;9;2525 FCFA;22725 FCFA;-2734 FCFA;En retard
+13/11/2025;Bouaké;Café;Boutique;10;4275 FCFA;42750 FCFA;6763 FCFA;À l'heure
+13/11/2025;Abidjan;Riz 25 kg;WhatsApp;2;18025 FCFA;36050 FCFA;5122 FCFA;À l'heure
+13/11/2025;Abidjan;Lait en poudre;WhatsApp;11;3325 FCFA;36575 FCFA;3299 FCFA;À l'heure
+13/11/2025;Bouaké;Huile 5 L;Boutique;15;7000 FCFA;105000 FCFA;13356 FCFA;À l'heure
+14/11/2025;San-Pédro;Café;Boutique;10;4425 FCFA;44250 FCFA;12725 FCFA;À l'heure
+14/11/2025;Korhogo;Lait en poudre;Boutique;4;3450 FCFA;13800 FCFA;1891 FCFA;À l'heure
+14/11/2025;Abidjan;Huile 5 L;Boutique;9;7350 FCFA;66150 FCFA;11791 FCFA;À l'heure
+14/11/2025;Abidjan;Riz 25 kg;Boutique;4;18025 FCFA;72100 FCFA;6406 FCFA;À l'heure
+15/11/2025;Yamoussoukro;Savon parfumé;Boutique;13;2675 FCFA;34775 FCFA;-3023 FCFA;À l'heure
+15/11/2025;ABJ;Savon parfumé;Boutique;;2500 FCFA;15000 FCFA;-2532 FCFA;À l'heure
+15/11/2025;Yamoussoukro;Huile 5 L;Boutique;900;7325 FCFA;65925 FCFA;6784 FCFA;En retard
+15/11/2025;Abidjan;Sucre 5 kg;WhatsApp;12;4000 FCFA;48000 FCFA;4044 FCFA;À l'heure
+16/11/2025;Bouaké;Café;WhatsApp;7;4225 FCFA;29575 FCFA;7242 FCFA;À l'heure
+16/11/2025;Bouaké;Sucre 5 kg;WhatsApp;10;4025 FCFA;40250 FCFA;1419 FCFA;À l'heure
+16/11/2025;Abidjan;Riz 25 kg;WhatsApp;8;18825 FCFA;150600 FCFA;29848 FCFA;À l'heure
+17/11/2025;Yamoussoukro;Café;Boutique;;4200 FCFA;42000 FCFA;9535 FCFA;À l'heure
+17/11/2025;Bouaké;Savon parfumé;Boutique;8;2650 FCFA;21200 FCFA;-3820 FCFA;À l'heure
+17/11/2025;Yamoussoukro;Sucre 5 kg;Boutique;5;4200 FCFA;21000 FCFA;-477 FCFA;À l'heure
+18/11/2025;Yamoussoukro;Riz 25 kg;WhatsApp;5;18350 FCFA;91750 FCFA;12336 FCFA;En retard
+18/11/2025;Yamoussoukro;Riz 25 kg;WhatsApp;9;17800 FCFA;160200 FCFA;28268 FCFA;À l'heure
+18/11/2025;Korhogo;Sucre 5 kg;Boutique;10;4000 FCFA;40000 FCFA;6733 FCFA;À l'heure
+19/11/2025;Bouaké;Lait en poudre;WhatsApp;9;3300 FCFA;29700 FCFA;6851 FCFA;À l'heure
+19/11/2025;San-Pédro;Lait en poudre;Boutique;3;3450 FCFA;10350 FCFA;1237 FCFA;À l'heure
+19/11/2025;Bouaké;Riz 25 kg;WhatsApp;4;17800 FCFA;71200 FCFA;10856 FCFA;À l'heure
+19/11/2025;Yamoussoukro;Riz 25 kg;Site web;2;19025 FCFA;38050 FCFA;5609 FCFA;À l'heure
+23/06/2025;Bouaké;Café;Boutique;12;4400 FCFA;52800 FCFA;11153 FCFA;À l'heure
+19/11/2025;San-Pédro;Lait en poudre;Boutique;9;3275 FCFA;29475 FCFA;5556 FCFA;À l'heure
+20/11/2025;Yamoussoukro;Savon parfumé;WhatsApp;6;2600 FCFA;15600 FCFA;-3181 FCFA;En retard
+20/11/2025;Bouaké;Sucre 5 kg;WhatsApp;7;3950 FCFA;27650 FCFA;3159 FCFA;En retard
+20/11/2025;Yamoussoukro;Savon parfumé;Boutique;7;2625 FCFA;18375 FCFA;-3181 FCFA;À l'heure
+20/11/2025;Abidjan;Riz 25 kg;Site web;3;17825 FCFA;53475 FCFA;6394 FCFA;À l'heure
+21/11/2025;Abidjan;Savon parfume;Site web;8;2650 FCFA;21200 FCFA;-3940 FCFA;À l'heure
+21/11/2025;Korhogo;Café;Boutique;12;4350 FCFA;52200 FCFA;4770 FCFA;À l'heure
+21/11/2025;Abidjan;Riz 25 kg;WhatsApp;7;18700 FCFA;130900 FCFA;11368 FCFA;À l'heure
+21/11/2025;Abidjan;Sucre 5 kg;Site web;6;4150 FCFA;24900 FCFA;173 FCFA;À l'heure
+21/11/2025;Korhogo;Huile 5 L;WhatsApp;11;7150 FCFA;78650 FCFA;5648 FCFA;À l'heure
+22/11/2025;Bouaké;Lait en poudre;WhatsApp;8;3300 FCFA;26400 FCFA;5392 FCFA;À l'heure
+22/11/2025;Abidjan;Sucre 5 kg;Boutique;9;4150 FCFA;37350 FCFA;5436 FCFA;En retard
+22/11/2025;Bouaké;Huile 5 L;Site web;9;7350 FCFA;66150 FCFA;7823 FCFA;À l'heure
+23/11/2025;Abidjan;Sucre 5 kg;Boutique;;4150 FCFA;29050 FCFA;1567 FCFA;À l'heure
+23/11/2025;Abidjan;Huile 5 L;Site web;10;7450 FCFA;74500 FCFA;7926 FCFA;À l'heure
+23/11/2025;Bouaké;Café;Site web;9;4475 FCFA;40275 FCFA;7444 FCFA;En retard
+24/11/2025;Abidjan;Huile 5 L;Boutique;4;6950 FCFA;27800 FCFA;3998 FCFA;À l'heure
+24/11/2025;Abidjan;Sucre 5 kg;Boutique;11;4025 FCFA;44275 FCFA;2464 FCFA;À l'heure
+24/11/2025;Bouaké;Lait en poudre;WhatsApp;12;3525 FCFA;42300 FCFA;5609 FCFA;À l'heure
+24/11/2025;Bouaké;Savon parfumé;WhatsApp;10;2625 FCFA;26250 FCFA;-6372 FCFA;À l'heure
+25/11/2025;Bouaké;Huile 5 L;WhatsApp;8;7425 FCFA;59400 FCFA;8322 FCFA;À l'heure
+25/11/2025;Korhogo;Riz 25 kg;Boutique;6;18725 FCFA;112350 FCFA;12375 FCFA;En retard
+25/11/2025;Abidjan;Sucre 5 kg;WhatsApp;11;4200 FCFA;46200 FCFA;6287 FCFA;En retard
+25/11/2025;Abidjan;Sucre 5 kg;WhatsApp;8;4075 FCFA;32600 FCFA;1722 FCFA;À l'heure
+26/11/2025;Bouaké;Huile 5 L;WhatsApp;8;7250 FCFA;58000 FCFA;3756 FCFA;À l'heure
+26/11/2025;Korhogo;Riz 25 kg;Boutique;5;19100 FCFA;95500 FCFA;15182 FCFA;En retard
+26/11/2025;Abidjan;Lait en poudre;Boutique;1;3400 FCFA;3400 FCFA;341 FCFA;À l'heure
+26/11/2025;Bouaké;Savon parfumé;Boutique;8;2525 FCFA;20200 FCFA;-3922 FCFA;À l'heure
+27/11/2025;Abidjan;Lait en poudre;Boutique;9;3525 FCFA;31725 FCFA;6558 FCFA;À l'heure
+27/11/2025;Korhogo;Sucre 5 kg;WhatsApp;7;4050 FCFA;28350 FCFA;2189 FCFA;À l'heure
+27/11/2025;San-Pédro;Lait en poudre;Site web;7;3525 FCFA;24675 FCFA;5749 FCFA;À l'heure
+27/11/2025;Bouaké;Riz 25 kg;WhatsApp;3;19175 FCFA;57525 FCFA;7829 FCFA;En retard
+28/11/2025;Abidjan;Savon parfumé;Boutique;13;2575 FCFA;33475 FCFA;-7796 FCFA;À l'heure
+28/11/2025;Abidjan;Savon parfumé;Boutique;9;2700 FCFA;24300 FCFA;-5471 FCFA;À l'heure
+28/11/2025;Abidjan;Café;WhatsApp;6;4425 FCFA;26550 FCFA;5507 FCFA;À l'heure
+29/11/2025;San-Pédro;Sucre 5 kg;Site web;3;4250 FCFA;12750 FCFA;1418 FCFA;À l'heure
+29/11/2025;Bouaké;Sucre 5 kg;WhatsApp;10;4025 FCFA;40250 FCFA;-975 FCFA;À l'heure
+29/11/2025;Bouaké;Savon parfumé;Boutique;10;2625 FCFA;26250 FCFA;-3924 FCFA;À l'heure
+29/11/2025;Abidjan;Riz 25 kg;Site web;2;18400 FCFA;36800 FCFA;4177 FCFA;À l'heure
+29/11/2025;Korhogo;Riz 25 kg;Boutique;3;19100 FCFA;57300 FCFA;4076 FCFA;En retard
+30/11/2025;Bouaké;Café;WhatsApp;15;4225 FCFA;63375 FCFA;17250 FCFA;À l'heure
+30/11/2025;Korhogo;Café;Site web;4;4200 FCFA;16800 FCFA;3950 FCFA;À l'heure
+30/11/2025;Bouaké;Lait en poudre;Boutique;11;3500 FCFA;38500 FCFA;8503 FCFA;À l'heure
+30/11/2025;Korhogo;Savon parfumé;WhatsApp;12;2600 FCFA;31200 FCFA;-5193 FCFA;À l'heure
+30/11/2025;Bouaké;Café;Boutique;10;4425 FCFA;44250 FCFA;8555 FCFA;À l'heure
+01/12/2025;Korhogo;Café;WhatsApp;11;4225 FCFA;46475 FCFA;8625 FCFA;En retard
+01/12/2025;Bouaké;Riz 25 kg;Boutique;3;18450 FCFA;55350 FCFA;7136 FCFA;À l'heure
+01/12/2025;Bouaké;Savon parfumé;Boutique;6;2700 FCFA;16200 FCFA;-3585 FCFA;À l'heure
+01/12/2025;Abidjan;Huile 5 L;Boutique;10;7275 FCFA;72750 FCFA;6626 FCFA;À l'heure
+28/03/2025;Korhogo;Café;Boutique;11;4350 FCFA;47850 FCFA;5769 FCFA;À l'heure
+02/12/2025;Yamoussoukro;Café;WhatsApp;10;4125 FCFA;41250 FCFA;11427 FCFA;En retard
+02/12/2025;Abidjan;Café;Boutique;5;4225 FCFA;21125 FCFA;3791 FCFA;À l'heure
+02/12/2025;Abidjan;Riz 25 kg;WhatsApp;4;19075 FCFA;76300 FCFA;11113 FCFA;À l'heure
+03/12/2025;Abidjan;Riz 25 kg;Site web;1;18025 FCFA;18025 FCFA;2477 FCFA;À l'heure
+03/12/2025;Abidjan;Café;Boutique;11;4325 FCFA;47575 FCFA;15694 FCFA;À l'heure
+03/12/2025;Korhogo;Café;WhatsApp;9;4250 FCFA;38250 FCFA;10754 FCFA;À l'heure
+03/12/2025;Abidjan;Sucre 5 kg;Boutique;11;4250 FCFA;46750 FCFA;6630 FCFA;À l'heure
+04/12/2025;San-Pédro;Sucre 5 kg;WhatsApp;8;4000 FCFA;32000 FCFA;3377 FCFA;À l'heure
+04/12/2025;Bouaké;Café;WhatsApp;10;4200 FCFA;42000 FCFA;8290 FCFA;À l'heure
+04/12/2025;San-Pédro;Huile 5 L;WhatsApp;9;7200 FCFA;64800 FCFA;2125 FCFA;À l'heure
+04/12/2025;San-Pédro;Sucre 5 kg;WhatsApp;9;4250 FCFA;38250 FCFA;4456 FCFA;En retard
+04/12/2025;Korhogo;Savon parfumé;WhatsApp;6;2550 FCFA;15300 FCFA;-3324 FCFA;En retard
+05/12/2025;Abidjan;Café;WhatsApp;10;4450 FCFA;44500 FCFA;8961 FCFA;À l'heure
+05/12/2025;Abidjan;Savon parfumé;Boutique;11;2600 FCFA;28600 FCFA;-5567 FCFA;À l'heure
+05/12/2025;Bouaké;Riz 25 kg;Site web;5;18150 FCFA;90750 FCFA;13477 FCFA;À l'heure
+05/12/2025;Abidjan;Café;Boutique;13;4150 FCFA;53950 FCFA;11884 FCFA;À l'heure
+05/12/2025;Korhogo;Savon parfumé;Boutique;9;2700 FCFA;24300 FCFA;-4088 FCFA;À l'heure
+06/12/2025;Bouaké;Sucre 5 kg;WhatsApp;4;3950 FCFA;15800 FCFA;2143 FCFA;À l'heure
+06/12/2025;Bouaké;Sucre 5 kg;Boutique;4;4125 FCFA;16500 FCFA;1344 FCFA;À l'heure
+06/12/2025;Abidjan;Lait en poudre;Boutique;9;3500 FCFA;31500 FCFA;6141 FCFA;À l'heure
+07/12/2025;Abidjan;Savon parfumé;Boutique;6;2625 FCFA;15750 FCFA;-3183 FCFA;À l'heure
+07/12/2025;Abidjan;Riz 25 kg;WhatsApp;4;18600 FCFA;74400 FCFA;8362 FCFA;À l'heure
+07/12/2025;San-Pédro;Riz 25 kg;Site web;1;18250 FCFA;18250 FCFA;2721 FCFA;En retard
+08/12/2025;Bouaké;Café;WhatsApp;10;4450 FCFA;44500 FCFA;11175 FCFA;En retard
+08/12/2025;Korhogo;Lait en poudre;Boutique;12;3450 FCFA;41400 FCFA;5830 FCFA;À l'heure
+08/12/2025;Korhogo;Savon parfumé;WhatsApp;4;2575 FCFA;10300 FCFA;-2226 FCFA;En retard
+08/12/2025;Yamoussoukro;Café;Boutique;9;4425 FCFA;39825 FCFA;10240 FCFA;À l'heure
+08/12/2025;San-Pédro;Sucre 5 kg;WhatsApp;10;4075 FCFA;40750 FCFA;5845 FCFA;En retard
+09/12/2025;Yamoussoukro;Sucre 5 kg;Site web;7;4200 FCFA;29400 FCFA;3831 FCFA;À l'heure
+09/12/2025;Bouaké;Savon parfumé;Boutique;7;2525 FCFA;17675 FCFA;-1759 FCFA;À l'heure
+09/12/2025;Korhogo;Savon parfumé;Site web;10;2500 FCFA;25000 FCFA;-4009 FCFA;À l'heure
+09/12/2025;Bouaké;Sucre 5 kg;Boutique;6;4250 FCFA;25500 FCFA;1674 FCFA;À l'heure
+09/12/2025;Bouaké;Sucre 5 kg;WhatsApp;15;4050 FCFA;60750 FCFA;6106 FCFA;À l'heure
+10/12/2025;Abidjan;Huile 5 L;WhatsApp;12;6950 FCFA;83400 FCFA;8153 FCFA;À l'heure
+10/12/2025;Yamoussoukro;Sucre 5 kg;Site web;8;4175 FCFA;33400 FCFA;2162 FCFA;En retard
+10/12/2025;Abidjan;Riz 25 kg;WhatsApp;6;18475 FCFA;110850 FCFA;9755 FCFA;À l'heure
+11/12/2025;Bouaké;Riz 25 kg;Site web;6;18125 FCFA;108750 FCFA;3535 FCFA;À l'heure
+11/12/2025;Abidjan;Huile 5 L;Boutique;8;6925 FCFA;55400 FCFA;6639 FCFA;À l'heure
+11/12/2025;Abidjan;Savon parfumé;Boutique;10;2625 FCFA;26250 FCFA;-6934 FCFA;À l'heure
+11/12/2025;San-Pédro;Lait en poudre;Boutique;12;3275 FCFA;39300 FCFA;3636 FCFA;À l'heure
+11/12/2025;Bouaké;Riz 25 kg;Boutique;3;18275 FCFA;54825 FCFA;8725 FCFA;À l'heure
+12/12/2025;Abidjan;Riz 25 kg;Boutique;1;18625 FCFA;18625 FCFA;154 FCFA;À l'heure
+12/12/2025;San-Pédro;Riz 25 kg;WhatsApp;3;18375 FCFA;55125 FCFA;6383 FCFA;À l'heure
+12/12/2025;Abidjan;Café;WhatsApp;10;4175 FCFA;41750 FCFA;10079 FCFA;À l'heure
+12/12/2025;Yamoussoukro;Riz 25 kg;WhatsApp;6;18750 FCFA;112500 FCFA;14592 FCFA;À l'heure
+12/12/2025;San-Pédro;Savon parfumé;Site web;6;2550 FCFA;15300 FCFA;-3093 FCFA;En retard
+13/12/2025;Abidjan;Savon parfumé;WhatsApp;6;2625 FCFA;15750 FCFA;-3461 FCFA;À l'heure
+13/12/2025;abidjan;Riz 25 kg;Boutique;4;18975 FCFA;75900 FCFA;11100 FCFA;À l'heure
+13/12/2025;Abidjan;Sucre 5 kg;Boutique;11;4000 FCFA;44000 FCFA;3867 FCFA;En retard
+13/12/2025;Abidjan;Riz 25 kg;Boutique;5;18550 FCFA;92750 FCFA;7896 FCFA;À l'heure
+14/12/2025;Yamoussoukro;Riz 25 kg;Boutique;4;19150 FCFA;76600 FCFA;14205 FCFA;À l'heure
+2025-12-14;San-Pédro;Huile 5 L;WhatsApp;11;7425 FCFA;81675 FCFA;9268 FCFA;À l'heure
+14/12/2025;Bouaké;Riz 25 kg;Site web;6;19000 FCFA;114000 FCFA;30225 FCFA;À l'heure
+15/12/2025;Bouaké;Lait en poudre;WhatsApp;11;3350 FCFA;36850 FCFA;5260 FCFA;À l'heure
+15/12/2025;Yamoussoukro;Sucre 5 kg;Boutique;12;4000 FCFA;48000 FCFA;4065 FCFA;À l'heure
+15/12/2025;Korhogo;Huile 5 L;Boutique;9;7325 FCFA;65925 FCFA;5484 FCFA;En retard
+15/12/2025;Abidjan;Huile 5 L;WhatsApp;10;7225 FCFA;72250 FCFA;10302 FCFA;À l'heure
+15/12/2025;Yamoussoukro;Huile 5 L;Boutique;11;7050 FCFA;77550 FCFA;17491 FCFA;À l'heure
+16/12/2025;Korhogo;Café;WhatsApp;1;4150 FCFA;4150 FCFA;815 FCFA;En retard
+16/12/2025;San-Pédro;Lait en poudre;WhatsApp;6;3500 FCFA;21000 FCFA;4144 FCFA;À l'heure
+16/12/2025;San-Pédro;Huile 5 L;WhatsApp;7;6950 FCFA;48650 FCFA;4530 FCFA;En retard
+16/12/2025;Yamoussoukro;Riz 25 kg;Site web;3;17925 FCFA;53775 FCFA;2302 FCFA;À l'heure
+17/12/2025;Bouaké;Lait en poudre;Boutique;9;3400 FCFA;30600 FCFA;1627 FCFA;À l'heure
+17/12/2025;Bouaké;Riz 25 kg;Boutique;1;18525 FCFA;18525 FCFA;1534 FCFA;À l'heure
+30/04/2025;Korhogo;Café;Boutique;17;4375 FCFA;74375 FCFA;17409 FCFA;En retard
+17/12/2025;Abidjan;Sucre 5 kg;WhatsApp;11;4250 FCFA;46750 FCFA;3440 FCFA;À l'heure
+17/12/2025;Korhogo;Huile 5 L;Site web;7;7400 FCFA;51800 FCFA;6233 FCFA;À l'heure
+18/12/2025;Abidjan;Sucre 5 kg;Boutique;13;4200 FCFA;54600 FCFA;2640 FCFA;À l'heure
+18/12/2025;Abidjan;Huile 5 L;Boutique;13;7250 FCFA;94250 FCFA;9544 FCFA;À l'heure
+18/12/2025;Abidjan;Huile 5 L;WhatsApp;12;6975 FCFA;83700 FCFA;8030 FCFA;À l'heure
+18/12/2025;Abidjan;Savon parfumé;WhatsApp;8;2650 FCFA;21200 FCFA;-3193 FCFA;À l'heure
+19/12/2025;Abidjan;Riz 25 kg;Boutique;1;18350 FCFA;18350 FCFA;1825 FCFA;En retard
+19/12/2025;Yamoussoukro;Huile 5 L;Boutique;11;7150 FCFA;78650 FCFA;12641 FCFA;À l'heure
+19/12/2025;Bouaké;Savon parfumé;Boutique;6;2525 FCFA;15150 FCFA;-4018 FCFA;À l'heure
+20/12/2025;Bouaké;Lait en poudre;Boutique;10;3350 FCFA;33500 FCFA;8466 FCFA;En retard
+20/12/2025;Yamoussoukro;Sucre 5 kg;Boutique;6;3950 FCFA;23700 FCFA;2961 FCFA;En retard
+20/12/2025;San-Pédro;Savon parfumé;WhatsApp;10;2625 FCFA;26250 FCFA;-6154 FCFA;À l'heure
+20/12/2025;Bouaké;Sucre 5 kg;Boutique;13;3975 FCFA;51675 FCFA;2492 FCFA;À l'heure
+21/12/2025;Abidjan;Riz 25 kg;WhatsApp;5;18050 FCFA;90250 FCFA;7556 FCFA;À l'heure
+21/12/2025;Korhogo;Sucre 5 kg;Site web;11;4000 FCFA;44000 FCFA;3341 FCFA;En retard
+21/12/2025;San-Pédro;Riz 25 kg;WhatsApp;5;18775 FCFA;93875 FCFA;17834 FCFA;À l'heure
+21/12/2025;Bouaké;Sucre 5 kg;WhatsApp;11;3975 FCFA;43725 FCFA;8719 FCFA;À l'heure
+22/12/2025;Bouaké;Sucre 5 kg;Boutique;7;4250 FCFA;29750 FCFA;1046 FCFA;En retard
+22/12/2025;Abidjan;Riz 25 kg;WhatsApp;6;17850 FCFA;107100 FCFA;20391 FCFA;À l'heure
+22/12/2025;Abidjan;Savon parfumé;Boutique;12;2600 FCFA;31200 FCFA;-7621 FCFA;En retard
+22/12/2025;Abidjan;Savon parfumé;Site web;5;2625 FCFA;13125 FCFA;-2240 FCFA;À l'heure
+22/12/2025;Bouaké;Savon parfumé;WhatsApp;7;2700 FCFA;18900 FCFA;-3320 FCFA;À l'heure
+23/12/2025;Korhogo;Lait en poudre;Boutique;6;3475 FCFA;20850 FCFA;2619 FCFA;En retard
+23/12/2025;Bouaké;Lait en poudre;WhatsApp;N/A;3475 FCFA;45175 FCFA;4301 FCFA;À l'heure
+23/12/2025;Abidjan;Riz 25 kg;WhatsApp;6;18350 FCFA;110100 FCFA;6016 FCFA;À l'heure
+23/12/2025;Abidjan;Savon parfumé;WhatsApp;9;2550 FCFA;22950 FCFA;-4621 FCFA;À l'heure
+23/12/2025;Abidjan;Café;Site web;11;4175 FCFA;45925 FCFA;10461 FCFA;À l'heure
+24/12/2025;Bouaké;Lait en poudre;WhatsApp;15;3450 FCFA;51750 FCFA;5588 FCFA;À l'heure
+24/12/2025;Abidjan;Lait en poudre;WhatsApp;9;3425 FCFA;30825 FCFA;4949 FCFA;À l'heure
+24/12/2025;Abidjan;Café;Site web;6;4200 FCFA;25200 FCFA;6794 FCFA;À l'heure
+24/12/2025;Abidjan;Riz 25 kg;Boutique;5;18225 FCFA;91125 FCFA;17158 FCFA;À l'heure
+25/12/2025;Abidjan;Sucre 5 kg;WhatsApp;9;3950 FCFA;35550 FCFA;1398 FCFA;À l'heure
+25/12/2025;Korhogo;Huile 5 L;Site web;11;7300 FCFA;80300 FCFA;3123 FCFA;À l'heure
+25/12/2025;Yamoussoukro;Lait en poudre;Boutique;5;3375 FCFA;16875 FCFA;3020 FCFA;À l'heure
+26/12/2025;Abidjan;Savon parfumé;Boutique;11;2525 FCFA;27775 FCFA;-7436 FCFA;À l'heure
+26/12/2025;Korhogo;Café;WhatsApp;7;4375 FCFA;30625 FCFA;9022 FCFA;En retard
+26/12/2025;San-Pédro;Lait en poudre;WhatsApp;7;3450 FCFA;24150 FCFA;5813 FCFA;À l'heure
+26/12/2025;Abidjan;Riz 25 kg;Site web;8;18100 FCFA;144800 FCFA;29487 FCFA;À l'heure
+27/12/2025;Abidjan;Lait en poudre;Boutique;9;3400 FCFA;30600 FCFA;5524 FCFA;À l'heure
+27/12/2025;Bouaké;Sucre 5 kg;Boutique;11;4175 FCFA;45925 FCFA;6912 FCFA;À l'heure
+27/12/2025;Korhogo;Café;WhatsApp;8;4125 FCFA;33000 FCFA;8708 FCFA;À l'heure
+27/12/2025;Abidjan;Riz 25 kg;Boutique;6;19075 FCFA;114450 FCFA;9782 FCFA;En retard
+27/12/2025;Korhogo;Café;Boutique;14;4350 FCFA;60900 FCFA;16761 FCFA;À l'heure
+28/12/2025;Bouaké;Lait en poudre;WhatsApp;8;3325 FCFA;26600 FCFA;3845 FCFA;À l'heure
+2025-12-28;Korhogo;Savon parfumé;Boutique;5;2675 FCFA;13375 FCFA;-1826 FCFA;En retard
+28/12/2025;San-Pédro;Café;WhatsApp;8;4275 FCFA;34200 FCFA;8665 FCFA;À l'heure
+28/12/2025;Bouaké; Sucre 5 kg ;Boutique;11;4075 FCFA;44825 FCFA;8144 FCFA;À l'heure
+29/12/2025;Bouaké;Savon parfumé;Boutique;11;2575 FCFA;28325 FCFA;-5972 FCFA;À l'heure
+29/12/2025;San-Pédro;Sucre 5 kg;WhatsApp;11;4150 FCFA;45650 FCFA;1571 FCFA;En retard
+29/12/2025;Abidjan;Huile 5 L;WhatsApp;10;7275 FCFA;72750 FCFA;8569 FCFA;À l'heure
+29/12/2025;Abidjan;Huile 5 L;Boutique;11;7200 FCFA;79200 FCFA;6413 FCFA;À l'heure
+29/12/2025;San-Pédro;Café;WhatsApp;15;4350 FCFA;65250 FCFA;15242 FCFA;À l'heure
+30/12/2025;Korhogo;Riz 25 kg;Boutique;1;17950 FCFA;17950 FCFA;2334 FCFA;À l'heure
+30/12/2025;San-Pédro;Sucre 5 kg;Boutique;7;4225 FCFA;29575 FCFA;3375 FCFA;À l'heure
+30/12/2025;Yamoussoukro;Riz 25 kg;Boutique;3;19050 FCFA;57150 FCFA;7325 FCFA;À l'heure
+30/12/2025;Korhogo;Savon parfumé;WhatsApp;;2625 FCFA;39375 FCFA;-7230 FCFA;En retard
+31/12/2025;Yamoussoukro;Huile 5 L;Boutique;14;7100 FCFA;99400 FCFA;8227 FCFA;À l'heure
+31/12/2025;San-Pédro;Sucre 5 kg;Boutique;8;4000 FCFA;32000 FCFA;3891 FCFA;À l'heure
+31/12/2025;Bouaké;Café;Site web;10;4150 FCFA;41500 FCFA;9798 FCFA;À l'heure
+31/12/2025;Korhogo;Café;Boutique;8;4325 FCFA;34600 FCFA;8369 FCFA;À l'heure

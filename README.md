@@ -4,7 +4,20 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 
 **Principe : le code calcule, l'IA explique.** Aucun chiffre affiché ne vient d'un modèle de langage.
 
-> Projet en cours de construction. Le moteur fonctionne en local ; l'API et les écrans restent à construire. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
+**[Voir la démo en ligne](https://tamis-mocha.vercel.app/demo)** : une analyse complète sur des ventes fictives, sans compte.
+
+![Écran des décisions : la première, « Savon parfumé », montre une marge négative avec son graphique et son niveau de confiance](docs/captures/decisions.png)
+
+![Tableau de bord en thème sombre, filtré sur une ville : chaque chiffre et chaque graphique suit le filtre](docs/captures/tableau-de-bord.png)
+
+> Projet en cours de construction. Le moteur fonctionne en local et la démo est en ligne ; l'API et l'analyse de vos propres fichiers sur le site restent à construire. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
+
+## Ce que le projet montre
+
+- **Nettoyage réversible** : aucune correction risquée sans accord, original jamais modifié, journal complet.
+- **Statistiques prudentes** : chaque écart est testé, corrigé pour les comparaisons multiples et vérifié par une seconde méthode. Sur 264 tableaux tirés au hasard, aucune décision n'a reçu une confiance élevée.
+- **Tableau de bord instantané** : les filtres se calculent dans le navigateur à partir de sommes préparées par DuckDB ; un test vérifie que les deux donnent les mêmes totaux.
+- **Accessibilité** : utilisable au clavier, thèmes clair et sombre, mouvement réduit, chaque graphique disponible en tableau.
 
 ## Technologies
 
@@ -27,6 +40,8 @@ uv run tamis analyser datasets/ventes.csv --objectif "Augmenter les ventes" --va
 ```
 
 Le dossier créé contient les données propres, un rapport PDF, le journal des corrections et les résultats en JSON. Sans `--valider`, seules les corrections sans risque sont appliquées.
+
+Pour recalculer les résultats de la démo : `uv run scripts/demo.py`.
 
 Pour lancer l'interface : `npm run dev --prefix web`. Pour l'API : `uv run uvicorn tamis_api.main:app --reload`.
 

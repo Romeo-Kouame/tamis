@@ -98,13 +98,13 @@ Code minimal, destiné à répondre à des questions.
 
 ### Étape 5. Site public et démo
 
-- [ ] Couleurs, police, thèmes clair et sombre, composants de base
-- [ ] Animation du tamis et transitions, avec mouvement réduit
-- [ ] Écrans d'analyse : corrections, décisions, tableau de bord interactif, qualité, exports
-- [ ] Démo alimentée par de vrais résultats du moteur, calculés à l'avance
-- [ ] Accueil, page 404, mentions légales, confidentialité
-- [ ] Titres et descriptions uniques, plan du site, `robots.txt`, favicon, image de partage
-- [ ] README présentant le projet, avec captures
+- [x] Couleurs, police, thèmes clair et sombre, composants de base
+- [x] Animation du tamis et transitions, avec mouvement réduit
+- [x] Écrans d'analyse : corrections, décisions, tableau de bord interactif, qualité, exports
+- [x] Démo alimentée par de vrais résultats du moteur, calculés à l'avance
+- [x] Accueil, page 404, mentions légales, confidentialité
+- [x] Titres et descriptions uniques, plan du site, `robots.txt`, favicon, image de partage
+- [x] README présentant le projet, avec captures
 
 **Terminé quand** : la démo est en ligne et fonctionne sans l'API, au clavier, sur un vrai téléphone et dans les deux thèmes.
 

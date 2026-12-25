@@ -1,0 +1,169 @@
+<script setup lang="ts">
+/* Tous les graphiques partagent une sélection, gardée dans l'adresse de la page. */
+const { cube, resultat: res } = defineProps<{ cube: Cube, resultat: Resultat }>()
+const mesureId = defineModel<string>('mesure', { required: true })
+const selection = defineModel<Choix>('selection', { required: true })
+
+const mesures = computed(() => [EFFECTIF, ...cube.measures])
+const mesure = computed(() => mesures.value.find(m => m.id === mesureId.value) ?? cube.measures[0] ?? EFFECTIF)
+const VIDE: Choix = { valeurs: {}, periode: null }
+
+const nomMesure = (m: Mesure) => m.role === 'rate' ? lier(`Part « ${m.value ?? 'Oui'} »`) : m.label
+const detailMesure = (m: Mesure) => [{ sum: 'Total', mean: 'Moyenne', rate: `Part des lignes, colonne ${m.label}` }[m.role], m.unit && m.role !== 'rate' && `en ${m.unit.toUpperCase()}`].filter(Boolean).join(', ')
+const ecrire = (m: Mesure, v: number, unite = true) => m.role === 'rate' ? `${nombre(Math.round(v * 1000) / 10)}\u00a0%` : nombre(v, unite ? m.unit : null)
+
+const filtre = computed(() => !!selection.value.periode || Object.values(selection.value.valeurs).some(v => v.length))
+const tout = computed(() => mesures.value.map(m => regrouper(cube, m.id, null, VIDE).get(null)))
+const totaux = computed(() => mesures.value.map(m => regrouper(cube, m.id, null, selection.value).get(null)))
+const lignes = computed(() => totaux.value[0]?.lignes ?? 0)
+const affiches = useGlisse(() => mesures.value.map((m, i) => valeurDe(m.role, totaux.value[i]) ?? 0))
+const contexte = (m: Mesure, i: number) => {
+  const total = valeurDe(m.role, tout.value[i]) ?? 0, ici = valeurDe(m.role, totaux.value[i])
+  if (!filtre.value || ici === null) return { sum: 'Total', mean: 'Moyenne', rate: m.label }[m.role]
+  if (m.role !== 'sum') return `${ecrire(m, total)} sur l'ensemble`
+  // La part n'a de sens que si les deux totaux sont positifs.
+  return total > 0 && ici >= 0 ? `${nombre(Math.round(ici / total * 1000) / 10)}\u00a0% du total` : `sur ${ecrire(m, total)} au total`
+}
+
+const courbe = computed(() => {
+  const g = regrouper(cube, mesure.value.id, 't', { ...selection.value, periode: null })
+  return cube.periods.map((_, i) => valeurDe(mesure.value.role, g.get(i)) ?? (mesure.value.role === 'sum' ? 0 : null))
+})
+const nomValeur = (d: Dimension, i: number) => i === d.empty ? 'Case vide' : d.values[i]!.label
+const cartes = computed(() => cube.dimensions.map((d) => {
+  // La part de « En retard » selon la livraison serait toujours 0 ou 100 % : on montre les effectifs.
+  const m = mesure.value.role === 'rate' && mesure.value.label === d.label ? EFFECTIF : mesure.value
+  const g = regrouper(cube, m.id, d.id, { ...selection.value, valeurs: { ...selection.value.valeurs, [d.id]: [] } })
+  const barres = [...g].flatMap(([i, x]) => {
+    const v = valeurDe(m.role, x)
+    return v === null ? [] : [{ i: i!, nom: nomValeur(d, i!), valeur: v }]
+  })
+  return { d, m, barres, choix: selection.value.valeurs[d.id] ?? [] }
+}))
+const histogramme = computed(() => res.dashboard.charts.find((c): c is Histogramme => c.type === 'histogram' && (c as Histogramme).measure === mesure.value.id))
+const nuage = computed(() => res.dashboard.charts.find((c): c is Nuage => c.type === 'scatter'))
+
+/* --- Sélection, avec retour en arrière --- */
+const passe = ref<Choix[]>([])
+function choisir(s: Choix) {
+  passe.value.push(selection.value)
+  selection.value = s
+}
+function basculer(id: string, i: number) {
+  const avant = selection.value.valeurs[id] ?? []
+  const apres = avant.includes(i) ? avant.filter(x => x !== i) : [...avant, i].sort((a, b) => a - b)
+  choisir({ ...selection.value, valeurs: { ...selection.value.valeurs, [id]: apres } })
+}
+const annuler = () => {
+  const s = passe.value.pop()
+  if (s) selection.value = s
+}
+const nomPeriode = (i: number) => periode(cube.periods[i]!, cube.period)
+const puces = computed(() => [
+  ...(selection.value.periode ? [{ cle: 'periode', nom: `De ${nomPeriode(selection.value.periode[0])} à ${nomPeriode(selection.value.periode[1])}`, retirer: () => choisir({ ...selection.value, periode: null }) }] : []),
+  ...cube.dimensions.flatMap(d => (selection.value.valeurs[d.id] ?? []).map(i => ({ cle: `${d.id}-${i}`, nom: `${d.label} : ${nomValeur(d, i)}`, retirer: () => basculer(d.id, i) }))),
+])
+const dernier = computed(() => cube.periods.length - 1)
+function borner(cote: 0 | 1, valeur: number) {
+  const [de, a] = selection.value.periode ?? [0, dernier.value]
+  const p: [number, number] = cote ? [Math.min(de, valeur), valeur] : [valeur, Math.max(a, valeur)]
+  choisir({ ...selection.value, periode: p[0] === 0 && p[1] === dernier.value ? null : p })
+}
+const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois', year: 'année' })[cube.period ?? ''] ?? '')
+</script>
+
+<template>
+  <div class="tdb">
+    <p class="muet">Choisissez une mesure, puis cliquez sur une barre ou glissez sur la courbe : tout le tableau de bord suit.</p>
+    <div class="mesures" role="group" aria-label="Mesure affichée">
+      <button v-for="(m, i) in mesures" :key="m.id" type="button" :aria-pressed="m.id === mesure.id" @click="mesureId = m.id">
+        <span class="nom">{{ nomMesure(m) }}</span>
+        <strong class="num">{{ valeurDe(m.role, totaux[i]) === null ? 'vide' : ecrire(m, m.role === 'sum' ? Math.round(affiches[i]!) : affiches[i]!, false) }}</strong>
+        <span class="muet petit num">{{ contexte(m, i) }}{{ m.unit && m.role !== 'rate' && !filtre ? `, en ${m.unit.toUpperCase()}` : '' }}</span>
+      </button>
+    </div>
+
+    <div class="filtres">
+      <template v-if="cube.period">
+        <label>De
+          <select :value="selection.periode?.[0] ?? 0" @change="borner(0, +($event.target as HTMLSelectElement).value)">
+            <option v-for="(p, i) in cube.periods" :key="p" :value="i">{{ nomPeriode(i) }}</option>
+          </select>
+        </label>
+        <label>à
+          <select :value="selection.periode?.[1] ?? dernier" @change="borner(1, +($event.target as HTMLSelectElement).value)">
+            <option v-for="(p, i) in cube.periods" :key="p" :value="i">{{ nomPeriode(i) }}</option>
+          </select>
+        </label>
+      </template>
+      <button v-for="p in puces" :key="p.cle" class="puce" type="button" :aria-label="`Retirer le filtre ${p.nom}`" @click="p.retirer()">{{ p.nom }} <span aria-hidden="true">×</span></button>
+      <button v-if="passe.length" class="lien" type="button" @click="annuler">Annuler le dernier filtre</button>
+      <button v-if="filtre" class="lien" type="button" @click="choisir(VIDE)">Tout effacer</button>
+    </div>
+    <p class="etat petit muet" role="status">{{ filtre ? `${nombre(lignes)} lignes sélectionnées. Les décisions, elles, portent sur toutes les données.` : `${nombre(lignes)} lignes, aucun filtre.` }}</p>
+
+    <div v-if="!lignes" class="rien">
+      <p>Aucune donnée pour cette sélection</p>
+      <button class="btn" type="button" @click="choisir(VIDE)">Effacer les filtres</button>
+    </div>
+    <template v-else>
+      <CadreGraphique
+        v-if="cube.period" :titre="`${nomMesure(mesure)} par ${parPeriode}`" :detail="detailMesure(mesure)" :entetes="[cube.time_label ?? 'Période', nomMesure(mesure)]"
+        :lignes="courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])"
+      >
+        <GrapheCourbe
+          :valeurs="courbe" :periodes="cube.periods" :unite="cube.period" :role="mesure.role" :choix="selection.periode" :ecrire="v => ecrire(mesure, v)"
+          @choisir="p => choisir({ ...selection, periode: p })"
+        />
+      </CadreGraphique>
+      <div class="grille">
+        <CadreGraphique
+          v-for="c in cartes" :key="c.d.id" :titre="`${nomMesure(c.m)} par ${c.d.label.toLowerCase()}`" :detail="detailMesure(c.m)" :entetes="[c.d.label, nomMesure(c.m)]"
+          :lignes="[...c.barres].sort((a, b) => b.valeur - a.valeur).map(b => [b.nom, ecrire(c.m, b.valeur)])"
+        >
+          <GrapheBarres :barres="c.barres" :choix="c.choix" :ecrire="v => ecrire(c.m, v, false)" @basculer="i => basculer(c.d.id, i)" />
+        </CadreGraphique>
+      </div>
+    </template>
+
+    <template v-if="histogramme || nuage">
+      <h2 class="sous-titre">Sur toutes les lignes, sans filtre</h2>
+      <div class="grille large">
+        <CadreGraphique
+          v-if="histogramme" :titre="lier(`Répartition de « ${histogramme.label} »`)" detail="Nombre de lignes par tranche" :entetes="['Tranche', 'Lignes']"
+          :lignes="histogramme.bins.map(b => [`${nombre(b[0], histogramme!.unit)} à ${nombre(b[1], histogramme!.unit)}`, nombre(b[2])])"
+        >
+          <GrapheHistogramme :key="histogramme.measure" :tranches="histogramme.bins" :unite="histogramme.unit" />
+        </CadreGraphique>
+        <CadreGraphique
+          v-if="nuage" id="nuage" :titre="lier(`« ${nuage.y.label} » selon « ${nuage.x.label} »`)" :detail="nuage.sample ? `Échantillon de ${nombre(nuage.points.length)} lignes sur ${nombre(res.rows)}. Un lien n'est pas une cause.` : 'Un point par ligne. Un lien n\'est pas une cause.'"
+          :entetes="[nuage.x.label, nuage.y.label]" :lignes="nuage.points.map(p => [nombre(p[0], nuage!.x.unit), nombre(p[1], nuage!.y.unit)])"
+        >
+          <GrapheNuage :nuage="nuage" />
+        </CadreGraphique>
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.tdb { display: grid; gap: 16px; }
+.mesures { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.mesures button { display: grid; align-content: start; gap: 2px; padding: 14px 16px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); text-align: left; cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s; }
+.mesures button:hover { background: var(--brume); }
+.mesures button[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+.mesures strong { font-size: clamp(20px, 2.1vw, 27px); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+.nom { font-weight: 600; }
+.filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
+.filtres .lien { margin: 0; }
+label { display: inline-flex; align-items: center; gap: 8px; }
+select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); border-radius: 10px; background: var(--surface); color: var(--encre); font: inherit; }
+.puce { min-height: 44px; padding: 0 14px; border: 1px solid var(--action); border-radius: 22px; background: var(--brume); cursor: pointer; animation: entre .25s var(--sortie); }
+.puce span { margin-left: 4px; font-weight: 700; }
+@keyframes entre { from { opacity: 0; transform: scale(.9); } }
+.etat { margin-top: -8px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+.sous-titre { font-size: 24px; line-height: 1.2; margin-top: 24px; }
+.rien { display: grid; justify-items: center; gap: 16px; padding: 56px 16px; border-radius: 14px; background: var(--brume); font-size: 18px; }
+@media (max-width: 820px) { .mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mesures button:first-child { grid-column: 1 / -1; } }
+</style>

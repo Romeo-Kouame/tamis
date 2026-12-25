@@ -362,7 +362,7 @@ def _summary(db: duckdb.DuckDBPyConnection, m: Measure, rows: int) -> Summary | 
 def show(measure: Measure, value: float, *, gap: bool = False) -> str:
     if measure.role is Role.RATE:
         return number(round(100 * value, 1), "" if gap else "%") + (" points" if gap else "")
-    return number(value, measure.unit)
+    return number(round(value) if measure is ROWS else value, measure.unit)
 
 
 def _comparisons(

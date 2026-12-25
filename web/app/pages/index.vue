@@ -19,7 +19,7 @@ const REFERENCES = [
         <h1>Des données brutes aux décisions justifiées</h1>
         <p>Donnez un fichier et une question. Tamis nettoie, analyse et recommande, en montrant chaque correction et chaque preuve.</p>
         <div class="rang">
-          <NuxtLink class="btn citron" to="/essai">Lancer un essai en direct</NuxtLink>
+          <NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink>
           <a class="btn contour" href="#etapes">Suivre les étapes</a>
         </div>
         <p class="etat">En construction : l'analyse de vos propres fichiers n'est pas encore ouverte.</p>
@@ -57,10 +57,10 @@ const REFERENCES = [
 
     <section class="appel w">
       <div>
-        <h2>Voyez le serveur travailler</h2>
-        <p class="muet">Votre navigateur crée 200 200 ventes fictives et les envoie au vrai serveur, qui doit retrouver les doublons cachés dedans.</p>
+        <h2>À vous de filtrer</h2>
+        <p class="muet">La démo parcourt une analyse complète : 1 234 ventes fictives, dix corrections à valider, puis des décisions avec leurs preuves. Pour voir le serveur au travail, lancez plutôt l'<NuxtLink to="/essai">essai en direct</NuxtLink>.</p>
       </div>
-      <NuxtLink class="btn principal" to="/essai">Ouvrir l'essai</NuxtLink>
+      <NuxtLink class="btn principal" to="/demo">Voir la démo</NuxtLink>
     </section>
   </div>
 </template>

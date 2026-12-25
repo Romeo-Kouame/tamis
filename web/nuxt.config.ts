@@ -5,8 +5,6 @@ const entetes = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  // Prototype : à retirer à l'ouverture, quand les pages légales existeront.
-  'X-Robots-Tag': 'noindex',
 }
 
 export default defineNuxtConfig({
@@ -25,6 +23,10 @@ export default defineNuxtConfig({
     '/**': { headers: process.env.NODE_ENV === 'production' ? entetes : {} },
     '/': { prerender: true },
     '/essai': { prerender: true },
+    '/demo': { prerender: true },
+    '/mentions-legales': { prerender: true },
+    '/confidentialite': { prerender: true },
+    '/conditions': { prerender: true },
   },
   app: {
     head: {

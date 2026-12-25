@@ -1,0 +1,19 @@
+<script setup lang="ts">
+useSeoMeta({ title: 'Mentions légales', description: 'Éditeur, hébergeurs et droits d\'utilisation du site Tamis.' })
+</script>
+
+<template>
+  <PageTexte titre="Mentions légales" maj="25 décembre 2026">
+    <h2>Éditeur</h2>
+    <p>Tamis est un projet personnel et gratuit, édité et publié par Romeo Kouame.<br>Contact : <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a></p>
+    <h2>Hébergement</h2>
+    <ul>
+      <li>Site : Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. <a href="https://vercel.com">vercel.com</a></li>
+      <li>Serveur de l'essai en direct : Railway Corporation, 548 Market St Suite 68956, San Francisco, CA 94104, États-Unis. <a href="https://railway.com">railway.com</a></li>
+    </ul>
+    <h2>Droits d'utilisation</h2>
+    <p>Le code est public, sous <a href="https://github.com/Romeo-Kouame/tamis/blob/main/LICENSE">licence MIT</a>. Les polices Atkinson Hyperlegible Next et Mono sont sous licence SIL Open Font License 1.1.</p>
+    <p>Les ventes, produits et clients montrés sur ce site sont fictifs.</p>
+    <p>Voir aussi la <NuxtLink to="/confidentialite">politique de confidentialité</NuxtLink> et les <NuxtLink to="/conditions">conditions d'utilisation</NuxtLink>.</p>
+  </PageTexte>
+</template>
