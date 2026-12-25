@@ -75,9 +75,11 @@ def main() -> None:
 
     resultat = json.loads(appeler("GET", chemin + "/result"))
     print(f"\nQualité : {tache['quality']['before']} → {tache['quality']['after']} sur 100")
-    print(resultat["message"] or "")
+    print(resultat["message"] or resultat["answer"] or "")
     for decision in resultat["decisions"]:
         print(f"\n[{decision['confidence']}] {decision['title']}\n  {decision['evidence']}")
+        if decision["explanation"]:
+            print(f"  {decision['explanation']}")
         print(f"  → {decision['action']}")
     rapport = fichier.with_name(f"{fichier.stem}-rapport.pdf")
     rapport.write_bytes(appeler("GET", chemin + "/files/pdf"))

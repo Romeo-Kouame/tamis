@@ -70,7 +70,7 @@ Limites relevées le 24 décembre 2026. Elles peuvent changer.
 | [Railway](https://docs.railway.com/pricing/free-plan) | 5 $ par mois, 1 vCPU et 0,5 Go de RAM par service, mise en veille, 1 bucket de 10 Go | Un seul conteneur, une analyse à la fois |
 | [Neon](https://neon.com/pricing) | 1 Go par projet, 100 heures de calcul, historique de 6 heures | Sauvegarde à faire nous-mêmes |
 | [Vercel](https://vercel.com/docs/functions/limitations) | Corps de requête limité à 4,5 Mo dans les fonctions | Les fichiers vont directement à Railway |
-| [Groq](https://console.groq.com/docs/rate-limits) | Quotas par modèle, à lire dans le compte | Deux appels d'IA maximum par analyse |
+| [Groq](https://console.groq.com/docs/rate-limits) | 100 appels et 200 000 jetons par jour pour `openai/gpt-oss-20b`, relevé le 25 décembre | Un seul appel d'IA par analyse |
 
 - **Crédit Railway** : le prix est de 10 $ par Go de RAM et par mois. Un conteneur de 0,5 Go actif en permanence consommerait donc les 5 $ à lui seul, sans compter le processeur. **La mise en veille est indispensable.**
 - **Mise en veille** : tout trafic sortant maintient le service éveillé, y compris une connexion ouverte à la base. L'API ferme donc ses connexions après chaque requête, sans pool permanent.
@@ -305,16 +305,35 @@ Le processus d'analyse ne reçoit aucun secret : ni adresse de base, ni clé. Un
 | Modèle | `openai/gpt-oss-20b` | `qwen2.5:3b` |
 | Réponse | Schéma JSON strict | Schéma JSON |
 
-**Deux appels maximum par analyse** :
-1. **Planifier** : objectif et structure du fichier en entrée, choix dans la liste des analyses du moteur en sortie.
-2. **Rédiger** : résultats numérotés en entrée, explications et actions en sortie.
+**Un seul appel par analyse.** Il était prévu d'en faire deux (planifier, puis rédiger). L'offre gratuite de Groq ne permet plus que 100 appels par jour : un seul appel double le nombre d'analyses expliquées. L'IA classe les constats selon l'objectif et rédige leurs explications en même temps.
+
+| L'IA reçoit | L'IA ne reçoit pas |
+|---|---|
+| L'objectif | Les lignes du fichier |
+| Le nom et le type des colonnes non sensibles | Les colonnes sensibles, nom compris |
+| Chaque constat, avec son sens (hausse, baisse) et sa confiance | Les noms de catégories et tous les chiffres |
+
+Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envoyé non plus.
 
 **Protections** :
-- Aucune ligne de données envoyée. Catégories remplacées par des codes. Colonnes sensibles exclues.
-- L'IA insère des références (`{{r12}}`) à la place des chiffres ; le code les remplace par les valeurs calculées. Un texte contenant un autre nombre ou une référence inconnue est rejeté.
-- Les noms de colonnes et l'objectif sont traités comme des données non fiables. L'IA n'a accès à aucun outil et ne peut que choisir dans une liste fermée.
-- Délai maximal de 20 secondes, une nouvelle tentative, puis textes standards.
-- Un compteur quotidien arrête les appels avant le quota du fournisseur.
+- Les valeurs sont remplacées par des repères (`{{r12}}`). L'IA les place dans ses phrases, puis le code met les valeurs calculées.
+- Un texte est rejeté s'il contient un autre nombre, en chiffres ou en lettres, un repère inconnu, un lien web, le sens contraire du constat, ou s'il ne cite rien de précis. Une corrélation présentée comme une cause est rejetée aussi. Le texte standard reste alors en place.
+- Le constat, la preuve et le niveau de confiance sont toujours écrits par le code. L'IA ajoute une explication, une action et une réponse à l'objectif.
+- L'IA passe après tous les calculs : elle ne peut changer aucun chiffre. Elle peut changer l'ordre des décisions, à confiance égale seulement.
+- Les noms de colonnes et l'objectif sont traités comme des données non fiables. L'IA n'a accès à aucun outil.
+- Délai de 20 secondes, un nouvel essai, puis textes standards. Avec Ollama : 150 secondes, sans nouvel essai.
+- Arrêt à 90 appels ou 180 000 jetons par jour, avant les limites de Groq.
+- La clé reste dans le serveur. Le processus qui lit les fichiers ne la reçoit pas : il pose sa question au serveur, une fois au plus.
+- Le journal garde la durée, les jetons et le motif d'échec, jamais les textes.
+
+**Limite connue** : ces contrôles garantissent les chiffres et le sens, pas la pertinence du conseil. Un petit modèle peut rester banal.
+
+**Comparaison des modèles locaux** (25 décembre 2026, PC sans carte graphique, une même question) :
+
+| Modèle | Durée | Texte |
+|---|---|---|
+| `qwen2.5:3b` | 52 s | Juste et direct. Retenu. |
+| `phi4-mini` | 141 s | Ajoute des suppositions absentes des données |
 
 ## 9. Sécurité
 

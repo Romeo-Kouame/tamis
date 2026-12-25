@@ -4,6 +4,7 @@ Il dort jusqu'à ce que l'API le réveille. Interroger la base en boucle empêch
 veille de Railway et de Neon.
 """
 
+import contextlib
 import json
 import logging
 import os
@@ -18,8 +19,10 @@ from uuid import UUID
 
 from tamis_engine.export_names import EXPORTS
 
+from tamis_api.assistant import Assistant
 from tamis_api.config import Settings
 from tamis_api.database import Database
+from tamis_api.explain import Question
 from tamis_api.logs import log_failure, write
 from tamis_api.storage import Missing, Storage
 
@@ -38,10 +41,17 @@ MESSAGES = {
 
 
 class Dispatcher:
-    def __init__(self, settings: Settings, database: Database, storage: Storage) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        database: Database,
+        storage: Storage,
+        assistant: Assistant | None = None,
+    ) -> None:
         self._seconds = settings.job_seconds
         self._database = database
         self._storage = storage
+        self._assistant = assistant
         self._wake = Event()
         self._stopping = False
         self._thread: Thread | None = None
@@ -115,7 +125,7 @@ class Dispatcher:
                 " WHERE id = (SELECT id FROM jobs WHERE status = 'queued'"
                 "   AND (expires_at IS NULL OR expires_at > now())"
                 "   ORDER BY queued_at FOR UPDATE SKIP LOCKED LIMIT 1)"
-                " RETURNING id, attempts, mode, objective, file_name,"
+                " RETURNING id, attempts, mode, objective, ai_enabled, file_name,"
                 " (SELECT coalesce(jsonb_object_agg(kind, answer), '{}') FROM job_reviews"
                 "  WHERE job_id = jobs.id) AS reviews"
             ).fetchone()
@@ -147,6 +157,7 @@ class Dispatcher:
             "name": job["file_name"],
             "objective": job["objective"] or "",
             "mode": job["mode"],
+            "ai": job["ai_enabled"] and self._assistant is not None,
             "sheet": reviews.get("sheet", {}).get("sheet"),
             "types": reviews.get("types"),
             "corrections": reviews.get("corrections"),
@@ -164,6 +175,7 @@ class Dispatcher:
                 return {}
             process = subprocess.Popen(  # noqa: S603
                 [sys.executable, "-m", "tamis_api.process", str(folder)],
+                stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 text=True,
                 encoding="utf-8",
@@ -179,11 +191,18 @@ class Dispatcher:
         timer = Timer(self._seconds, expire)
         timer.start()
         try:
-            assert process.stdout is not None  # noqa: S101
+            assert process.stdout and process.stdin  # noqa: S101
+            asked = False
             for line in process.stdout:
                 word, _, step = line.strip().partition(" ")
                 if word == "step" and step in STEPS:
                     self._note_step(job, step)
+                elif word == "ask" and not asked:  # une seule question par analyse
+                    asked = True
+                    reply = "answered" if self._ask(job, folder) else "nothing"
+                    with contextlib.suppress(OSError):  # arrêté entre-temps
+                        process.stdin.write(reply + "\n")
+                        process.stdin.flush()
                 else:
                     print(line, end="", flush=True)  # journal du processus
             code = process.wait()
@@ -194,8 +213,10 @@ class Dispatcher:
             if process.poll() is None:
                 process.kill()
             process.wait()
-            if process.stdout:
-                process.stdout.close()
+            for pipe in (process.stdin, process.stdout):
+                with contextlib.suppress(OSError):
+                    if pipe:
+                        pipe.close()
         if late.is_set():
             return {"error": {"code": "timeout"}}
         if code or not (folder / "outcome.json").exists():
@@ -203,6 +224,20 @@ class Dispatcher:
             return {"error": {"code": "internal"}}
         outcome: dict[str, Any] = json.loads((folder / "outcome.json").read_text(encoding="utf-8"))
         return outcome
+
+    def _ask(self, job: dict[str, Any], folder: Path) -> bool:
+        if not (self._assistant and job["ai_enabled"]):
+            return False
+        try:
+            question = Question(**json.loads((folder / "question.json").read_text("utf-8")))
+            answer = self._assistant.ask(question, str(job["id"]))
+        except Exception as error:  # base coupée, question illisible : textes standards
+            log_failure(log, error, job_id=str(job["id"]), during="ia")
+            return False
+        if answer is None:
+            return False
+        (folder / "answer.json").write_text(json.dumps(answer), encoding="utf-8")
+        return True
 
     def _note_step(self, job: dict[str, Any], step: str) -> None:
         with self._database.system() as db:

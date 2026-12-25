@@ -23,6 +23,12 @@ class Settings:
     storage_path: Path = Path("data")
     s3: dict[str, str] | None = field(default=None, repr=False)
     retention_days: int | None = None  # None : rien n'expire
+    ai_provider: str = ""  # groq, ollama, ou vide : textes standards
+    ai_model: str = ""
+    groq_key: str = field(default="", repr=False)
+    ollama_url: str = "http://127.0.0.1:11434"
+    ai_daily_calls: int = 90  # l'offre gratuite de Groq s'arrête à 100 appels et 200 000 jetons
+    ai_daily_tokens: int = 180_000
     job_seconds: int = 240  # avant la mise en veille possible de Railway
 
     @classmethod
@@ -46,4 +52,8 @@ class Settings:
             storage_path=Path(os.environ.get("STORAGE_PATH") or "data"),
             s3=s3,
             retention_days=7 if online else None,
+            ai_provider=os.environ.get("LLM_PROVIDER", "").strip().lower(),
+            ai_model=os.environ.get("LLM_MODEL", "").strip(),
+            groq_key=os.environ.get("GROQ_API_KEY", "").strip(),
+            ollama_url=os.environ.get("OLLAMA_URL") or cls.ollama_url,
         )
