@@ -201,14 +201,14 @@ Les règles de `CLAUDE.md` sur les paiements, les remboursements, les avis clien
 
 ## 9. Critères de réussite de la V1
 
-- [ ] Au moins 5 jeux de données de domaines différents traités de bout en bout.
-- [ ] Sur un jeu de test contenant des erreurs connues, au moins 90 % sont détectées.
-- [ ] 100 % des chiffres affichés proviennent du moteur de calcul.
-- [ ] Deux exécutions identiques donnent les mêmes données nettoyées et les mêmes chiffres.
-- [ ] Un projet externe obtient un résultat en suivant uniquement la documentation de l'API.
-- [ ] Une clé ne peut pas accéder aux données d'une autre, ce qui est prouvé par un test.
-- [ ] La démo fonctionne avec le moteur en ligne arrêté.
-- [ ] Coût mensuel : 0 FCFA.
+- [x] Au moins 5 jeux de données de domaines différents traités de bout en bout.
+- [x] Sur un jeu de test contenant des erreurs connues, au moins 90 % sont détectées.
+- [x] 100 % des chiffres affichés proviennent du moteur de calcul.
+- [x] Deux exécutions identiques donnent les mêmes données nettoyées et les mêmes chiffres.
+- [ ] Un projet externe obtient un résultat en suivant uniquement la documentation de l'API. (Exemples du guide essayés le 25 décembre 2026 depuis un dossier isolé ; à confirmer par le premier ami.)
+- [x] Une clé ne peut pas accéder aux données d'une autre, ce qui est prouvé par un test.
+- [x] La démo fonctionne avec le moteur en ligne arrêté.
+- [x] Coût mensuel : 0 FCFA. (Railway est en période d'essai ; son offre gratuite prend la suite.)
 
 ## 10. Risques
 

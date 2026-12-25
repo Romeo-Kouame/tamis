@@ -213,7 +213,7 @@ def _register(
                 ).fetchall()[0]["n"]
             if queued >= MAX_QUEUED:
                 message = "Le serveur est occupé. Réessayez dans quelques minutes."
-                raise ApiError(429, "server_busy", message, {"Retry-After": "120"})
+                raise ApiError(429, "server_busy", message, {"Retry-After": "30"})
             _count_usage(db, client)
             days = shared.settings.retention_days
             db.execute(
