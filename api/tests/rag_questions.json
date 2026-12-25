@@ -1,0 +1,334 @@
+[
+ {
+  "question": "C'est quoi ce site ?",
+  "sources": [
+   "fiche#à-quoi-sert-tamis",
+   "01-PRD#1-résumé"
+  ]
+ },
+ {
+  "question": "Vous allez garder mes documents pendant combien de jours ?",
+  "sources": [
+   "fiche#combien-de-temps-les-données-sont-gardées",
+   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé",
+   "05-SCHEMA-BACKEND#8-conservation",
+   "API#limites"
+  ]
+ },
+ {
+  "question": "Est-ce que je dois payer quelque chose ?",
+  "sources": [
+   "fiche#prix",
+   "conditions#ce-que-propose-le-site"
+  ]
+ },
+ {
+  "question": "Comment m'inscrire ?",
+  "sources": [
+   "fiche#créer-un-compte-sinscrire-se-connecter",
+   "fiche#analyser-son-propre-fichier"
+  ]
+ },
+ {
+  "question": "Je veux traiter mon tableau Excel, comment faire ?",
+  "sources": [
+   "fiche#analyser-son-propre-fichier",
+   "fiche#formats-et-taille-des-fichiers-acceptés",
+   "fiche#comment-se-déroule-une-analyse",
+   "API#en-une-minute-avec-python"
+  ]
+ },
+ {
+  "question": "Puis-je envoyer un PDF ?",
+  "sources": [
+   "fiche#formats-et-taille-des-fichiers-acceptés"
+  ]
+ },
+ {
+  "question": "Mon fichier fait 25 Mo, ça passe ?",
+  "sources": [
+   "fiche#formats-et-taille-des-fichiers-acceptés",
+   "API#limites",
+   "01-PRD#f2-import"
+  ]
+ },
+ {
+  "question": "L'IA voit-elle mes clients ?",
+  "sources": [
+   "fiche#place-de-lintelligence-artificielle",
+   "API#ce-que-lia-reçoit",
+   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé",
+   "02-TRD#8-ia",
+   "01-PRD#6-place-de-lia"
+  ]
+ },
+ {
+  "question": "ChatGPT invente parfois des chiffres, et vous ?",
+  "sources": [
+   "fiche#place-de-lintelligence-artificielle",
+   "fiche#peut-on-faire-confiance-aux-résultats",
+   "01-PRD#6-place-de-lia",
+   "02-TRD#8-ia",
+   "01-PRD#2-problème"
+  ]
+ },
+ {
+  "question": "Quelqu'un d'autre peut-il lire mes fichiers ?",
+  "sources": [
+   "fiche#qui-peut-voir-les-données",
+   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé",
+   "05-SCHEMA-BACKEND#qui-peut-faire-quoi"
+  ]
+ },
+ {
+  "question": "J'ai perdu ma clé, que faire ?",
+  "sources": [
+   "fiche#clé-perdue-volée-ou-qui-fuit",
+   "conditions#règles-de-lapi",
+   "05-SCHEMA-BACKEND#clés-api"
+  ]
+ },
+ {
+  "question": "Pourquoi c'est si long à charger ?",
+  "sources": [
+   "fiche#le-site-est-lent-ou-ne-répond-pas",
+   "API#erreurs"
+  ]
+ },
+ {
+  "question": "Ça marche sur mobile ?",
+  "sources": [
+   "fiche#téléphone-et-application-mobile"
+  ]
+ },
+ {
+  "question": "Qui est derrière ce projet ?",
+  "sources": [
+   "fiche#qui-a-créé-tamis",
+   "conditions#contact"
+  ]
+ },
+ {
+  "question": "Où trouver le code ?",
+  "sources": [
+   "fiche#code-source-et-licence",
+   "conditions#code-source"
+  ]
+ },
+ {
+  "question": "Combien d'analyses puis-je lancer chaque jour ?",
+  "sources": [
+   "fiche#nombre-danalyses-par-jour",
+   "API#limites",
+   "conditions#règles-de-lapi"
+  ]
+ },
+ {
+  "question": "Est-ce que vous me pistez ?",
+  "sources": [
+   "fiche#compteur-de-visites-et-cookies",
+   "confidentialite#cookies-et-mesure-des-visites",
+   "confidentialite#quand-vous-visitez-le-site"
+  ]
+ },
+ {
+  "question": "Comment faire effacer mes données personnelles ?",
+  "sources": [
+   "confidentialite#vos-droits",
+   "fiche#combien-de-temps-les-données-sont-gardées",
+   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé"
+  ]
+ },
+ {
+  "question": "Que veut dire une confiance faible ?",
+  "sources": [
+   "fiche#ce-que-contient-une-décision",
+   "02-TRD#65-analyses-et-niveau-de-confiance",
+   "01-PRD#f7-décisions"
+  ]
+ },
+ {
+  "question": "Est-ce que l'outil supprime les lignes en double ?",
+  "sources": [
+   "fiche#quelles-corrections-tamis-propose",
+   "01-PRD#f4-nettoyage-validé",
+   "02-TRD#64-règles-du-nettoyage"
+  ]
+ },
+ {
+  "question": "Mon fichier original sera-t-il abîmé ?",
+  "sources": [
+   "fiche#quelles-corrections-tamis-propose",
+   "01-PRD#f4-nettoyage-validé"
+  ]
+ },
+ {
+  "question": "Pouvez-vous prévoir mes ventes de l'an prochain ?",
+  "sources": [
+   "fiche#ce-que-tamis-ne-fait-pas-encore"
+  ]
+ },
+ {
+  "question": "Peut-on brancher ma base MySQL ?",
+  "sources": [
+   "fiche#formats-et-taille-des-fichiers-acceptés",
+   "fiche#ce-que-tamis-ne-fait-pas-encore"
+  ]
+ },
+ {
+  "question": "Comment montrer le résultat à mon patron ?",
+  "sources": [
+   "fiche#partager-un-résultat-avec-quelquun",
+   "API#aller-plus-loin-avec-un-résultat",
+   "confidentialite#quand-vous-partagez-un-résultat",
+   "fiche#ce-quon-obtient-à-la-fin"
+  ]
+ },
+ {
+  "question": "Voir l'évolution entre deux mois",
+  "sources": [
+   "fiche#comparer-deux-fichiers-ou-deux-périodes",
+   "API#aller-plus-loin-avec-un-résultat"
+  ]
+ },
+ {
+  "question": "Quel langage de programmation est utilisé ?",
+  "sources": [
+   "fiche#technologies-utilisées",
+   "02-TRD#3-stack"
+  ]
+ },
+ {
+  "question": "Pourquoi DuckDB et pas pandas ?",
+  "sources": [
+   "02-TRD#3-stack"
+  ]
+ },
+ {
+  "question": "Où sont hébergées les données ?",
+  "sources": [
+   "confidentialite#pays-de-traitement",
+   "fiche#technologies-utilisées",
+   "02-TRD#1-vue-densemble",
+   "02-TRD#10-données-et-conservation",
+   "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où"
+  ]
+ },
+ {
+  "question": "Que signifie l'erreur 429 ?",
+  "sources": [
+   "API#erreurs"
+  ]
+ },
+ {
+  "question": "Comment est calculée la note de qualité ?",
+  "sources": [
+   "02-TRD#63-score-de-qualité"
+  ]
+ },
+ {
+  "question": "Comment les mots de passe sont-ils protégés ?",
+  "sources": [
+   "02-TRD#9-sécurité",
+   "05-SCHEMA-BACKEND#propriétaire"
+  ]
+ },
+ {
+  "question": "Comment évitez-vous les fausses découvertes statistiques ?",
+  "sources": [
+   "02-TRD#65-analyses-et-niveau-de-confiance",
+   "fiche#peut-on-faire-confiance-aux-résultats"
+  ]
+ },
+ {
+  "question": "Comment un client est-il empêché de voir les analyses d'un autre ?",
+  "sources": [
+   "05-SCHEMA-BACKEND#trois-rôles-postgresql",
+   "05-SCHEMA-BACKEND#qui-peut-faire-quoi",
+   "02-TRD#9-sécurité",
+   "fiche#qui-peut-voir-les-données"
+  ]
+ },
+ {
+  "question": "Que se passe-t-il si le serveur s'arrête en pleine analyse ?",
+  "sources": [
+   "02-TRD#exécution-des-tâches",
+   "05-SCHEMA-BACKEND#5-vie-dune-tâche"
+  ]
+ },
+ {
+  "question": "Comment répondre aux corrections avec un programme ?",
+  "sources": [
+   "API#valider-les-corrections"
+  ]
+ },
+ {
+  "question": "Quel modèle d'intelligence artificielle utilisez-vous ?",
+  "sources": [
+   "02-TRD#8-ia",
+   "02-TRD#assistant-du-site",
+   "fiche#place-de-lintelligence-artificielle"
+  ]
+ },
+ {
+  "question": "Quelles couleurs avez-vous choisies et pourquoi ?",
+  "sources": [
+   "04-UX-UI#3-couleurs",
+   "04-UX-UI#1-direction",
+   "04-UX-UI#graphiques"
+  ]
+ },
+ {
+  "question": "Le site est-il accessible aux malvoyants ?",
+  "sources": [
+   "fiche#accessibilité-du-site",
+   "04-UX-UI#11-accessibilité",
+   "01-PRD#légal-et-accessibilité"
+  ]
+ },
+ {
+  "question": "Comment le tableau de bord réagit-il aussi vite aux filtres ?",
+  "sources": [
+   "02-TRD#66-cube-du-tableau-de-bord"
+  ]
+ },
+ {
+  "question": "À quoi ressemble un essai sans rien envoyer de personnel ?",
+  "sources": [
+   "fiche#essayer-sans-compte",
+   "01-PRD#f11-démo-publique",
+   "confidentialite#quand-vous-lancez-lessai-en-direct",
+   "confidentialite#quand-vous-utilisez-la-démo"
+  ]
+ },
+ {
+  "question": "Comment marche ce chatbot ?",
+  "sources": [
+   "fiche#comment-fonctionne-lassistant-du-site",
+   "02-TRD#assistant-du-site",
+   "01-PRD#f12-assistant-du-site",
+   "confidentialite#quand-vous-posez-une-question-à-lassistant"
+  ]
+ },
+ {
+  "question": "Mes questions sont-elles conservées ?",
+  "sources": [
+   "fiche#comment-fonctionne-lassistant-du-site",
+   "confidentialite#quand-vous-posez-une-question-à-lassistant",
+   "confidentialite#quand-vous-posez-une-question-sur-un-résultat",
+   "01-PRD#f12-assistant-du-site"
+  ]
+ },
+ {
+  "question": "On peut l'utiliser pour des notes d'élèves ?",
+  "sources": [
+   "fiche#à-quoi-sert-tamis"
+  ]
+ },
+ {
+  "question": "Vous faites quoi de l'adresse mail donnée dans le formulaire ?",
+  "sources": [
+   "confidentialite#quand-vous-demandez-une-clé"
+  ]
+ }
+]

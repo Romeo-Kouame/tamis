@@ -1,0 +1,143 @@
+# Ce que l'assistant sait de Tamis
+
+Fiches courtes, lues par la recherche avec les documents du projet. À relire quand une fonction, une limite ou une condition change, puis : `uv run scripts/rag.py index`.
+
+## À quoi sert Tamis
+page: /demo
+
+Ce site présente Tamis, un outil qui prend un fichier de données, CSV ou Excel, et une question. Il repère les problèmes du fichier, le nettoie, l'analyse, puis donne un tableau de bord et des décisions justifiées. Exemple de question : quels produits arrêter ? Il convient à tout domaine : ventes, notes d'élèves, récoltes, livraisons, consultations médicales.
+
+## Comment se déroule une analyse
+page: /demo
+
+On envoie un fichier et une question. Tamis détecte le type des colonnes et les données personnelles, qu'on peut corriger. Il propose des corrections, on accepte ou on refuse, puis viennent les décisions et le tableau de bord. Une analyse dure 4 minutes au plus, souvent bien moins.
+
+## Quelles corrections Tamis propose
+page: /demo
+
+Doublons, cases vides, écritures différentes d'un même nom (« Abidjan », « abidjan »), valeurs extrêmes, dates et nombres ambigus. Les corrections sans risque sont appliquées d'office. Celles qui présentent un risque attendent un accord. Le fichier d'origine n'est jamais modifié et chaque changement est noté dans un journal.
+
+## Ce que contient une décision
+page: /demo
+
+Chaque décision donne un constat, les chiffres qui le prouvent, une action possible et un niveau de confiance : élevé, moyen ou faible. Un niveau faible est une piste à vérifier. Si rien ne se distingue du hasard, Tamis le dit au lieu d'inventer une conclusion. Un lien entre deux colonnes n'est pas une cause.
+
+## Peut-on faire confiance aux résultats
+page: /etude-de-cas
+
+Une analyse automatique peut se tromper : relisez toujours les preuves et le niveau de confiance avant de décider. Chaque écart est testé et vérifié par une seconde méthode. Sur 264 tableaux tirés au hasard, aucune décision n'a reçu une confiance élevée. Tous les chiffres viennent du code, jamais de l'IA.
+
+## Ce qu'on obtient à la fin
+page: /demo
+
+Un tableau de bord interactif avec des filtres, les décisions, un rapport PDF, les données propres en CSV ou Parquet, et le journal de chaque correction.
+
+## Poser une question sur un résultat
+page: /demo
+
+On peut écrire une question en français sur un résultat, par exemple « quelle ville vend le plus ? », dans la démo aussi. Le code calcule la réponse, et dit quand il ne peut pas répondre. Cette boîte se trouve dans la page du résultat : l'assistant du site, lui, ne voit aucun résultat.
+
+## Comparer deux fichiers ou deux périodes
+page: /documentation
+
+On peut comparer deux analyses qui ont les mêmes colonnes, par exemple janvier et février. Tamis montre les écarts et signale quand les durées ne sont pas comparables. Cela se fait depuis l'espace privé ou par l'API.
+
+## Partager un résultat avec quelqu'un
+page: /confidentialite
+
+Un résultat se partage par un lien en lecture seule, valable 1, 3 ou 7 jours, qu'on peut couper à tout moment. La personne qui ouvre le lien ne peut ni télécharger les données, ni voir les autres analyses.
+
+## Place de l'intelligence artificielle
+page: /confidentialite
+
+Le code calcule tous les chiffres ; l'IA ne fait que rédiger des explications. Elle reçoit la question, le nom des colonnes non sensibles et la nature des constats, jamais les lignes ni les chiffres du fichier. On peut la désactiver : les chiffres restent les mêmes. Le service d'IA est Groq.
+
+## Essayer sans compte
+page: /demo
+
+La démo, sur des ventes fictives, est ouverte à tous, sans compte ni inscription. L'essai en direct envoie un fichier fictif au vrai serveur pour le voir travailler.
+
+## Analyser son propre fichier
+page: /demander-une-cle
+
+Pour analyser son propre fichier, il faut une clé d'API, gratuite, donnée à la main par l'auteur. On la demande avec un formulaire du site ; la réponse arrive par e-mail. La clé s'utilise depuis un programme, par exemple avec le script Python fourni. Un visiteur ne peut pas envoyer ou téléverser son propre fichier depuis les pages du site.
+
+## Créer un compte, s'inscrire, se connecter
+page: /demander-une-cle
+
+On ne peut pas créer de compte. L'espace privé, avec connexion et mot de passe, est réservé à l'auteur. Les autres personnes utilisent une clé d'API.
+
+## Clé perdue, volée ou qui fuit
+page: /documentation
+
+Une clé n'est affichée qu'une fois et ne peut pas être retrouvée. Si elle est perdue ou si elle a fuité, écrivez à l'auteur : il la révoque aussitôt et en crée une autre.
+
+## Prix
+page: /conditions
+
+Tamis est gratuit. Rien n'est vendu : ni abonnement, ni paiement, ni carte bancaire.
+
+## Formats et taille des fichiers acceptés
+page: /documentation
+
+Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image, de photo ni de Google Sheets, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.
+
+## Nombre d'analyses par jour
+page: /documentation
+
+20 analyses par jour et par clé. Le compteur repart à minuit, heure UTC. Supprimer une analyse ne rend pas de crédit.
+
+## Téléphone et application mobile
+page: /demo
+
+Il n'y a pas d'application mobile à installer, mais le site marche sur téléphone et sur tablette.
+
+## Combien de temps les données sont gardées
+page: /confidentialite
+
+Un fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi, puis sont effacés. On peut tout effacer avant, tout de suite. Une trace de l'analyse, sans le fichier, peut rester 14 jours dans les sauvegardes chiffrées.
+
+## Qui peut voir les données
+page: /confidentialite
+
+Chaque clé ne voit que ses propres analyses. L'auteur administre le serveur : il a techniquement accès aux fichiers mais ne les consulte pas. Pas de publicité, pas de revente. Il ne faut pas envoyer de données personnelles sans en avoir le droit.
+
+## Compteur de visites et cookies
+page: /confidentialite
+
+Les visiteurs ne sont ni suivis ni pistés d'un site à l'autre. L'accueil affiche un nombre de visites, compté sans cookie. La mesure détaillée des visites ne se charge qu'avec l'accord du visiteur, et on peut changer d'avis avec le lien « Cookies » en bas de page.
+
+## Le site est lent ou ne répond pas
+page: /documentation
+
+Le serveur s'endort quand personne ne l'utilise : la première réponse est plus longue à charger, quelques secondes, le temps qu'il se réveille. Si rien ne vient, réessayez après 5 secondes.
+
+## Technologies utilisées
+page: /etude-de-cas
+
+Python, DuckDB et FastAPI pour l'analyse et l'API ; PostgreSQL pour la base ; Nuxt et Vue pour le site ; Three.js pour les dessins 3D. Hébergement : Vercel, Railway et Neon. L'IA vient de Groq.
+
+## Code source et licence
+page: /conditions
+
+Le code est public sur GitHub, sous licence MIT : on peut le lire et le réutiliser. Le lien est en bas de chaque page.
+
+## Qui a créé Tamis
+page: /mentions-legales
+
+Romeo Kouame. Tamis est un projet personnel. Pour le contacter, son adresse est sur la page des mentions légales.
+
+## Ce que Tamis ne fait pas encore
+page: /etude-de-cas
+
+Tamis ne prédit pas l'avenir : il ne peut pas prévoir les ventes ou les chiffres de l'an prochain. Il ne se connecte pas directement à une base de données et n'envoie pas d'alertes automatiques. Ces fonctions sont envisagées pour plus tard, sans date. Il ne traite ni images, ni sons, ni longs textes.
+
+## Accessibilité du site
+page: /demo
+
+Le site s'utilise entièrement au clavier et avec un lecteur d'écran, pour les personnes malvoyantes ou aveugles. Les contrastes sont vérifiés, chaque graphique a sa version en tableau, et les animations s'arrêtent si l'appareil le demande.
+
+## Comment fonctionne l'assistant du site
+page: /confidentialite
+
+L'assistant cherche les passages utiles dans la documentation du projet, puis une IA rédige la réponse à partir de ces seuls passages et cite ses sources. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche. Il ne peut ni lire un fichier, ni faire un calcul, ni voir un compte ou une analyse. Les questions ne sont pas enregistrées.

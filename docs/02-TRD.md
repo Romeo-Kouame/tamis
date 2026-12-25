@@ -353,10 +353,44 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 `POST /v1/questions`, réservé au relais du site (absent de la documentation publique).
 
 - Modèle `openai/gpt-oss-20b` : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (`groq-assistant`), avec les mêmes plafonds.
-- Ce qu'il sait est écrit dans `helpdesk.py`. **À relire quand une fonction, une limite ou une condition change**, avec les questions fréquentes de `web/app/utils/questions.ts`.
-- La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, page choisie dans une liste. Un texte avec une adresse web est rejeté.
+- La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, numéros des passages utilisés. Un texte avec une adresse web, ou sans source valable, est rejeté.
 - 12 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.
-- IA absente ou quota épuisé : les questions fréquentes marchent toujours.
+- IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.
+
+### Recherche dans la documentation (RAG)
+
+Le code est dans `api/src/tamis_api/rag/`.
+
+```mermaid
+flowchart LR
+  D[Documents] --> C[Passages] --> I[(Index)]
+  Q[Question] --> M[Recherche par mots] --> F[Fusion]
+  Q --> S[Recherche par sens] --> F
+  I --> M
+  I --> S
+  F -->|7 passages| G[IA] --> R[Réponse et sources]
+```
+
+1. **Découpage.** Des fiches courtes (`connaissances.md`), cinq documents du projet et deux pages légales sont coupés à leurs titres, en passages de 1 100 caractères au plus.
+2. **Questions types.** Une IA écrit d'avance cinq questions auxquelles chaque passage répond. Un visiteur demande « ça coûte combien ? » alors que la documentation dit « gratuit ».
+3. **Recherche par mots** (BM25) : elle retrouve les termes précis, comme « Parquet ».
+4. **Recherche par sens** (vecteurs de 128 nombres) : elle rapproche « effacer » et « supprimer ». Les vecteurs viennent de `potion-multilingual-128M` (licence MIT), réduit de 512 à 4,5 Mo en gardant le vocabulaire français.
+5. **Fusion** des deux classements par rang (RRF), puis envoi des 7 meilleurs passages à l'IA.
+
+- **Pourquoi pas de base vectorielle ?** L'index tient dans un fichier de 300 Ko et une recherche prend quelques millisecondes. L'étape suivante, pour des milliers de documents, serait l'extension `pgvector` de PostgreSQL.
+- **À relire quand une fonction, une limite ou une condition change** : `connaissances.md` et les questions fréquentes de `web/app/utils/questions.ts`. Ensuite, `uv run --env-file .env.production scripts/rag.py questions`. Un test échoue si l'index n'est plus à jour.
+
+#### Mesures de la recherche
+
+Le 25 décembre 2026. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+
+| Recherche | 44 questions de réglage | 32 questions de contrôle |
+|---|---|---|
+| Par mots seulement | 91 % | 94 % |
+| Par sens seulement | 75 % | 75 % |
+| Les deux | 95 % | 94 % |
+
+Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies font jeu égal avec les mots seuls. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 

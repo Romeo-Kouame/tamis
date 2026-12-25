@@ -1,0 +1,1382 @@
+{
+ "fiche#à-quoi-sert-tamis": {
+  "mark": "8119381df530",
+  "questions": [
+   "Quel est le but de ce programme ?",
+   "Est-ce que je peux examiner un tableau Excel ?",
+   "Comment ça identifie les soucis dans mes infos ?",
+   "Je veux savoir quels articles arrêter, comment faire ?",
+   "Ce service marche pour les secteurs commerciaux et les bulletins scolaires ?"
+  ]
+ },
+ "fiche#comment-se-déroule-une-analyse": {
+  "mark": "331968328cbc",
+  "questions": [
+   "Combien de temps ça prend ?",
+   "Je dois transmettre quoi exactement ?",
+   "Comment sont traitées les informations privées ?",
+   "Qui valide les ajustements proposés ?",
+   "Quel format de tableau de bord obtient-on ?"
+  ]
+ },
+ "fiche#quelles-corrections-tamis-propose": {
+  "mark": "ad9fc7f32c58",
+  "questions": [
+   "Quelles irrégularités corrige-t-il automatiquement ?",
+   "Je peux refuser une suggestion ?",
+   "Le fichier original reste-il intact ?",
+   "Comment sont consignées les modifications ?",
+   "Quel type d’erreur nécessite mon accord ?"
+  ]
+ },
+ "fiche#ce-que-contient-une-décision": {
+  "mark": "5956321af237",
+  "questions": [
+   "Qu’est-ce qui accompagne chaque recommandation ?",
+   "Je veux voir le degré de certitude, comment ?",
+   "Que signifie un indice faible ?",
+   "Comment évite-t-il de confondre corrélation et cause ?",
+   "Que se passe-t-il si aucune donnée n’est significative ?"
+  ]
+ },
+ "fiche#peut-on-faire-confiance-aux-résultats": {
+  "mark": "0656b4e48170",
+  "questions": [
+   "Dois-je toujours vérifier les preuves ?",
+   "Je peux me fier aux scores élevés ?",
+   "Comment les résultats sont-ils double-vérifiés ?",
+   "Quel est le taux d’erreur constaté ?",
+   "Les décisions proviennent-elles d’une intelligence artificielle ?"
+  ]
+ },
+ "fiche#ce-quon-obtient-à-la-fin": {
+  "mark": "9f551e807cf6",
+  "questions": [
+   "Qu'est-ce que je reçois à la fin ?",
+   "Est-ce que je peux obtenir un tableau de bord interactif ?",
+   "Y a-t-il un rapport PDF disponible ?",
+   "Puis-je télécharger les données nettoyées en CSV ou Parquet ?",
+   "Le système garde-t-il trace de chaque modification ?"
+  ]
+ },
+ "fiche#poser-une-question-sur-un-résultat": {
+  "mark": "0b4cbe9d3694",
+  "questions": [
+   "Comment poser une question sur les résultats ?",
+   "Puis-je formuler ma demande en français ?",
+   "Que se passe-t-il si le moteur ne sait pas répondre ?",
+   "Où se trouve la zone de saisie dans la page du résultat ?",
+   "Le chatbot du site voit-il les données analysées ?"
+  ]
+ },
+ "fiche#comparer-deux-fichiers-ou-deux-périodes": {
+  "mark": "ad948178fd16",
+  "questions": [
+   "Puis-je comparer deux jeux de données ?",
+   "Faut-il que les colonnes soient identiques pour la comparaison ?",
+   "Comment le service indique-t-il les écarts entre les deux analyses ?",
+   "Que se passe-t-il si les périodes ne sont pas compatibles ?",
+   "Est-ce possible de lancer la comparaison via l'API ?"
+  ]
+ },
+ "fiche#partager-un-résultat-avec-quelquun": {
+  "mark": "27e6ba4252a2",
+  "questions": [
+   "Comment partager un résultat avec quelqu'un ?",
+   "Le lien peut-il expirer après un jour, trois ou sept jours ?",
+   "Puis-je couper l'accès à tout moment ?",
+   "Le destinataire peut-il télécharger les données partagées ?",
+   "Il voit-il d’autres analyses que celle partagée ?"
+  ]
+ },
+ "fiche#place-de-lintelligence-artificielle": {
+  "mark": "1423b4f9622e",
+  "questions": [
+   "Quel rôle joue l'IA dans Tamis ?",
+   "L'IA a-t-elle accès aux lignes ou aux chiffres du fichier ?",
+   "Peut-on désactiver l'IA si on le souhaite ?",
+   "Les chiffres restent-ils identiques quand l'IA est désactivée ?",
+   "Quel fournisseur alimente le service d'IA de Tamis ?"
+  ]
+ },
+ "fiche#essayer-sans-compte": {
+  "mark": "4522dbb58817",
+  "questions": [
+   "Puis-je tester Tamis sans m’inscrire ?",
+   "Comment accéder à la démonstration ?",
+   "Est-ce que l’essai utilise de vraies données ?",
+   "Je veux voir le service en action, que faire ?",
+   "La version d’essai envoie-t-elle un fichier factice ?"
+  ]
+ },
+ "fiche#analyser-son-propre-fichier": {
+  "mark": "03ace9ffc005",
+  "questions": [
+   "Comment obtenir la clé d’accès ?",
+   "Puis-je analyser mon propre document ?",
+   "Quelle démarche pour recevoir la clé par mail ?",
+   "Le script Python fourni fonctionne-t-il avec ma donnée ?",
+   "Est-il possible de charger un fichier directement sur le site ?"
+  ]
+ },
+ "fiche#créer-un-compte-sinscrire-se-connecter": {
+  "mark": "4fa4bf4b0d2a",
+  "questions": [
+   "Pourquoi ne peut-on pas créer de compte ?",
+   "Qui a le droit de se connecter ?",
+   "Quelle différence entre espace privé et clé API ?",
+   "L’auteur est-il le seul à disposer d’un login ?",
+   "Dois-je passer par une clé pour utiliser le service ?"
+  ]
+ },
+ "fiche#clé-perdue-volée-ou-qui-fuit": {
+  "mark": "459e1b839594",
+  "questions": [
+   "Que faire si ma clé disparaît ?",
+   "Comment signaler une compromission ?",
+   "L’auteur peut-il annuler une clé volée ?",
+   "Recevrai-je une nouvelle clé rapidement ?",
+   "La clé ne peut-elle pas être récupérée ?"
+  ]
+ },
+ "fiche#prix": {
+  "mark": "5f178ddca486",
+  "questions": [
+   "Le service coûte-t-il quelque chose ?",
+   "Y a-t-il un abonnement à payer ?",
+   "Dois-je fournir une carte bancaire ?",
+   "Est-il vraiment gratuit ?",
+   "Y a-t-il des frais cachés ?"
+  ]
+ },
+ "fiche#formats-et-taille-des-fichiers-acceptés": {
+  "mark": "98e43900b2a8",
+  "questions": [
+   "Quel type de document puis-je importer ?",
+   "Je peux charger un tableau Excel ?",
+   "Quelle est la taille maximale autorisée ?",
+   "Si mon document dépasse la limite, comment le réduire ?",
+   "Est-ce que les images ou les feuilles Google sont acceptées ?"
+  ]
+ },
+ "fiche#nombre-danalyses-par-jour": {
+  "mark": "522c8ecbd3c2",
+  "questions": [
+   "Combien d'analyses puis-je faire chaque jour ?",
+   "Le compteur se remet-il à zéro à quelle heure ?",
+   "Est-ce que supprimer une analyse me rend des crédits ?",
+   "Le quota est-il lié à ma clé d'API ?",
+   "Puis-je augmenter le nombre d'analyses quotidiennes ?"
+  ]
+ },
+ "fiche#téléphone-et-application-mobile": {
+  "mark": "82c737f4170b",
+  "questions": [
+   "Y a-t-il une appli à télécharger ?",
+   "Le site fonctionne-t-il sur mon smartphone ?",
+   "Puis-je l’utiliser sur une tablette ?",
+   "Est-ce que le site est compatible avec les navigateurs mobiles ?",
+   "Comment accéder à Tamis depuis mon téléphone ?"
+  ]
+ },
+ "fiche#combien-de-temps-les-données-sont-gardées": {
+  "mark": "2f6fe7ee059a",
+  "questions": [
+   "Pendant combien de temps mes fichiers restent-ils disponibles ?",
+   "Puis-je supprimer les résultats immédiatement ?",
+   "Les analyses sont-elles conservées après 7 jours ?",
+   "Quelle durée les sauvegardes chiffrées gardent-elles les traces ?",
+   "Est-ce que les données sont effacées automatiquement après une semaine ?"
+  ]
+ },
+ "fiche#qui-peut-voir-les-données": {
+  "mark": "622df6b21323",
+  "questions": [
+   "Qui a accès aux résultats de mon analyse ?",
+   "L'administrateur peut-il lire mes fichiers ?",
+   "Mes données sont-elles vendues à des tiers ?",
+   "Est-ce que je peux partager ma clé avec d'autres utilisateurs ?",
+   "Dois-je éviter d'envoyer des informations personnelles ?"
+  ]
+ },
+ "fiche#compteur-de-visites-et-cookies": {
+  "mark": "fb7c2969d862",
+  "questions": [
+   "Est-ce que mon passage est enregistré ?",
+   "Je veux désactiver le traçage, comment faire ?",
+   "Le total s’affiche sans traceurs ?",
+   "Puis-je changer d’avis plus tard ?",
+   "Quel lien me permet de gérer les traceurs ?"
+  ]
+ },
+ "fiche#le-site-est-lent-ou-ne-répond-pas": {
+  "mark": "fc19a1d6fdd3",
+  "questions": [
+   "Pourquoi ça met du temps au premier affichage ?",
+   "Le service est-il en pause quand je ne l’utilise pas ?",
+   "Que faire si rien n’apparaît ?",
+   "Dois-je attendre avant de réessayer ?",
+   "Le délai est-il toujours de 5 secondes ?"
+  ]
+ },
+ "fiche#technologies-utilisées": {
+  "mark": "d6080eb0b595",
+  "questions": [
+   "Quels langages sont employés côté serveur ?",
+   "Quelle base de données stocke les infos ?",
+   "Quel framework gère l’interface ?",
+   "Où sont rendus les modèles 3D ?",
+   "Quel service fournit l’intelligence artificielle ?"
+  ]
+ },
+ "fiche#code-source-et-licence": {
+  "mark": "7456b608024c",
+  "questions": [
+   "Où puis-je voir le code du projet ?",
+   "La licence autorise-t-elle la réutilisation ?",
+   "Le dépôt est-il accessible gratuitement ?",
+   "Puis-je modifier le programme à ma guise ?",
+   "Le lien se trouve-il en bas de la page ?"
+  ]
+ },
+ "fiche#qui-a-créé-tamis": {
+  "mark": "b477e381cd6b",
+  "questions": [
+   "Qui a imaginé cet outil ?",
+   "Est-ce un projet individuel ?",
+   "Comment le joindre ?",
+   "Son nom apparaît-il dans les mentions légales ?",
+   "Y a-t-il un contact officiel ?"
+  ]
+ },
+ "fiche#ce-que-tamis-ne-fait-pas-encore": {
+  "mark": "cc34ceec08a2",
+  "questions": [
+   "Est-ce que le programme peut deviner les résultats futurs ?",
+   "Peut-il se brancher directement à mon serveur ?",
+   "Envoie-t-il des notifications sans que je le demande ?",
+   "Le système analyse les vidéos ou les enregistrements audio ?",
+   "Peut-on lui faire lire de gros documents texte ?"
+  ]
+ },
+ "fiche#accessibilité-du-site": {
+  "mark": "e10021ae896b",
+  "questions": [
+   "Le site fonctionne-t-il sans souris ?",
+   "Puis-je naviguer uniquement au clavier ?",
+   "Est-ce que les lecteurs d’écran lisent correctement le contenu ?",
+   "Les contrastes sont-ils adaptés aux malvoyants ?",
+   "Les animations s’arrêtent-elles quand je le demande ?"
+  ]
+ },
+ "fiche#comment-fonctionne-lassistant-du-site": {
+  "mark": "caaeadf9f996",
+  "questions": [
+   "Comment l’assistant trouve-t-il les infos ?",
+   "Est-ce que je peux lui faire lire un fichier PDF ?",
+   "Peut-il faire des calculs complexes pour moi ?",
+   "L’assistant garde-t-il une trace de mes questions ?",
+   "Quelle méthode utilise-t-il pour générer les réponses ?"
+  ]
+ },
+ "confidentialite#quand-vous-visitez-le-site": {
+  "mark": "745432aaef6c",
+  "questions": [
+   "Quel type de données mon ordinateur envoie-t-il au serveur ?",
+   "Est-ce que mon adresse IP est conservée longtemps ?",
+   "Comment le site évite-t-il de compter deux fois ma visite le même jour ?",
+   "Les informations collectées sont-elles partagées avec d’autres services ?",
+   "Y a-t-il des traces stockées sur mon téléphone ?"
+  ]
+ },
+ "confidentialite#quand-vous-utilisez-la-démo": {
+  "mark": "ea402bdfb397",
+  "questions": [
+   "Où sont sauvegardés mes réglages de filtre ?",
+   "Puis-je partager la page pour reproduire mes filtres ?",
+   "Les clics que je fais sont-ils enregistrés sur le serveur ?",
+   "Est-ce que l’URL contient les paramètres que j’ai choisis ?",
+   "Mon navigateur garde-t-il les données après fermeture ?"
+  ]
+ },
+ "confidentialite#quand-vous-posez-une-question-à-lassistant": {
+  "mark": "c807a84748d3",
+  "questions": [
+   "Est-ce que mes données sont enregistrées ?",
+   "Combien de fois puis-je poser une demande par heure ?",
+   "Qui voit ce que j’écris quand je parle à l’assistant ?",
+   "Mon identifiant réseau est-il partagé avec le service d’IA ?",
+   "Dois-je éviter de mettre des infos privées ?"
+  ]
+ },
+ "confidentialite#quand-vous-posez-une-question-sur-un-résultat": {
+  "mark": "14976d7ada0e",
+  "questions": [
+   "Le serveur garde-t-il ma requête ?",
+   "Est-ce que ma question est enregistrée ?",
+   "Comment le système réagit-il quand il ne comprend pas la demande ?",
+   "Quel rôle joue l’IA Groq dans le traitement ?",
+   "Les valeurs numériques sont-elles jamais transmises à Groq ?"
+  ]
+ },
+ "confidentialite#quand-vous-partagez-un-résultat": {
+  "mark": "021ecd6b37bc",
+  "questions": [
+   "Combien de temps le lien reste-il actif ?",
+   "Puis-je couper le partage quand je veux ?",
+   "Qu’est-ce qui est visible par la personne qui possède le lien ?",
+   "Les colonnes sensibles sont-elles exposées ?",
+   "Y a-t-il une option de téléchargement ?"
+  ]
+ },
+ "confidentialite#quand-vous-demandez-une-clé": {
+  "mark": "f90a876cc8b5",
+  "questions": [
+   "Mes coordonnées sont-elles stockées longtemps ?",
+   "Qui peut voir ma demande de clé ?",
+   "Quand la demande est-elle définitivement supprimée ?",
+   "Le système copie-t-il les requêtes dans les sauvegardes ?",
+   "Le nom que je donne à la clé reste-il inchangé ?"
+  ]
+ },
+ "confidentialite#quand-vous-lancez-lessai-en-direct": {
+  "mark": "1566e4143a71",
+  "questions": [
+   "Quel type de fichier accepte le serveur d’essai ?",
+   "Mon adresse IP est-elle collectée ?",
+   "Le test en direct utilise-t-il des données réelles ?",
+   "Quel service héberge le serveur de démonstration ?",
+   "Y a-t-il une exigence de renseignements personnels ?"
+  ]
+ },
+ "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé": {
+  "mark": "47616a44079c",
+  "questions": [
+   "Après combien de jours mon fichier disparaît-il ?",
+   "Puis-je effacer mes données avant la période de sept jours ?",
+   "Quelles informations sont-elles conservées dans la base Neon ?",
+   "Quel niveau d’accès l’administrateur a-t-il aux fichiers uploadés ?",
+   "Est-ce que l’IA Groq voit les valeurs numériques du tableau ?"
+  ]
+ },
+ "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé~2": {
+  "mark": "bcf50de4b196",
+  "questions": [
+   "Pourquoi mon accès est bloqué après plusieurs essais ?",
+   "Est-ce que le site retient mon adresse quand je n'arrive pas à me connecter ?",
+   "Comment le serveur empêche-t-il les tentatives multiples ?",
+   "Quel type d'information est conservé quand je suis rejeté ?",
+   "Y a-t-il une limite au nombre de fois que je peux essayer ?"
+  ]
+ },
+ "confidentialite#cookies-et-mesure-des-visites": {
+  "mark": "89cec7111688",
+  "questions": [
+   "Dois-je accepter quelque chose pour que le site compte mes pages vues ?",
+   "Je n’ai pas donné mon accord, quelles données sont quand même collectées ?",
+   "Quel outil enregistre les informations sur mon appareil et mon pays ?",
+   "Est-ce que mes fichiers privés sont analysés par le compteur ?",
+   "Comment puis-je modifier mon choix concernant les cookies ?"
+  ]
+ },
+ "confidentialite#ce-qui-est-gardé-sur-votre-appareil": {
+  "mark": "e9a5cb9dc70b",
+  "questions": [
+   "Où sont sauvegardées mes préférences de thème ?",
+   "Si je refuse les cookies, mon navigateur garde-t-il quand même une trace ?",
+   "Quel délai a le cookie qui me connecte à l’espace privé ?",
+   "Le site utilise-t-il mes données pour de la publicité ?",
+   "Combien de temps dure le cookie qui autorise l’envoi pendant l’essai ?"
+  ]
+ },
+ "confidentialite#pays-de-traitement": {
+  "mark": "21c727659175",
+  "questions": [
+   "Où sont traitées les informations techniques comme mon IP ?",
+   "Est-ce que mes données passent par des serveurs américains ?",
+   "Quelles entreprises américaines gèrent les données du site ?",
+   "Les politiques de confidentialité de Vercel et Railway s’appliquent-elles à mon usage ?",
+   "Le pays de traitement influence-t-il la protection de mes données ?"
+  ]
+ },
+ "confidentialite#vos-droits": {
+  "mark": "5faf99de5a3e",
+  "questions": [
+   "Comment demander la suppression de mes informations ?",
+   "À qui dois-je écrire pour corriger mes données ?",
+   "L’adresse du responsable figure-t-elle dans les mentions légales ?",
+   "Mon message sera-t-il utilisé à d’autres fins que répondre ?",
+   "Puis-je contacter l’autorité de protection des données de mon pays ?"
+  ]
+ },
+ "conditions#ce-que-propose-le-site": {
+  "mark": "995c47065d54",
+  "questions": [
+   "Est-ce que je peux tester le service sans payer ?",
+   "Puis-je accéder à l’API sans frais ?",
+   "Y a-t-il une version d’essai avec des données factices ?",
+   "Le site vend-il quelque chose ?",
+   "Quels sont les coûts associés à l’utilisation ?"
+  ]
+ },
+ "conditions#limites": {
+  "mark": "73efd3a96a16",
+  "questions": [
+   "Le site peut-il être interrompu à tout moment ?",
+   "Les résultats de la démo sont-ils fiables pour mon activité ?",
+   "Que faire si l’analyse automatique se trompe ?",
+   "Dois-je vérifier les preuves avant de décider ?",
+   "Ce projet est-il maintenu par une entreprise ?"
+  ]
+ },
+ "conditions#règles-de-lapi": {
+  "mark": "1ef3e94fc602",
+  "questions": [
+   "Comment récupérer une nouvelle clé si la mienne fuit ?",
+   "Puis-je analyser plus de 20 fichiers par jour ?",
+   "Est-il permis d’envoyer des données protégées par droit d’auteur ?",
+   "Que se passe-t-il en cas d’abus du service ?",
+   "Ma clé est-elle liée uniquement à mon compte ?"
+  ]
+ },
+ "conditions#règles-de-lessai-en-direct": {
+  "mark": "3718c551867f",
+  "questions": [
+   "Combien d’essais puis-je lancer chaque heure ?",
+   "Quel risque encourt-on en contournant la restriction ?",
+   "Le serveur reste-t-il disponible grâce à cette limite ?",
+   "Puis-je augmenter le quota temporairement ?",
+   "Pourquoi faut-il éviter de perturber le service ?"
+  ]
+ },
+ "conditions#code-source": {
+  "mark": "9db570a5a68f",
+  "questions": [
+   "Puis-je réutiliser le code dans mon projet ?",
+   "Quelle garantie obtient-on avec la licence ?",
+   "Le code est-il libre de droits ?",
+   "Quels droits accorde la licence MIT ?",
+   "Y a-t-il une responsabilité du créateur en cas de problème ?"
+  ]
+ },
+ "conditions#contact": {
+  "mark": "60a56ffd822e",
+  "questions": [
+   "Qui est le responsable du site ?",
+   "Où se trouve la localisation juridique ?",
+   "Quel nom apparaît comme référent ?",
+   "Quelles règles d’utilisation s’appliquent ?",
+   "Comment accéder aux informations légales ?"
+  ]
+ },
+ "API#en-une-minute-avec-python": {
+  "mark": "9c41b4d5c9e7",
+  "questions": [
+   "Comment lancer le programme d’exemple avec Python ?",
+   "Dois-je installer quelque chose avant d’exécuter ?",
+   "Quelle variable d’environnement dois-je définir ?",
+   "Comment adapter la commande sous PowerShell ?",
+   "Quel fichier doit contenir les données à analyser ?"
+  ]
+ },
+ "API#les-étapes-avec-curl": {
+  "mark": "31bea1da7c05",
+  "questions": [
+   "Comment transmettre mon tableau à l’API ?",
+   "Quel paramètre indique la question à résoudre ?",
+   "Comment choisir le mode d’exécution ?",
+   "Comment spécifier la feuille à analyser ?",
+   "Comment récupérer l’identifiant du traitement ?"
+  ]
+ },
+ "API#les-étapes-avec-curl~2": {
+  "mark": "74bd8113d7a3",
+  "questions": [
+   "Que signifie chaque état du traitement ?",
+   "Comment obtenir les conclusions détaillées ?",
+   "Quel niveau de certitude est indiqué ?",
+   "Où télécharger les données nettoyées ?",
+   "Comment accéder aux résumés chiffrés ?"
+  ]
+ },
+ "API#les-étapes-avec-curl~3": {
+  "mark": "143319b56e54",
+  "questions": [
+   "Que se passe-t-il si aucune recommandation n’est sûre ?",
+   "Quelles métriques sont fournies pour créer mes propres graphiques ?",
+   "Quel aperçu du jeu de données est disponible ?",
+   "Comment l’IA résume-t-elle la réponse ?",
+   "Quel format de texte est renvoyé ?"
+  ]
+ },
+ "API#ce-que-lia-reçoit": {
+  "mark": "712177417a83",
+  "questions": [
+   "Quel texte dois-je fournir comme but ?",
+   "Comment indiquer que je ne veux rien envoyer ?",
+   "Que se passe-t-il si le service atteint sa limite gratuite ?",
+   "Est-ce que les valeurs numériques restent identiques sans IA ?",
+   "Dois-je masquer les colonnes sensibles ?"
+  ]
+ },
+ "API#valider-les-corrections": {
+  "mark": "923129454fca",
+  "questions": [
+   "Comment arrêter l'examen à chaque interrogation ?",
+   "Quelle requête envoie-t-on pour valider une décision ?",
+   "Comment obtenir la liste des onglets d'un classeur ?",
+   "Quel format utiliser pour corriger les doublons ?",
+   "Quelles options permettent de choisir une méthode de remplissage ?"
+  ]
+ },
+ "API#aller-plus-loin-avec-un-résultat": {
+  "mark": "b9c019348ba7",
+  "questions": [
+   "Comment poser une interrogation en français via l'API ?",
+   "Où trouver les lignes et la période utilisées pour le calcul ?",
+   "Que signifie un statut unknown dans la réponse ?",
+   "Comment vérifier que l'IA a bien choisi la bonne mesure ?",
+   "Quelle commande compare deux analyses avec les mêmes colonnes ?"
+  ]
+ },
+ "API#aller-plus-loin-avec-un-résultat~2": {
+  "mark": "85364640f733",
+  "questions": [
+   "Comment créer un lien en lecture seule ?",
+   "Combien de jours le lien reste-t-il actif ?",
+   "Que voit la personne qui ouvre le lien ?",
+   "Peut-on télécharger les données depuis le lien partagé ?",
+   "Comment désactiver le lien après l'avoir créé ?"
+  ]
+ },
+ "API#limites": {
+  "mark": "cea8390016a8",
+  "questions": [
+   "Combien d'analyses puis-je lancer chaque jour avec ma clé ?",
+   "Quel est le nombre maximal de requêtes par minute autorisé ?",
+   "Quelle taille de fichier est acceptée ?",
+   "Combien de temps les résultats sont-ils conservés ?",
+   "Comment connaître ma consommation quotidienne ?"
+  ]
+ },
+ "API#erreurs": {
+  "mark": "8924d3417406",
+  "questions": [
+   "Que indique le statut HTTP 401 ?",
+   "Que dois-je vérifier si je reçois un 404 ?",
+   "Que faire quand le service renvoie 502 ou 503 ?",
+   "Dois-je renvoyer le même document avec la même Idempotency-Key après une coupure ?",
+   "Quel identifiant faut-il transmettre pour signaler un souci ?"
+  ]
+ },
+ "01-PRD#1-résumé": {
+  "mark": "cd84cd554fa4",
+  "questions": [
+   "Comment Tamis crée-t-il des recommandations à partir d’un fichier ?",
+   "Est-ce que je peux l’utiliser depuis mon site web ?",
+   "Quelle différence y a-t-il entre le calcul et l’explication ?",
+   "Puis-je connecter Tamis à mon propre programme via API ?",
+   "Le tableau de bord montre-t-il des nombres générés par l’IA ?"
+  ]
+ },
+ "01-PRD#2-problème": {
+  "mark": "36fac884e963",
+  "questions": [
+   "Pourquoi le nettoyage des données prend-il tant de temps ?",
+   "Quels risques y a-t-il avec les outils qui modifient les données sans explication ?",
+   "Un graphique peut-il vraiment indiquer quoi faire et avec quelle fiabilité ?",
+   "Est-ce que les modèles de langage peuvent créer des valeurs fictives ?",
+   "Faut-il recommencer le même processus pour chaque nouveau projet ?"
+  ]
+ },
+ "01-PRD#3-objectifs": {
+  "mark": "6f78f4692de9",
+  "questions": [
+   "Quels concepts faut-il connaître pour gérer chaque phase d’un flux de données ?",
+   "Comment réutiliser le même moteur pour plusieurs travaux ?",
+   "De quelle façon puis-je donner un accès limité à des collègues ?",
+   "Qu’est-ce qui rend une démo attractive pour un recruteur ?",
+   "Quelles limites matérielles dois-je accepter pour la première version ?"
+  ]
+ },
+ "01-PRD#4-utilisateurs": {
+  "mark": "6468379444fa",
+  "questions": [
+   "Qui peut se connecter à Tamis sans créer de compte ?",
+   "Comment un partenaire peut-il appeler l’API avec sa propre clé ?",
+   "Quelle interface est disponible pour le propriétaire qui veut examiner ses données ?",
+   "Un projet externe doit-il envoyer un document et recevoir un résultat via quoi ?",
+   "Le recruteur peut-il voir une démonstration sans s’inscrire ?"
+  ]
+ },
+ "01-PRD#f1-cadrage": {
+  "mark": "492e88870f9f",
+  "questions": [
+   "Do I need to specify a goal?",
+   "What happens if I leave the aim blank?",
+   "How does the chosen aim influence the charts?",
+   "Will Tamis still give me insights without a goal?",
+   "Does the tool run a default scan when no aim is set?"
+  ]
+ },
+ "01-PRD#f2-import": {
+  "mark": "6e7c0b8d1bc1",
+  "questions": [
+   "Which file types can I upload?",
+   "Will the system guess the encoding and delimiter?",
+   "Can I see the first rows before importing?",
+   "If my workbook has many tabs, can I pick one?",
+   "What happens if the file is too big or unsupported?"
+  ]
+ },
+ "01-PRD#f3-diagnostic": {
+  "mark": "8b2e2085598e",
+  "questions": [
+   "How is the data quality measured?",
+   "Does it point out empty cells and repeats?",
+   "Will it flag weird values or mismatched types?",
+   "Can it detect personal info columns?",
+   "What details are given for each problem?"
+  ]
+ },
+ "01-PRD#f4-nettoyage-validé": {
+  "mark": "cb2926d67ac2",
+  "questions": [
+   "What info is shown for each fix?",
+   "Do I have to approve risky changes?",
+   "Will safe fixes be applied without my OK?",
+   "Is the source file kept intact?",
+   "If I run the same file with same choices, will I get identical results?"
+  ]
+ },
+ "01-PRD#f5-analyse": {
+  "mark": "0c2a326c76d9",
+  "questions": [
+   "What kind of summaries does Tamis produce?",
+   "Can it compare groups and find outliers?",
+   "Will it show trends when dates are present?",
+   "What if there aren't enough rows for a reliable analysis?",
+   "Does it ever claim correlation equals causation?"
+  ]
+ },
+ "01-PRD#f6-tableau-de-bord": {
+  "mark": "f466dade2b39",
+  "questions": [
+   "Quelles métriques sont montrées en premier ?",
+   "Je peux choisir une période ou une catégorie pour filtrer ?",
+   "Si je touche une barre, les autres graphiques changent-ils ?",
+   "Chaque diagramme possède-il un titre clair et un tableau associé ?",
+   "Ça marche bien sur mobile et avec le clavier ?"
+  ]
+ },
+ "01-PRD#f7-décisions": {
+  "mark": "84116dc636a7",
+  "questions": [
+   "Qu’est-ce qui compose chaque recommandation ?",
+   "Où sont les chiffres qui justifient la suggestion ?",
+   "Comment le niveau de confiance est-il déterminé ?",
+   "L’IA peut-elle donner une recommandation sans données ?",
+   "Que fait le système si les infos sont insuffisantes ?"
+  ]
+ },
+ "01-PRD#f8-export": {
+  "mark": "7d044d700388",
+  "questions": [
+   "Sous quels formats puis-je télécharger les données nettoyées ?",
+   "Le rapport PDF inclut-il les graphiques et les décisions ?",
+   "Où trouver le suivi des changements ?",
+   "Le fichier de log est-il en texte lisible ?",
+   "Puis-je obtenir les résultats en JSON ?"
+  ]
+ },
+ "01-PRD#f9-api": {
+  "mark": "e8fd89991889",
+  "questions": [
+   "Toutes les actions sont-elles accessibles via une API ?",
+   "Comment suivre l’avancement d’une tâche asynchrone ?",
+   "Que se passe-t-il en mode validation ?",
+   "Sous quel format obtient-on les résultats ?",
+   "Y a-t-il une documentation interactive avec des exemples ?"
+  ]
+ },
+ "01-PRD#f10-gestion-des-accès": {
+  "mark": "070e642bcfbc",
+  "questions": [
+   "Qui peut créer et révoquer les clés API ?",
+   "Combien de fois la clé est-elle affichée ?",
+   "Quel est le quota par défaut pour chaque clé ?",
+   "Une clé donne-t-elle accès aux fichiers des autres utilisateurs ?",
+   "La suppression d’une clé prend-elle effet immédiatement ?"
+  ]
+ },
+ "01-PRD#f11-démo-publique": {
+  "mark": "b96d796d34b7",
+  "questions": [
+   "Est-ce que je peux tester Tamis sans créer de compte ?",
+   "Comment la démo fonctionne si le serveur est hors ligne ?",
+   "Les résultats affichés sont-ils réels ou simulés ?",
+   "Puis-je charger mes propres fichiers dans la démonstration ?",
+   "Les données de la démo sont-elles clairement identifiées comme fictives ?"
+  ]
+ },
+ "01-PRD#f12-assistant-du-site": {
+  "mark": "2f4660cf931d",
+  "questions": [
+   "Où se trouve le lien « Une demande ? » sur le site ?",
+   "Comment le système trouve les infos quand je tape librement ?",
+   "Est-ce que chaque résultat indique son origine ?",
+   "Que se passe-t-il si la demande dépasse le champ prévu ?",
+   "Mes interrogations sont-elles conservées quelque part ?"
+  ]
+ },
+ "01-PRD#6-place-de-lia": {
+  "mark": "d73dde6c42f4",
+  "questions": [
+   "L’IA peut-elle modifier mes données ?",
+   "Je veux désactiver l’IA, comment faire ?",
+   "Quelles informations sont envoyées à l’API d’IA externe ?",
+   "Comment l’IA vérifie-elle les chiffres qu’elle génère ?",
+   "Que se passe-t-il si le service d’IA n’est plus disponible ?"
+  ]
+ },
+ "01-PRD#sécurité-et-données-personnelles": {
+  "mark": "2b5ef751600c",
+  "questions": [
+   "Mes fichiers sont-ils chiffrés pendant le transfert ?",
+   "Je veux supprimer mon fichier immédiatement, est-ce possible ?",
+   "Comment le système empêche-il les injections de formules dans les CSV ?",
+   "Quel mécanisme limite les tentatives de connexion du propriétaire ?",
+   "Les journaux contiennent-ils des informations sur le contenu de mes fichiers ?"
+  ]
+ },
+ "01-PRD#fiabilité": {
+  "mark": "9be4cbcf83d6",
+  "questions": [
+   "Que montre l’appli quand rien ne charge ?",
+   "Si une étape échoue, comment suis-je informé ?",
+   "Que se passe-t-il si j’envoie deux fois la même tâche ?",
+   "Comment la sauvegarde de la base est-elle gérée ?",
+   "Les messages d’erreur affichent-ils des détails techniques ?"
+  ]
+ },
+ "01-PRD#performance": {
+  "mark": "f9b7abecd5be",
+  "questions": [
+   "Combien de temps faut-il pour traiter un fichier de 10 Mo ?",
+   "Puis-je lancer plusieurs analyses en même temps ?",
+   "Le délai inclut-il le démarrage du serveur ?",
+   "Les performances seront-elles vérifiées sur l’hébergement réel ?",
+   "La validation est-elle comptée dans les deux minutes ?"
+  ]
+ },
+ "01-PRD#légal-et-accessibilité": {
+  "mark": "11b8893373da",
+  "questions": [
+   "Où trouve-t-on les mentions légales du site ?",
+   "Si je refuse les cookies, mon choix a-t-il le même impact ?",
+   "Le site fonctionne-il avec le clavier uniquement ?",
+   "Quelle langue est disponible pour l’interface ?",
+   "Les règles de CLAUDE.md s’appliquent-elles à ce projet ?"
+  ]
+ },
+ "02-TRD#1-vue-densemble": {
+  "mark": "8b971e9b0f73",
+  "questions": [
+   "Quel service héberge l’interface utilisateur ?",
+   "Où s’exécute le processus d’analyse unique ?",
+   "Quel stockage est utilisé pour les fichiers temporaires ?",
+   "Comment le même code fonctionne-il en local ?",
+   "Quel composant IA fournit les réponses textuelles ?"
+  ]
+ },
+ "02-TRD#2-principes": {
+  "mark": "139a5e7a9eda",
+  "questions": [
+   "Le moteur dépend-il d’une API externe ?",
+   "Qui est responsable du calcul des chiffres ?",
+   "Peut-on changer le service de stockage sans toucher au reste ?",
+   "Quelles limites de mémoire et de coût sont imposées ?",
+   "Est-il nécessaire d’utiliser Kubernetes ou Redis ?"
+  ]
+ },
+ "02-TRD#3-stack": {
+  "mark": "c08eee83d5f6",
+  "questions": [
+   "Quel langage est retenu pour le moteur principal ?",
+   "Quel système de base de données gère la mémoire et le débordement ?",
+   "Quel format de fichier intermédiaire est choisi pour la compacité ?",
+   "Quel module lit rapidement les fichiers Excel ?",
+   "Quelle bibliothèque crée les PDF sans dépendances natives ?"
+  ]
+ },
+ "02-TRD#3-stack~2": {
+  "mark": "2e3592613e70",
+  "questions": [
+   "Quels formats d’image utilise le site ?",
+   "Dois-je charger une bibliothèque supplémentaire pour les effets ?",
+   "Comment le site gère-t-il les modèles 3D si mon navigateur ne les supporte pas ?",
+   "Quels outils de test sont employés ?",
+   "Où sont consignées les versions des dépendances ?"
+  ]
+ },
+ "02-TRD#61-étapes": {
+  "mark": "7c349f21936c",
+  "questions": [
+   "Qu’arrive-t-il après l’import du fichier ?",
+   "Comment le programme signale-t-il les problèmes de qualité ?",
+   "Puis-je choisir les corrections à appliquer ?",
+   "Où sont stockés les résultats finaux ?",
+   "Pourquoi le texte brut est-il préféré à la conversion directe ?"
+  ]
+ },
+ "02-TRD#62-reproductibilité": {
+  "mark": "dc7d5d31aa1a",
+  "questions": [
+   "Comment le système garantit-il la même sortie à chaque exécution ?",
+   "Est-ce que chaque ligne garde une trace de son origine ?",
+   "Quelle information est enregistrée avec le résultat ?",
+   "Les tirages aléatoires sont-ils contrôlés ?",
+   "Le hash du fichier apparaît-il dans le rapport ?"
+  ]
+ },
+ "02-TRD#63-score-de-qualité": {
+  "mark": "188e1561e9ca",
+  "questions": [
+   "Quels critères composent le score global ?",
+   "Pourquoi les valeurs extrêmes n’influent-pas sur la note ?",
+   "Comment le diagnostic détecte-t-il les valeurs aberrantes ?",
+   "Quels sont les temps moyens d’analyse pour un gros CSV ?",
+   "Le score 100 signifie-t-il qu’il n’y a aucune anomalie ?"
+  ]
+ },
+ "02-TRD#63-score-de-qualité~2": {
+  "mark": "042663aa4068",
+  "questions": [
+   "Quelles limites connues le système a-t-il pour les montants anormaux ?",
+   "Comment le moteur décide-t-il du type d’une colonne ?",
+   "Un code commençant par zéro sera-t-il traité comme quoi ?",
+   "Que se passe-t-il quand une valeur peut être à la fois nombre et date ?",
+   "Les tests réels diffèrent-ils des jeux fictifs ?"
+  ]
+ },
+ "02-TRD#64-règles-du-nettoyage": {
+  "mark": "8af749e9223c",
+  "questions": [
+   "Combien de secondes faut-il pour traiter 150000 enregistrements ?",
+   "Puis-je autoriser le logiciel à compléter plus de 40 % de cases vides ?",
+   "Quelle est la politique pour les champs contenant des clés uniques ?",
+   "Dans quel fichier sont stockées les lignes modifiées et supprimées ?",
+   "Pourquoi les entrées peu fréquentes ne sont-pas proposées comme suggestions ?"
+  ]
+ },
+ "02-TRD#65-analyses-et-niveau-de-confiance": {
+  "mark": "0c1f303c85b6",
+  "questions": [
+   "Quel type de relation statistique est disponible ?",
+   "Est-ce que je peux comparer deux groupes avec moins de 30 lignes chacun ?",
+   "Comment le moteur repère-t-il une irrégularité dans la suite chronologique ?",
+   "Les champs dérivés d’autres colonnes sont-ils exclus de l’analyse ?",
+   "Quel ajustement est appliqué pour contrôler le taux de fausses découvertes ?"
+  ]
+ },
+ "02-TRD#65-analyses-et-niveau-de-confiance~2": {
+  "mark": "b8bd1c01df63",
+  "questions": [
+   "Quelles conditions donnent une confiance élevée ?",
+   "Ai-je besoin de 200 lignes pour obtenir un score haut ?",
+   "Comment le système classe-t-il les résultats avec moins de 30 enregistrements ?",
+   "Quel impact aurait la suppression du critère de probabilité 1/1000 ?",
+   "Combien de mémoire consomme le traitement d’un fichier de 100000 lignes ?"
+  ]
+ },
+ "02-TRD#66-cube-du-tableau-de-bord": {
+  "mark": "c055cd7b3418",
+  "questions": [
+   "Qu’est-ce qui alimente le tableau de bord sans appeler le serveur ?",
+   "Puis-je afficher plus de trois catégories simultanément ?",
+   "Comment le cube gère-t-il les valeurs au-delà de 12 items dans une catégorie ?",
+   "Quel mécanisme assure que les sommes et moyennes restent correctes ?",
+   "Est-ce que la démo fonctionne hors-ligne ?"
+  ]
+ },
+ "02-TRD#66-cube-du-tableau-de-bord~2": {
+  "mark": "6d51439c0b1e",
+  "questions": [
+   "Quel aperçu donne la matrice de corrélation ?",
+   "Puis-je voir les lignes brutes dans le tableau de bord ?",
+   "Comment le système signale-t-il les mesures redondantes ?",
+   "Quel rapport fournit-il sur les problèmes détectés avant et après le nettoyage ?",
+   "Le cube évite-t-il de consommer le crédit de Railway à chaque filtre ?"
+  ]
+ },
+ "02-TRD#7-api": {
+  "mark": "78aaf00b916b",
+  "questions": [
+   "Comment transmettre un fichier pour analyse ?",
+   "Quel statut obtient-on après avoir soumis la demande ?",
+   "Je veux obtenir le rapport, quelle requête dois-je faire ?",
+   "Comment récupérer le fichier final produit ?",
+   "De quelle manière partager une analyse avec d’autres ?"
+  ]
+ },
+ "02-TRD#7-api~2": {
+  "mark": "d456992e3442",
+  "questions": [
+   "Comment créer un nouveau jeton d’accès ?",
+   "Comment vérifier l’état du service ?",
+   "Quel indicateur montre qu’une tâche attend une validation ?",
+   "Si je renvoie la même requête, que se passe-t-il ?",
+   "Quelles restrictions s’appliquent aux filtres que je peux utiliser ?"
+  ]
+ },
+ "02-TRD#exécution-des-tâches": {
+  "mark": "7764c3ca8490",
+  "questions": [
+   "Combien de temps faut-il pour analyser un gros CSV ?",
+   "Que se passe-t-il si le serveur s’arrête pendant l’analyse ?",
+   "Le système consomme-t-il beaucoup de RAM ?",
+   "Comment les tâches en attente sont-elles relancées après un redémarrage ?",
+   "Puis-je lancer plusieurs envois simultanément sans problème ?"
+  ]
+ },
+ "02-TRD#8-ia": {
+  "mark": "d7dec21051c6",
+  "questions": [
+   "Quel service d’intelligence artificielle est utilisé par défaut ?",
+   "Combien d’appels à l’IA sont autorisés chaque jour ?",
+   "Quelles données sont cachées avant d’être envoyées à l’IA ?",
+   "Le modèle d’IA peut-il voir les colonnes confidentielles ?",
+   "Quel type de structure doit-elle renvoyer en réponse ?"
+  ]
+ },
+ "02-TRD#8-ia~2": {
+  "mark": "2b30eb8d2187",
+  "questions": [
+   "Dans quels cas le texte généré est-il rejeté ?",
+   "Qui ajoute le degré de certitude et la preuve ?",
+   "Combien de temps l’IA a-t-elle avant de réessayer ?",
+   "Quel est le plafond quotidien d’appels à l’IA ?",
+   "Qu’est-ce qui est enregistré dans le journal d’erreurs ?"
+  ]
+ },
+ "02-TRD#8-ia~3": {
+  "mark": "44b0422098a6",
+  "questions": [
+   "Quel temps met le petit IA pour répondre ?",
+   "Quel type d’IA donne des réponses claires et concises ?",
+   "Les vérifications assurent-elles seulement les nombres et le sens ?",
+   "Est-ce que le conseil fourni reste toujours pertinent ?",
+   "Quel IA ajoute des hypothèses qui ne sont pas dans les données ?"
+  ]
+ },
+ "02-TRD#assistant-du-site": {
+  "mark": "5aa132425b0c",
+  "questions": [
+   "Quelle URL doit-on appeler pour poser une question ?",
+   "Quel modèle d'IA alimente le service ?",
+   "Est-ce que mon quota personnel est affecté par les réponses ?",
+   "Combien de requêtes puis-je envoyer chaque heure ?",
+   "Que se passe-t-il si le moteur d'IA est indisponible ?"
+  ]
+ },
+ "02-TRD#recherche-dans-la-documentation-rag": {
+  "mark": "178dfd77b115",
+  "questions": [
+   "Où est le code qui gère l'exploration ?",
+   "Est-ce que c’est gratuit ?",
+   "Comment le système détecte-t-il les expressions exactes ?",
+   "Peut-on retrouver des notions proches même si les mots diffèrent ?",
+   "Quel type de représentation numérique est employé pour comparer les phrases ?"
+  ]
+ },
+ "02-TRD#recherche-dans-la-documentation-rag~2": {
+  "mark": "78f8584f5af1",
+  "questions": [
+   "Pourquoi ne pas recourir à une base de données dédiée aux représentations ?",
+   "Quelle est la taille du fichier qui conserve les références ?",
+   "Combien de temps la recherche met-elle à répondre ?",
+   "Comment actualiser les références quand le contenu évolue ?",
+   "Quel programme lance le script de mise à jour ?"
+  ]
+ },
+ "02-TRD#questions-sur-un-résultat": {
+  "mark": "a84b0db63ca6",
+  "questions": [
+   "Comment le système identifie-t-il les champs d’un tableau ?",
+   "Est-ce que l’IA intervient seulement quand il y a incertitude ?",
+   "Quel nombre maximum de requêtes un client peut-il lancer chaque heure ?",
+   "Que se passe-t-il si le moteur ne comprend pas la demande ?",
+   "Quel type de regroupement l’assistant propose-t-il ?"
+  ]
+ },
+ "02-TRD#9-sécurité": {
+  "mark": "89e7c9173cf0",
+  "questions": [
+   "Quelle longueur et quel type de clé API sont générés ?",
+   "Comment le mot de passe est-il hashé ?",
+   "Quelle durée de validité a le cookie de session ?",
+   "Combien de tentatives de connexion sont autorisées par 15 minutes ?",
+   "Quelles limites sont imposées aux fichiers Excel importés ?"
+  ]
+ },
+ "02-TRD#9-sécurité~2": {
+  "mark": "bf76a6427d25",
+  "questions": [
+   "Comment les cellules pouvant devenir des formules sont-elles neutralisées dans les CSV ?",
+   "Quels scripts sont autorisés à s’exécuter sur les pages du site ?",
+   "Où la clé d’API est-elle placée dans l’URL de partage ?",
+   "Combien de demandes de clé peuvent être faites par adresse chaque heure ?",
+   "Quels éléments sont consignés dans les journaux d’activité ?"
+  ]
+ },
+ "02-TRD#9-sécurité~3": {
+  "mark": "4e11b42f75d8",
+  "questions": [
+   "Quels bugs ont été corrigés lors de la revue du 25 décembre 2026 ?",
+   "Quelle vulnérabilité liée à Pillow reste non résolue ?",
+   "Quels points ont été renforcés après l’audit Cloudflare ?",
+   "Le serveur d’essai conservait-il encore des accès superflus ?",
+   "Une colonne de noms non reconnue pouvait-elle être partagée sans alerte ?"
+  ]
+ },
+ "02-TRD#9-sécurité~4": {
+  "mark": "0204af5ac81a",
+  "questions": [
+   "Sur quels domaines le cookie de session est-il stocké ?",
+   "Comment obtient-on le jeton pour transférer un fichier ?",
+   "Quelle est la durée de validité du jeton à usage unique ?",
+   "Combien d’analyses peut-on lancer par jour avec une clé ?",
+   "Quelle est la limite de requêtes par minute ?"
+  ]
+ },
+ "02-TRD#10-données-et-conservation": {
+  "mark": "acf5db1fd1de",
+  "questions": [
+   "Où sont stockés les fichiers que j’envoie ?",
+   "Combien de temps mes uploads restent-ils accessibles ?",
+   "Qui supprime les données expirées ?",
+   "Est-ce que le serveur garde une copie locale ?",
+   "Puis-je récupérer un fichier après la purge ?"
+  ]
+ },
+ "02-TRD#11-déploiement-et-exploitation": {
+  "mark": "1728764361fc",
+  "questions": [
+   "Le site fait-il des sauvegardes automatiques ?",
+   "Que se passe-t-il si une vérification échoue ?",
+   "Combien de temps les copies de la base sont conservées ?",
+   "Qui reçoit les notifications de panne ?",
+   "Comment réactiver les tâches planifiées après 60 jours ?"
+  ]
+ },
+ "02-TRD#11-déploiement-et-exploitation~2": {
+  "mark": "8b6048a75aab",
+  "questions": [
+   "Que vois-je quand il y a une erreur ?",
+   "Où puis-je trouver l’identifiant de la requête ?",
+   "Le service peut-il me facturer quelque chose ?",
+   "Y a-t-il des frais cachés chez Railway ?",
+   "Les journaux sont-ils lisibles par les utilisateurs ?"
+  ]
+ },
+ "04-UX-UI#1-direction": {
+  "mark": "b0151c44a1a6",
+  "questions": [
+   "Quelle image représente le produit ?",
+   "Pourquoi le logo montre-t-il des grains ?",
+   "Le style du site est-il plutôt sobre ou coloré ?",
+   "Comment décrirais-tu la personnalité du design ?",
+   "Le visuel doit-il toujours refléter des données réelles ?"
+  ]
+ },
+ "04-UX-UI#principes-dexpérience": {
+  "mark": "58119e1f49d4",
+  "questions": [
+   "Comment la sortie s'affiche-t-elle ?",
+   "Puis-je visualiser les informations préalablement et ensuite ?",
+   "Qu'arrive-t-il quand j'appuie sur une suggestion ?",
+   "Y a-t-il un bouton majeur sur chaque écran ?",
+   "Comment l'incertitude est-elle montrée visuellement ?"
+  ]
+ },
+ "04-UX-UI#2-logo": {
+  "mark": "d7185036bbc9",
+  "questions": [
+   "Quelle forme doit avoir l'icône ?",
+   "Combien de points doit-on afficher au minimum ?",
+   "Quelle marge doit entourer le logo ?",
+   "Peut-on modifier la nuance du centre ?",
+   "Doit-on ajouter un relief derrière le dessin ?"
+  ]
+ },
+ "04-UX-UI#3-couleurs": {
+  "mark": "f3830a2846c1",
+  "questions": [
+   "Comment le programme adapte-t-il les couleurs selon le réglage du téléphone ?",
+   "Quelle teinte est utilisée pour le fond principal en mode sombre ?",
+   "Quel code hexadécimal représente le texte secondaire en version claire ?",
+   "Quel contraste assure la lisibilité des séparateurs ?",
+   "Comment les éléments graphiques restent-ils distincts pour les personnes daltoniennes ?"
+  ]
+ },
+ "04-UX-UI#3-couleurs~2": {
+  "mark": "370203e921ea",
+  "questions": [
+   "Où placer la couleur qui indique le choix principal ?",
+   "Combien de fois peut-on utiliser cette teinte sur une même page ?",
+   "Quel contraste doit-on garder pour le texte sur fond clair ?",
+   "Est-ce que cette couleur sert à mettre en avant le bouton d’accueil ?",
+   "Quelle règle empêche d’utiliser cette nuance comme couleur de texte ?"
+  ]
+ },
+ "04-UX-UI#graphiques": {
+  "mark": "981613745750",
+  "questions": [
+   "Comment choisir les teintes pour les barres de données ?",
+   "Que faire si j’ai plus de cinq catégories à afficher ?",
+   "Quelle couleur s’applique quand il n’y a qu’une seule catégorie ?",
+   "Les contrastes respectent-ils les normes d’accessibilité ?",
+   "Les tests automatisés vérifient-ils la différenciation des teintes pour les déficients visuels ?"
+  ]
+ },
+ "04-UX-UI#4-typographie": {
+  "mark": "50d2b7c81b48",
+  "questions": [
+   "Quel font est utilisé pour l’interface ?",
+   "Comment s’appelle le font des en-têtes et grands nombres ?",
+   "Quelle épaisseur est prévue pour le contenu principal ?",
+   "Quel espacement de ligne on applique aux sous-en-têtes ?",
+   "Quels réglages de dimension pour les nombres importants ?"
+  ]
+ },
+ "04-UX-UI#4-typographie~2": {
+  "mark": "d423e498fac7",
+  "questions": [
+   "Quelle est la plus petite taille de police autorisée ?",
+   "Comment les nombres sont-ils affichés dans les tableaux ?",
+   "Quel style de date et de pourcentage doit-on respecter ?",
+   "Est-il permis d’écrire tout en capitales ?",
+   "Comment les mots clés sont-ils mis en évidence dans le texte ?"
+  ]
+ },
+ "04-UX-UI#7-graphiques": {
+  "mark": "6709b51c5e63",
+  "questions": [
+   "Which visual is recommended for showing evolution over time?",
+   "What diagram should I pick to compare several categories?",
+   "How to display the distribution of a single value?",
+   "Which chart can link three measurements together?",
+   "What visual helps locate errors inside a file?"
+  ]
+ },
+ "04-UX-UI#7-graphiques~2": {
+  "mark": "854187c11027",
+  "questions": [
+   "What should the heading display above a diagram?",
+   "Do the columns always begin at the baseline?",
+   "Are pie-type charts allowed in the interface?",
+   "How is precise data shown when I hover or use keys?",
+   "What pattern indicates an empty slot in a bar?"
+  ]
+ },
+ "04-UX-UI#interactions": {
+  "mark": "a45e521f59bf",
+  "questions": [
+   "What happens to other diagrams when I pick a point in one?",
+   "Can I still click on faded items after a selection?",
+   "How do I remove a filter without resetting everything?",
+   "Is there a shortcut to clear all selections at once?",
+   "How fast does the visual react to my action?"
+  ]
+ },
+ "04-UX-UI#9-mouvement": {
+  "mark": "77df755b7c63",
+  "questions": [
+   "Quel temps dure l'animation de départ des données ?",
+   "Combien de secondes la scène met-elle pour chaque étape après le lancement ?",
+   "C’est quoi le délai quand la carte de décision s'agrandit ?",
+   "Environ combien de millisecondes pour transformer le bouton en barre de progression ?",
+   "Quel intervalle de temps on observe quand les grains passent d’une forme à l’autre ?"
+  ]
+ },
+ "04-UX-UI#9-mouvement~2": {
+  "mark": "e2c77ab9eab7",
+  "questions": [
+   "Quel est le temps d’apparition d’un nouveau bloc quand on change de section ?",
+   "Combien de millisecondes pour que les barres des décisions apparaissent ?",
+   "Quel délai la courbe du tableau de bord met-elle à se réorganiser ?",
+   "C’est quoi la durée maximale pour le premier affichage d’un graphique ?",
+   "Après la connexion, combien de temps l’en-tête indigo s’étend ?"
+  ]
+ },
+ "04-UX-UI#9-mouvement~3": {
+  "mark": "461f78df157e",
+  "questions": [
+   "Combien de temps dure l'animation du bouton qui devient zone d'import ?",
+   "Est-ce que le fond change quand je survole un fichier ?",
+   "Comment le nom du fichier se déplace-t-il lors de l'ouverture d'une analyse ?",
+   "Quel effet visuel apparaît quand je copie du texte ?",
+   "Le cookie accepte-t-il la même animation que le refus ?"
+  ]
+ },
+ "04-UX-UI#9-mouvement~4": {
+  "mark": "9fcb9a6d85c0",
+  "questions": [
+   "Est-ce que cliquer pendant une animation l’interrompt ?",
+   "Les graphiques hors-écran se mettent-ils à jour sans effet visuel ?",
+   "Doit-on ajouter un délai pour simuler l’attente ?",
+   "Quel nombre d’images par seconde vise le projet sur un PC ?",
+   "Si le dispositif limite les animations, que se passe-t-il ?"
+  ]
+ },
+ "04-UX-UI#10-ton-des-textes": {
+  "mark": "c909112818f0",
+  "questions": [
+   "Comment doit-on s’adresser aux utilisateurs ?",
+   "Quel style de phrase faut-il éviter ?",
+   "Quel exemple montre une mauvaise formulation pour une erreur 413 ?",
+   "Comment reformuler le message d’erreur générique ?",
+   "Quelle tournure remplace « Imputation par la médiane » ?"
+  ]
+ },
+ "04-UX-UI#11-accessibilité": {
+  "mark": "8e33b9c3f2f8",
+  "questions": [
+   "Quel grade de conformité est visé ?",
+   "Est-ce que je peux naviguer avec les touches seulement ?",
+   "Comment le site indique-t-il les changements d’état aux aides auditives ?",
+   "Quel est le minimum de taille pour les zones interactives ?",
+   "Le texte reste-t-il lisible quand je le grossis à deux fois sa taille ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {
+  "mark": "21ec51247665",
+  "questions": [
+   "Où sont conservées les infos brutes ?",
+   "Combien de temps les documents restent-ils avant d’être supprimés ?",
+   "Quel type de détails ne doit pas être enregistré dans la base ?",
+   "Est-ce que les statistiques d’utilisation sont stockées dans la même zone que les documents ?",
+   "Comment l’outil empêche-t-elle l’ajout d’infos privées ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#2-vue-densemble": {
+  "mark": "2325ceb2fbbe",
+  "questions": [
+   "Est-ce que ces tables partagent des données entre elles ?",
+   "Peux-tu me dire si les enregistrements de chaque tableau sont liés ?",
+   "Quel est le lien entre les échecs de connexion et les visites quotidiennes ?",
+   "Doivent-elles être synchronisées pour le reporting ?",
+   "Y a-t-il une relation de dépendance entre les requêtes de clé et les usages IA ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#3-tables": {
+  "mark": "367945e7d32a",
+  "questions": [
+   "Combien de temps un jeton d’envoi reste-t-il actif ?",
+   "Que se passe-t-il quand une liaison dépasse 12 heures ?",
+   "Comment le système gère-t-il les tentatives d’accès infructueuses ?",
+   "Quel champ indique la date à laquelle un identifiant ne peut plus être utilisé ?",
+   "Est-ce que l’effacement d’une analyse libère du quota disponible ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#3-tables~2": {
+  "mark": "e0e62a8a8183",
+  "questions": [
+   "Comment le site identifie-t-il un visiteur sans stocker son adresse exacte ?",
+   "Quel total est enregistré chaque jour pour le suivi du trafic ?",
+   "Est-ce que deux comptes avec des clés différentes sont traités comme des entités distinctes ?",
+   "Quel type de donnée est conservé pour l’indicateur d’accueil ?",
+   "Comment le système empêche-t-il de voir les adresses réelles des visiteurs ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
+  "mark": "2f3c1b8dc480",
+  "questions": [
+   "Où sont placés les fichiers d’une tâche ?",
+   "Est-ce que le nom original du fichier est conservé ?",
+   "Quels formats sont produits pour l’export ?",
+   "Comment le CSV gère-t-il les formules ?",
+   "Quelle taille maximale a l’échantillon dans le résultat ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#5-vie-dune-tâche": {
+  "mark": "908470638e3c",
+  "questions": [
+   "Quels sont les états possibles d’une tâche ?",
+   "Que se passe-t-il quand le serveur redémarre ?",
+   "Combien de fois une même étape peut-elle être réessayée ?",
+   "Que renvoie l’API si aucun statut ne change ?",
+   "Pourquoi le répartiteur n’est-il pas interrogé en boucle ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#création-dans-une-seule-transaction": {
+  "mark": "d3ea455bf129",
+  "questions": [
+   "Que se passe-t-il si on renvoie la même clé d’idempotence ?",
+   "Que renvoie le serveur quand le quota quotidien est dépassé ?",
+   "Quelle est la première action avant de créer la tâche ?",
+   "Que devient le fichier reçu si une étape échoue ?",
+   "Comment le système gère-t-il les requêtes différentes mais similaires ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#propriétaire": {
+  "mark": "6df7cf2a2cfd",
+  "questions": [
+   "Comment le mot de passe est-il stocké ?",
+   "Que se passe-t-il après plusieurs tentatives ratées depuis la même IP ?",
+   "Pourquoi le message d’erreur est-il identique pour email inconnu ou mot de passe faux ?",
+   "Où est-ce que le token d’authentification est conservé côté serveur ?",
+   "Quel rôle joue le secret partagé dans la transmission de l’adresse du visiteur ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#clés-api": {
+  "mark": "6b78477a7610",
+  "questions": [
+   "À quoi ressemble le format d’une clé API ?",
+   "Que conserve la base pour reconnaître une clé ?",
+   "Que se passe-t-il lorsqu’une clé est révoquée ?",
+   "Pourquoi ne pas utiliser un hachage lent pour la clé ?",
+   "Combien de fois la clé est-elle affichée à l’utilisateur ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#trois-rôles-postgresql": {
+  "mark": "aa624d06522a",
+  "questions": [
+   "Quels droits a le rôle Migration ?",
+   "Est-ce que l’API doit indiquer le client au début d’une transaction ?",
+   "Que se passe-t-il si l’API oublie le set_config ?",
+   "Le rôle tamis_system peut-il modifier les clés ?",
+   "Qui peut lire les empreintes et mots de passe ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#qui-peut-faire-quoi": {
+  "mark": "22ab62f375fe",
+  "questions": [
+   "Qui peut voir ses propres analyses ?",
+   "Puis-je accéder aux analyses d’un autre utilisateur ?",
+   "Quelles actions sont autorisées sur les clés API ?",
+   "Un admin Neon peut-il voir toutes les données ?",
+   "La RLS empêche-t-elle un piratage complet du serveur ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#8-conservation": {
+  "mark": "1edca4556385",
+  "questions": [
+   "Combien de temps les fichiers restent-ils dans le bucket ?",
+   "Quand les réponses aux validations sont-elles supprimées ?",
+   "Quelle est la durée de conservation des fiches d’analyse ?",
+   "Les sessions expirées sont-elles gardées plus d’un jour ?",
+   "Les sauvegardes chiffrées sont-elles conservées combien de temps ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#8-conservation~2": {
+  "mark": "2e5adc62ffd0",
+  "questions": [
+   "Que fait la purge quotidienne ?",
+   "Que se passe-t-il si la suppression d’un fichier échoue ?",
+   "Comment sont gérés les dossiers orphelins ?",
+   "Que se passe-t-il lorsqu’une suppression est demandée ?",
+   "Pourquoi rien n’expire en local ?"
+  ]
+ }
+}

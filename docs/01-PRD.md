@@ -146,7 +146,9 @@ Si les données ne permettent pas de conclure, Tamis le dit au lieu de forcer un
 Ajouté le 25 décembre 2026, à la demande du propriétaire.
 
 - Un bouton « Une question ? » sur toutes les pages. Quatre questions fréquentes ont une réponse écrite d'avance, sans IA.
-- Une question libre reçoit une réponse rédigée par l'IA, à partir du seul texte de présentation de Tamis. Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur.
+- Une question libre lance une recherche dans la documentation du projet. L'IA rédige ensuite une réponse à partir des seuls passages trouvés. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche.
+- Chaque réponse montre ses sources : le passage exact et un lien vers le document. Une réponse sans source n'est pas affichée.
+- Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur. IA en panne : il montre les passages trouvés.
 - Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.
 
 ### F13. Suites d'un résultat

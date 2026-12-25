@@ -30,6 +30,7 @@ const forme = computed<Forme>(() => ({ tableau: 'barres', qualite: 'bouclier' } 
       <div class="rang"><button v-if="souci" class="btn principal" type="button" @click="ouvrir">Réessayer</button><NuxtLink class="btn" to="/demo">Voir la démo</NuxtLink></div>
     </div>
     <div v-else-if="!vue" class="panne" role="status">
+      <h1 class="cache">Résultat partagé</h1>
       <p>{{ dort ? 'Démarrage du serveur… Il s\'endort quand personne ne l\'utilise.' : 'Ouverture du résultat…' }}</p>
       <div class="squelette" style="height: 54px; width: min(560px, 90%)" /><div class="squelette" style="height: 320px; width: 100%" />
     </div>

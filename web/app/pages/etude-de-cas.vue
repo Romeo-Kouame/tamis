@@ -37,6 +37,7 @@ const barres = computed(() => [...par(mesures[vue.value])].flatMap(([i, g]) => i
 const basculer = (i: number) => garde.value = garde.value.includes(i) ? garde.value.filter(x => x !== i) : [...garde.value, i]
 const CHOIX = [
   ['Le code calcule, l\'IA explique', 'L\'IA ne reçoit ni ligne ni chiffre. Elle rédige avec des repères, que le code remplace par les valeurs calculées. Une phrase où elle écrirait un chiffre est rejetée.'],
+  ['Un assistant qui cite ses sources', 'La bulle « Une question ? » cherche d\'abord dans la documentation, par mots et par sens, puis une IA rédige à partir des passages trouvés. C\'est un RAG. Sur 32 questions jamais utilisées pour le régler, la bonne source est trouvée plus de 9 fois sur 10.'],
   ['Aucune conclusion sans test', `${resultatDemo.tests} comparaisons ont été testées ici. Plus on teste, plus le hasard trouve des coïncidences : le seuil est corrigé en conséquence.`],
   ['Chacun chez soi', 'La base de données elle-même refuse de montrer l\'analyse d\'un autre, même si le code se trompait.'],
   ['Un petit serveur suffit', '500 Mo de mémoire en tout. Chaque analyse tourne dans un processus séparé, avec sa limite de mémoire et de temps.'],
@@ -100,7 +101,7 @@ const CHOIX = [
 
       <section>
         <h2>Comment c'est construit</h2>
-        <p>Python, DuckDB et FastAPI pour l'analyse, PostgreSQL pour la base, Nuxt et Vue pour ce site. Cinq choix comptent plus que les outils :</p>
+        <p>Python, DuckDB et FastAPI pour l'analyse, PostgreSQL pour la base, Nuxt et Vue pour ce site. Six choix comptent plus que les outils :</p>
         <ListeTermes :lignes="CHOIX" />
         <div class="rang"><NuxtLink class="btn principal" to="/demo">Ouvrir la démo</NuxtLink><NuxtLink class="btn" to="/demander-une-cle">Demander une clé</NuxtLink><a class="btn" :href="CODE">Lire le code</a></div>
       </section>
