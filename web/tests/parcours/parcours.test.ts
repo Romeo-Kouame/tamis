@@ -204,9 +204,30 @@ test('coupure, double-clic et session expirée : une seule analyse, rien de perd
   await p.locator('.liste li').nth(1).waitFor({ state: 'detached' })
 })
 
+test('un fichier lâché sur la page ouvre le formulaire, déjà rempli', async () => {
+  await p.getByRole('link', { name: 'Analyses', exact: true }).first().click()
+  await p.getByRole('heading', { name: 'Vos analyses' }).waitFor()
+  await p.getByRole('link', { name: 'Nouvelle analyse' }).waitFor()
+  const lacher = (nom: string) => p.locator('.page').evaluate((page, nom) => {
+    const dataTransfer = new DataTransfer()
+    dataTransfer.items.add(new File(['a,b\n1,2\n'], nom))
+    page.dispatchEvent(new DragEvent('drop', { dataTransfer, bubbles: true, cancelable: true }))
+  }, nom)
+  await lacher('photo.png')
+  await lire('Format non accepté')
+  await lacher('lache.csv')
+  await p.waitForURL('**/analyses/nouvelle')
+  await lire('lache.csv')
+})
+
 test('la liste garde l\'analyse, puis la supprime', async () => {
   await p.getByRole('link', { name: 'Analyses', exact: true }).first().click()
   await lire('Terminée')
+  await lire('Un grain est une ligne de votre fichier')
+  const ville = p.getByRole('button', { name: 'Ville', exact: true })
+  await ville.click()
+  assert.equal(await ville.getAttribute('aria-pressed'), 'true')
+  await p.locator('.colonnes').getByText('Abidjan').first().waitFor({ state: 'attached' })
   await garder('liste')
   await p.getByRole('button', { name: /^Supprimer l'analyse/ }).first().click()
   await p.getByRole('button', { name: 'Supprimer', exact: true }).click()

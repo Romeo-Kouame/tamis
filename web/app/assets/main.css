@@ -132,6 +132,17 @@ main { overflow-x: clip; }
 @keyframes vient { from { opacity: 0; transform: translateY(10px); } }
 /* Un titre commun aux deux pages se déplace de l'une à l'autre. */
 ::view-transition-group(analyse) { animation-duration: .42s; animation-timing-function: var(--sortie); }
+/* Les grandes zones qui se transforment d'une page à l'autre. */
+::view-transition-group(scene) { animation-duration: .6s; animation-timing-function: var(--sortie); }
+::view-transition-group(depot) { animation-duration: .5s; animation-timing-function: var(--sortie); z-index: 1; }
+::view-transition-old(depot), ::view-transition-new(depot) { height: 100%; }
+::view-transition-old(scene), ::view-transition-new(scene) { height: 100%; object-fit: cover; object-position: 0 0; }
+::view-transition-old(scene) { animation: part .16s both; }
+::view-transition-new(scene) { animation: paraitre .3s .1s both; }
+@keyframes paraitre { from { opacity: 0; } }
+/* L'aplat reste plein pendant l'échange : seuls les textes changent. */
+::view-transition-image-pair(scene) { overflow: clip; }
+:root:has(.etoffe)::view-transition-image-pair(scene) { background: var(--indigo); }
 /* Changement de thème : le nouveau thème s'ouvre en cercle depuis le bouton. */
 .change-theme::view-transition-old(root) { animation: none; }
 .change-theme::view-transition-new(root) { animation: ouvre .5s var(--sortie) both; }

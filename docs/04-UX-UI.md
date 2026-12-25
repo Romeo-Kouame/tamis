@@ -148,6 +148,7 @@ Un état associe toujours couleur, signe et mot.
 | **Bouton destructeur** | Contour et texte rouges, plein seulement dans la confirmation. |
 | **Tous les boutons** | 44 px de haut minimum. Verbe précis : « Appliquer et analyser », jamais « OK ». Pendant l'action : désactivé, avec texte d'avancement. |
 | **Champ** | Étiquette toujours visible au-dessus. Erreur dessous, avec la solution. |
+| **Scène des lignes** | Un grain est une ligne, 1 400 au plus ; au-delà, un échantillon régulier et sa taille sont écrits. Le citron marque ce que vise la décision, blanc si sa confiance n'est pas élevée. Chaque colonne garde son nom et son nombre en texte. |
 | **Zone d'import** | Grande zone en pointillés, utilisable au clavier. Au survol d'un fichier : fond `brume`, bordure `action`. |
 | **Confiance** | Trois points, remplis selon le niveau, suivis du mot : élevée, moyenne, faible. |
 | **Correction** | Titre avec le nombre touché, raison, avant barré, après en gras, « Refuser » et « Accepter » de même poids visuel. |
@@ -198,7 +199,7 @@ Un état associe toujours couleur, signe et mot.
 | **Démo** | Le résultat lui-même | Bandeau « Données fictives » permanent |
 | **Documentation** | Exemple de code copiable | Sommaire à gauche, en haut sur mobile |
 | **Connexion** | Formulaire | Seul sur téléphone ; à côté du tamis sur ordinateur |
-| **Analyses** | Liste | État visible, objectif sous le nom du fichier |
+| **Analyses** | Les lignes de la dernière analyse, versées sur la maille puis rangées | Sa décision à gauche, sa liste dessous : état, étapes faites ou qualité avant et après. Sans analyse terminée, la scène montre la démo, annoncée comme exemple. Un fichier se lâche n'importe où sur la page |
 | **Nouvelle analyse** | Zone d'import | Options ensuite ; sur ordinateur, les étapes à venir selon le mode choisi |
 | **Vérification** | Tableau des données | Type modifiable dans l'en-tête de colonne |
 | **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant |
@@ -227,6 +228,11 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 | Changement de forme d'un graphique | Chaque case ou grain glisse de son ancienne place à la nouvelle | 620 à 760 ms |
 | Première apparition d'un graphique | La courbe se trace, les barres poussent, les grains se posent | 900 ms au plus, une fois |
 | Carte du nettoyage | La maille traverse les données et retire les problèmes | 1,9 s, ou au curseur |
+| Après la connexion | L'aplat indigo s'étend et devient le haut de la page des analyses | 600 ms |
+| Arrivée sur les analyses | Les lignes tombent, traversent la maille et se rangent ; celles que Tamis a retirées restent dessus | 2,6 s, une fois, sans rien bloquer |
+| Changement de rangement | Chaque ligne quitte sa colonne et rejoint la nouvelle | 1,2 s |
+| Nouvelle analyse | Le bouton s'agrandit et devient la zone d'import | 500 ms |
+| Toile de fond des analyses | Elle se creuse sous le pointeur ou sous un fichier, puis revient au repos | Le temps du geste |
 | Ouverture d'une analyse de la liste | Le nom du fichier se déplace jusqu'au titre de la page | 420 ms |
 | Correction acceptée ou refusée | La valeur retenue avance ou s'efface, la progression s'allonge | 300 ms |
 | Attente | Le tamis en réduction, avec le nom réel de l'étape en cours | Durée du traitement |

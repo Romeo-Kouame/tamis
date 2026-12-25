@@ -41,7 +41,7 @@ const courbe = (() => {
 
 const legende = paire
   ? 'Un point par ligne'
-  : barres.length ? `Par ${dimension!.label.toLowerCase()}${barres.some(b => b.vise) ? `, ${decision.filter.value} en foncé` : ''}` : courbe ? `De ${periode(cube.periods[0]!, cube.period)} à ${periode(cube.periods.at(-1)!, cube.period)}` : ''
+  : barres.length ? `Par ${dimension!.label.toLowerCase()}${barres.some(b => b.vise) ? `, ${decision.filter.value} en évidence` : ''}` : courbe ? `De ${periode(cube.periods[0]!, cube.period)} à ${periode(cube.periods.at(-1)!, cube.period)}` : ''
 </script>
 
 <template>

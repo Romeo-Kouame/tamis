@@ -9,3 +9,6 @@ export function refusFichier(f: { name: string, size: number }): string {
   if (f.size > MAX_OCTETS) return 'Fichier trop lourd : 10 Mo au maximum.'
   return ''
 }
+
+/** Un fichier lâché sur la page des analyses attend ici l'ouverture du formulaire. Navigateur seulement. */
+export const depose: { fichier?: File } = {}
