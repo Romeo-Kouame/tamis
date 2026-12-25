@@ -1,4 +1,4 @@
-"""Décisions (F7) : textes standards, sans IA, et niveau de confiance calculé.
+"""Décisions (F7) : textes standards et niveau de confiance calculé.
 
 Aucun nombre n'est écrit en dur : chacun vient d'une Figure du constat.
 """
@@ -54,12 +54,18 @@ class Decision:
     confidence: Confidence
     reasons: tuple[str, ...]  # ce qui fixe le niveau de confiance
     filter: Filter
+    explanation: str | None = None  # ajoutée après coup, jamais par le moteur
 
 
 @dataclass(frozen=True)
 class Conclusion:
     decisions: tuple[Decision, ...]
     message: str | None  # rempli si les données ne permettent pas de conclure
+    answer: str | None = None  # réponse à l'objectif, ajoutée après coup
+
+    @property
+    def explained(self) -> bool:
+        return bool(self.answer) or any(d.explanation for d in self.decisions)
 
 
 def decide(analysis: Analysis, quality: int, objective: str = "") -> Conclusion:
@@ -160,6 +166,17 @@ def _tone(measure: Measure) -> int:
     return -1 if BAD.search(name) else 1 if GOOD.search(name) else 0
 
 
+def favorable(finding: Finding) -> bool | None:
+    """Vrai ou faux si le nom de la mesure le dit ; None si on ne sait pas."""
+    if finding.kind is FindingKind.CORRELATION:
+        return None
+    up = finding.effect > 0
+    if finding.kind is FindingKind.COMPARISON:
+        up = finding["gap"].value > 0
+    tone = _tone(finding.measure) * (1 if up else -1)
+    return None if tone == 0 else tone > 0
+
+
 def _subject(measure: Measure) -> str:
     if measure.role is not Role.RATE:
         return f"« {measure.label} »"
@@ -184,10 +201,10 @@ def _comparison(f: Finding) -> tuple[str, str, str]:
         f" {f['rest_rows'].text} autres lignes. L'écart réel se situe très probablement entre"
         f" {f['low'].text} et {f['high'].text}."
     )
-    good = _tone(f.measure) * (1 if above else -1)
-    if good > 0:
+    good = favorable(f)
+    if good:
         action = f"Cherchez ce qui réussit pour « {f.segment} », puis testez-le ailleurs."
-    elif good < 0:
+    elif good is False:
         action = f"Examinez « {f.segment} » en priorité : c'est là que l'écart est défavorable."
     else:
         action = f"Vérifiez ce qui distingue « {f.segment} » avant de décider."
@@ -230,10 +247,10 @@ def _trend(f: Finding, time: Time | None) -> tuple[str, str, str]:
         f"Par {names[time.unit]} ({how}), la tendance passe de {f['start'].text} ({start}) à"
         f" {f['end'].text} ({end}), sur {f['periods'].text} périodes."
     )
-    good = _tone(f.measure) * (1 if up else -1)
-    if good < 0:
+    good = favorable(f)
+    if good is False:
         action = "Cherchez ce qui a changé sur cette période et corrigez-le en premier."
-    elif good > 0:
+    elif good:
         action = "Identifiez ce qui porte cette évolution pour la prolonger."
     else:
         action = "Tenez compte de cette évolution dans vos prévisions."

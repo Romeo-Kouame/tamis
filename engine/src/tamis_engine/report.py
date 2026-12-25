@@ -93,6 +93,9 @@ def write_report(path: Path, result: dict[str, Any], cube: dict[str, Any]) -> No
     if result["message"]:
         pdf.write_text(result["message"], 11)
         pdf.ln(3)
+    if result["answer"]:
+        pdf.write_text(result["answer"], 11)
+        pdf.ln(3)
     for place, decision in enumerate(result["decisions"]):
         pdf.room(38)
         top, page = pdf.get_y(), pdf.page
@@ -100,6 +103,8 @@ def write_report(path: Path, result: dict[str, Any], cube: dict[str, Any]) -> No
         pdf.write_text(decision.title, 12, bold=True, indent=5)
         pdf.ln(1)
         pdf.write_text(decision.evidence, 10, indent=5)
+        if decision.explanation:
+            pdf.write_text(decision.explanation, 10, indent=5)
         pdf.write_text(decision.action, 10, indent=5, bold=True)
         level = CONFIDENCE_NAMES[decision.confidence]
         reasons = " ".join(decision.reasons)

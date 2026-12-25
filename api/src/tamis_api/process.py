@@ -2,6 +2,7 @@
 
 Il ne reçoit aucun secret et ne connaît ni la base ni le bucket : un fichier piégé n'y trouverait
 rien. Il lit task.json et source, écrit ses résultats dans le dossier, puis outcome.json.
+Pour l'IA, il écrit question.json et attend que le serveur, qui a la clé, ait posé la question.
 """
 
 import json
@@ -10,12 +11,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from tamis_engine.analysis import Analysis
 from tamis_engine.cleaning import Decision, InvalidDecisions, Method
 from tamis_engine.columns import ColumnType, TypeChoice
+from tamis_engine.decisions import Conclusion
 from tamis_engine.errors import FileRejected, SheetRequired
 from tamis_engine.export import ENGINE_VERSION, write_json
 from tamis_engine.pipeline import Prepared, complete, prepare
 
+from tamis_api.explain import Explanation, visible_columns
 from tamis_api.logs import log_failure, setup
 
 
@@ -43,6 +47,9 @@ def run(folder: Path) -> dict[str, Any]:
             name=task["name"],
             objective=task["objective"],
             progress=progress,
+            explain=lambda analysis, conclusion: _explain(
+                folder, task, prepared, analysis, conclusion
+            ),
         )
     except SheetRequired as question:
         write_json(folder / "preview.json", {"version": 1, "sheets": question.sheets})
@@ -74,6 +81,31 @@ def _prepare(folder: Path, task: dict[str, Any]) -> Prepared:
     marked = task["types"].get("sensitive")
     sensitive = None if marked is None else {places[name] for name in marked}
     return prepare(source, folder, sheet, choices, sensitive=sensitive, progress=progress)
+
+
+def _explain(
+    folder: Path,
+    task: dict[str, Any],
+    prepared: Prepared,
+    analysis: Analysis,
+    conclusion: Conclusion,
+) -> Conclusion:
+    """Fait expliquer les décisions. Au moindre problème, les textes standards restent."""
+    if not task["ai"]:
+        return conclusion
+    try:
+        columns = visible_columns(prepared.diagnosis.columns)
+        explanation = Explanation(analysis, conclusion, task["objective"], columns)
+        if not explanation.useful:
+            return conclusion
+        write_json(folder / "question.json", explanation.question())
+        print("ask", flush=True)
+        if sys.stdin.readline().strip() != "answered":
+            return conclusion
+        return explanation.apply(json.loads((folder / "answer.json").read_text(encoding="utf-8")))
+    except Exception as error:
+        log_failure(logging.getLogger("tamis"), error, job_id=folder.name, during="ia")
+        return conclusion
 
 
 def _facts(prepared: Prepared) -> dict[str, Any]:

@@ -16,6 +16,7 @@ from tamis_engine.readers import Limits
 
 from tamis_api import accounts, jobs
 from tamis_api.access import Services, check_address
+from tamis_api.assistant import open_assistant
 from tamis_api.config import Settings
 from tamis_api.database import Database
 from tamis_api.dispatcher import Dispatcher
@@ -122,7 +123,7 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     setup()
     settings = settings or Settings.from_env()
     database, storage = Database(settings), open_storage(settings)
-    dispatcher = Dispatcher(settings, database, storage)
+    dispatcher = Dispatcher(settings, database, storage, open_assistant(settings, database))
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:

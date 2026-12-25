@@ -36,7 +36,7 @@ curl https://tamis-api-production.up.railway.app/v1/jobs \
 | `objective` | Ce que vous cherchez à savoir, 500 caractères au maximum |
 | `mode` | `review` (par défaut) : vous validez les corrections. `auto` : seules les corrections sans risque sont appliquées. |
 | `sheet` | Feuille Excel à lire. Sans elle, `auto` prend la première feuille remplie et `review` vous demande. |
-| `ai` | `true` (par défaut) ou `false`. Prévu pour les explications rédigées par une IA, pas encore actives. |
+| `ai` | `true` (par défaut) : une IA peut rédiger les explications. `false` : textes standards. Voir « Ce que l'IA reçoit ». |
 
 La réponse contient un `id`.
 
@@ -70,11 +70,20 @@ Dans `result`, chaque élément de `decisions` contient :
 |---|---|
 | `title` | Le constat |
 | `evidence` | Les chiffres qui le prouvent |
+| `explanation` | Ce que le constat veut dire, rédigé par l'IA. `null` sans IA. |
 | `action` | Ce que vous pouvez faire |
 | `confidence` | `high`, `medium` ou `low` (une piste, pas une décision) |
 | `reasons` | Pourquoi ce niveau |
 
-Si aucune conclusion n'est fiable, `decisions` est vide et `message` l'explique.
+Si aucune conclusion n'est fiable, `message` l'explique et `decisions` est vide ou ne contient que des pistes.
+
+`answer` répond à votre objectif en deux ou trois phrases, si l'IA a pu le faire. `texts` vaut `ai` ou `standard`.
+
+### Ce que l'IA reçoit
+
+Votre objectif, le nom des colonnes non sensibles et les constats, sans aucun chiffre ni nom de catégorie. Vos lignes de données ne partent jamais. En ligne, le service prévu est Groq ; tant qu'il n'est pas activé, tous les textes sont standards. Les chiffres sont les mêmes avec ou sans IA.
+
+N'écrivez pas de donnée personnelle dans `objective`. Pour ne rien envoyer du tout, utilisez `ai=false`.
 
 ## Valider les corrections
 

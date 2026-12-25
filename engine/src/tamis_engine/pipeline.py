@@ -7,12 +7,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from tamis_engine.analysis import analyze
+from tamis_engine.analysis import Analysis, analyze
 from tamis_engine.cleaning import Correction, Decision, clean, propose
 from tamis_engine.columns import TypeChoice
 from tamis_engine.cube import build_cube, dashboard
 from tamis_engine.database import connect
-from tamis_engine.decisions import decide
+from tamis_engine.decisions import Conclusion, decide
 from tamis_engine.diagnosis import Diagnosis, diagnose, load_tidy
 from tamis_engine.export import export_data, result_document, write_json
 from tamis_engine.importer import Imported, OverflowRow, import_file
@@ -118,8 +118,13 @@ def complete(
     name: str,
     objective: str = "",
     progress: Callable[[str], None] = silent,
+    explain: Callable[[Analysis, Conclusion], Conclusion] | None = None,
 ) -> dict[str, Any]:
-    """Nettoyage, analyse, décisions et exports. answers=None : mode automatique."""
+    """Nettoyage, analyse, décisions et exports. answers=None : mode automatique.
+
+    explain peut réécrire les textes des décisions. Il passe en dernier : les chiffres et le
+    tableau de bord sont déjà calculés.
+    """
     progress("clean")
     cleaned = clean(folder, prepared.diagnosis, prepared.corrections, answers)
     with connect(folder / "tmp") as db:
@@ -129,6 +134,8 @@ def complete(
         conclusion = decide(analysis, cleaned.quality_after.score, objective)
         cube = build_cube(db, analysis, conclusion)
         charts = dashboard(db, analysis, cube)
+        if explain:
+            conclusion = explain(analysis, conclusion)
         progress("export")
         export_data(db, folder, cleaned)
     result = result_document(
