@@ -1,8 +1,17 @@
 @import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 @import "@fontsource-variable/atkinson-hyperlegible-mono/wght.css";
 
+/* Mona Sans réduite au français par scripts/police_titres.py ; licence OFL à côté du fichier. */
+@font-face {
+  font-family: "Tamis Titres";
+  src: url("~/assets/fonts/tamis-titres.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
+  --titres: "Tamis Titres", "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
   --fond: light-dark(#ffffff, #0e1024);
   --surface: light-dark(#ffffff, #171a33);
   --brume: light-dark(#f1f2fb, #1f2342);
