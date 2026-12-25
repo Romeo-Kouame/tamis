@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* Le fichier couché, une bande par colonne. La maille passe dessus : à sa gauche, le fichier propre ; à sa droite, le fichier reçu. */
 import { RotateCcw } from '@lucide/vue'
-import type { Forme } from '~/utils/toile'
+import type { Trace } from '~/utils/toile'
 
 const { impact, colonnes } = defineProps<{ impact: Impact, colonnes: { id: string, name: string }[] }>()
 const MAX = 12, RANG = 30, BANDE = 14
@@ -24,7 +24,7 @@ const zone = useTemplateRef('zone')
 const taille = useTaille(() => zone.value)
 const curseur = ref(B)
 const formes = computed(() => {
-  const pas = taille.value.l / B, sortie: Forme[] = []
+  const pas = taille.value.l / B, sortie: Trace[] = []
   const grain = (cle: string, r: number, b: number, n: number, teinte: 'fond' | 's2', reste: boolean) => {
     const d = Math.min(BANDE - 2, pas * 0.86, 5 + 2 * Math.sqrt(n))
     // Un problème réglé traverse la maille ; un problème laissé reste à sa place.

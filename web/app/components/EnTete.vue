@@ -4,7 +4,16 @@ import { Menu, X } from '@lucide/vue'
 
 const compte = useCompte(), route = useRoute(), { appeler } = useApi()
 const ouvert = ref(false), sortie = ref(false), souci = ref('')
-const bouton = useTemplateRef('bouton')
+const bouton = useTemplateRef('bouton'), menu = useTemplateRef('menu')
+/* La pastille glisse d'un onglet à l'autre. */
+const pastille = usePastille(menu, '.ici, .router-link-exact-active', () => [route.path, compte.value])
+const defile = ref(false)
+const suivre = () => defile.value = scrollY > 12
+onMounted(() => {
+  addEventListener('scroll', suivre, { passive: true })
+  suivre()
+})
+onBeforeUnmount(() => removeEventListener('scroll', suivre))
 watch(() => route.fullPath, () => {
   ouvert.value = false
   souci.value = ''
@@ -33,10 +42,11 @@ async function quitter() {
 </script>
 
 <template>
-  <header :class="{ indigo: route.path === '/' }" @keydown.esc="fermer">
+  <header :class="{ accueil: route.path === '/', defile, ouvert }" @keydown.esc="fermer">
     <div class="w">
-      <NuxtLink class="accueil" to="/" aria-label="Tamis, accueil"><LogoTamis /></NuxtLink>
-      <nav id="menu" :class="{ ouvert }" aria-label="Menu principal">
+      <NuxtLink class="logo" to="/" aria-label="Tamis, accueil"><LogoTamis /></NuxtLink>
+      <nav id="menu" ref="menu" :class="{ ouvert }" aria-label="Menu principal">
+        <i class="pastille" :class="{ vue: pastille }" :style="pastille" aria-hidden="true" />
         <template v-if="compte">
           <NuxtLink to="/analyses" :class="{ ici: route.path.startsWith('/analyses') }">Analyses</NuxtLink>
           <NuxtLink to="/cles">Clés API</NuxtLink>
@@ -46,7 +56,7 @@ async function quitter() {
         <template v-else>
           <NuxtLink to="/demo">Démo</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
-          <NuxtLink to="/connexion">Connexion</NuxtLink>
+          <NuxtLink class="entrer" to="/connexion">Connexion</NuxtLink>
         </template>
       </nav>
       <BoutonTheme />
@@ -59,32 +69,37 @@ async function quitter() {
 </template>
 
 <style scoped>
-header { position: relative; z-index: 10; border-bottom: 1px solid var(--trait); background: var(--surface); color: var(--encre); }
-/* L'en-tête se fond dans l'aplat indigo qui le suit. */
-.indigo { --encre: #fff; --surface: var(--indigo); --action: #aab1ff; --brume: #ffffff1f; --trait: transparent; }
-.w { display: flex; align-items: center; gap: 4px 20px; min-height: 64px; }
-.accueil { display: flex; align-items: center; min-height: 44px; text-decoration: none; border-radius: 6px; }
-nav { display: flex; gap: 4px; margin-left: auto; }
-nav > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: var(--encre); text-decoration: none; cursor: pointer; transition: background .15s; }
-nav > :hover { background: var(--brume); }
-nav > .router-link-exact-active, nav > .ici { font-weight: 600; box-shadow: inset 0 -3px 0 var(--action); border-radius: 0; }
+header { --encre: #fff; --action: #d3d8ff; --brume: #ffffff1f; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid transparent; background: var(--indigo); color: #fff; transition: background .3s, border-color .3s; }
+:root:not(.change-theme) header { view-transition-name: entete; }
+.defile { border-color: #ffffff2e; }
+.w { display: flex; align-items: center; gap: 4px 20px; min-height: calc(var(--nav) - 1px); }
+.logo { display: flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; border-radius: 6px; }
+nav { position: relative; display: flex; gap: 6px; margin-left: auto; }
+nav > :not(.pastille) { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: #fff; font-weight: 500; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+nav > :not(.pastille, .entrer):hover { background: #ffffff17; }
+nav > .router-link-exact-active, nav > .ici { font-weight: 650; }
+.pastille { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: #ffffff2b; opacity: 0; transition: transform .5s var(--sortie), width .5s var(--sortie), opacity .2s; }
+.pastille.vue { opacity: 1; }
+/* La connexion est une action : elle a l'allure d'un bouton. */
+nav > .entrer { margin-left: 8px; background: #fff; color: #1d2580; font-weight: 650; }
+nav > .entrer:hover { background: #dfe3ff; }
 .menu { display: none; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
-@media (min-width: 1000px) {
-  header { --encre: #fff; --surface: var(--indigo); --action: #aab1ff; --brume: #ffffff1f; --trait: transparent; }
-  .w { min-height: 80px; }
-  /* L'accueil commence sous l'en-tête : la scène occupe tout l'écran. */
-  .indigo { margin-bottom: -81px; background: none; }
-  nav > * { padding-inline: 16px; }
-  nav > .router-link-exact-active, nav > .ici { box-shadow: inset 0 -3px 0 #fff; }
-}
+.erreur { color: #ffc9c9; }
+header :focus-visible { outline-color: #fff; }
+/* L'accueil commence sous l'en-tête : la scène occupe tout l'écran. */
+.accueil { margin-bottom: calc(var(--nav) * -1); }
+.accueil:not(.defile, .ouvert) { background: transparent; }
+@media (max-height: 430px) { header { position: relative; } .w { min-height: 64px; } .accueil { margin-bottom: -65px; } }
 @media (max-width: 720px) {
-  .accueil { margin-right: auto; }
+  .logo { margin-right: auto; }
   .w { gap: 4px; }
   .menu { display: grid; }
-  nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: 8px max(16px, 3vw) 16px; border-block: 1px solid var(--trait); background: var(--surface); }
+  .pastille { display: none; }
+  nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 4px; padding: 8px max(16px, 3vw) 20px; border-bottom: 1px solid #ffffff2e; background: var(--indigo); }
   nav.ouvert { display: flex; animation: descend .22s var(--sortie); }
-  nav > * { min-height: 52px; padding: 0; font-size: 18px; border-radius: 0; }
-  nav > .router-link-exact-active, nav > .ici { box-shadow: inset 3px 0 0 var(--action); padding-left: 14px; }
+  nav > :not(.pastille) { min-height: 52px; font-size: 18px; }
+  nav > .router-link-exact-active:not(.entrer), nav > .ici { background: #ffffff2b; }
+  nav > .entrer { margin: 8px 0 0; justify-content: center; }
 }
 @keyframes descend { from { opacity: 0; transform: translateY(-8px); } }
 </style>

@@ -13,6 +13,8 @@ const erreurs: string[] = []
 before(async () => {
   navigateur = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
   contexte = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: 'light', reducedMotion: 'reduce', acceptDownloads: true })
+  // La question sur les cookies a son propre test, dans un contexte neuf.
+  await contexte.addInitScript(() => localStorage.setItem('tamis-cookies', JSON.stringify({ choix: 'non', le: Date.now() })))
   p = await contexte.newPage()
   p.on('pageerror', e => erreurs.push(e.message))
 })
@@ -237,6 +239,43 @@ test('la liste garde l\'analyse, puis la supprime', async () => {
   await p.goto(`${SITE}/analyses`)
   await p.waitForURL('**/connexion?suite=/analyses')
   assert.deepEqual(erreurs, [])
+})
+
+test('le choix des cookies est demandé une fois, respecté, et peut changer', async () => {
+  const neuf = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' }), page = await neuf.newPage()
+  await page.goto(`${SITE}/mentions-legales`)
+  const question = page.getByRole('region', { name: 'Acceptez-vous les cookies ?' })
+  await question.waitFor()
+  assert.equal(await page.evaluate(() => localStorage.getItem('tamis-cookies')), null)
+  // Les deux réponses ont la même taille.
+  const [non, oui] = await Promise.all(['Refuser', 'Accepter'].map(name => question.getByRole('button', { name }).boundingBox()))
+  assert.ok(Math.abs(non!.width - oui!.width) < 2 && non!.height === oui!.height)
+  await question.getByRole('button', { name: 'Refuser' }).click()
+  await question.waitFor({ state: 'detached' })
+  await page.reload()
+  await page.waitForTimeout(500)
+  assert.equal(await question.count(), 0)
+  assert.equal(await page.locator('script[src*="insights"]').count(), 0)
+  await page.getByRole('button', { name: 'Cookies' }).click()
+  await question.getByText('Votre choix actuel : refusé.').waitFor()
+  await question.getByRole('button', { name: 'Accepter' }).click()
+  assert.match((await page.evaluate(() => localStorage.getItem('tamis-cookies')))!, /"oui"/)
+  await neuf.close()
+})
+
+test('l\'en-tête reste visible, et un bouton ramène en haut', async () => {
+  const page = await contexte.newPage()
+  await page.goto(`${SITE}/documentation`)
+  const remonter = page.getByRole('button', { name: 'Revenir en haut' })
+  assert.equal(await remonter.count(), 0)
+  await page.mouse.move(600, 400)
+  await page.mouse.wheel(0, 3000)
+  await remonter.waitFor()
+  assert.equal((await page.getByRole('banner').first().boundingBox())!.y, 0)
+  await remonter.click()
+  await page.waitForFunction(() => scrollY === 0)
+  await remonter.waitFor({ state: 'detached' })
+  await page.close()
 })
 
 test('l\'assistant répond aux questions fréquentes, et reste utile sans IA', async () => {

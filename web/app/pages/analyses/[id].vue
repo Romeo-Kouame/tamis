@@ -3,7 +3,7 @@
 definePageMeta({ layout: 'prive', validate: r => /^[0-9a-f-]{36}$/.test(String(r.params.id)) })
 const { appeler, patienter } = useApi()
 const { public: { analyseUrl } } = useRuntimeConfig()
-const id = String(useRoute().params.id)
+const route = useRoute(), id = String(route.params.id)
 
 /* Venue de la liste, la page connaît déjà son titre : il se déplace au lieu de disparaître. */
 const ouverte = useState<{ id: string, titre: string } | null>('analyse-ouverte', () => null)
@@ -139,6 +139,14 @@ async function supprimer() {
   tache.value = { ...tache.value!, status: 'expired', waiting_for: null }
   await navigateTo('/analyses')
 }
+const forme = computed<Forme>(() => {
+  const t = tache.value
+  if (avance.value) return 'chrono'
+  if (t?.waiting_for === 'corrections') return 'entonnoir'
+  if (t?.status === 'failed' || t?.status === 'expired') return 'question'
+  if (t?.status !== 'completed') return 'fichier'
+  return ({ tableau: 'barres', qualite: 'bouclier', exports: 'depot' } as Record<string, Forme>)[String(route.query.vue)] ?? 'coche'
+})
 const titre = computed(() => {
   const t = tache.value
   if (!t) return ''
@@ -169,7 +177,7 @@ const titre = computed(() => {
       <nav aria-label="Fil d'Ariane"><NuxtLink to="/analyses">Analyses</NuxtLink><span aria-hidden="true">/</span><span class="muet">{{ tache.file.name }}</span></nav>
       <div ref="haut" class="haut" tabindex="-1">
         <TitreLie :texte="titre" :style="{ viewTransitionName: relie ? 'analyse' : undefined }" />
-        <FaitsPage v-if="resultat && tache.status === 'completed'" :faits="faitsDe(resultat)" />
+        <div class="cote"><div class="dessin"><SculptureGrains :forme="forme" /></div><FaitsPage v-if="resultat && tache.status === 'completed'" :faits="faitsDe(resultat)" /></div>
         <p class="muet">
           {{ tache.objective && tache.status !== 'completed' && titre !== tache.objective ? `${lier(`« ${tache.objective} »`)} ` : '' }}{{ poids(tache.file.bytes) }}{{ resultat ? `, ${nombre(resultat.rows)} lignes après nettoyage` : tache.rows ? `, ${nombre(tache.rows)} lignes` : '' }}.
           <template v-if="tache.expires_at && tache.status !== 'expired'">Résultats accessibles jusqu'au {{ dateLongue(tache.expires_at) }}.</template>
@@ -242,11 +250,12 @@ fieldset label { display: flex; align-items: center; gap: 14px; min-height: 60px
 fieldset input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
 @media (min-width: 1000px) {
   .page { padding-top: 0; }
-  .une { padding-block: 12px clamp(48px, 5vw, 88px); }
-  .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: end; padding-top: clamp(16px, 2.4vw, 40px); }
-  .haut .faits { grid-area: 1 / 2 / span 2; }
+  .une { padding-block: 12px 48px; }
+  .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: center; align-content: center; }
+  .cote { grid-area: 1 / 2 / span 2; display: grid; justify-items: center; gap: 12px; }
+  .cote .dessin { width: min(38vw, 520px); height: clamp(230px, 19vw, 300px); }
   .haut h1 { max-width: 16ch; }
 }
 .pied { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--trait); }
-.pied .lien { margin: 0 -8px; color: var(--gris); }
+.pied .lien { color: var(--gris); }
 </style>

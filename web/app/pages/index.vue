@@ -51,19 +51,19 @@ const APPEL = `curl ${API}/v1/jobs \\
       </div>
     </SceneTamis>
 
-    <section class="bloc w">
+    <section class="bloc w s-monte">
       <div class="intro">
         <h2>La décision contient sa preuve</h2>
-        <p>Ouvrez la carte : ses douze barres rejoignent celles des autres produits.</p>
+        <p>Ouvrez la carte : <mark>ses douze barres</mark> rejoignent celles des autres produits.</p>
       </div>
       <PreuveVivante :cube="cubeDemo" :decision="decision" :preuve="preuve" explorer="Explorer dans la démo" @prouver="prouver" />
     </section>
 
-    <section class="principe">
+    <section class="principe s-ouvre">
       <div class="w">
         <div class="texte">
           <h2>Le code calcule, l'IA explique</h2>
-          <p>Une IA peut se tromper en recopiant un chiffre. Dans Tamis, elle n'en écrit aucun : elle place des repères, et le code y met les valeurs qu'il a calculées.</p>
+          <p>Une IA peut se tromper en recopiant un chiffre. Dans Tamis, <mark>elle n'en écrit aucun</mark> : elle place des repères, et le code y met les valeurs qu'il a calculées.</p>
           <button class="btn" type="button" :aria-pressed="valeurs" @click="valeurs = !valeurs">
             {{ valeurs ? 'Revoir le texte de l\'IA' : 'Insérer les valeurs calculées' }}
           </button>
@@ -85,19 +85,19 @@ const APPEL = `curl ${API}/v1/jobs \\
       </div>
     </section>
 
-    <section class="bloc w api">
+    <section class="bloc w api s-monte">
       <div class="intro">
         <h2>Le même tamis dans vos programmes</h2>
-        <p>Une requête envoie le fichier, une autre lit les décisions. L'accès se fait avec une clé personnelle, donnée par l'auteur.</p>
+        <p><mark>Une requête</mark> envoie le fichier, une autre lit les décisions. L'accès se fait avec une <mark>clé personnelle</mark>, donnée par l'auteur.</p>
         <NuxtLink class="btn" to="/documentation">Lire la documentation</NuxtLink>
       </div>
       <BlocCode titre="Envoyer un fichier" :code="APPEL" />
     </section>
 
-    <section class="appel">
+    <section class="appel s-ouvre">
       <div class="w">
         <h2>À vous de tamiser</h2>
-        <p>La démo parcourt une analyse complète : {{ nombre(resultatDemo.rows + doublons) }} ventes fictives, des corrections à valider, puis des décisions que vous pouvez vérifier.</p>
+        <p>La démo parcourt une analyse complète : {{ nombre(resultatDemo.rows + doublons) }} ventes fictives, des corrections à valider, puis <mark>des décisions que vous pouvez vérifier</mark>.</p>
         <NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink>
         <FaitsPage :faits="faitsDe(resultatDemo)" />
       </div>
@@ -124,6 +124,7 @@ const APPEL = `curl ${API}/v1/jobs \\
   .scene p, .scene .note { max-width: 40%; margin-top: 12px; font-size: 16px; }
   .scene .rang { margin-top: 16px; }
 }
+.scene { --marque: #ffffff2b; --bouton: #ffffff24; --sur-bouton: #fff; }
 .scene :focus-visible, .appel :focus-visible { outline-color: #fff; }
 .bloc { display: grid; gap: 32px; padding-block: clamp(64px, 9vw, 120px); }
 .intro { display: grid; gap: 16px; align-content: center; justify-items: start; }
@@ -148,7 +149,7 @@ dt { color: var(--gris); }
 dd { font-weight: 600; }
 code { font-family: var(--mono); color: var(--action); margin-right: 8px; }
 
-.appel { background: var(--indigo); color: #fff; }
+.appel { --marque: #ffffff2b; background: radial-gradient(56% 66% at 78% 50%, var(--lueur), transparent 76%), var(--indigo); color: #fff; }
 .appel .w { display: grid; justify-items: start; gap: 20px; padding-block: clamp(64px, 9vw, 120px); }
 .appel h2 { font-size: clamp(36px, 6vw, 80px); }
 .appel p { max-width: 52ch; font-size: 18px; color: #dfe2ff; }

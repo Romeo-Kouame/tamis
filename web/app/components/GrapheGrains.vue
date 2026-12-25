@@ -2,7 +2,7 @@
 /* Un grain est une vraie ligne du fichier. Il garde sa place dans l'échantillon et change seulement de rangement. */
 import { AlignEndHorizontal, Box, ChartScatter, Shapes } from '@lucide/vue'
 import type { Point } from '~/scene/nuage3d'
-import type { Forme } from '~/utils/toile'
+import type { Trace } from '~/utils/toile'
 
 const { cube, echantillon: e, matrice = null, mesure, selection } = defineProps<{
   cube: Cube, echantillon: Echantillon, matrice?: Matrice | null, mesure: string, selection: Choix
@@ -104,7 +104,7 @@ const formes = computed(() => {
   const places = vue.value === 'tranches' ? empilerGrains(vy, ey.value, l, h, r)
     : vue.value === 'groupes' ? essaimer(vy, groupes.value, ordre.value, ey.value, l, h, r)
       : vy.map((v, i) => v === null || vx[i] == null ? null : { x: part(vx[i]!, ex.value) * l, y: part(v, ey.value) * h })
-  return places.map((p, i): Forme => ({
+  return places.map((p, i): Trace => ({
     cle: `${i}`, x: (p?.x ?? l / 2) - r / 2, y: h - (p?.y ?? 0) - r / 2, l: r, h: r, arrondi: r / 2,
     teinte: (vy[i] ?? 0) < 0 ? 's2' : 's1', opacite: !p ? 0 : garde.value[i] ? 0.78 : 0.1, retard: (i % 24) * 9,
   }))

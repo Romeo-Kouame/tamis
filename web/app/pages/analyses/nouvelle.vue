@@ -104,7 +104,10 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
 <template>
   <div class="w page">
-    <div class="une"><h1>Que <span class="lie">voulez-vous</span> savoir ?</h1></div>
+    <div class="une">
+      <h1>Que <span class="lie">voulez-vous</span> savoir ?</h1>
+      <div class="dessin"><SculptureGrains :forme="fichier ? 'fichier' : 'depot'" /></div>
+    </div>
     <form @submit.prevent="lancer">
       <fieldset class="saisie" :disabled="actif">
         <legend class="cache">Votre analyse</legend>
@@ -126,7 +129,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
           <label :class="{ pris: mode === 'auto' }"><input v-model="mode" type="radio" value="auto"><span><strong>Automatique</strong>Seules les corrections sans risque sont appliquées, sans pause.</span></label>
         </fieldset>
 
-        <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à Groq, un service externe. Vos lignes de données ne le sont pas.</span></label>
+        <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à Groq, un service externe. <mark>Vos lignes de données ne le sont pas.</mark></span></label>
       </fieldset>
       <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
     </form>
@@ -138,18 +141,19 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 </template>
 
 <style scoped>
+.une { display: grid; gap: 20px; }
 .page { display: grid; gap: 36px; max-width: 820px; padding-block: clamp(32px, 5vw, 64px) 96px; }
 .lie { white-space: nowrap; }
 aside { display: none; }
 /* Sur ordinateur, la suite s'explique à côté du formulaire et change avec le mode choisi. */
 @media (min-width: 1000px) {
   .page { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px clamp(56px, 7vw, 128px); max-width: var(--large); padding-top: 0; align-items: start; }
-  .une { grid-column: 1 / -1; padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); }
-  aside { display: grid; gap: 24px; position: sticky; top: 32px; }
+  .une { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; padding-block: 24px 42px; }
+  aside { display: grid; gap: 24px; position: sticky; top: calc(var(--nav) + 32px); }
   aside h2 { font-size: clamp(24px, 2vw, 32px); }
   aside ol { position: relative; display: grid; counter-reset: rang; }
   aside li { counter-increment: rang; position: relative; padding: 0 0 26px 52px; }
-  aside li::before { content: counter(rang); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--indigo); color: #fff; font-weight: 700; }
+  aside li::before { content: counter(rang); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--action); color: var(--sur-action); font-weight: 700; }
   aside li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 36px; bottom: 10px; width: 2px; background: var(--trait); }
   aside li p { margin-top: 4px; text-align: left; color: var(--gris); }
   .suite-enter-active, .suite-leave-active, .suite-move { transition: opacity .3s, transform .45s var(--sortie); }

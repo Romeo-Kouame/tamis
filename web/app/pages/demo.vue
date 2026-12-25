@@ -8,6 +8,7 @@ const VUES = {
   exports: { titre: '', page: 'Démo : les fichiers à télécharger' },
 } as const
 type Vue = keyof typeof VUES
+const FORMES_VUES: Record<Vue, Forme> = { fichier: 'fichier', corrections: 'entonnoir', decisions: 'coche', tableau: 'barres', qualite: 'bouclier', exports: 'depot' }
 const ETAPES = [{ nom: 'Vérifier le fichier', vue: 'fichier' }, { nom: 'Valider les corrections', vue: 'corrections' }, { nom: 'Lire le résultat', vue: 'decisions' }] as const
 const FICHIERS = [
   { id: 'rapport.pdf', titre: 'Rapport', quoi: 'Décisions, graphiques, qualité et corrections, prêts à partager.', format: 'PDF' },
@@ -57,7 +58,7 @@ async function aller(v: Vue) {
 
       <div ref="haut" class="haut" tabindex="-1">
         <TitreLie :texte="VUES[vue].titre || resultatDemo.objective" />
-        <FaitsPage :key="etape" :faits="faits" />
+        <div class="cote"><div class="dessin"><SculptureGrains :forme="FORMES_VUES[vue]" /></div><FaitsPage :key="etape" :faits="faits" /></div>
         <p class="muet">{{ resultatDemo.source.name }}, {{ nombre(etape < 2 ? apercuDemo.rows : resultatDemo.rows) }} lignes{{ etape === 2 ? ' après nettoyage' : '' }}</p>
       </div>
       </div>
@@ -101,8 +102,9 @@ async function aller(v: Vue) {
   .bandeau { margin-bottom: -1px; --att-f: var(--indigo); --att: #f6cf7a; }
   .bandeau span { font-size: 15px; }
   .etapes ol { padding-top: 12px; }
-  .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: end; padding-block: clamp(32px, 4vw, 72px) clamp(48px, 5vw, 88px); }
-  .haut .faits { grid-area: 1 / 2 / span 2; }
+  .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: center; align-content: center; padding-block: 8px 48px; }
+  .cote { grid-area: 1 / 2 / span 2; display: grid; justify-items: center; gap: 12px; }
+  .cote .dessin { width: min(38vw, 520px); height: clamp(230px, 19vw, 300px); }
   .haut h1 { max-width: 16ch; }
   .contenu { padding-top: 48px; }
 }

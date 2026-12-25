@@ -71,10 +71,10 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
 
 <style scoped>
 /* La carte reste visible pendant les réponses : on voit les grains tomber. */
-.carte { position: sticky; top: 0; z-index: 3; margin-bottom: 36px; padding-block: 16px 12px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+.carte { position: sticky; top: var(--nav); z-index: 3; margin-bottom: 36px; padding-block: 16px 12px; background: var(--fond); border-bottom: 1px solid var(--trait); }
 h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
 .liste { margin-block: 20px; }
-.liste > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding-block: 26px; border-top: 1px solid var(--trait); scroll-margin-top: 170px; }
+.liste > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding-block: 26px; border-top: 1px solid var(--trait); scroll-margin-top: 40px; }
 .quoi { display: grid; gap: 6px; }
 h3 { font-size: 19px; line-height: 1.3; }
 fieldset { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; border: 0; }

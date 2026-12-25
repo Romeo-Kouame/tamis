@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* La toile n'est qu'une image : chaque graphique garde à côté son texte, son clavier et son tableau. */
 const { formes, largeur, hauteur, actif = null, duree = 620, marge = 0 } = defineProps<{
-  formes: Forme[], largeur: number, hauteur: number, actif?: number | null, duree?: number, marge?: number
+  formes: Trace[], largeur: number, hauteur: number, actif?: number | null, duree?: number, marge?: number
 }>()
 const emit = defineEmits<{ survol: [number | null], choisir: [number] }>()
 const toile = useTemplateRef('toile')

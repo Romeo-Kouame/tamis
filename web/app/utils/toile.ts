@@ -4,7 +4,7 @@
 import { adoucir, animer } from './mouvement.ts'
 
 export type Teinte = 's1' | 's2' | 'encre' | 'fond' | 'sur-citron'
-export interface Forme {
+export interface Trace {
   cle: string
   x: number, y: number, l: number, h: number
   arrondi: number
@@ -21,7 +21,7 @@ const PAS = 9 // x, y, largeur, hauteur, arrondi, rouge, vert, bleu, opacité
 export function creerToile(toile: HTMLCanvasElement) {
   const ctx = toile.getContext('2d')!
   const couleurs = new Map<string, Rvb>()
-  let formes: Forme[] = []
+  let formes: Trace[] = []
   let partantes: string[] = []
   let vu = new Float64Array(0), but = vu, depart = vu
   let largeur = 0, hauteur = 0, echelle = 1, actif: number | null = null
@@ -80,7 +80,7 @@ export function creerToile(toile: HTMLCanvasElement) {
 
   return {
     /** Nouvelle disposition. Les formes connues se déplacent, les nouvelles grandissent, les autres s'effacent. */
-    aller(suite: Forme[], duree: number) {
+    aller(suite: Trace[], duree: number) {
       arreter()
       const avant = new Map<string, number>()
       ;[...formes.map(f => f.cle), ...partantes].forEach((c, i) => avant.set(c, i * PAS))

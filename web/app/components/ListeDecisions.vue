@@ -115,7 +115,6 @@ const preuve = computed(() => {
 .autres > li > div { display: grid; align-content: start; justify-items: start; gap: 10px; }
 .autres h2 { font-size: clamp(20px, 2vw, 25px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
 .suite > p { max-width: 62ch; }
-.suite .lien { margin: 0 0 -8px -8px; }
 details { width: 100%; }
 summary { min-height: 44px; display: flex; align-items: center; color: var(--gris); cursor: pointer; }
 summary::before { content: "+"; width: 20px; font-weight: 700; }

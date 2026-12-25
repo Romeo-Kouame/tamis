@@ -173,13 +173,12 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
 .mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); overflow: hidden; border-radius: 18px; background: var(--brume); }
 .mesures button { display: grid; align-content: start; gap: 4px; padding: 18px 20px; border: 0; background: none; text-align: left; cursor: pointer; transition: background .25s, color .25s; }
 .mesures button:hover { background: color-mix(in oklab, var(--action) 12%, var(--brume)); }
-.mesures button[aria-pressed="true"] { background: var(--indigo); color: #fff; }
-.mesures button[aria-pressed="true"] .muet { color: #dfe2ff; }
+.mesures button[aria-pressed="true"] { background: var(--action); color: var(--sur-action); }
+.mesures button[aria-pressed="true"] .muet { color: inherit; }
 .mesures button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
 .mesures strong { font-family: var(--titres); font-weight: 800; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
 .nom { font-weight: 600; }
 .filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
-.filtres .lien { margin: 0; }
 label { display: inline-flex; align-items: center; gap: 8px; }
 select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); border-radius: 10px; background: var(--surface); color: var(--encre); font: inherit; }
 .puce { min-height: 44px; padding: 0 14px; border: 1px solid var(--action); border-radius: 22px; background: var(--brume); cursor: pointer; animation: entre .25s var(--sortie); }
@@ -206,7 +205,7 @@ select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); bord
   .mesures button { padding: 22px 26px; }
 }
 @media (min-width: 1100px) and (min-height: 760px) {
-  .mesures { position: sticky; top: 10px; z-index: 5; box-shadow: 0 14px 34px -22px #0b0f3a99; }
+  .mesures { position: sticky; top: calc(var(--nav) + 10px); z-index: 5; box-shadow: 0 14px 34px -22px #0b0f3a99; }
 }
 .rien { display: grid; justify-items: center; gap: 16px; padding: 56px 16px; border-radius: 18px; background: var(--brume); font-size: 18px; }
 @media (max-width: 480px) { .mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mesures button { padding: 14px 16px; } .mesures button:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }

@@ -99,7 +99,7 @@ export async function creerScene(o: Options) {
   scene.add(grains)
   await souffler()
 
-  const BRUT = new Color('#8b91b8'), PROPRE = new Color('#b4bbff'), ECARTE = new Color('#ff8a4c')
+  const BRUT = new Color('#7f89e6'), PROPRE = new Color('#b4bbff'), ECARTE = new Color('#ff8a4c')
   const teintes = [0, 1, 2, 3].map(() => new Float32Array(total * 3))
   const retard = new Float32Array(total), alea = new Float32Array(total)
   for (let i = 0; i < total; i++) {

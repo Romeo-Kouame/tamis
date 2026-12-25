@@ -108,7 +108,8 @@ async function envoyer() {
 .bulle:hover { background: var(--brume); }
 .bulle:active { transform: scale(.97); }
 /* Le panneau sort du bouton et y retourne. */
-dialog { position: fixed; inset: auto max(16px, env(safe-area-inset-right)) calc(var(--libre, 0px) + 80px) auto; z-index: 9; width: 410px; height: min(620px, calc(100svh - 104px - var(--libre, 0px))); max-width: none; max-height: none; margin: 0; padding: 0; overflow: clip; border: 1px solid var(--champ); border-radius: 18px 18px 4px; background: var(--surface); color: var(--encre); opacity: 0; clip-path: inset(88% 0 0 62% round 14px); transition: clip-path .38s var(--sortie), opacity .2s, display .38s allow-discrete, overlay .38s allow-discrete; }
+dialog { position: fixed; inset: auto max(16px, env(safe-area-inset-right)) calc(var(--libre, 0px) + 80px) auto; z-index: 9; width: 410px; height: min(620px, calc(100svh - 96px - var(--nav) - var(--libre, 0px))); max-width: none; max-height: none; margin: 0; padding: 0; overflow: clip; border: 1px solid var(--champ); border-radius: 18px 18px 4px; background: var(--surface); color: var(--encre); opacity: 0; clip-path: inset(88% 0 0 62% round 14px); transition: clip-path .38s var(--sortie), opacity .2s, display .38s allow-discrete, overlay .38s allow-discrete; }
+:root:not(.change-theme) dialog[open] { view-transition-name: panneau; }
 dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; opacity: 1; clip-path: inset(0 0 0 0 round 18px 18px 4px); }
 @starting-style { dialog[open] { opacity: 0; clip-path: inset(88% 0 0 62% round 14px); } }
 dialog::backdrop { background: var(--fond); }
@@ -123,7 +124,6 @@ ol { display: grid; gap: 22px; }
 ol li { display: grid; gap: 12px; animation: monte .32s var(--sortie); }
 .question { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: 14px 14px 4px; background: var(--brume); overflow-wrap: anywhere; }
 .reponse { display: grid; justify-items: start; gap: 8px; padding-left: 14px; border-left: 2px solid var(--action); overflow-wrap: anywhere; }
-.reponse .lien { margin: -4px -8px; }
 /* Pendant l'attente seulement : trois grains passent la maille. */
 .attente { display: flex; align-items: center; gap: 6px; color: var(--gris); }
 .attente i { width: 8px; height: 8px; border-radius: 2px; background: var(--action); animation: passe 1s infinite var(--sortie); }
@@ -153,6 +153,6 @@ form button:disabled { background: var(--brume); color: var(--gris); cursor: def
 </style>
 <style>
 /* Une barre reste en bas de l'écran (action, étapes de l'accueil) : le bouton passe au-dessus d'elle. */
-html:has(.fin, .barre-action) .assistant { --libre: 84px; }
-@media (min-width: 1000px) and (min-height: 620px) { html:has(.fil) .assistant { --libre: 84px; } }
+html:has(.fin, .barre-action) { --libre: 84px; }
+@media (min-width: 1000px) and (min-height: 620px) { html:has(.fil) { --libre: 84px; } }
 </style>

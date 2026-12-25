@@ -190,7 +190,7 @@ Les clés et mots de passe sont saisis par le propriétaire dans `.env` ou dans 
 
 **Non applicables à ce projet** : paiement, remboursement, avis clients, fiche d'entreprise locale, inscription publique et emails, donc confirmation d'inscription et désinscription. Les emails arrivent en V4 avec les alertes.
 
-**Écart volontaire** : pas d'outil de mesure d'audience en V1, pour éviter les cookies de suivi. À réexaminer après l'ouverture.
+**Mesure des visites** : absente à l'ouverture, ajoutée le 25 décembre 2026 avec un bandeau de choix.
 
 ## 6. Si le temps manque
 

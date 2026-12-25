@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* La carte de décision s'ouvre et devient son graphique : les douze barres de la carte sont les mêmes que celles de la preuve. */
-import type { Forme as FormeDessinee, Teinte } from '~/utils/toile'
+import type { Trace as FormeDessinee, Teinte } from '~/utils/toile'
 import { ArrowLeft, BarChart3, Grid3x3, Sigma, SlidersHorizontal, Table2 } from '@lucide/vue'
 
 type Vue = 'chaleur' | 'periodes' | 'total'
@@ -220,8 +220,7 @@ onBeforeUnmount(() => taille?.disconnect())
 .carte:not(.ouvert) .btn:hover { background: #2a2f63; }
 .zone { min-height: 250px; }
 .ouvert .zone { height: clamp(360px, 44vw, 460px); }
-.lien { gap: 8px; margin: 0; }
-.voir { display: flex; flex-wrap: wrap; gap: 0 20px; margin-left: -8px; }
+.voir { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .outils { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .outils p { flex: 1 1 320px; color: var(--gris); }
 .dessin { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
