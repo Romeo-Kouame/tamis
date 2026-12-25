@@ -65,6 +65,7 @@ Pour rejouer tout le parcours dans un vrai navigateur, avec une base de test : `
 | [UX/UI](docs/04-UX-UI.md) | Charte graphique |
 | [Schéma backend](docs/05-SCHEMA-BACKEND.md) | Données et règles d'accès |
 | [Plan](docs/06-PLAN-IMPLEMENTATION.md) | Étapes de construction |
+| [Sauvegarde](docs/SAUVEGARDE.md) | Copie quotidienne et restauration |
 | [Guide de l'API](docs/API.md) | Envoyer un fichier depuis un programme, avec exemples |
 
 ## Licence

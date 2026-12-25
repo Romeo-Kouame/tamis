@@ -19,7 +19,8 @@ class Settings:
     relay_secret: str = field(repr=False)
     ip_hash_secret: str = field(repr=False)
     web_origin: str
-    maintenance_token: str = field(default="", repr=False)  # vide : purge refusée
+    maintenance_token: str = field(default="", repr=False)  # vide : purge et sauvegarde refusées
+    backup_public_key: str = ""
     online: bool = False
     storage_path: Path = Path("data")
     s3: dict[str, str] | None = field(default=None, repr=False)
@@ -50,6 +51,7 @@ class Settings:
             ip_hash_secret=_required("IP_HASH_SECRET"),
             web_origin=os.environ.get("WEB_ORIGIN", "http://localhost:3000"),
             maintenance_token=os.environ.get("MAINTENANCE_TOKEN", "").strip(),
+            backup_public_key=os.environ.get("BACKUP_PUBLIC_KEY", "").strip(),
             online=online,
             storage_path=Path(os.environ.get("STORAGE_PATH") or "data"),
             s3=s3,

@@ -8,6 +8,7 @@ dependencies = [
     "boto3>=1.45.8",
     "fastapi>=0.168",
     "psycopg[binary]>=3.3.11",
+    "pyrage>=1.4",
     "python-multipart>=0.0.37",
     "tamis-engine",
     "uvicorn>=0.58",

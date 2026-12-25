@@ -202,6 +202,11 @@ class FileToken(BaseModel):
     expires_at: datetime
 
 
+class Backup(BaseModel):
+    bytes: int
+    kept: int
+
+
 class Purge(BaseModel):
     expired: int
     orphans: int

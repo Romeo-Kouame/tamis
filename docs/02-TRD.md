@@ -154,7 +154,7 @@ pipeline/
   api/               FastAPI, tâches, accès, stockage, IA
   web/               interface Nuxt et démo
   datasets/          jeux de test fictifs avec erreurs connues
-  .github/workflows/ tests, purge, surveillance, vitesse, sauvegarde (à venir)
+  .github/workflows/ tests, purge, surveillance, sauvegarde, vitesse
   docker-compose.yml PostgreSQL local
   .env.example       variables attendues, sans valeur secrète
 ```
@@ -372,7 +372,7 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 ## 11. Déploiement et exploitation
 
 - **Tests automatiques** à chaque envoi de code ; déploiement seulement s'ils passent.
-- **Sauvegarde** : export quotidien de la base par GitHub Actions, chiffré avant stockage, conservé 14 jours. Restauration testée avant la mise en ligne, puis chaque trimestre.
+- **Sauvegarde** : copie quotidienne de la base, déclenchée par GitHub Actions et faite par l'API, chiffrée avant stockage dans l'espace privé de Railway, conservée 14 jours. GitHub n'a donc aucun accès à la base. Le serveur ne peut pas rouvrir les copies. Restauration testée avant la mise en ligne, puis chaque trimestre : [guide](SAUVEGARDE.md).
 - **Surveillance** : contrôle du site, de `/health` et de la base deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard.
 - **Alerte** : un contrôle ou une purge qui échoue envoie un e-mail de GitHub au propriétaire. Pour vérifier qu'il arrive : onglet Actions, « Surveillance », « Run workflow », cocher « Simuler une panne ».
 - **Limite à connaître** : GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans activité. Il faut alors les réactiver dans l'onglet Actions. L'accès aux fichiers expirés reste refusé, mais ils ne sont plus effacés.
@@ -381,7 +381,7 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 
 ### Variables d'environnement
 
-`APP_ENV`, `DATABASE_URL_API`, `DATABASE_URL_SYSTEM`, `DATABASE_URL_MIGRATION` (absente du serveur), `RELAY_SECRET`, `IP_HASH_SECRET`, `STORAGE_BACKEND`, `STORAGE_PATH`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `LLM_PROVIDER`, `LLM_MODEL`, `GROQ_API_KEY`, `OLLAMA_URL`, `WEB_ORIGIN`, `MAINTENANCE_TOKEN`
+`APP_ENV`, `DATABASE_URL_API`, `DATABASE_URL_SYSTEM`, `DATABASE_URL_MIGRATION` (absente du serveur), `RELAY_SECRET`, `IP_HASH_SECRET`, `STORAGE_BACKEND`, `STORAGE_PATH`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `LLM_PROVIDER`, `LLM_MODEL`, `GROQ_API_KEY`, `OLLAMA_URL`, `WEB_ORIGIN`, `MAINTENANCE_TOKEN`, `BACKUP_PUBLIC_KEY`
 
 Deux fichiers séparés, jamais versionnés : `.env` pour le PC, `.env.production` pour les commandes vers la base en ligne. Ils ne doivent pas viser la même base : deux serveurs se prendraient leurs tâches.
 

@@ -2,18 +2,25 @@
 
 uv run --env-file .env tamis-admin proprietaire
 uv run --env-file .env tamis-admin cle "Awa" --quota 20
+uv run --env-file .env.production tamis-admin restaurer   (guide : docs/SAUVEGARDE.md)
 """
 
 import argparse
 import getpass
 import os
 import sys
+import urllib.request
+from pathlib import Path
 
 import psycopg
+from pyrage import DecryptError, IdentityError, x25519
 
+from tamis_api.backup import restore
 from tamis_api.security import KEY_PREFIX, digest, hash_password, new_secret
 
 MIN_PASSWORD = 12
+API = "https://tamis-api-production.up.railway.app"
+PRIVATE_KEY = Path.home() / "Documents" / "Tamis" / "cle-sauvegarde.txt"
 
 
 def main() -> int:
@@ -25,7 +32,14 @@ def main() -> int:
     key.add_argument("--quota", type=int, default=20, help="analyses par jour")
     revoke = commands.add_parser("revoquer", help="révoquer une clé")
     revoke.add_argument("cle", help="la clé, ou ses 10 premiers caractères : tamis_Ab3x")
+    commands.add_parser("cle-sauvegarde", help="créer la clé qui ouvre les sauvegardes")
+    again = commands.add_parser("restaurer", help="remplir une base neuve avec une sauvegarde")
+    again.add_argument("--fichier", type=Path, help="par défaut : la dernière, demandée à l'API")
+    for command in (commands.choices["cle-sauvegarde"], again):
+        command.add_argument("--cle", type=Path, default=PRIVATE_KEY, help="fichier de la clé")
     options = parser.parse_args()
+    if options.command == "cle-sauvegarde":
+        return _backup_key(options.cle)
     url = os.environ.get("DATABASE_URL_MIGRATION")
     if not url:
         return _fail("DATABASE_URL_MIGRATION est absente. Ajoutez --env-file .env")
@@ -34,6 +48,8 @@ def main() -> int:
             return _owner(db)
         if options.command == "cle":
             return _key(db, options.nom, options.quota)
+        if options.command == "restaurer":
+            return _restore(db, options.cle, options.fichier)
         return _revoke(db, options.cle)
 
 
@@ -78,6 +94,47 @@ def _revoke(db: psycopg.Connection, key: str) -> int:
         return _fail("Aucune clé active ne correspond. Donnez au moins ses 10 premiers caractères.")
     print(f"Clé révoquée : {', '.join(name for (name,) in revoked)}")
     return 0
+
+
+def _backup_key(path: Path) -> int:
+    if path.exists():
+        return _fail(f"{path} existe déjà. La remplacer rendrait les sauvegardes illisibles.")
+    key = x25519.Identity.generate()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "# Clé des sauvegardes de Tamis. Secrète : ne l'envoyez à personne.\n"
+        "# Sans elle, les sauvegardes sont illisibles. Gardez-en une copie hors de ce PC.\n"
+        f"{key}\n",
+        encoding="utf-8",
+    )
+    print(f"Clé privée enregistrée : {path}\nÀ régler sur le serveur, sans danger :")
+    print(f"BACKUP_PUBLIC_KEY={key.to_public()}")
+    return 0
+
+
+def _restore(db: psycopg.Connection, key: Path, file: Path | None) -> int:
+    if not key.exists():
+        return _fail(f"Clé introuvable : {key}. Indiquez son emplacement avec --cle.")
+    lines = key.read_text(encoding="utf-8").splitlines()
+    private = next((line for line in lines if line.startswith("AGE-SECRET-KEY-")), "")
+    try:
+        rows = restore(db, file.read_bytes() if file else _download(), private)
+    except (DecryptError, IdentityError, ValueError, OSError) as error:
+        db.rollback()
+        return _fail(f"Restauration impossible, rien n'a été changé. {error}")
+    print("Base restaurée :", ", ".join(f"{table} {n}" for table, n in rows.items()))
+    print("Révoquez à nouveau les clés révoquées depuis cette sauvegarde, puis reconnectez-vous.")
+    return 0
+
+
+def _download() -> bytes:
+    token = os.environ.get("MAINTENANCE_TOKEN", "")
+    request = urllib.request.Request(  # noqa: S310
+        f"{API}/v1/maintenance/backup", headers={"Authorization": f"Bearer {token}"}
+    )
+    with urllib.request.urlopen(request, timeout=120) as answer:  # noqa: S310
+        content: bytes = answer.read()
+    return content
 
 
 def _fail(message: str) -> int:
