@@ -217,6 +217,16 @@ def test_requests_per_minute(tamis: Tamis, monkeypatch: pytest.MonkeyPatch) -> N
     assert tamis.http.get("/v1/me", headers=koffi).status_code == 200
 
 
+def test_a_client_has_sixty_requests_per_minute(
+    tamis: Tamis, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tamis_api.security.time.time", lambda: 6000.0)
+    awa, binta = tamis.key(), tamis.key("Binta")
+    codes = [tamis.http.get("/v1/me", headers=awa).status_code for _ in range(61)]
+    assert codes == [200] * 60 + [429]
+    assert tamis.http.get("/v1/me", headers=binta).status_code == 200
+
+
 def test_rate_limiter_starts_again_each_minute(monkeypatch: pytest.MonkeyPatch) -> None:
     now = [600.0]
     monkeypatch.setattr("time.time", lambda: now[0])

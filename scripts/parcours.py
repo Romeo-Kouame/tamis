@@ -22,6 +22,16 @@ from tamis_api.security import hash_password
 
 ROOT = Path(__file__).parent.parent
 SITE, API = "http://127.0.0.1:3111", "http://127.0.0.1:8000"
+# Un robot clique plus vite qu'une personne : il dépasserait 60 requêtes par minute. Cette limite
+# reste celle du vrai serveur, et les tests de l'API la vérifient.
+SERVER = """
+import uvicorn
+from tamis_api.main import create_app
+from tamis_api.security import RateLimiter
+app = create_app()
+app.state.services.per_client = RateLimiter(600)
+uvicorn.run(app, port=8000, access_log=False)
+"""
 EMAIL, PASSWORD, SECRET = "moi@exemple.test", "mot-de-passe-test", "secret-du-relais-de-test"
 
 
@@ -74,9 +84,8 @@ def main() -> int:
             **os.environ, "HOST": "127.0.0.1", "PORT": "3111",
             "NUXT_ANALYSE_URL": API, "NUXT_ANALYSE_SECRET": SECRET,
         }  # fmt: skip
-        serve = [sys.executable, "-m", "uvicorn", "--factory", "tamis_api.main:create_app"]
         started = [
-            subprocess.Popen([*serve, "--port", "8000", "--no-access-log"], cwd=ROOT, env=api),  # noqa: S603
+            subprocess.Popen([sys.executable, "-c", SERVER], cwd=ROOT, env=api),  # noqa: S603
             subprocess.Popen([node, str(built)], cwd=ROOT, env=web),  # noqa: S603
         ]
         try:
