@@ -15,6 +15,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <p>Le fichier est envoyé au serveur d'analyse, hébergé par Railway. Le serveur garde aussi votre question, le nom et la taille du fichier, l'état de l'analyse et votre consommation du jour, dans une base de données hébergée par Neon.</p>
     <ul>
       <li>Le fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi. Vous pouvez tout effacer avant, avec une seule demande.</li>
+      <li>La base de données est copiée chaque nuit, sans vos fichiers. Cette copie est chiffrée et effacée au bout de 14 jours : une trace de votre analyse peut donc y rester jusque-là.</li>
       <li>Chaque clé ne voit que ses propres analyses.</li>
       <li>L'auteur de Tamis administre le serveur. Il a techniquement accès aux fichiers, mais ne les consulte pas.</li>
       <li>Si une IA externe est active et que vous ne l'avez pas désactivée, elle reçoit votre question, le nom des colonnes non sensibles et la nature des constats. Elle ne reçoit ni vos lignes ni aucun chiffre. Le service prévu est Groq ; il n'est pas activé aujourd'hui.</li>

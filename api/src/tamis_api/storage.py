@@ -25,6 +25,14 @@ class Storage(Protocol):
         """Chaque tâche qui a des fichiers, et la date du plus récent."""
         ...
 
+    def save_backup(self, name: str, content: bytes) -> None: ...
+    def backups(self) -> list[str]:
+        """Noms triés : ils commencent par la date."""
+        ...
+
+    def read_backup(self, name: str) -> bytes: ...
+    def delete_backup(self, name: str) -> None: ...
+
 
 def read(storage: Storage, job: UUID, name: str) -> bytes:
     return b"".join(storage.open(job, name)[1])
@@ -41,6 +49,7 @@ def _note(found: dict[UUID, datetime], name: str, changed: datetime) -> None:
 class LocalStorage:
     def __init__(self, root: Path) -> None:
         self._root = root / "jobs"
+        self._backups = root / "sauvegardes"
 
     def _path(self, job: UUID, name: str) -> Path:
         return self._root / str(job) / name
@@ -81,6 +90,19 @@ class LocalStorage:
         for file in self._root.glob("*/*"):
             _note(found, file.parent.name, datetime.fromtimestamp(file.stat().st_mtime, UTC))
         return found
+
+    def save_backup(self, name: str, content: bytes) -> None:
+        self._backups.mkdir(parents=True, exist_ok=True)
+        (self._backups / name).write_bytes(content)
+
+    def backups(self) -> list[str]:
+        return sorted(file.name for file in self._backups.glob("*"))
+
+    def read_backup(self, name: str) -> bytes:
+        return (self._backups / name).read_bytes()
+
+    def delete_backup(self, name: str) -> None:
+        (self._backups / name).unlink()
 
 
 class S3Storage:
@@ -141,6 +163,23 @@ class S3Storage:
             for item in page.get("Contents", []):
                 _note(found, item["Key"].split("/")[1], item["LastModified"])
         return found
+
+    def save_backup(self, name: str, content: bytes) -> None:
+        self._s3.put_object(Bucket=self._bucket, Key=f"sauvegardes/{name}", Body=content)
+
+    def backups(self) -> list[str]:
+        pages = self._s3.get_paginator("list_objects_v2")
+        return sorted(
+            item["Key"].split("/", 1)[1]
+            for page in pages.paginate(Bucket=self._bucket, Prefix="sauvegardes/")
+            for item in page.get("Contents", [])
+        )
+
+    def read_backup(self, name: str) -> bytes:
+        return self._s3.get_object(Bucket=self._bucket, Key=f"sauvegardes/{name}")["Body"].read()
+
+    def delete_backup(self, name: str) -> None:
+        self._s3.delete_object(Bucket=self._bucket, Key=f"sauvegardes/{name}")
 
 
 def open_storage(settings: Settings) -> Storage:

@@ -1,0 +1,27 @@
+# Chaque nuit, avant la purge : l'API copie la base, chiffre la copie et la range chez Railway.
+# Un échec envoie un e-mail. Ce journal est public : il n'affiche rien de la base.
+name: Sauvegarde
+on:
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+concurrency: sauvegarde
+
+jobs:
+  sauvegarder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copier, chiffrer et ranger la base
+        env:
+          JETON: ${{ secrets.MAINTENANCE_TOKEN }}
+        run: |
+          # Le jeton passe par l'entrée de curl, pas par sa ligne de commande.
+          printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
+            curl --config - --silent --show-error --fail --request POST \
+              --retry 4 --retry-delay 20 --retry-all-errors --max-time 180 \
+              --output reponse.json https://tamis-api-production.up.railway.app/v1/maintenance/backup
+          jq --exit-status '.bytes > 0 and .kept > 0' reponse.json > /dev/null
+          echo "Sauvegarde enregistrée."

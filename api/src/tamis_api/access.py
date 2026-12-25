@@ -155,3 +155,17 @@ def current_owner(client: Annotated[Client, Depends(current_client)]) -> Client:
 
 Anyone = Annotated[Client, Depends(current_client)]
 Owner = Annotated[Client, Depends(current_owner)]
+
+
+def _check_maintenance(
+    shared: Shared,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> None:
+    """Purge et sauvegarde : le jeton partagé avec GitHub Actions. Non réglé, tout est refusé."""
+    expected = shared.settings.maintenance_token
+    given = credentials.credentials if credentials else ""
+    if not expected or not hmac.compare_digest(given.encode(), expected.encode()):
+        raise unauthorized()
+
+
+MaintenanceOnly = Depends(_check_maintenance)

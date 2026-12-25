@@ -3,15 +3,12 @@
 Durées de conservation : docs/05-SCHEMA-BACKEND.md, section 8.
 """
 
-import hmac
 import logging
 from datetime import UTC, datetime, timedelta
-from typing import Annotated
 
-from fastapi import APIRouter, Depends
-from fastapi.security import HTTPAuthorizationCredentials
+from fastapi import APIRouter
 
-from tamis_api.access import Services, Shared, bearer, unauthorized
+from tamis_api.access import MaintenanceOnly, Services, Shared
 from tamis_api.logs import log_failure, write
 from tamis_api.schemas import Purge
 
@@ -31,15 +28,8 @@ OLD_ROWS = (
 router = APIRouter()
 
 
-@router.post("/maintenance/purge", include_in_schema=False)
-def purge_now(
-    shared: Shared,
-    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
-) -> Purge:
-    expected = shared.settings.maintenance_token
-    given = credentials.credentials if credentials else ""
-    if not expected or not hmac.compare_digest(given.encode(), expected.encode()):
-        raise unauthorized()
+@router.post("/maintenance/purge", include_in_schema=False, dependencies=[MaintenanceOnly])
+def purge_now(shared: Shared) -> Purge:
     done = purge(shared)
     write(log, "purge", **done.model_dump())
     return done
