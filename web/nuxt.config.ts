@@ -9,12 +9,27 @@ const entetes = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 }
 
+/* Typographie française : dans les textes des pages, un signe double ne passe jamais seul à la ligne. */
+const TEXTE = 2 // type d'un texte pour le compilateur de Vue
+const insecable = (noeud: { type: number, content?: unknown }) => {
+  if (noeud.type === TEXTE && typeof noeud.content === 'string') noeud.content = noeud.content.replace(/ (?=[:;?!»])|(?<=«) /g, '\u00a0')
+}
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   css: ['~/assets/main.css'],
   compatibilityDate: '2026-12-01',
   telemetry: false,
   experimental: { viewTransition: true },
+  // Tout le style est dans la page : le premier affichage n'attend aucun autre fichier.
+  features: { inlineStyles: true },
+  hooks: {
+    // Ces fichiers répètent un style déjà dans la page ; le script les demande lui-même en changeant d'écran.
+    'build:manifest'(manifeste) {
+      for (const part of Object.values(manifeste)) if (!part.isEntry) part.css = []
+    },
+  },
+  vite: { vue: { template: { compilerOptions: { nodeTransforms: [insecable] } } } },
   runtimeConfig: {
     apiUrl: 'http://127.0.0.1:18080',
     relaySecret: '',

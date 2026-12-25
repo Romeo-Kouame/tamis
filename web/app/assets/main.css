@@ -42,6 +42,10 @@
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Une barre qui reste à l'écran ne cache jamais l'élément choisi au clavier. */
+html:has(.fin) { scroll-padding-bottom: 150px; }
+html:has(.barre-action) { scroll-padding-block: 130px 150px; }
+@media (min-width: 1100px) and (min-height: 760px) { html:has(.tdb) { scroll-padding-top: 134px; } }
 body {
   margin: 0;
   background: var(--fond);

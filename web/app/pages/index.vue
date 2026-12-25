@@ -111,6 +111,19 @@ const APPEL = `curl ${API}/v1/jobs \\
 .scene p { max-width: 38ch; margin-top: 20px; font-size: clamp(18px, 1.15vw, 22px); color: #e6e8ff; }
 .scene .note { max-width: none; font-size: 15px; text-align: left; }
 .scene .rang { margin-top: 28px; }
+/* Téléphone court ou couché : le texte se resserre pour laisser voir la scène. */
+@media (max-width: 599px) and (max-height: 700px) {
+  .scene h1 { font-size: 33px; }
+  .scene p { margin-top: 14px; font-size: 16px; }
+  .scene .note { font-size: 14px; }
+  .scene .rang { margin-top: 18px; }
+}
+@media (min-width: 600px) and (max-width: 899px) and (orientation: landscape) {
+  .scene h1 { font-size: 32px; }
+  .scene h2 { font-size: 28px; }
+  .scene p, .scene .note { max-width: 40%; margin-top: 12px; font-size: 16px; }
+  .scene .rang { margin-top: 16px; }
+}
 .scene :focus-visible, .appel :focus-visible { outline-color: #fff; }
 .bloc { display: grid; gap: 32px; padding-block: clamp(64px, 9vw, 120px); }
 .intro { display: grid; gap: 16px; align-content: center; justify-items: start; }

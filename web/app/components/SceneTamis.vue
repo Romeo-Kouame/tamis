@@ -2,10 +2,12 @@
 /* Le texte défile normalement ; la scène reste en place derrière et suit la lecture. */
 const { cube, doublons } = defineProps<{ cube: Cube, doublons: number }>()
 
-const racine = useTemplateRef('racine'), toile = useTemplateRef('toile'), etiquettes = useTemplateRef('etiquettes')
+const racine = useTemplateRef('racine'), toile = useTemplateRef('toile'), etiquettes = useTemplateRef('etiquettes'), textes = useTemplateRef('textes')
+/* Texte à côté de la scène : grand écran, ou téléphone couché. Même condition que dans le style. */
+const COTE = '(min-width: 900px), (min-width: 600px) and (orientation: landscape)'
 const etat = ref<'attente' | 'volume' | 'plat'>('attente')
 const bulle = ref<{ x: number, y: number, titre: string, detail: string } | null>(null)
-let scene: ReturnType<typeof import('~/scene/tamis3d')['creerScene']> | undefined
+let scene: Awaited<ReturnType<typeof import('~/scene/tamis3d')['creerScene']>> | undefined
 let taille: ResizeObserver | undefined
 let parti = false
 /* Avancement de la lecture, de 0 à 3 : il déplace le grain du repère en bas de l'écran. */
@@ -53,24 +55,30 @@ const abandonner = () => {
 onMounted(async () => {
   addEventListener('scroll', suivre, { passive: true })
   suivre()
-  const essai = document.createElement('canvas')
-  if (!essai.getContext('webgl2')) {
+  // Le texte d'abord : la scène se charge quand la page est posée.
+  await new Promise(suite => 'requestIdleCallback' in window ? requestIdleCallback(suite, { timeout: 1500 }) : setTimeout(suite, 200))
+  if (!await volumePossible()) {
     etat.value = 'plat'
     return
   }
-  // Le texte d'abord : la scène se charge quand la page est posée.
-  await new Promise(suite => 'requestIdleCallback' in window ? requestIdleCallback(suite, { timeout: 1500 }) : setTimeout(suite, 200))
   try {
     const { creerScene } = await import('~/scene/tamis3d')
     if (parti) return
-    scene = creerScene({
+    const prete = await creerScene({
       toile: toile.value!, etiquettes: etiquettes.value!, grains: grainsDe(cube), doublons, devant: pire,
       produits: produits.values.map(v => v.label), mois: cube.periods.map(m => periode(m, cube.period, true)),
       negatif: (p, m) => total(p, m) < 0,
       calme: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      cote: () => matchMedia(COTE).matches,
+      basTexte: () => [...textes.value!.children].map((t) => {
+        const fin = t.lastElementChild ?? t
+        return (fin.getBoundingClientRect().bottom - t.getBoundingClientRect().top) / (toile.value?.clientHeight || innerHeight)
+      }),
       affichee: () => { etat.value = 'volume' },
       echec: abandonner,
     })
+    if (parti) return prete.detruire()
+    scene = prete
   }
   catch {
     abandonner()
@@ -105,7 +113,7 @@ onBeforeUnmount(() => {
         </Transition>
       </template>
     </div>
-    <div class="textes"><slot /></div>
+    <div ref="textes" class="textes"><slot /></div>
     <nav class="fil" aria-label="Étapes de la scène">
       <ol class="w" :style="{ '--p': lecture / 3 }">
         <li v-for="(e, i) in ETAPES" :key="e" :style="{ '--i': i / 3 }"><button type="button" :aria-current="Math.round(lecture) === i ? 'step' : undefined" @click="rejoindre(i)">{{ e }}</button></li>
@@ -134,7 +142,7 @@ onBeforeUnmount(() => {
 .bulle-enter-from, .bulle-leave-to { opacity: 0; }
 .textes { position: relative; margin-top: -100svh; }
 .textes :deep(> *) { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-@media (min-width: 900px) {
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
   /* Plus de chemin entre deux textes : la scène a le temps de se transformer. */
   .textes :deep(> * + *) { margin-top: 55svh; }
   .textes :deep(> * > *) { max-width: min(46%, 780px); }
@@ -156,8 +164,10 @@ onBeforeUnmount(() => {
   .fil [aria-current] { color: #fff; font-weight: 700; }
   .fil :focus-visible { outline-color: #fff; }
 }
+@media (max-width: 899px) and (orientation: portrait), (max-width: 599px) {
+  .textes :deep(> *) { justify-content: flex-start; padding-top: clamp(20px, 5svh, 40px); }
+}
 @media (max-width: 899px) {
-  .textes :deep(> *) { justify-content: flex-start; padding-top: 40px; }
   .etiquettes :deep(span) { font-size: 13px; }
   .etiquettes :deep(.secondaire) { display: none; }
 }

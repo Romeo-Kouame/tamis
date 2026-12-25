@@ -26,6 +26,13 @@ export function creerToile(toile: HTMLCanvasElement) {
   let vu = new Float64Array(0), but = vu, depart = vu
   let largeur = 0, hauteur = 0, echelle = 1, actif: number | null = null
   let arreter = () => {}
+  /* Loin de l'écran, rien n'est dessiné : la toile se met à jour quand le lecteur s'en approche. */
+  let proche = false
+  const oeil = new IntersectionObserver((vus) => {
+    proche = vus.at(-1)!.isIntersecting
+    if (proche) dessiner()
+  }, { rootMargin: '500px' })
+  oeil.observe(toile)
 
   /* Les couleurs viennent de la charte, dans le thème affiché. */
   const couleur = (nom: string): Rvb => {
@@ -48,6 +55,7 @@ export function creerToile(toile: HTMLCanvasElement) {
   }
 
   function dessiner() {
+    if (!proche) return
     ctx.setTransform(echelle, 0, 0, echelle, 0, 0)
     ctx.clearRect(0, 0, largeur, hauteur)
     for (let j = 0; j < vu.length; j += PAS) {
@@ -145,6 +153,9 @@ export function creerToile(toile: HTMLCanvasElement) {
       }
       return trouve
     },
-    arreter: () => arreter(),
+    detruire() {
+      arreter()
+      oeil.disconnect()
+    },
   }
 }

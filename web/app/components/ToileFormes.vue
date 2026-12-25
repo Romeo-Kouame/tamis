@@ -39,7 +39,7 @@ watch([() => formes, () => largeur, () => hauteur], ([f, l, h], [, avant]) => {
 watch(() => actif, i => dessin?.survoler(i))
 onBeforeUnmount(() => {
   theme?.disconnect()
-  dessin?.arreter()
+  dessin?.detruire()
 })
 </script>
 
