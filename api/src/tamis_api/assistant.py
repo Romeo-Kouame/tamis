@@ -36,10 +36,10 @@ class Unavailable(Exception):
 
 
 class Groq:
-    name, attempts, seconds = "groq", 2, 20
+    attempts = 2
 
-    def __init__(self, model: str, key: str) -> None:
-        self._model, self._key = model, key
+    def __init__(self, model: str, key: str, name: str = "groq", seconds: int = 20) -> None:
+        self._model, self._key, self.name, self.seconds = model, key, name, seconds
 
     def ask(self, question: Question) -> Reply:
         answer = _post(
@@ -161,6 +161,14 @@ def open_assistant(settings: Settings, database: Database) -> Assistant | None:
         case _:
             return None
     return Assistant(provider, settings, database)
+
+
+def open_helper(settings: Settings, database: Database) -> Assistant | None:
+    """L'assistant du site. Groq compte chaque modèle à part : il ne prive pas les analyses."""
+    if settings.ai_provider == "groq" and settings.groq_key:
+        groq = Groq("openai/gpt-oss-20b", settings.groq_key, "groq-assistant", seconds=8)
+        return Assistant(groq, settings, database)
+    return None
 
 
 def _messages(question: Question) -> list[dict[str, str]]:

@@ -9,6 +9,7 @@ from uuid import UUID
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
+from tamis_api.assistant import Assistant, open_helper
 from tamis_api.config import Settings
 from tamis_api.database import Database
 from tamis_api.dispatcher import Dispatcher
@@ -33,6 +34,8 @@ class Services:
         self.uploads = asyncio.Semaphore(3)
         self.per_client = RateLimiter(60)
         self.per_address = RateLimiter(120)
+        self.helper: Assistant | None = open_helper(settings, database)
+        self.questions = RateLimiter(12, 3600)
 
 
 def services(request: Request) -> Services:
@@ -155,6 +158,15 @@ def current_owner(client: Annotated[Client, Depends(current_client)]) -> Client:
 
 Anyone = Annotated[Client, Depends(current_client)]
 Owner = Annotated[Client, Depends(current_owner)]
+
+
+def _check_relay(request: Request, shared: Shared) -> None:
+    """Réservé au site : l'adresse du visiteur qu'il transmet sert à limiter les abus."""
+    if not _relayed(request, shared.settings):
+        raise ApiError(404, "not_found", "Adresse inconnue.")
+
+
+RelayOnly = Depends(_check_relay)
 
 
 def _check_maintenance(
