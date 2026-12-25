@@ -136,7 +136,7 @@ Code minimal, destiné à répondre à des questions.
 Fusion décidée le 25 décembre 2026 : les écrans privés sont construits directement dans le nouveau style. Chaque phase attend l'accord du propriétaire.
 
 - [x] Phase 1 : audit du site
-- [ ] Phase 2 : direction, système de design et prototype (page `/prototype`)
+- [x] Phase 2 : direction, système de design et prototype (page `/prototype`)
 - [ ] Phase 3 : accueil, démo, page API et écrans privés ci-dessous ; titres et conseils des décisions corrigés dans le moteur
 - [ ] Phase 4 : transformations, filtres et nouveaux graphiques
 - [ ] Phase 5 : les deux scènes 3D finalisées

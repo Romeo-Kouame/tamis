@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 2.0, refonte en cours (phase 2 : prototype à valider) |
+| **Version** | 2.0, refonte en cours (phase 3 : pages et écrans privés) |
 | **Date** | 25 décembre 2026 |
 | **Documents de référence** | [PRD 1.0](01-PRD.md), [App Flow 1.0](03-APP-FLOW.md) |
 | **Prototype de la refonte** | Page `/prototype` du site |
