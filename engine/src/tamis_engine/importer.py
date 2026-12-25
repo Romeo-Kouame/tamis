@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from itertools import chain, islice
 from pathlib import Path
 from statistics import median_low
+from unicodedata import category
 
 import duckdb
 
@@ -124,7 +125,8 @@ def _names(header: list[str], width: int) -> tuple[str, ...]:
     names: list[str] = []
     used: set[str] = set()
     for i in range(width):
-        base = " ".join(header[i].split())[:100] if i < len(header) else ""
+        base = " ".join(header[i].split()) if i < len(header) else ""
+        base = "".join(c for c in base if category(c) != "Cc")[:100].strip()
         base = base or f"colonne_{i + 1}"
         name, n = base, 2
         while name.lower() in used:

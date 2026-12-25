@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     return await $fetch<{ jeton: string }>('/essai/jeton', {
       baseURL: apiUrl,
       method: 'POST',
-      headers: { Authorization: `Bearer ${relaySecret}` },
+      headers: { 'Authorization': `Bearer ${relaySecret}`, 'X-Visitor-IP': getHeader(event, 'x-real-ip') ?? getRequestIP(event) ?? 'inconnue' },
       timeout: 25_000,
     })
   }

@@ -7,6 +7,8 @@ import sys
 import tempfile
 from collections.abc import Sequence
 from pathlib import Path
+from typing import TextIO
+from unicodedata import category
 
 from tamis_engine.cleaning import Correction, Decision
 from tamis_engine.decisions import CONFIDENCE_NAMES
@@ -41,10 +43,10 @@ def main(arguments: Sequence[str] | None = None) -> int:
     with tempfile.TemporaryDirectory(prefix="tamis-") as name:
         folder = Path(name)
         try:
-            print("Lecture et diagnostic…")
+            _say("Lecture et diagnostic…")
             prepared = prepare(source, folder, options.feuille)
             answers = _ask(prepared.corrections) if options.valider else None
-            print("Nettoyage et analyse…")
+            _say("Nettoyage et analyse…")
             result = complete(
                 folder, prepared, answers, name=source.name, objective=options.objectif
             )
@@ -60,20 +62,25 @@ def main(arguments: Sequence[str] | None = None) -> int:
             shutil.copyfile(folder / internal, target / public)
 
     quality = result["quality"]
-    print(f"\nQualité : {quality['before'].score} → {quality['after'].score} sur 100")
+    _say(f"\nQualité : {quality['before'].score} → {quality['after'].score} sur 100")
     if pending := result["corrections"]["pending"]:
-        print(f"Corrections à risque non appliquées : {pending}. Ajoutez --valider pour choisir.")
+        _say(f"Corrections à risque non appliquées : {pending}. Ajoutez --valider pour choisir.")
     if result["message"]:
-        print(f"\n{result['message']}")
+        _say(f"\n{result['message']}")
     for decision in result["decisions"]:
-        print(f"\n[Confiance {CONFIDENCE_NAMES[decision.confidence]}] {decision.title}")
-        print(f"  {decision.evidence}\n  → {decision.action}")
-    print(f"\nRésultats dans {target}")
+        _say(f"\n[Confiance {CONFIDENCE_NAMES[decision.confidence]}] {decision.title}")
+        _say(f"  {decision.evidence}\n  → {decision.action}")
+    _say(f"\nRésultats dans {target}")
     return 0
 
 
+def _say(text: str, file: TextIO | None = None) -> None:
+    """Un fichier piégé peut contenir des caractères qui commandent le terminal : on les retire."""
+    print("".join(c for c in text if c == "\n" or category(c)[0] != "C"), file=file)
+
+
 def _fail(message: str) -> int:
-    print(message, file=sys.stderr)
+    _say(message, file=sys.stderr)
     return 1
 
 
@@ -90,15 +97,15 @@ def _ask(corrections: list[Correction]) -> dict[str, Decision]:
     questions = [c for c in corrections if not c.safe]
     answers = {}
     for place, c in enumerate(questions, 1):
-        print(f"\n({place}/{len(questions)}) {c.title}\n  {c.reason}")
+        _say(f"\n({place}/{len(questions)}) {c.title}\n  {c.reason}")
         for e in c.examples[:3]:
             after = "vide" if e.suggestion is None else e.suggestion
-            print(f"  ligne {e.row} : {'vide' if e.value is None else e.value} → {after}")
+            _say(f"  ligne {e.row} : {'vide' if e.value is None else e.value} → {after}")
         if len(c.options) < 2:
             answers[c.id] = Decision(_choice("Accepter ? (o/n) ", ["o", "n"]) == "o")
             continue
         for i, option in enumerate(c.options, 1):
-            print(f"  {i}. {option.label}")
+            _say(f"  {i}. {option.label}")
         reply = _choice(
             "Numéro, ou n pour refuser : ", [*map(str, range(1, len(c.options) + 1)), "n"]
         )
@@ -110,7 +117,7 @@ def _ask(corrections: list[Correction]) -> dict[str, Decision]:
 
 def _choice(prompt: str, allowed: list[str]) -> str:
     while (reply := input(f"  {prompt}").strip().lower()) not in allowed:
-        print(f"  Répondez par {', '.join(allowed)}.")
+        _say(f"  Répondez par {', '.join(allowed)}.")
     return reply
 
 

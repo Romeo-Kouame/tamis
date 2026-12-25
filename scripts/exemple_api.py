@@ -10,6 +10,7 @@ import mimetypes
 import os
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import uuid
@@ -56,6 +57,14 @@ def formulaire(fichier: Path, champs: dict[str, str]) -> tuple[bytes, str]:
     return b"".join(parties), f"multipart/form-data; boundary={limite}"
 
 
+def lisible(objet: dict[str, object]) -> dict[str, object]:
+    """Un fichier piégé peut contenir des caractères qui commandent le terminal : on les retire."""
+    return {
+        cle: "".join(c for c in v if unicodedata.category(c)[0] != "C") if isinstance(v, str) else v
+        for cle, v in objet.items()
+    }
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # sinon Windows refuse certains caractères
     if not CLE or len(sys.argv) < 2:
@@ -74,7 +83,7 @@ def main() -> None:
     if tache["status"] != "completed":
         sys.exit(f"Échec : {tache['error']}")
 
-    resultat = json.loads(appeler("GET", chemin + "/result"))
+    resultat = json.loads(appeler("GET", chemin + "/result"), object_hook=lisible)
     print(f"\nQualité : {tache['quality']['before']} → {tache['quality']['after']} sur 100")
     print(resultat["message"] or resultat["answer"] or "")
     for decision in resultat["decisions"]:

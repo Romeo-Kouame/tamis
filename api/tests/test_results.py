@@ -178,6 +178,26 @@ def test_a_shared_link(tamis: Tamis, sales: bytes) -> None:
     assert open_link(tamis, newer).status_code == 404
 
 
+def test_a_shared_link_quotes_no_personal_value(tamis: Tamis, sales: bytes) -> None:
+    """Une correction d'écritures cite la valeur choisie : elle ne doit pas sortir par le lien."""
+    names = ("Awa Traoré", "Koffi Yao", "Mariam Bamba")
+    lines = sales.decode().splitlines()
+    rows = [f"{line};{names[i % 3]}" for i, line in enumerate(lines[1:])]
+    rows[3] = rows[3].replace("Awa Traoré", "awa traore")
+    content = "\n".join([lines[0] + ";Nom du client", *rows]).encode()
+    awa = tamis.key()
+    job = analyse(tamis, awa, content)
+    private = tamis.http.get(f"/v1/jobs/{job}/result", headers=awa).text
+    assert "traor" not in private.lower() and '"sha256"' in private  # rapport compris
+    url = tamis.http.post(f"/v1/jobs/{job}/share", headers=awa, json={}).json()["url"]
+    seen = open_link(tamis, url)
+    assert "traor" not in seen.text.lower() and "sha256" not in seen.text
+    # Les villes ne sont pas personnelles : le propriétaire voit la valeur, pas le lien.
+    assert "par « Bouaké »" in private and "par « Bouaké »" not in seen.text
+    titles = [e["title"] for e in seen.json()["result"]["corrections"]["journal"]]
+    assert "Réunir des écritures proches dans « Nom du client »" in titles
+
+
 def test_a_link_ends_with_the_job(tamis: Tamis, sales: bytes) -> None:
     awa = tamis.key()
     job = analyse(tamis, awa, sales)

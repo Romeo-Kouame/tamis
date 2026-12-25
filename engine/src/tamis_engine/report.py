@@ -56,9 +56,14 @@ class Report(FPDF):
         """Raccourcit un texte trop long pour sa place."""
         if self.get_string_width(text) <= width:
             return text
-        while text and self.get_string_width(text + "…") > width:
-            text = text[:-1]
-        return text + "…"
+        low, high = 0, len(text)  # par moitiés : une valeur peut compter des milliers de lettres
+        while low < high:
+            middle = (low + high + 1) // 2
+            if self.get_string_width(text[:middle] + "…") <= width:
+                low = middle
+            else:
+                high = middle - 1
+        return text[:low] + "…"
 
     def room(self, height: float) -> None:
         if self.get_y() + height > self.h - self.b_margin:

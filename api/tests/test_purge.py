@@ -50,7 +50,10 @@ def test_only_with_the_token(tamis: Tamis, start: Callable[..., Tamis]) -> None:
         assert closed.http.post(path, headers=headers).status_code == 401
 
 
-def test_expired_files_are_erased(tamis: Tamis, sales: bytes) -> None:
+def test_expired_files_are_erased(
+    tamis: Tamis, sales: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("tamis_api.jobs.MAX_WAITING", 4)
     awa = tamis.key()
     done, waiting, queued, kept = (
         tamis.send(awa, sales + bytes([10] * i), mode=mode).json()["id"]

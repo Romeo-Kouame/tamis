@@ -13,4 +13,4 @@ RUN uv sync --locked --no-dev --package tamis-api --no-editable --no-cache \
   && useradd --create-home tamis
 USER tamis
 ENV PATH="/app/.venv/bin:$PATH"
-CMD ["sh", "-c", "exec uvicorn --factory tamis_api.main:create_app --host 0.0.0.0 --port ${PORT:-8080} --no-access-log --no-server-header --timeout-graceful-shutdown 8"]
+CMD ["sh", "-c", "exec uvicorn --factory tamis_api.main:create_app --host 0.0.0.0 --port ${PORT:-8080} --no-access-log --no-server-header --limit-concurrency 300 --timeout-graceful-shutdown 8"]

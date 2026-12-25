@@ -309,6 +309,8 @@ def _merges(db: duckdb.DuckDBPyConnection, column: Column, found: Found) -> list
             ).fetchall()
         )
         title = f"Remplacer {count_of(spellings, 'écriture')} par « {target} »"
+        if column.sensitive:  # ce titre figure dans le rapport, fait pour être transmis
+            title = f"Réunir {count_of(spellings + 1, 'écriture')} proches dans « {column.name} »"
         result.append(
             Correction(
                 f"merge-{i}-{number}", CorrectionKind.MERGE, i, title, reason, count, examples,

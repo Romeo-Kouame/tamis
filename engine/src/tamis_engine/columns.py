@@ -95,7 +95,9 @@ SENSITIVE_NAMES = {
     r"\be?-?mails?\b|courriel": "adresse email",
     r"telephone|\btel\b|portable|\bmobile\b|\bphone\b|whatsapp": "numéro de téléphone",
     r"\bprenoms?\b|\bnoms?( de famille| complet| et prenoms?)?$|\b(first|last|full)[ _]?name\b"
-    r"|\bnom[ _](client|patient|eleve|chauffeur|employe)": "nom de personne",
+    r"|\bnoms?[ _]((du|de la|des?|de l'?)[ _]?)?(client|patient|eleve|etudiant|chauffeur|employe"
+    r"|salarie|vendeur|agent|beneficiaire|assure|parent|medecin|contact|responsable|titulaire)"
+    r"|\b(client|customer|patient|employee|student)[ _]name\b": "nom de personne",
     r"\badresse\b|\baddress\b": "adresse postale",
     r"naissance|\bbirth": "date de naissance",
     r"\biban\b|\brib\b|carte bancaire": "coordonnées bancaires",

@@ -26,6 +26,10 @@ function fermee() {
   ouvert.value = false
   bouton.value?.focus({ preventScroll: true })
 }
+/* Après une déconnexion, la personne suivante sur cet ordinateur ne doit rien relire. */
+watch(useCompte(), (compte, avant) => {
+  if (avant && !compte) tours.value = []
+})
 watch(() => route.path, () => ouvert.value && petit() && fermer())
 
 async function montrer() {

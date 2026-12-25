@@ -1,6 +1,7 @@
 import struct
 import time
 import zipfile
+import zlib
 from pathlib import Path
 
 import duckdb
@@ -189,6 +190,12 @@ def test_corrupted_workbook(tmp_path: Path) -> None:
     assert rejected(tmp_path, path) == "damaged"
 
 
+def test_control_characters_leave_the_column_names(tmp_path: Path) -> None:
+    text = "\0=LIEN(1);prix\x1b[2J\n" + "a;1\n" * 1000
+    imported, _ = load(tmp_path, text.encode("utf-16"))
+    assert imported.columns == ("=LIEN(1)", "prix[2J")
+
+
 def test_other_archive(tmp_path: Path) -> None:
     path = tmp_path / "autre.xlsx"
     with zipfile.ZipFile(path, "w") as archive:
@@ -219,6 +226,49 @@ def test_zip_bomb_with_a_false_size(tmp_path: Path) -> None:
     assert rejected(tmp_path, path) == "damaged"
 
 
+@pytest.mark.parametrize("method", [zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA, zipfile.ZIP_ZSTANDARD])
+def test_unusual_compression(tmp_path: Path, method: int) -> None:
+    """Excel n'en écrit pas, et Python les ouvrirait d'un seul bloc en mémoire."""
+    target = tmp_path / "piege.xlsx"
+    source = workbook(tmp_path, {"A": [["a"], [1]]})
+    with zipfile.ZipFile(source) as old, zipfile.ZipFile(target, "w", method) as new:
+        for name in old.namelist():
+            new.writestr(name, old.read(name))
+    assert rejected(tmp_path, target) == "damaged"
+
+
+def test_a_false_size_with_the_right_checksum(tmp_path: Path) -> None:
+    """La taille annoncée et sa somme de contrôle décrivent seulement le début du contenu."""
+    sheet = b"<x>" + b" " * 120_000_000
+    content = _replace_sheet(workbook(tmp_path, {"A": [["a"], [1]]}), sheet).read_bytes()
+    for true, false in ((len(sheet), 500), (zlib.crc32(sheet), zlib.crc32(sheet[:500]))):
+        content = content.replace(struct.pack("<I", true), struct.pack("<I", false))
+    path = tmp_path / "faux.xlsx"
+    path.write_bytes(content)
+    with zipfile.ZipFile(path) as archive:
+        assert archive.testzip() is None  # le contrôle habituel ne voit rien
+    assert rejected(tmp_path, path) == "damaged"
+
+
+@pytest.mark.parametrize("place", ["xl/ailleurs/feuille.bin", "XL/Feuille.XML"])
+def test_far_cell_in_another_folder(tmp_path: Path, place: str) -> None:
+    source = _sheet(tmp_path, '<row r="1048576"><c r="XFD1048576"><v>1</v></c></row>')
+    for link in (f"/{place}", place.lower(), place[3:]):
+        path = tmp_path / "deplace.xlsx"
+        with zipfile.ZipFile(source) as old, zipfile.ZipFile(path, "w") as new:
+            for name in old.namelist():
+                content = old.read(name).replace(b"/xl/worksheets/sheet1.xml", link.encode())
+                new.writestr(place if "worksheets/sheet" in name else name, content)
+        assert rejected(tmp_path, path) == "too_large_unzipped"
+
+
+def test_two_files_with_the_same_name(tmp_path: Path) -> None:
+    path = workbook(tmp_path, {"A": [["a"], [1]]})
+    with zipfile.ZipFile(path, "a") as archive:
+        archive.writestr("XL/worksheets/Sheet1.xml", "<x/>")
+    assert rejected(tmp_path, path) == "damaged"
+
+
 def _sheet(folder: Path, rows: str, encoding: str = "UTF-8", sheets: int = 1) -> Path:
     names = [f"F{i}" for i in range(sheets)]
     sheet = (
@@ -242,6 +292,13 @@ def _sheet(folder: Path, rows: str, encoding: str = "UTF-8", sheets: int = 1) ->
 def test_far_cell(tmp_path: Path, far: str) -> None:
     for encoding in ("UTF-8", "UTF-16"):
         assert rejected(tmp_path, _sheet(tmp_path, far, encoding)) == "too_large_unzipped"
+
+
+def test_too_many_empty_cells(tmp_path: Path) -> None:
+    filled = '<row r="3"><c r="A3"><v>2</v></c></row>'
+    path = _sheet(tmp_path, f'<row r="2">{"<c/>" * 4_000}</row>{filled}')
+    assert import_file(path, tmp_path).rows == 2
+    assert rejected(tmp_path, path, limits=Limits(cells=3_000)) == "too_large_unzipped"
 
 
 def test_many_hollow_sheets(tmp_path: Path) -> None:

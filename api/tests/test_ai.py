@@ -11,7 +11,7 @@ from typing import Any
 import pytest
 from helpers import Tamis
 from tamis_api import assistant as ai
-from tamis_api.assistant import Assistant, Groq, Reply, Unavailable, open_assistant
+from tamis_api.assistant import PUBLIC_SHARE, Assistant, Groq, Reply, Unavailable, open_assistant
 from tamis_api.explain import RULES, Question, _checked, _Fact
 
 QUESTION = Question("consigne", "{}", {"type": "object"})
@@ -197,6 +197,15 @@ def test_daily_limit_and_retry(start: Callable[..., Tamis]) -> None:
     tamis.sql("DELETE FROM llm_usage_daily")
     assert helper.ask(huge, "d") is None
     assert len(provider.questions) == 3
+
+
+def test_visitors_leave_a_share_to_clients(start: Callable[..., Tamis]) -> None:
+    services = start(ai_daily_calls=4).app.state.services
+    provider = Fake(lambda _: {"ok": True})
+    helper = Assistant(provider, services.settings, services.database)  # type: ignore[arg-type]
+    asked = [helper.ask(QUESTION, "assistant", PUBLIC_SHARE) for _ in range(4)]
+    assert asked == [{"ok": True}] * 3 + [None]
+    assert helper.ask(QUESTION, "question") == {"ok": True}
 
 
 def test_no_key_means_no_ai(tamis: Tamis) -> None:

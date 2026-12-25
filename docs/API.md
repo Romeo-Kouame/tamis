@@ -152,7 +152,8 @@ POST /v1/jobs/ID/compare
 |---|---|
 | Analyses | 20 par jour et par clé. Le compteur repart à minuit UTC. Supprimer une analyse ne rend pas de crédit ; un fichier refusé à l'envoi ne compte pas. |
 | Requêtes | 60 par minute |
-| File d'attente | 5 analyses, tous clients confondus |
+| Fichiers envoyés | Un à la fois, 60 par heure, même refusés |
+| File d'attente | 5 analyses, tous clients confondus, dont 3 pour vous |
 | Durée d'une analyse | 4 minutes |
 | Taille d'un fichier | 10 Mo, 200 colonnes, 3 millions de cellules |
 | Conservation | 7 jours. `DELETE /v1/jobs/ID` efface tout immédiatement. |

@@ -22,7 +22,8 @@ one_at_a_time = asyncio.Lock()
 ESSAI_SHA256 = "143379b6db45fc90b0d31e7bff9a67b585761de0d8b0a597a19a2d83c8f2802b"
 ESSAIS_PAR_HEURE = 12
 jetons: dict[str, float] = {}
-emissions: deque[float] = deque()
+PAR_VISITEUR = 4
+emissions: deque[tuple[float, str]] = deque()
 
 
 def check_token(authorization: Annotated[str, Header()] = "") -> None:
@@ -45,15 +46,16 @@ def health() -> dict[str, object]:
 
 
 @app.post("/essai/jeton", dependencies=[Depends(check_token)])
-async def creer_jeton() -> dict[str, str]:
+async def creer_jeton(x_visitor_ip: Annotated[str, Header()] = "inconnue") -> dict[str, str]:
     now = time.monotonic()
-    while emissions and emissions[0] < now - 3600:
+    while emissions and emissions[0][0] < now - 3600:
         emissions.popleft()
-    if len(emissions) >= ESSAIS_PAR_HEURE:
+    siens = sum(visiteur == x_visitor_ip for _, visiteur in emissions)
+    if len(emissions) >= ESSAIS_PAR_HEURE or siens >= PAR_VISITEUR:
         raise HTTPException(429, "Trop d'essais cette heure-ci.")
     for old in [j for j, fin in jetons.items() if fin < now]:
         del jetons[old]
-    emissions.append(now)
+    emissions.append((now, x_visitor_ip))
     jeton = secrets.token_urlsafe(32)
     jetons[jeton] = now + 300
     return {"jeton": jeton}

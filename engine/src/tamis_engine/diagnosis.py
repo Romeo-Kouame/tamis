@@ -18,6 +18,7 @@ from tamis_engine.database import connect, lock
 from tamis_engine.sql import MACROS
 
 EXAMPLES = 5
+MAX_COMPARED = 5_000  # écritures différentes dans une colonne
 MIN_VALUES_FOR_OUTLIERS = 20
 MARKED = "signalée à la vérification"
 
@@ -232,7 +233,8 @@ def _variants(db: duckdb.DuckDBPyConnection, column: Column) -> None:
         spellings.setdefault(key or value, []).append((value, count))
     preferred = {key: _best_spelling(options) for key, options in spellings.items()}
     totals = {key: sum(count for _, count in options) for key, options in spellings.items()}
-    merged = _similar(db, totals, preferred)
+    # Comparer chaque écriture à toutes les autres n'a de sens que pour une vraie catégorie.
+    merged = _similar(db, totals, preferred) if len(totals) <= MAX_COMPARED else {}
 
     changes = []
     for value, key, _ in counts:
