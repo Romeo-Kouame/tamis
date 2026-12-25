@@ -292,7 +292,9 @@ test('l\'assistant répond aux questions fréquentes, et reste utile sans IA', a
   assert.equal(await boite.getByRole('button', { name: 'Envoyer la question' }).isDisabled(), true)
   await champ.fill('Puis-je envoyer un PDF ?')
   await page.keyboard.press('Enter')
-  await boite.getByText(/Réponse rédigée par une IA|ne peut pas répondre pour le moment/).waitFor({ timeout: 30_000 })
+  // Sans clé d'IA, les passages trouvés dans la documentation remplacent la réponse rédigée.
+  await boite.getByText(/Réponse rédigée par une IA|dit de plus proche/).waitFor({ timeout: 30_000 })
+  await boite.getByText(/Pas de PDF/).first().waitFor({ state: 'attached' })
   // La conversation suit le visiteur d'une page à l'autre ; Échap rend la main au bouton.
   await boite.getByRole('link', { name: 'Lire les conditions' }).click()
   await page.waitForURL('**/conditions')

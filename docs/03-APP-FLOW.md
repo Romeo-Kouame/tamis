@@ -91,9 +91,11 @@ Présent sur toutes les pages, y compris privées.
 |---|---|
 | Clic sur « Une question ? » | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
 | Clic sur une question fréquente | Réponse immédiate, avec un lien vers la page utile |
-| Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis la réponse, signalée comme rédigée par une IA |
+| Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis la réponse, signalée comme rédigée par une IA, avec ses sources |
+| Clic sur une source | Le passage utilisé s'ouvre, avec un lien vers le document complet |
+| IA indisponible | Les trois passages les plus proches s'affichent à la place de la réponse |
 | Question hors sujet ou sans réponse connue | L'assistant le dit et donne l'adresse de l'auteur |
-| Panne, ou plus de 12 questions en une heure | Message clair ; les questions fréquentes restent utilisables |
+| Serveur en panne, ou plus de 12 questions en une heure | Message clair ; les questions fréquentes restent utilisables |
 | Clic sur un lien | La page s'ouvre ; la conversation est gardée, et le panneau se ferme sur téléphone |
 | Échap ou « Fermer » | Le panneau se referme et le clavier revient sur le bouton |
 

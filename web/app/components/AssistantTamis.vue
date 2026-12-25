@@ -2,7 +2,8 @@
 /* L'assistant : questions fréquentes sans IA, questions libres par l'API. La conversation reste dans cette page. */
 import { ArrowUp, MessageCircleQuestion, X } from '@lucide/vue'
 
-interface Tour { question: string, reponse: string, page?: string, etat: 'attente' | 'ia' | 'ecrite' | 'inconnue' | 'panne' }
+interface Source { title: string, place: string, url: string, text: string }
+interface Tour { question: string, reponse: string, page?: string, sources?: Source[], etat: 'attente' | 'ia' | 'ecrite' | 'passages' | 'inconnue' | 'panne' }
 const { appeler, patienter } = useApi(), route = useRoute()
 const boite = useTemplateRef('boite'), bouton = useTemplateRef('bouton'), champ = useTemplateRef('champ'), fil = useTemplateRef('fil'), corps = useTemplateRef('corps')
 const id = useId()
@@ -48,11 +49,11 @@ async function envoyer() {
   const tour = tours.value.at(-1)!
   try {
     const r = await patienter(
-      () => appeler<{ status: 'answered' | 'unknown' | 'unavailable', answer: string | null, page: string | null }>('questions', { method: 'POST', body: { question, previous } }),
+      () => appeler<{ status: 'answered' | 'unknown' | 'passages', answer: string | null, page: string | null, sources: Source[] }>('questions', { method: 'POST', body: { question, previous } }),
       oui => dort.value = oui,
     )
-    if (r.status === 'answered' && r.answer) Object.assign(tour, { reponse: r.answer, page: r.page ?? undefined, etat: 'ia' })
-    else tour.etat = r.status === 'unknown' ? 'inconnue' : 'panne'
+    if (r.status === 'answered' && r.answer) Object.assign(tour, { reponse: r.answer, page: r.page ?? undefined, sources: r.sources, etat: 'ia' })
+    else Object.assign(tour, { sources: r.sources, etat: r.status === 'passages' ? 'passages' : 'inconnue' })
   }
   catch (e) {
     Object.assign(tour, {
@@ -84,9 +85,17 @@ async function envoyer() {
               <p v-if="t.etat === 'attente'" class="attente"><i /><i /><i /><span>{{ dort ? 'Le serveur se réveille…' : 'Tamis cherche…' }}</span></p>
               <p v-else-if="t.etat === 'inconnue'">Je n'ai pas la réponse à cette question. Je connais seulement Tamis : son fonctionnement, ses limites et vos données. Pour le reste, écrivez à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>.</p>
               <p v-else-if="t.etat === 'panne'">{{ t.reponse || 'L\'assistant ne peut pas répondre pour le moment.' }} Les questions proposées marchent toujours, et vous pouvez écrire à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>.</p>
+              <p v-else-if="t.etat === 'passages'">L'IA ne répond pas pour le moment. Voici ce que la documentation dit de plus proche :</p>
               <p v-else><TexteTamis :texte="t.reponse ?? ''" /></p>
+              <div v-if="t.sources?.length" class="sources">
+                <p v-if="t.etat === 'ia'" class="muet petit">Réponse rédigée par une IA à partir de {{ t.sources.length > 1 ? 'ces passages' : 'ce passage' }} :</p>
+                <details v-for="s in t.sources" :key="s.url + s.text" :open="t.etat === 'passages' && s === t.sources[0]">
+                  <summary><strong>{{ s.title }}</strong><span>{{ s.place }}</span></summary>
+                  <p class="extrait">{{ s.text }}</p>
+                  <NuxtLink :to="s.url" :target="s.url.startsWith('/') ? undefined : '_blank'">Ouvrir la source</NuxtLink>
+                </details>
+              </div>
               <NuxtLink v-if="t.page && t.page !== route.path" class="lien" :to="t.page">{{ PAGES_AIDE[t.page] }}</NuxtLink>
-              <p v-if="t.etat === 'ia'" class="muet petit">Réponse rédigée par une IA.</p>
             </div>
           </li>
         </ol></div>
@@ -124,6 +133,16 @@ ol { display: grid; gap: 22px; }
 ol li { display: grid; gap: 12px; animation: monte .32s var(--sortie); }
 .question { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: 14px 14px 4px; background: var(--brume); overflow-wrap: anywhere; }
 .reponse { display: grid; justify-items: start; gap: 8px; padding-left: 14px; border-left: 2px solid var(--action); overflow-wrap: anywhere; }
+.sources { display: grid; gap: 6px; width: 100%; }
+details { border-radius: 10px; background: var(--brume); }
+summary { display: grid; gap: 2px; min-height: 44px; align-content: center; padding: 8px 34px 8px 12px; border-radius: 10px; cursor: pointer; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; position: absolute; right: 15px; top: calc(50% - 6px); width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .25s var(--sortie); }
+details[open] summary::after { transform: translateY(4px) rotate(225deg); }
+summary strong { font-weight: 600; }
+summary span { color: var(--gris); font-size: 14px; }
+.extrait { max-height: 220px; overflow-y: auto; margin: 0 12px; padding-top: 4px; font-size: 15px; white-space: pre-line; }
+details a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 12px; }
 /* Pendant l'attente seulement : trois grains passent la maille. */
 .attente { display: flex; align-items: center; gap: 6px; color: var(--gris); }
 .attente i { width: 8px; height: 8px; border-radius: 2px; background: var(--action); animation: passe 1s infinite var(--sortie); }

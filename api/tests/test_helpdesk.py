@@ -8,10 +8,10 @@ import pytest
 from helpers import RELAY, Tamis
 from tamis_api.assistant import Assistant, Reply, Unavailable, open_helper
 from tamis_api.explain import Question
-from tamis_api.helpdesk import RULES
+from tamis_api.helpdesk import GIVEN, RULES
 
 ASKED = {"question": "Est-ce gratuit ?"}
-GOOD = {"connu": True, "reponse": "Oui, Tamis est **gratuit**.", "page": "/conditions"}
+GOOD = {"connu": True, "reponse": "Oui, Tamis est **gratuit**.", "sources": [1]}
 
 
 class Fake:
@@ -42,15 +42,20 @@ def ask(tamis: Tamis) -> Callable[..., Any]:
 def test_an_answer(ask: Callable[..., Any]) -> None:
     before = {"question": "Bonjour", "answer": "Bonjour."}
     answer, fake = ask(GOOD, {**ASKED, "previous": [before]})
-    assert answer.json() == {
-        "status": "answered", "answer": "Oui, Tamis est gratuit.", "page": "/conditions",
-    }  # fmt: skip
     [question] = fake.questions
     assert question.system == RULES
-    assert json.loads(question.content) == {
-        "echanges": [{"question": "Bonjour", "reponse": "Bonjour."}],
-        "question": "Est-ce gratuit ?",
-    }
+    sent = json.loads(question.content)
+    assert sent["echanges"] == [{"question": "Bonjour", "reponse": "Bonjour."}]
+    assert sent["question"] == "Est-ce gratuit ?"
+    assert [p["numero"] for p in sent["passages"]] == list(range(1, GIVEN + 1))
+    first = sent["passages"][0]
+    assert first["titre"] == "Prix"
+    [source] = answer.json().pop("sources")
+    assert (source["title"], source["text"]) == (first["titre"], first["texte"])
+    assert source["url"].startswith("https://github.com/Romeo-Kouame/tamis/blob/main/")
+    assert {k: v for k, v in answer.json().items() if k != "sources"} == {
+        "status": "answered", "answer": "Oui, Tamis est gratuit.", "page": "/conditions",
+    }  # fmt: skip
 
 
 @pytest.mark.parametrize(
@@ -60,16 +65,37 @@ def test_an_answer(ask: Callable[..., Any]) -> None:
         ({**GOOD, "reponse": ""}, "unknown"),
         ({**GOOD, "reponse": "Voyez https://exemple.org"}, "unknown"),
         ({**GOOD, "reponse": "x" * 901}, "unknown"),
-        ("texte", "unavailable"),
-        (Unavailable("http_500"), "unavailable"),
+        ({**GOOD, "sources": []}, "unknown"),
+        ({**GOOD, "sources": [0, 99, -1, "1"]}, "unknown"),
+        ("texte", "passages"),
+        (Unavailable("http_500"), "passages"),
     ],
 )
 def test_no_doubtful_answer(ask: Callable[..., Any], reply: Any, status: str) -> None:
-    assert ask(reply)[0].json() == {"status": status, "answer": None, "page": None}
+    """Sans IA, les passages trouvés. Une réponse douteuse n'est jamais montrée."""
+    body = ask(reply)[0].json()
+    assert (body["status"], body["answer"], body["page"]) == (status, None, None)
+    assert len(body["sources"]) == (3 if status == "passages" else 0)
 
 
-def test_an_unknown_page_is_dropped(ask: Callable[..., Any]) -> None:
-    assert ask({**GOOD, "page": "https://exemple.org"})[0].json()["page"] is None
+def test_a_source_is_cited_once(ask: Callable[..., Any]) -> None:
+    sources = ask({**GOOD, "sources": [2, 1, 2, 40]})[0].json()["sources"]
+    assert len(sources) == 2
+    assert sources[1]["title"] == "Prix"
+
+
+def test_a_follow_up_is_understood(ask: Callable[..., Any]) -> None:
+    before = {"question": "Quelle taille de fichier est acceptée ?", "answer": "10 Mo."}
+    _, fake = ask(GOOD, {"question": "Et pour Excel ?", "previous": [before]})
+    titles = [p["titre"] for p in json.loads(fake.questions[0].content)["passages"]]
+    assert "Formats et taille des fichiers acceptés" in titles
+    assert len(titles) == GIVEN
+
+
+def test_a_question_without_useful_words(ask: Callable[..., Any]) -> None:
+    _, fake = ask(GOOD, {"question": "C'est quoi ce truc ?"})
+    titles = [p["titre"] for p in json.loads(fake.questions[0].content)["passages"]]
+    assert "À quoi sert Tamis" in titles
 
 
 @pytest.mark.parametrize(
@@ -101,6 +127,6 @@ def test_a_visitor_is_limited_alone(ask: Callable[..., Any]) -> None:
 def test_without_a_key(tamis: Tamis) -> None:
     services = tamis.app.state.services
     assert open_helper(services.settings, services.database) is None
-    assert tamis.http.post("/v1/questions", json=ASKED, headers=RELAY).json()["status"] == (
-        "unavailable"
-    )
+    answer = tamis.http.post("/v1/questions", json=ASKED, headers=RELAY).json()
+    assert answer["status"] == "passages"
+    assert answer["sources"][0]["title"] == "Prix"

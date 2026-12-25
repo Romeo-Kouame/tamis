@@ -169,7 +169,7 @@ Un état associe toujours couleur, signe et mot.
 | **Score de qualité** | Grand nombre et quatre barres. Pas de cadran. |
 | **Tableau de données** | Police Mono, en-tête fixe. Une valeur manquante s'affiche « vide », en gris. |
 | **Fenêtre de dialogue** | Titre en question, conséquence, deux boutons. Départ sur « Annuler ». |
-| **Assistant** | Bouton à contour en bas à droite, icône seule sur téléphone ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`. Trois grains passent la maille pendant l'attente seulement. |
+| **Assistant** | Bouton à contour en bas à droite, icône seule sur téléphone ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. |
 | **Message temporaire** | Pour les réussites simples. Une erreur reste affichée jusqu'à sa résolution. |
 
 **Icônes** : Lucide, trait de 1,75 px, taille 20 px, avec un texte. Seuls le bouton de thème et ceux dont le dessin suffit (supprimer, tourner) s'affichent sans ; leur nom reste lu par les lecteurs d'écran. Pas d'émoji.

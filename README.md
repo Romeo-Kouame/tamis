@@ -18,6 +18,7 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 - **Statistiques prudentes** : chaque écart est testé, corrigé pour les comparaisons multiples et vérifié par une seconde méthode. Sur 264 tableaux tirés au hasard, aucune décision n'a reçu une confiance élevée.
 - **Tableau de bord instantané** : les filtres se calculent dans le navigateur à partir de sommes préparées par DuckDB ; un test vérifie que les deux donnent les mêmes totaux.
 - **Isolation vérifiée** : chaque clé ne voit que ses analyses, grâce aux règles de PostgreSQL (RLS). Les tests tournent sur une vraie base, avec demandes simultanées et pannes provoquées.
+- **Assistant fondé sur un RAG** : recherche par mots (BM25) et par sens (vecteurs) dans la documentation, puis réponse rédigée par une IA qui cite ses passages. Sur 32 questions jamais utilisées pour le régler, la bonne source est trouvée plus de 9 fois sur 10. [Fonctionnement et mesures](docs/02-TRD.md#recherche-dans-la-documentation-rag)
 - **Accessibilité** : utilisable au clavier, thèmes clair et sombre, mouvement réduit, chaque graphique disponible en tableau.
 
 ## Technologies
