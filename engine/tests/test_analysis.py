@@ -453,8 +453,8 @@ def test_sample_and_matrix(tmp_path: Path) -> None:
     ],
 )  # fmt: skip
 def test_formulas_are_neutralised(cell: str, risky: bool) -> None:
-    found = duckdb.execute(f"SELECT {_safe('$1')}", [cell]).fetchone()
-    assert found == (("'" if risky else "") + cell,)
+    found = duckdb.execute(f"SELECT {_safe('$1')}", [cell]).fetchall()
+    assert found == [(("'" if risky else "") + cell,)]
 
 
 def test_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
