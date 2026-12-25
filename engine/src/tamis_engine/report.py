@@ -9,8 +9,8 @@ from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
 from tamis_engine.cleaning import Status
-from tamis_engine.cube import aggregate, shown
 from tamis_engine.decisions import CONFIDENCE_NAMES, Confidence
+from tamis_engine.filters import aggregate, shown
 from tamis_engine.wording import number, period_name
 
 FONTS = Path(__file__).parent / "fonts"

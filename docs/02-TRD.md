@@ -50,7 +50,7 @@ En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et 
 | Stockage intermédiaire | Parquet | Compact et typé | |
 | Lecture Excel | python-calamine | Rapide et léger | openpyxl : plus lent |
 | API | FastAPI, Pydantic | Validation et documentation automatiques | Django : trop large |
-| Accès à la base | SQLAlchemy, psycopg 3, Alembic | Standard, migrations versionnées | |
+| Accès à la base | psycopg 3 ; Alembic pour les migrations | Requêtes SQL directes, visibles et peu nombreuses | SQLAlchemy sur le serveur : mémoire en plus, sans besoin réel |
 | File de tâches | Table PostgreSQL | Pas de service en plus | Redis et Celery |
 | PDF | fpdf2, graphiques dessinés en vectoriel | Pas de dépendance système sous Windows ; léger en mémoire | WeasyPrint : bibliothèques natives |
 | Interface | Vue 3 avec Nuxt 4, TypeScript | Choix du propriétaire ; pages publiques générées à l'avance, bon pour la démo et le référencement | Vue seul : ni pages prégénérées ni relais serveur intégrés |
@@ -125,7 +125,23 @@ Le compte Neon est géré par Vercel : la base `tamis-db` a été créée depuis
 
 L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
 
-**Réglages à contrôler après chaque changement de configuration** : `limitOverride` et `sleepApplication`, écrits dans `railway.json`, n'ont pas été appliqués au premier déploiement. Ils ont été posés par l'API de Railway. `railway.json` est de plus déprécié et accepté jusqu'au 1er janvier 2027 : la version finale utilisera `.railway/railway.ts`.
+**Mesures de l'API finale (25 décembre 2026)**, service `tamis-api`, 0,5 Go et 1 processeur :
+
+| Vérification | Résultat |
+|---|---|
+| CSV de 47 Ko, de l'envoi au PDF téléchargé | 20 s |
+| CSV de 10,3 Mo, de l'envoi au PDF téléchargé | 27 s |
+| Excel de 8,1 Mo, analyse seule | 24 s |
+| Mémoire maximale relevée par Railway | 304 Mo sur 512 |
+| Même envoi répété avec la même `Idempotency-Key` | Une seule analyse |
+| Suppression d'une analyse | 13 objets sur 13 effacés du bucket |
+| 150 appels avec une adresse falsifiée (`X-Real-IP`) | Bloqués à partir de 120 par minute |
+| Journaux | Ni nom de fichier, ni objectif, ni clé |
+| Réveil après mise en veille | 6,3 s pour la première réponse, base comprise, puis 0,5 s |
+
+**Deux services Railway** : `tamis-api` est l'API. `api` est le prototype, gardé pour la page `/essai` jusqu'à l'ouverture de l'interface privée.
+
+**Réglages de `tamis-api`** : ils sont posés par l'API de Railway, sans `railway.json`, qui est déprécié. Dockerfile `api/Dockerfile`, contrôle `/health`, 0,5 Go, 1 processeur, mise en veille, région `europe-west4`. À contrôler après chaque changement : sur le prototype, la limite de mémoire et la mise en veille n'avaient pas été appliquées au premier déploiement.
 
 ## 5. Organisation du code
 
@@ -226,8 +242,9 @@ Mesure du 25 décembre 2026, sur PC : 154 280 lignes nettoyées en 18 s, mémoir
 Pour que chaque clic réponde immédiatement, le moteur prépare un **cube** : des sommes et des effectifs déjà regroupés par période et par catégorie, sans aucune ligne d'origine. Le navigateur filtre ce cube sans appeler le serveur.
 
 - **Contenu** : une dimension de temps, 3 catégories au plus et 4 mesures au plus. Au-delà de 12 valeurs, une catégorie est réduite aux 11 principales et à « Autres ».
-- **Limite** : 50 000 cases non vides. Au-delà, une catégorie est retirée du cube et passe par `/query`.
-- **Exactitude** : sommes, moyennes et taux se recalculent depuis les sommes et les effectifs. Les médianes et le nombre de valeurs distinctes ne le permettent pas et passent par `/query`.
+- **Limite** : 50 000 cases non vides. Au-delà, une catégorie est retirée du cube.
+- **Exactitude** : sommes, moyennes et taux se recalculent depuis les sommes et les effectifs. Les médianes et le nombre de valeurs distinctes ne le permettent pas : ils sont dans le résultat, sans filtre.
+- **`/query`** : même calcul, fait par le serveur, pour les programmes. Il n'ouvre pas les données : une seule analyse à la fois reste chargée en mémoire.
 - **Contrôle** : un test compare des filtres tirés au hasard avec le même calcul fait par DuckDB.
 - **Démo** : elle embarque son cube, donc tous ses filtres fonctionnent sans serveur.
 
@@ -246,10 +263,12 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/jobs/{id}/corrections` | Corrections proposées |
 | `POST /v1/jobs/{id}/decisions` | Feuille choisie, types corrigés, corrections acceptées ou refusées |
 | `GET /v1/jobs/{id}/result` | Résultat JSON |
-| `POST /v1/jobs/{id}/query` | Données filtrées, si le cube ne suffit pas (section 6.6) |
+| `GET /v1/jobs/{id}/dashboard` | Cube du tableau de bord (section 6.6) |
+| `POST /v1/jobs/{id}/query` | Chiffres du cube, filtrés par le serveur |
 | `GET /v1/jobs/{id}/files/{type}` | Télécharger un export |
 | `DELETE /v1/jobs/{id}` | Supprimer la tâche et ses fichiers |
-| `POST /v1/keys`, `GET /v1/keys`, `DELETE /v1/keys/{id}` | Gérer les clés (propriétaire) |
+| `GET /v1/me` | Son accès et sa consommation du jour |
+| `POST /v1/keys`, `GET /v1/keys`, `PATCH /v1/keys/{id}`, `DELETE /v1/keys/{id}` | Gérer les clés (propriétaire) |
 | `POST /v1/file-tokens` | Jeton à usage unique pour un envoi ou un téléchargement (propriétaire) |
 | `POST /v1/session`, `DELETE /v1/session` | Connexion et déconnexion (propriétaire) |
 | `GET /health` | État du service |
@@ -266,6 +285,17 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 2. Un répartiteur prend la plus ancienne (`FOR UPDATE SKIP LOCKED`) et lance **un processus séparé**, ce qui libère la mémoire à la fin.
 3. Le processus est arrêté après 4 minutes, avant la mise en veille possible du service (5 à 10 minutes sans trafic sortant).
 4. Au démarrage, les tâches interrompues sont relancées une fois, puis marquées en échec.
+
+Le processus d'analyse ne reçoit aucun secret : ni adresse de base, ni clé. Un fichier piégé n'y trouverait rien.
+
+**Mesures du 25 décembre 2026** (conteneur Docker, 0,5 Go, 1 processeur, vrai moteur) :
+
+| Vérification | Résultat |
+|---|---|
+| CSV de 10,3 Mo, 98 472 lignes | 22 s de l'envoi au rapport, 239 Mo au pic |
+| Excel de 8,1 Mo, 150 000 lignes | 35 s, 331 Mo au pic |
+| 3 envois de 10 Mo en même temps | Tous acceptés, aucun arrêt par manque de mémoire |
+| Serveur coupé pendant une analyse | Les 3 analyses se terminent après le redémarrage |
 
 ## 8. IA
 
@@ -293,7 +323,7 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | Clés API | 256 bits aléatoires, préfixe visible `tamis_`, seule l'empreinte SHA-256 est stockée |
 | Mot de passe | Argon2id ; compte créé en ligne de commande, pas d'inscription |
 | Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures, révocable côté serveur |
-| Connexion | 5 essais par quart d'heure, message unique |
+| Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais |
 | Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
 | Fichiers | Limite appliquée pendant l'envoi, contenu réel vérifié, taille décompressée des Excel plafonnée à 100 Mo, nom de fichier jamais utilisé comme chemin |
 | DuckDB | Accès aux fichiers externes et installation d'extensions désactivés après l'import |
@@ -322,7 +352,9 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 
 ### Variables d'environnement
 
-`APP_ENV`, `DATABASE_URL_API`, `DATABASE_URL_SYSTEM`, `DATABASE_URL_MIGRATION` (absente du serveur), `RELAY_SECRET`, `IP_HASH_SECRET`, `STORAGE_BACKEND`, `STORAGE_PATH`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `LLM_PROVIDER`, `LLM_MODEL`, `GROQ_API_KEY`, `OLLAMA_URL`, `WEB_ORIGIN`, `MAX_UPLOAD_MB`, `DUCKDB_MEMORY_LIMIT`, `MAINTENANCE_TOKEN`
+`APP_ENV`, `DATABASE_URL_API`, `DATABASE_URL_SYSTEM`, `DATABASE_URL_MIGRATION` (absente du serveur), `RELAY_SECRET`, `IP_HASH_SECRET`, `STORAGE_BACKEND`, `STORAGE_PATH`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `LLM_PROVIDER`, `LLM_MODEL`, `GROQ_API_KEY`, `OLLAMA_URL`, `WEB_ORIGIN`, `MAINTENANCE_TOKEN`
+
+Deux fichiers séparés, jamais versionnés : `.env` pour le PC, `.env.production` pour les commandes vers la base en ligne. Ils ne doivent pas viser la même base : deux serveurs se prendraient leurs tâches.
 
 Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement par le serveur Nuxt, et `NUXT_PUBLIC_FILES_URL`, publique.
 

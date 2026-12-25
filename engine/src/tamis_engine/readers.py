@@ -50,7 +50,22 @@ NOT_A_TABLE = {
 }
 
 
+def check_file(path: Path, limits: Limits | None = None) -> str:
+    """Contrôle à la réception, sans lire le tableau : « csv », « xlsx » ou FileRejected."""
+    limits = limits or Limits()
+    if _is_archive(path, limits):
+        _check_archive(path, limits)
+        return "xlsx"
+    return _open_csv(path).file_format
+
+
 def open_source(path: Path, limits: Limits, sheet: str | None = None) -> Source:
+    if _is_archive(path, limits):
+        return _open_excel(path, limits, sheet)
+    return _open_csv(path)
+
+
+def _is_archive(path: Path, limits: Limits) -> bool:
     """Reconnaît le vrai type du fichier par son contenu, jamais par son nom."""
     size = path.stat().st_size
     if size == 0:
@@ -61,7 +76,7 @@ def open_source(path: Path, limits: Limits, sheet: str | None = None) -> Source:
     with path.open("rb") as file:
         head = file.read(8)
     if head.startswith(b"PK"):
-        return _open_excel(path, limits, sheet)
+        return True
     if head == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
         raise FileRejected(
             "old_or_protected",
@@ -71,7 +86,7 @@ def open_source(path: Path, limits: Limits, sheet: str | None = None) -> Source:
     for signature, what in NOT_A_TABLE.items():
         if head.startswith(signature):
             raise FileRejected("unsupported", f"Ce fichier est {what}. Envoyez un CSV ou un .xlsx.")
-    return _open_csv(path)
+    return False
 
 
 # --- CSV ---

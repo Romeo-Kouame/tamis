@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: tamis_migration
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans .env}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5433:5432" # 5432 est souvent pris par un PostgreSQL déjà installé
     volumes:
       - db:/var/lib/postgresql
     mem_limit: 256m

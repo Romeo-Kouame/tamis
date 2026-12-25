@@ -1,9 +1,11 @@
+import json
 from pathlib import Path
 
 import pytest
 from tamis_engine.columns import Column, ColumnType
 from tamis_engine.diagnosis import Diagnosis, IssueKind, diagnose
 from tamis_engine.importer import import_file
+from tamis_engine.pipeline import prepare
 
 
 def run(folder: Path, text: str) -> Diagnosis:
@@ -161,3 +163,22 @@ def test_hostile_names_and_folder(tmp_path: Path) -> None:
     diagnosis = run(folder, '"x\'); DROP TABLE data; --","a""b"\n\'; SELECT 1,2\nz,3\n')
     assert diagnosis.rows == 2
     assert (folder / "issues.parquet").exists()
+
+
+def test_resume_and_choices(tmp_path: Path) -> None:
+    """L'import est réutilisé, et les colonnes sensibles choisies remplacent la détection."""
+    source = tmp_path / "source"
+    source.write_text(
+        "Nom,Ville,Montant\n" + "".join(f"P{i},Abidjan,{i}\n" for i in range(40)), encoding="utf-8"
+    )
+    steps: list[str] = []
+    first = prepare(source, tmp_path, progress=steps.append)
+    assert steps == ["import", "diagnose", "propose"]
+    assert [bool(c.sensitive) for c in first.diagnosis.columns] == [True, False, False]
+    shown = json.loads((tmp_path / "preview.json").read_text(encoding="utf-8"))
+    assert shown["columns"][2]["readable"] == {"number": 40, "date": 0, "boolean": 0}
+
+    source.unlink()  # la reprise ne relit plus le fichier d'origine
+    second = prepare(source, tmp_path, sensitive={1})
+    assert second.imported == first.imported
+    assert [bool(c.sensitive) for c in second.diagnosis.columns] == [False, True, False]

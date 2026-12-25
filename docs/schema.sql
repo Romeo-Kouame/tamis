@@ -2,9 +2,17 @@
 -- Explications : 05-SCHEMA-BACKEND.md
 -- À exécuter avec le rôle de migration, propriétaire des tables.
 -- Les mots de passe des rôles sont définis à part, jamais dans ce fichier.
+-- C'est aussi la première migration : une base existante évolue par api/migrations/versions/,
+-- et ce fichier ne change plus.
 
-CREATE ROLE tamis_api    LOGIN NOBYPASSRLS;  -- requêtes faites au nom d'un client
-CREATE ROLE tamis_system LOGIN NOBYPASSRLS;  -- authentification, file de tâches, purge
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'tamis_api') THEN
+    CREATE ROLE tamis_api LOGIN NOBYPASSRLS;     -- requêtes faites au nom d'un client
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'tamis_system') THEN
+    CREATE ROLE tamis_system LOGIN NOBYPASSRLS;  -- authentification, file de tâches, purge
+  END IF;
+END $$;
 
 CREATE TYPE client_kind AS ENUM ('owner', 'key');
 CREATE TYPE job_status  AS ENUM ('queued', 'running', 'awaiting_review', 'completed', 'failed', 'expired');
