@@ -2,19 +2,22 @@
 
 | | |
 |---|---|
-| **Version** | 1.0 |
-| **Date** | 24 décembre 2026 |
+| **Version** | 2.0, refonte en cours (phase 2 : prototype à valider) |
+| **Date** | 25 décembre 2026 |
 | **Documents de référence** | [PRD 1.0](01-PRD.md), [App Flow 1.0](03-APP-FLOW.md) |
-| **Maquette cliquable** | [maquettes/index.html](maquettes/index.html) |
+| **Prototype de la refonte** | Page `/prototype` du site |
+| **Maquette de la version 1** | [maquettes/index.html](maquettes/index.html) |
 | **Document suivant** | Schéma backend |
 
-La maquette montre l'accueil, les corrections, les décisions, le tableau de bord et la charte. En cas d'écart avec ce document, **ce document fait foi**.
+En cas d'écart entre la maquette, le prototype et ce document, **ce document fait foi**. Les pages actuelles gardent le style de la version 1 jusqu'à la phase 3.
 
 ---
 
 ## 1. Direction
 
 **Idée : le tamis.** Des grains en désordre traversent une maille et en ressortent triés. Ce motif raconte le produit sans texte. Il sert au logo, à l'accueil, aux chargements et aux états vides.
+
+**Un grain, une ligne.** Un grain représente toujours une vraie ligne du fichier. Il tombe à l'import, reste sur la maille s'il pose problème, puis devient une barre, un point ou une case. Un décor de grains sans données derrière est interdit.
 
 **Personnalité** : précis, franc, calme.
 
@@ -61,6 +64,15 @@ L'application suit le thème clair ou sombre de l'appareil.
 
 **Règle du citron** : il désigne ce que Tamis retient. Une seule zone citron par écran : la décision principale, ou le bouton principal de l'accueil. Son texte est toujours `#14173A`. Le citron ne sert jamais de couleur de texte sur fond clair.
 
+### États de la donnée
+
+| État | Couleur des grains | Sens |
+|---|---|---|
+| Brut | `#8B91B8`, taille irrégulière | Pas encore vérifié |
+| Propre | `indigo`, ou `#B4BBFF` sur l'aplat de marque | Vérifié et compté |
+| Conclusion | `citron` | Une seule zone par écran |
+| Écarté ou négatif | `#FF8A4C` | Toujours avec un mot ou un signe |
+
 ### États
 
 | État | Texte clair / fond clair | Texte sombre / fond sombre | Signe |
@@ -88,10 +100,13 @@ Un état associe toujours couleur, signe et mot.
 
 **Atkinson Hyperlegible Next** pour toute l'interface, et sa version **Mono** pour les données brutes et le code. Elle a été conçue pour distinguer les caractères proches, comme `O` et `0` ou `l` et `1` : un vrai avantage quand on corrige des données. Licence libre (SIL OFL) ; fichiers hébergés avec l'application, sans appel à Google.
 
+**Tamis Titres** pour les titres et les grands chiffres. C'est Mona Sans, réduite aux caractères du français et à une largeur légèrement étendue : 31 Ko. Sa licence OFL réserve le nom « Mona », d'où le nouveau nom. Elle se régénère avec `scripts/police_titres.py`.
+
 | Usage | Taille | Graisse | Interligne |
 |---|---|---|---|
-| Titre d'accueil | 34 à 58 px | 700 | 1,08 |
-| Titre de page | 30 à 44 px | 700 | 1,08 |
+| Titre d'accueil | 36 à 72 px | 800 | 1,02 |
+| Titre de page | 30 à 54 px | 800 | 1,05 |
+| Grand chiffre | 64 à 116 px | 800 | 0,95 |
 | Titre de section | 24 px | 700 | 1,2 |
 | Titre de carte | 18 px | 700 | 1,3 |
 | Texte | 16 px | 400 | 1,55 |
@@ -105,6 +120,7 @@ Un état associe toujours couleur, signe et mot.
 
 ## 5. Mise en page
 
+- **Une scène dominante par écran**, en pleine largeur ; les détails en retrait. Pas de cadre systématique autour de chaque bloc.
 - **Largeur** : 1160 px maximum, marges de 16 px au moins.
 - **Espacements** : 4, 8, 12, 16, 24, 32, 48, 64 px.
 - **Arrondis** : boutons et champs 10 px, cartes 14 px, grandes zones 18 px.
@@ -144,10 +160,14 @@ Un état associe toujours couleur, signe et mot.
 | Répartition d'une valeur | Histogramme |
 | Lien entre deux mesures | Nuage de points |
 | Chiffre unique | Indicateur, sans graphique |
+| Deux catégories croisées | Carte de chaleur |
+| Étapes d'un traitement | Flux |
 
 - Le titre dit ce qui est mesuré ; l'unité est dessous.
 - Les barres partent toujours de zéro. Jamais deux échelles verticales.
-- Pas de camembert, de 3D ni de jauge circulaire.
+- Pas de camembert, de radar ni de jauge circulaire.
+- **3D** : interdite, sauf dans deux scènes validées, l'accueil et l'exploration à trois mesures. Elles ne remplacent jamais la preuve à plat, et une version légère existe toujours.
+- Un graphique qui change de forme déplace ses éléments : une case devient une barre, elle n'est pas remplacée.
 - Au survol et au clavier : valeur exacte. Bouton « Voir en tableau » sur chaque graphique.
 - Quadrillage discret. Seules les valeurs utiles sont écrites.
 
@@ -187,7 +207,9 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 
 | Moment | Mouvement | Durée |
 |---|---|---|
-| Accueil | Les grains tombent, traversent le tamis et forment les colonnes, puis s'arrêtent. Ils s'écartent au passage du curseur. | 3,6 s, une fois |
+| Accueil | Les grains tombent sur la maille, puis la scène suit la lecture : passage, tours par produit, puis par mois | 1,9 s, une fois ; ensuite selon le défilement |
+| Ouverture d'une preuve | La carte de décision s'agrandit, ses barres rejoignent celles des autres produits | 620 ms |
+| Lancement d'une analyse | Le bouton s'étire et devient la barre de progression, puis le bouton du résultat | 500 ms |
 | Changement d'écran | Fondu et légère montée ; le menu reste fixe, l'onglet actif glisse | 280 ms |
 | Arrivée des décisions | La carte principale d'abord, puis les autres ; les barres poussent depuis zéro | 500 à 600 ms |
 | Filtre du tableau de bord | La courbe se transforme, les nombres défilent, les barres se reclassent | 480 à 500 ms |
@@ -199,6 +221,7 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 - Une animation ne retarde jamais une action : un nouveau clic l'interrompt et repart de l'état affiché.
 - Une courbe se transforme depuis ses valeurs précédentes ; elle ne repart pas de zéro à chaque filtre.
 - Pas de mouvement permanent, de défilement détourné ni de texte qui apparaît lettre par lettre.
+- Une scène liée à la lecture suit le défilement normal de la page, dans les deux sens. Elle ne le bloque ni ne l'accélère, et ne dessine rien quand elle est immobile.
 - L'attente suit la vraie progression. On n'ajoute jamais de délai pour montrer l'animation.
 - Si l'appareil demande moins d'animations, le résultat s'affiche immédiatement.
 - Objectif : 60 images par seconde sur le PC du projet, 30 au minimum sur un téléphone modeste.
@@ -230,3 +253,13 @@ Objectif : WCAG 2.2, niveau AA.
 1. Thèmes clair et sombre dès la V1.
 2. Vouvoiement dans l'interface.
 3. Tableau de bord très interactif, site animé et fluide.
+
+## 13. Choix validés le 25 décembre 2026
+
+1. Direction « un grain, une ligne », avec l'indigo et le citron conservés.
+2. Mona Sans pour les titres et les grands chiffres.
+3. Deux scènes 3D, malgré la règle de la version 1.
+4. Three.js, D3 par morceaux et Lucide ; ni GSAP, ni ECharts, ni Lenis, ni Lottie.
+5. Écrans privés construits directement dans le nouveau style.
+
+Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissements, réalisables avec les animations du navigateur.

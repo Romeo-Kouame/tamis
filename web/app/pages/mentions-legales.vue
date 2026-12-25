@@ -12,7 +12,7 @@ useSeoMeta({ title: 'Mentions légales', description: 'Éditeur, hébergeurs et 
       <li>Serveur de l'essai en direct : Railway Corporation, 548 Market St Suite 68956, San Francisco, CA 94104, États-Unis. <a href="https://railway.com">railway.com</a></li>
     </ul>
     <h2>Droits d'utilisation</h2>
-    <p>Le code est public, sous <a href="https://github.com/Romeo-Kouame/tamis/blob/main/LICENSE">licence MIT</a>. Les polices Atkinson Hyperlegible Next et Mono sont sous licence SIL Open Font License 1.1.</p>
+    <p>Le code est public, sous <a href="https://github.com/Romeo-Kouame/tamis/blob/main/LICENSE">licence MIT</a>. Les polices Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono et Mona Sans (version réduite et renommée « Tamis Titres ») sont sous licence SIL Open Font License 1.1.</p>
     <p>Les ventes, produits et clients montrés sur ce site sont fictifs.</p>
     <p>Voir aussi la <NuxtLink to="/confidentialite">politique de confidentialité</NuxtLink> et les <NuxtLink to="/conditions">conditions d'utilisation</NuxtLink>.</p>
   </PageTexte>

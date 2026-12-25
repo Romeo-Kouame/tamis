@@ -131,7 +131,19 @@ Code minimal, destiné à répondre à des questions.
 
 **Terminé quand** : les chiffres sont identiques avec et sans IA, une panne de l'IA ne bloque rien, et un test prouve qu'aucune ligne de données ne sort.
 
-### Étape 8. Interface privée
+### Étape 8. Refonte visuelle et interface privée
+
+Fusion décidée le 25 décembre 2026 : les écrans privés sont construits directement dans le nouveau style. Chaque phase attend l'accord du propriétaire.
+
+- [x] Phase 1 : audit du site
+- [ ] Phase 2 : direction, système de design et prototype (page `/prototype`)
+- [ ] Phase 3 : accueil, démo, page API et écrans privés ci-dessous ; titres et conseils des décisions corrigés dans le moteur
+- [ ] Phase 4 : transformations, filtres et nouveaux graphiques
+- [ ] Phase 5 : les deux scènes 3D finalisées
+- [ ] Phase 6 : vrais téléphones, clavier, vitesse, tests de parcours automatiques
+
+Écrans privés, en phase 3 :
+
 
 - [ ] Connexion et relais Nuxt
 - [ ] Liste, nouvelle analyse, suivi en direct, vérification du fichier

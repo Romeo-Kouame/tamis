@@ -55,7 +55,9 @@ En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et 
 | PDF | fpdf2, graphiques dessinés en vectoriel | Pas de dépendance système sous Windows ; léger en mémoire | WeasyPrint : bibliothèques natives |
 | Interface | Vue 3 avec Nuxt 4, TypeScript | Choix du propriétaire ; pages publiques générées à l'avance, bon pour la démo et le référencement | Vue seul : ni pages prégénérées ni relais serveur intégrés |
 | Graphiques | Apache ECharts, vue-echarts | Compatible Vue, transitions et sélection de période intégrées | Recharts : réservé à React |
-| Animations | CSS, transitions de Vue, View Transitions, Canvas pour les grains | Aucune bibliothèque à charger | GSAP, Motion : inutiles pour ces besoins |
+| Animations | CSS, transitions de Vue, View Transitions, animations du navigateur | Aucune bibliothèque à charger | Motion : 62 Ko pour deux glissements ; GSAP : double emploi |
+| Scènes 3D | Three.js, chargé après le texte et seulement si WebGL 2 existe | Seule voie réaliste ; 137 Ko compressés à part | TresJS : inutile pour deux scènes ; repli sur le tamis en Canvas |
+| Icônes | Lucide pour Vue | Chaque icône est importée seule | |
 | Tests | pytest, Playwright | Moteur et API, puis parcours web | |
 | Qualité | Ruff, mypy, ESLint | Vérifications automatiques | |
 

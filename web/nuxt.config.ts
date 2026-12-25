@@ -23,6 +23,7 @@ export default defineNuxtConfig({
     '/**': { headers: process.env.NODE_ENV === 'production' ? entetes : {} },
     '/': { prerender: true },
     '/essai': { prerender: true },
+    '/prototype': { prerender: true },
     '/demo': { prerender: true },
     '/mentions-legales': { prerender: true },
     '/confidentialite': { prerender: true },
