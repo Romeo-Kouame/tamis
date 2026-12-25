@@ -90,7 +90,7 @@ Si aucune conclusion n'est fiable, `message` l'explique et `decisions` est vide 
 
 ### Ce que l'IA reçoit
 
-Votre objectif, le nom des colonnes non sensibles et les constats, sans aucun chiffre ni nom de catégorie. Vos lignes de données ne partent jamais. En ligne, le service prévu est Groq ; tant qu'il n'est pas activé, tous les textes sont standards. Les chiffres sont les mêmes avec ou sans IA.
+Votre objectif, le nom des colonnes non sensibles et les constats, sans aucun chiffre ni nom de catégorie. Vos lignes de données ne partent jamais. En ligne, le service est Groq. S'il ne répond pas ou si son quota gratuit du jour est épuisé, les textes sont standards. Les chiffres sont les mêmes avec ou sans IA.
 
 N'écrivez pas de donnée personnelle dans `objective`. Pour ne rien envoyer du tout, utilisez `ai=false`.
 

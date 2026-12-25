@@ -126,7 +126,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
           <label :class="{ pris: mode === 'auto' }"><input v-model="mode" type="radio" value="auto"><span><strong>Automatique</strong>Seules les corrections sans risque sont appliquées, sans pause.</span></label>
         </fieldset>
 
-        <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à un service externe, si une IA est active. Vos lignes de données ne le sont pas.</span></label>
+        <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à Groq, un service externe. Vos lignes de données ne le sont pas.</span></label>
       </fieldset>
       <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
     </form>

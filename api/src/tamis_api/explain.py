@@ -17,6 +17,7 @@ from tamis_engine.columns import ColumnType
 from tamis_engine.decisions import CONFIDENCE_NAMES, Conclusion, Confidence, Decision, favorable
 
 MAX_TEXT = 420
+MAX_ANSWER = 700  # la réponse à l'objectif reprend plusieurs constats
 MAX_NAMES = 40
 LINKS = ("fort", "moyen", "aucun")
 
@@ -33,8 +34,13 @@ remplacé par la vraie valeur, avec son unité.
 Règles :
 - N'écris jamais de nombre, ni en chiffres ni en lettres. Pas de « double », ni de « moitié ».
 - N'utilise pour un constat que ses propres repères. N'en invente pas.
+- Dis toujours ce que mesure un repère : « un montant moyen de {{r2}} », jamais « un {{r2}} ». \
+Une moyenne est un niveau, pas un écart : n'écris pas « {{r2}} de plus ».
+- Ne cite jamais un identifiant de constat, comme c1.
 - Écris les noms de colonnes entre guillemets français, comme dans le constat.
 - Ne contredis pas le sens du constat, et n'ajoute aucun fait absent des constats.
+- Ne parle de rentabilité, de rendement ou de performance que si une colonne les mesure. Un \
+montant élevé n'est pas un bénéfice, une production élevée n'est pas un bon rendement.
 - Un lien entre deux colonnes n'est pas une cause.
 - Si la confiance est faible, parle d'une piste à vérifier.
 
@@ -43,11 +49,12 @@ Pour chaque constat, dans « decisions » :
 - « explication » : ce que ce constat veut dire concrètement, en une ou deux phrases courtes ;
 - « action » : une chose précise à faire ou à vérifier, en une phrase qui commence par un verbe.
 
-« reponse » : en deux ou trois phrases, ce que ces constats permettent de dire sur l'objectif. \
-S'ils n'y répondent pas, dis-le simplement.
+« reponse » : en deux ou trois phrases courtes, ce que ces constats permettent de dire sur \
+l'objectif. S'ils n'y répondent pas, dis-le simplement.
 
-« explication » et « reponse » citent toujours au moins un repère, ou un nom de colonne pour un \
-lien. N'écris jamais « un certain produit » : écris le repère.
+Chaque « explication » contient au moins un repère du constat, ou les deux noms de colonnes pour \
+un lien. « reponse » en contient aussi. N'écris jamais « un certain produit » : écris le repère. \
+Pour une part, garde toujours ce qu'elle compte : « la part de {{r1}} dans « Statut » ».
 
 Exemple, pour le constat « Pour {{r1}}, « Retard » est nettement au-dessus des autres lignes » :
 - explication : « Les commandes de {{r1}} ont un retard moyen de {{r2}}, contre {{r3}} pour les \
@@ -93,6 +100,7 @@ class _Fact:
     values: dict[str, str]
     up: bool | None
     cautious: bool  # un lien ne doit pas être présenté comme une cause
+    counted: tuple[str, str] | None  # une part : sa colonne et le repère de la valeur comptée
     content: dict[str, Any]
 
 
@@ -151,7 +159,8 @@ class Explanation:
                 decisions[fact.decision.id] = replace(
                     fact.decision, explanation=explanation, action=action
                 )
-        reply = _checked(answer.get("reponse"), list(self._facts.values())) if entries else None
+        facts = list(self._facts.values())
+        reply = _checked(answer.get("reponse"), facts, limit=MAX_ANSWER) if entries else None
         ordered = list(decisions.values())
         if self._objective:
             levels = list(Confidence)
@@ -209,6 +218,7 @@ def _fact(finding: Finding, decision: Decision, used: int) -> _Fact:
                 mark(figure.text, meanings[figure.id])
 
     about = subject(finding.measure)
+    counted = (finding.measure.label, f"r{used + 1}") if values else None
     names = [finding.measure.label]
     up: bool | None = finding.effect > 0
     strength = "nettement" if finding.strong else "légèrement"
@@ -258,24 +268,31 @@ def _fact(finding: Finding, decision: Decision, used: int) -> _Fact:
         "reperes": marks,
     }
     cautious = finding.kind is FindingKind.CORRELATION
-    return _Fact(decision, tuple(names), values, up, cautious, content)
+    return _Fact(decision, tuple(names), values, up, cautious, counted, content)
 
 
-def _checked(text: Any, facts: Sequence[_Fact], *, specific: bool = True) -> str | None:
+def _checked(
+    text: Any, facts: Sequence[_Fact], *, specific: bool = True, limit: int = MAX_TEXT
+) -> str | None:
     """Le texte avec ses vraies valeurs, ou None s'il dit autre chose que le moteur."""
     if not isinstance(text, str):
         return None
-    text = " ".join(text.split())
+    text = " ".join(text.replace("\u2011", "-").split())  # tiret absent de la police du rapport
     cautious = any(fact.cautious for fact in facts)
     values = {id_: value for fact in facts for id_, value in fact.values.items()}
-    if not 15 <= len(text) <= MAX_TEXT or set(REFERENCE.findall(text)) - values.keys():
+    if not 15 <= len(text) <= limit or set(REFERENCE.findall(text)) - values.keys():
         return None
+    cited = set(REFERENCE.findall(text))
+    for column, counted in (fact.counted for fact in facts if fact.counted):
+        if counted not in cited and re.search(rf"\bpart d.{{1,12}}{re.escape(column)}", text):
+            return None  # « la part de « Livraison » » ne dit pas ce qui est compté
     bare = REFERENCE.sub("…", text)
     precise = bare != text
     for name in {" ".join(name.split()) for fact in facts for name in fact.names}:
         # « Ventes 2025 » entre guillemets est un nom de colonne, pas un résultat.
         bare = re.sub(rf"«\s?{re.escape(name)}\s?»", "…", bare)
-    if specific and not (precise or (cautious and "…" in bare)):
+    named = [n for fact in facts if fact.cautious for n in fact.names if n.lower() in text.lower()]
+    if specific and not (precise or named):
         return None  # « un certain produit » n'aide personne
     if any(c.isnumeric() for c in bare) or NUMBER_WORDS.search(bare) or FORBIDDEN.search(bare):
         return None

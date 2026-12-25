@@ -12,7 +12,7 @@ import pytest
 from helpers import Tamis
 from tamis_api import assistant as ai
 from tamis_api.assistant import Assistant, Groq, Reply, Unavailable, open_assistant
-from tamis_api.explain import RULES, Question
+from tamis_api.explain import RULES, Question, _checked, _Fact
 
 QUESTION = Question("consigne", "{}", {"type": "object"})
 
@@ -150,6 +150,7 @@ def test_a_failing_ai_blocks_nothing(tamis: Tamis, sales: bytes, write: Any) -> 
         ("Voyez {{R}} sur https://exemple.org pour en savoir plus.", False),
         ("<b>{{R}}</b> se vend mieux que les autres villes.", False),
         ("{{R}} " + "très " * 100, False),
+        ("{{R}} passe devant : revoyez vos prix, comparez\u2011les aux autres.", True),
     ],
 )
 def test_texts_are_checked(tamis: Tamis, sales: bytes, text: str, kept: bool) -> None:
@@ -166,6 +167,18 @@ def test_texts_are_checked(tamis: Tamis, sales: bytes, text: str, kept: bool) ->
     explained = [d["explanation"] for d in result["decisions"] if d["explanation"]]
     assert bool(explained) is kept
     assert not explained or ("Korhogo" in explained[0] and "« «" not in explained[0])
+    assert not explained or "\u2011" not in explained[0]  # absent de la police du rapport
+
+
+def test_a_share_says_what_it_counts() -> None:
+    share = _Fact(None, ("Livraison", "Ville"), {"r1": "« En retard »", "r2": "« Korhogo »"},  # type: ignore[arg-type]
+                  True, False, ("Livraison", "r1"), {})  # fmt: skip
+    vague = "À {{r2}}, la part de « Livraison » est plus élevée qu'ailleurs."
+    exact = "À {{r2}}, la part de {{r1}} dans « Livraison » est plus élevée qu'ailleurs."
+    assert _checked(vague, [share]) is None
+    assert _checked(exact, [share]) == (
+        "À « Korhogo », la part de « En retard » dans « Livraison » est plus élevée qu'ailleurs."
+    )
 
 
 def test_daily_limit_and_retry(start: Callable[..., Tamis]) -> None:

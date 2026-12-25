@@ -10,7 +10,7 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 
 ![Tableau de bord en thème sombre, filtré sur une ville : chaque chiffre et chaque graphique suit le filtre](docs/captures/tableau-de-bord.png)
 
-> Projet en cours de construction. La démo et l'API sont en ligne ; les explications par IA marchent en local et seront bientôt activées en ligne ; l'analyse de vos propres fichiers sur le site reste à construire. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
+> Projet en cours de construction. La démo, l'API, l'espace privé et les explications par IA sont en ligne. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
 
 ## Ce que le projet montre
 
