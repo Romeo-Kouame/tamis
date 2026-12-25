@@ -4,6 +4,7 @@ import codecs
 import csv
 import datetime as dt
 import re
+import struct
 import zipfile
 import zlib
 from collections import Counter
@@ -11,6 +12,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
+from typing import BinaryIO
 from xml.parsers import expat
 
 from python_calamine import CalamineError, CalamineSheet, CalamineWorkbook, SheetVisibleEnum
@@ -217,39 +219,108 @@ def _check_archive(path: Path, limits: Limits) -> None:
     )
     try:
         with zipfile.ZipFile(path) as archive:
-            names = archive.namelist()
-            if "xl/workbook.xml" not in names:
+            files = {_plain(i.filename): i for i in archive.infolist()}
+            if "xl/workbook.xml" not in files:
                 raise FileRejected(
                     "unsupported",
                     "Cette archive n'est pas un classeur .xlsx. Envoyez un CSV ou un .xlsx.",
                 )
             if sum(i.file_size for i in archive.infolist()) > limits.unzipped_bytes:
                 raise too_big
-            # Relit tout : une taille annoncée fausse ou un contenu abîmé est découvert ici.
-            if archive.testzip():
+            # Deux fichiers du même nom : ce programme et le lecteur Excel pourraient en lire un
+            # différent. « & » et « % » pourraient aussi être compris de deux façons.
+            if len(files) < len(archive.infolist()) or any("&" in n or "%" in n for n in files):
                 raise _damaged()
+            with path.open("rb") as raw:
+                for info in files.values():
+                    _verify(raw, info)
             room = limits.cells  # pour tout le classeur : ses feuilles sont ouvertes ensemble
-            for name in names:
-                if name.startswith("xl/worksheets/") and name.endswith(".xml"):
-                    room -= _extent(archive, name, room)
-                    if room < 0:
-                        raise too_big
+            for name in _sheets(archive, files):
+                room -= _extent(archive, files[name], room)
+                if room < 0:
+                    raise too_big
     except UNREADABLE:
         raise _damaged() from None
 
 
-def _extent(archive: zipfile.ZipFile, name: str, room: int) -> int:
+def _plain(name: str) -> str:
+    """Le lecteur Excel ne distingue ni les majuscules, ni le sens des barres."""
+    return name.replace("\\", "/").lower()
+
+
+def _verify(raw: BinaryIO, info: zipfile.ZipInfo) -> None:
+    """Décompresse par petits morceaux et compare à la taille annoncée.
+
+    « testzip » ne suffit pas : il s'arrête à la taille annoncée, et ouvre d'un seul bloc les
+    compressions qu'Excel n'utilise jamais.
+    """
+    if info.flag_bits & 1 or info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+        raise _damaged()
+    raw.seek(info.header_offset)
+    header = raw.read(30)
+    if len(header) < 30 or header[:4] != b"PK\x03\x04":
+        raise _damaged()
+    raw.seek(sum(struct.unpack("<HH", header[26:30])), 1)
+    inflate = zlib.decompressobj(-15) if info.compress_type == zipfile.ZIP_DEFLATED else None
+    left, size, crc = info.compress_size, 0, 0
+    while left and (chunk := raw.read(min(left, 1 << 16))):
+        left -= len(chunk)
+        while chunk:
+            data = inflate.decompress(chunk, 1 << 20) if inflate else chunk
+            chunk = inflate.unconsumed_tail if inflate else b""
+            size, crc = size + len(data), zlib.crc32(data, crc)
+            if size > info.file_size:
+                raise _damaged()
+    if left or size != info.file_size or crc != info.CRC or (inflate and not inflate.eof):
+        raise _damaged()
+
+
+def _sheets(archive: zipfile.ZipFile, files: dict[str, zipfile.ZipInfo]) -> set[str]:
+    """Le dossier habituel des feuilles, et celles que le classeur range ailleurs."""
+    found = {n for n in files if n.startswith("xl/worksheets/") and n.endswith(".xml")}
+    ids: set[str] = set()
+    targets: list[tuple[str, str]] = []
+
+    def start(tag: str, attributes: dict[str, str]) -> None:
+        match tag.rpartition(":")[2]:
+            case "sheet":
+                ids.update(attributes.values())
+            case "Relationship":
+                targets.append((attributes.get("Id", ""), _plain(attributes.get("Target", ""))))
+
+    for part in ("xl/workbook.xml", "xl/_rels/workbook.xml.rels"):
+        if part in files:
+            parser = expat.ParserCreate()
+            parser.StartElementHandler = start
+            parser.StartDoctypeDeclHandler = _refuse
+            parser.Parse(archive.read(files[part]), True)
+    for id_, target in targets:
+        if id_ not in ids:
+            continue
+        name = target.lstrip("/") if target.startswith(("/", "xl/")) else f"xl/{target}"
+        if name not in files:
+            raise _damaged()
+        found.add(name)
+    return found
+
+
+def _refuse(*_: object) -> None:
+    raise _damaged()  # Excel n'en écrit jamais ; sert à piéger les lecteurs XML
+
+
+def _extent(archive: zipfile.ZipFile, name: zipfile.ZipInfo, room: int) -> int:
     """Cases du rectangle à charger, jusqu'à la dernière cellule remplie.
 
     Une seule cellule très éloignée suffirait à saturer la mémoire. Le fichier est lu par un vrai
     lecteur XML : un motif de texte se laisse tromper, et peut tourner pendant des heures.
     """
-    height = width = row = column = at = 0
+    height = width = row = column = at = met = 0
 
     def start(tag: str, attributes: dict[str, str]) -> None:
-        nonlocal height, width, row, column, at
+        nonlocal height, width, row, column, at, met
         tag = tag.rpartition(":")[2]
         if tag == "c":
+            met += 1  # même vide, une cellule se lit : leur nombre est borné aussi
             if reference := attributes.get("r"):
                 if not (found := REFERENCE.fullmatch(reference)):
                     raise _damaged()
@@ -261,19 +332,16 @@ def _extent(archive: zipfile.ZipFile, name: str, room: int) -> int:
         elif tag == "row":
             row, column = int(attributes.get("r", row + 1)), 0
 
-    def refuse(*_: object) -> None:
-        raise _damaged()  # Excel n'en écrit jamais ; sert à piéger les lecteurs XML
-
     parser = expat.ParserCreate()
     parser.StartElementHandler = start
-    parser.StartDoctypeDeclHandler = refuse
+    parser.StartDoctypeDeclHandler = _refuse
     with archive.open(name) as file:
         while chunk := file.read(1 << 20):
             parser.Parse(chunk)
-            if height * width > room:
-                return height * width
+            if max(height * width, met) > room:
+                return room + 1
     parser.Parse(b"", True)
-    return height * width
+    return max(height * width, met)
 
 
 @cache

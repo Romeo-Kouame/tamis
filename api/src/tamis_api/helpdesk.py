@@ -12,6 +12,7 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from tamis_api.access import RelayOnly, Shared, address, limit
+from tamis_api.assistant import PUBLIC_SHARE
 from tamis_api.explain import Question
 from tamis_api.rag.search import Passage, open_index, terms
 
@@ -98,6 +99,7 @@ def answer_question(asked: Asked, request: Request, shared: Shared) -> Answer:
     reply = shared.helper.ask(
         Question(RULES, json.dumps(_content(asked, passages), ensure_ascii=False), SCHEMA),
         "assistant",
+        PUBLIC_SHARE,
     )
     return _checked(reply, passages)
 

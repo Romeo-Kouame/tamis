@@ -19,6 +19,7 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MAX_QUESTION = 30_000  # caractères
 MAX_REPLY = 200_000  # octets
 MAX_TOKENS = 4000
+PUBLIC_SHARE = 0.75  # part du budget du jour ouverte aux visiteurs ; le reste sert aux clients
 LONGEST_WAIT = 10  # secondes acceptées avant un nouvel essai
 
 
@@ -101,7 +102,7 @@ class Assistant:
         self._database = database
         self._calls, self._tokens = settings.ai_daily_calls, settings.ai_daily_tokens
 
-    def ask(self, question: Question, job: str) -> Any | None:
+    def ask(self, question: Question, job: str, share: float = 1) -> Any | None:
         """La réponse décodée, ou None. Le journal ne garde que le motif, jamais les textes."""
         started, reason, tokens = time.monotonic(), "ok", 0
         content = None
@@ -109,7 +110,7 @@ class Assistant:
             if len(question.system) + len(question.content) > MAX_QUESTION:
                 reason = "question_too_long"
                 break
-            if not self._reserve():
+            if not self._reserve(share):
                 reason = "daily_limit"
                 break
             try:
@@ -129,7 +130,7 @@ class Assistant:
         )  # fmt: skip
         return content
 
-    def _reserve(self) -> bool:
+    def _reserve(self, share: float) -> bool:
         """Compte l'appel avant de le faire : des appels simultanés ne dépassent pas le plafond."""
         with self._database.system() as db:
             return bool(
@@ -137,7 +138,7 @@ class Assistant:
                     "INSERT INTO llm_usage_daily AS u (provider, calls) VALUES (%s, 1)"
                     " ON CONFLICT (day, provider) DO UPDATE SET calls = u.calls + 1"
                     " WHERE u.calls < %s AND u.tokens < %s RETURNING calls",
-                    [self._provider.name, self._calls, self._tokens],
+                    [self._provider.name, int(self._calls * share), int(self._tokens * share)],
                 ).fetchone()
             )
 

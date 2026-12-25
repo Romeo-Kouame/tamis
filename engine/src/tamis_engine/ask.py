@@ -213,7 +213,7 @@ def _part(cube: dict[str, Any], word: str) -> tuple[dict[str, Any], int] | None:
     found = [
         (d, i)
         for d, i, name in _values(cube)
-        if _stem(word) in {_stem(w) for w in _tokens(plain_name(name))}
+        if _stem(word) in {_stem(w) for w in _tokens(plain_name(name[:200]))}
     ]
     return found[0] if len(found) == 1 else None
 

@@ -89,10 +89,15 @@ def log_in(login: Login, request: Request, response: Response, shared: Shared) -
     with shared.database.system() as db:
         db.execute("DELETE FROM login_failures WHERE ip_hash = %s", [place])
         db.execute("DELETE FROM sessions WHERE expires_at < now()")
-        db.execute(
-            "INSERT INTO sessions (token_hash, client_id) VALUES (%s, %s)",
-            [digest(token), owner["id"]],
-        )
+        # Le mot de passe a pu changer pendant la vérification : l'ancien n'ouvre plus rien.
+        opened = db.execute(
+            "INSERT INTO sessions (token_hash, client_id) SELECT %s, id FROM"
+            " (SELECT id FROM clients WHERE id = %s AND password_hash = %s FOR SHARE) AS owner"
+            " RETURNING client_id",
+            [digest(token), owner["id"], stored],
+        ).fetchone()
+    if opened is None:
+        raise ApiError(401, "wrong_credentials", "Identifiants incorrects.")
     response.set_cookie(
         COOKIE, token, max_age=12 * 3600, httponly=True, secure=settings.online, samesite="strict"
     )

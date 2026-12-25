@@ -125,7 +125,7 @@ Le pipeline du prototype est simplifié : ces mesures seront refaites avec le vr
 
 Le compte Neon est géré par Vercel : la base `tamis-db` a été créée depuis Vercel et se gère depuis son tableau de bord. Elle n'est pas reliée au projet web, qui ne doit pas accéder aux données. Railway ne reçoit que l'accès `tamis_api`.
 
-L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
+L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure, dont 4 par visiteur. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
 
 **Mesures de l'API finale (25 décembre 2026)**, service `tamis-api`, 0,5 Go et 1 processeur :
 
@@ -403,26 +403,38 @@ Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et
 | Clés API | 256 bits aléatoires, préfixe visible `tamis_`, seule l'empreinte SHA-256 est stockée |
 | Mot de passe | Argon2id ; compte créé en ligne de commande, pas d'inscription |
 | Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures, révocable côté serveur |
-| Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais |
+| Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture |
+| Limites par adresse | Un abonné IPv6, qui dispose de milliards d'adresses, compte pour un seul visiteur |
 | Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
-| Fichiers | Limite appliquée pendant l'envoi, contenu réel vérifié, taille décompressée des Excel plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin |
+| Envoi | Un fichier à la fois et 60 par heure pour chaque clé, y compris les fichiers refusés |
+| Fichiers | Limite appliquée pendant l'envoi, contenu réel vérifié. Excel : seule sa compression habituelle est acceptée, taille décompressée mesurée par petits morceaux et plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, où qu'elles soient rangées, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin |
 | Mémoire | Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque. Il ne reçoit aucun secret et ne peut pas lire la mémoire de l'API |
 | DuckDB | Accès aux fichiers externes et installation d'extensions désactivés après l'import |
 | Export CSV | Cellules texte qui pourraient être une formule neutralisées : début par `=` ou `@`, ou par `+` ou `-` suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels |
 | Pages du site | Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte |
 | Page `/docs` de l'API | Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé |
-| Lien partagé | Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après `#`, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création |
+| Lien partagé | Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après `#`, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections |
 | Demande de clé | Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus |
 | Journaux | Identifiants et durées seulement, jamais de données ni de clés |
 | Dépendances | Alertes et mises à jour automatiques par Dependabot |
 
 **Revue du 25 décembre 2026** : droits, fichiers piégés, secrets, en-têtes, CORS et dépendances. Trois défauts corrigés : un classeur de 1 Ko pouvait bloquer l'API pendant des heures, un autre remplir sa mémoire, et certaines formules passaient dans l'export CSV. Reste une alerte sur Pillow (CVE-2026-137940), sans correctif publié : elle concerne `ImageMath`, que Tamis n'utilise pas.
 
-**Deuxième revue, le même jour**, avec la méthode de l'outil `security-audit-skill` de Cloudflare. Aucune injection ni accès aux données d'autrui trouvés. Trois points renforcés : le serveur de l'essai gardait des accès inutiles à la base et aux fichiers, une colonne de noms non reconnue pouvait être partagée sans avertissement, et le programme qui lit les fichiers aurait pu lire les secrets de l'API.
+**Deuxième revue, le même jour**, avec la méthode de l'outil `security-audit-skill` de Cloudflare, sans ses relecteurs indépendants. Trois points renforcés : le serveur de l'essai gardait des accès inutiles à la base et aux fichiers, une colonne de noms non reconnue pouvait être partagée sans avertissement, et le programme qui lit les fichiers aurait pu lire les secrets de l'API.
+
+**Audit complet, le même jour**, avec cet outil : une cinquantaine de relecteurs automatiques indépendants, chaque constat contrôlé par un second relecteur. Il a trouvé ce que les deux premières revues avaient manqué. Corrigé, avec un test pour chaque défaut du serveur :
+
+- un résultat partagé par un lien contenait des valeurs citées par les corrections, même tirées d'une colonne personnelle ;
+- quatre classeurs piégés contournaient les limites de taille ;
+- une seule clé pouvait occuper toutes les places d'envoi ou toute la file d'attente ;
+- une formule avec un espace avant sa parenthèse passait dans l'export CSV ;
+- plus légers : colonnes « Nom du client » non reconnues comme personnelles, conversation gardée après une déconnexion, limites par adresse trop souples en IPv6.
+
+Accepté pour l'instant : les sauvegardes sont chiffrées, mais pas signées (il faudrait déjà avoir accès au stockage privé pour en glisser une fausse) ; plusieurs adresses réunies peuvent remplir la file des demandes de clé ou épuiser la part d'IA ouverte aux visiteurs, sans effet sur les clients ; un tableur réglé sur la virgule peut lire comme formule la fin d'une cellule de `donnees-propres.csv`, prévu pour le point-virgule.
 
 **Session et domaines** : Vercel et Railway sont sur des domaines différents. Une route serveur Nuxt relaie donc les appels ordinaires vers l'API, et le cookie reste sur le domaine de l'interface. Pour envoyer ou télécharger un fichier, l'interface obtient un jeton à usage unique valable 5 minutes, puis échange directement avec Railway, car les fonctions Vercel limitent les requêtes et les réponses à 4,5 Mo. CORS n'autorise que le domaine de l'interface.
 
-**Quotas** : 20 analyses par jour et par clé, 60 requêtes par minute, 5 tâches en attente au total.
+**Quotas** : 20 analyses par jour et par clé, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.
 
 ## 10. Données et conservation
 

@@ -1,5 +1,6 @@
 """API de Tamis. Lancement : uvicorn --factory tamis_api.main:create_app"""
 
+import asyncio
 import json
 import logging
 import re
@@ -30,7 +31,9 @@ log = logging.getLogger("tamis")
 
 VERSION = "1.0.0"
 MAX_FILE = Limits().file_bytes
-MAX_JSON = 512 * 1024
+MAX_ANSWER = 512 * 1024  # réponses à une validation : jusqu'à plusieurs centaines de corrections
+MAX_JSON = 64 * 1024
+JSON_SECONDS = 10
 # Une réponse ouverte dans un navigateur ne charge ni n'exécute rien.
 NOTHING = b"default-src 'none'; frame-ancestors 'none'"
 DESCRIPTION = """
@@ -72,12 +75,24 @@ class Envelope:
         state["request_id"] = request_id
         method, path = scope["method"], scope["path"]
         # Marge pour les autres champs du formulaire : la limite exacte est vérifiée après.
-        allowed = MAX_FILE + 64 * 1024 if (method, path) == ("POST", "/v1/jobs") else MAX_JSON
-        started, received, status = time.monotonic(), 0, 0
+        upload = (method, path) == ("POST", "/v1/jobs")
+        small = MAX_ANSWER if path.endswith("/decisions") else MAX_JSON
+        allowed = MAX_FILE + 64 * 1024 if upload else small
+        started, received, status, whole = time.monotonic(), 0, 0, upload
+
+        limit_at = asyncio.get_running_loop().time() + JSON_SECONDS
 
         async def limited() -> Message:
-            nonlocal received
-            message = await receive()
+            nonlocal received, whole
+            # Lu en mémoire avant tout contrôle de clé : un envoi volontairement lent est coupé.
+            # Une fois le corps reçu, l'attente ne guette plus que le départ du client. Un fichier
+            # a son propre délai.
+            try:
+                async with asyncio.timeout_at(None if whole else limit_at):
+                    message = await receive()
+            except TimeoutError:
+                raise ApiError(408, "too_slow", "L'envoi a pris trop de temps.") from None
+            whole = whole or not message.get("more_body", False)
             received += len(message.get("body", b""))
             if received > allowed:
                 raise ApiError(413, "too_large", "Envoi trop lourd : 10 Mo au maximum par fichier.")

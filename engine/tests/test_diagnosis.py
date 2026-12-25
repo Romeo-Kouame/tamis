@@ -102,7 +102,11 @@ def test_other_types(tmp_path: Path, name: str, values: list[str], expected: Col
         ("ligne directe", "+225 07 01 02 03 04", True),
         ("Prénom", "Awa", True),
         ("nom_client", "Koné", True),
+        ("Nom du client", "Koné", True),
+        ("Nom de l'élève", "Koné", True),
+        ("customer_name", "Koné", True),
         ("Nom du produit", "Riz", False),
+        ("Nom du département", "Lagunes", False),
         ("nombre", "12", False),
     ],
 )

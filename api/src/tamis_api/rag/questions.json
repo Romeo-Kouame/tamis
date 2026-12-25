@@ -550,13 +550,13 @@
   ]
  },
  "API#limites": {
-  "mark": "cea8390016a8",
+  "mark": "c0f48881d2b1",
   "questions": [
-   "Combien d'analyses puis-je lancer chaque jour avec ma clé ?",
-   "Quel est le nombre maximal de requêtes par minute autorisé ?",
-   "Quelle taille de fichier est acceptée ?",
-   "Combien de temps les résultats sont-ils conservés ?",
-   "Comment connaître ma consommation quotidienne ?"
+   "Combien d'examens puis-je faire chaque jour ?",
+   "Quel est le plafond de demandes par minute ?",
+   "Puis-je transférer plusieurs documents en même temps ?",
+   "Combien de temps les résultats restent-ils stockés ?",
+   "Comment effacer immédiatement un travail ?"
   ]
  },
  "API#erreurs": {
@@ -1010,43 +1010,63 @@
   ]
  },
  "02-TRD#9-sécurité": {
-  "mark": "89e7c9173cf0",
+  "mark": "4f7b7b521029",
   "questions": [
-   "Quelle longueur et quel type de clé API sont générés ?",
-   "Comment le mot de passe est-il hashé ?",
-   "Quelle durée de validité a le cookie de session ?",
-   "Combien de tentatives de connexion sont autorisées par 15 minutes ?",
-   "Quelles limites sont imposées aux fichiers Excel importés ?"
+   "Comment obtenir un jeton d'accès pour l'API ?",
+   "Quel algorithme protège mon code secret ?",
+   "Combien de temps dure une séance avant d’expirer ?",
+   "Combien de tentatives de login sont autorisées toutes les 15 minutes ?",
+   "Est-ce que mon adresse réseau compte comme un seul visiteur même avec plusieurs adresses ?"
   ]
  },
  "02-TRD#9-sécurité~2": {
-  "mark": "bf76a6427d25",
+  "mark": "64d4a4fd4712",
   "questions": [
-   "Comment les cellules pouvant devenir des formules sont-elles neutralisées dans les CSV ?",
-   "Quels scripts sont autorisés à s’exécuter sur les pages du site ?",
-   "Où la clé d’API est-elle placée dans l’URL de partage ?",
-   "Combien de demandes de clé peuvent être faites par adresse chaque heure ?",
-   "Quels éléments sont consignés dans les journaux d’activité ?"
+   "Quel type de classeur est accepté pour le transfert ?",
+   "Quelle est la taille maximale d’un document décompressé ?",
+   "Comment le système empêche-il la lecture de la RAM du service principal ?",
+   "Les calculs dans les cases texte sont-ils neutralisés à l’export CSV ?",
+   "Quels programmes peuvent s’exécuter sur les sections web du site ?"
   ]
  },
  "02-TRD#9-sécurité~3": {
-  "mark": "4e11b42f75d8",
+  "mark": "cbe98fa87b38",
   "questions": [
-   "Quels bugs ont été corrigés lors de la revue du 25 décembre 2026 ?",
-   "Quelle vulnérabilité liée à Pillow reste non résolue ?",
-   "Quels points ont été renforcés après l’audit Cloudflare ?",
-   "Le serveur d’essai conservait-il encore des accès superflus ?",
-   "Une colonne de noms non reconnue pouvait-elle être partagée sans alerte ?"
+   "Comment créer un code partagé qui n’apparaît pas dans les logs ?",
+   "Combien de demandes de code sont permises par adresse réseau chaque heure ?",
+   "Quelles informations les logs conservent-ils sur les opérations ?",
+   "Le système retire-t-il automatiquement les modules obsolètes ?",
+   "Quelles failles ont été corrigées lors du dernier examen ?"
   ]
  },
  "02-TRD#9-sécurité~4": {
-  "mark": "0204af5ac81a",
+  "mark": "227a65041945",
   "questions": [
-   "Sur quels domaines le cookie de session est-il stocké ?",
-   "Comment obtient-on le jeton pour transférer un fichier ?",
-   "Quelle est la durée de validité du jeton à usage unique ?",
-   "Combien d’analyses peut-on lancer par jour avec une clé ?",
-   "Quelle est la limite de requêtes par minute ?"
+   "Quel audit a-t-il découvert les points améliorés du serveur ?",
+   "Quelles permissions superflues ont été retirées ?",
+   "Comment le champ de noms non reconnu était-il partagé auparavant ?",
+   "Le lecteur de documents pouvait-il accéder aux données sensibles de l’API ?",
+   "Combien de vérificateurs automatiques ont validé chaque constat ?"
+  ]
+ },
+ "02-TRD#9-sécurité~5": {
+  "mark": "5bd425f9d21b",
+  "questions": [
+   "Est-ce que l'URL partagée révèle des données personnelles ?",
+   "Puis-je dépasser la taille maximale d’un cahier ?",
+   "Un seul code peut-il bloquer toute la file d’attente ?",
+   "Les copies de secours sont-elles signées pour garantir l’intégrité ?",
+   "Comment la feuille de calcul gère-t-elle les séparateurs décimaux différents ?"
+  ]
+ },
+ "02-TRD#9-sécurité~6": {
+  "mark": "d5a887ce88b2",
+  "questions": [
+   "Comment fonctionne le code à usage unique de 5 minutes ?",
+   "Puis-je envoyer un document plus gros que 4,5 Mo ?",
+   "Quelle est la limite de demandes par minute pour un utilisateur ?",
+   "Les cookies restent-ils sur le même site que l’interface ?",
+   "Que se passe-t-il si je dépasse la limite quotidienne d’analyses ?"
   ]
  },
  "02-TRD#10-données-et-conservation": {

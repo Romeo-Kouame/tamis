@@ -16,6 +16,8 @@ import openpyxl
 import pytest
 from helpers import Tamis
 from tamis_api import dispatcher as dispatching
+from tamis_api import jobs as receiving
+from tamis_api.security import RateLimiter
 from tamis_api.storage import LocalStorage
 
 DATASETS = Path(__file__).parents[2] / "datasets"
@@ -99,7 +101,8 @@ def test_review_goes_through_types_then_corrections(tamis: Tamis, sales: bytes) 
     assert {e["status"] for e in result["corrections"]["journal"]} == {"applied"}
 
 
-def test_sheets(tamis: Tamis) -> None:
+def test_sheets(tamis: Tamis, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("tamis_api.jobs.MAX_WAITING", 5)
     book = openpyxl.Workbook()
     for sheet, start in ((book.active, 0), (book.create_sheet("Février"), 500)):
         sheet.append(["Produit", "Prix"])
@@ -168,6 +171,7 @@ def test_quota_is_exact_when_requests_are_simultaneous(
     tamis: Tamis, sales: bytes, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr("tamis_api.jobs.MAX_QUEUED", 100)
+    monkeypatch.setattr("tamis_api.jobs.MAX_WAITING", 100)
     awa = tamis.key(quota=5)
     with ThreadPoolExecutor(6) as pool:
         answers = list(pool.map(lambda _: tamis.send(awa, sales), range(12)))
@@ -198,14 +202,69 @@ def test_same_request_sent_twice(tamis: Tamis, sales: bytes) -> None:
 
 def test_queue_is_limited(tamis: Tamis, sales: bytes) -> None:
     awa, koffi = tamis.key("Awa"), tamis.key("Koffi")
-    jobs = [tamis.send(awa, sales, mode="auto").json() for _ in range(5)]
+    ben = tamis.key("Ben")
+    jobs = [tamis.send(awa, sales, mode="auto").json() for _ in range(3)]
+    # Une seule clé ne remplit pas la file.
+    assert error(tamis.send(awa, sales)) == (429, "server_busy")
+    assert tamis.http.get("/v1/me", headers=awa).json()["used_today"] == 3
+    jobs += [tamis.send(koffi, sales, mode="auto").json() for _ in range(2)]
     assert [j["position"] for j in jobs] == [1, 2, 3, 4, 5]
-    assert error(tamis.send(koffi, sales)) == (429, "server_busy")
-    assert tamis.http.get("/v1/me", headers=koffi).json()["used_today"] == 0
+    assert error(tamis.send(ben, sales)) == (429, "server_busy")
+    assert tamis.http.get("/v1/me", headers=ben).json()["used_today"] == 0
 
 
-def test_list_is_paginated_without_gap(tamis: Tamis, sales: bytes) -> None:
+def test_answers_respect_the_share_of_the_queue(tamis: Tamis, sales: bytes) -> None:
+    """Des analyses en pause, puis validées toutes ensemble, ne bloquent pas les autres clients."""
+    awa, waiting = tamis.key(), []
+    for _ in range(4):
+        waiting.append(tamis.send(awa, sales).json()["id"])
+        tamis.work()
+    body = {"kind": "types", "columns": {}}
+    answers = [
+        tamis.http.post(f"/v1/jobs/{job}/decisions", headers=awa, json=body) for job in waiting
+    ]
+    assert [a.status_code for a in answers] == [202, 202, 202, 429]
+    assert state(tamis, awa, waiting[3])["status"] == "awaiting_review"  # rien n'est perdu
+    tamis.work()
+    again = tamis.http.post(f"/v1/jobs/{waiting[3]}/decisions", headers=awa, json=body)
+    assert again.status_code == 202
+
+
+def test_refused_files_are_limited_too(tamis: Tamis) -> None:
+    """Un fichier refusé ne coûte pas de crédit, mais sa lecture coûte du temps au serveur."""
+    awa, koffi = tamis.key("Awa"), tamis.key("Koffi")
+    tamis.app.state.services.per_sender = RateLimiter(2, 3600)
+    codes = [tamis.send(awa, b"%PDF-1.7").status_code for _ in range(3)]
+    assert codes == [415, 415, 429]
+    assert tamis.send(koffi, b"%PDF-1.7").status_code == 415
+
+
+def test_a_client_sends_one_file_at_a_time(
+    tamis: Tamis, sales: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Trois envois lents d'une même clé n'occupent qu'une des trois places."""
+    awa, koffi = tamis.key("Awa"), tamis.key("Koffi")
+    free, copy = threading.Event(), receiving._copy
+    monkeypatch.setattr(receiving, "_copy", lambda file, path: (free.wait(20), copy(file, path)))
+    uploads = tamis.app.state.services.uploads
+    with ThreadPoolExecutor(4) as pool:
+        slow = [pool.submit(tamis.send, awa, sales) for _ in range(3)]
+        for _ in range(100):
+            if uploads._value < 3:
+                break
+            time.sleep(0.05)
+        time.sleep(0.3)
+        assert uploads._value == 2
+        other = pool.submit(tamis.send, koffi, sales)
+        free.set()
+        assert [f.result().status_code for f in [*slow, other]] == [202] * 4
+
+
+def test_list_is_paginated_without_gap(
+    tamis: Tamis, sales: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
     awa = tamis.key()
+    monkeypatch.setattr("tamis_api.jobs.MAX_WAITING", 5)
     sent = [tamis.send(awa, sales).json()["id"] for _ in range(5)]
     seen: list[str] = []
     cursor = None
@@ -323,9 +382,9 @@ def test_restart_resumes_once_then_gives_up(tamis: Tamis, sales: bytes) -> None:
 
 
 def test_each_job_is_taken_once(tamis: Tamis, sales: bytes) -> None:
-    awa = tamis.key()
-    for _ in range(4):
-        tamis.send(awa, sales)
+    for client in (tamis.key("Awa"), tamis.key("Koffi")):
+        for _ in range(2):
+            tamis.send(client, sales)
     with ThreadPoolExecutor(8) as pool:
         claimed = list(pool.map(lambda _: tamis.dispatcher._claim(), range(8)))
     ids = [job["id"] for job in claimed if job]

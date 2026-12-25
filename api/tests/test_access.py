@@ -10,8 +10,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from helpers import PASSWORD, RELAY, Tamis
+from starlette.types import Message
 from tamis_api import admin
-from tamis_api.security import RateLimiter
+from tamis_api.security import RateLimiter, hash_password, password_matches
 
 
 def code(answer) -> str:  # type: ignore[no-untyped-def]
@@ -72,6 +73,42 @@ def test_body_is_not_read_before_the_key_is_checked(tamis: Tamis) -> None:
     }  # fmt: skip
     asyncio.run(tamis.app(scope, receive, send))
     assert sent[0]["status"] == 401
+
+
+def test_slow_and_heavy_bodies_are_cut(tamis: Tamis, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Le corps est lu avant la clé : il doit rester petit et arriver vite."""
+    heavy = {"email": "a@b.ci", "password": "x" * 70_000}
+    answer = tamis.http.post("/v1/session", json=heavy, headers=RELAY)
+    assert (answer.status_code, code(answer)) == (413, "too_large")
+    monkeypatch.setattr("tamis_api.main.JSON_SECONDS", 0.2)
+    sent: list[Message] = []
+
+    async def attempt() -> None:
+        first = iter([{"type": "http.request", "body": b"{", "more_body": True}])
+
+        async def receive() -> Message:
+            if message := next(first, None):
+                return message
+            await asyncio.sleep(30)
+            raise AssertionError
+
+        async def send(message: Message) -> None:
+            sent.append(message)
+
+        headers = [(b"content-type", b"application/json")]
+        scope = {
+            "type": "http",
+            "method": "POST",
+            "path": "/v1/session",
+            "headers": headers,
+            "query_string": b"",
+            "client": ("1.1.1.1", 1),
+            "app": tamis.app,
+        }
+        await tamis.app(scope, receive, send)
+
+    asyncio.run(asyncio.wait_for(attempt(), 10))
+    assert sent[0]["status"] == 408
 
 
 def test_two_keys_never_see_each_other(tamis: Tamis, sales: bytes) -> None:
@@ -175,6 +212,39 @@ def test_login_attempts_are_limited_even_when_simultaneous(tamis: Tamis) -> None
     # Sans le secret, l'adresse annoncée est ignorée.
     forged = {"X-Visitor-IP": "203.0.113.7"}
     assert tamis.http.post("/v1/session", json=login, headers=forged).status_code == 204
+
+
+def test_a_login_during_a_password_change_opens_nothing(
+    tamis: Tamis, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tamis.owner()
+    tamis.sql("DELETE FROM sessions")
+
+    def slow(stored: str | None, given: str) -> bool:
+        found = password_matches(stored, given)
+        tamis.sql("UPDATE clients SET password_hash = %s", hash_password("un-autre-mot-de-passe"))
+        return found
+
+    monkeypatch.setattr("tamis_api.accounts.password_matches", slow)
+    login = {"email": "moi@exemple.org", "password": PASSWORD}
+    answer = tamis.http.post("/v1/session", json=login, headers=RELAY)
+    assert answer.status_code == 401 and "set-cookie" not in answer.headers
+    assert tamis.sql("SELECT count(*) FROM sessions") == [(0,)]
+
+
+def test_an_ipv6_subscriber_counts_once(tamis: Tamis) -> None:
+    login = {"email": "moi@exemple.org", "password": "faux-mot-de-passe"}
+
+    def attempt(place: str) -> int:
+        headers = {**RELAY, "X-Visitor-IP": place}
+        return int(tamis.http.post("/v1/session", json=login, headers=headers).status_code)
+
+    assert [attempt(f"2001:db8:1:2::{i}") for i in range(6)] == [401] * 5 + [429]
+    assert attempt("2001:db8:1:3::1") == 401
+    assert [attempt("::ffff:192.0.2.7"), attempt("192.0.2.7")] == [401, 401]
+    assert tamis.sql(
+        "SELECT max(n) FROM (SELECT count(*) AS n FROM login_failures GROUP BY ip_hash) AS t"
+    ) == [(5,)]
 
 
 def test_file_tokens_work_once_and_for_one_use(tamis: Tamis, sales: bytes) -> None:

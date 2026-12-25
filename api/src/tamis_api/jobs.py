@@ -54,6 +54,7 @@ from tamis_api.schemas import Query as DashboardQuery
 from tamis_api.storage import Missing, read
 
 MAX_QUEUED = 5
+MAX_WAITING = 3  # par client, pour laisser de la place aux autres
 UPLOAD_SECONDS = 240
 FILES: dict[FileType, tuple[str, str]] = {
     "csv": ("clean.csv", "text/csv; charset=utf-8"),
@@ -132,8 +133,10 @@ async def create_job(
     ] = None,
 ) -> Job:
     """L'analyse continue ensuite sur le serveur : suivez-la avec `GET /v1/jobs/{id}`."""
+    limit(shared.per_sender, str(client.id))
     # Le corps n'est lu qu'ici, une fois le client reconnu.
-    async with shared.uploads:
+    turn = shared.sending.setdefault(client.id, asyncio.Lock())
+    async with turn, shared.uploads:
         with tempfile.TemporaryDirectory(prefix="tamis-envoi-") as folder:
             path = Path(folder) / "source"
             try:
@@ -211,6 +214,7 @@ def _register(
                 queued = system.execute(
                     "SELECT count(*) AS n FROM jobs WHERE status = 'queued'"
                 ).fetchall()[0]["n"]
+            _check_share(db, client)
             if queued >= MAX_QUEUED:
                 message = "Le serveur est occupé. Réessayez dans quelques minutes."
                 raise ApiError(429, "server_busy", message, {"Retry-After": "30"})
@@ -250,6 +254,16 @@ def _existing(db: Connection, client: Client, key: str, request_hash: bytes) -> 
             "Cette Idempotency-Key a déjà servi pour une autre demande.",
         )
     return _view(None, row)
+
+
+def _check_share(db: Connection, client: Client) -> None:
+    """Sous le verrou 7101 : un client ne remplit pas la file, ni en envoyant, ni en validant."""
+    queued = db.execute(
+        "SELECT count(*) AS n FROM jobs WHERE client_id = %s AND status = 'queued'", [client.id]
+    ).fetchall()[0]["n"]
+    if queued >= MAX_WAITING:
+        message = f"Vous avez déjà {MAX_WAITING} analyses en attente. Réessayez ensuite."
+        raise ApiError(429, "server_busy", message, {"Retry-After": "30"})
 
 
 def _count_usage(db: Connection, client: Client) -> None:
@@ -432,6 +446,8 @@ def answer_job(
     _check_state(row, row["waiting_for"] == answer.kind)
     _check_answer(shared, job_id, answer)
     with shared.database.client(client.id) as db:
+        db.execute("SELECT pg_advisory_xact_lock(7101)")
+        _check_share(db, client)
         changed = db.execute(
             "UPDATE jobs SET status = 'queued', waiting_for = NULL, queued_at = now()"
             " WHERE id = %s AND status = 'awaiting_review' AND waiting_for = %s",

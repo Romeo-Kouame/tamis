@@ -23,9 +23,10 @@ def _name(text: str) -> str:
 
 def _safe(text: str) -> str:
     """Un tableur exécuterait une cellule qui commence ainsi : l'apostrophe la garde en texte."""
-    # « -5 kg » et « +225 07… » restent tels quels ; « +1+LIEN(…) » et « -1+cmd|… » non.
+    # « -5 kg » et « +33 (0)1… » restent tels quels ; « +1+LIEN (…) » et « -1+cmd|… » non.
     risky = (
-        f"regexp_matches({text}, '^([=@\\t\\r]|[+-][^\\d\\s.,]|[+-].*([|!]|[\\pL\\d._]\\())', 's')"
+        f"regexp_matches({text}, '^([=@\\t\\r]|[+-][^\\d\\s.,]"
+        "|[+-].*([|!]|[\\pL\\d._]\\(|\\pL[\\pL\\d._]*\\s+\\())', 's')"
     )
     return f"CASE WHEN {risky} THEN '''' || {text} ELSE {text} END"
 

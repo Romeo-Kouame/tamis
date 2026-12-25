@@ -8,6 +8,10 @@ onMounted(() => {
   animerBoutons()
 })
 const route = useRoute()
+/* Après une déconnexion, aucun résultat ne reste dans la mémoire de la page. */
+watch(useCompte(), (compte) => {
+  if (!compte) useState<unknown>('derniere-analyse').value = null
+})
 /* Une visite par personne et par jour, comptée par le serveur sans rien garder sur l'appareil. Les pages privées et les robots n'en font pas partie. */
 onMounted(() => setTimeout(async () => {
   if (navigator.webdriver || PRIVEES.test(route.path)) return

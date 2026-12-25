@@ -3,8 +3,10 @@
 import asyncio
 import hmac
 from dataclasses import dataclass
+from ipaddress import IPv4Address, ip_address, ip_network
 from typing import Annotated
 from uuid import UUID
+from weakref import WeakValueDictionary
 
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -32,7 +34,10 @@ class Services:
         self.storage = storage
         self.dispatcher = dispatcher
         self.uploads = asyncio.Semaphore(3)
+        # Un envoi à la fois par client : une clé ne peut pas occuper les trois places.
+        self.sending: WeakValueDictionary[UUID, asyncio.Lock] = WeakValueDictionary()
         self.per_client = RateLimiter(60)
+        self.per_sender = RateLimiter(60, 3600)  # fichiers reçus, même refusés
         self.per_address = RateLimiter(120)
         self.helper: Assistant | None = open_helper(settings, database)
         self.questions = RateLimiter(12, 3600)
@@ -63,6 +68,18 @@ def _relayed(request: Request, settings: Settings) -> bool:
 
 
 def address(request: Request, settings: Settings) -> str:
+    seen = _address(request, settings)
+    try:
+        ip = ip_address(seen)
+    except ValueError:
+        return seen
+    if isinstance(ip, IPv4Address):
+        return str(ip)
+    # Un abonné IPv6 reçoit des milliards d'adresses : elles comptent pour une seule.
+    return str(ip.ipv4_mapped or ip_network((ip, 64), strict=False))
+
+
+def _address(request: Request, settings: Settings) -> str:
     if _relayed(request, settings):
         return request.headers.get("x-visitor-ip", "relais")
     if settings.online and (seen := request.headers.get("x-real-ip")):  # posée par Railway

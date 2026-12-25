@@ -485,6 +485,7 @@ def test_sample_and_matrix(tmp_path: Path) -> None:
     [
         ("=1+1", True), ("@SUM(A1)", True), ("+cmd|' /C calc'!A0", True),
         ("-1+cmd|' /C calc'!A0", True), ("+1+HYPERLINK(\"http://x\")", True),
+        ("+1+HYPERLINK (\"http://x\")", True), ("-1+LOG10 \n (1)", True),
         ("-2+3\n+LOG10(1)", True), ("+1+'autre'!A1", True),
         ("+225 07 01 02 03", False), ("+33 (0)1 02 03", False), ("-5 kg", False),
         ("- 3,5", False), ("Prix (net)", False), ("a|b", False),

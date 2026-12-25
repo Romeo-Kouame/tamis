@@ -21,6 +21,7 @@ from tamis_engine.ask import (
 from tamis_engine.compare import compare
 
 from tamis_api.access import Anyone, RelayOnly, Services, Shared, address
+from tamis_api.assistant import PUBLIC_SHARE
 from tamis_api.errors import ApiError, not_found
 from tamis_api.explain import Question
 from tamis_api.jobs import completed
@@ -138,7 +139,9 @@ def _choose(
         "additionalProperties": False,
     }  # fmt: skip
     reply = shared.helper.ask(
-        Question(RULES, json.dumps(content, ensure_ascii=False), schema), "question"
+        Question(RULES, json.dumps(content, ensure_ascii=False), schema),
+        "question",
+        PUBLIC_SHARE if cube is _demo() else 1,
     )
     if not isinstance(reply, dict) or reply.get("connu") is not True:
         return None
@@ -232,4 +235,41 @@ def open_shared(asked: SharedToken, shared: Shared) -> dict[str, Any]:
         name: json.loads(read(shared.storage, row["id"], f"{name}.json"))
         for name in ("result", "cube")
     }
-    return {"name": row["file_name"], "expires_at": row["expires_at"], **files}
+    return {
+        "name": row["file_name"],
+        "expires_at": row["expires_at"],
+        "result": _readable(files["result"]),
+        "cube": files["cube"],
+    }
+
+
+SHOWN = (
+    "source", "objective", "rows", "tests", "message", "answer", "texts", "quality", "corrections",
+    "cleaning", "decisions", "findings", "skipped", "columns", "dashboard",
+)  # fmt: skip
+
+
+def _readable(result: dict[str, Any]) -> dict[str, Any]:
+    """Ce que la page partagée affiche, et rien d'autre.
+
+    Une correction d'écritures cite la valeur choisie, parfois dans une colonne de noms : le
+    lecteur du lien ne voit que la colonne concernée.
+    """
+    seen = {key: result[key] for key in SHOWN if key in result}
+    seen["source"] = {"name": result["source"]["name"]}
+    seen["columns"] = [{"id": c["id"], "name": c["name"]} for c in result["columns"]]
+    proven = {d["finding"] for d in result["decisions"]}
+    seen["findings"] = [f for f in result["findings"] if f["id"] in proven]
+    seen["corrections"] = {
+        "pending": result["corrections"]["pending"],
+        "journal": [
+            {
+                "id": entry["id"], "reason": entry["reason"], "status": entry["status"],
+                "count": entry["count"],
+                "title": f"Réunir des écritures proches dans « {entry['column']} »"
+                if entry["kind"] == "merge" else entry["title"],
+            }
+            for entry in result["corrections"]["journal"]
+        ],
+    }  # fmt: skip
+    return seen

@@ -885,15 +885,15 @@
   "title": "Limites",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/API.md#limites",
   "page": "",
-  "text": "Limite : Valeur\nAnalyses : 20 par jour et par clé. Le compteur repart à minuit UTC. Supprimer une analyse ne rend pas de crédit ; un fichier refusé à l'envoi ne compte pas.\nRequêtes : 60 par minute\nFile d'attente : 5 analyses, tous clients confondus\nDurée d'une analyse : 4 minutes\nTaille d'un fichier : 10 Mo, 200 colonnes, 3 millions de cellules\nConservation : 7 jours. DELETE /v1/jobs/ID efface tout immédiatement.\n\nGET /v1/me donne votre consommation du jour.",
+  "text": "Limite : Valeur\nAnalyses : 20 par jour et par clé. Le compteur repart à minuit UTC. Supprimer une analyse ne rend pas de crédit ; un fichier refusé à l'envoi ne compte pas.\nRequêtes : 60 par minute\nFichiers envoyés : Un à la fois, 60 par heure, même refusés\nFile d'attente : 5 analyses, tous clients confondus, dont 3 pour vous\nDurée d'une analyse : 4 minutes\nTaille d'un fichier : 10 Mo, 200 colonnes, 3 millions de cellules\nConservation : 7 jours. DELETE /v1/jobs/ID efface tout immédiatement.\n\nGET /v1/me donne votre consommation du jour.",
   "questions": [
-   "Combien d'analyses puis-je lancer chaque jour avec ma clé ?",
-   "Quel est le nombre maximal de requêtes par minute autorisé ?",
-   "Quelle taille de fichier est acceptée ?",
-   "Combien de temps les résultats sont-ils conservés ?",
-   "Comment connaître ma consommation quotidienne ?"
+   "Combien d'examens puis-je faire chaque jour ?",
+   "Quel est le plafond de demandes par minute ?",
+   "Puis-je transférer plusieurs documents en même temps ?",
+   "Combien de temps les résultats restent-ils stockés ?",
+   "Comment effacer immédiatement un travail ?"
   ],
-  "vectors": "CPrq4gD48Q7m9urj7/AJ5/sBDfH/4fn19xEH/f78DPIMAP8L+Q/1/xP7+AwL7O8ZAQQG/fEO8vsJ+Pz8CxAT/Q/+BgX/D+cBAfoC9P369fj6/O4B9v8E+wn4CfgGCPb2BwEFAAL3+PsIBwTz+f4DAPv0/ff3//n89AMBB/zv/ATqCPb+9uL+AeD46+fx9g8A9/wO7vf35fH39wj1+Af5Bg4FFAUAE/j2A+wBBhcI/hMN9gb/CQIA9wn8/Pv1FQj7Aev7+QEI8/75GQkIFgUABQHz/gLy/w8CD/4J/AUV9AcO+APuA/r8/vsD//Ly8QEE9/j6//sD/Pn5//wG++/9/g8m9voEAfL85vcCBQ70Ev/5CAENEeHyCvL2Dv37+wIF/PkFC/8M/PoE9+r9Fgz2EfXzDv7vBfgFEvTxAgjyCQMHAQwJCvjy9gD+EvT27vv2+Abs8/wAC+8HCRADBwUB8vwM/f73A/oNCAUC5QD9/gb3+wf+7+4E/vT1/w8D9vkFARzr/RP8A/3uCf0G9wAL9AT8CPoO+/v9A/QJBvjwGfsTAg0I9fXt7Q729hMDAfwbCfwTBvkJ9PwU8gMI8w0ACP0GBgj27/wT/+z8B+f8+/gD/fXp+PX97gr7EP8DCAzj+AAB+/r6+v4L//nx/wMQC/wA+PEH/Or/9QL8DvvyAwgNEwUAAPgF+P/09/gIBAESDwUPBgDs6vD38wn16gcFAwUK+goFEPP6DOQP9gj99xb+9gEFEg70/v4KCvcJCgsP++8D+AH49wX2/gT3DQnp5+DmBPP+/Q35+QAIAQQa9vIADfwABgz4BwAZ/vv4BwH49f8JDwX++/sAB+8CBP4L9u8Q9ur+7v0J7+zuAfMC7usUCPv/Bvj+CfX8/uT+DwP6DgXuBwAB+ukO+AcEBA3vAO4I8w8AGf4I+gAC/P4EGvn/+f0K9Qb0BgcCCv0GEwnz+PIC7QL2FfIIBxP/AwUIDAT0Bwnz8ff7B/EC7Pb09Qnx+A8I+AL9APsFDwAP/AYD"
+  "vectors": "Cf3s5v778A3n9+fl8vEJ5/4GDvL/5Pvz9hEG/Pz7DfIMAAIK9g/4ARX89g0J6u8ZAAIH+/EN8PkO+Pr9CxAV/hH+CAT+DuX///j/9P368/n7+O799voF+wf1CvwFBvjyBQMFAP/2+/0HBwX1+f//Avz4/PX5//n/8wMDCP7w/QPwBQb+AfoC+ujt5v7w+wkCDAsO+f305wr8APQEBAIOCBPuAQ4SGvL+EPcM+Q4FAx/y5AcMFfv1BAYBCwEJDAoCEPoGAPkG6/z7BvL5Cfr88wD8AQTuAPgEDgYH/woN+gYN9fvoBwQE9+sI+QP5+AUI9fkAAggV/vr9//sPC/UM/w0W7e/3//8N5wT6/vbu8AP9AQf//vHu//EBEADx9Af86QwM9fYR9O8DAwL6Dff6FQcC/uz5DvL8Cvn38Qf3EQsIAwgEFwDk7fT8C/3+4fr1ARHz+ucCAQEGAgn/APkN+vz/AfbrAvr8CQT+7/z6+gML+vnr8P0FCv/7CgMB9wgCISf2+AgFDAQCBuoHCPcPEBz5BPYF+vT2AvH66vIJAgoJ/QL79A74/QcL+wz79/MO9v75+fH+5/Mb9gL8Bwv/+gPz+vvoCfYABgT38wD8/Az/+Ov9AvkB+w4MBvwb9Qr9/gIF/QgK9wXwDQLwAwfxAAL9AgEB/+z9//QOBP719PzlBg3r+vT37vn67PgDCAgLAP8N9Pvr6vwDBAT95gcG/v/5+f4PGAP8CvUL4hED+Rr77QQMEA72/QYIBPn/BAH7+e8E/v/29/rv+An6DALr6vfrAvP/Aw0ABv/5Av0b8/kGAPH4BA4D+v4T9QPsAfz7+wEIAwEF8wX9DPIBBvIQ9An54fwOBAQR7wPoA/cBBgoQ+Pb3/wX3/gD/7AvwCw8ND/sIF/3yAAEMDe8C+fEB8wEaAf377ub9Bgv4DQQZ9vwTEQv3AA7vC/X0BfXw/AP+Aw0DBf7+AffpAfYHBPT7BwYB+gMP8v///wD7Cvf66/b3+vb18v7+8wMCEQYB7RUB"
  },
  {
   "id": "API#erreurs",
@@ -1621,15 +1621,15 @@
   "title": "Sécurité",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
   "page": "",
-  "text": "Sujet : Mesure\nClés API : 256 bits aléatoires, préfixe visible tamis_, seule l'empreinte SHA-256 est stockée\nMot de passe : Argon2id ; compte créé en ligne de commande, pas d'inscription\nSession : Cookie HttpOnly, Secure, SameSite=Strict, 12 heures, révocable côté serveur\nConnexion : 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais\nIsolation : RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables\nFichiers : Limite appliquée pendant l'envoi, contenu réel vérifié, taille décompressée des Excel plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin\nMémoire : Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque. Il ne reçoit aucun secret et ne peut pas lire la mémoire de l'API\nDuckDB : Accès aux fichiers externes et installation d'extensions désactivés après l'import",
+  "text": "Sujet : Mesure\nClés API : 256 bits aléatoires, préfixe visible tamis_, seule l'empreinte SHA-256 est stockée\nMot de passe : Argon2id ; compte créé en ligne de commande, pas d'inscription\nSession : Cookie HttpOnly, Secure, SameSite=Strict, 12 heures, révocable côté serveur\nConnexion : 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture\nLimites par adresse : Un abonné IPv6, qui dispose de milliards d'adresses, compte pour un seul visiteur\nIsolation : RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables\nEnvoi : Un fichier à la fois et 60 par heure pour chaque clé, y compris les fichiers refusés",
   "questions": [
-   "Quelle longueur et quel type de clé API sont générés ?",
-   "Comment le mot de passe est-il hashé ?",
-   "Quelle durée de validité a le cookie de session ?",
-   "Combien de tentatives de connexion sont autorisées par 15 minutes ?",
-   "Quelles limites sont imposées aux fichiers Excel importés ?"
+   "Comment obtenir un jeton d'accès pour l'API ?",
+   "Quel algorithme protège mon code secret ?",
+   "Combien de temps dure une séance avant d’expirer ?",
+   "Combien de tentatives de login sont autorisées toutes les 15 minutes ?",
+   "Est-ce que mon adresse réseau compte comme un seul visiteur même avec plusieurs adresses ?"
   ],
-  "vectors": "AwLa3wLo9vzm9O/v9Psb7Q0EC/sH9ub7BAkL++/6CQIH+/X7+Az/DATz5xQK9PcNB/z/A/T/+Pcc9gUD9QQT/hD8BPr4AOz3APsE+gb/Agj38fT2+/8A9AL+Dwn/CQbw/fwD+QYM/g4N+wL2/fMCA/P5Av8CAfkB9vcDDvn2+Qj9Bfz//vgEBPPuAfXw9R318+kACPT29O/z/Rr4+Qj4CgP5+gHvC/kA99nlDP4EDwgIAv319e358xUG8gr/AwD29/UB//z76vfxCw78A/r3CQP3Be0N+RL9BPcNAB0Q9vb8/P/z+gj+EA/7BwAD+AsB/Pf+8QP3APoCAPkJ8gDw+NkJ8wnu+wwA9v3zCAgJ/f8iGAL08wX2+P75Bg7k3v/zCwwA/Pn9FQoD/vof//b6BAv8E/8CDhAAABP3/QURFQUD6xDu9P4H/AAF+Qb8B/kKCQv89v0BCe8RAg4CDP4BBQAA/PX3BfgL/wMBBwH8CvwD+RMCAAQEBAwGAfT7CAb9AwLu8/zs/Q8A+fHx9vr18Q/7DwMS/AsNDQcS/Pv2Eff+8P0BABL1AAADDgEG//UVA/0QEfgb+ggJ8vwH9PoICxP8EPsMBur4//cM8gQCAfYI/AUA8hUK7AEAAxIN8fP6/fsSAgsPBA4LAwX8A/nv7+j1Cw3y/vf8AP/sC/kJ7AUQMO75C/rz9/8OAg0KDAv//goR8QD97QsA9Q348/AMBQcMAQnxIgj5/+nz/Rj/9RDzAP8JAAn4+xH48gv89wP+/P8F/vUB/AHw/xXxC/39/QLvC/zy+gn8CwQP+gQLBOT9BP70BAj2C/wJBP/19AcF+vEBA//6/gH07fgB+gH7CAMB/fUd/Pf/5P/1CfryEQAC8gDyCvbx+P0L4gH09/78EPb29/EQ/fgdC+gJAOr2DQb2Ee8FBQHuCPn9BO8WAAX//PoBC//8/P/t9u33+f71+/T19QTx+gMGARL5/vgA+PT5DQD2CvsICQEQ9/wDDxMN/gzzCQDzBAD3/wYJ6QUO"
+  "vectors": "BgLc4wLoA/np8Ojw9/8b8gsKDAQI/fQB/QgS8fH/DPkIAQH39A8CAwf16xMO8vUUBgEC+PcC9AIf+f4C9gAXAQ76BP7z/uvt9QAJ9wT9/wT48fv29gIB8wD8DwsCBgLz+vsG+wIQAQ0I/gbzAfX+A/P1Bv37BvkC+PsECPr39wbvCuLtBQwO+ucO+vT0Ch/6EgQFHAMY+f75GQ0B/PwE7/QM9PAADQX8BuLwCQAMAwr98AYF7vP0/BD/Awv3/fADAPsC9Pj+6fnzAgP1+fMD9f798v8B6gH2AQP/9AgLBvr2AvcA8P7xAxD7Cv/2+fsG9fv7+Pj3+Pv67v8E/AP/ARbs6OYC6wYD+/X79Ab9DPIQ+QIMB/r36Qf1DBzv/e4DDwLzCQEC9xIA+QQNDAf8ChL55vsD+g33+wjs9gj5DvP2+A0MAwINCP4H+wH7+wMA8AzvDPv//Pn85wf99wkRCgv2+v0N7/0OCwj2AQT/APTxAPz/BhMPAP3+9wsNDAAT8Ajp/P4F/PwA/OP1A+75+QsODQMFBAH49QAK+vT7CxMZ7Qv2BBT7/g79/f8QAfMm/fb2CBAT/gIM//r0CAQB/RP4CfT6/d/y+AcC6Av36vr3+Ab+8vgW/vMPAAkG/PX2AAn/+wkJAQP2Cv0I+/MBDfDxDgMB//oF+w31BQb+A/MQLvD9Cfrw/P0KAwwUDAn5/AMP8fv75gwC8g/49fAGCQYBBAn0HgIDCO/3/hr6+Rb1/AUACwz1+gv+7Qv7/QQA/AUJAPsC+P3x/hLoAvz8AADxDPz19QgEEAcK9wkPBOn9Cfnx//77B/oP/Pzy8gQI9fYDDP35/gXy8fQD///+CgMW6Oj38Qbr6+v06f76G/QVCRr8BAr3Dez6C/H8BQbr//oF8QYKB/IHAe4DBfb29gYH8fPn/fv+FP4FAwX1D//+/Ar/8O/2CPwKAQUMAAEFCPnw9/AFA+z57QcD+Q4AAPL/AAD+C/cNAAID9v/5+wAB9/Xx+P0K+PD7CwD4Bv4D"
  },
  {
   "id": "02-TRD#9-sécurité~2",
@@ -1637,15 +1637,15 @@
   "title": "Sécurité",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
   "page": "",
-  "text": "Export CSV : Cellules texte qui pourraient être une formule neutralisées : début par = ou @, ou par + ou - suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels\nPages du site : Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte\nPage /docs de l'API : Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé\nLien partagé : Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après #, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création\nDemande de clé : Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus\nJournaux : Identifiants et durées seulement, jamais de données ni de clés\nDépendances : Alertes et mises à jour automatiques par Dependabot",
+  "text": "Fichiers : Limite appliquée pendant l'envoi, contenu réel vérifié. Excel : seule sa compression habituelle est acceptée, taille décompressée mesurée par petits morceaux et plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, où qu'elles soient rangées, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin\nMémoire : Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque. Il ne reçoit aucun secret et ne peut pas lire la mémoire de l'API\nDuckDB : Accès aux fichiers externes et installation d'extensions désactivés après l'import\nExport CSV : Cellules texte qui pourraient être une formule neutralisées : début par = ou @, ou par + ou - suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels\nPages du site : Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte\nPage /docs de l'API : Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé",
   "questions": [
-   "Comment les cellules pouvant devenir des formules sont-elles neutralisées dans les CSV ?",
-   "Quels scripts sont autorisés à s’exécuter sur les pages du site ?",
-   "Où la clé d’API est-elle placée dans l’URL de partage ?",
-   "Combien de demandes de clé peuvent être faites par adresse chaque heure ?",
-   "Quels éléments sont consignés dans les journaux d’activité ?"
+   "Quel type de classeur est accepté pour le transfert ?",
+   "Quelle est la taille maximale d’un document décompressé ?",
+   "Comment le système empêche-il la lecture de la RAM du service principal ?",
+   "Les calculs dans les cases texte sont-ils neutralisés à l’export CSV ?",
+   "Quels programmes peuvent s’exécuter sur les sections web du site ?"
   ],
-  "vectors": "GQfl6A3qA/Ho9OTy8PYV+gz7CPn87/v29f4D/+oN/wUHAQUA7g38AQbs7AYJ/fgOBfcGAO4E+PUjBfr9/BAV+wX9Cv75++/w+P8R8gH8+Av58PoB/fH89vPyFQUBDQf2AAQK9gEDBAULBA7zAvsGAf30+/0AAf74/P4AB/z0+QYM+gMABesF7v319AXt+BIRA/T7CgDi6vT9DgTy/QsICAr+AwrUBevw/wP2BgQB4/3++AT9+vX4+wkEBfEBESYHAAf7Avj+Avr18RD2+fkEBf308w8B+xb28fUG9P4RAvv4DQj8BwL1GAEBB/f7/wj5AvcGAQ4J+/z4/QUEAQIGBCkK++8V5v3vAgfwA/31C/wB+gX8Cwb9C/nv/gfzBPoRAvkAB/4FAhIEAOv3AfwD+gz2DvfqB/sFFeH8EgP8CPz7ERD5/QcDAAYID+7w8fcE+Pj4+fzv3/T19RwECPwA8v4FEP3y+QIIAQcKAf0DCwn5/v8E/QT99vT98gr//Qf//Q3o7gfoEPvz8fn28PwS6fwBEQICB+r68AITAe/9/P0EBxD18fsA7e/h5w73Ef0EBALy+vTx9/gVDwQK8wH9CvkC/gTxB+7y9AMM+wfz8QIG8wMCDvwN+PsCBvINC/0A9vsF4Qb69/8RBgX9BP8L//7x+vkB9QL7/vb+CPgF/AbuGPED++sLA+nn5/ME9Az0DwQZ+wb37wjeAQv68QgK+/4CEwD8Ef/zA/T3BRQFAxgE9vzr//r7Bg//7fwA/hcGCvgG+wTz5+zrEgr4CfL9/wAJ+fPxCRH8//gJBQYSAgL6AAP4+gUBBAIJAvMAAPoD+vv8/PYIBwT//v4B/v0E9xkNAusNAvny7wn5//D9BgkM9+8G5PwCE/nv+ff2DAAHFPH7APgc//j06er/BBnr+PL+FA3yAvb8EQX7/Qse+PQIBf/5Bf70+QAMCv34A/wA//T+BPX18gHu7hUQAgH9AAEDCPIFBwP4C+z7//j6AAH9/vIE+/3/+P31CQoH8QQK"
+  "vectors": "BAbn2wXj9fno8eb68vQU7wv5C/X/6eT0/wEBAvD9BgsN+voF9AX8BgTz6BD/8foMBPQFBfX/9PQY+/8CBBUT/g7+B/v9AfL+AfgC9wD7/Av78PP3/vD+9P34EAAADgbv+wQB+QEGAgYMAwX4+vsLBvz4//wE/fz19fv6Dfzz/gcRDt7pB/8OBO4E6P4DAAP/+vkD/AgB/uMCC/wFDBAP/wrzFfP0Av0EGf36DBj7+RQE+wgD6wDrBgsOAAYJAPECC+0EEff9CfYF/f8H+BIF9AsD8vYJ/QPtBf8GBwzvCvPuCQPp+RX/C+8MBPgE+A78+v7+AfoL+f/yCAIEBP0F/+QB4PoEAQT/6/jz/vHgBPoM/wT6EuX58wrh9vjg9gMPAu4JBv/48vEJAe8MAPoNCfIE9g4FB/YACAX+9RIC/f4EBwP6CPv1BQL7BAnu+/8E+gDx8/LzAQUJ+w30BvP88gQGAP7++vL0Gfv17vgDBwX79/7z8/cB8f8E/QkI/P0EAQfw0PT38wDtCej0AP0ZBfsB9f/79voG+BEL6vcA9wcV5vz7+QX/EAAAAxUE7wgMAPrp/vTxCf/6AvL9+QoJ8hP68/QMBf3uEgz7C/0LAQUJAfUEBP79+fwCBwkFBgz//wL/+xb5Ag/79Qv1Cfr7/Pn3+vcHGgD98QkA8QwEBgYA8vzoCN4F9/wJ5fTwAgkGF/IGAQnO9/n9DO/u+BD3CxH7BxL2AfgGDwL2Af3p/QP8+wbz9PjyCgELBukJHQ3wCAH+Bfv7BQjy+QTy8gIABf/0CAIL+Q30Af0E8Pr/A/j8A/0ABAEEAwX/Dvr9DgoF9/r/9AkG/fv/8wUA//UGBSYC/ukS+Ar1+PXzD/v4+v8Q6w3z/wf1CPwA8wsDCP4O/PoEDgf9+gH5+fP6/v0E8xvvAf3uBwvxDuv3BAgHDPgAEg0C+gH/8BEEBuoB8f4A+/39DPb/9e8A6BMHBQf39gkEEf/6/vAL/xIGBv8LBv7s6/YA7wz78/b+9w/+CQMF"
  },
  {
   "id": "02-TRD#9-sécurité~3",
@@ -1653,15 +1653,15 @@
   "title": "Sécurité",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
   "page": "",
-  "text": "Revue du 25 décembre 2026 : droits, fichiers piégés, secrets, en-têtes, CORS et dépendances. Trois défauts corrigés : un classeur de 1 Ko pouvait bloquer l'API pendant des heures, un autre remplir sa mémoire, et certaines formules passaient dans l'export CSV. Reste une alerte sur Pillow (CVE-2026-137940), sans correctif publié : elle concerne ImageMath, que Tamis n'utilise pas.\n\nDeuxième revue, le même jour, avec la méthode de l'outil security-audit-skill de Cloudflare. Aucune injection ni accès aux données d'autrui trouvés. Trois points renforcés : le serveur de l'essai gardait des accès inutiles à la base et aux fichiers, une colonne de noms non reconnue pouvait être partagée sans avertissement, et le programme qui lit les fichiers aurait pu lire les secrets de l'API.",
+  "text": "Lien partagé : Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après #, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections\nDemande de clé : Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus\nJournaux : Identifiants et durées seulement, jamais de données ni de clés\nDépendances : Alertes et mises à jour automatiques par Dependabot\n\nRevue du 25 décembre 2026 : droits, fichiers piégés, secrets, en-têtes, CORS et dépendances. Trois défauts corrigés : un classeur de 1 Ko pouvait bloquer l'API pendant des heures, un autre remplir sa mémoire, et certaines formules passaient dans l'export CSV. Reste une alerte sur Pillow (CVE-2026-137940), sans correctif publié : elle concerne ImageMath, que Tamis n'utilise pas.",
   "questions": [
-   "Quels bugs ont été corrigés lors de la revue du 25 décembre 2026 ?",
-   "Quelle vulnérabilité liée à Pillow reste non résolue ?",
-   "Quels points ont été renforcés après l’audit Cloudflare ?",
-   "Le serveur d’essai conservait-il encore des accès superflus ?",
-   "Une colonne de noms non reconnue pouvait-elle être partagée sans alerte ?"
+   "Comment créer un code partagé qui n’apparaît pas dans les logs ?",
+   "Combien de demandes de code sont permises par adresse réseau chaque heure ?",
+   "Quelles informations les logs conservent-ils sur les opérations ?",
+   "Le système retire-t-il automatiquement les modules obsolètes ?",
+   "Quelles failles ont été corrigées lors du dernier examen ?"
   ],
-  "vectors": "DQHd4wHl+/Ls+Pfs9AAT7Qz+CPgF7vP58QkEBfr4Af8N/ekD+Ab2BQXy7xYP8PoSCfoECvX/+fERCvL/9AYT/wf8Bvf1A/T0A/v57Qb+/wvu9fv99OkN+fj2CgMDBwf/CAUG8AQC+RMNBQz3APcICfUB+fkK/QYB9/UGBvv3BA0B8f/9/PLyBf37+O7tE/3y6wYH9xDmAwUPAP78Bvv+9QEC5xH8COz/DwHy9gbpCgL0/AMQCg/9+An1/e0HCwn7Bwv58QkP+PwV+uf6Cv71//QF9Qr07wAI7fYAAhUKCu8H8RDo/PYC+wH8FwPuAwQEDAgB/xQRBQf4/gz4AQIFAQwE1Q4IAA7nA+sH6QwABfLl+gHy+urxB+4ZFPoL7wL5B+b/DfcGBAD+9PwE9/38BgsU/A31/hL0DQoKCfENE/oIAAAB+v/2CgP//vj5+wMMCPv87/X9CO78+Qr7BfT98QsJAvoIBQEFC/j9/f/9DQj2AfX4Bgf5/vjzFAj/AAMJBfno7gHw/fvxBObv5xz47vIB/v0C4Pbt4QoACgb/CAQBCfPxARD/AewH8AQQ8gMTC/nw9vD6BQbzAALu8gUA/fsS+wH7CgD9Bu4A/wv59gQA9f0G6/H+BvMI/Pz79PEECPj28wcEAwYCDwD6/fYJ//H7CAAH9QcKB/QB/fTyBPX89dzq+vcA7RAB4vv5ARARIw8ICgMN/Pb6CAMCAPwF/QoA/vr2D/wGEPfo/gD0Av0B//377wP3/PnmDAft/gf6DPHy/PcA9AEK8fYIBwEJB+gFA/X6+vb2AAcMCv0ICfoIBwTrDA79DQIHGe7/AxL/9Av/AAEDDA/49wgG+v0J9Sgj7wYQ9wvu7fr98vsJAQ4B//4L9PD4A/vv/wP+BATvDPUK+v7v8wD2+/QF/gXaCRD48AjqAv74DR3zDff2B/oABQoB9/wFBAf+Ev0D+f8KCvP//QD+AQEI/w0EAAoQAwUBA/wRBP8KCgIA+A70B//x/fkK8vEFAfr/Ff3//QES"
+  "vectors": "HQrg7grvB/Po8e/s8vwb8w0EB/kD8f359QMH/u0CAgAHAQD+8Q3z/Azu7g4K/fcRCf0ECvEF//YhC/n99wsVAAb9CPf5/Ovw/P4H8QX8/Any9Pr9+vEK+fTvEQkFCQf5AwYI7wYG/QkNBg3yAfcFAPz59PoGAgMA+/wKBPr7/w0SGebuAN4DCPfm7+v78gj2B/wE/PgRA/MH7/nu9xD8C/EL9fgK/vUK8xL2EfwE+QcHBgIC6P4F+xHs9hL0/Qbx9QAICAQH+gPx7Rn99u/4Cgn2CfkI9/oE+vkH+w37BggFAvn68AD5CQ8CCAH7ABHs+vn9/wcFCf//B/oD/AQCDf0L8O//8QP15+zs7vzyEfQPDh76Bf3sCur9CuzrAwH3/v0I/fwdA+wK/PX+F/r6CwX18/D4+v4DEvro/wnvEvUK+BP7/PTx/+0MCP3+9AABBgz69vUQDvz8+gkL/w4K+vIHBf33BfgOBwYF/gD89wAEBP7++gsIBPgGBQUH/wUFAPzg5f7kDgXl//LuFfgFAxf29f3gBAwG/Az++u8B8gMFC/wM8PwD//Pv8RIN/vgJCvgA+e/8Avf9/AIGAgQJ/AQFBAAQAPUX+gr8+hoPAfHr+PkDB/XyAvMDEPf6Cgz/BAoE8/wFAQYEBgUABQIC8+z4+Qr89QgG8v4HEgX8+gEBB+zpCP748+j+2gYaBBrvBvPu+PvqBvYDGQb9/vwBBPzu+wH6BP3w9PT6Ggv8BQAN9vAAAwIT+RMI/gQIBw/9D/0E7f0A+/sPBv/9AQQDAfvtAQ379wHz9/cD+A4MCfkCDPYAAgQJGfn9CgYC9Pf7BPECCQkQ+gf9/gT2G/r7Awwa+wEG9An/8/3wBOYCEQj6Af/w++4L8/cH6Pv35QwBFe38Dvz89Q8KBfL+/+z2FQgCCwYIAvz0BfcR8g4DDgAE//77/P8C/vkD5PX6+/4B9/T7+uz09/nw8xEEB+wD8R7vBfcH+wkE9RQHAwH19v749PL9Awr/+ADt/vz6CgUK"
  },
  {
   "id": "02-TRD#9-sécurité~4",
@@ -1669,15 +1669,47 @@
   "title": "Sécurité",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
   "page": "",
-  "text": "Session et domaines : Vercel et Railway sont sur des domaines différents. Une route serveur Nuxt relaie donc les appels ordinaires vers l'API, et le cookie reste sur le domaine de l'interface. Pour envoyer ou télécharger un fichier, l'interface obtient un jeton à usage unique valable 5 minutes, puis échange directement avec Railway, car les fonctions Vercel limitent les requêtes et les réponses à 4,5 Mo. CORS n'autorise que le domaine de l'interface.\n\nQuotas : 20 analyses par jour et par clé, 60 requêtes par minute, 5 tâches en attente au total.",
+  "text": "Deuxième revue, le même jour, avec la méthode de l'outil security-audit-skill de Cloudflare, sans ses relecteurs indépendants. Trois points renforcés : le serveur de l'essai gardait des accès inutiles à la base et aux fichiers, une colonne de noms non reconnue pouvait être partagée sans avertissement, et le programme qui lit les fichiers aurait pu lire les secrets de l'API.\n\nAudit complet, le même jour, avec cet outil : une cinquantaine de relecteurs automatiques indépendants, chaque constat contrôlé par un second relecteur. Il a trouvé ce que les deux premières revues avaient manqué. Corrigé, avec un test pour chaque défaut du serveur :",
   "questions": [
-   "Sur quels domaines le cookie de session est-il stocké ?",
-   "Comment obtient-on le jeton pour transférer un fichier ?",
-   "Quelle est la durée de validité du jeton à usage unique ?",
-   "Combien d’analyses peut-on lancer par jour avec une clé ?",
-   "Quelle est la limite de requêtes par minute ?"
+   "Quel audit a-t-il découvert les points améliorés du serveur ?",
+   "Quelles permissions superflues ont été retirées ?",
+   "Comment le champ de noms non reconnu était-il partagé auparavant ?",
+   "Le lecteur de documents pouvait-il accéder aux données sensibles de l’API ?",
+   "Combien de vérificateurs automatiques ont validé chaque constat ?"
   ],
-  "vectors": "Fgfn4AbxCP7z/u/09vgTARALBfj98ewB8w8M8//8D+0N//r38BX6+Qbs6gwR//QQBvf78PMH+v4f9Qf/BQkJ+hzx/wL1+fAI9QAJ+wMB/foAAvX7+vMD7wIGDAH/+ff0/AMG8wEK8Q8IAgftCAAGAf73/Pv++fj98fwHCwD0/QsE9ALh99sBCPkB5wDu+vj7GQEQAAoG+g8W+BLp/fsR9P/5+e//AgAA+fr+/gUC+g4F/Q/+/hX3Cwn0/gfz+gn9DfcG/Aj9/PP+7BX2Cgn/7vz4AwT0D/L6Bgf/DwDw8gAC+gb8ChcBDgj3+vUA/+/48fkSEPcI8AED/fAC9/vwAy8D8wMiFAQBBQDuFAIFCAwR9/j0/AoP+wgEAv/1Bw79CA4EBu8D+fkP+/ocAQjzF/z4CwDx/vL2EvUMBxAAAPwF8fkA8PsAFQMG/Qj49gj4+PDyAP3yBv4IAw74DQAI+P8IDf3+BvQHAAUJ6QT5BQAS/f33+wD1A/fwBw7z++4DCg3cAf4Q+vj98v7p+AD8+AruAfsC8An49xAI9/AECwAA8P0ADRr1BxH8CQkEFvUP9QD/E+0UDvwO//b+/QAGAAz1Dfb7/+kI/gH99wX6Af4QAPz+9wAe7QL1Cf4YA/b2+gEH/wcJBAUNDA//AfHy8e359Pz16QP69/v7BgcK8wrtBvX4+OL5A+D/7uby9Av+9P0L7Pb55O73+Qjz+Qb3AQsKFwn+FAD4A+kEBRcG/BEP9Ab8CAQB9wj+/vv1EgP+/On6/QAI9P36GwoGFAb8BQLw/QPy/hAGCv8H/wMR8ggP+APqA/v9/vwB/vHx9QIE+Pn5/v0B+/n6//wD+fD//Q8T//gLA+oH+/gDCw3yC/r4Egn6D+L3B/H4FAAB8/n8/QgCAwMXA/4G+u7+EwL4Ff77BffrD/cHGu7w+wbmC/kVAAgJCP/o8/3wC+798Pf4+gvu9Pr+CvcICxIDBfX38f8CBgj6Cu0DDAkD7gb9/QYD8wf59vL/BfgA/gAF9/oB"
+  "vectors": "BwbV6P3x9/Tr++319f8PAAr5C/4G8vr8+wQH/QT6/QQL9uz3BQf8Cgbr8RAW9PIUAgUBAPH79+sRCAL18gkV9wn/++71//L2Afzw8gT+/wjy7wL+7+UB9/b8DP0CBQb6FvgK8gb9/hEFAw/7A/UICvQA/fsDAAMD+fgCCgDyCA4RCd7pCPX78/T+7fryDw35DQQOCBz+/f7uCgX/EAADAvwK8ukEA/0LCej/DhHt/QgF/f4J7PkCBvgAE/fk9AXx/gAA9wX7/AAQ//UBBf7+APnwAAHv7fwJ+gYLA/oM+P4Q9wHyA//2EgcSBvr88hgC+Qb3AA4L/wAA/wEN7vAI9yAG++MHCPjuCQTu//7xFvvxGwf6BPz79QAGGhL+7wQA+PgDDPAEAAT9/On9AwD0BQ38AvQA7PTzBvv4F/v//wIA+vv4DAH4/Aj2/fX3+/j7/QH69f/77ekADP4GDeQI/goa8v0GDQUL8QkS+/L+BwAGAwUU+v4IAQLtEf4GBfIHEB3wCgX6Eu3q9wH89gD3EAgIDhr8CP8C/Ov+/fMUEgD+9Qb+Ae7uE/b08gQD+dMHA+36Cuj1/fcPEfoK/PMHCAPs+Pj++/8FAvcKBAYBBfsH8AD39P8H+v8GCgIDDQwECAr//gsN/gUFBg3wBe8P/vn8Av/68gf59/0KCQT8Ag78F+zYAvcB+eYHCffu7g7yFfn49Qr38fz8CQ3/AAj2AvYF8wruFP4HCgToEgL//wn++PsA7Pvw9xf7Ggr0Ev//AAYUBfkE5/0JCwH5Af3/DAH69/EM8QT9AQ0P/w4HCQID9fYB+Qf/Cg3v9wT7A/kI7gX8AQH4/fb+7gf+BAME/u789wX3FBj18+z/5v0JGw0F6gsLDt/7/fARDAHwAv0FDvYBAPQPBAYG+w30EwPtEQcBDwsG9ucABgUG+AAGCwX9Cg/wDgL4APQN//IB9vz8AfkF7wD4Cf0V/wTxChgJ/Q/1/fcH8fkF/QH8///zCwDsBPkFCw8E/vcC////9QMG"
+ },
+ {
+  "id": "02-TRD#9-sécurité~5",
+  "place": "Choix techniques",
+  "title": "Sécurité",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
+  "page": "",
+  "text": "- un résultat partagé par un lien contenait des valeurs citées par les corrections, même tirées d'une colonne personnelle ;\n- quatre classeurs piégés contournaient les limites de taille ;\n- une seule clé pouvait occuper toutes les places d'envoi ou toute la file d'attente ;\n- une formule avec un espace avant sa parenthèse passait dans l'export CSV ;\n- plus légers : colonnes « Nom du client » non reconnues comme personnelles, conversation gardée après une déconnexion, limites par adresse trop souples en IPv6.\n\nAccepté pour l'instant : les sauvegardes sont chiffrées, mais pas signées (il faudrait déjà avoir accès au stockage privé pour en glisser une fausse) ; plusieurs adresses réunies peuvent remplir la file des demandes de clé ou épuiser la part d'IA ouverte aux visiteurs, sans effet sur les clients ; un tableur réglé sur la virgule peut lire comme formule la fin d'une cellule de donnees-propres.csv, prévu pour le point-virgule.",
+  "questions": [
+   "Est-ce que l'URL partagée révèle des données personnelles ?",
+   "Puis-je dépasser la taille maximale d’un cahier ?",
+   "Un seul code peut-il bloquer toute la file d’attente ?",
+   "Les copies de secours sont-elles signées pour garantir l’intégrité ?",
+   "Comment la feuille de calcul gère-t-elle les séparateurs décimaux différents ?"
+  ],
+  "vectors": "/ArZ8gPoCPDp5+rz9gAX9Q0EEP379PDx9fcP7e8FCv8JAQX46gbv/Ar06BIJ9fQWBP8A/Pb7+/wTCwAF/Q8aBQ0DBfz4+fL89gEM7v7+/AcA+fD1+v4J9vv9Ef4FBwDz+wIB8wcJ+g0DBQT2A/sNA//4+vL+/AD//vkHBPgAAg4CDPDjC/cO7e32BPj37fjqDgIH8f349/Lv8w36+AQO+PoK/gP3Bf7sC/DvGgoU5g4B+/MK+f0C8hgEFBP5BxgS/wAJ+u8KCBEA+gfzCAr5/fH7+/8CAhH4Af0OBvcD/Q0K+vnsBwsBBgUHA/f8/AQC+fwH+vjuAQT+8wz7//zyBwsD5Qj69vkU8voCAvT+Cv0C9wYCFvv98gnw//Pm+wIcCu8GBev75ucMFQADEAL8FgcABgwFDvv3FAT95AQAA/T/CPf07gD6AfcE+f7u/wD3//7y8fsDC/YKChH4CfH+8gQG+vQCA+/8D/f77gP1Cwj7+/v58/nz9e8KAAYN/PUAEfDj/PX2Cv/v7fLmBfsS9fr0DPAD/wH9//D2C+7g+fITBQgCA//5BP7++Av0AAwUEwcC//EGAgMg/eYE/AAK+gAMGQP7Ae0EAPsIBvX9/wUA/wABCf719fLqEwkCBQf4ChkH9wf2AQ4KBgf0A/n2/QH6+fP7+QD49Qv2CQwB/AcmCO8HGOf7AfIQ8g38/xEA+Qn9FwTyBvH4+AT7FAIBAwP1/v/gAff3+/0ABgb2BAkNAf4D6fbw9RQQ/QDmBxUIFgTx8v37/AUB/vrj7fkDCQMDCP0YBfUKA+wQ+AgA/QIBAgEEAPf/8fv+BQb9BvwD9+/6BgAIBwEA+fsAE/v8BfMB8QsF/wcI9fYFDe/vH/X8+/36DwUA8O7xCuUABBkB/tn9Cf7zA/QCBP39/wLyFP3+/fT++/P6DgH7/BMGBfQJ+ffrDej79QX49uwW/vj7+vP59vf3EfsKAPzq9w4AAw8J9/oT9/EABg4BCf79BvsHAPj0+AMA/Pr+//wI7QUN"
+ },
+ {
+  "id": "02-TRD#9-sécurité~6",
+  "place": "Choix techniques",
+  "title": "Sécurité",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
+  "page": "",
+  "text": "Session et domaines : Vercel et Railway sont sur des domaines différents. Une route serveur Nuxt relaie donc les appels ordinaires vers l'API, et le cookie reste sur le domaine de l'interface. Pour envoyer ou télécharger un fichier, l'interface obtient un jeton à usage unique valable 5 minutes, puis échange directement avec Railway, car les fonctions Vercel limitent les requêtes et les réponses à 4,5 Mo. CORS n'autorise que le domaine de l'interface.\n\nQuotas : 20 analyses par jour et par clé, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.",
+  "questions": [
+   "Comment fonctionne le code à usage unique de 5 minutes ?",
+   "Puis-je envoyer un document plus gros que 4,5 Mo ?",
+   "Quelle est la limite de demandes par minute pour un utilisateur ?",
+   "Les cookies restent-ils sur le même site que l’interface ?",
+   "Que se passe-t-il si je dépasse la limite quotidienne d’analyses ?"
+  ],
+  "vectors": "FQfn4QXwCADz/u7y9/cSABEKBvn98e3/8g8M9P/+EO0MAPv38BT6+gjs6gwR/vQPBPj58PIH+/4e9Aj/BQkJ+x3wAAL2+fAH9f8J+wMC/vr/AvP6+fQD7wIGDgEA+Pb0/QMG8wEK8A4IAwftBwAFAf/4/Pn/+Pj+8vwHDP71/Az2CNfs6vDxBvvv8ej6/vvoC/MB8/X39e0AEv/18/saAQ8E7wjzBgcO+wL4AggDCvz/Du79+Qb0+gj/5wIL+gD0DAIRAgAI6xPrAQgE/wD8BgIE9/n3AQv5Af39CBf7/v0BBgfzEAP+DQsECwL99O758/b2APT0+/35DPz8CwX6AwcN8+73/gwB+e/t+vfs/+oJ/PQI/O0D4PcG9AP2Cwvz8wD0BvoL9//8EeEG9+UNCf0J+/7++OkAFfoA+REH+/r/+AIE+P39EfoNBhj5AeoKAPntBAz0Av389QgD+vMB+Av3BuQJ+/n5CPsF7w0Z/PoAB/z79goB+/cF+wUN/PQADhn45gAB4//09/3/AvP56wUACfwM8P4G7f4G8f78//rzAwn19wYECg8D9wESC/sUCf8E7OYK/QAb5/b1/vMOBgsFEAMEAOb29vAQ8fr0APQBDPX27QIR/wEJGAYM9gby+gAA+/gJ8wYEAA/u+AAEBgf2/wH47/7+/QYI/Qv6/wP9/PT1Cdv4D/P88wX1CAf3HAkK7/8C+w8IBv/7APUC7AQA4+/7/Av5B/QHCAb9+P0bBAju8hL8CA3pCwP3D/wHBv30/gf8EfoL8AwHBBkG/wL78Pn5CvL8/gETEvD7/e0E+hH9Awr7Bwf5/vP/BAIC/fUHFv4G7/EAAu8I8gn9B/cN7PT3+P8B5wH9Af8BB+wCBgn0COz29v/q/uz69fUOEwoB+vYR/fUT+f0JEvzwIP76/AMJFf/8Df77/fkKGvb5+BD58A0ABv8D7/D3E/v5BP359/b7BO0JDxL/Dvj6AQH4CfoL/OwBAf8O8fTk/wb/7Q0I9wT/+wMNAP0F8gQO"
  },
  {
   "id": "02-TRD#10-données-et-conservation",
