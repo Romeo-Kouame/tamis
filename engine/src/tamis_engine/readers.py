@@ -9,7 +9,9 @@ import zlib
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
+from xml.parsers import expat
 
 from python_calamine import CalamineError, CalamineSheet, CalamineWorkbook, SheetVisibleEnum
 
@@ -165,9 +167,7 @@ def _csv_rows(path: Path, encoding: str, delimiter: str, skip_first: bool) -> It
 
 # --- Excel ---
 
-CELL = re.compile(rb"<(?:\w+:)?c\b[^>]*?\br=[\"']([A-Z]{1,3})(\d{1,7})[\"'][^>]*(?<!/)>")
-CELL_WITHOUT_REF = re.compile(rb"<(?:\w+:)?c(?:\s(?![^>]*\br=)[^>]*)?(?<!/)>")
-ROW = re.compile(rb"<(?:\w+:)?row\b[^>]*?\br=[\"'](\d{1,7})[\"']")
+REFERENCE = re.compile(r"([A-Za-z]{1,3})([1-9]\d{0,6})")
 
 
 def _open_excel(path: Path, limits: Limits, sheet: str | None) -> Source:
@@ -203,6 +203,12 @@ def _damaged() -> FileRejected:
     )
 
 
+UNREADABLE = (
+    zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError, RuntimeError, OSError,
+    expat.ExpatError, ValueError,
+)  # fmt: skip
+
+
 def _check_archive(path: Path, limits: Limits) -> None:
     """Un .xlsx est une archive : on mesure son contenu réel avant de l'ouvrir."""
     too_big = FileRejected(
@@ -222,36 +228,59 @@ def _check_archive(path: Path, limits: Limits) -> None:
             # Relit tout : une taille annoncée fausse ou un contenu abîmé est découvert ici.
             if archive.testzip():
                 raise _damaged()
+            room = limits.cells  # pour tout le classeur : ses feuilles sont ouvertes ensemble
             for name in names:
                 if name.startswith("xl/worksheets/") and name.endswith(".xml"):
-                    height, width = _extent(archive, name)
-                    if height * width > limits.cells:
+                    room -= _extent(archive, name, room)
+                    if room < 0:
                         raise too_big
-    except zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError, RuntimeError, OSError:
+    except UNREADABLE:
         raise _damaged() from None
 
 
-def _extent(archive: zipfile.ZipFile, name: str) -> tuple[int, int]:
-    """Dernière cellule remplie. Une seule cellule très éloignée suffirait à saturer la mémoire."""
-    height = width = 0
-    tail = b""
+def _extent(archive: zipfile.ZipFile, name: str, room: int) -> int:
+    """Cases du rectangle à charger, jusqu'à la dernière cellule remplie.
+
+    Une seule cellule très éloignée suffirait à saturer la mémoire. Le fichier est lu par un vrai
+    lecteur XML : un motif de texte se laisse tromper, et peut tourner pendant des heures.
+    """
+    height = width = row = column = at = 0
+
+    def start(tag: str, attributes: dict[str, str]) -> None:
+        nonlocal height, width, row, column, at
+        tag = tag.rpartition(":")[2]
+        if tag == "c":
+            if reference := attributes.get("r"):
+                if not (found := REFERENCE.fullmatch(reference)):
+                    raise _damaged()
+                column, at = _column_number(found[1]), int(found[2])
+            else:
+                column, at = column + 1, row
+        elif tag in ("v", "is", "f"):  # la cellule a un contenu, pas seulement un style
+            height, width = max(height, at), max(width, column)
+        elif tag == "row":
+            row, column = int(attributes.get("r", row + 1)), 0
+
+    def refuse(*_: object) -> None:
+        raise _damaged()  # Excel n'en écrit jamais ; sert à piéger les lecteurs XML
+
+    parser = expat.ParserCreate()
+    parser.StartElementHandler = start
+    parser.StartDoctypeDeclHandler = refuse
     with archive.open(name) as file:
         while chunk := file.read(1 << 20):
-            text = tail + chunk
-            cells = CELL.findall(text)
-            height = max([height, *map(int, {row for _, row in cells})])
-            width = max([width, *map(_column_number, {column for column, _ in cells})])
-            if CELL_WITHOUT_REF.search(text):
-                height = max([height, *map(int, ROW.findall(text))])
-                width = max(width, 1)
-            tail = text[-300:]
-    return height, width
+            parser.Parse(chunk)
+            if height * width > room:
+                return height * width
+    parser.Parse(b"", True)
+    return height * width
 
 
-def _column_number(letters: bytes) -> int:
+@cache
+def _column_number(letters: str) -> int:
     number = 0
-    for letter in letters:
-        number = number * 26 + letter - 64
+    for letter in letters.upper():
+        number = number * 26 + ord(letter) - 64
     return number
 
 

@@ -1,4 +1,5 @@
 import struct
+import time
 import zipfile
 from pathlib import Path
 
@@ -199,7 +200,7 @@ def _replace_sheet(path: Path, sheet: bytes) -> Path:
     target = path.with_name("piege.xlsx")
     with zipfile.ZipFile(path) as old, zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as new:
         for name in old.namelist():
-            new.writestr(name, sheet if name.endswith("sheet1.xml") else old.read(name))
+            new.writestr(name, sheet if "worksheets/sheet" in name else old.read(name))
     return target
 
 
@@ -218,17 +219,59 @@ def test_zip_bomb_with_a_false_size(tmp_path: Path) -> None:
     assert rejected(tmp_path, path) == "damaged"
 
 
+def _sheet(folder: Path, rows: str, encoding: str = "UTF-8", sheets: int = 1) -> Path:
+    names = [f"F{i}" for i in range(sheets)]
+    sheet = (
+        f'<?xml version="1.0" encoding="{encoding}"?>'
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+        f'<row r="1"><c r="A1"><v>1</v></c></row>{rows}</sheetData></worksheet>'
+    ).encode(encoding)
+    return _replace_sheet(workbook(folder, {name: [["a"], [1]] for name in names}), sheet)
+
+
 @pytest.mark.parametrize(
     "far",
     [
         '<row r="1048576"><c r="XFD1048576"><v>1</v></c></row>',
         "<row r='1048576'><c s='0' r='XFD1048576' ><v>1</v></c></row>",
+        '<row r="1048576"><c s=">" r="xfd1048576"><v>1</v></c></row>',
+        '<row r="1048576"><c r="&#88;FD1048576"><is><t>a</t></is></c></row>',
+        '<row r="1048576">' + "<c/>" * 200 + "<c><v>1</v></c></row>",
     ],
 )
 def test_far_cell(tmp_path: Path, far: str) -> None:
-    sheet = (
-        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
-        f'<row r="1"><c r="A1"><v>1</v></c></row>{far}</sheetData></worksheet>'
-    )
-    path = _replace_sheet(workbook(tmp_path, {"A": [["a"], [1]]}), sheet.encode())
-    assert rejected(tmp_path, path) == "too_large_unzipped"
+    for encoding in ("UTF-8", "UTF-16"):
+        assert rejected(tmp_path, _sheet(tmp_path, far, encoding)) == "too_large_unzipped"
+
+
+def test_many_hollow_sheets(tmp_path: Path) -> None:
+    """Chaque feuille passe seule ; ouvertes ensemble, elles rempliraient la mémoire."""
+    rows = '<row r="4000"><c r="ZZ4000"><v>1</v></c></row>'
+    imported = import_file(_sheet(tmp_path, rows.replace("ZZ", "CV")), tmp_path)
+    assert imported.rows == 2
+    assert rejected(tmp_path, _sheet(tmp_path, rows, sheets=6)) == "too_large_unzipped"
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "<c " * 1_000_000,
+        "<c " + 'r="A1" ' * 1_000_000,
+        '<row r="2"><c r="ABCD1"><v>1</v></c></row>',
+    ],
+)
+def test_malformed_sheet_is_refused_quickly(tmp_path: Path, rows: str) -> None:
+    path, started = _sheet(tmp_path, rows), time.monotonic()
+    assert rejected(tmp_path, path) == "damaged"
+    assert time.monotonic() - started < 5
+
+
+def test_styled_empty_cells_do_not_count(tmp_path: Path) -> None:
+    rows = '<row r="2"><c r="A2"><v>2</v></c></row><row r="1048576"><c r="XFD1048576" s="1"/></row>'
+    assert import_file(_sheet(tmp_path, rows), tmp_path).rows == 2
+
+
+def test_document_type_is_refused(tmp_path: Path) -> None:
+    trap = b'<!DOCTYPE x [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;">]><worksheet>&b;</worksheet>'
+    path = _replace_sheet(workbook(tmp_path, {"A": [["a"], [1]]}), trap)
+    assert rejected(tmp_path, path) == "damaged"

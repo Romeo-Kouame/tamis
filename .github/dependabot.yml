@@ -4,10 +4,17 @@ updates:
     directory: /
     schedule: { interval: weekly }
     groups: { python: { patterns: ["*"] } }
+    ignore:
+      - dependency-name: uv-build # suit la version de uv fixée dans api/Dockerfile
   - package-ecosystem: npm
     directory: /web
     schedule: { interval: weekly }
     groups: { web: { patterns: ["*"] } }
+    ignore:
+      - dependency-name: typescript # la version 7 fait échouer les contrôles du site
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node" # suit la version de Node : 24
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

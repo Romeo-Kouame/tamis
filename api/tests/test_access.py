@@ -1,6 +1,8 @@
 """Qui a accès à quoi : clés, session, relais, jetons et limites."""
 
 import asyncio
+import base64
+import hashlib
 import io
 import logging
 from collections.abc import Callable
@@ -21,6 +23,18 @@ def test_health_and_docs_are_public(tamis: Tamis) -> None:
     paths = tamis.http.get("/openapi.json").json()["paths"]
     assert "/v1/jobs/{job_id}/decisions" in paths
     assert "file" in str(paths["/v1/jobs"]["post"]["requestBody"])
+
+
+def test_pages_run_nothing_unexpected(tamis: Tamis) -> None:
+    page = tamis.http.get("/docs")
+    policy = page.headers["content-security-policy"]
+    script = page.text.split("<script>")[1].split("</script>")[0]
+    seal = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    assert f"'sha256-{seal}'" in policy and "script-src 'unsafe" not in policy
+    assert page.text.count("https://") == page.text.count(' integrity="sha384-') == 2
+    for path in ("/health", "/v1/jobs", "/nulle-part"):
+        policy = tamis.http.get(path).headers["content-security-policy"]
+        assert policy == "default-src 'none'; frame-ancestors 'none'"
 
 
 @pytest.mark.parametrize(
