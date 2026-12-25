@@ -67,7 +67,8 @@ d'IA est Groq.
 Accès. La démo, sur des ventes fictives, est ouverte à tous, sans compte. L'essai en direct envoie \
 un fichier fictif au vrai serveur. Pour analyser son propre fichier, il faut une clé d'API, \
 gratuite, donnée à la main par l'auteur : on la demande par e-mail, l'adresse est sur la page de \
-documentation. La clé s'utilise depuis un programme, par exemple avec le script Python fourni. \
+documentation. La clé s'utilise depuis un programme, par exemple avec le script Python fourni : un \
+visiteur ne peut pas envoyer son propre fichier depuis les pages du site. \
 On ne peut pas créer de compte : l'espace privé, avec connexion, est réservé à l'auteur.
 
 Prix. Gratuit. Rien n'est vendu.

@@ -343,6 +343,16 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 | `qwen2.5:3b` | 52 s | Juste et direct. Retenu. |
 | `phi4-mini` | 141 s | Ajoute des suppositions absentes des données |
 
+### Assistant du site
+
+`POST /v1/questions`, réservé au relais du site (absent de la documentation publique).
+
+- Modèle `openai/gpt-oss-20b` : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (`groq-assistant`), avec les mêmes plafonds.
+- Ce qu'il sait est écrit dans `helpdesk.py`. **À relire quand une fonction, une limite ou une condition change**, avec les questions fréquentes de `web/app/utils/questions.ts`.
+- La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, page choisie dans une liste. Un texte avec une adresse web est rejeté.
+- 12 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.
+- IA absente ou quota épuisé : les questions fréquentes marchent toujours.
+
 ## 9. Sécurité
 
 | Sujet | Mesure |

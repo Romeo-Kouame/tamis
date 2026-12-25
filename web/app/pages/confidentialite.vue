@@ -9,6 +9,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
     <h2>Quand vous utilisez la démo</h2>
     <p>Tout se passe dans votre navigateur. Vos clics et vos filtres ne nous sont pas envoyés. Les filtres apparaissent dans l'adresse de la page, pour que vous puissiez la partager.</p>
+    <h2>Quand vous posez une question à l'assistant</h2>
+    <p>Les questions proposées ont une réponse déjà écrite : rien n'est envoyé. Une question que vous écrivez passe par notre serveur, hébergé par Railway, puis par le service d'IA Groq, avec vos trois derniers échanges. Tamis ne l'enregistre pas ; la conversation disparaît quand vous fermez la page. Votre adresse IP sert à limiter le nombre de questions par heure et n'est pas transmise à Groq. N'écrivez rien de personnel.</p>
     <h2>Quand vous lancez l'essai en direct</h2>
     <p>Votre navigateur crée des ventes fictives et les envoie à un serveur hébergé par Railway. Ce serveur reçoit aussi votre adresse IP. Aucune donnée personnelle n'est demandée, et seul le fichier fictif prévu est accepté.</p>
     <h2>Quand vous envoyez un fichier avec une clé</h2>
