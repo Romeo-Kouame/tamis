@@ -73,7 +73,7 @@ Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origi
 | `preview.json`, `corrections.json` | Aperçu, diagnostic et corrections proposées avec exemples |
 | `result.json`, `cube.json` | Analyses et décisions, puis cube du tableau de bord |
 | `changes.parquet` | Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant |
-| `clean.csv`, `report.pdf`, `journal.json` | Exports |
+| `clean.csv`, `export.parquet`, `report.pdf`, `journal.json` | Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes. |
 
 ## 5. Vie d'une tâche
 

@@ -87,12 +87,12 @@ Code minimal, destiné à répondre à des questions.
 
 ### Étape 4. Moteur : analyse et décisions
 
-- [ ] Statistiques, segments, corrélations, tendances, anomalies
-- [ ] Niveau de confiance selon les règles du TRD
-- [ ] Recommandations avec textes standards, sans IA
-- [ ] Cube du tableau de bord, vérifié contre DuckDB
-- [ ] Exports CSV, Parquet, JSON et rapport PDF
-- [ ] Commande locale : `tamis analyser fichier.csv --objectif "…"`
+- [x] Statistiques, segments, corrélations, tendances, anomalies
+- [x] Niveau de confiance selon les règles du TRD
+- [x] Recommandations avec textes standards, sans IA
+- [x] Cube du tableau de bord, vérifié contre DuckDB
+- [x] Exports CSV, Parquet, JSON et rapport PDF
+- [x] Commande locale : `tamis analyser fichier.csv --objectif "…"`
 
 **Terminé quand** : les 5 jeux passent de bout en bout, chaque chiffre renvoie à un calcul, et un jeu de données aléatoires ne produit aucune décision de confiance élevée.
 

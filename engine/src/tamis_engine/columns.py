@@ -104,7 +104,7 @@ SENSITIVE_NAMES = {
 }
 
 
-def _plain(name: str) -> str:
+def plain_name(name: str) -> str:
     table = str.maketrans("àâäéèêëîïôöùûüç", "aaaeeeeiioouuuc")
     return re.sub(r"[_\-.]+", " ", name.lower().translate(table)).strip()
 
@@ -144,7 +144,7 @@ def detect(db: duckdb.DuckDBPyConnection, index: int, name: str) -> Column:
     if not filled:
         return replace(column, type=ColumnType.EMPTY)
 
-    plain = _plain(name)
+    plain = plain_name(name)
     reasons = [why for pattern, why in SENSITIVE_NAMES.items() if re.search(pattern, plain)]
     if emails >= filled / 2:
         reasons.insert(0, "adresse email")

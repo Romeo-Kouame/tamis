@@ -52,7 +52,7 @@ En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et 
 | API | FastAPI, Pydantic | Validation et documentation automatiques | Django : trop large |
 | Accès à la base | SQLAlchemy, psycopg 3, Alembic | Standard, migrations versionnées | |
 | File de tâches | Table PostgreSQL | Pas de service en plus | Redis et Celery |
-| PDF | fpdf2, matplotlib | Pas de dépendance système sous Windows | WeasyPrint : bibliothèques natives |
+| PDF | fpdf2, graphiques dessinés en vectoriel | Pas de dépendance système sous Windows ; léger en mémoire | WeasyPrint : bibliothèques natives |
 | Interface | Vue 3 avec Nuxt 4, TypeScript | Choix du propriétaire ; pages publiques générées à l'avance, bon pour la démo et le référencement | Vue seul : ni pages prégénérées ni relais serveur intégrés |
 | Graphiques | Apache ECharts, vue-echarts | Compatible Vue, transitions et sélection de période intégrées | Recharts : réservé à React |
 | Animations | CSS, transitions de Vue, View Transitions, Canvas pour les grains | Aucune bibliothèque à charger | GSAP, Motion : inutiles pour ces besoins |
@@ -206,16 +206,20 @@ Mesure du 25 décembre 2026, sur PC : 154 280 lignes nettoyées en 18 s, mémoir
 
 - **Corrélation** : Pearson et Spearman.
 - **Comparaison de segments** : écart de moyennes avec intervalle de confiance à 95 %, à partir de 30 lignes par segment.
-- **Tendance** : pente sur au moins 8 périodes.
+- **Double vérification** : un écart doit aussi se voir sur les rangs, et une corrélation avec les deux méthodes. Quelques valeurs extrêmes ne suffisent donc pas.
+- **Tendance** : pente sur au moins 8 périodes complètes, dont 80 % contiennent des lignes. L'erreur est élargie si les périodes se ressemblent d'une à l'autre.
+- **Anomalie** : période que la tendance des autres ne laissait pas prévoir. Toujours présentée comme une piste.
+- **Évidences écartées** : colonne calculée à partir de deux autres (montant = quantité × prix), catégorie qui détermine presque toute la valeur, colonnes qui disent la même chose.
+- **Données personnelles** : les colonnes signalées sensibles ne sont ni analysées ni affichées dans le tableau de bord.
 - **Tests multiples** : correction de Benjamini-Hochberg, pour limiter les fausses découvertes.
 
 | Confiance | Règle (toutes les conditions sont requises) |
 |---|---|
-| **Élevée** | Qualité d'au moins 85, 200 lignes ou plus, effet significatif et d'ampleur au moins moyenne |
+| **Élevée** | Qualité d'au moins 85, 200 lignes ou plus, effet d'ampleur au moins moyenne, moins d'une chance sur 1 000 d'être dû au hasard, valeurs inhabituelles vérifiées |
 | **Moyenne** | Qualité d'au moins 60, 30 lignes ou plus, effet significatif |
 | **Faible** | Autres cas ; présenté comme une piste, pas comme une décision |
 
-Ces seuils sont des points de départ, à ajuster sur les jeux de test.
+**Mesures du 25 décembre 2026** : sur 264 tableaux tirés au hasard, aucune décision de confiance élevée et 5 % de confiance moyenne, ce que prévoit la correction. La première règle, sans le seuil de 1 sur 1 000, donnait une confiance élevée à tort sur 50 tableaux. Un CSV de 116 610 lignes est traité de bout en bout en 15 s sur PC, avec 181 Mo de mémoire.
 
 ### 6.6 Cube du tableau de bord
 
