@@ -1,0 +1,70 @@
+import { FetchError } from 'ofetch'
+
+/* Relais vers l'API : le cookie de session reste sur ce domaine et le secret du relais reste sur le serveur.
+   Seules les adresses de l'interface passent, et seul le cookie de Tamis est transmis. */
+const ID = '[0-9a-f-]{36}'
+const PERMIS: [string, RegExp][] = [
+  ['GET', /^me$/],
+  ['POST', /^(session|keys|file-tokens)$/],
+  ['DELETE', /^session$/],
+  ['GET', /^(jobs|keys)$/],
+  ['DELETE', new RegExp(`^(jobs|keys)/${ID}$`)],
+  ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|result|dashboard))?$`)],
+  ['POST', new RegExp(`^jobs/${ID}/decisions$`)],
+]
+const MAX = 256 * 1024
+const refus = (status: number, code: string, message: string) => ({ status, corps: { error: { code, message } } })
+
+export default defineEventHandler(async (event) => {
+  setHeader(event, 'Cache-Control', 'no-store')
+  const repondre = ({ status, corps }: ReturnType<typeof refus>) => {
+    setResponseStatus(event, status)
+    return corps
+  }
+  const { analyseUrl, analyseSecret } = useRuntimeConfig(event)
+  const chemin = getRouterParam(event, 'chemin') ?? '', methode = event.method
+  if (!PERMIS.some(([m, forme]) => m === methode && forme.test(chemin)))
+    return repondre(refus(404, 'not_found', 'Adresse inconnue.'))
+  // Un autre site ne peut pas agir à la place du propriétaire. S'ajoute au cookie SameSite=Strict.
+  if (methode !== 'GET') {
+    const origine = getHeader(event, 'origin')
+    if (!origine || URL.parse(origine)?.host !== getRequestHost(event))
+      return repondre(refus(403, 'wrong_origin', 'Cette demande ne vient pas du site.'))
+  }
+  if (!analyseUrl || !analyseSecret)
+    return repondre(refus(503, 'unavailable', 'Le serveur d\'analyse n\'est pas relié à ce site.'))
+
+  let body: string | undefined
+  if (methode === 'POST') {
+    if (!getHeader(event, 'content-type')?.startsWith('application/json') || Number(getHeader(event, 'content-length') ?? 0) > MAX)
+      return repondre(refus(415, 'bad_request', 'Demande refusée.'))
+    body = await readRawBody(event) ?? '{}'
+    if (body.length > MAX) return repondre(refus(413, 'too_large', 'Demande trop lourde.'))
+  }
+  const session = getCookie(event, 'tamis_session')
+  try {
+    const r = await $fetch.raw<ArrayBuffer>(`/v1/${chemin}`, {
+      baseURL: analyseUrl, method: methode as 'GET', query: methode === 'GET' ? getQuery(event) : undefined, body,
+      responseType: 'arrayBuffer', timeout: 25_000, retry: 0, ignoreResponseError: true, redirect: 'manual',
+      headers: {
+        'X-Relay-Secret': analyseSecret,
+        'X-Visitor-IP': getHeader(event, 'x-real-ip') ?? getRequestIP(event) ?? 'inconnue',
+        ...(body !== undefined && { 'Content-Type': 'application/json' }),
+        // Une valeur inattendue pourrait glisser un autre cookie : elle n'est pas transmise.
+        ...(session && /^[\w-]{20,200}$/.test(session) && { Cookie: `tamis_session=${session}` }),
+      },
+    })
+    if (r.status === 502 || r.status === 503) return repondre(refus(503, 'waking', 'Le serveur démarre.'))
+    setResponseStatus(event, r.status)
+    for (const nom of ['content-type', 'retry-after', 'x-request-id']) {
+      const valeur = r.headers.get(nom)
+      if (valeur) setHeader(event, nom, valeur)
+    }
+    for (const cookie of r.headers.getSetCookie()) appendResponseHeader(event, 'set-cookie', cookie)
+    return r.status === 204 ? null : Buffer.from(r._data ?? new ArrayBuffer(0))
+  }
+  catch (e) {
+    if (!(e instanceof FetchError)) throw e
+    return repondre(refus(503, 'waking', 'Le serveur démarre.'))
+  }
+})

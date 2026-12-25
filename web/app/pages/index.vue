@@ -3,31 +3,61 @@ useSeoMeta({
   title: 'Des données brutes aux décisions justifiées',
   description: 'Donnez un fichier et une question. Tamis nettoie, analyse et recommande, en montrant chaque correction et chaque preuve.',
 })
-const tamis = useTemplateRef('tamis')
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Tamis', 'url': SITE, 'inLanguage': 'fr',
+      'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': true, 'license': `${CODE}/blob/main/LICENSE`,
+      'description': 'Nettoie un fichier de données, l\'analyse et recommande des décisions avec leurs preuves.',
+      'author': { '@type': 'Person', 'name': 'Romeo Kouame' },
+    }),
+  }],
+})
+const doublons = propositionsDemo.corrections.find(c => c.id === 'duplicates')!.count
+const decision = resultatDemo.decisions[0]!, preuve = preuveDe(cubeDemo, decision)!
+const prouver = () => navigateTo({ path: '/demo', query: { vue: 'tableau', m: decision.filter.measure } })
+
+/* Le code met ces valeurs à la place des repères de l'IA. Elles viennent du résultat de la démo. */
+const constat = resultatDemo.findings.find(f => f.id === decision.finding)!
+const REFERENCES = constat.figures.slice(0, 3).map((f, i) => ({ nom: `r${i + 1}`, quoi: f.label, valeur: f.text }))
 const valeurs = ref(false)
-const REFERENCES = [
-  { nom: 'r1', quoi: 'Marge du savon parfumé', valeur: '−1 000 FCFA' },
-  { nom: 'r2', quoi: 'Ventes de savon parfumé', valeur: '2' },
-  { nom: 'r3', quoi: 'Marge du riz', valeur: '15 250 FCFA' },
-]
+const APPEL = `curl ${API}/v1/jobs \\
+  -H "Authorization: Bearer $TAMIS_CLE" \\
+  -F file=@ventes.csv \\
+  -F objective="Quels produits dois-je arrêter ?"`
 </script>
 
 <template>
   <div>
-    <section class="hero" @pointermove="tamis?.ecarter($event)">
+    <SceneTamis :cube="cubeDemo" :doublons="doublons">
       <div class="w">
         <h1>Des données brutes aux décisions justifiées</h1>
         <p>Donnez un fichier et une question. Tamis nettoie, analyse et recommande, en montrant chaque correction et chaque preuve.</p>
-        <div class="rang">
-          <NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink>
-          <a class="btn contour" href="#etapes">Suivre les étapes</a>
-        </div>
-        <p class="etat">En construction : l'analyse de vos propres fichiers n'est pas encore ouverte.</p>
+        <div class="rang"><NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink></div>
+        <p class="note">Chaque grain est une ligne de la démo : {{ nombre(resultatDemo.rows + doublons) }} ventes fictives.</p>
       </div>
-      <TamisAnime ref="tamis" class="toile" mode="accueil" role="img" aria-label="Des grains en désordre traversent un tamis et forment un graphique en colonnes" />
-    </section>
+      <div class="w">
+        <h2>Les erreurs restent sur la maille</h2>
+        <p>{{ doublons }} lignes étaient en double. Tamis les retient et vous les montre. Les {{ nombre(resultatDemo.rows) }} autres passent.</p>
+      </div>
+      <div class="w">
+        <h2>Chaque vente trouve sa place</h2>
+        <p>Une tour par produit, un grain par vente. Touchez une tour pour lire ses chiffres.</p>
+      </div>
+      <div class="w">
+        <h2>Et le problème saute aux yeux</h2>
+        <p>Les mêmes ventes, mois par mois. En orange, les groupes qui perdent de l'argent : toute la rangée du savon parfumé.</p>
+      </div>
+    </SceneTamis>
 
-    <SuiviVentes id="etapes" />
+    <section class="bloc w">
+      <div class="intro">
+        <h2>La décision contient sa preuve</h2>
+        <p>Ouvrez la carte : ses douze barres rejoignent celles des autres produits.</p>
+      </div>
+      <PreuveVivante :cube="cubeDemo" :decision="decision" :preuve="preuve" explorer="Explorer dans la démo" @prouver="prouver" />
+    </section>
 
     <section class="principe">
       <div class="w">
@@ -40,9 +70,9 @@ const REFERENCES = [
         </div>
         <div class="preuve">
           <p class="phrase" aria-live="polite">
-            Le savon parfumé est vendu à perte :
+            Le savon parfumé se vend à perte :
             <span v-for="(r, i) in REFERENCES" :key="r.nom">
-              <span class="repere" :class="{ rempli: valeurs }" :style="{ '--n': i }"><Transition name="valeur" mode="out-in"><span :key="String(valeurs)">{{ valeurs ? r.valeur : `\{\{${r.nom}\}\}` }}</span></Transition></span>{{ [' de marge sur ', ' ventes. Le riz rapporte ', '.'][i] }}
+              <span class="repere" :class="{ rempli: valeurs }" :style="{ '--n': i }"><Transition name="valeur" mode="out-in"><span :key="String(valeurs)">{{ valeurs ? r.valeur : `\{\{${r.nom}\}\}` }}</span></Transition></span>{{ [' de marge par vente en moyenne, contre ', ' pour les autres produits. Ce constat porte sur ', ' ventes.'][i] }}
             </span>
           </p>
           <dl>
@@ -55,34 +85,36 @@ const REFERENCES = [
       </div>
     </section>
 
-    <section class="appel w">
-      <div>
-        <h2>À vous de filtrer</h2>
-        <p class="muet">La démo parcourt une analyse complète : 1 234 ventes fictives, dix corrections à valider, puis des décisions avec leurs preuves. Pour voir le serveur au travail, lancez plutôt l'<NuxtLink to="/essai">essai en direct</NuxtLink>.</p>
+    <section class="bloc w api">
+      <div class="intro">
+        <h2>Le même tamis dans vos programmes</h2>
+        <p>Une requête envoie le fichier, une autre lit les décisions. L'accès se fait avec une clé personnelle, donnée par l'auteur.</p>
+        <NuxtLink class="btn" to="/documentation">Lire la documentation</NuxtLink>
       </div>
-      <NuxtLink class="btn principal" to="/demo">Voir la démo</NuxtLink>
+      <BlocCode titre="Envoyer un fichier" :code="APPEL" />
+    </section>
+
+    <section class="appel">
+      <div class="w">
+        <h2>À vous de tamiser</h2>
+        <p>La démo parcourt une analyse complète : {{ nombre(resultatDemo.rows + doublons) }} ventes fictives, des corrections à valider, puis des décisions que vous pouvez vérifier.</p>
+        <NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink>
+      </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.hero { position: relative; background: var(--indigo); color: #fff; overflow: clip; }
-.hero .w { position: relative; z-index: 1; padding-block: clamp(36px, 6vw, 80px) 0; pointer-events: none; }
-.hero .w > * { pointer-events: auto; }
-.hero h1 { font-size: clamp(34px, 5.6vw, 58px); max-width: 15ch; }
-.hero p { max-width: 50ch; margin-block: 18px 26px; font-size: 18px; color: #dfe2ff; }
-.hero .etat { max-width: none; margin-block: 14px 0; font-size: 14px; }
-.rang { display: flex; gap: 12px; flex-wrap: wrap; }
-.citron { background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
-.citron:hover { background: #e4f97a; }
-.contour { background: var(--indigo); border-color: #aab1ff; color: #fff; }
-.contour:hover { background: color-mix(in oklab, var(--indigo) 85%, #fff); }
-.hero :focus-visible { outline-color: #fff; }
-.toile { display: block; width: 100%; height: clamp(280px, 70vw, 360px); margin-top: 20px; }
-@media (min-width: 900px) {
-  .hero { height: clamp(620px, calc(100svh - 65px), 860px); }
-  .toile { position: absolute; inset: 0; height: 100%; margin: 0; }
-}
+.scene h1 { font-size: clamp(36px, 5.4vw, 72px); letter-spacing: -.025em; line-height: 1.02; max-width: 12ch; }
+.scene h2 { font-size: clamp(30px, 4.2vw, 54px); max-width: 11ch; }
+.scene p { max-width: 38ch; margin-top: 20px; font-size: 18px; color: #e6e8ff; }
+.scene .note { font-size: 15px; }
+.scene .rang { margin-top: 28px; }
+.scene :focus-visible, .appel :focus-visible { outline-color: #fff; }
+.bloc { display: grid; gap: 32px; padding-block: clamp(64px, 9vw, 120px); }
+.intro { display: grid; gap: 16px; align-content: center; justify-items: start; }
+.intro > p { font-size: 18px; color: var(--gris); max-width: 56ch; }
+.api { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 64px; align-items: center; }
 
 .principe { background: var(--brume); }
 .principe .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 64px; align-items: center; padding-block: clamp(56px, 8vw, 104px); }
@@ -102,7 +134,9 @@ dt { color: var(--gris); }
 dd { font-weight: 600; }
 code { font-family: var(--mono); color: var(--action); margin-right: 8px; }
 
-.appel { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; padding-block: clamp(56px, 8vw, 96px); }
-.appel > div { display: grid; gap: 12px; max-width: 58ch; }
-@media (max-width: 820px) { .principe .w { grid-template-columns: minmax(0, 1fr); } }
+.appel { background: var(--indigo); color: #fff; }
+.appel .w { display: grid; justify-items: start; gap: 20px; padding-block: clamp(64px, 9vw, 120px); }
+.appel h2 { font-size: clamp(36px, 6vw, 80px); }
+.appel p { max-width: 52ch; font-size: 18px; color: #dfe2ff; }
+@media (max-width: 820px) { .principe .w, .api { grid-template-columns: minmax(0, 1fr); } }
 </style>

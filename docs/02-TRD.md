@@ -377,7 +377,9 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 
 Deux fichiers séparés, jamais versionnés : `.env` pour le PC, `.env.production` pour les commandes vers la base en ligne. Ils ne doivent pas viser la même base : deux serveurs se prendraient leurs tâches.
 
-Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement par le serveur Nuxt, et `NUXT_PUBLIC_FILES_URL`, publique.
+Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement par le serveur Nuxt, et `NUXT_PUBLIC_FILES_URL`, publique, pour la page `/essai`. Pour les écrans privés : `NUXT_ANALYSE_URL` et `NUXT_ANALYSE_SECRET` (égal à `RELAY_SECRET`), utilisées uniquement par le serveur, et `NUXT_PUBLIC_ANALYSE_URL`, l'adresse où le navigateur envoie et télécharge les fichiers.
+
+**Relais** : `/api/v1/…` ne transmet qu'une liste fermée d'adresses, refuse toute écriture venue d'un autre site et n'envoie à l'API que le cookie `tamis_session`. Le secret reste sur le serveur.
 
 ## 12. Tests
 

@@ -130,13 +130,13 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <h2 class="sous-titre">Sur toutes les lignes, sans filtre</h2>
       <div class="grille large">
         <CadreGraphique
-          v-if="histogramme" :titre="lier(`Répartition de « ${histogramme.label} »`)" detail="Nombre de lignes par tranche" :entetes="['Tranche', 'Lignes']"
+          v-if="histogramme" balise="h3" :titre="lier(`Répartition de « ${histogramme.label} »`)" detail="Nombre de lignes par tranche" :entetes="['Tranche', 'Lignes']"
           :lignes="histogramme.bins.map(b => [`${nombre(b[0], histogramme!.unit)} à ${nombre(b[1], histogramme!.unit)}`, nombre(b[2])])"
         >
           <GrapheHistogramme :key="histogramme.measure" :tranches="histogramme.bins" :unite="histogramme.unit" />
         </CadreGraphique>
         <CadreGraphique
-          v-if="nuage" id="nuage" :titre="lier(`« ${nuage.y.label} » selon « ${nuage.x.label} »`)" :detail="nuage.sample ? `Échantillon de ${nombre(nuage.points.length)} lignes sur ${nombre(res.rows)}. Un lien n'est pas une cause.` : 'Un point par ligne. Un lien n\'est pas une cause.'"
+          v-if="nuage" id="nuage" balise="h3" :titre="lier(`« ${nuage.y.label} » selon « ${nuage.x.label} »`)" :detail="nuage.sample ? `Échantillon de ${nombre(nuage.points.length)} lignes sur ${nombre(res.rows)}. Un lien n'est pas une cause.` : 'Un point par ligne. Un lien n\'est pas une cause.'"
           :entetes="[nuage.x.label, nuage.y.label]" :lignes="nuage.points.map(p => [nombre(p[0], nuage!.x.unit), nombre(p[1], nuage!.y.unit)])"
         >
           <GrapheNuage :nuage="nuage" />
@@ -147,12 +147,15 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
 </template>
 
 <style scoped>
-.tdb { display: grid; gap: 16px; }
-.mesures { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.mesures button { display: grid; align-content: start; gap: 2px; padding: 14px 16px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); text-align: left; cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s; }
-.mesures button:hover { background: var(--brume); }
-.mesures button[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
-.mesures strong { font-size: clamp(20px, 2.1vw, 27px); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+.tdb { display: grid; gap: 20px; }
+/* Une seule bande : la mesure choisie est pleine, les autres se lisent sur le fond. */
+.mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); overflow: hidden; border-radius: 18px; background: var(--brume); }
+.mesures button { display: grid; align-content: start; gap: 4px; padding: 18px 20px; border: 0; background: none; text-align: left; cursor: pointer; transition: background .25s, color .25s; }
+.mesures button:hover { background: color-mix(in oklab, var(--action) 12%, var(--brume)); }
+.mesures button[aria-pressed="true"] { background: var(--indigo); color: #fff; }
+.mesures button[aria-pressed="true"] .muet { color: #dfe2ff; }
+.mesures button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+.mesures strong { font-family: var(--titres); font-weight: 800; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
 .nom { font-weight: 600; }
 .filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
 .filtres .lien { margin: 0; }
@@ -162,8 +165,9 @@ select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); bord
 .puce span { margin-left: 4px; font-weight: 700; }
 @keyframes entre { from { opacity: 0; transform: scale(.9); } }
 .etat { margin-top: -8px; }
-.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
-.sous-titre { font-size: 24px; line-height: 1.2; margin-top: 24px; }
-.rien { display: grid; justify-items: center; gap: 16px; padding: 56px 16px; border-radius: 14px; background: var(--brume); font-size: 18px; }
-@media (max-width: 820px) { .mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mesures button:first-child { grid-column: 1 / -1; } }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; align-items: start; }
+.sous-titre { font-size: clamp(24px, 3vw, 32px); margin-top: 40px; }
+.grille { margin-top: 24px; }
+.rien { display: grid; justify-items: center; gap: 16px; padding: 56px 16px; border-radius: 18px; background: var(--brume); font-size: 18px; }
+@media (max-width: 480px) { .mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mesures button { padding: 14px 16px; } .mesures button:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
 </style>

@@ -5,11 +5,11 @@
 | **Version** | 2.0, refonte en cours (phase 3 : pages et écrans privés) |
 | **Date** | 25 décembre 2026 |
 | **Documents de référence** | [PRD 1.0](01-PRD.md), [App Flow 1.0](03-APP-FLOW.md) |
-| **Prototype de la refonte** | Page `/prototype` du site |
+| **Référence de la refonte** | Accueil et démo du site |
 | **Maquette de la version 1** | [maquettes/index.html](maquettes/index.html) |
 | **Document suivant** | Schéma backend |
 
-En cas d'écart entre la maquette, le prototype et ce document, **ce document fait foi**. Les pages actuelles gardent le style de la version 1 jusqu'à la phase 3.
+En cas d'écart entre la maquette, le prototype et ce document, **ce document fait foi**.
 
 ---
 

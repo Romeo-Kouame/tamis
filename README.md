@@ -45,12 +45,15 @@ Le dossier créé contient les données propres, un rapport PDF, le journal des 
 
 Pour recalculer les résultats de la démo : `uv run scripts/demo.py`.
 
-Pour lancer l'interface : `npm run dev --prefix web`. Pour l'API :
+Pour lancer l'interface, copiez les lignes `NUXT_…` de `.env` dans `web/.env`, puis `npm run dev --prefix web`. Pour l'API :
 
 ```sh
+uv run --env-file .env tamis-admin proprietaire   # votre accès aux écrans privés
 uv run --env-file .env tamis-admin cle "Moi"
 uv run --env-file .env uvicorn --factory tamis_api.main:create_app
 ```
+
+Pour rejouer tout le parcours dans un vrai navigateur, avec une base de test : `uv run scripts/parcours.py`.
 
 ## Documentation
 

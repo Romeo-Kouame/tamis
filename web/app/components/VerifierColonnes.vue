@@ -1,0 +1,58 @@
+<script setup lang="ts">
+/* Type et confidentialité de chaque colonne. On n'envoie que ce qui change. */
+const { apercu, occupe } = defineProps<{ apercu: Apercu, occupe: boolean }>()
+const emit = defineEmits<{ continuer: [{ columns: Record<string, TypeColonne>, sensitive: string[] }] }>()
+const CHOIX = (Object.keys(TYPES) as TypeColonne[]).filter(t => t !== 'empty')
+
+const types = ref(Object.fromEntries(apercu.columns.map(c => [c.name, c.type])))
+const sensibles = ref(apercu.columns.filter(c => c.sensitive).map(c => c.name))
+const change = computed(() => apercu.columns.some(c => types.value[c.name] !== c.type) || sensibles.value.length !== apercu.columns.filter(c => c.sensitive).length)
+defineExpose({ commence: change })
+/* Le serveur a compté ce qui se lit dans chaque type. */
+const illisibles = (c: Colonne) => {
+  const t = types.value[c.name]
+  return t === 'number' || t === 'date' || t === 'boolean' ? c.filled - c.readable[t] : 0
+}
+const continuer = () => emit('continuer', {
+  columns: Object.fromEntries(apercu.columns.filter(c => types.value[c.name] !== c.type).map(c => [c.name, types.value[c.name]!])),
+  sensitive: sensibles.value,
+})
+</script>
+
+<template>
+  <form @submit.prevent="continuer">
+    <ul>
+      <li v-for="c in apercu.columns" :key="c.name">
+        <div class="nom">
+          <strong>{{ c.name }}</strong>
+          <span class="petit muet num">{{ compter(c.filled, 'case remplie', 'cases remplies') }}, {{ compter(c.distinct, 'valeur différente', 'valeurs différentes') }}</span>
+        </div>
+        <label v-if="c.type !== 'empty'" class="type"><span class="cache">Type de {{ c.name }}</span>
+          <select v-model="types[c.name]"><option v-for="t in CHOIX" :key="t" :value="t">{{ TYPES[t] }}</option></select>
+        </label>
+        <span v-else class="muet">Colonne vide</span>
+        <label class="sensible"><input v-model="sensibles" type="checkbox" :value="c.name">Sensible<span class="cache"> : {{ c.name }}</span></label>
+        <p v-if="illisibles(c)" class="attention petit" role="status">! {{ compter(illisibles(c), 'valeur ne se lit pas ainsi et sera proposée', 'valeurs ne se lisent pas ainsi et seront proposées') }} à la correction.</p>
+        <p v-if="c.sensitive && sensibles.includes(c.name)" class="petit muet">Signalée automatiquement. Elle n'est ni analysée ni transmise à l'IA.</p>
+      </li>
+    </ul>
+    <div class="fin">
+      <p class="muet">Une colonne sensible n'est jamais transmise à l'IA, nom compris.</p>
+      <button class="btn principal" type="submit" :disabled="occupe">{{ occupe ? 'Envoi…' : 'Continuer' }}</button>
+    </div>
+  </form>
+</template>
+
+<style scoped>
+ul { margin: 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: minmax(0, 1fr) 190px 130px; gap: 4px 28px; align-items: center; padding-block: 12px; border-top: 1px solid var(--trait); }
+.nom { display: grid; }
+.nom strong { overflow-wrap: anywhere; }
+li > p { grid-column: 1 / -1; }
+select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); border-radius: 10px; background: var(--surface); color: var(--encre); font: inherit; }
+.sensible { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
+.attention { color: var(--att); font-weight: 600; }
+.fin { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 14px; border-top: 1px solid var(--trait); background: var(--fond); }
+@media (max-width: 600px) { li { grid-template-columns: minmax(0, 1fr) auto; } .nom { grid-column: 1 / -1; } }
+</style>

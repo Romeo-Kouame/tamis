@@ -1,0 +1,169 @@
+<script setup lang="ts">
+useSeoMeta({
+  title: 'Documentation de l\'API',
+  description: 'Envoyer un fichier à Tamis depuis un programme, suivre l\'analyse, valider les corrections et lire les décisions. Exemples en curl et en Python.',
+})
+const SOMMAIRE = [['commencer', 'Commencer'], ['envoyer', 'Envoyer un fichier'], ['suivre', 'Suivre l\'analyse'], ['lire', 'Lire le résultat'], ['valider', 'Valider les corrections'], ['ia', 'Ce que l\'IA reçoit'], ['limites', 'Limites'], ['erreurs', 'Erreurs']] as const
+const AUTORISATION = '-H "Authorization: Bearer $TAMIS_CLE"'
+
+const PYTHON = `curl -O https://raw.githubusercontent.com/Romeo-Kouame/tamis/main/scripts/exemple_api.py
+export TAMIS_CLE="tamis_…"
+python exemple_api.py ventes.csv "Quels produits dois-je arrêter ?"`
+const ENVOI = `curl ${API}/v1/jobs \\
+  ${AUTORISATION} \\
+  -H "Idempotency-Key: ventes-janvier" \\
+  -F file=@ventes.csv \\
+  -F objective="Quels produits dois-je arrêter ?" \\
+  -F mode=auto`
+const SUIVI = `curl ${API}/v1/jobs/ID \\
+  ${AUTORISATION}`
+const RESULTAT = `curl ${API}/v1/jobs/ID/result \\
+  ${AUTORISATION}
+
+curl ${API}/v1/jobs/ID/files/pdf \\
+  ${AUTORISATION} -o rapport.pdf`
+const REPONSE = `curl ${API}/v1/jobs/ID/decisions \\
+  ${AUTORISATION} \\
+  -H "Content-Type: application/json" \\
+  -d '{"kind": "corrections", "corrections": {
+        "duplicates": {"accept": true},
+        "fill-4": {"accept": true, "method": "median"},
+        "outliers-6": {"accept": false}}}'`
+const ERREUR = `{"error": {
+  "code": "quota_reached",
+  "message": "Vous avez utilisé vos 20 analyses du jour.",
+  "request_id": "9f2c41d07ab35e68"
+}}`
+
+const CHAMPS = [
+  ['file', 'Obligatoire. CSV ou .xlsx, 10 Mo au maximum.'],
+  ['objective', 'Ce que vous cherchez à savoir, en 500 caractères au maximum.'],
+  ['mode', 'review (par défaut) : vous validez les corrections. auto : seules les corrections sans risque sont appliquées.'],
+  ['sheet', 'Feuille Excel à lire. Sans elle, auto prend la première feuille remplie et review vous demande.'],
+  ['ai', 'true (par défaut) : une IA peut rédiger les explications. false : textes standards.'],
+] as const
+const ETATS = [
+  ['queued', 'En attente. position donne la place dans la file.'],
+  ['running', 'En cours. step donne l\'étape.'],
+  ['awaiting_review', 'Votre réponse est attendue. waiting_for dit laquelle.'],
+  ['completed', 'Terminée.'],
+  ['failed', 'Échec. error donne la cause.'],
+  ['expired', 'Fichiers inaccessibles, 7 jours après l\'envoi.'],
+] as const
+const LECTURES = [
+  ['GET …/result', 'Décisions, preuves, niveau de confiance, qualité avant et après.'],
+  ['GET …/dashboard', 'Sommes et effectifs par période et par catégorie, à filtrer vous-même.'],
+  ['POST …/query', 'Les mêmes chiffres, filtrés par le serveur.'],
+  ['GET …/files/csv', 'Données propres pour Excel. Aussi : parquet, pdf et journal.'],
+] as const
+const QUESTIONS = [
+  ['sheet', 'Le classeur a plusieurs feuilles. Leurs noms sont dans preview. Répondez {"kind": "sheet", "sheet": "Ventes 2025"}.'],
+  ['types', 'Vérifiez les types détectés dans preview. Si tout est juste, répondez {"kind": "types"}. Sinon, citez dans columns ce que vous changez, et dans sensitive la liste des colonnes personnelles.'],
+  ['corrections', 'Lisez corrections. Répondez à chaque correction dont safe vaut false ; les autres sont appliquées d\'office.'],
+] as const
+const LIMITES = [
+  ['Analyses', '20 par jour et par clé, remises à zéro à minuit UTC. Un fichier refusé à l\'envoi ne compte pas.'],
+  ['Requêtes', '60 par minute.'],
+  ['File d\'attente', '5 analyses, tous clients confondus.'],
+  ['Durée', '4 minutes par analyse.'],
+  ['Fichier', '10 Mo, 200 colonnes, 3 millions de cellules.'],
+  ['Conservation', '7 jours. DELETE /v1/jobs/ID efface tout immédiatement.'],
+] as const
+const ERREURS = [
+  ['401', 'Vérifiez la clé.'],
+  ['404', 'L\'identifiant est faux, ou l\'analyse appartient à une autre clé.'],
+  ['409', 'Relisez l\'état de l\'analyse.'],
+  ['410', 'Renvoyez le fichier : il a expiré.'],
+  ['413, 415', 'Fichier trop lourd, ou format non accepté.'],
+  ['422', 'Corrigez ce que cite fields.'],
+  ['429', 'Attendez la durée, en secondes, de l\'en-tête Retry-After.'],
+  ['502, 503', 'Le serveur se réveille : réessayez après 5 secondes.'],
+] as const
+</script>
+
+<template>
+  <div class="w doc">
+    <header>
+      <h1>Un fichier, une question, trois appels</h1>
+      <p>Envoyez un CSV ou un classeur Excel depuis votre programme. Tamis nettoie les données, les analyse, puis renvoie des décisions avec leurs preuves.</p>
+    </header>
+    <nav aria-label="Sommaire">
+      <ul><li v-for="[id, nom] in SOMMAIRE" :key="id"><a :href="`#${id}`">{{ nom }}</a></li></ul>
+    </nav>
+    <div class="corps">
+      <section id="commencer">
+        <h2>Commencer</h2>
+        <p>Il vous faut une clé, qui commence par <code>tamis_</code>. L'auteur la donne à la main : écrivez à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>. Gardez-la dans une variable d'environnement, jamais dans votre code. Si elle fuit, demandez sa révocation.</p>
+        <p>Ce script fait tout : envoi, suivi, résultat et rapport PDF. Il ne demande aucune installation en dehors de Python.</p>
+        <BlocCode titre="Python, en une minute" :code="PYTHON" />
+        <p>Sous Windows (PowerShell), remplacez la deuxième ligne par <code>$env:TAMIS_CLE = "tamis_…"</code>. Vous pouvez aussi essayer chaque appel dans la <a :href="`${API}/docs`">documentation interactive</a> ; elle met quelques secondes à s'ouvrir si le serveur dort.</p>
+      </section>
+
+      <section id="envoyer">
+        <h2>Envoyer un fichier</h2>
+        <BlocCode titre="Envoi avec curl" :code="ENVOI" />
+        <ListeTermes :lignes="CHAMPS" />
+        <p>La réponse contient un <code>id</code>, à reprendre dans les appels suivants. Si la connexion coupe, renvoyez la même demande avec la même <code>Idempotency-Key</code> : aucune deuxième analyse n'est créée.</p>
+      </section>
+
+      <section id="suivre">
+        <h2>Suivre l'analyse</h2>
+        <p>Demandez l'état toutes les 2 à 5 secondes.</p>
+        <BlocCode titre="Suivi" :code="SUIVI" />
+        <ListeTermes :lignes="ETATS" />
+      </section>
+
+      <section id="lire">
+        <h2>Lire le résultat</h2>
+        <BlocCode titre="Décisions et rapport" :code="RESULTAT" />
+        <ListeTermes :lignes="LECTURES" />
+        <p>Chaque décision donne un constat (<code>title</code>), les chiffres qui le prouvent (<code>evidence</code>), une action possible (<code>action</code>) et un niveau de confiance (<code>confidence</code>) avec ses raisons. Si aucune conclusion n'est fiable, <code>message</code> l'explique.</p>
+      </section>
+
+      <section id="valider">
+        <h2>Valider les corrections</h2>
+        <p>En mode <code>review</code>, l'analyse s'arrête à chaque question. Répondez avec <code>POST /v1/jobs/ID/decisions</code>, puis reprenez le suivi.</p>
+        <ListeTermes :lignes="QUESTIONS" />
+        <BlocCode titre="Répondre aux corrections" :code="REPONSE" />
+      </section>
+
+      <section id="ia">
+        <h2>Ce que l'IA reçoit</h2>
+        <p>Votre objectif, le nom des colonnes non sensibles et les constats, sans aucun chiffre ni nom de catégorie. Vos lignes de données ne partent jamais. Les chiffres sont les mêmes avec ou sans IA.</p>
+        <p>N'écrivez pas de donnée personnelle dans <code>objective</code>. Pour ne rien envoyer du tout, utilisez <code>ai=false</code>.</p>
+      </section>
+
+      <section id="limites">
+        <h2>Limites</h2>
+        <ListeTermes :lignes="LIMITES" />
+        <p><code>GET /v1/me</code> donne votre consommation du jour. Le serveur s'endort quand personne ne l'utilise : le premier appel peut prendre quelques secondes.</p>
+      </section>
+
+      <section id="erreurs">
+        <h2>Erreurs</h2>
+        <BlocCode titre="Toutes les erreurs ont cette forme" :code="ERREUR" />
+        <ListeTermes :lignes="ERREURS" />
+        <p>En cas de problème, transmettez le <code>request_id</code>, jamais votre clé ni votre fichier.</p>
+      </section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.doc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px 72px; padding-block: clamp(40px, 6vw, 80px); }
+header { grid-column: 1 / -1; display: grid; gap: 18px; }
+header h1 { max-width: 15ch; }
+header p { max-width: 60ch; font-size: 18px; }
+nav ul { position: sticky; top: 24px; margin: 0; padding: 0; list-style: none; }
+nav a { display: flex; align-items: center; min-height: 44px; color: var(--encre); text-decoration: none; border-radius: 6px; }
+nav a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.corps { display: grid; gap: 72px; }
+section { display: grid; gap: 20px; scroll-margin-top: 24px; }
+section h2 { font-size: clamp(26px, 3vw, 36px); }
+section > p { max-width: 68ch; }
+code { padding: 1px 6px; border-radius: 5px; background: var(--brume); font-family: var(--mono); font-size: .94em; overflow-wrap: anywhere; }
+@media (max-width: 820px) {
+  .doc { grid-template-columns: minmax(0, 1fr); }
+  nav ul { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; border-block: 1px solid var(--trait); }
+}
+</style>

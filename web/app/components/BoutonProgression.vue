@@ -3,9 +3,9 @@
 import { Check, RotateCcw } from '@lucide/vue'
 
 export type EtatEnvoi = 'repos' | 'envoi' | 'traitement' | 'fini' | 'echec'
-const { etat, fait = 0, total = 1, etape = '' } = defineProps<{ etat: EtatEnvoi, fait?: number, total?: number, etape?: string }>()
+const { etat, fait = 0, total = 1, etape = '', echec = 'Relancer l\'analyse' } = defineProps<{ etat: EtatEnvoi, fait?: number, total?: number, etape?: string, echec?: string }>()
 defineEmits<{ lancer: [], ouvrir: [] }>()
-const part = computed(() => etat === 'repos' ? 0 : etat === 'traitement' ? fait / total : etat === 'fini' ? 1 : 0)
+const part = computed(() => etat === 'envoi' || etat === 'traitement' ? fait / total : etat === 'fini' ? 1 : 0)
 const actif = computed(() => etat === 'envoi' || etat === 'traitement')
 </script>
 
@@ -16,12 +16,12 @@ const actif = computed(() => etat === 'envoi' || etat === 'traitement')
       <button v-if="!actif" type="button" @click="etat === 'fini' ? $emit('ouvrir') : $emit('lancer')">
         <Check v-if="etat === 'fini'" :size="20" :stroke-width="2.25" aria-hidden="true" />
         <RotateCcw v-if="etat === 'echec'" :size="20" :stroke-width="1.75" aria-hidden="true" />
-        {{ etat === 'fini' ? 'Ouvrir le résultat' : etat === 'echec' ? 'Relancer l\'analyse' : 'Lancer l\'analyse' }}
+        {{ etat === 'fini' ? 'Ouvrir le résultat' : etat === 'echec' ? echec : 'Lancer l\'analyse' }}
       </button>
-      <div v-else class="barre" role="progressbar" aria-label="Analyse" :aria-valuemin="0" :aria-valuemax="total" :aria-valuenow="etat === 'envoi' ? undefined : fait" :aria-valuetext="etape" />
+      <div v-else class="barre" role="progressbar" aria-label="Analyse" :aria-valuemin="0" :aria-valuemax="total" :aria-valuenow="fait" :aria-valuetext="etape" />
     </div>
     <p aria-live="polite">
-      <template v-if="actif"><strong>{{ etape }}</strong><span v-if="etat === 'traitement'" class="num">étape {{ Math.min(total, fait + 1) }} sur {{ total }}</span></template>
+      <template v-if="actif"><strong>{{ etape }}</strong><span class="num">{{ etat === 'traitement' ? `étape ${Math.min(total, fait + 1)} sur ${total}` : `${Math.round(part * 100)}\u00a0%` }}</span></template>
       <template v-else-if="etat === 'echec'">{{ etape }}</template>
     </p>
   </div>

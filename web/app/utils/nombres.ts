@@ -31,3 +31,10 @@ export function periode(iso: string, unite: string | null, abrege = false): stri
 }
 
 export const poids = (octets: number) => `${nombre(Math.max(1, Math.round(octets / 1000)))}${NBSP}ko`
+
+const jour = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+const moment = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+export const dateLongue = (iso: string) => jour.format(new Date(iso))
+export const dateHeure = (iso: string) => moment.format(new Date(iso))
+/** « 1 ligne », « 1 234 lignes ». */
+export const compter = (n: number, mot: string, pluriel = `${mot}s`) => `${nombre(n)}${NBSP}${n > 1 ? pluriel : mot}`

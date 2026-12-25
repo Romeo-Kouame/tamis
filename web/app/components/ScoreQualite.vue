@@ -27,7 +27,7 @@ const CRITERES = [['completeness', 'Complétude'], ['validity', 'Validité'], ['
 <style scoped>
 .score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 24px 56px; align-items: center; }
 .note { font-size: 20px; }
-.note strong { font-size: 64px; line-height: 1; letter-spacing: -.03em; }
+.note strong { font-family: var(--titres); font-weight: 800; font-size: clamp(72px, 9vw, 116px); line-height: .9; letter-spacing: -.03em; }
 dl { display: grid; gap: 10px; }
 dl div, dd { display: flex; align-items: center; gap: 16px; }
 dt { width: 100px; flex: none; }
