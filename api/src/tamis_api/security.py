@@ -47,21 +47,21 @@ def password_matches(stored: str | None, password: str) -> bool:
 
 
 class RateLimiter:
-    """Nombre de requêtes par minute et par identité. En mémoire : il n'y a qu'un serveur."""
+    """Nombre de requêtes par période et par identité. En mémoire : il n'y a qu'un serveur."""
 
-    def __init__(self, per_minute: int) -> None:
-        self._limit = per_minute
+    def __init__(self, limit: int, seconds: int = 60) -> None:
+        self._limit, self._seconds = limit, seconds
         self._counts: dict[str, int] = {}
-        self._minute = 0
+        self._period = 0
         self._lock = Lock()
 
     def wait_seconds(self, identity: str) -> int:
         """0 si la requête est acceptée ; sinon, le temps à attendre."""
         now = int(time.time())
         with self._lock:
-            if now // 60 != self._minute:
-                self._minute = now // 60
+            if now // self._seconds != self._period:
+                self._period = now // self._seconds
                 self._counts.clear()
             count = self._counts.get(identity, 0) + 1
             self._counts[identity] = count
-        return 0 if count <= self._limit else 60 - now % 60
+        return 0 if count <= self._limit else self._seconds - now % self._seconds

@@ -14,7 +14,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from tamis_engine.readers import Limits
 
-from tamis_api import accounts, backup, jobs, purge
+from tamis_api import accounts, backup, helpdesk, jobs, purge
 from tamis_api.access import Services, check_address
 from tamis_api.assistant import open_assistant
 from tamis_api.config import Settings
@@ -157,6 +157,7 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     v1.include_router(jobs.router)
     v1.include_router(accounts.router)
     v1.include_router(purge.router)
+    v1.include_router(helpdesk.router)
     v1.include_router(backup.router)
     app.include_router(v1)
 

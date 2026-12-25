@@ -155,6 +155,7 @@ header { grid-column: 1 / -1; display: grid; gap: 18px; }
 header h1 { max-width: 15ch; }
 header p { max-width: 60ch; font-size: 18px; }
 nav ul { position: sticky; top: 24px; margin: 0; padding: 0; list-style: none; }
+nav li { text-align: left; }
 nav a { display: flex; align-items: center; min-height: 44px; color: var(--encre); text-decoration: none; border-radius: 6px; }
 nav a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
 .corps { display: grid; gap: 72px; }

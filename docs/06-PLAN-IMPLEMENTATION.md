@@ -128,6 +128,7 @@ Code minimal, destiné à répondre à des questions.
 - [x] Rejet des nombres inventés, délai maximal, compteur quotidien, repli sur les textes standards
 - [x] Comparer `qwen2.5:3b` et `phi4-mini` en français
 - [x] Vérifier avec le vrai service Groq, puis l'activer en ligne
+- [x] Assistant du site : questions fréquentes sans IA, questions libres sur Tamis (TRD, section 8)
 
 **Terminé quand** : les chiffres sont identiques avec et sans IA, une panne de l'IA ne bloque rien, et un test prouve qu'aucune ligne de données ne sort.
 

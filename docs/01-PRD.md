@@ -141,6 +141,14 @@ Si les données ne permettent pas de conclure, Tamis le dit au lieu de forcer un
 - Les résultats sont calculés à l'avance et servis avec l'interface : la démo reste disponible même si le moteur en ligne est arrêté.
 - Les données sont clairement présentées comme fictives.
 
+### F12. Assistant du site
+
+Ajouté le 25 décembre 2026, à la demande du propriétaire.
+
+- Un bouton « Une question ? » sur toutes les pages. Quatre questions fréquentes ont une réponse écrite d'avance, sans IA.
+- Une question libre reçoit une réponse rédigée par l'IA, à partir du seul texte de présentation de Tamis. Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur.
+- Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |

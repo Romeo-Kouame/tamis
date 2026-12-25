@@ -37,6 +37,7 @@ useSeoMeta({
         </nav>
       </div>
     </footer>
+    <AssistantTamis />
   </div>
 </template>
 
