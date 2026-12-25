@@ -43,6 +43,12 @@ SQL_TYPES = {
 Table = dict[str, tuple[ColumnType, list[Any]]]
 
 
+def query(text: str) -> tuple[Any, ...]:
+    """Première ligne, par une connexion séparée de celle du moteur et des autres tests."""
+    with duckdb.connect() as db:
+        return db.execute(text).fetchall()[0]
+
+
 def study(
     folder: Path, table: Table, objective: str = "", score: int = 95
 ) -> tuple[Analysis, Conclusion, dict[str, Any]]:
@@ -179,19 +185,17 @@ def test_figures_match_a_separate_calculation(tmp_path: Path) -> None:
         if f.measure.value:
             value = f"(c{f.measure.column} = '{f.measure.value}')::INT"
         if f.dimension:
-            row = duckdb.execute(f"""SELECT avg({value}) FILTER (d = s),
+            row = query(f"""SELECT avg({value}) FILTER (d = s),
                 avg({value}) FILTER (d <> s),
                 count(*) FILTER (d = s), count(*) FILTER (d <> s)
                 FROM (SELECT *, c{f.dimension.column} AS d, '{f.segment}' AS s FROM '{path}')
-                """).fetchone()
+                """)
             ids = ("mean", "rest", "rows", "rest_rows")
             assert row == pytest.approx([f[id_].value for id_ in ids])
             checked += 1
         elif f.other:
-            query = f"SELECT corr({value}, c{f.other.column}), count(*) FROM '{path}'"
-            assert duckdb.execute(query).fetchone() == pytest.approx(
-                (f["pearson"].value, f["rows"].value)
-            )
+            text = f"SELECT corr({value}, c{f.other.column}), count(*) FROM '{path}'"
+            assert query(text) == pytest.approx((f["pearson"].value, f["rows"].value))
             checked += 1
     assert checked >= 3
 
@@ -298,10 +302,10 @@ def test_cube_matches_duckdb(tmp_path: Path) -> None:
             )
         value = f"c{measure['id'][1:]}"
         value = f"{value}::INT" if measure["role"] == Role.RATE else value
-        expected = duckdb.execute(
+        expected = query(
             f"SELECT count(*), coalesce(sum({value}), 0), count({value}) FROM '{path}'"
             f" WHERE {' AND '.join(where)}"
-        ).fetchone()
+        )
         found = aggregate(cube, measure["id"], None, filters, between).get(None, (0, 0.0, 0))
         assert found == pytest.approx(expected)
 
@@ -320,8 +324,9 @@ def test_five_datasets_end_to_end(tmp_path: Path, name: str) -> None:
     assert sum(cube["cells"]["n"]) == result["rows"]
     assert (tmp_path / "report.pdf").read_bytes().startswith(b"%PDF")
     assert all((tmp_path / internal).stat().st_size for internal in EXPORTS)
-    exported = duckdb.execute(f"FROM '{(tmp_path / 'export.parquet').as_posix()}'")
-    assert tuple(d[0] for d in exported.description or ()) == prepared.imported.columns
+    with duckdb.connect() as db:
+        exported = db.execute(f"FROM '{(tmp_path / 'export.parquet').as_posix()}'").description
+    assert tuple(d[0] for d in exported or ()) == prepared.imported.columns
     # Aucune donnée personnelle dans ce qui servira aux textes et au tableau de bord
     shown = json.dumps([result["decisions"], result["dashboard"], cube], ensure_ascii=False)
     assert not re.search(r"@example\.org|\b0[157]( \d\d){4}", shown)
