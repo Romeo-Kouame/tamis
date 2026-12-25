@@ -1,0 +1,27 @@
+# Chaque nuit : efface en ligne les fichiers expirés et les vieilles lignes. Un échec envoie un e-mail.
+# Ce journal est public : il ne montre que le nombre d'échecs.
+name: Purge
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+concurrency: purge
+
+jobs:
+  purger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Effacer ce qui a expiré
+        env:
+          JETON: ${{ secrets.MAINTENANCE_TOKEN }}
+        run: |
+          # Le jeton passe par l'entrée de curl, pas par sa ligne de commande.
+          printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
+            curl --config - --silent --show-error --fail --request POST \
+              --retry 4 --retry-delay 20 --retry-all-errors --max-time 180 \
+              --output reponse.json https://tamis-api-production.up.railway.app/v1/maintenance/purge
+          echo "Échecs : $(jq .failures reponse.json)"
+          jq --exit-status '.failures == 0' reponse.json > /dev/null

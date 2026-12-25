@@ -202,6 +202,13 @@ class FileToken(BaseModel):
     expires_at: datetime
 
 
+class Purge(BaseModel):
+    expired: int
+    orphans: int
+    rows: int
+    failures: int
+
+
 class ErrorDetail(BaseModel):
     code: str
     message: str

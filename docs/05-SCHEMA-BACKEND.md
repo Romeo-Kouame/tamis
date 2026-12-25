@@ -154,7 +154,7 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Sauvegardes chiffrées de la base | 14 jours |
 
 - **Purge quotidienne** : effacer les fichiers, puis passer la tâche en `expired`. Si l'effacement échoue, la tâche reste à purger le lendemain.
-- **Fichiers orphelins** : la purge efface aussi les dossiers sans tâche correspondante.
+- **Fichiers orphelins** : la purge efface aussi les dossiers sans tâche correspondante, s'ils ont plus d'un jour. Elle n'y touche pas si la base ne contient aucun client : c'est le signe d'une base perdue ou pas encore restaurée.
 - **Suppression demandée** : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.
 - **En local** : `expires_at` est vide, donc rien n'expire.
 

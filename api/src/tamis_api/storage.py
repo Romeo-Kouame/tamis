@@ -2,6 +2,7 @@
 
 import shutil
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol
 from uuid import UUID
@@ -20,10 +21,21 @@ class Storage(Protocol):
     def fetch(self, job: UUID, name: str, target: Path) -> None: ...
     def open(self, job: UUID, name: str) -> tuple[int, Iterator[bytes]]: ...
     def delete(self, job: UUID) -> None: ...
+    def folders(self) -> dict[UUID, datetime]:
+        """Chaque tâche qui a des fichiers, et la date du plus récent."""
+        ...
 
 
 def read(storage: Storage, job: UUID, name: str) -> bytes:
     return b"".join(storage.open(job, name)[1])
+
+
+def _note(found: dict[UUID, datetime], name: str, changed: datetime) -> None:
+    try:
+        job = UUID(name)
+    except ValueError:  # pas un dossier de tâche : on n'y touche pas
+        return
+    found[job] = max(changed, found.get(job, changed))
 
 
 class LocalStorage:
@@ -63,6 +75,12 @@ class LocalStorage:
         folder = self._root / str(job)
         if folder.exists():
             shutil.rmtree(folder)
+
+    def folders(self) -> dict[UUID, datetime]:
+        found: dict[UUID, datetime] = {}
+        for file in self._root.glob("*/*"):
+            _note(found, file.parent.name, datetime.fromtimestamp(file.stat().st_mtime, UTC))
+        return found
 
 
 class S3Storage:
@@ -115,6 +133,14 @@ class S3Storage:
         for page in pages.paginate(Bucket=self._bucket, Prefix=f"jobs/{job}/"):
             for item in page.get("Contents", []):
                 self._s3.delete_object(Bucket=self._bucket, Key=item["Key"])
+
+    def folders(self) -> dict[UUID, datetime]:
+        found: dict[UUID, datetime] = {}
+        pages = self._s3.get_paginator("list_objects_v2")
+        for page in pages.paginate(Bucket=self._bucket, Prefix="jobs/"):
+            for item in page.get("Contents", []):
+                _note(found, item["Key"].split("/")[1], item["LastModified"])
+        return found
 
 
 def open_storage(settings: Settings) -> Storage:

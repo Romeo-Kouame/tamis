@@ -155,7 +155,7 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 
 ### Étape 9. Ouverture
 
-- [ ] Purge quotidienne et surveillance de `/health`
+- [x] Purge quotidienne et surveillance de `/health`
 - [ ] Sauvegarde chiffrée quotidienne et **restauration réellement testée**
 - [ ] Revue de sécurité : droits, fichiers piégés, secrets, en-têtes, CORS, dépendances
 - [ ] Essai avec plusieurs utilisateurs en même temps
