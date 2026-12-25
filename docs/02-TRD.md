@@ -377,7 +377,7 @@ flowchart LR
 4. **Recherche par sens** (vecteurs de 128 nombres) : elle rapproche « effacer » et « supprimer ». Les vecteurs viennent de `potion-multilingual-128M` (licence MIT), réduit de 512 à 4,5 Mo en gardant le vocabulaire français.
 5. **Fusion** des deux classements par rang (RRF), puis envoi des 7 meilleurs passages à l'IA.
 
-- **Pourquoi pas de base vectorielle ?** L'index tient dans un fichier de 300 Ko et une recherche prend quelques millisecondes. L'étape suivante, pour des milliers de documents, serait l'extension `pgvector` de PostgreSQL.
+- **Pourquoi pas de base vectorielle ?** Tamis n'en utilise pas : l'index tient dans un fichier de 300 Ko et une recherche prend quelques millisecondes. Avec des milliers de documents, il faudrait en ajouter une, par exemple l'extension `pgvector` de PostgreSQL.
 - **À relire quand une fonction, une limite ou une condition change** : `connaissances.md` et les questions fréquentes de `web/app/utils/questions.ts`. Ensuite, `uv run --env-file .env.production scripts/rag.py questions`. Un test échoue si l'index n'est plus à jour.
 
 #### Mesures de la recherche

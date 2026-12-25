@@ -1589,15 +1589,15 @@
   "title": "Recherche dans la documentation (RAG)",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#recherche-dans-la-documentation-rag",
   "page": "",
-  "text": "- Pourquoi pas de base vectorielle ? L'index tient dans un fichier de 300 Ko et une recherche prend quelques millisecondes. L'étape suivante, pour des milliers de documents, serait l'extension pgvector de PostgreSQL.\n- À relire quand une fonction, une limite ou une condition change : connaissances.md et les questions fréquentes de web/app/utils/questions.ts. Ensuite, uv run --env-file .env.production scripts/rag.py questions. Un test échoue si l'index n'est plus à jour.",
+  "text": "- Pourquoi pas de base vectorielle ? Tamis n'en utilise pas : l'index tient dans un fichier de 300 Ko et une recherche prend quelques millisecondes. Avec des milliers de documents, il faudrait en ajouter une, par exemple l'extension pgvector de PostgreSQL.\n- À relire quand une fonction, une limite ou une condition change : connaissances.md et les questions fréquentes de web/app/utils/questions.ts. Ensuite, uv run --env-file .env.production scripts/rag.py questions. Un test échoue si l'index n'est plus à jour.",
   "questions": [
-   "Pourquoi ne pas recourir à une base de données dédiée aux représentations ?",
-   "Quelle est la taille du fichier qui conserve les références ?",
-   "Combien de temps la recherche met-elle à répondre ?",
-   "Comment actualiser les références quand le contenu évolue ?",
-   "Quel programme lance le script de mise à jour ?"
+   "Do I have to install a vector store for Tamis?",
+   "How large is the search catalog?",
+   "Is the lookup speed noticeable?",
+   "What steps must I follow when I modify a rule or limit?",
+   "How can I refresh the catalog after changes?"
   ],
-  "vectors": "8/3n4hHw+vL48fH69/ML9AP8EOn38e/8+Avw8/j5Chf6+t8F/xH1C/ft6g0F8QAFBvj+/vME8v0O7QcF+/gI7QkAD/Ty+eIE+f4CAQP29wr3/PIC+/j9Agb6EgIAAQDtBPkM+fT9Agr+BQn59/wLAe/8/AAFA/T1+gD+AwbsAQoHC/PxEgQR++z+Be/+2wD4EAT27/7w8wT29BH2/AwLAvn9+vfyBfv5APXzDwj8+AsB+v4F+AkB3ggCFBUCARP7AgL/7/8J5wcK9A0KBvb9/+4D8goF/gn9/fAS/f4G/AD8AQP7CQgICRUFEe7q/vnz9fQHCAj9CggDAxj69vz6D/wE8eYL7woA9fwFBPf3Ev4R8gH5C/EABvH/Cfzp/hAJBwLzEv/84+8B+eYV6fYBEQgEAf/6AvrzCAIBCAoFC/b+APr37ujuD/3y8Q/7A/z16Pj77Pn/A/sA8BT1+w0F7f0NCwL8CAQGEwMG6P0FCQH7+//3BPX/+fr59w/69gYF4h/29Qb3+/3x8fr3BfwTAAcVEvkN7ub59fYE8AYGBQf/CfgKCxr78Qn4/v4PAPUJ9/fqAgsJ9wAYBQn19fwL/RHwDv739ef15gQFBgz6/vT7/Pv+9AQRAPcM+//2Eu/7AwMDBf//+P72CwDz9v8F9/v3B/sHBQL/8w/5Ag/yDPTXEQDsLfYB8Pbq8+74AP0KE/33Cgr29wL/9P/z/vkEEgAE8/z3/u77/PnsCgAH9g34DQkE+vv9/xwBFfIOCwfx9/j4/vwC+fcAAPT9Bv/+9gD9Awj3BAf9+O4U/wkBA+4D/A73+QsAAAcNBukC9wED/fkC/gL8BPb19gX78AQSA+363dz55O/55QAH9/34+wP+AwHt8AP07vv4APL7+vwIAfwT8wr7AgT47wULCfwYAw3rCAkFAAkM+e/t/AsIBOQXBA78+f4A/f4D//X3+fj89/kLEPn4DA338gcH/AMMAA38CwT38/gL+AIABv4R+Aj5/f4N+w0D7/cD/goM/foE"
+  "vectors": "9wTn4RPx+vL27/L39/QK7wP5Duv87+378wzy8fb9BxX6+90FAQ73DPjw5w4F9QAFBP3++/IC9fwO7QUD+fgJ7gr+C/fw+eIE+/8DAwL3+Qf09/H99/wBAwb4EAEBAAHtBPoM+vj+AwkBBAr3+PoIAPD9/P4EA/bz+P7/AgTrAgsU+tzuAPgJ8/7o7/Xw/QEH/dkJAwYC+/b5H/cC5vkC7f7+7+L+9AcBFBIPAvn6Fe8DAfkIAP8JAQAIFQb3AQAEBBH1BPT28gEBDvwFAfj/BQX4AgYN+PsGCfX09v32CO7/+/sC9gUICfzuAAMF/wsH+gEA/wAL8ArtAPcE9wEDB//6+fjx6RcH+QH87vz/CgL44/8DCf34+/n/CgDwGvkDDPb6BAT44Qb9Au8BEvwDFQUH/wYEFgz9AgsZ9fQJ+g3w8tv5/+n38vgNAgYIAQ72Fv0IDAEJBAET8f4A/QIR9gP7+/30BwH1BgMD/fX58vH59/X1+w3/DPIE8f0OAQH/9hLM5v355AEF9/jm7wz/CvD/9f4K+ff2DPwAEOb4BQICBvX8CfIC/wP99/kK9/AV/QEBCvgE9AsHAu/3+v/09AEM9v/z8ATuC/wJAgECDv8ABvAI8fsD+PQHBg8HB/UJ8Af5A/8C9vsDAAYL//v8AvP6+ff78+P+9/X/AQXu/Pz4BfQQD+jvBu4F9+4dChL4Bf7q6vPs8vX+Fv0N++0CA/UA9PUI/e8Y+PT5Dwby8AIECAwACwHx/QL36/jsCPv3A+z9B/j8AfX7/P0D//MEEP0W8wkQAAgEEf3+Av4C+v34CAMM9eEACvD9/gICAwEN/f0L/v7z/QD/+OoKBAQFBf8I6+kNAQ8J8P3t6gj3GQD0B/wB+fT6/f0FCQv3AQMEAwfpEw8FAgcC8fQKBuX2FPYC+QL5/wbsAAv68Q4CBf8A3uLzAPLy8/X87hAG8P/6+PrxDQMDAvoL/AT2BPYP+fMGAQf/BAwDAAwH//r2A/f16g0G+RDxBvvy+vMHAPwD"
  },
  {
   "id": "02-TRD#questions-sur-un-résultat",

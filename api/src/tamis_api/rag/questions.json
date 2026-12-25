@@ -990,13 +990,13 @@
   ]
  },
  "02-TRD#recherche-dans-la-documentation-rag~2": {
-  "mark": "78f8584f5af1",
+  "mark": "ce8acf084de9",
   "questions": [
-   "Pourquoi ne pas recourir à une base de données dédiée aux représentations ?",
-   "Quelle est la taille du fichier qui conserve les références ?",
-   "Combien de temps la recherche met-elle à répondre ?",
-   "Comment actualiser les références quand le contenu évolue ?",
-   "Quel programme lance le script de mise à jour ?"
+   "Do I have to install a vector store for Tamis?",
+   "How large is the search catalog?",
+   "Is the lookup speed noticeable?",
+   "What steps must I follow when I modify a rule or limit?",
+   "How can I refresh the catalog after changes?"
   ]
  },
  "02-TRD#questions-sur-un-résultat": {
