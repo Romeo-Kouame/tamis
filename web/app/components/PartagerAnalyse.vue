@@ -2,7 +2,7 @@
 /* Un lien de lecture, à durée limitée. Le lien complet n'est montré qu'une fois : le serveur n'en garde que l'empreinte. */
 import { Link2 } from '@lucide/vue'
 
-const { id, expire } = defineProps<{ id: string, expire: string | null }>()
+const { id, expire, colonnes } = defineProps<{ id: string, expire: string | null, colonnes: string[] }>()
 const { appeler } = useApi()
 const fenetre = useTemplateRef('fenetre')
 const actif = ref<Partage | null>(), url = ref(''), jours = ref(3), occupe = ref(false), souci = ref('')
@@ -47,6 +47,7 @@ const couper = () => faire(async () => {
     <Teleport to="body">
     <FenetreModale ref="fenetre" titre="Partager ce résultat" :verrou="occupe">
       <p>Toute personne qui a le lien voit les décisions, le tableau de bord avec un échantillon de lignes, la qualité et le nom du fichier. Elle ne peut <mark>ni télécharger les données, ni voir vos autres analyses</mark>. Les colonnes personnelles repérées par Tamis n'y figurent pas.</p>
+      <p v-if="colonnes.length" class="avis attente">Les valeurs de {{ colonnes.length > 1 ? 'ces colonnes' : 'cette colonne' }} seront lisibles : <strong>{{ colonnes.join(', ') }}</strong>. Si l'une contient des noms de personnes, ne partagez pas : refaites l'analyse en la marquant « personnelle ».</p>
       <template v-if="url">
         <p class="secret"><code>{{ url }}</code><BoutonCopier :texte="url" nom="Copier le lien" /></p>
         <p>Copiez-le maintenant : il ne sera plus affiché. Il fonctionne jusqu'au {{ dateHeure(actif!.expires_at) }}.</p>

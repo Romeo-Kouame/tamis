@@ -102,7 +102,7 @@ const preuve = computed(() => {
 .phare :focus-visible { outline-color: var(--sur-citron); }
 .texte { display: grid; align-content: center; justify-items: start; gap: 14px; }
 .phare h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.12; }
-.phare .btn { background: var(--sur-citron); border-color: var(--sur-citron); color: #fff; margin-top: 6px; }
+.phare .btn { --plein: var(--sur-citron); --socle: #6f7f1c; background: var(--sur-citron); border-color: var(--sur-citron); color: #fff; margin-top: 6px; }
 .phare .btn:hover { background: #2a2f63; }
 .action { font-weight: 600; }
 .preuve ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }

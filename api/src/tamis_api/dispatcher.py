@@ -5,6 +5,7 @@ veille de Railway et de Neon.
 """
 
 import contextlib
+import ctypes
 import json
 import logging
 import os
@@ -63,6 +64,7 @@ class Dispatcher:
     # --- Vie du répartiteur ---
 
     def start(self) -> None:
+        _hide_memory()
         self._thread = Thread(target=self._loop, name="repartiteur", daemon=True)
         self._thread.start()
         self.wake()
@@ -281,6 +283,15 @@ class Dispatcher:
             )
         if gone:  # supprimée pendant l'enregistrement
             self._storage.delete(job["id"])
+
+
+def _hide_memory() -> None:
+    """Sous Linux, un processus du même compte pourrait lire les secrets de celui-ci dans /proc.
+
+    Le traitement d'un fichier piégé tourne sous ce compte : il ne doit pas y avoir accès.
+    """
+    if sys.platform == "linux":
+        ctypes.CDLL(None, use_errno=True).prctl(4, 0, 0, 0, 0)  # PR_SET_DUMPABLE
 
 
 def _harmless_environment() -> dict[str, str]:

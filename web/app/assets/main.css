@@ -91,23 +91,41 @@ main { overflow-x: clip; }
 .num { font-variant-numeric: tabular-nums; }
 .rang { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
+/* Le bouton est posé sur un socle : il se soulève sous la souris et s'enfonce au clic. */
+@property --rayon { syntax: "<length>"; inherits: false; initial-value: 90px; }
 .btn {
+  --plein: var(--bouton);
+  --socle: color-mix(in oklab, var(--plein) 74%, #000);
+  position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 0 20px;
   border: 1px solid transparent; border-radius: 12px;
   background: var(--bouton); color: var(--sur-bouton);
-  font-weight: 650; text-decoration: none; cursor: pointer;
-  transition: background .15s, border-color .15s, color .15s, transform .15s;
+  box-shadow: 0 4px 0 var(--socle);
+  font-weight: 650; text-decoration: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  /* Le retour rebondit un peu ; la pression, elle, est immédiate. */
+  transition: background .15s, border-color .15s, color .15s, transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s cubic-bezier(.34, 1.56, .64, 1);
 }
 .btn:hover { background: color-mix(in oklab, var(--bouton) 86%, var(--action)); }
-.btn:active { transform: scale(.97); }
-.btn.principal { background: var(--action); border-color: var(--action); color: var(--sur-action); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--socle); } }
+.btn:active, .btn[aria-pressed="true"] { transform: translateY(3px); box-shadow: 0 1px 0 var(--socle); }
+.btn:active { transition-duration: .08s; transition-timing-function: ease-out; }
+/* Une lumière suit la souris, éclaire le bord le plus proche, et part en onde au clic. */
+.btn::before, .btn::after { content: ""; position: absolute; border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.btn::before { inset: 0; z-index: -1; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #ffffff61, transparent var(--rayon)); }
+.btn::after { inset: -1px; padding: 1.5px; background: radial-gradient(80px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, currentColor 80%, transparent), transparent 75%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@media (hover: hover) { .btn:hover:enabled::before, a.btn:hover::before, .btn:hover:enabled::after, a.btn:hover::after { opacity: 1; } }
+/* Le bouton de l'accueil : quatre grains sortent des coins. */
+.btn.citron::after { inset: 0; padding: 0; border-radius: 0; mask: none; opacity: 0; background: var(--grain) 0 0, var(--grain) 100% 0, var(--grain) 0 100%, var(--grain) 100% 100%; background-size: 8px 8px; background-repeat: no-repeat; --grain: radial-gradient(circle, var(--citron) 3.5px, transparent 4px); transition: inset .45s cubic-bezier(.34, 1.56, .64, 1), opacity .2s; }
+.btn.citron:is(:hover, :focus-visible)::after { inset: -13px; opacity: 1; }
+.btn.citron:active::after { inset: -8px; transition-duration: .08s; }
+.btn.principal { --plein: var(--action); background: var(--action); border-color: var(--action); color: var(--sur-action); }
 .btn.principal:hover { background: color-mix(in oklab, var(--action) 88%, var(--encre)); }
-.btn.citron { background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
+.btn.citron { --plein: var(--citron); background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
 .btn.citron:hover { background: #e4f97a; }
-.btn.danger { background: var(--err); border-color: var(--err); color: var(--fond); }
+.btn.danger { --plein: var(--err); background: var(--err); border-color: var(--err); color: var(--fond); }
 .btn.danger:hover { background: color-mix(in oklab, var(--err) 88%, var(--encre)); }
-.btn:disabled { background: var(--brume); border-color: var(--trait); color: var(--gris); cursor: not-allowed; }
+.btn:disabled { transform: none; box-shadow: none; background: var(--brume); border-color: var(--trait); color: var(--gris); cursor: not-allowed; }
 
 /* Un petit bouton : fond teinté, jamais souligné, pour ne pas le confondre avec du texte. */
 .lien { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: color-mix(in oklab, var(--action) 11%, transparent); color: var(--action); font-weight: 650; text-decoration: none; cursor: pointer; transition: background .15s; }
@@ -146,7 +164,7 @@ main { overflow-x: clip; }
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 0L18 18M18 0L0 18M0 .5H18M0 17.5H18' stroke='%23aab1ff' stroke-opacity='.55' fill='none'/%3E%3C/svg%3E") 0 0 / 18px 18px;
   }
   .une :focus-visible { outline-color: #fff; }
-  .une .btn.principal { background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
+  .une .btn.principal { --plein: var(--citron); background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
   .une .btn.principal:hover { background: #e4f97a; }
   .faits { display: flex; gap: clamp(28px, 3.4vw, 64px); }
 }

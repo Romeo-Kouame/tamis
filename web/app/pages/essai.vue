@@ -177,9 +177,9 @@ header p { max-width: 62ch; font-size: 18px; }
 .panneau { border: 1px solid light-dark(transparent, #272d55); background: radial-gradient(70% 120% at 50% 40%, var(--lueur), transparent 75%), var(--indigo); color: #fff; border-radius: 18px; overflow: clip; }
 .toile { display: block; width: 100%; height: clamp(230px, 34vw, 340px); }
 .commande { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px 24px; background: #14173a; color: #dfe2ff; }
-.blanc { background: #fff; border-color: #fff; color: #14173a; }
+.blanc { --plein: #aab1ff; background: #fff; border-color: #fff; color: #14173a; }
 .blanc:hover { background: #dfe2ff; }
-.contour { background: none; border-color: #aab1ff; color: #fff; }
+.contour { box-shadow: none; background: none; border-color: #aab1ff; color: #fff; }
 .contour:hover { background: #ffffff1f; }
 .commande :focus-visible { outline-color: #fff; }
 .erreur { padding: 14px 18px; border-radius: 10px; background: var(--err-f); color: var(--err); }

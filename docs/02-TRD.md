@@ -141,7 +141,7 @@ L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256
 | Journaux | Ni nom de fichier, ni objectif, ni clé |
 | Réveil après mise en veille | 6,3 s pour la première réponse, base comprise, puis 0,5 s |
 
-**Deux services Railway** : `tamis-api` est l'API. `api` est le prototype, gardé pour la page `/essai` jusqu'à l'ouverture de l'interface privée.
+**Deux services Railway** : `tamis-api` est l'API. `api` ne sert qu'à la page `/essai` : il n'accepte que le fichier de l'essai, reconnu à son empreinte, et n'a aucun accès à la base ni aux fichiers.
 
 **Réglages de `tamis-api`** : ils sont posés par l'API de Railway, sans `railway.json`, qui est déprécié. Dockerfile `api/Dockerfile`, contrôle `/health`, 0,5 Go, 1 processeur, mise en veille, région `europe-west4`. À contrôler après chaque changement : sur le prototype, la limite de mémoire et la mise en veille n'avaient pas été appliquées au premier déploiement.
 
@@ -372,17 +372,19 @@ Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et
 | Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais |
 | Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
 | Fichiers | Limite appliquée pendant l'envoi, contenu réel vérifié, taille décompressée des Excel plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin |
-| Mémoire | Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque |
+| Mémoire | Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque. Il ne reçoit aucun secret et ne peut pas lire la mémoire de l'API |
 | DuckDB | Accès aux fichiers externes et installation d'extensions désactivés après l'import |
 | Export CSV | Cellules texte qui pourraient être une formule neutralisées : début par `=` ou `@`, ou par `+` ou `-` suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels |
 | Pages du site | Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte |
 | Page `/docs` de l'API | Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé |
-| Lien partagé | Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après `#`, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse |
+| Lien partagé | Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après `#`, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création |
 | Demande de clé | Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus |
 | Journaux | Identifiants et durées seulement, jamais de données ni de clés |
 | Dépendances | Alertes et mises à jour automatiques par Dependabot |
 
 **Revue du 25 décembre 2026** : droits, fichiers piégés, secrets, en-têtes, CORS et dépendances. Trois défauts corrigés : un classeur de 1 Ko pouvait bloquer l'API pendant des heures, un autre remplir sa mémoire, et certaines formules passaient dans l'export CSV. Reste une alerte sur Pillow (CVE-2026-137940), sans correctif publié : elle concerne `ImageMath`, que Tamis n'utilise pas.
+
+**Deuxième revue, le même jour**, avec la méthode de l'outil `security-audit-skill` de Cloudflare. Aucune injection ni accès aux données d'autrui trouvés. Trois points renforcés : le serveur de l'essai gardait des accès inutiles à la base et aux fichiers, une colonne de noms non reconnue pouvait être partagée sans avertissement, et le programme qui lit les fichiers aurait pu lire les secrets de l'API.
 
 **Session et domaines** : Vercel et Railway sont sur des domaines différents. Une route serveur Nuxt relaie donc les appels ordinaires vers l'API, et le cookie reste sur le domaine de l'interface. Pour envoyer ou télécharger un fichier, l'interface obtient un jeton à usage unique valable 5 minutes, puis échange directement avec Railway, car les fonctions Vercel limitent les requêtes et les réponses à 4,5 Mo. CORS n'autorise que le domaine de l'interface.
 
