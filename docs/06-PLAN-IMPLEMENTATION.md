@@ -79,9 +79,9 @@ Code minimal, destiné à répondre à des questions.
 
 ### Étape 3. Moteur : nettoyage
 
-- [ ] Proposer les corrections avec raison, risque et exemple avant/après
-- [ ] Appliquer les choix reçus, en mode validation et automatique
-- [ ] Produire les données propres et le journal
+- [x] Proposer les corrections avec raison, risque et exemple avant/après
+- [x] Appliquer les choix reçus, en mode validation et automatique
+- [x] Produire les données propres et le journal
 
 **Terminé quand** : aucune correction à risque ne s'applique sans accord, l'original est intact, et deux exécutions donnent le même résultat.
 

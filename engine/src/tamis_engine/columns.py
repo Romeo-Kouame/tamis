@@ -50,9 +50,41 @@ class Column:
             case ColumnType.DATE:
                 return f"read_date({self.id}, {str(self.month_first).lower()})"
             case ColumnType.BOOLEAN:
-                return f"CASE WHEN is_flag({self.id}) THEN lower({self.id}) END"
+                return f"read_flag({self.id})"
             case _:
                 return self.id
+
+
+@dataclass(frozen=True)
+class TypeChoice:
+    """Type imposé par l'utilisateur, qui remplace la proposition."""
+
+    type: ColumnType
+    decimal: str | None = None
+    month_first: bool | None = None
+
+
+def choose(db: duckdb.DuckDBPyConnection, column: Column, choice: TypeChoice) -> Column:
+    row = db.execute(f"""
+        SELECT count(*) FILTER (is_comma(bare({column.id})) AND NOT is_point(bare({column.id}))),
+               count(*) FILTER (is_point(bare({column.id})) AND NOT is_comma(bare({column.id}))),
+               mode(nullif(unit({column.id}), '')) FROM data
+    """).fetchone()  # noqa: S608
+    assert row is not None  # noqa: S101
+    comma, point, unit = row
+    number, date = choice.type is ColumnType.NUMBER, choice.type is ColumnType.DATE
+    same = choice.type is column.type
+    answered = choice.decimal is not None if number else choice.month_first is not None
+    decimal = choice.decimal or column.decimal or ("," if comma > point else ".")
+    month_first = column.month_first if choice.month_first is None else choice.month_first
+    return replace(
+        column,
+        type=choice.type,
+        decimal=decimal if number else None,
+        month_first=month_first if date else False,
+        ambiguous=column.ambiguous and same and not answered,
+        unit=unit if number else None,
+    )
 
 
 ID_NAME = re.compile(

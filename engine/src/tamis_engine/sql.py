@@ -10,6 +10,7 @@ MISSING_MARKERS = (
 )  # fmt: skip
 CURRENCY = r"(?:f\s?cfa|cfa|xof|xaf|eur|euros?|usd|gbp|[€$£])"
 THOUSANDS = r"[1-9]\d{0,2}"
+CLOCK = r"\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?(Z| ?[+-]\d{2}:?\d{2})?"
 MONTHS = ["jan", "fev", "mar", "avr", "mai", "juin", "juil", "aou", "sep", "oct", "nov", "dec"]
 MONTHS_EN = {"feb": 2, "apr": 4, "may": 5, "june": 6, "july": 7, "aug": 8}
 
@@ -41,11 +42,11 @@ CREATE MACRO number_point(b) AS CASE WHEN is_point(b) THEN try_cast(
 
 -- Dates : la forme écrite (style) est distinguée de la valeur.
 CREATE MACRO date_style(v) AS CASE
-  WHEN regexp_matches(v, '^\\d{{4}}-\\d{{1,2}}-\\d{{1,2}}([T ]\\d{{1,2}}:\\d{{2}}.*)?$') THEN 'aaaa-mm-jj'
-  WHEN regexp_matches(v, '^\\d{{4}}/\\d{{1,2}}/\\d{{1,2}}([T ]\\d{{1,2}}:\\d{{2}}.*)?$') THEN 'aaaa/mm/jj'
-  WHEN regexp_matches(v, '^\\d{{1,2}}/\\d{{1,2}}/\\d{{4}}( \\d{{1,2}}:\\d{{2}}.*)?$') THEN 'jj/mm/aaaa'
-  WHEN regexp_matches(v, '^\\d{{1,2}}-\\d{{1,2}}-\\d{{4}}( \\d{{1,2}}:\\d{{2}}.*)?$') THEN 'jj-mm-aaaa'
-  WHEN regexp_matches(v, '^\\d{{1,2}}\\.\\d{{1,2}}\\.\\d{{4}}( \\d{{1,2}}:\\d{{2}}.*)?$') THEN 'jj.mm.aaaa'
+  WHEN regexp_matches(v, '^\\d{{4}}-\\d{{1,2}}-\\d{{1,2}}([T ]{CLOCK})?$') THEN 'aaaa-mm-jj'
+  WHEN regexp_matches(v, '^\\d{{4}}/\\d{{1,2}}/\\d{{1,2}}([T ]{CLOCK})?$') THEN 'aaaa/mm/jj'
+  WHEN regexp_matches(v, '^\\d{{1,2}}/\\d{{1,2}}/\\d{{4}}( {CLOCK})?$') THEN 'jj/mm/aaaa'
+  WHEN regexp_matches(v, '^\\d{{1,2}}-\\d{{1,2}}-\\d{{4}}( {CLOCK})?$') THEN 'jj-mm-aaaa'
+  WHEN regexp_matches(v, '^\\d{{1,2}}\\.\\d{{1,2}}\\.\\d{{4}}( {CLOCK})?$') THEN 'jj.mm.aaaa'
   WHEN regexp_matches(v, '^\\d{{1,2}}/\\d{{1,2}}/\\d{{2}}$') THEN 'jj/mm/aa'
   WHEN regexp_matches(strip_accents(lower(v)), '^\\d{{1,2}}(er)? [a-z]{{3,9}}\\.? \\d{{4}}$') THEN 'jj mois aaaa'
 END;
@@ -67,6 +68,9 @@ CREATE MACRO read_date(v, month_first) AS CASE date_style(v)
     CASE WHEN month_first THEN first_part(v) ELSE second_part(v) END,
     CASE WHEN month_first THEN second_part(v) ELSE first_part(v) END)
 END;
+CREATE MACRO read_clock(v) AS try_cast(regexp_extract(v, '\\d{{1,2}}:\\d{{2}}(:\\d{{2}}(\\.\\d+)?)?') AS TIME);
 CREATE MACRO is_flag(v) AS lower(v) IN
   ('oui', 'non', 'vrai', 'faux', 'true', 'false', 'yes', 'no', 'o', 'n', 'y');
+CREATE MACRO read_flag(v) AS CASE WHEN is_flag(v)
+  THEN lower(v) IN ('oui', 'vrai', 'true', 'yes', 'o', 'y') END;
 """  # noqa: S608

@@ -78,7 +78,8 @@ Chaque correction proposée affiche sa raison, le nombre de lignes touchées et 
 | Marqueurs de vide unifiés (`N/A`, `-`, vide) | Remplissage des valeurs manquantes |
 | Conversion de type si toutes les valeurs sont converties sans ambiguïté | Traitement des valeurs aberrantes |
 | | Fusion de catégories proches |
-| | Dates ambiguës (`03/04/2026`) |
+| | Dates et nombres ambigus (`03/04/2026`, `1.234`) |
+| | Valeurs illisibles pour le type de la colonne, et montants dans une autre unité |
 
 - **Mode validation** : l'utilisateur accepte ou refuse chaque correction à risque.
 - **Mode automatique** : seules les corrections sans risque sont appliquées. Les autres sont listées dans le résultat.
