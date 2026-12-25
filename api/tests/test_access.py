@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from helpers import PASSWORD, RELAY, Tamis
+from tamis_api import admin
 from tamis_api.security import RateLimiter
 
 
@@ -235,3 +236,27 @@ def test_failures_say_nothing_technical(tamis: Tamis, monkeypatch: pytest.Monkey
     assert answer.headers["x-request-id"] in logs.getvalue() and "ValueError" in logs.getvalue()
     assert "secrète" not in logs.getvalue()
     assert awa["Authorization"][7:] not in logs.getvalue()
+
+
+@pytest.mark.parametrize("length", [10, 49])
+def test_owner_commands_create_and_revoke_a_key(
+    tamis: Tamis,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    length: int,
+) -> None:
+    def run(*words: str) -> int:
+        monkeypatch.setattr("sys.argv", ["tamis-admin", *words])
+        return admin.main()
+
+    monkeypatch.setenv("DATABASE_URL_MIGRATION", tamis.url)
+    other = tamis.key("Autre")
+    assert run("cle", "Awa", "--quota", "5") == 0
+    key = capsys.readouterr().out.split()[-1]
+    headers = {"Authorization": f"Bearer {key}"}
+    assert tamis.http.get("/v1/me", headers=headers).json()["daily_quota"] == 5
+
+    assert run("revoquer", key[:9]) == 1  # trop court : pourrait viser une autre clé
+    assert run("revoquer", key[:length]) == 0
+    assert tamis.http.get("/v1/me", headers=headers).status_code == 401
+    assert tamis.http.get("/v1/me", headers=other).status_code == 200

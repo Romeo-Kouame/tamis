@@ -23,8 +23,8 @@ def main() -> int:
     key = commands.add_parser("cle", help="créer une clé API")
     key.add_argument("nom")
     key.add_argument("--quota", type=int, default=20, help="analyses par jour")
-    revoke = commands.add_parser("revoquer", help="révoquer une clé, désignée par son début")
-    revoke.add_argument("debut", help="par exemple tamis_Ab3x")
+    revoke = commands.add_parser("revoquer", help="révoquer une clé")
+    revoke.add_argument("cle", help="la clé, ou ses 10 premiers caractères : tamis_Ab3x")
     options = parser.parse_args()
     url = os.environ.get("DATABASE_URL_MIGRATION")
     if not url:
@@ -34,7 +34,7 @@ def main() -> int:
             return _owner(db)
         if options.command == "cle":
             return _key(db, options.nom, options.quota)
-        return _revoke(db, options.debut)
+        return _revoke(db, options.cle)
 
 
 def _owner(db: psycopg.Connection) -> int:
@@ -68,14 +68,14 @@ def _key(db: psycopg.Connection, name: str, quota: int) -> int:
     return 0
 
 
-def _revoke(db: psycopg.Connection, prefix: str) -> int:
+def _revoke(db: psycopg.Connection, key: str) -> int:
     revoked = db.execute(
-        "UPDATE clients SET revoked_at = now() WHERE key_prefix = %s AND revoked_at IS NULL"
-        " RETURNING name",
-        [prefix],
+        "UPDATE clients SET revoked_at = now()"
+        " WHERE starts_with(%s, key_prefix) AND revoked_at IS NULL RETURNING name",
+        [key.strip()],
     ).fetchall()
     if not revoked:
-        return _fail("Aucune clé active ne commence ainsi.")
+        return _fail("Aucune clé active ne correspond. Donnez au moins ses 10 premiers caractères.")
     print(f"Clé révoquée : {', '.join(name for (name,) in revoked)}")
     return 0
 

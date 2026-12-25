@@ -15,7 +15,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-API = os.environ.get("TAMIS_API", "https://tamis-api.up.railway.app")
+API = os.environ.get("TAMIS_API", "https://tamis-api-production.up.railway.app")
 CLE = os.environ.get("TAMIS_CLE", "")
 
 
@@ -33,7 +33,7 @@ def appeler(methode: str, chemin: str, corps: bytes | None = None, **entetes: st
             attente = int(erreur.headers.get("Retry-After", 5))
             if erreur.code not in (429, 502, 503) or attente > 120 or essai == 5:
                 sys.exit(f"Erreur {erreur.code} : {erreur.read().decode()}")
-        except urllib.error.URLError, TimeoutError:
+        except OSError:  # réseau coupé ou délai dépassé
             if essai == 5:
                 sys.exit("Le serveur ne répond pas.")
             attente = 5

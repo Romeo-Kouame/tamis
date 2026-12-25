@@ -125,7 +125,23 @@ Le compte Neon est géré par Vercel : la base `tamis-db` a été créée depuis
 
 L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
 
-**Réglages à contrôler après chaque changement de configuration** : `limitOverride` et `sleepApplication`, écrits dans `railway.json`, n'ont pas été appliqués au premier déploiement. Ils ont été posés par l'API de Railway. `railway.json` est de plus déprécié et accepté jusqu'au 1er janvier 2027 : la version finale utilisera `.railway/railway.ts`.
+**Mesures de l'API finale (25 décembre 2026)**, service `tamis-api`, 0,5 Go et 1 processeur :
+
+| Vérification | Résultat |
+|---|---|
+| CSV de 47 Ko, de l'envoi au PDF téléchargé | 20 s |
+| CSV de 10,3 Mo, de l'envoi au PDF téléchargé | 27 s |
+| Excel de 8,1 Mo, analyse seule | 24 s |
+| Mémoire maximale relevée par Railway | 304 Mo sur 512 |
+| Même envoi répété avec la même `Idempotency-Key` | Une seule analyse |
+| Suppression d'une analyse | 13 objets sur 13 effacés du bucket |
+| 150 appels avec une adresse falsifiée (`X-Real-IP`) | Bloqués à partir de 120 par minute |
+| Journaux | Ni nom de fichier, ni objectif, ni clé |
+| Réveil après mise en veille | 6,3 s pour la première réponse, base comprise, puis 0,5 s |
+
+**Deux services Railway** : `tamis-api` est l'API. `api` est le prototype, gardé pour la page `/essai` jusqu'à l'ouverture de l'interface privée.
+
+**Réglages de `tamis-api`** : ils sont posés par l'API de Railway, sans `railway.json`, qui est déprécié. Dockerfile `api/Dockerfile`, contrôle `/health`, 0,5 Go, 1 processeur, mise en veille, région `europe-west4`. À contrôler après chaque changement : sur le prototype, la limite de mémoire et la mise en veille n'avaient pas été appliquées au premier déploiement.
 
 ## 5. Organisation du code
 

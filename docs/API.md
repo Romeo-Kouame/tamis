@@ -2,8 +2,8 @@
 
 Envoyez un fichier CSV ou Excel et une question. Tamis nettoie les données, les analyse, puis recommande en montrant ses preuves.
 
-- **Adresse** : `ADRESSE_API`
-- **Essai dans le navigateur** : [`/docs`](ADRESSE_API/docs). Cliquez sur « Authorize » et collez votre clé.
+- **Adresse** : `https://tamis-api-production.up.railway.app`
+- **Essai dans le navigateur** : [`/docs`](https://tamis-api-production.up.railway.app/docs). Cliquez sur « Authorize » et collez votre clé.
 - **Votre clé** commence par `tamis_`. Gardez-la dans une variable d'environnement, jamais dans votre code. Si elle fuit, demandez sa révocation.
 
 ## En une minute, avec Python
@@ -22,7 +22,7 @@ Sous Windows (PowerShell), remplacez la première ligne par `$env:TAMIS_CLE = "t
 **1. Envoyer le fichier**
 
 ```sh
-curl ADRESSE_API/v1/jobs \
+curl https://tamis-api-production.up.railway.app/v1/jobs \
   -H "Authorization: Bearer $TAMIS_CLE" \
   -H "Idempotency-Key: ventes-janvier" \
   -F file=@ventes.csv \
@@ -43,7 +43,7 @@ La réponse contient un `id`.
 **2. Suivre l'analyse**, toutes les 2 à 5 secondes
 
 ```sh
-curl ADRESSE_API/v1/jobs/ID -H "Authorization: Bearer $TAMIS_CLE"
+curl https://tamis-api-production.up.railway.app/v1/jobs/ID -H "Authorization: Bearer $TAMIS_CLE"
 ```
 
 | `status` | Sens |
