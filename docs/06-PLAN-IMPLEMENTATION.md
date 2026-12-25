@@ -157,7 +157,7 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 
 - [x] Purge quotidienne et surveillance de `/health`
 - [x] Sauvegarde chiffrée quotidienne et **restauration réellement testée**
-- [ ] Revue de sécurité : droits, fichiers piégés, secrets, en-têtes, CORS, dépendances
+- [x] Revue de sécurité : droits, fichiers piégés, secrets, en-têtes, CORS, dépendances
 - [ ] Essai avec plusieurs utilisateurs en même temps
 - [x] Vitesse des pages (à relancer dans GitHub, onglet Actions, « Vitesse ») et contrôle d'accessibilité
 - [ ] Conditions d'utilisation, guide de l'API avec exemples `curl` et Python

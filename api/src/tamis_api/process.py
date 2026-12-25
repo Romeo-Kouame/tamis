@@ -8,6 +8,7 @@ Pour l'IA, il écrit question.json et attend que le serveur, qui a la clé, ait 
 import json
 import logging
 import sys
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -118,6 +119,9 @@ def _facts(prepared: Prepared) -> dict[str, Any]:
 
 def main() -> int:
     setup()
+    # Mémoire du serveur épuisée : Linux arrête ce processus-ci, pas l'API.
+    with suppress(OSError):
+        Path("/proc/self/oom_score_adj").write_text("1000")
     folder = Path(sys.argv[1])
     try:
         outcome = run(folder)

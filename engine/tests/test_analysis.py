@@ -19,6 +19,7 @@ from tamis_engine.cube import build_cube, dashboard
 from tamis_engine.database import connect
 from tamis_engine.decisions import Conclusion, Confidence, decide
 from tamis_engine.diagnosis import Quality
+from tamis_engine.export import _safe
 from tamis_engine.export_names import EXPORTS
 from tamis_engine.filters import aggregate
 from tamis_engine.pipeline import complete, prepare
@@ -439,6 +440,21 @@ def test_sample_and_matrix(tmp_path: Path) -> None:
         )
         found = f"correlation-{link['a']}-{link['b']}" in {f["id"] for f in result["findings"]}
         assert not found or link["state"] == "linked"
+
+
+@pytest.mark.parametrize(
+    ("cell", "risky"),
+    [
+        ("=1+1", True), ("@SUM(A1)", True), ("+cmd|' /C calc'!A0", True),
+        ("-1+cmd|' /C calc'!A0", True), ("+1+HYPERLINK(\"http://x\")", True),
+        ("-2+3\n+LOG10(1)", True), ("+1+'autre'!A1", True),
+        ("+225 07 01 02 03", False), ("+33 (0)1 02 03", False), ("-5 kg", False),
+        ("- 3,5", False), ("Prix (net)", False), ("a|b", False),
+    ],
+)  # fmt: skip
+def test_formulas_are_neutralised(cell: str, risky: bool) -> None:
+    found = duckdb.execute(f"SELECT {_safe('$1')}", [cell]).fetchone()
+    assert found == (("'" if risky else "") + cell,)
 
 
 def test_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

@@ -352,11 +352,16 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 | Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures, révocable côté serveur |
 | Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais |
 | Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
-| Fichiers | Limite appliquée pendant l'envoi, contenu réel vérifié, taille décompressée des Excel plafonnée à 100 Mo, nom de fichier jamais utilisé comme chemin |
+| Fichiers | Limite appliquée pendant l'envoi, contenu réel vérifié, taille décompressée des Excel plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin |
+| Mémoire | Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque |
 | DuckDB | Accès aux fichiers externes et installation d'extensions désactivés après l'import |
-| Export CSV | Cellules texte commençant par `=`, `+`, `-` ou `@` neutralisées |
+| Export CSV | Cellules texte qui pourraient être une formule neutralisées : début par `=` ou `@`, ou par `+` ou `-` suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels |
+| Pages du site | Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte |
+| Page `/docs` de l'API | Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé |
 | Journaux | Identifiants et durées seulement, jamais de données ni de clés |
 | Dépendances | Alertes et mises à jour automatiques par Dependabot |
+
+**Revue du 25 décembre 2026** : droits, fichiers piégés, secrets, en-têtes, CORS et dépendances. Trois défauts corrigés : un classeur de 1 Ko pouvait bloquer l'API pendant des heures, un autre remplir sa mémoire, et certaines formules passaient dans l'export CSV. Reste une alerte sur Pillow (CVE-2026-137940), sans correctif publié : elle concerne `ImageMath`, que Tamis n'utilise pas.
 
 **Session et domaines** : Vercel et Railway sont sur des domaines différents. Une route serveur Nuxt relaie donc les appels ordinaires vers l'API, et le cookie reste sur le domaine de l'interface. Pour envoyer ou télécharger un fichier, l'interface obtient un jeton à usage unique valable 5 minutes, puis échange directement avec Railway, car les fonctions Vercel limitent les requêtes et les réponses à 4,5 Mo. CORS n'autorise que le domaine de l'interface.
 

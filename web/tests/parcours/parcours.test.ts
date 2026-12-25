@@ -24,6 +24,29 @@ const garder = async (nom: string) => {
 }
 const lire = (texte: string | RegExp) => p.getByText(texte).first().waitFor({ timeout: 60_000 })
 
+test('chaque page exécute ses scripts, et aucun autre', async () => {
+  const page = await contexte.newPage(), bloques: string[] = []
+  page.on('console', m => { if (m.text().includes('Content Security Policy')) bloques.push(m.text()) })
+  for (const chemin of ['/', '/demo', '/documentation', '/essai', '/confidentialite', '/connexion', '/nulle-part']) {
+    bloques.length = 0
+    await page.goto(SITE + chemin)
+    // Nuxt a pris la main : ses propres scripts passent.
+    await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { timeout: 20_000 })
+    assert.deepEqual(bloques, [], chemin)
+    const glisse = await page.evaluate(() => {
+      const script = document.createElement('script')
+      script.textContent = 'window.glisse = true'
+      document.body.append(script)
+      const image = document.createElement('div')
+      image.innerHTML = '<img src="data:," onerror="window.glisse = true">'
+      document.body.append(image)
+      return new Promise(fini => setTimeout(() => fini('glisse' in window), 200))
+    })
+    assert.equal(glisse, false, chemin)
+  }
+  await page.close()
+})
+
 test('une page privée renvoie à la connexion, puis revient', async () => {
   await p.goto(`${SITE}/cles`)
   await p.waitForURL('**/connexion?suite=/cles')

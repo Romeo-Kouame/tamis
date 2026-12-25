@@ -20,6 +20,7 @@ from tamis_api.assistant import open_assistant
 from tamis_api.config import Settings
 from tamis_api.database import Database
 from tamis_api.dispatcher import Dispatcher
+from tamis_api.docs_page import docs_page
 from tamis_api.errors import ApiError, body, install
 from tamis_api.logs import log_failure, setup, write
 from tamis_api.schemas import ErrorBody
@@ -30,6 +31,8 @@ log = logging.getLogger("tamis")
 VERSION = "1.0.0"
 MAX_FILE = Limits().file_bytes
 MAX_JSON = 512 * 1024
+# Une réponse ouverte dans un navigateur ne charge ni n'exécute rien.
+NOTHING = b"default-src 'none'; frame-ancestors 'none'"
 DESCRIPTION = """
 Envoyez un fichier CSV ou Excel et une question. Tamis nettoie, analyse, puis recommande en montrant
 ses preuves.
@@ -90,6 +93,8 @@ class Envelope:
                     (b"referrer-policy", b"no-referrer"),
                     (b"strict-transport-security", b"max-age=31536000"),
                 ]
+                if not any(name == b"content-security-policy" for name, _ in message["headers"]):
+                    headers.append((b"content-security-policy", NOTHING))
                 if path.startswith("/v1"):
                     headers.append((b"cache-control", b"no-store"))
                 message["headers"] = [*message["headers"], *headers]
@@ -137,6 +142,7 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
         version=VERSION,
         description=DESCRIPTION,
         lifespan=lifespan,
+        docs_url=None,
         redoc_url=None,
         openapi_tags=[{"name": "Analyses"}, {"name": "Accès"}, {"name": "Propriétaire"}],
     )
@@ -157,6 +163,8 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     @app.get("/health", tags=["Service"], summary="État du service")
     def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    app.add_api_route("/docs", docs_page, include_in_schema=False)
 
     app.add_middleware(GZipMiddleware, minimum_size=2000, compresslevel=5)
     app.add_middleware(Envelope)
