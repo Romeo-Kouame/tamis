@@ -11,8 +11,22 @@ const entetes = {
 
 /* Typographie française : dans les textes des pages, un signe double ne passe jamais seul à la ligne. */
 const TEXTE = 2 // type d'un texte pour le compilateur de Vue
-const insecable = (noeud: { type: number, content?: unknown }) => {
+interface Noeud { type: number, tag?: string, content?: unknown, children?: Noeud[], loc?: unknown }
+const insecable = (noeud: Noeud) => {
   if (noeud.type === TEXTE && typeof noeud.content === 'string') noeud.content = noeud.content.replace(/ (?=[:;?!»])|(?<=«) /g, '\u00a0')
+}
+
+/* Dans une phrase, le nom du projet est en gras. Les titres et le logo le sont déjà ; un texte calculé passe par TexteTamis. */
+const ELEMENT = 1
+const nommer = (noeud: Noeud) => {
+  if (noeud.type !== ELEMENT || !/^(p|li|legend|summary)$/.test(noeud.tag!)) return
+  noeud.children = noeud.children!.flatMap((enfant) => {
+    if (enfant.type !== TEXTE || typeof enfant.content !== 'string' || enfant.content.trim() === 'Tamis') return [enfant]
+    const { loc } = enfant
+    return enfant.content.split(/\b(Tamis)\b(?! Titres)/).map((content, i) => i % 2
+      ? { type: ELEMENT, ns: 0, tag: 'b', tagType: 0, props: [], children: [{ type: TEXTE, content, loc }], loc }
+      : { type: TEXTE, content, loc }).filter(n => n.type === ELEMENT || n.content)
+  })
 }
 
 export default defineNuxtConfig({
@@ -29,7 +43,7 @@ export default defineNuxtConfig({
       for (const part of Object.values(manifeste)) if (!part.isEntry) part.css = []
     },
   },
-  vite: { vue: { template: { compilerOptions: { nodeTransforms: [insecable] } } } },
+  vite: { vue: { template: { compilerOptions: { nodeTransforms: [nommer, insecable] as never } } } },
   runtimeConfig: {
     apiUrl: 'http://127.0.0.1:18080',
     relaySecret: '',

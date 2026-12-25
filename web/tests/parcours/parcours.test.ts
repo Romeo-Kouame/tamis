@@ -266,6 +266,7 @@ test('le choix des cookies est demandé une fois, respecté, et peut changer', a
 test('l\'en-tête reste visible, et un bouton ramène en haut', async () => {
   const page = await contexte.newPage()
   await page.goto(`${SITE}/documentation`)
+  await page.locator('p b', { hasText: /^Tamis$/ }).first().waitFor() // le nom du projet ressort dans les phrases
   const remonter = page.getByRole('button', { name: 'Revenir en haut' })
   assert.equal(await remonter.count(), 0)
   await page.mouse.move(600, 400)

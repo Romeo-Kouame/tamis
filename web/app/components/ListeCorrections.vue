@@ -28,7 +28,8 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
   <div>
     <CarteFichier class="carte" :corrections="toutes" :colonnes="colonnes" :reponses="reponses" />
     <h2>{{ risquees.length ? 'À valider' : 'Rien à valider' }}</h2>
-    <p class="muet">{{ risquees.length ? 'Ces corrections changent le sens des données. Tamis ne les applique jamais sans votre accord.' : 'Aucune correction ne change le sens de vos données. Vous pouvez lancer l\'analyse.' }}</p>
+    <p v-if="risquees.length" class="muet">Ces corrections changent le sens des données. Tamis ne les applique jamais sans votre accord.</p>
+    <p v-else class="muet">Aucune correction ne change le sens de vos données. Vous pouvez lancer l'analyse.</p>
     <ol v-if="risquees.length" class="liste">
       <li v-for="c in risquees" :key="c.id" :class="{ oui: reponses[c.id] === true, non: reponses[c.id] === false }">
         <div class="quoi">

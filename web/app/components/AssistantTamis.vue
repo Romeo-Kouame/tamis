@@ -84,7 +84,7 @@ async function envoyer() {
               <p v-if="t.etat === 'attente'" class="attente"><i /><i /><i /><span>{{ dort ? 'Le serveur se réveille…' : 'Tamis cherche…' }}</span></p>
               <p v-else-if="t.etat === 'inconnue'">Je n'ai pas la réponse à cette question. Je connais seulement Tamis : son fonctionnement, ses limites et vos données. Pour le reste, écrivez à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>.</p>
               <p v-else-if="t.etat === 'panne'">{{ t.reponse || 'L\'assistant ne peut pas répondre pour le moment.' }} Les questions proposées marchent toujours, et vous pouvez écrire à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>.</p>
-              <p v-else>{{ t.reponse }}</p>
+              <p v-else><TexteTamis :texte="t.reponse ?? ''" /></p>
               <NuxtLink v-if="t.page && t.page !== route.path" class="lien" :to="t.page">{{ PAGES_AIDE[t.page] }}</NuxtLink>
               <p v-if="t.etat === 'ia'" class="muet petit">Réponse rédigée par une IA.</p>
             </div>

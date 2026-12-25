@@ -123,6 +123,7 @@ Un état associe toujours couleur, signe et mot.
 - Format français : `1 248`, `12,6 %`, `3 avril 2025`.
 - Pas de texte tout en majuscules.
 - Un signe double (« : », « ? », « ! ») ne passe jamais seul à la ligne : l'espace insécable est posée à la construction du site.
+- **Nom du projet** : « Tamis » est en gras dans chaque phrase. Le gras est posé à la construction du site.
 - **Mots à retenir** : surlignés (`<mark>`, fond `marque`, graisse 650), un ou deux par paragraphe, jamais une phrase longue.
 - **Paragraphes justifiés**, avec coupure des mots. Les titres, les colonnes étroites et les valeurs restent alignés à gauche : justifiés, ils s'étireraient.
 

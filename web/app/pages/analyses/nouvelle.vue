@@ -111,7 +111,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
     <form @submit.prevent="lancer">
       <fieldset class="saisie" :disabled="actif">
         <legend class="cache">Votre analyse</legend>
-        <label class="champ question">Votre question<textarea v-model="objectif" rows="2" maxlength="500" placeholder="Quels produits dois-je arrêter ?" aria-describedby="aide-question" /><span id="aide-question" class="aide">Facultatif. Tamis place en premier les réponses liées à votre question.</span></label>
+        <label class="champ question">Votre question<textarea v-model="objectif" rows="2" maxlength="500" placeholder="Quels produits dois-je arrêter ?" aria-describedby="aide-question" /><span id="aide-question" class="aide">Facultatif. <b>Tamis</b> place en premier les réponses liées à votre question.</span></label>
 
         <div>
           <label class="depot" :class="{ survol, rempli: fichier, faux: refus }" @dragover.prevent="survol = !actif" @dragleave="survol = false" @drop.prevent="choisir($event.dataTransfer?.files[0])">
@@ -125,7 +125,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
         <fieldset class="choix">
           <legend>Corrections</legend>
-          <label :class="{ pris: mode === 'review' }"><input v-model="mode" type="radio" value="review"><span><strong>Je valide les corrections</strong>Tamis s'arrête et vous montre chaque changement risqué.</span></label>
+          <label :class="{ pris: mode === 'review' }"><input v-model="mode" type="radio" value="review"><span><strong>Je valide les corrections</strong><b>Tamis</b> s'arrête et vous montre chaque changement risqué.</span></label>
           <label :class="{ pris: mode === 'auto' }"><input v-model="mode" type="radio" value="auto"><span><strong>Automatique</strong>Seules les corrections sans risque sont appliquées, sans pause.</span></label>
         </fieldset>
 
@@ -169,7 +169,8 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .depot { display: grid; justify-items: center; gap: 14px; padding: clamp(28px, 6vw, 56px) 20px; border: 2px dashed var(--champ); border-radius: 18px; background: var(--brume); text-align: center; cursor: pointer; transition: background .2s, border-color .2s, transform .3s var(--sortie); }
 /* Le bouton « Nouvelle analyse » s'ouvre et devient cette zone. */
 :root:not(.change-theme) .depot { view-transition-name: depot; }
-.depot span, .choix span, .ia span { display: grid; gap: 2px; }
+.depot span { display: grid; gap: 2px; }
+.choix strong, .ia strong { display: block; margin-bottom: 2px; }
 .depot strong { font: 700 22px/1.25 var(--titres); overflow-wrap: anywhere; }
 .depot svg { color: var(--action); transition: transform .35s var(--sortie); }
 .depot:hover, .survol { border-color: var(--action); }
