@@ -140,7 +140,8 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Phase 3 : accueil, démo, page API et écrans privés ci-dessous ; titres et conseils des décisions corrigés dans le moteur
 - [x] Phase 4 : transformations, filtres et nouveaux graphiques (lignes réelles, croisement, matrice, carte et trajet du nettoyage)
 - [x] Phase 5 : les deux scènes 3D finalisées (accueil, exploration de trois mesures) et mise en page pour grand écran
-- [ ] Phase 6 : vrais téléphones, clavier, vitesse. Le parcours automatique dans un navigateur existe depuis la phase 3 : `scripts/parcours.py`
+- [x] Phase 6 : clavier, agrandissement à 400 %, moteur de Safari, téléphones courts et couchés, chargement de l'accueil. Parcours automatique : `scripts/parcours.py`
+- [ ] Phase 6, suite : essai sur de vrais téléphones par le propriétaire
 
 Écrans privés, en phase 3 :
 

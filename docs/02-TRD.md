@@ -56,7 +56,7 @@ En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et 
 | Interface | Vue 3 avec Nuxt 4, TypeScript | Choix du propriétaire ; pages publiques générées à l'avance, bon pour la démo et le référencement | Vue seul : ni pages prégénérées ni relais serveur intégrés |
 | Graphiques | SVG et moteur Canvas maison (`toile.ts`), `d3-hierarchy` pour les surfaces | Chaque forme garde son identité et glisse d'une disposition à l'autre | Apache ECharts : plus lourd et transitions moins libres |
 | Animations | CSS, transitions de Vue, View Transitions, animations du navigateur | Aucune bibliothèque à charger | Motion : 62 Ko pour deux glissements ; GSAP : double emploi |
-| Scènes 3D | Three.js, chargé après le texte et seulement si WebGL 2 existe | Seule voie réaliste ; 135 Ko compressés, dans un fichier à part commun aux deux scènes. Celle à trois mesures se charge à la demande | TresJS : inutile pour deux scènes ; repli sur le tamis en Canvas |
+| Scènes 3D | Three.js, chargé après le texte et seulement si WebGL 2 existe | Seule voie réaliste ; 135 Ko compressés, dans un fichier à part commun aux deux scènes. Celle à trois mesures se charge à la demande. La présence de WebGL 2 est vérifiée hors de la page (Web Worker) et la scène se construit par étapes, pour ne pas figer l'écran | TresJS : inutile pour deux scènes ; repli sur le tamis en Canvas |
 | Icônes | Lucide pour Vue | Chaque icône est importée seule | |
 | Tests | pytest, Playwright | Moteur et API, puis parcours web | |
 | Qualité | Ruff, mypy, ESLint | Vérifications automatiques | |

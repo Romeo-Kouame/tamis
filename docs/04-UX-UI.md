@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 2.1, refonte en cours (phase 5 : grand écran et scènes 3D) |
+| **Version** | 2.1, refonte en cours (phase 6 : téléphones, clavier et vitesse) |
 | **Date** | 25 décembre 2026 |
 | **Documents de référence** | [PRD 1.0](01-PRD.md), [App Flow 1.0](03-APP-FLOW.md) |
 | **Référence de la refonte** | Accueil et démo du site |
@@ -117,6 +117,7 @@ Un état associe toujours couleur, signe et mot.
 - Chiffres à largeur fixe dans les tableaux et indicateurs.
 - Format français : `1 248`, `12,6 %`, `3 avril 2025`.
 - Pas de texte tout en majuscules.
+- Un signe double (« : », « ? », « ! ») ne passe jamais seul à la ligne : l'espace insécable est posée à la construction du site.
 - **Paragraphes justifiés**, avec coupure des mots. Les titres, les colonnes étroites et les valeurs restent alignés à gauche : justifiés, ils s'étireraient.
 
 ## 5. Mise en page
@@ -133,6 +134,8 @@ Un état associe toujours couleur, signe et mot.
 | 1100 px ou plus | Tableau de bord en 12 colonnes, mesures toujours visibles, aperçu du graphique à côté de chaque décision |
 | 1000 px ou plus | Aplat indigo en haut de page |
 | Plus de 820 px | Plusieurs colonnes |
+| Téléphone couché | À l'accueil, texte à gauche et scène à droite |
+| Téléphone court | Texte resserré ; la scène se cadre dans la place libre sous le texte |
 | 820 px ou moins | Une colonne, indicateurs par deux |
 | 480 px ou moins | Boutons d'action sur toute la largeur |
 
@@ -259,6 +262,7 @@ Objectif : WCAG 2.2, niveau AA.
 - Zones cliquables de 44 px.
 - Changements d'état annoncés aux lecteurs d'écran.
 - Texte agrandi à 200 % sans perte de contenu.
+- Une barre qui reste à l'écran ne cache jamais l'élément choisi au clavier.
 - Vérification au clavier et avec un outil automatique avant chaque version.
 
 ## 12. Choix validés le 24 décembre 2026

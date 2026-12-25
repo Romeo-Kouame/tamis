@@ -5,6 +5,7 @@ import {
   PlaneGeometry, type Ray, Raycaster, Scene, ShadowMaterial, TorusGeometry, Vector2, Vector3, WebGLRenderer,
 } from 'three'
 import { type Grain, type Groupe3D, RAYON_TAMIS, ranger, SOL, verser } from '~/utils/grains'
+import { souffler } from '~/utils/volume'
 
 export interface Options {
   toile: HTMLCanvasElement
@@ -18,6 +19,10 @@ export interface Options {
   /** Vrai si la marge du groupe est négative. */
   negatif: (produit: number, mois: number) => boolean
   calme: boolean
+  /** Texte à côté de la scène ; sinon il est au-dessus. */
+  cote: () => boolean
+  /** Bas du texte de chaque étape, en part de la hauteur de l'image. */
+  basTexte: () => number[]
   affichee: () => void
   echec: () => void
 }
@@ -33,11 +38,13 @@ const INTRO = 2.8
 /** Plus petit, plus lent : une étape se déroule en deux secondes environ, même si le lecteur défile d'un coup. */
 const RAPPEL = 2.7
 
-export function creerScene(o: Options) {
+/** Se construit par étapes, en rendant la main entre chacune : la page reste utilisable pendant ce temps. */
+export async function creerScene(o: Options) {
   const rendu = new WebGLRenderer({ canvas: o.toile, antialias: true, alpha: true, powerPreference: 'low-power' })
   const petit = matchMedia('(max-width: 899px)').matches
   let finesse = Math.min(devicePixelRatio, petit ? 1.5 : 2)
   rendu.shadowMap.enabled = true
+  await souffler()
 
   const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 1, 400)
   scene.add(new HemisphereLight('#ffffff', '#5a66d8', 2.1))
@@ -77,16 +84,20 @@ export function creerScene(o: Options) {
   }
   tamis.add(cercle, ...bords, fils)
   scene.add(tamis)
+  await souffler()
 
   /* Les grains. */
   const { tas, chute } = verser(o.grains.length, o.doublons)
+  await souffler()
   const range = ranger(o.grains, o.produits.length, o.mois.length, o.devant, o.doublons)
+  await souffler()
   const poses = [tas, chute, range.produits, range.mois], total = tas.length / 4
   const grains = new InstancedMesh(new IcosahedronGeometry(0.5, petit ? 2 : 3), new MeshStandardMaterial({ roughness: 0.42 }), total)
   grains.instanceMatrix.setUsage(DynamicDrawUsage)
   grains.castShadow = grains.receiveShadow = true
   grains.frustumCulled = false
   scene.add(grains)
+  await souffler()
 
   const BRUT = new Color('#8b91b8'), PROPRE = new Color('#b4bbff'), ECARTE = new Color('#ff8a4c')
   const teintes = [0, 1, 2, 3].map(() => new Float32Array(total * 3))
@@ -124,10 +135,17 @@ export function creerScene(o: Options) {
   const a = new Vector3(), b = new Vector3(), pos = new Vector3(), vise = new Vector3()
   const douce = (u: number) => u * u * (3 - 2 * u)
 
+  let cote = false, bas: number[] = []
+  /* Haut et bas de la place libre sous le texte. Au premier écran, le menu pousse l'image vers le bas. */
+  const zone = (e: number): [number, number] => {
+    // Sur un écran très court, la scène dépasse en bas plutôt que de passer sous le texte.
+    const debut = (bas[e] ?? 0.45) + 0.02
+    return [debut, Math.max(debut + 0.3, e ? 0.96 : 0.88)]
+  }
   function cadrer(e: number, dans: Vector3) {
     const v = VUES[e]!, tan = Math.tan(camera.fov * Math.PI / 360)
     // Le texte occupe une partie de l'image : seul le reste compte pour cadrer.
-    const libreL = largeur >= 900 ? 0.54 : 0.94, libreH = largeur >= 900 ? 0.86 : 0.5
+    const libreL = cote ? 0.54 : 0.94, libreH = cote ? 0.86 : zone(e)[1] - zone(e)[0]
     const recul = Math.max(v.h / (2 * tan * libreH), v.l / (2 * tan * libreL * largeur / hauteur))
     return dans.set(v.dir[0], v.dir[1], v.dir[2]).normalize().multiplyScalar(recul)
   }
@@ -153,7 +171,7 @@ export function creerScene(o: Options) {
       if (intro < INTRO && s === 0) {
         const t = Math.min(1, Math.max(0, (intro - retard[i]! * 1.6) / 1.2))
         // Sur téléphone, les grains naissent juste au-dessus du tamis : ils ne passent pas derrière le texte.
-        y += (petit ? 5 : 24) * (1 - t * t)
+        y += (petit ? 3 : 24) * (1 - t * t)
         if (petit) naissance = Math.min(1, t * 3)
       }
       const taille = (de[j + 3]! + (vers[j + 3]! - de[j + 3]!) * k) * naissance, q = i * 16
@@ -177,6 +195,10 @@ export function creerScene(o: Options) {
     cadrer(s, a)
     cadrer(s + 1, b)
     const e = douce(u)
+    if (!cote) {
+      const [z0, z1] = [zone(s), zone(s + 1)], milieu = (z0[0] + z0[1]) / 2 * (1 - e) + (z1[0] + z1[1]) / 2 * e
+      camera.setViewOffset(largeur, hauteur, 0, (0.5 - milieu) * hauteur, largeur, hauteur)
+    }
     pos.lerpVectors(a, b, e)
     vise.set(0, VUES[s]!.vise[1] + (VUES[s + 1]!.vise[1] - VUES[s]!.vise[1]) * e, 0)
     const cos = Math.cos(penche.x * 0.1), sin = Math.sin(penche.x * 0.1)
@@ -238,8 +260,9 @@ export function creerScene(o: Options) {
     rendu.setSize(largeur, hauteur, false)
     camera.aspect = largeur / hauteur
     // Le sujet se décale pour laisser la place au texte : à droite sur grand écran, en bas sur téléphone.
-    if (largeur >= 900) camera.setViewOffset(largeur, hauteur, -largeur * 0.235, 0, largeur, hauteur)
-    else camera.setViewOffset(largeur, hauteur, 0, -hauteur * 0.2, largeur, hauteur)
+    cote = o.cote()
+    bas = o.basTexte()
+    if (cote) camera.setViewOffset(largeur, hauteur, -largeur * 0.235, 0, largeur, hauteur)
     camera.updateProjectionMatrix()
     demander()
   }
@@ -270,11 +293,23 @@ export function creerScene(o: Options) {
     return proche
   }
 
+  await souffler()
   recaler()
   placer()
+  await souffler()
   // Les programmes graphiques se préparent sans bloquer la page.
   const patience = new Promise(suite => setTimeout(suite, 4000))
-  Promise.race([rendu.compileAsync(scene, camera), patience]).then(() => {
+  Promise.race([rendu.compileAsync(scene, camera), patience]).then(async () => {
+    // La première image est la plus lourde : elle se dessine en trois fois, avant d'être montrée.
+    const parties = [sol, tamis, grains]
+    parties.forEach(x => x.visible = false)
+    for (const x of parties) {
+      await souffler()
+      if (arrete) return
+      x.visible = true
+      rendu.render(scene, camera)
+    }
+    await souffler()
     if (arrete) return
     pret = true
     demander()

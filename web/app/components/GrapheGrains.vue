@@ -13,7 +13,7 @@ const lien = defineModel<[string, string] | null>('lien', { default: null })
 type Vue = 'lien' | 'groupes' | 'tranches' | 'volume'
 /* Le volume est facultatif : proposé dès trois mesures, si l'appareil sait l'afficher. */
 const profond = ref(false)
-onMounted(() => profond.value = e.measures.length > 2 && !!document.createElement('canvas').getContext('webgl2'))
+onMounted(async () => profond.value = e.measures.length > 2 && await volumePossible())
 const FORMES = computed(() => [
   ...(e.measures.length > 1 ? [{ id: 'lien' as const, nom: 'Lien', icone: ChartScatter }] : []),
   ...(cube.dimensions.length ? [{ id: 'groupes' as const, nom: 'Par catégorie', icone: Shapes }] : []),
