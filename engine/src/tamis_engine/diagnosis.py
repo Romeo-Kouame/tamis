@@ -6,14 +6,14 @@ que l'étape de nettoyage réutilisera.
 
 # ruff: noqa: S608 (seuls des noms c0, c1… et des nombres entrent dans le SQL)
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
 import duckdb
 
-from tamis_engine.columns import Column, ColumnType, detect
+from tamis_engine.columns import Column, ColumnType, TypeChoice, choose, detect
 from tamis_engine.database import connect, lock
 from tamis_engine.sql import MACROS
 
@@ -67,25 +67,42 @@ class Diagnosis:
     quality: Quality
 
 
-def diagnose(folder: Path, names: Sequence[str], memory_limit: str = "200MB") -> Diagnosis:
+def load_tidy(db: duckdb.DuckDBPyConnection, source: Path, width: int) -> None:
+    """Crée la table « data » : tout en texte, sans espaces inutiles, marqueurs de vide à NULL."""
+    db.execute(MACROS)
+    cells = ", ".join(f"tidy(c{i}::VARCHAR) AS c{i}" for i in range(width))
+    db.execute(
+        f"CREATE TABLE data AS SELECT n, {cells} FROM read_parquet(?) ORDER BY n", [str(source)]
+    )
+
+
+def diagnose(
+    folder: Path,
+    names: Sequence[str],
+    choices: Mapping[int, TypeChoice] | None = None,
+    memory_limit: str = "200MB",
+    *,
+    source: str = "raw.parquet",
+    target: str = "issues.parquet",
+) -> Diagnosis:
     """Lit folder/raw.parquet et écrit folder/issues.parquet."""
-    cells = ", ".join(f"tidy(c{i}) AS c{i}" for i in range(len(names)))
+    choices = choices or {}
     with connect(folder / "tmp", memory_limit) as db:
-        db.execute(MACROS)
-        raw = folder / "raw.parquet"
-        db.execute(
-            f"CREATE TABLE data AS SELECT n, {cells} FROM read_parquet(?) ORDER BY n", [str(raw)]
-        )
+        raw = folder / source
+        load_tidy(db, raw, len(names))
         db.execute(
             "CREATE TABLE issues (kind VARCHAR, col INTEGER, n BIGINT, value VARCHAR,"
             " suggestion VARCHAR)"
         )
         for i in range(len(names)):
-            _surface(db, i, _quoted(raw))
+            _surface(db, i, quoted(raw))
         counted = db.execute("SELECT count(*) FROM data").fetchone()
         rows = counted[0] if counted else 0
 
-        columns = tuple(detect(db, i, name) for i, name in enumerate(names))
+        columns = tuple(
+            choose(db, detect(db, i, name), choices[i]) if i in choices else detect(db, i, name)
+            for i, name in enumerate(names)
+        )
         for column in columns:
             _wrong_type(db, column)
             _outliers(db, column)
@@ -101,13 +118,13 @@ def diagnose(folder: Path, names: Sequence[str], memory_limit: str = "200MB") ->
 
         db.execute(
             "COPY (SELECT * FROM issues ORDER BY kind, col, n) TO"
-            f" '{_quoted(folder / 'issues.parquet')}' (FORMAT parquet, COMPRESSION zstd)"
+            f" '{quoted(folder / target)}' (FORMAT parquet, COMPRESSION zstd)"
         )
         lock(db)
         return Diagnosis(rows, columns, _summary(db), _quality(db, columns, rows))
 
 
-def _quoted(path: Path) -> str:
+def quoted(path: Path) -> str:
     return str(path).replace("'", "''")
 
 
@@ -123,12 +140,13 @@ def _surface(db: duckdb.DuckDBPyConnection, i: int, raw: str) -> None:
     source = f"read_parquet('{raw}')"
     _add(
         db, IssueKind.MISSING, i,
-        f"SELECT n, c{i}, NULL FROM {source} WHERE c{i} IS NULL OR is_marker(c{i})",
+        f"SELECT n, c{i}::VARCHAR, NULL FROM {source}"
+        f" WHERE c{i} IS NULL OR is_marker(c{i}::VARCHAR)",
     )  # fmt: skip
     _add(
         db, IssueKind.WHITESPACE, i,
-        f"SELECT n, c{i}, squeeze(c{i}) FROM {source}"
-        f" WHERE c{i} <> squeeze(c{i}) AND NOT is_marker(c{i})",
+        f"SELECT n, v, squeeze(v) FROM (SELECT n, c{i}::VARCHAR AS v FROM {source})"
+        " WHERE v <> squeeze(v) AND NOT is_marker(v)",
     )  # fmt: skip
 
 
