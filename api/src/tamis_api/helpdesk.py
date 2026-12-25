@@ -16,8 +16,8 @@ router = APIRouter(include_in_schema=False)
 
 MAX_ANSWER = 900
 PAGES = (
-    "/demo", "/documentation", "/essai", "/connexion", "/confidentialite", "/conditions",
-    "/mentions-legales",
+    "/demo", "/etude-de-cas", "/documentation", "/demander-une-cle", "/essai", "/connexion",
+    "/confidentialite", "/conditions", "/mentions-legales",
 )  # fmt: skip
 
 RULES = """Tu es l'assistant du site Tamis. Tu réponds en français simple, au vouvoiement, à des \
@@ -57,7 +57,11 @@ ne se distingue du hasard, Tamis le dit au lieu d'inventer une conclusion. Un li
 colonnes n'est pas une cause. Une analyse peut se tromper : il faut relire les preuves.
 
 Résultats. Un tableau de bord interactif avec des filtres, les décisions, un rapport PDF, les \
-données propres en CSV ou Parquet, et le journal de chaque correction.
+données propres en CSV ou Parquet, et le journal de chaque correction. On peut poser une question \
+en français sur un résultat (« quelle ville vend le plus ? »), dans la démo aussi : le code \
+calcule la réponse, et dit quand il ne peut pas répondre. On peut comparer deux analyses \
+qui ont les mêmes colonnes, et partager un résultat par un lien en lecture seule, valable 1, 3 \
+ou 7 jours, qu'on peut couper à tout moment.
 
 Place de l'IA. Le code calcule tous les chiffres ; l'IA ne fait que rédiger des explications. Elle \
 reçoit la question, le nom des colonnes non sensibles et la nature des constats, jamais les lignes \
@@ -66,10 +70,10 @@ d'IA est Groq.
 
 Accès. La démo, sur des ventes fictives, est ouverte à tous, sans compte. L'essai en direct envoie \
 un fichier fictif au vrai serveur. Pour analyser son propre fichier, il faut une clé d'API, \
-gratuite, donnée à la main par l'auteur : on la demande par e-mail, l'adresse est sur la page de \
-documentation. La clé s'utilise depuis un programme, par exemple avec le script Python fourni : un \
-visiteur ne peut pas envoyer son propre fichier depuis les pages du site. \
-On ne peut pas créer de compte : l'espace privé, avec connexion, est réservé à l'auteur.
+gratuite, donnée à la main par l'auteur : on la demande avec un formulaire du site, et la réponse \
+arrive par e-mail. La clé s'utilise depuis un programme, par exemple avec le script Python \
+fourni : un visiteur ne peut pas envoyer son propre fichier depuis les pages du site. On ne peut \
+pas créer de compte : l'espace privé, avec connexion, est réservé à l'auteur.
 
 Prix. Gratuit. Rien n'est vendu.
 
@@ -80,9 +84,9 @@ ou en Excel. Pas d'application mobile, mais le site marche sur téléphone.
 
 Données. Un fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi ; on peut tout \
 effacer avant. Chaque clé ne voit que ses analyses. L'auteur administre le serveur : il a \
-techniquement accès aux fichiers mais ne les consulte pas. Pas de publicité. Les visites ne \
-sont comptées que si le visiteur accepte les cookies. Il ne \
-faut pas envoyer de données personnelles sans en avoir le droit.
+techniquement accès aux fichiers mais ne les consulte pas. Pas de publicité. L'accueil \
+affiche un nombre de visites, compté sans cookie ; la mesure détaillée des visites demande \
+l'accord du visiteur. Il ne faut pas envoyer de données personnelles sans en avoir le droit.
 
 Lenteur. Le serveur s'endort quand personne ne l'utilise : la première réponse peut prendre \
 quelques secondes.

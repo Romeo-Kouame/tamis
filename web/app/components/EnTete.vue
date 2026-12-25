@@ -49,12 +49,14 @@ async function quitter() {
         <i class="pastille" :class="{ vue: pastille }" :style="pastille" aria-hidden="true" />
         <template v-if="compte">
           <NuxtLink to="/analyses" :class="{ ici: route.path.startsWith('/analyses') }">Analyses</NuxtLink>
+          <NuxtLink to="/comparer">Comparer</NuxtLink>
           <NuxtLink to="/cles">Clés API</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
           <button type="button" :disabled="sortie" @click="quitter">{{ sortie ? 'Déconnexion…' : 'Déconnexion' }}</button>
         </template>
         <template v-else>
           <NuxtLink to="/demo">Démo</NuxtLink>
+          <NuxtLink to="/etude-de-cas">Étude de cas</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
           <NuxtLink class="entrer" to="/connexion">Connexion</NuxtLink>
         </template>

@@ -17,17 +17,21 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 |---|---|---|
 | `/` | Accueil | Public |
 | `/demo` | Démo | Public |
+| `/etude-de-cas` | Étude de cas | Public |
 | `/documentation` | Guide de l'API | Public |
+| `/demander-une-cle`, `/demander-une-cle/merci` | Demande de clé, puis remerciement | Public |
+| `/partage` | Résultat ouvert par un lien, en lecture seule | Qui a le lien |
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales | Public |
 | `/connexion` | Connexion | Public |
 | `/analyses` | Liste des analyses | Propriétaire |
 | `/analyses/nouvelle` | Nouvelle analyse | Propriétaire |
 | `/analyses/{id}` | Une analyse, de l'import au résultat | Propriétaire |
+| `/comparer` | Comparer deux analyses | Propriétaire |
 | `/cles` | Clés API | Propriétaire |
 | Toute autre adresse | Page 404 | Public |
 
-**Menu public** : Démo, Documentation, Connexion.
-**Menu connecté** : Analyses, Clés API, Documentation, Déconnexion. Le bouton principal est « Nouvelle analyse ».
+**Menu public** : Démo, Étude de cas, Documentation, Connexion.
+**Menu connecté** : Analyses, Comparer, Clés API, Documentation, Déconnexion. Le bouton principal est « Nouvelle analyse ».
 **Pied de page** : pages légales et lien vers le code source.
 
 ## 2. Vue d'ensemble des parcours
@@ -92,6 +96,21 @@ Présent sur toutes les pages, y compris privées.
 | Panne, ou plus de 12 questions en une heure | Message clair ; les questions fréquentes restent utilisables |
 | Clic sur un lien | La page s'ouvre ; la conversation est gardée, et le panneau se ferme sur téléphone |
 | Échap ou « Fermer » | Le panneau se referme et le clavier revient sur le bouton |
+
+### 3.6 Demander une clé
+
+| Action | Résultat |
+|---|---|
+| « Envoyer ma demande » sans accord ou avec un champ vide | Rien ne part ; le navigateur montre le champ à compléter |
+| Demande valide | Page de remerciement. Un second clic n'envoie rien de plus. |
+| Plus de 3 demandes en une heure | Message clair, avec le délai |
+
+### 3.7 Résultat partagé
+
+| Situation | Résultat |
+|---|---|
+| Lien valable | Décisions, tableau de bord et qualité, sans export ni question |
+| Lien expiré, coupé ou incomplet | « Ce lien ne fonctionne plus », avec quoi faire |
 
 ## 4. Écrans du propriétaire
 
@@ -211,6 +230,10 @@ Quatre onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse
 | IA indisponible ou désactivée | Mention « Textes standards, sans IA ». Les chiffres sont identiques. |
 | Mode automatique | Bandeau indiquant le nombre de corrections non appliquées, avec un lien vers l'onglet Qualité |
 | Télécharger | Lance le téléchargement ; en cas d'échec, propose de réessayer |
+| Poser une question | Réponse calculée, ses six premières valeurs en barres, et un lien vers le tableau de bord filtré |
+| Question non comprise | L'écran le dit et propose des questions |
+| « Partager » | Durée du lien, puis lien montré une seule fois. « Couper le lien » l'arrête aussitôt. |
+| « Comparer » | Ouvre la page Comparer avec cette analyse déjà choisie. L'adresse garde les deux choix. |
 
 La date jusqu'à laquelle les résultats sont accessibles est toujours visible.
 
@@ -229,6 +252,8 @@ Liste : nom, début de la clé, date de création, dernière utilisation, analys
 | Validation | Affiche la clé **une seule fois**, avec « Copier » et un avertissement |
 | « J'ai copié la clé » | Ferme la fenêtre ; la clé complète n'est plus récupérable |
 | « Révoquer » | Confirmation avec le nom de la clé, puis coupure immédiate |
+| « Créer sa clé », sur une demande | Même fenêtre, nom déjà rempli, puis un e-mail déjà écrit où il reste à coller la clé |
+| « Effacer », sur une demande | Confirmation, puis suppression définitive |
 
 Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une autre.
 

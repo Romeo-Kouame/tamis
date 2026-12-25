@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request, Response
 
-from tamis_api.access import COOKIE, Anyone, Owner, Shared, address
+from tamis_api.access import COOKIE, Anyone, Owner, RelayOnly, Shared, address, limit
 from tamis_api.errors import ApiError, invalid, not_found
 from tamis_api.schemas import (
     CreatedKey,
@@ -13,9 +13,11 @@ from tamis_api.schemas import (
     FileTokenRequest,
     Key,
     KeyChange,
+    KeyRequest,
     Login,
     Me,
     NewKey,
+    ReceivedRequest,
 )
 from tamis_api.security import (
     FILE_PREFIX,
@@ -27,6 +29,7 @@ from tamis_api.security import (
 )
 
 MAX_FAILURES = 5
+MAX_REQUESTS = 100  # demandes en attente : au-delà, c'est un abus
 router = APIRouter()
 
 KEYS = (
@@ -154,6 +157,48 @@ def _key(row: dict[str, Any] | None) -> dict[str, Any]:
     if row is None:
         raise not_found()
     return row
+
+
+# --- Demandes de clé ---
+
+
+@router.post(
+    "/key-requests", status_code=202, include_in_schema=False, dependencies=[RelayOnly]
+)  # fmt: skip
+def request_key(asked: KeyRequest, request: Request, shared: Shared) -> None:
+    """Même réponse si l'e-mail a déjà demandé : elle ne dit à personne qui est inscrit."""
+    limit(shared.key_requests, address(request, shared.settings))
+    if asked.website:
+        return
+    with shared.database.system() as db:
+        waiting = db.execute("SELECT count(*) AS n FROM key_requests").fetchall()[0]["n"]
+        if waiting >= MAX_REQUESTS:
+            message = "Trop de demandes en attente. Écrivez à l'auteur par e-mail."
+            raise ApiError(429, "too_many_requests", message, {"Retry-After": "86400"})
+        db.execute(
+            "INSERT INTO key_requests (name, email, reason) VALUES (%s, %s, %s)"
+            " ON CONFLICT DO NOTHING",
+            [asked.name, asked.email.lower(), asked.reason],
+        )
+
+
+@router.get("/key-requests", tags=["Propriétaire"], summary="Lister les demandes de clé")
+def list_requests(owner: Owner, shared: Shared) -> list[ReceivedRequest]:
+    with shared.database.client(owner.id) as db:
+        rows = db.execute(
+            "SELECT id, name, email, reason, created_at FROM key_requests ORDER BY created_at"
+        ).fetchall()
+    return [ReceivedRequest(**row) for row in rows]
+
+
+@router.delete(
+    "/key-requests/{request_id}", status_code=204, tags=["Propriétaire"],
+    summary="Effacer une demande de clé",
+)  # fmt: skip
+def delete_request(request_id: UUID, owner: Owner, shared: Shared) -> None:
+    with shared.database.client(owner.id) as db:
+        if not db.execute("DELETE FROM key_requests WHERE id = %s", [request_id]).rowcount:
+            raise not_found()
 
 
 # --- Jetons de fichier ---

@@ -86,3 +86,22 @@ export function faitsDe(res: Resultat): Fait[] {
 
 /** Colle les guillemets à leur texte dans tout ce qui vient du moteur. */
 export const propre = <T>(donnees: unknown) => JSON.parse(lier(JSON.stringify(donnees))) as T
+
+/* --- Questions, comparaison et partage --- */
+export interface ReponseQuestion {
+  status: 'answered' | 'unknown', answer: string, basis: string | null, measure: string | null, by: string | null, order: string | null
+  filters: Record<string, number[]>, between: [number, number] | null, items: { label: string | null, place: number | null, rows: number, value: number }[]
+  notes: string[], ai: boolean, suggestions: string[]
+}
+export interface MesureComparee {
+  label: string, role: 'sum' | 'mean' | 'rate', unit: string | null, value: string | null, before: number | null, after: number | null, change: number | null
+  per_period: { before: number, after: number, change: number | null } | null
+}
+export interface Comparaison {
+  before: { start: string | null, end: string | null }, after: { start: string | null, end: string | null }, period: string | null
+  measures: MesureComparee[]
+  dimensions: { label: string, values: { label: string, state: 'both' | 'new' | 'gone' | 'hidden_before' | 'hidden_after' }[], cells: [number | null, number | null][][] }[]
+  only_before: string[], only_after: string[], warnings: string[], summary: string[]
+}
+export interface Partage { created_at: string, expires_at: string }
+export interface DemandeCle { id: string, name: string, email: string, reason: string, created_at: string }

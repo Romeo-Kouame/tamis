@@ -17,7 +17,7 @@ const coupe = (v: number) => {
 
 <template>
   <TransitionGroup tag="ul" name="rang" class="barres">
-    <li v-for="b in triees" :key="b.i">
+    <li v-for="(b, rang) in triees" :key="b.i" :style="{ '--retard': `${rang / triees.length * 0.44}s` }">
       <button type="button" :aria-pressed="choix.includes(b.i)" :class="{ pale: choix.length && !choix.includes(b.i) }" @click="emit('basculer', b.i)">
         <span class="nom">{{ b.nom }}</span>
         <span class="valeur num">{{ ecrire(b.valeur) }}</span>
@@ -37,9 +37,12 @@ button:hover { background: var(--brume); }
 button[aria-pressed="true"] { background: var(--brume); }
 button[aria-pressed="true"] .nom { font-weight: 700; }
 .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pale .piste { opacity: .35; }
+.barres:has(button:hover) button:not(:hover) .piste { opacity: .55; }
+.barres .pale .piste, .barres:has(button:hover) .pale:not(:hover) .piste { opacity: .35; }
 .piste { grid-column: 1 / -1; position: relative; height: 12px; transition: opacity .25s; }
-.piste i { position: absolute; inset: 0; background: var(--s1); transition: clip-path .5s var(--sortie); animation: grandir .6s var(--sortie); }
+/* La piste hachurée montre la longueur possible ; les barres partent l'une après l'autre. */
+.piste::before { content: ''; position: absolute; inset: 0; border-radius: 4px; color: var(--champ); background: var(--hachures); opacity: .3; }
+.piste i { position: absolute; inset: 0; background: var(--s1); transition: clip-path .5s var(--sortie); animation: grandir .66s var(--revele) var(--retard) backwards; }
 .piste i.negatif { background: var(--s2); }
 @keyframes grandir { from { clip-path: inset(0 100% 0 0 round 0 4px 4px 0); } }
 .piste b { position: absolute; inset-block: -3px; width: 1px; background: var(--champ); transition: left .5s var(--sortie); }

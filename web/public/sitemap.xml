@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tamis-mocha.vercel.app/</loc></url>
   <url><loc>https://tamis-mocha.vercel.app/demo</loc></url>
+  <url><loc>https://tamis-mocha.vercel.app/etude-de-cas</loc></url>
+  <url><loc>https://tamis-mocha.vercel.app/demander-une-cle</loc></url>
   <url><loc>https://tamis-mocha.vercel.app/essai</loc></url>
   <url><loc>https://tamis-mocha.vercel.app/documentation</loc></url>
   <url><loc>https://tamis-mocha.vercel.app/mentions-legales</loc></url>

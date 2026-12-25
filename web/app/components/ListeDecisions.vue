@@ -84,9 +84,9 @@ const preuve = computed(() => {
         <MiniPreuve class="apercu" :cube="cube" :resultat="res" :decision="d" />
       </li>
     </ol>
-    <p class="muet petit">{{ res.texts === 'ai' ? 'Explications rédigées par une IA, chiffres calculés par le code.' : 'Textes standards, sans IA.' }}<template v-if="res.decisions.length">{{ ' ' }}{{ nombre(res.tests) }} comparaisons, liens et tendances ont été testés ; seuls ceux qui se distinguent du hasard sont présentés.</template></p>
+    <p class="muet petit">{{ res.texts === 'ai' ? 'Explications rédigées par une IA, chiffres calculés par le code.' : 'Textes standards, sans IA.' }}<template v-if="res.decisions.length">{{ ' ' }}{{ compter(res.tests, 'test') }} sur les écarts, les liens et les tendances : seuls ceux qui se distinguent du hasard sont présentés.</template></p>
     <details v-if="res.skipped.length" class="ecarte" :open="!res.decisions.length">
-      <summary>Ce que Tamis a volontairement laissé de côté</summary>
+      <summary><span>Ce que Tamis a volontairement laissé de côté</span></summary>
       <dl><div v-for="s in res.skipped" :key="s.subject"><dt>{{ s.subject }}</dt><dd>{{ s.reason }}</dd></div></dl>
     </details>
   </div>

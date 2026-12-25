@@ -40,7 +40,7 @@ async function envoyer() {
     <div class="texte">
       <div class="tamis"><SculptureGrains forme="cadenas" /></div>
       <h1>Votre espace d'analyse</h1>
-      <p>Cet accès est <mark>réservé au propriétaire</mark> de Tamis. Pour voir une analyse complète sans compte, ouvrez la <NuxtLink to="/demo">démo</NuxtLink>. Pour utiliser l'API, <mark>demandez une clé</mark>. La <NuxtLink to="/documentation">documentation</NuxtLink> explique comment faire.</p>
+      <p>Cet accès est <mark>réservé au propriétaire</mark> de Tamis. Pour voir une analyse complète sans compte, ouvrez la <NuxtLink to="/demo">démo</NuxtLink>. Pour utiliser l'API, <NuxtLink to="/demander-une-cle">demandez une clé</NuxtLink>. La <NuxtLink to="/documentation">documentation</NuxtLink> explique comment faire.</p>
     </div>
     <form @submit.prevent="envoyer">
       <label class="champ">Email<input v-model="email" type="email" name="email" autocomplete="username" required maxlength="254" :aria-invalid="!!souci"></label>

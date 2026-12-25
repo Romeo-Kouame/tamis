@@ -152,7 +152,77 @@ class QueryResult(BaseModel):
     items: list[QueryRow]
 
 
+# --- Questions, comparaison, partage ---
+
+
+class ResultQuestion(Input):
+    question: Annotated[
+        Text, Field(min_length=2, max_length=300, examples=["Quelle ville vend le plus ?"])
+    ]
+
+
+class ResultItem(BaseModel):
+    label: str | None = Field(description="Valeur ou période. `null` : le total.")
+    place: int | None
+    rows: int
+    value: float
+
+
+class ResultAnswer(BaseModel):
+    status: Literal["answered", "unknown"] = Field(
+        description="`unknown` : `answer` dit pourquoi, `suggestions` propose des questions."
+    )
+    answer: str
+    basis: str | None = Field(default=None, description="Lignes et période utilisées.")
+    measure: str | None = None
+    by: str | None = None
+    order: str | None = None
+    filters: dict[str, list[int]] = Field(default_factory=dict)
+    between: tuple[int, int] | None = None
+    items: list[ResultItem] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+    ai: bool = Field(default=False, description="Une IA a aidé à lire la question.")
+    suggestions: list[str] = Field(default_factory=list)
+
+
+class CompareWith(Input):
+    before: UUID = Field(description="L'analyse qui sert de référence.")
+
+
+class NewShare(Input):
+    days: Literal[1, 3, 7] = 3
+
+
+class Share(BaseModel):
+    created_at: datetime
+    expires_at: datetime = Field(description="Jamais après la suppression des fichiers.")
+
+
+class CreatedShare(Share):
+    url: str = Field(description="Lien complet. Il ne sera plus jamais affiché.")
+
+
+class SharedToken(Input):
+    token: str = Field(max_length=100)
+
+
 # --- Clés et session ---
+
+
+class KeyRequest(Input):
+    name: Annotated[Text, Field(min_length=1, max_length=60)]
+    email: Annotated[Text, Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
+    reason: Annotated[Text, Field(min_length=10, max_length=500)]
+    consent: Literal[True]
+    website: str = Field(default="", max_length=200)  # piège : seul un robot le remplit
+
+
+class ReceivedRequest(BaseModel):
+    id: UUID
+    name: str
+    email: str
+    reason: str
+    created_at: datetime
 
 
 class NewKey(Input):
@@ -212,6 +282,8 @@ class Purge(BaseModel):
     orphans: int
     rows: int
     failures: int
+    requests: int = Field(description="Demandes de clé en attente.")
+    new_requests: int = Field(description="Celles arrivées depuis la veille.")
 
 
 class ErrorDetail(BaseModel):

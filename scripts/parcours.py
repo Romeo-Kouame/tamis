@@ -82,7 +82,9 @@ def main() -> int:
         try:
             wait(API + "/health")
             wait(SITE)
-            test = [node, "--test", "tests/parcours/parcours.test.ts"]
+            # L'un après l'autre : les deux fichiers se partagent la même base.
+            files = ["tests/parcours/parcours.test.ts", "tests/parcours/resultats.test.ts"]
+            test = [node, "--test", "--test-concurrency=1", *files]
             access = {"SITE": SITE, "EMAIL": EMAIL, "MOT_DE_PASSE": PASSWORD}
             return subprocess.run(  # noqa: S603
                 test, cwd=ROOT / "web", env={**os.environ, **access}

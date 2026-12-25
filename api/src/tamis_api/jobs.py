@@ -482,7 +482,7 @@ def _check_answer(shared: Services, job: UUID, answer: Answer) -> None:
 # --- Résultats ---
 
 
-def _completed(shared: Services, client: Client, job: UUID) -> dict[str, Any]:
+def completed(shared: Services, client: Client, job: UUID) -> dict[str, Any]:
     with shared.database.client(client.id) as db:
         row = _find(db, job)
     _check_state(row, row["status"] == "completed")
@@ -492,20 +492,20 @@ def _completed(shared: Services, client: Client, job: UUID) -> dict[str, Any]:
 @router.get("/{job_id}/result", summary="Résultat complet")
 def get_result(job_id: UUID, client: Anyone, shared: Shared) -> Response:
     """Décisions avec preuves et niveau de confiance, constats, qualité et journal."""
-    _completed(shared, client, job_id)
+    completed(shared, client, job_id)
     return _json_file(shared, job_id, "result.json")
 
 
 @router.get("/{job_id}/dashboard", summary="Tableau de bord, prêt à filtrer")
 def get_dashboard(job_id: UUID, client: Anyone, shared: Shared) -> Response:
     """Sommes et effectifs par période et par catégorie, sans aucune ligne du fichier."""
-    _completed(shared, client, job_id)
+    completed(shared, client, job_id)
     return _json_file(shared, job_id, "cube.json")
 
 
 @router.post("/{job_id}/query", summary="Chiffres filtrés du tableau de bord")
 def query_job(job_id: UUID, asked: DashboardQuery, client: Anyone, shared: Shared) -> QueryResult:
-    _completed(shared, client, job_id)
+    completed(shared, client, job_id)
     cube = json.loads(read(shared.storage, job_id, "cube.json"))
     measures: dict[str, Any] = {"rows": {"role": "sum"}}
     measures |= {m["id"]: m for m in cube["measures"]}
@@ -589,7 +589,7 @@ def download(
     client: Annotated[Client, Depends(_downloader)],
 ) -> StreamingResponse:
     """`csv` pour Excel en français, `parquet` pour les programmes, `pdf` et `journal`."""
-    row = _completed(shared, client, job_id)
+    row = completed(shared, client, job_id)
     name, media_type = FILES[file_type]
     size, chunks = shared.storage.open(job_id, name)
     base = re.sub(r"[^A-Za-z0-9_-]+", "-", Path(row["file_name"]).stem).strip("-")[:60]

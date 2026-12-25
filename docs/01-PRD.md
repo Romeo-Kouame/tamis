@@ -149,6 +149,22 @@ Ajouté le 25 décembre 2026, à la demande du propriétaire.
 - Une question libre reçoit une réponse rédigée par l'IA, à partir du seul texte de présentation de Tamis. Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur.
 - Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.
 
+### F13. Suites d'un résultat
+
+Ajouté le 25 décembre 2026.
+
+- **Questions** : une question en français reçoit un chiffre calculé par le code, avec les lignes et la période utilisées. Si Tamis ne comprend pas, il le dit et propose des questions.
+- **Comparaison** : deux analyses aux mêmes colonnes, avec les écarts et un avertissement quand les périodes ne sont pas comparables.
+- **Partage** : un lien en lecture seule de 1, 3 ou 7 jours, qu'on peut couper. Ni téléchargement, ni accès aux autres analyses.
+
+### F14. Présentation et accès
+
+Ajouté le 25 décembre 2026.
+
+- **Étude de cas** : une histoire complète sur les données fictives de la démo, dont tous les nombres viennent des résultats.
+- **Demande de clé** : un formulaire, une page de remerciement, et la liste des demandes chez le propriétaire, prévenu par e-mail.
+- **Compteur de visites** sur l'accueil : un vrai total, parti de zéro, une visite par personne et par jour, sans cookie. Il s'affiche à partir de 50 visites.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |

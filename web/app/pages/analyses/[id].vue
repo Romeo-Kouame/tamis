@@ -1,5 +1,7 @@
 <script setup lang="ts">
 /* Une seule adresse par analyse : son contenu suit l'état donné par le serveur. */
+import { Scale } from '@lucide/vue'
+
 definePageMeta({ layout: 'prive', validate: r => /^[0-9a-f-]{36}$/.test(String(r.params.id)) })
 const { appeler, patienter } = useApi()
 const { public: { analyseUrl } } = useRuntimeConfig()
@@ -182,6 +184,10 @@ const titre = computed(() => {
           {{ tache.objective && tache.status !== 'completed' && titre !== tache.objective ? `${lier(`« ${tache.objective} »`)} ` : '' }}{{ poids(tache.file.bytes) }}{{ resultat ? `, ${nombre(resultat.rows)} lignes après nettoyage` : tache.rows ? `, ${nombre(tache.rows)} lignes` : '' }}.
           <template v-if="tache.expires_at && tache.status !== 'expired'">Résultats accessibles jusqu'au {{ dateLongue(tache.expires_at) }}.</template>
         </p>
+        <div v-if="resultat && tache.status === 'completed'" class="rang gestes">
+          <PartagerAnalyse :id="id" :expire="tache.expires_at" />
+          <NuxtLink class="btn" :to="{ path: '/comparer', query: { apres: id } }"><Scale :size="20" :stroke-width="1.75" aria-hidden="true" />Comparer</NuxtLink>
+        </div>
       </div>
       </div>
       <p v-if="refus" class="avis erreur" role="alert">{{ refus }}</p>
@@ -206,7 +212,7 @@ const titre = computed(() => {
         <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" @appliquer="r => repondre({ kind: 'corrections', corrections: r })" />
       </div>
 
-      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="FICHIERS" :en-cours="enCours" :souci="echec" @telecharger="telecharger" />
+      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="FICHIERS" :en-cours="enCours" :souci="echec" :questions="`jobs/${id}/questions`" :ia="tache.ai" @telecharger="telecharger" />
 
       <div v-else-if="tache.status === 'failed'" class="panne">
         <p>{{ tache.error?.message }}</p>
@@ -235,6 +241,7 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; }
 nav .muet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .haut { display: grid; gap: 12px; outline: none; }
 .haut h1 { max-width: 22ch; overflow-wrap: anywhere; }
+.gestes { margin-top: 6px; }
 .pile { display: grid; gap: 56px; }
 .pile section { display: grid; gap: 20px; }
 .pile section h2 { font-size: clamp(24px, 3vw, 32px); }
@@ -252,7 +259,7 @@ fieldset input { flex: none; width: 20px; height: 20px; margin: 0; accent-color:
   .page { padding-top: 0; }
   .une { padding-block: 12px 48px; }
   .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: center; align-content: center; }
-  .cote { grid-area: 1 / 2 / span 2; display: grid; justify-items: center; gap: 12px; }
+  .cote { grid-area: 1 / 2 / span 3; display: grid; justify-items: center; gap: 12px; }
   .cote .dessin { width: min(38vw, 520px); height: clamp(230px, 19vw, 300px); }
   .haut h1 { max-width: 16ch; }
 }

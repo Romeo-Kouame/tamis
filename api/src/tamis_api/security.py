@@ -12,7 +12,8 @@ from argon2.exceptions import InvalidHashError, VerificationError
 
 KEY_PREFIX = "tamis_"
 FILE_PREFIX = "fichier_"
-SECRET = re.compile(r"(tamis_|fichier_)[A-Za-z0-9_-]{43}")
+SHARE_PREFIX = "partage_"
+SECRET = re.compile(r"(tamis_|fichier_|partage_)[A-Za-z0-9_-]{43}")
 
 # Réglage recommandé par l'OWASP. Une vérification à la fois : 19 Mo de mémoire au maximum.
 _hasher = PasswordHasher(time_cost=2, memory_cost=19 * 1024, parallelism=1)

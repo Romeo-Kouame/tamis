@@ -2,6 +2,7 @@
 
     python scripts/alerte.py surveillance --pannes pannes.txt
     python scripts/alerte.py surveillance --reussi
+    python scripts/alerte.py demandes --attente 2 --nouvelles 1
 
 Chaque ligne de « pannes.txt » nomme un contrôle raté et ce qu'il a reçu : « api 503 ».
 Une panne ouvre un ticket, la suivante s'y ajoute, le retour à la normale le ferme.
@@ -181,6 +182,38 @@ def ecrire(pannes: list[Panne], verification: str, essai: bool) -> tuple[str, st
     return f"{'Essai' if essai else 'Panne'} : {titre}", "\n\n".join(texte)
 
 
+def demandes(attente: int) -> tuple[str, str]:
+    """Des visiteurs demandent une clé. Ni nom ni adresse : ce ticket est public."""
+    titre = f"{attente} demandes de clé à lire" if attente > 1 else "Une demande de clé à lire"
+    gestes = [
+        "Connectez-vous à Tamis, puis ouvrez [Clés API](https://tamis-mocha.vercel.app/cles).",
+        "Pour accepter : « Créer sa clé », copiez la clé, puis « Écrire l'e-mail ».",
+        "Effacez ensuite la demande. Pour refuser, effacez-la simplement.",
+    ]
+    liste = "\n".join(f"{i}. {geste}" for i, geste in enumerate(gestes, 1))
+    return titre, f"Quelqu'un aimerait utiliser Tamis avec ses propres fichiers.\n\n{liste}"
+
+
+def signaler(attente: int, nouvelles: int) -> None:
+    """Un e-mail par arrivée, pas un par nuit. Le ticket se ferme quand tout est traité."""
+    etiquette = "demande-cle"
+    recherche = ("issue", "list", "--label", etiquette, "--state", "open", "--limit", "1")
+    ouvert = gh(*recherche, "--json", "number", "--jq", ".[].number")
+    if not attente:
+        if ouvert:
+            gh("issue", "close", ouvert, "--comment", "Toutes les demandes sont traitées.")
+        return
+    titre, texte = demandes(attente)
+    if not ouvert:
+        couleur = ("--color", "2B339E", "--description", "Un visiteur demande une clé")
+        gh("label", "create", etiquette, *couleur, "--force")
+        options = ("--title", titre, "--label", etiquette, "--assignee", DEPOT.split("/")[0])
+        gh("issue", "create", *options, "--body-file", "-", entree=texte)
+    elif nouvelles:
+        gh("issue", "edit", ouvert, "--title", titre)
+        gh("issue", "comment", ouvert, "--body-file", "-", entree=f"{titre}.\n\n{texte}")
+
+
 def gh(*arguments: str, entree: str | None = None) -> str:
     return subprocess.run(  # noqa: S603
         ["gh", *arguments, "--repo", DEPOT],  # noqa: S607
@@ -195,12 +228,20 @@ def gh(*arguments: str, entree: str | None = None) -> str:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     lecteur = argparse.ArgumentParser(description=__doc__)
-    lecteur.add_argument("verification", choices=NOMS)
+    lecteur.add_argument("verification", choices=[*NOMS, "demandes"])
     lecteur.add_argument("--pannes", type=Path)
     lecteur.add_argument("--reussi", action="store_true")
     lecteur.add_argument("--essai", action="store_true", help="annonce une panne simulée")
     lecteur.add_argument("--montrer", action="store_true", help="affiche le message sans l'envoyer")
+    lecteur.add_argument("--attente", type=int, default=0, help="demandes de clé à lire")
+    lecteur.add_argument("--nouvelles", type=int, default=0, help="dont celles de la veille")
     choix = lecteur.parse_args()
+    if choix.verification == "demandes":
+        if choix.montrer:
+            print(*demandes(choix.attente), sep="\n\n")
+        else:
+            signaler(choix.attente, choix.nouvelles)
+        return
 
     # Seul le dépôt peut poser une étiquette : un inconnu ne détourne pas le suivi.
     etiquette = f"panne-{choix.verification}"

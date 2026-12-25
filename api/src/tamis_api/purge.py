@@ -22,6 +22,9 @@ OLD_ROWS = (
     "DELETE FROM usage_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
     "DELETE FROM llm_usage_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
     "DELETE FROM sessions WHERE expires_at < now()",
+    "DELETE FROM visitors WHERE day < (now() AT TIME ZONE 'UTC')::date",
+    "DELETE FROM shares WHERE expires_at < now()",
+    "DELETE FROM key_requests WHERE created_at < now() - interval '60 days'",
     "DELETE FROM file_tokens WHERE expires_at < now()",
     "DELETE FROM login_failures WHERE failed_at < now() - interval '1 day'",
 )
@@ -37,7 +40,7 @@ def purge_now(shared: Shared) -> Purge:
 
 def purge(shared: Services) -> Purge:
     """Un effacement qui échoue n'arrête pas les autres : il sera retenté le lendemain."""
-    done = Purge(expired=0, orphans=0, rows=0, failures=0)
+    done = Purge(expired=0, orphans=0, rows=0, failures=0, requests=0, new_requests=0)
     with shared.database.system() as db:
         late = db.execute(
             "SELECT id FROM jobs WHERE files_deleted_at IS NULL AND expires_at <= now()"
@@ -77,4 +80,11 @@ def purge(shared: Services) -> Purge:
 
     with shared.database.system() as db:
         done.rows = sum(db.execute(query).rowcount for query in OLD_ROWS)
+        # La tâche qui appelle cette purge prévient le propriétaire. Elle ne voit que ces nombres.
+        waiting = db.execute(
+            "SELECT count(*) AS requests, count(*) FILTER"
+            " (WHERE created_at > now() - interval '26 hours') AS new_requests FROM key_requests"
+        ).fetchone()
+    if waiting:
+        done.requests, done.new_requests = waiting["requests"], waiting["new_requests"]
     return done

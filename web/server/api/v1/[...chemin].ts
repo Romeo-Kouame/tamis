@@ -5,12 +5,12 @@ import { FetchError } from 'ofetch'
 const ID = '[0-9a-f-]{36}'
 const PERMIS: [string, RegExp][] = [
   ['GET', /^me$/],
-  ['POST', /^(session|keys|file-tokens|questions)$/],
+  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|visits)$/],
   ['DELETE', /^session$/],
-  ['GET', /^(jobs|keys)$/],
-  ['DELETE', new RegExp(`^(jobs|keys)/${ID}$`)],
-  ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|result|dashboard))?$`)],
-  ['POST', new RegExp(`^jobs/${ID}/decisions$`)],
+  ['GET', /^(jobs|keys|key-requests)$/],
+  ['DELETE', new RegExp(`^((jobs|keys|key-requests)/${ID}|jobs/${ID}/share)$`)],
+  ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|result|dashboard|share))?$`)],
+  ['POST', new RegExp(`^jobs/${ID}/(decisions|questions|compare|share)$`)],
 ]
 const MAX = 256 * 1024
 const refus = (status: number, code: string, message: string) => ({ status, corps: { error: { code, message } } })

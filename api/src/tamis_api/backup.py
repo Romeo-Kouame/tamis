@@ -25,9 +25,10 @@ log = logging.getLogger("tamis")
 
 KEPT = timedelta(days=14)
 SUFFIX = ".zip.age"
-# Dans l'ordre de restauration. Sessions, jetons et échecs de connexion ne sont pas gardés : ils
-# ne servent plus après une panne.
-TABLES = ("clients", "jobs", "job_reviews", "usage_daily", "llm_usage_daily")
+# Dans l'ordre de restauration. Sessions, jetons, liens de partage et échecs de connexion ne sont
+# pas gardés : ils ne servent plus après une panne. Les demandes de clé non plus : une adresse
+# effacée doit l'être partout.
+TABLES = ("clients", "jobs", "job_reviews", "usage_daily", "llm_usage_daily", "visits_daily")
 router = APIRouter(prefix="/maintenance/backup", include_in_schema=False)
 
 
@@ -99,7 +100,7 @@ def restore(db: psycopg.Connection, closed: bytes, private_key: str) -> dict[str
         for table in TABLES:
             if _count(db, table):
                 raise ValueError(f"La table « {table} » n'est pas vide. Rien n'a été changé.")
-        for table in TABLES:
+        for table in rows:  # une sauvegarde ancienne peut ignorer une table récente
             text = file.read(f"{table}.csv")
             columns = text.split(b"\n", 1)[0].decode().split(",")
             into = sql.SQL("COPY {} ({}) FROM STDIN (FORMAT csv, HEADER)").format(

@@ -69,6 +69,9 @@ const LECTURES = [
   ['GET …/result', 'Décisions, preuves, niveau de confiance, qualité avant et après.'],
   ['GET …/dashboard', 'Sommes et effectifs par période et par catégorie, à filtrer vous-même.'],
   ['POST …/query', 'Les mêmes chiffres, filtrés par le serveur.'],
+  ['POST …/questions', 'Une question en français : {"question": "Quelle ville vend le plus ?"}. La réponse vient du calcul, ou dit ce qui manque.'],
+  ['POST …/compare', 'L\'écart avec une autre de vos analyses : {"before": "ID"}.'],
+  ['POST …/share', 'Un lien de lecture pour 1, 3 ou 7 jours : {"days": 3}. DELETE au même endroit le coupe.'],
   ['GET …/files/csv', 'Données propres pour Excel. Aussi : parquet, pdf et journal.'],
 ] as const
 const QUESTIONS = [
@@ -117,7 +120,7 @@ const ERREURS = [
     <div ref="corps" class="corps">
       <section id="commencer">
         <h2>Commencer</h2>
-        <p>Il vous faut <mark>une clé, gratuite</mark>, qui commence par <code>tamis_</code>. L'auteur la donne à la main : écrivez à <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a>. Gardez-la dans une variable d'environnement, <mark>jamais dans votre code</mark>. Si elle fuit, demandez sa révocation.</p>
+        <p>Il vous faut <mark>une clé, gratuite</mark>, qui commence par <code>tamis_</code>. L'auteur la donne à la main : <NuxtLink to="/demander-une-cle">faites votre demande ici</NuxtLink>. Gardez-la dans une variable d'environnement, <mark>jamais dans votre code</mark>. Si elle fuit, demandez sa révocation.</p>
         <p><mark>Ce script fait tout</mark> : envoi, suivi, résultat et rapport PDF. Il ne demande aucune installation en dehors de Python.</p>
         <BlocCode titre="Python, en une minute" :code="PYTHON" />
         <p>Sous Windows (PowerShell), remplacez la deuxième ligne par <code>$env:TAMIS_CLE = "tamis_…"</code>. Vous pouvez aussi essayer chaque appel dans la <a :href="`${API}/docs`">documentation interactive</a> ; elle met quelques secondes à s'ouvrir si le serveur dort.</p>

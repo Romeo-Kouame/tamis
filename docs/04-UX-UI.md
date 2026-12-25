@@ -195,6 +195,8 @@ Un état associe toujours couleur, signe et mot.
 - Un graphique qui change de forme déplace ses éléments : une case devient une barre, elle n'est pas remplacée.
 - Au survol et au clavier : valeur exacte. Bouton « Voir en tableau » sur chaque graphique.
 - Quadrillage discret. Seules les valeurs utiles sont écrites.
+- **Motifs** : les hachures montrent une place vide (piste d'une barre) ou une référence (l'ancienne valeur, dans une comparaison). Un seul traitement par série.
+- **Lecture** : un viseur glisse d'une valeur à l'autre, la date suit sur l'axe, le morceau lu reste vif et le reste pâlit.
 
 ### Interactions
 
@@ -242,7 +244,8 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 | Arrivée des décisions | La carte principale d'abord, puis les autres ; les barres poussent depuis zéro | 500 à 600 ms |
 | Filtre du tableau de bord | La courbe se transforme, les nombres défilent, les barres se reclassent | 480 à 500 ms |
 | Changement de forme d'un graphique | Chaque case ou grain glisse de son ancienne place à la nouvelle | 620 à 760 ms |
-| Première apparition d'un graphique | La courbe se trace, les barres poussent, les grains se posent | 900 ms au plus, une fois |
+| Première apparition d'un graphique | La courbe se trace, les barres poussent l'une après l'autre, les grains se posent | 1,1 s au plus, une fois |
+| Lecture d'une courbe | Le viseur, la valeur et la date glissent jusqu'au point suivant | 160 à 200 ms |
 | Carte du nettoyage | La maille traverse les données et retire les problèmes | 1,9 s, ou au curseur |
 | Après la connexion | L'aplat indigo s'étend et devient le haut de la page des analyses | 600 ms |
 | Arrivée sur les analyses | Les lignes tombent, traversent la maille et se rangent ; celles que Tamis a retirées restent dessus | 2,6 s, une fois, sans rien bloquer |
@@ -304,5 +307,7 @@ Objectif : WCAG 2.2, niveau AA.
 6. Une sculpture 3D en haut de chaque page, une seule scène partagée ; dessin à plat si la 3D manque, si l'économie de données est active, sans mouvement si l'appareil le demande.
 7. Menu fixe, bouton de retour en haut, mots importants surlignés, boutons distincts du texte.
 8. Mesure des visites seulement après accord.
+
+9. Effets de graphiques inspirés de Bklit UI (licence MIT) : révélation, barres décalées, fond en points, hachures et viseur. Recréés en Vue, car la bibliothèque est faite pour React ; aucune dépendance ajoutée.
 
 Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissements, réalisables avec les animations du navigateur.

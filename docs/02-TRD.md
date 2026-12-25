@@ -274,11 +274,16 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/jobs/{id}/dashboard` | Cube du tableau de bord (section 6.6) |
 | `POST /v1/jobs/{id}/query` | Chiffres du cube, filtrés par le serveur |
 | `GET /v1/jobs/{id}/files/{type}` | Télécharger un export |
+| `POST /v1/jobs/{id}/questions` | Répondre à une question en français, par un calcul sur le cube |
+| `POST /v1/jobs/{id}/compare` | Comparer à une analyse de référence |
+| `POST`, `GET`, `DELETE /v1/jobs/{id}/share` | Créer, voir ou couper le lien de lecture |
 | `DELETE /v1/jobs/{id}` | Supprimer la tâche et ses fichiers |
 | `GET /v1/me` | Son accès et sa consommation du jour |
 | `POST /v1/keys`, `GET /v1/keys`, `PATCH /v1/keys/{id}`, `DELETE /v1/keys/{id}` | Gérer les clés (propriétaire) |
 | `POST /v1/file-tokens` | Jeton à usage unique pour un envoi ou un téléchargement (propriétaire) |
 | `POST /v1/session`, `DELETE /v1/session` | Connexion et déconnexion (propriétaire) |
+| `GET /v1/key-requests`, `DELETE /v1/key-requests/{id}` | Lire et effacer les demandes de clé (propriétaire) |
+| `POST /v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/visits` ; `GET /v1/visits` | Pages publiques : seul le relais du site peut les appeler |
 | `GET /health` | État du service |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
@@ -353,6 +358,10 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 - 12 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.
 - IA absente ou quota épuisé : les questions fréquentes marchent toujours.
 
+### Questions sur un résultat
+
+Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et l'ordre demandé, puis calcule sur le cube. L'IA n'intervient que s'il reste un doute : elle choisit une mesure et un regroupement dans une liste fermée, sans jamais voir un chiffre. Les catégories reconnues dans la question sont masquées avant l'envoi. 20 appels par heure et par client, puis la réponse est « je n'ai pas compris ».
+
 ## 9. Sécurité
 
 | Sujet | Mesure |
@@ -368,6 +377,8 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 | Export CSV | Cellules texte qui pourraient être une formule neutralisées : début par `=` ou `@`, ou par `+` ou `-` suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels |
 | Pages du site | Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte |
 | Page `/docs` de l'API | Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé |
+| Lien partagé | Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après `#`, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse |
+| Demande de clé | Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus |
 | Journaux | Identifiants et durées seulement, jamais de données ni de clés |
 | Dépendances | Alertes et mises à jour automatiques par Dependabot |
 

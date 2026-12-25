@@ -7,6 +7,12 @@ onMounted(() => {
   addEventListener('keydown', () => delete racine.dataset.souris, { capture: true, passive: true })
 })
 const route = useRoute()
+/* Une visite par personne et par jour, comptée par le serveur sans rien garder sur l'appareil. Les pages privées et les robots n'en font pas partie. */
+onMounted(() => setTimeout(async () => {
+  if (navigator.webdriver || PRIVEES.test(route.path)) return
+  const compter = () => $fetch('/api/v1/visits', { method: 'POST', body: {}, retry: 0 })
+  await compter().catch(() => setTimeout(() => compter().catch(() => {}), 15_000))
+}, 4000))
 const adresse = computed(() => SITE + (route.path === '/' ? '/' : route.path.replace(/\/$/, '')))
 useHead({ link: [{ rel: 'canonical', href: adresse }] })
 useSeoMeta({
@@ -34,8 +40,10 @@ useSeoMeta({
         </div>
         <nav aria-label="Découvrir">
           <NuxtLink to="/demo">Démo</NuxtLink>
+          <NuxtLink to="/etude-de-cas">Étude de cas</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
           <NuxtLink to="/essai">Essai en direct</NuxtLink>
+          <NuxtLink to="/demander-une-cle">Demander une clé</NuxtLink>
         </nav>
         <nav aria-label="Informations">
           <NuxtLink to="/mentions-legales">Mentions légales</NuxtLink>

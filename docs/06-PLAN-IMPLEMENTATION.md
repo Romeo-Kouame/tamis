@@ -166,6 +166,16 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 
 **Terminé quand** : les 8 critères de réussite du PRD sont vérifiés.
 
+### Étape 10. Après l'ouverture
+
+- [x] Habillage : menu fixe, sculptures 3D, thème sombre net, choix des cookies
+- [x] Questions sur un résultat, comparaison de deux analyses, partage par un lien
+- [x] Étude de cas, demande de clé, compteur de visites
+- [x] Effets de graphiques inspirés de Bklit UI
+- [ ] Assistant du site fondé sur une vraie recherche dans la documentation (RAG), avec ses sources et une mesure de sa qualité
+
+**Terminé quand** : chaque nouveauté a son parcours automatique dans un vrai navigateur.
+
 ## 4. Ce que le propriétaire doit préparer
 
 | Quand | Quoi |
