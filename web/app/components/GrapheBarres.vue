@@ -8,6 +8,11 @@ const bornes = computed(() => {
   return { bas, etendue: (haut - bas) || 1 }
 })
 const place = (v: number) => (v - bornes.value.bas) / bornes.value.etendue * 100
+/* La barre remplit la piste et se découpe : sa longueur change sans recalculer la page. */
+const coupe = (v: number) => {
+  const debut = place(Math.min(0, v)), fin = place(Math.max(0, v)), rond = v < 0 ? '4px 0 0 4px' : '0 4px 4px 0'
+  return `inset(0 min(${(100 - fin).toFixed(2)}%, ${(100 - debut).toFixed(2)}% - 2px) 0 ${debut.toFixed(2)}% round ${rond})`
+}
 </script>
 
 <template>
@@ -17,7 +22,7 @@ const place = (v: number) => (v - bornes.value.bas) / bornes.value.etendue * 100
         <span class="nom">{{ b.nom }}</span>
         <span class="valeur num">{{ ecrire(b.valeur) }}</span>
         <span class="piste" aria-hidden="true">
-          <i :class="{ negatif: b.valeur < 0 }" :style="{ left: `${place(Math.min(0, b.valeur))}%`, width: `${Math.abs(b.valeur) / bornes.etendue * 100}%` }" />
+          <i :class="{ negatif: b.valeur < 0 }" :style="{ clipPath: coupe(b.valeur) }" />
           <b v-if="bornes.bas < 0" :style="{ left: `${place(0)}%` }" />
         </span>
       </button>
@@ -34,8 +39,9 @@ button[aria-pressed="true"] .nom { font-weight: 700; }
 .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pale .piste { opacity: .35; }
 .piste { grid-column: 1 / -1; position: relative; height: 12px; transition: opacity .25s; }
-.piste i { position: absolute; inset-block: 0; min-width: 2px; background: var(--s1); border-radius: 0 4px 4px 0; transition: left .5s var(--sortie), width .5s var(--sortie); }
-.piste i.negatif { background: var(--s2); border-radius: 4px 0 0 4px; }
+.piste i { position: absolute; inset: 0; background: var(--s1); transition: clip-path .5s var(--sortie); animation: grandir .6s var(--sortie); }
+.piste i.negatif { background: var(--s2); }
+@keyframes grandir { from { clip-path: inset(0 100% 0 0 round 0 4px 4px 0); } }
 .piste b { position: absolute; inset-block: -3px; width: 1px; background: var(--champ); transition: left .5s var(--sortie); }
 .rang-move { transition: transform .5s var(--sortie); }
 .rang-enter-active { transition: opacity .3s; }

@@ -5,7 +5,7 @@ from typing import Any
 
 import duckdb
 
-from tamis_engine.analysis import ROWS, Analysis, Dimension, FindingKind, Measure, periods
+from tamis_engine.analysis import ROWS, Analysis, Dimension, FindingKind, Measure, Role, periods
 from tamis_engine.decisions import Conclusion
 
 MAX_DIMENSIONS = 3
@@ -13,6 +13,7 @@ MAX_MEASURES = 4
 MAX_VALUES = 12
 MAX_CELLS = 50_000
 MAX_POINTS = 400
+MAX_SAMPLED = 6  # mesures de l'échantillon et de la matrice
 
 
 def build_cube(
@@ -43,6 +44,19 @@ def _choose(analysis: Analysis, conclusion: Conclusion) -> tuple[list[Dimension]
     )
 
 
+def _kept(d: Dimension) -> list[str]:
+    names = [name for name, _ in d.values]
+    return names if len(names) <= MAX_VALUES else names[: MAX_VALUES - 1]
+
+
+def _key(d: Dimension, kept: list[str], empty: int) -> str:
+    """Indice de la valeur. Celui qui suit la dernière valeur désigne les cases vides."""
+    whens = " ".join(f"WHEN ? THEN {i}" for i in range(len(kept)))
+    return (
+        f"CASE WHEN {d.id} IS NULL THEN {empty} ELSE CASE {d.id} {whens} ELSE {len(kept)} END END"
+    )
+
+
 def _cells(
     db: duckdb.DuckDBPyConnection,
     analysis: Analysis,
@@ -52,19 +66,13 @@ def _cells(
     described, keys = [], []
     parameters: list[str] = []
     for d in dimensions:
-        names = [name for name, _ in d.values]
-        kept = names if len(names) <= MAX_VALUES else names[: MAX_VALUES - 1]
-        grouped = len(names) - len(kept)
+        kept = _kept(d)
+        grouped = len(d.values) - len(kept)
         values = [{"label": name} for name in kept]
         if grouped:
             values.append({"label": f"Autres ({grouped})"})
-        whens = " ".join(f"WHEN ? THEN {i}" for i in range(len(kept)))
-        # L'indice qui suit la dernière valeur désigne les cases vides.
         empty = len(values)
-        keys.append(
-            f"CASE WHEN {d.id} IS NULL THEN {empty}"
-            f" ELSE CASE {d.id} {whens} ELSE {len(kept)} END END"
-        )
+        keys.append(_key(d, kept, empty))
         parameters += kept
         described.append(
             {"id": d.id, "label": d.label, "values": values, "empty": empty, "others": grouped}
@@ -141,4 +149,69 @@ def dashboard(
                 "points": rows,
             }
         )  # fmt: skip
-    return {"indicators": [ROWS.id, *ids], "charts": charts}
+    return {
+        "indicators": [ROWS.id, *ids],
+        "charts": charts,
+        "matrix": _matrix(analysis),
+        "sample": _sample(db, analysis, cube),
+    }
+
+
+def _numbers(analysis: Analysis) -> list[Measure]:
+    return [m for m in analysis.measures if m.role is not Role.RATE][:MAX_SAMPLED]
+
+
+def _matrix(analysis: Analysis) -> dict[str, Any] | None:
+    """Tous les liens mesurés, y compris ceux qui ne prouvent rien."""
+    shown = {m.id for m in _numbers(analysis)}
+    links = [link for link in analysis.links if {link.a.id, link.b.id} <= shown]
+    if not links:
+        return None
+    return {
+        "measures": [
+            {"id": m.id, "label": m.label}
+            for m in _numbers(analysis) if any(m in (link.a, link.b) for link in links)
+        ],
+        "links": [
+            {
+                "a": link.a.id, "b": link.b.id, "state": link.state, "rows": link.rows,
+                "pearson": round(link.pearson, 3), "spearman": round(link.spearman, 3),
+            }
+            for link in links
+        ],
+    }  # fmt: skip
+
+
+def _sample(
+    db: duckdb.DuckDBPyConnection, analysis: Analysis, cube: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Des lignes tirées au hasard, rangées comme le cube pour suivre les mêmes filtres.
+
+    Seulement des mesures, des catégories et des périodes : ni identifiant, ni texte libre, ni
+    donnée personnelle, écartés dès l'analyse.
+    """
+    measures = _numbers(analysis)
+    if not measures:
+        return None
+    by_id = {d.id: d for d in analysis.dimensions}
+    keys, parameters = [], []
+    for shown in cube["dimensions"]:
+        dimension = by_id[shown["id"]]
+        kept = _kept(dimension)
+        keys.append(_key(dimension, kept, shown["empty"]))
+        parameters += kept
+    unit = cube["period"]
+    time = f"date_trunc('{unit}', t)::DATE" if unit else "NULL::DATE"
+    cells = ", ".join([time, *keys, *(m.id for m in measures)])
+    rows = db.execute(
+        f"SELECT {cells} FROM work ORDER BY hash(n), n LIMIT {MAX_POINTS}", parameters
+    ).fetchall()
+    index = {start: i for i, start in enumerate(cube["periods"])}
+    width = len(keys)
+    return {
+        "rows": analysis.rows,
+        "measures": [{"id": m.id, "label": m.label, "unit": m.unit} for m in measures],
+        "t": [index.get(row[0].isoformat()) if row[0] else None for row in rows],
+        "d": [[row[1 + j] for row in rows] for j in range(width)],
+        "v": [[row[1 + width + k] for row in rows] for k in range(len(measures))],
+    }

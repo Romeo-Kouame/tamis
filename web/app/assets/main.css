@@ -104,6 +104,8 @@ button { font: inherit; color: inherit; }
 ::view-transition-new(root) { animation: vient .28s var(--sortie) both; }
 @keyframes part { to { opacity: 0; } }
 @keyframes vient { from { opacity: 0; transform: translateY(10px); } }
+/* Un titre commun aux deux pages se déplace de l'une à l'autre. */
+::view-transition-group(analyse) { animation-duration: .42s; animation-timing-function: var(--sortie); }
 /* Changement de thème : le nouveau thème s'ouvre en cercle depuis le bouton. */
 .change-theme::view-transition-old(root) { animation: none; }
 .change-theme::view-transition-new(root) { animation: ouvre .5s var(--sortie) both; }

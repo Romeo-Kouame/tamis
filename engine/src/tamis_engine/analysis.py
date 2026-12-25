@@ -139,6 +139,18 @@ class Summary:
     histogram: tuple[tuple[float, float, int], ...]  # de, à, lignes
 
 
+@dataclass(frozen=True)
+class Link:
+    """Le lien entre deux mesures, qu'il compte ou non : c'est une case de la matrice."""
+
+    a: Measure
+    b: Measure
+    pearson: float
+    spearman: float
+    rows: int
+    state: str  # « computed », « same », « linked » (significatif) ou « none »
+
+
 @dataclass
 class Analysis:
     rows: int
@@ -147,6 +159,7 @@ class Analysis:
     time: Time | None = None
     summaries: list[Summary] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)  # significatifs seulement
+    links: list[Link] = field(default_factory=list)
     tests: int = 0
     skipped: list[Skipped] = field(default_factory=list)
 
@@ -183,6 +196,11 @@ def analyze(
     result.tests = len(tested)
     corrected = benjamini_hochberg([finding.p or 0.0 for finding in tested])
     kept = [replace(f, q=q) for f, q in zip(tested, corrected, strict=True) if q < SIGNIFICANT]
+    linked = {(f.measure.id, f.other.id) for f in kept if f.other}
+    result.links = [
+        replace(link, state="linked") if (link.a.id, link.b.id) in linked else link
+        for link in result.links
+    ]
     names = [column.name for column in cleaned.columns]
     result.findings = [
         replace(
@@ -500,8 +518,6 @@ def _correlations(
         result.skipped.append(Skipped(subject, reason))
     found = []
     for a, b in combinations(sorted(measures, key=lambda m: m.column or 0), 2):
-        if frozenset((a.label, b.label)) in computed:
-            continue
         row = db.execute(
             f"WITH p AS (SELECT {a.id} AS x, {b.id} AS y FROM work"
             f" WHERE {a.id} IS NOT NULL AND {b.id} IS NOT NULL),"
@@ -515,10 +531,15 @@ def _correlations(
         n, pearson, spearman = row
         if not isfinite(pearson) or not isfinite(spearman):
             continue
+        if frozenset((a.label, b.label)) in computed:
+            result.links.append(Link(a, b, pearson, spearman, n, "computed"))
+            continue
         if min(abs(pearson), abs(spearman)) > 0.995:
             reason = "Les deux colonnes disent la même chose."
             result.skipped.append(Skipped(f"{a.label} et {b.label}", reason))
+            result.links.append(Link(a, b, pearson, spearman, n, "same"))
             continue
+        result.links.append(Link(a, b, pearson, spearman, n, "none"))
         # Les deux mesures doivent s'accorder : une seule valeur extrême ne suffit pas.
         p = max(correlation_p_value(pearson, n), correlation_p_value(spearman, n))
         weakest = min(pearson, spearman, key=abs)

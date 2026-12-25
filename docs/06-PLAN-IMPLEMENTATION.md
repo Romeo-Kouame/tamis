@@ -138,7 +138,7 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Phase 1 : audit du site
 - [x] Phase 2 : direction, système de design et prototype (page retirée en phase 3, remplacée par l'accueil)
 - [x] Phase 3 : accueil, démo, page API et écrans privés ci-dessous ; titres et conseils des décisions corrigés dans le moteur
-- [ ] Phase 4 : transformations, filtres et nouveaux graphiques
+- [x] Phase 4 : transformations, filtres et nouveaux graphiques (lignes réelles, croisement, matrice, carte et trajet du nettoyage)
 - [ ] Phase 5 : les deux scènes 3D finalisées
 - [ ] Phase 6 : vrais téléphones, clavier, vitesse. Le parcours automatique dans un navigateur existe depuis la phase 3 : `scripts/parcours.py`
 

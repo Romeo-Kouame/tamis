@@ -77,6 +77,15 @@ Dans `result`, chaque élément de `decisions` contient :
 
 Si aucune conclusion n'est fiable, `message` l'explique et `decisions` est vide ou ne contient que des pistes.
 
+`result` contient aussi de quoi dessiner vos propres graphiques :
+
+| Champ | Contenu |
+|---|---|
+| `cleaning.flow` | Lignes reçues, retirées et gardées |
+| `cleaning.map` | Problèmes par colonne et par tranche du fichier, avant et après nettoyage |
+| `dashboard.matrix` | Lien entre chaque paire de mesures |
+| `dashboard.sample` | 400 lignes au plus, tirées au hasard, sans identifiant, texte libre ni donnée personnelle détectée |
+
 `answer` répond à votre objectif en deux ou trois phrases, si l'IA a pu le faire. `texts` vaut `ai` ou `standard`.
 
 ### Ce que l'IA reçoit

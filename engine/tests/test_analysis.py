@@ -359,6 +359,88 @@ def test_five_datasets_end_to_end(tmp_path: Path, name: str) -> None:
     assert not re.search(r"@example\.org|\b0[157]( \d\d){4}", shown)
 
 
+@pytest.mark.parametrize("accept", [True, False, None])
+@pytest.mark.parametrize("name", FILES)
+def test_impact_adds_up(tmp_path: Path, name: str, accept: bool | None) -> None:
+    """Chaque ligne reçue est comptée une fois, et la carte redonne les vrais totaux."""
+    prepared = prepare(DATASETS / name, tmp_path)
+    questions = [c.id for c in prepared.corrections if not c.safe]
+    answers = None if accept is None else {id_: Answer(accept) for id_ in questions}
+    result = complete(tmp_path, prepared, answers, name=name)
+    flow, bands = result["cleaning"]["flow"], result["cleaning"]["map"]
+    kept = sum(part["count"] for part in flow["kept"])
+    removed = sum(part["count"] for part in flow["removed"])
+    assert flow["received"] == prepared.diagnosis.rows == kept + removed
+    assert kept == result["rows"]
+    assert (sum(bands["lines"]), sum(bands["removed"])) == (flow["received"], removed)
+    raw, clean, issues = (
+        f"'{(tmp_path / f'{file}.parquet').as_posix()}'" for file in ("raw", "clean", "issues")
+    )
+    for column in bands["columns"]:
+        c = column["id"]
+        assert len(column["empty"]) == len(column["wrong_after"]) == len(bands["lines"])
+        gaps, flagged = query(
+            "SELECT count(DISTINCT n) FILTER (kind = 'missing'),"
+            f" count(DISTINCT n) FILTER (kind <> 'missing') FROM {issues} WHERE col = {c[1:]}"
+        )
+        assert (sum(column["empty"]), sum(column["wrong"])) == (gaps, flagged)
+        assert (sum(column["empty_after"]),) == query(f"SELECT count(*) - count({c}) FROM {clean}")
+        assert sum(column["wrong_after"]) <= flagged
+    assert (flow["received"],) == query(f"SELECT count(*) FROM {raw}")
+
+
+def test_impact_tells_where(tmp_path: Path) -> None:
+    lines = ["Ville;Montant"] + [
+        f"{'Abidjan' if i % 2 else 'Bouaké'};{i % 9 + 1}" for i in range(120)
+    ]
+    lines[1:4] = ["Abidjan;N/A", "Bouake;3", "Bouaké;voir"]
+    source = tmp_path / "source.csv"
+    source.write_text("\n".join(lines), encoding="utf-8")
+    (tmp_path / "a").mkdir()
+    prepared = prepare(source, tmp_path / "a")
+    answers = {
+        c.id: Answer(c.kind in ("merge", "invalid")) for c in prepared.corrections if not c.safe
+    }
+    bands = complete(tmp_path / "a", prepared, answers, name="x")["cleaning"]["map"]
+    towns, amounts = bands["columns"]
+    # Deux lignes par tranche : les trois problèmes sont tout au début du fichier.
+    assert (towns["wrong"][:3], towns["wrong_after"][:3]) == ([1, 0, 0], [0, 0, 0])
+    assert (amounts["empty"][:3], amounts["wrong"][:3]) == ([1, 0, 0], [0, 1, 0])
+    # La valeur illisible a été vidée : elle devient une case vide, elle ne disparaît pas.
+    assert (amounts["empty_after"][:3], amounts["wrong_after"][:3]) == ([1, 1, 0], [0, 0, 0])
+
+
+def test_sample_and_matrix(tmp_path: Path) -> None:
+    prepared = prepare(DATASETS / "ventes.csv", tmp_path)
+    answers = {c.id: Answer(True) for c in prepared.corrections if not c.safe}
+    result = complete(tmp_path, prepared, answers, name="ventes.csv")
+    cube = json.loads((tmp_path / "cube.json").read_text("utf-8"))
+    sample, matrix = result["dashboard"]["sample"], result["dashboard"]["matrix"]
+    assert len(sample["t"]) == min(400, result["rows"])
+    names = {c["id"]: c["name"] for c in result["columns"]}
+    path = f"'{(tmp_path / 'clean.parquet').as_posix()}'"
+    for i in range(0, len(sample["t"]), 40):  # chaque grain est une vraie ligne du fichier propre
+        where = ["true"]
+        for shown, values in zip(cube["dimensions"], sample["d"], strict=True):
+            if values[i] < shown["empty"] - bool(shown["others"]):
+                label = shown["values"][values[i]]["label"].replace("'", "''")
+                where.append(f"c{shown['id'][1:]} = '{label}'")
+        for measure, values in zip(sample["measures"], sample["v"], strict=True):
+            assert names[f"c{measure['id'][1:]}"] == measure["label"]
+            value = values[i]
+            where.append(
+                f"c{measure['id'][1:]} IS NOT DISTINCT FROM {'NULL' if value is None else value}"
+            )
+        assert query(f"SELECT count(*) FROM {path} WHERE {' AND '.join(where)}")[0] >= 1
+    for link in matrix["links"]:
+        a, b = (f"c{link[side][1:]}" for side in "ab")
+        assert query(f"SELECT corr({a}, {b}) FROM {path}")[0] == pytest.approx(
+            link["pearson"], abs=6e-4
+        )
+        found = f"correlation-{link['a']}-{link['b']}" in {f["id"] for f in result["findings"]}
+        assert not found or link["state"] == "linked"
+
+
 def test_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     source, target = tmp_path / "source.csv", tmp_path / "sortie"
     source.write_text('nom"x;=calcul;texte\nA;1,5;=1+1\nB;2;+225 07\nC;3;@x\n', encoding="utf-8")

@@ -15,17 +15,29 @@ export interface Decision {
   explanation: string | null
   filter: { measure: string, dimension: string | null, value: string | null, period: [string, string] | null }
 }
-export interface Constat { id: string, kind: string, figures: { id: string, label: string, text: string }[] }
-export interface Nuage { type: 'scatter', finding: string, sample: boolean, x: { label: string, unit: string | null }, y: { label: string, unit: string | null }, points: [number, number][] }
+export interface Constat { id: string, kind: string, measure: { id: string } | null, other: { id: string } | null, figures: { id: string, label: string, text: string }[] }
 export interface Histogramme { type: 'histogram', measure: string, label: string, unit: string | null, bins: [number, number, number][] }
-export interface Entree { id: string, title: string, status: 'applied' | 'refused' | 'not_answered', count: number }
+export interface Entree { id: string, title: string, reason: string, status: 'applied' | 'refused' | 'not_answered', count: number }
+export interface Matrice {
+  measures: { id: string, label: string }[]
+  links: { a: string, b: string, state: 'linked' | 'none' | 'computed' | 'same', rows: number, pearson: number, spearman: number }[]
+}
+/** Des lignes tirées au hasard : t, d[catégorie][ligne] et v[mesure][ligne], rangés comme le cube. */
+export interface Echantillon { rows: number, measures: { id: string, label: string, unit: string | null }[], t: (number | null)[], d: number[][], v: (number | null)[][] }
+export interface Impact {
+  flow: { received: number, removed: { id: string, title: string, count: number }[], kept: { corrected: boolean, complete: boolean, count: number }[] }
+  map: { lines: number[], removed: number[], columns: { id: string, name: string, empty: number[], wrong: number[], empty_after: number[], wrong_after: number[] }[] }
+}
 export interface Resultat {
   source: { name: string }, objective: string, rows: number, tests: number, message: string | null
   answer: string | null, texts: 'ai' | 'standard'
   quality: { before: Qualite, after: Qualite }
   corrections: { pending: number, journal: Entree[] }
   decisions: Decision[], findings: Constat[], skipped: { subject: string, reason: string }[]
-  dashboard: { charts: (Nuage | Histogramme | { type: 'line' | 'bar', measure: string })[] }
+  columns: { id: string, name: string }[]
+  /* Absents des analyses terminées avant la phase 4 (25 décembre 2026). */
+  cleaning?: Impact
+  dashboard: { charts: (Histogramme | { type: 'line' | 'bar' | 'scatter', measure?: string })[], matrix?: Matrice | null, sample?: Echantillon | null }
 }
 export type TypeColonne = 'number' | 'date' | 'boolean' | 'category' | 'identifier' | 'text' | 'empty'
 export interface Colonne {
@@ -52,6 +64,13 @@ export const TYPES: Record<TypeColonne, string> = { date: 'Date', category: 'Cat
 export const ETAPES_TACHE: Record<EtapeTache, string> = {
   import: 'Lecture du fichier', diagnose: 'Diagnostic', propose: 'Recherche des corrections', clean: 'Nettoyage',
   analyze: 'Analyse', decide: 'Décisions', export: 'Préparation des fichiers',
+}
+
+/** Les deux mesures d'une décision sur un lien, si l'échantillon contient les deux. */
+export function lienProuve(res: Resultat, d: Decision): [string, string] | null {
+  const f = d.finding.startsWith('correlation') ? res.findings.find(x => x.id === d.finding) : undefined
+  const paire = [f?.measure?.id, f?.other?.id], ids = res.dashboard.sample?.measures.map(m => m.id) ?? []
+  return paire.every(id => id && ids.includes(id)) ? paire as [string, string] : null
 }
 
 /** Colle les guillemets à leur texte dans tout ce qui vient du moteur. */

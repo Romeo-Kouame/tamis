@@ -5,6 +5,9 @@ definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Vos analyses', robots: 'noindex' })
 interface Page { items: Tache[], next: string | null }
 const { appeler } = useApi()
+/* La ligne choisie devient le titre de la page suivante. */
+const ouverte = useState<{ id: string, titre: string } | null>('analyse-ouverte', () => null)
+ouverte.value = null
 const taches = ref<Tache[]>(), suite = ref<string | null>(null), souci = ref(''), plus = ref(false)
 let minuteur: ReturnType<typeof setTimeout> | undefined
 let parti = false
@@ -91,8 +94,8 @@ async function supprimer() {
       <TransitionGroup name="ligne" tag="ul" class="liste">
         <li v-for="t in taches" :key="t.id">
           <div class="nom">
-            <h2>
-              <NuxtLink v-if="t.status !== 'expired'" :to="`/analyses/${t.id}`">{{ t.objective || t.file.name }}</NuxtLink>
+            <h2 :style="{ viewTransitionName: ouverte?.id === t.id ? 'analyse' : undefined }">
+              <NuxtLink v-if="t.status !== 'expired'" :to="`/analyses/${t.id}`" @click="ouverte = { id: t.id, titre: t.objective || t.file.name }">{{ t.objective || t.file.name }}</NuxtLink>
               <template v-else>{{ t.objective || t.file.name }}</template>
             </h2>
             <p class="muet petit">{{ t.objective ? `${t.file.name}, ` : '' }}{{ poids(t.file.bytes) }}, le {{ dateHeure(t.created_at) }}</p>

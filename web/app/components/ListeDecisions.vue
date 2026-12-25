@@ -5,9 +5,9 @@ const emit = defineEmits<{ prouver: [Decision] }>()
 const phare = computed(() => res.decisions[0]?.confidence === 'high' ? res.decisions[0] : undefined)
 const autres = computed(() => phare.value ? res.decisions.slice(1) : res.decisions)
 const chiffres = (d: Decision) => res.findings.find(f => f.id === d.finding)?.figures ?? []
-/* Un lien entre deux colonnes se voit dans le nuage ; le reste, si la mesure est dans le tableau de bord. */
+/* Un lien entre deux colonnes se voit ligne par ligne ; le reste, si la mesure est dans le tableau de bord. */
 const visible = (d: Decision) => d.finding.startsWith('correlation')
-  ? res.dashboard.charts.some(c => c.type === 'scatter' && (c as Nuage).finding === d.finding)
+  ? !!lienProuve(res, d)
   : d.filter.measure === 'rows' || cube.measures.some(m => m.id === d.filter.measure)
 
 /* La carte principale contient sa preuve quand la mesure se découpe dans le temps ; sinon, un graphique simple. */
