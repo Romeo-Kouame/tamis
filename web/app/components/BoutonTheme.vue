@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const sombre = ref<boolean>()
+const nom = computed(() => sombre.value ? 'Passer au thème clair' : 'Passer au thème sombre')
 const lire = () => {
   const choix = document.documentElement.dataset.theme
   sombre.value = choix ? choix === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
@@ -32,7 +33,7 @@ function changer(e: MouseEvent) {
 </script>
 
 <template>
-  <button class="theme" type="button" @click="changer">
+  <button class="theme" type="button" :aria-label="nom" :title="nom" @click="changer">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <template v-if="sombre">
         <circle cx="12" cy="12" r="4" />
@@ -40,11 +41,12 @@ function changer(e: MouseEvent) {
       </template>
       <path v-else d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
     </svg>
-    <span>{{ sombre ? 'Mode clair' : 'Mode sombre' }}</span>
   </button>
 </template>
 
 <style scoped>
-.theme { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: none; cursor: pointer; white-space: nowrap; transition: background .15s; }
+.theme { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: background .15s; }
+svg { width: 22px; height: 22px; transition: transform .5s var(--sortie); }
+.theme:hover svg { transform: rotate(-20deg); }
 .theme:hover { background: var(--brume); }
 </style>

@@ -26,6 +26,13 @@ useSeoMeta({
   description: 'Parcourez une analyse complète sur des données fictives : corrections à valider, décisions avec leurs preuves et tableau de bord interactif.',
 })
 
+const aValider = propositionsDemo.corrections.filter(c => !c.safe)
+const faits = computed<Fait[]>(() => [
+  [{ valeur: apercuDemo.rows, nom: 'lignes reçues' }, { valeur: apercuDemo.columns.length, nom: 'colonnes reconnues' }],
+  [{ valeur: aValider.length, nom: 'corrections à valider' }, { valeur: propositionsDemo.corrections.length - aValider.length, nom: 'corrections sans risque', suite: 'déjà appliquées' }],
+  faitsDe(resultatDemo),
+][etape.value]!)
+
 const haut = useTemplateRef('haut')
 async function aller(v: Vue) {
   await router.push({ query: { ...route.query, vue: v } })
@@ -39,6 +46,7 @@ async function aller(v: Vue) {
   <div>
     <p class="bandeau"><span class="w">Données fictives, résultats calculés à l'avance par le vrai moteur.</span></p>
     <div class="w">
+      <div class="une">
       <nav class="etapes" aria-label="Étapes de l'analyse">
         <ol>
           <li v-for="(e, i) in ETAPES" :key="e.vue">
@@ -48,8 +56,10 @@ async function aller(v: Vue) {
       </nav>
 
       <div ref="haut" class="haut" tabindex="-1">
-        <h1>{{ VUES[vue].titre || resultatDemo.objective }}</h1>
+        <TitreLie :texte="VUES[vue].titre || resultatDemo.objective" />
+        <FaitsPage :key="etape" :faits="faits" />
         <p class="muet">{{ resultatDemo.source.name }}, {{ nombre(etape < 2 ? apercuDemo.rows : resultatDemo.rows) }} lignes{{ etape === 2 ? ' après nettoyage' : '' }}</p>
+      </div>
       </div>
 
       <section v-if="vue === 'fichier'" class="contenu">
@@ -72,6 +82,7 @@ async function aller(v: Vue) {
 
 <style scoped>
 .bandeau { background: var(--att-f); color: var(--att); }
+.bandeau { text-align: left; }
 .bandeau span { display: block; padding-block: 8px; font-size: 14px; font-weight: 600; }
 .etapes ol { display: flex; flex-wrap: wrap; gap: 4px 32px; padding-top: 20px; }
 .etapes button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--gris); cursor: pointer; border-radius: 8px; }
@@ -86,6 +97,15 @@ async function aller(v: Vue) {
 .contenu > .btn { justify-self: start; }
 .intro { max-width: 68ch; font-size: 18px; }
 .passer { justify-self: start; margin-top: -16px; }
+@media (min-width: 1000px) {
+  .bandeau { margin-bottom: -1px; --att-f: var(--indigo); --att: #f6cf7a; }
+  .bandeau span { font-size: 15px; }
+  .etapes ol { padding-top: 12px; }
+  .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: end; padding-block: clamp(32px, 4vw, 72px) clamp(48px, 5vw, 88px); }
+  .haut .faits { grid-area: 1 / 2 / span 2; }
+  .haut h1 { max-width: 16ch; }
+  .contenu { padding-top: 48px; }
+}
 @media (max-width: 600px) {
   .etapes ol { gap: 0 12px; }
   .etapes button { min-width: 44px; }

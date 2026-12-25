@@ -21,9 +21,16 @@ useSeoMeta({
     </main>
     <footer>
       <div class="w">
-        <p>Le <a :href="CODE">code de Tamis</a> est public, sous licence MIT.</p>
-        <nav aria-label="Informations">
+        <div class="marque">
+          <LogoTamis />
+          <p>Des données brutes aux décisions justifiées. Le <a :href="CODE">code est public</a>, sous licence MIT.</p>
+        </div>
+        <nav aria-label="Découvrir">
+          <NuxtLink to="/demo">Démo</NuxtLink>
+          <NuxtLink to="/documentation">Documentation</NuxtLink>
           <NuxtLink to="/essai">Essai en direct</NuxtLink>
+        </nav>
+        <nav aria-label="Informations">
           <NuxtLink to="/mentions-legales">Mentions légales</NuxtLink>
           <NuxtLink to="/confidentialite">Confidentialité</NuxtLink>
           <NuxtLink to="/conditions">Conditions</NuxtLink>
@@ -35,8 +42,13 @@ useSeoMeta({
 
 <style scoped>
 main { outline: none; min-height: 70svh; }
-footer { border-top: 1px solid var(--trait); }
-footer .w { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding-block: 28px; color: var(--gris); }
-footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+footer { --encre: #fff; --gris: #c5caf0; --action: #aab1ff; background: light-dark(#14173a, #080a1a); color: var(--gris); }
+footer .w { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 28px clamp(40px, 7vw, 128px); padding-block: clamp(40px, 5vw, 80px); }
+.marque { display: grid; align-content: start; gap: 14px; }
+.marque p { max-width: 42ch; text-align: left; }
+footer nav { display: grid; align-content: start; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--encre); text-decoration: none; }
+footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+footer :focus-visible { outline-color: #fff; }
+@media (max-width: 720px) { footer .w { grid-template-columns: repeat(2, minmax(0, 1fr)); } .marque { grid-column: 1 / -1; } }
 </style>

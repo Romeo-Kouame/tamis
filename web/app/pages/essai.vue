@@ -116,7 +116,7 @@ onBeforeUnmount(() => arret?.abort())
 
 <template>
   <div class="w essai">
-    <header>
+    <header class="une">
       <h1>Essai en direct</h1>
       <p class="muet">
         Votre navigateur crée un fichier fictif, l'envoie au vrai serveur, puis affiche ce qu'il a trouvé.
@@ -170,6 +170,7 @@ onBeforeUnmount(() => arret?.abort())
 .essai { padding-block: clamp(32px, 5vw, 56px) 72px; display: grid; gap: 24px; }
 header { display: grid; gap: 12px; }
 header p { max-width: 62ch; font-size: 18px; }
+@media (min-width: 1000px) { .essai { padding-top: 0; } header { padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); margin-bottom: 24px; } }
 .panneau { background: var(--indigo); color: #fff; border-radius: 18px; overflow: clip; }
 .toile { display: block; width: 100%; height: clamp(230px, 34vw, 340px); }
 .commande { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px 24px; background: #14173a; color: #dfe2ff; }

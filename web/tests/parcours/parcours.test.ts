@@ -11,7 +11,7 @@ let navigateur: Browser, contexte: BrowserContext, p: Page
 const erreurs: string[] = []
 
 before(async () => {
-  navigateur = await chromium.launch({ channel: 'chrome' })
+  navigateur = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
   contexte = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: 'light', reducedMotion: 'reduce', acceptDownloads: true })
   p = await contexte.newPage()
   p.on('pageerror', e => erreurs.push(e.message))
@@ -122,6 +122,18 @@ test('les graphiques se manipulent au clavier, et l\'adresse garde la sélection
   await q.getByRole('button', { name: /^Marge et Prix unitaire/ }).click()
   await parametre('l', 'm7.m5')
   await q.locator('#grains').getByText(/Lien de 0,5 sur/).waitFor()
+  // Trois mesures en volume, orientées au clavier, puis retour au nuage à plat.
+  const rangement = q.getByRole('group', { name: 'Rangement des grains' })
+  await rangement.getByRole('button', { name: 'Volume' }).click()
+  await q.getByLabel('Profondeur').waitFor()
+  const dessus = q.getByRole('button', { name: 'De dessus' })
+  await dessus.press('Enter')
+  await q.locator('.vues [aria-pressed=true]', { hasText: 'De dessus' }).waitFor()
+  await q.locator('#grains .zone').press('ArrowRight')
+  await q.locator('#grains .bulle').waitFor()
+  await rangement.getByRole('button', { name: 'Lien' }).click()
+  await dessus.waitFor({ state: 'detached' })
+  await q.locator('#grains').getByText(/Lien de 0,5 sur/).waitFor()
   // Une mesure négative ne se dessine pas en surfaces.
   await q.locator('.mesures').getByRole('button', { name: /^Marge/ }).click()
   await q.getByRole('group', { name: 'Forme du croisement' }).waitFor({ state: 'detached' })
@@ -130,6 +142,8 @@ test('les graphiques se manipulent au clavier, et l\'adresse garde la sélection
   await q.locator('.mesures').getByText('+25\u00a0% sur la période d\'avant').waitFor()
   await q.getByRole('button', { name: 'Agrandir et comparer à la période précédente' }).click()
   await q.getByText('janvier 2025 à juin 2025').waitFor()
+  await q.getByRole('button', { name: 'Passer au thème sombre' }).click()
+  await q.getByRole('button', { name: 'Passer au thème clair' }).waitFor()
   await q.getByRole('button', { name: 'Qualité' }).click()
   const maille = q.getByRole('slider', { name: 'Passer la maille sur le fichier' })
   await maille.press('Home')

@@ -42,6 +42,7 @@ onBeforeUnmount(() => oeil?.disconnect())
 
 <style scoped>
 .cadre { padding-top: 18px; border-top: 2px solid var(--encre); }
+.titre + p { text-align: left; }
 .tete { display: flex; justify-content: space-between; align-items: start; gap: 4px 16px; margin-bottom: 16px; }
 .titre { font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
 .lien { flex: none; }

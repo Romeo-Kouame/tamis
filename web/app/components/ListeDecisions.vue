@@ -81,9 +81,10 @@ const preuve = computed(() => {
           </details>
           <button v-if="visible(d)" class="lien" type="button" :aria-label="`Voir la preuve : ${d.title}`" @click="emit('prouver', d)">Voir la preuve</button>
         </div>
+        <MiniPreuve class="apercu" :cube="cube" :resultat="res" :decision="d" />
       </li>
     </ol>
-    <p class="muet petit">{{ res.texts === 'ai' ? 'Explications rédigées par une IA, chiffres calculés par le code.' : 'Textes standards, sans IA.' }}<template v-if="res.decisions.length"> {{ nombre(res.tests) }} comparaisons, liens et tendances ont été testés ; seuls ceux qui se distinguent du hasard sont présentés.</template></p>
+    <p class="muet petit">{{ res.texts === 'ai' ? 'Explications rédigées par une IA, chiffres calculés par le code.' : 'Textes standards, sans IA.' }}<template v-if="res.decisions.length">{{ ' ' }}{{ nombre(res.tests) }} comparaisons, liens et tendances ont été testés ; seuls ceux qui se distinguent du hasard sont présentés.</template></p>
     <details v-if="res.skipped.length" class="ecarte" :open="!res.decisions.length">
       <summary>Ce que Tamis a volontairement laissé de côté</summary>
       <dl><div v-for="s in res.skipped" :key="s.subject"><dt>{{ s.subject }}</dt><dd>{{ s.reason }}</dd></div></dl>
@@ -124,5 +125,13 @@ dl div { display: flex; justify-content: space-between; gap: 16px; padding-block
 dt { color: var(--gris); }
 dd { text-align: right; }
 @keyframes pousse { from { transform: scaleX(0); } }
+.apercu { display: none; }
+/* Sur ordinateur, chaque décision montre un aperçu de sa preuve. */
+@media (min-width: 1100px) {
+  .decisions { gap: 40px; }
+  .autres > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) clamp(240px, 20vw, 330px); gap: 16px clamp(40px, 4vw, 72px); padding-block: 40px; }
+  .autres h2 { font-size: clamp(22px, 1.7vw, 30px); }
+  .apercu { display: grid; align-content: start; }
+}
 @media (max-width: 820px) { .phare, .autres > li { grid-template-columns: minmax(0, 1fr); } }
 </style>
