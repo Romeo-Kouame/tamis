@@ -1,4 +1,4 @@
-"""Dit en clair ce qui ne va pas : un ticket GitHub par vérification, envoyé par e-mail.
+"""Dit ce qui ne va pas et comment le régler : un ticket GitHub, envoyé par e-mail.
 
     python scripts/alerte.py surveillance --pannes pannes.txt
     python scripts/alerte.py surveillance --reussi
@@ -13,26 +13,10 @@ import os
 import subprocess
 import sys
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
 DEPOT = os.environ.get("GITHUB_REPOSITORY", "Romeo-Kouame/tamis")
-SITE = "https://tamis-mocha.vercel.app"
 RAILWAY = "[Railway](https://railway.com/dashboard), projet `tamis`"
-MOIS = [
-    "janvier",
-    "février",
-    "mars",
-    "avril",
-    "mai",
-    "juin",
-    "juillet",
-    "août",
-    "septembre",
-    "octobre",
-    "novembre",
-    "décembre",
-]
 NOMS = {
     "surveillance": "contrôle du site",
     "sauvegarde": "sauvegarde de la base",
@@ -42,174 +26,131 @@ NOMS = {
 
 @dataclass
 class Panne:
+    """Le problème en une phrase, puis les gestes qui le règlent, dans l'ordre."""
+
     titre: str
     constat: str
-    effet: str
-    cause: str
     gestes: list[str]
+
+
+def workflow(verification: str) -> str:
+    return f"https://github.com/{DEPOT}/actions/workflows/{verification}.yml"
+
+
+def relancer(verification: str, nom: str) -> str:
+    return (
+        f"Ouvrez [cette page]({workflow(verification)}), cliquez sur « Run workflow », puis sur le "
+        f"bouton vert, pour relancer {nom}."
+    )
+
+
+REDEMARRER = [
+    f"Ouvrez {RAILWAY}, puis le service `tamis-api`.",
+    "Dans « Deployments », ouvrez le menu ⋮ du premier déploiement et cliquez sur « Restart ».",
+    "Si Railway annonce un crédit épuisé, choisissez d'abord une offre dans « Settings » "
+    "du compte, puis recommencez.",
+]
+RESTAURER = (
+    f"[Suivez ce guide](https://github.com/{DEPOT}/blob/main/docs/SAUVEGARDE.md), "
+    "partie « Restaurer pour de vrai »."
+)
 
 
 def lire(code: str) -> str:
     """Le code reçu, en français."""
     if code == "000":
-        return "aucune réponse, même après plusieurs essais"
+        return "aucune réponse"
     sens = {
         "401": "accès refusé",
         "403": "accès interdit",
         "404": "adresse introuvable",
         "429": "trop de demandes",
-        "500": "erreur interne du serveur",
-        "502": "le serveur ne démarre pas ou s'est arrêté",
+        "500": "erreur interne",
+        "502": "serveur arrêté",
         "503": "service indisponible",
-        "504": "le serveur met trop de temps à répondre",
+        "504": "réponse trop lente",
     }.get(code, "réponse inattendue")
-    return f"{sens} (code {code})" if code.isdigit() else sens
-
-
-def api_en_panne(code: str) -> Panne:
-    introuvable = code == "404"
-    return Panne(
-        "le serveur d'analyse ne répond plus",
-        f"Le serveur d'analyse (API) ne répond pas : {lire(code)}.",
-        "Impossible de se connecter, de lancer une analyse ou d'utiliser l'API. "
-        "L'accueil et la démo restent accessibles.",
-        "Le service est arrêté ou supprimé chez Railway, souvent parce que le crédit est épuisé."
-        if introuvable
-        else "Le serveur s'est arrêté, ou le crédit Railway est épuisé.",
-        [
-            f"Ouvrez {RAILWAY}, service `tamis-api`. Regardez d'abord s'il reste du crédit.",
-            "Si le service est arrêté, cliquez sur « Restart » dans le dernier déploiement.",
-            "S'il refuse de démarrer, l'onglet « Logs » donne la raison.",
-            "Vérifiez aussi que Railway lui-même n'est pas en panne : "
-            "[état de Railway](https://status.railway.com).",
-        ],
-    )
+    return f"{sens}, code {code}"
 
 
 def surveillance(controle: str, code: str) -> Panne:
     if controle == "site":
         return Panne(
             "le site ne s'affiche plus",
-            f"La page d'accueil ne répond pas : {lire(code)}.",
-            "Personne ne peut ouvrir Tamis. Les analyses et les données ne sont pas touchées.",
-            "Une panne chez Vercel, une limite gratuite atteinte ou une mise en ligne ratée.",
+            f"La page d'accueil de Tamis ne s'ouvre plus ({lire(code)}).",
             [
-                f"Ouvrez {SITE} : le problème est peut-être déjà passé.",
-                "Dans [Vercel](https://vercel.com), projet `tamis`, onglet « Deployments », "
-                "regardez le dernier déploiement.",
-                "S'il est en erreur, choisissez le précédent, puis « Instant Rollback ».",
-                "Vérifiez aussi l'[état de Vercel](https://www.vercel-status.com).",
+                "Ouvrez [Vercel](https://vercel.com), projet `tamis`, onglet « Deployments ».",
+                "Sur l'avant-dernier déploiement réussi, ouvrez le menu ⋯ et cliquez sur "
+                "« Instant Rollback ».",
             ],
         )
     if controle == "api":
-        return api_en_panne(code)
+        return Panne(
+            "le serveur d'analyse ne répond plus",
+            f"Personne ne peut se connecter ni lancer une analyse ({lire(code)}).",
+            REDEMARRER,
+        )
     return Panne(
         "la base de données ne répond plus",
-        f"Le serveur d'analyse fonctionne, mais il ne peut pas lire la base : {lire(code)}.",
-        "Impossible de se connecter ou d'ouvrir une analyse. Le site et la démo s'affichent.",
-        "La base est arrêtée chez Neon, une limite gratuite du mois est atteinte, "
-        "ou son mot de passe a changé.",
+        f"Personne ne peut se connecter ni ouvrir une analyse ({lire(code)}).",
         [
-            "Ouvrez [Neon](https://console.neon.tech) et regardez si un message signale "
-            "une limite atteinte.",
-            "Si vous avez changé un mot de passe de la base, mettez-le aussi à jour sur Railway.",
-            "Vérifiez l'[état de Neon](https://neonstatus.com).",
-            "Si la base est perdue, suivez "
-            f"[le guide de restauration](https://github.com/{DEPOT}/blob/main/docs/SAUVEGARDE.md).",
+            "Ouvrez [Neon](https://console.neon.tech), projet de Tamis.",
+            "S'il annonce une limite atteinte, attendez le 1er du mois : la base repart seule. "
+            "Pour aller plus vite, choisissez une offre payante.",
+            f"Sinon, ouvrez {RAILWAY}, service `tamis-api`, « Deployments », menu ⋮, « Restart ».",
         ],
     )
 
 
 def entretien(quoi: str, code: str) -> Panne:
     """Sauvegarde et purge : deux appels protégés à l'API."""
-    sauvegarde = quoi == "sauvegarde"
-    titre = (
-        "la sauvegarde de la nuit n'a pas été faite"
-        if sauvegarde
-        else "les fichiers expirés n'ont pas été effacés"
-    )
-    effet = (
-        "Tamis fonctionne. Les copies des nuits précédentes restent disponibles 14 jours ; "
-        "seule celle de cette nuit manque."
-        if sauvegarde
-        else "Tamis fonctionne. Des fichiers de plus de 7 jours restent stockés plus longtemps "
-        "que promis."
-    )
-    relancer = (
-        f"Relancez-la : [{quoi}](https://github.com/{DEPOT}/actions/workflows/{quoi}.yml), "
-        "bouton « Run workflow »."
-    )
+    if quoi == "sauvegarde":
+        titre, nom = "la sauvegarde de la nuit n'a pas été faite", "la sauvegarde"
+        effet = "Tamis fonctionne, mais la copie de cette nuit manque"
+    else:
+        titre, nom = "les fichiers expirés n'ont pas été effacés", "le nettoyage"
+        effet = "Tamis fonctionne, mais des fichiers de plus de 7 jours sont encore là"
+    encore = relancer(quoi, nom)
     if code == "401":
         return Panne(
             titre,
-            "Le serveur a refusé la demande : le jeton d'entretien n'est plus le bon.",
-            effet,
-            "`MAINTENANCE_TOKEN` a changé sur Railway ou sur GitHub, mais pas aux deux endroits.",
+            f"{effet} : le serveur refuse le jeton `MAINTENANCE_TOKEN`.",
             [
-                "Remettez la même valeur dans les variables de Railway et dans les secrets "
-                f"[GitHub Actions](https://github.com/{DEPOT}/settings/secrets/actions).",
-                relancer,
+                "Dans `.env.production`, sur votre PC, copiez la valeur de `MAINTENANCE_TOKEN`.",
+                f"Collez-la dans [les secrets de GitHub](https://github.com/{DEPOT}/settings/secrets/actions).",
+                f"Collez-la aussi dans {RAILWAY}, service `tamis-api`, onglet « Variables ».",
+                encore,
             ],
         )
     if code == "no_backup_key":
         return Panne(
             titre,
-            "Le serveur n'a pas la clé publique qui ferme les sauvegardes.",
-            effet,
-            "La variable `BACKUP_PUBLIC_KEY` a disparu de Railway.",
-            [f"Remettez `BACKUP_PUBLIC_KEY` dans {RAILWAY}, onglet « Variables ».", relancer],
+            f"{effet} : la variable `BACKUP_PUBLIC_KEY` a disparu du serveur.",
+            [
+                "Dans `.env.production`, sur votre PC, copiez la valeur de `BACKUP_PUBLIC_KEY`.",
+                f"Collez-la dans {RAILWAY}, service `tamis-api`, onglet « Variables », sous le nom "
+                "`BACKUP_PUBLIC_KEY`.",
+                encore,
+            ],
         )
     if code == "empty_database":
         return Panne(
             "la base de données est vide",
-            "La base ne contient plus aucun compte. Rien n'a été copié, et les anciennes "
-            "sauvegardes sont intactes.",
-            "Plus personne ne peut se connecter.",
-            "La base a été effacée ou remplacée, ou le serveur est relié à la mauvaise base.",
-            [
-                "Ne relancez rien avant d'avoir compris : les sauvegardes sont gardées 14 jours.",
-                "Vérifiez dans [Neon](https://console.neon.tech) que la base existe toujours.",
-                "Si elle est perdue, suivez "
-                f"[le guide de restauration](https://github.com/{DEPOT}/blob/main/docs/SAUVEGARDE.md).",
-            ],
+            "Elle ne contient plus aucun compte. Les anciennes sauvegardes sont intactes.",
+            [RESTAURER],
         )
     if code.startswith("echecs-"):
         nombre = int(code.removeprefix("echecs-"))
-        dossiers = f"{nombre} dossiers" if nombre > 1 else "un dossier"
-        return Panne(
-            titre,
-            f"Le nettoyage a tourné, mais n'a pas pu effacer {dossiers}.",
-            effet,
-            "L'espace de fichiers de Railway a refusé l'effacement, souvent pour un court moment.",
-            [
-                "Rien d'urgent : un nouvel essai a lieu la nuit prochaine.",
-                f"Si ce message revient demain, ouvrez {RAILWAY}, service `tamis-api`, onglet "
-                "« Logs », et cherchez « purge ».",
-            ],
-        )
-    panne = api_en_panne(code)
-    return Panne(
-        titre,
-        f"Le serveur d'analyse n'a pas pu la faire : {lire(code)}."
-        if sauvegarde
-        else f"Le serveur d'analyse n'a pas pu les effacer : {lire(code)}.",
-        effet if code not in ("000", "404", "502") else f"{effet} {panne.effet}",
-        "Le serveur, la base de données ou l'espace de fichiers n'a pas répondu.",
-        [relancer, *panne.gestes],
-    )
+        reste = f"{nombre} dossiers n'ont" if nombre > 1 else "Un dossier n'a"
+        return Panne(titre, f"{reste} pas pu être effacé{'s' if nombre > 1 else ''}.", [encore])
+    return Panne(titre, f"{effet} ({lire(code)}).", [*REDEMARRER, encore])
 
 
 def inconnue(verification: str) -> Panne:
     return Panne(
         f"la vérification « {NOMS[verification]} » s'est arrêtée",
-        "Elle ne s'est pas terminée, et n'a donc rien pu conclure.",
-        "Tamis fonctionne peut-être très bien : on ne le sait pas.",
-        "Une panne de GitHub Actions, ou une attente trop longue.",
-        [
-            f"Ouvrez {SITE} pour voir si tout va bien.",
-            "Relancez la vérification depuis le journal ci-dessous.",
-            "Vérifiez l'[état de GitHub](https://www.githubstatus.com).",
-        ],
+        "Elle n'a rien pu conclure : Tamis fonctionne peut-être très bien.",
+        [relancer(verification, "la vérification")],
     )
 
 
@@ -225,25 +166,19 @@ def expliquer(verification: str, lignes: list[str]) -> list[Panne]:
     return [surveillance(controle, code.strip()) for controle, code in ratees.items()]
 
 
-def ecrire(pannes: list[Panne], quand: datetime, journal: str, essai: bool) -> tuple[str, str]:
+def ecrire(pannes: list[Panne], verification: str, essai: bool) -> tuple[str, str]:
     """Le titre, qui devient l'objet de l'e-mail, et le texte."""
     titre = " et ".join(panne.titre for panne in pannes)
-    titre = f"{'Essai' if essai else 'Panne'} : {titre}"
-    moment = f"{quand.day} {MOIS[quand.month - 1]} {quand.year} à {quand.hour} h {quand.minute:02d}"
-    texte = [f"@{DEPOT.split('/')[0]}, constaté le {moment}, heure d'Abidjan."]
-    if essai:
-        texte.insert(0, "**Ceci est un essai. Tamis fonctionne, vous n'avez rien à faire.**")
+    texte = ["**Ceci est un essai : ne faites rien.** Une vraie panne donnerait :"] if essai else []
     for panne in pannes:
-        if len(pannes) > 1:
-            texte.append(f"## {panne.titre[0].upper()}{panne.titre[1:]}")
-        texte += [
-            f"**Ce qui ne va pas** : {panne.constat}",
-            f"**Conséquence** : {panne.effet}",
-            f"**Cause probable** : {panne.cause}",
-            "**Que faire** :\n\n" + "\n".join(f"{i}. {g}" for i, g in enumerate(panne.gestes, 1)),
-        ]
-    texte.append(f"[Journal de la vérification]({journal})")
-    return titre, "\n\n".join(texte)
+        gestes = "\n".join(f"{i}. {geste}" for i, geste in enumerate(panne.gestes, 1))
+        texte += [panne.constat, f"**Pour lever la panne :**\n\n{gestes}"]
+    if verification == "surveillance":
+        texte.append(
+            "Un e-mail vous dira que tout est rétabli au prochain contrôle, vers 6 h 43 ou 18 h 43."
+            f" Pour le savoir tout de suite, [relancez le contrôle]({workflow(verification)})."
+        )
+    return f"{'Essai' if essai else 'Panne'} : {titre}", "\n\n".join(texte)
 
 
 def gh(*arguments: str, entree: str | None = None) -> str:
@@ -279,13 +214,8 @@ def main() -> None:
         return
 
     lignes = choix.pannes.read_text("utf-8").splitlines() if choix.pannes.exists() else []
-    journal = (
-        f"https://github.com/{DEPOT}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-        if "GITHUB_RUN_ID" in os.environ
-        else f"https://github.com/{DEPOT}/actions"
-    )
     pannes = expliquer(choix.verification, lignes)
-    titre, texte = ecrire(pannes, datetime.now(UTC), journal, choix.essai)
+    titre, texte = ecrire(pannes, choix.verification, choix.essai)
     if choix.montrer:
         print(titre, texte, sep="\n\n")
         return

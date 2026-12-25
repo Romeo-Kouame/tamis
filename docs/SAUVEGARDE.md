@@ -42,7 +42,7 @@ Le format est ouvert : sans Tamis, l'outil [age](https://age-encryption.org) ouv
 
 ## Les alertes par e-mail
 
-La surveillance, la sauvegarde et la purge préviennent de la même façon. Un échec ouvre un ticket dans l'onglet « Issues » du dépôt, et GitHub en envoie le texte par e-mail : ce qui ne va pas, la conséquence, la cause probable et quoi faire. Si la panne dure, chaque contrôle complète le même ticket. Dès que tout remarche, le ticket se ferme et un dernier e-mail le dit.
+La surveillance, la sauvegarde et la purge préviennent de la même façon. Un échec ouvre un ticket dans l'onglet « Issues » du dépôt, et GitHub en envoie le texte par e-mail : ce qui ne va pas en une phrase, puis les gestes à faire pour lever la panne. Si la panne dure, chaque contrôle complète le même ticket. Dès que tout remarche, le ticket se ferme et un dernier e-mail le dit.
 
 - **Les tickets sont publics**, comme le dépôt. Les textes sont écrits d'avance dans `scripts/alerte.py` : rien de ce que répond le serveur n'y est recopié.
 - **Pour recevoir ces e-mails** : [réglages de GitHub](https://github.com/settings/notifications), « Participating, @mentions and custom » avec « Email ». Gardez aussi « Actions » avec « Email » : c'est le secours. Si le ticket ne peut pas être créé, GitHub envoie son message standard, en anglais. Sinon la tâche apparaît en vert dans « Actions », et le ticket fait foi.
