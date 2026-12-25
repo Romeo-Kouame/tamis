@@ -20,6 +20,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Copier, chiffrer et ranger la base
+        id: sauvegarde
+        continue-on-error: true
+        timeout-minutes: 12
         env:
           JETON: ${{ secrets.MAINTENANCE_TOKEN }}
         run: |
@@ -39,11 +42,13 @@ jobs:
           echo "::error::Sauvegarde non faite (${raison:-réponse $code})."
           exit 1
       # Le ticket part par e-mail, avec la cause probable et quoi faire. Son texte : scripts/alerte.py.
+      # S'il est créé, la tâche finit en vert : GitHub n'ajoute pas son message standard, en anglais.
+      # S'il ne peut pas l'être, elle finit en rouge et ce message sert de secours.
       - name: Prévenir, ou annoncer le retour à la normale
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          REUSSI: ${{ job.status == 'success' }}
+          REUSSI: ${{ steps.sauvegarde.outcome == 'success' }}
         run: |
           if [ "$REUSSI" = true ]; then python3 scripts/alerte.py sauvegarde --reussi
           else python3 scripts/alerte.py sauvegarde --pannes pannes.txt; fi

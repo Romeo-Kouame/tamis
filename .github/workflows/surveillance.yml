@@ -28,6 +28,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Contrôler le site, l'API et la base
+        id: controle
+        continue-on-error: true
+        timeout-minutes: 12
         run: |
           panne=0
           controler() { # nom court, nom, code attendu, adresse, options de curl
@@ -49,7 +52,9 @@ jobs:
           controler base "Base" 401 "$API/v1/me" --header "Authorization: Bearer tamis_$(printf '0%.0s' {1..43})"
           exit "$panne"
       - name: Panne simulée
-        if: inputs.panne && inputs.panne != 'aucune'
+        id: essai
+        continue-on-error: true
+        if: steps.controle.outcome == 'success' && inputs.panne && inputs.panne != 'aucune'
         env:
           PANNE: ${{ inputs.panne }}
         run: |
@@ -58,11 +63,13 @@ jobs:
           echo "::error::Panne simulée : tout va bien, c'est un essai de l'alerte."
           exit 1
       # Le ticket part par e-mail, avec la cause probable et quoi faire. Son texte : scripts/alerte.py.
+      # S'il est créé, la tâche finit en vert : GitHub n'ajoute pas son message standard, en anglais.
+      # S'il ne peut pas l'être, elle finit en rouge et ce message sert de secours.
       - name: Prévenir, ou annoncer le retour à la normale
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          REUSSI: ${{ job.status == 'success' }}
+          REUSSI: ${{ steps.controle.outcome == 'success' && steps.essai.outcome != 'failure' }}
         run: |
           if [ "$REUSSI" = true ]; then python3 scripts/alerte.py surveillance --reussi
           else python3 scripts/alerte.py surveillance --pannes pannes.txt ${ESSAI:-}; fi
