@@ -1,0 +1,1222 @@
+﻿Date;Ville;Produit;Canal;Quantité;Prix unitaire;Montant;Marge;Livraison
+2025-01-01;Korhogo;Lait en poudre;Boutique;12;3500;42000;4923;À l'heure
+2025-01-02;Bouaké;Sucre 5 kg;Boutique;11;3925;43175;4749;En retard
+2025-01-02;Bouaké;Savon parfumé;Site web;7;2550;17850;-3252;À l'heure
+2025-01-02;San-Pédro;Huile 5 L;WhatsApp;9;7275;65475;6458;À l'heure
+2025-01-03;Abidjan;Lait en poudre;Boutique;7;3450;24150;4820;À l'heure
+2025-01-04;Korhogo;Sucre 5 kg;Site web;6;4225;25350;3205;À l'heure
+2025-01-04;Bouaké;Savon parfumé;WhatsApp;4;2675;10700;-2663;À l'heure
+2025-01-05;Bouaké;Lait en poudre;WhatsApp;10;3400;34000;8951;À l'heure
+2025-01-05;Korhogo;Café;WhatsApp;5;4475;22375;4965;En retard
+2025-01-05;Bouaké;Sucre 5 kg;Boutique;11;4100;45100;2464;À l'heure
+2025-01-06;San-Pédro;Savon parfumé;WhatsApp;8;2700;21600;-3980;À l'heure
+2025-01-07;San-Pédro;Savon parfumé;WhatsApp;10;2550;25500;-5645;À l'heure
+2025-01-07;Bouaké;Café;WhatsApp;15;4450;66750;14710;En retard
+2025-01-08;Korhogo;Riz 25 kg;Boutique;5;17975;89875;10694;À l'heure
+2025-01-08;Yamoussoukro;Sucre 5 kg;WhatsApp;10;4000;40000;4016;À l'heure
+2025-01-09;Bouaké;Lait en poudre;Site web;12;3525;42300;4284;À l'heure
+2025-01-09;Abidjan;Café;Boutique;8;4325;34600;6963;À l'heure
+2025-01-09;San-Pédro;Riz 25 kg;Boutique;1;18625;18625;2376;À l'heure
+2025-01-09;Korhogo;Huile 5 L;WhatsApp;14;7125;99750;16177;À l'heure
+2025-01-10;Bouaké;Lait en poudre;WhatsApp;6;3525;21150;3402;À l'heure
+2025-01-10;Abidjan;Lait en poudre;WhatsApp;7;3425;23975;4060;À l'heure
+2025-01-11;Bouaké;Riz 25 kg;Boutique;1;19000;19000;2945;À l'heure
+2025-01-12;Bouaké;Sucre 5 kg;Boutique;12;4250;51000;8749;À l'heure
+2025-01-13;Abidjan;Riz 25 kg;Boutique;10;18450;184500;23904;À l'heure
+2025-01-13;Bouaké;Café;Boutique;7;4300;30100;7038;À l'heure
+2025-01-14;Bouaké;Lait en poudre;Site web;12;3475;41700;4153;À l'heure
+2025-01-15;Abidjan;Sucre 5 kg;WhatsApp;8;4150;33200;5706;À l'heure
+2025-01-16;Abidjan;Riz 25 kg;WhatsApp;6;19175;115050;22647;À l'heure
+2025-01-16;Yamoussoukro;Riz 25 kg;Boutique;3;18500;55500;12429;À l'heure
+2025-01-16;Abidjan;Huile 5 L;Boutique;13;7150;92950;6344;En retard
+2025-01-17;Bouaké;Riz 25 kg;WhatsApp;6;19225;115350;11079;À l'heure
+2025-01-18;Abidjan;Huile 5 L;WhatsApp;15;7175;107625;11469;À l'heure
+2025-01-18;Korhogo;Lait en poudre;WhatsApp;12;3375;40500;5859;À l'heure
+2025-01-18;Yamoussoukro;Riz 25 kg;Boutique;9;18200;163800;17487;À l'heure
+2025-01-19;Abidjan;Savon parfumé;Boutique;11;2500;27500;-5790;En retard
+2025-01-19;Yamoussoukro;Café;Boutique;8;4475;35800;10374;À l'heure
+2025-01-19;San-Pédro;Huile 5 L;Boutique;9;7300;65700;5818;À l'heure
+2025-01-20;Abidjan;Huile 5 L;Boutique;8;6925;55400;9766;À l'heure
+2025-01-20;Yamoussoukro;Savon parfumé;Site web;5;2675;13375;-3126;À l'heure
+2025-01-20;Yamoussoukro;Huile 5 L;Boutique;7;7350;51450;9608;À l'heure
+2025-01-21;Abidjan;Café;Boutique;12;4375;52500;9631;À l'heure
+2025-01-21;Abidjan;Café;WhatsApp;7;4425;30975;8650;À l'heure
+2025-01-21;Yamoussoukro;Savon parfumé;WhatsApp;11;2550;28050;-4681;En retard
+2025-01-22;San-Pédro;Lait en poudre;WhatsApp;12;3450;41400;7633;À l'heure
+2025-01-22;Korhogo;Sucre 5 kg;WhatsApp;10;3950;39500;7312;À l'heure
+2025-01-23;Yamoussoukro;Café;WhatsApp;8;4175;33400;7977;À l'heure
+2025-01-23;Abidjan;Huile 5 L;Boutique;9;7250;65250;5942;À l'heure
+2025-01-24;Yamoussoukro;Savon parfumé;Boutique;5;2675;13375;-4076;À l'heure
+2025-01-24;Korhogo;Sucre 5 kg;Boutique;9;4100;36900;2876;En retard
+2025-01-25;Yamoussoukro;Savon parfumé;Boutique;7;2500;17500;-3081;À l'heure
+2025-01-26;Abidjan;Huile 5 L;Boutique;11;7400;81400;11177;À l'heure
+2025-01-26;Bouaké;Café;WhatsApp;9;4325;38925;11176;À l'heure
+2025-01-26;Abidjan;Huile 5 L;Boutique;11;7475;82225;3210;À l'heure
+2025-01-27;Korhogo;Huile 5 L;Boutique;11;7325;80575;6471;À l'heure
+2025-01-28;Abidjan;Sucre 5 kg;Boutique;7;4200;29400;2102;À l'heure
+2025-01-29;Abidjan;Sucre 5 kg;WhatsApp;7;4200;29400;2928;À l'heure
+2025-01-29;Bouaké;Savon parfumé;Boutique;8;2525;20200;-3165;En retard
+2025-01-29;Yamoussoukro;Sucre 5 kg;Site web;6;4050;24300;-296;À l'heure
+2025-01-29;Yamoussoukro;Savon parfumé;Boutique;10;2600;26000;-4287;À l'heure
+2025-01-30;Abidjan;Lait en poudre;WhatsApp;5;3425;17125;1694;À l'heure
+2025-01-30;Abidjan;Café;Site web;6;4400;26400;4870;À l'heure
+2025-01-30;San-Pédro;Sucre 5 kg;WhatsApp;7;4100;28700;1622;À l'heure
+2025-01-31;Korhogo;Savon parfumé;Boutique;7;2550;17850;-4984;À l'heure
+2025-02-01;Abidjan;Riz 25 kg;Site web;6;18375;110250;22575;À l'heure
+2025-02-01;Yamoussoukro;Savon parfumé;Boutique;7;2575;18025;-2778;À l'heure
+2025-02-01;Abidjan;Savon parfumé;Boutique;14;2600;36400;-7192;À l'heure
+2025-02-02;Abidjan;Sucre 5 kg;WhatsApp;11;4125;45375;-68;À l'heure
+2025-02-03;Bouaké;Huile 5 L;Boutique;5;6975;34875;4057;À l'heure
+2025-02-03;Abidjan;Huile 5 L;Boutique;10;7475;74750;7220;À l'heure
+2025-02-03;Bouaké;Savon parfumé;Boutique;12;2575;30900;-5176;À l'heure
+2025-02-04;Abidjan;Riz 25 kg;Boutique;5;19025;95125;4914;À l'heure
+2025-02-05;San-Pédro;Café;Boutique;5;4200;21000;4020;À l'heure
+2025-02-05;San-Pédro;Sucre 5 kg;Boutique;11;4125;45375;-221;À l'heure
+2025-02-06;Abidjan;Lait en poudre;WhatsApp;7;3300;23100;1891;À l'heure
+2025-02-06;Korhogo;Lait en poudre;Site web;8;3525;28200;6122;En retard
+2025-02-07;San-Pédro;Huile 5 L;WhatsApp;10;6925;69250;8383;À l'heure
+2025-02-07;Abidjan;Sucre 5 kg;WhatsApp;10;4175;41750;4923;À l'heure
+2025-02-07;San-Pédro;Café;Boutique;10;4175;41750;15426;À l'heure
+2025-02-08;Abidjan;Huile 5 L;WhatsApp;8;7100;56800;191;À l'heure
+2025-02-08;Abidjan;Savon parfumé;WhatsApp;9;2525;22725;-5834;À l'heure
+2025-02-09;Korhogo;Riz 25 kg;WhatsApp;12;19225;230700;35837;À l'heure
+2025-02-09;Abidjan;Sucre 5 kg;Site web;13;4050;52650;4929;À l'heure
+2025-02-10;Abidjan;Riz 25 kg;Boutique;1;18300;18300;3281;À l'heure
+2025-02-10;San-Pédro;Café;WhatsApp;12;4450;53400;14243;À l'heure
+2025-02-10;Korhogo;Sucre 5 kg;Boutique;9;4200;37800;4143;À l'heure
+2025-02-11;Bouaké;Lait en poudre;Site web;8;3400;27200;4390;À l'heure
+2025-02-11;Abidjan;Riz 25 kg;WhatsApp;4;18550;74200;19556;En retard
+2025-02-12;Abidjan;Savon parfumé;WhatsApp;;2525;27775;-6101;
+2025-02-12;Abidjan;Huile 5 L;Boutique;9;7400;66600;8885;À l'heure
+2025-02-12;Abidjan;Riz 25 kg;WhatsApp;1;18475;18475;3170;À l'heure
+2025-02-13;Abidjan;Riz 25 kg;WhatsApp;4;18525;74100;13549;En retard
+2025-02-13;Bouaké;Lait en poudre;Boutique;11;3525;38775;7495;En retard
+2025-02-13;Bouaké;Riz 25 kg;Boutique;11;17925;197175;44057;En retard
+2025-02-13;Abidjan;Riz 25 kg;Boutique;1;18950;18950;2140;À l'heure
+2025-02-14;Bouaké;Sucre 5 kg;Site web;8;4225;33800;2902;À l'heure
+2025-02-14;Korhogo;Lait en poudre;Site web;16;3400;54400;5954;À l'heure
+2025-02-15;Abidjan;Huile 5 L;WhatsApp;10;6950;69500;11082;À l'heure
+2025-02-15;Korhogo;Huile 5 L;WhatsApp;11;7325;80575;14644;En retard
+2025-02-15;Bouaké;Sucre 5 kg;Boutique;8;4000;32000;3306;À l'heure
+2025-02-16;Abidjan;Riz 25 kg;Boutique;1;18600;18600;2392;À l'heure
+2025-02-16;Abidjan;Riz 25 kg;Site web;4;18275;73100;7572;À l'heure
+2025-02-16;San-Pédro;Sucre 5 kg;Boutique;7;4100;28700;533;À l'heure
+2025-02-16;Abidjan;Riz 25 kg;Boutique;7;18325;128275;15070;À l'heure
+2025-02-17;Abidjan;Lait en poudre;Site web;14;3325;46550;10616;À l'heure
+2025-02-17;Korhogo;Lait en poudre;Boutique;9;3325;29925;4571;À l'heure
+2025-02-17;Bouaké;Riz 25 kg;Boutique;1;17900;17900;1046;À l'heure
+2025-02-17;Bouaké;Savon parfumé;Boutique;13;2500;32500;-6775;À l'heure
+2025-02-18;Yamoussoukro;Riz 25 kg;Site web;3;17775;53325;6307;À l'heure
+2025-02-19;Bouaké;Café;WhatsApp;8;4450;35600;10393;À l'heure
+2025-02-20;Abidjan;Café;Site web;7;4475;31325;11695;À l'heure
+2025-02-20;Abidjan;Lait en poudre;Boutique;9;3475;31275;5817;À l'heure
+2025-02-20;Bouaké;Riz 25 kg;Boutique;1;19100;19100;2262;À l'heure
+2025-02-21;Yamoussoukro;Riz 25 kg;WhatsApp;6;18050;108300;19111;À l'heure
+2025-02-21;Bouaké;Huile 5 L;WhatsApp;;6950;62550;8301;À l'heure
+2025-02-21;Bouaké;Huile 5 L;Site web;6;7475;44850;3366;À l'heure
+2025-02-22;Abidjan;Lait en poudre;Boutique;9;3525;31725;3138;À l'heure
+2025-02-22;Korhogo;Huile 5 L;WhatsApp;11;7125;78375;8415;En retard
+2025-02-23;Abidjan;Huile 5 L;Boutique;4;7275;29100;3945;À l'heure
+2025-02-23;Abidjan;Riz 25 kg;WhatsApp;4;17900;71600;11105;À l'heure
+2025-02-23;Yamoussoukro;Savon parfumé;Boutique;6;2575;15450;-1758;En retard
+2025-02-23;Abidjan;Huile 5 L;Site web;10;7275;72750;9736;À l'heure
+2025-02-24;Abidjan;Riz 25 kg;Site web;1;18100;18100;3126;À l'heure
+2025-02-24;Korhogo;Café;WhatsApp;9;4375;39375;9744;À l'heure
+2025-02-24;Bouaké;Riz 25 kg;Boutique;3;18425;55275;8197;À l'heure
+2025-02-25;Bouaké;Café;WhatsApp;12;4250;51000;16627;À l'heure
+2025-02-25;San-Pédro;Huile 5 L;WhatsApp;8;7375;59000;4436;À l'heure
+2025-02-25;Bouaké;Lait en poudre;Site web;7;3425;23975;5984;À l'heure
+2025-02-25;Yamoussoukro;Sucre 5 kg;WhatsApp;8;4000;32000;3085;À l'heure
+2025-02-26;Yamoussoukro;Huile 5 L;WhatsApp;7;7350;51450;5347;À l'heure
+2025-02-26;Abidjan;Huile 5 L;WhatsApp;11;7250;79750;9602;À l'heure
+2025-02-27;Bouaké;Lait en poudre;Boutique;6;3375;20250;3474;À l'heure
+2025-02-27;Bouaké;Sucre 5 kg;Boutique;6;4150;24900;1424;À l'heure
+2025-02-27;Abidjan;Huile 5 L;WhatsApp;6;7050;42300;5329;À l'heure
+2025-02-28;Abidjan;Sucre 5 kg;Site web;9;4050;36450;4816;À l'heure
+2025-02-28;Abidjan;Riz 25 kg;Site web;6;17875;107250;21484;À l'heure
+2025-02-28;Abidjan;Café;Boutique;5;4350;21750;5067;À l'heure
+2025-03-01;Abidjan;Riz 25 kg;WhatsApp;10;18925;189250;24465;En retard
+2025-03-01;Korhogo;Café;Boutique;9;4375;39375;5534;En retard
+2025-03-01;San-Pédro;Lait en poudre;Boutique;11;3325;36575;6350;À l'heure
+2025-03-02;Bouaké;Riz 25 kg;WhatsApp;5;18600;93000;7570;À l'heure
+2025-03-02;San-Pédro;Huile 5 L;WhatsApp;7;7375;51625;7069;À l'heure
+2025-03-02;Abidjan;Riz 25 kg;Boutique;4;18900;75600;8946;À l'heure
+2025-03-02;Bouaké;Riz 25 kg;WhatsApp;7;17875;125125;16055;À l'heure
+2025-03-03;Bouaké;Huile 5 L;WhatsApp;11;7375;81125;11020;À l'heure
+2025-03-03;Abidjan;Savon parfumé;Boutique;9;2525;22725;-4199;À l'heure
+2025-03-04;Bouaké;Savon parfumé;Boutique;6;2675;16050;-4002;À l'heure
+2025-03-04;Korhogo;Café;WhatsApp;13;4250;55250;11525;À l'heure
+2025-03-04;Abidjan;Savon parfumé;WhatsApp;15;2600;39000;-11234;À l'heure
+2025-03-05;Bouaké;Café;Site web;14;4225;59150;19365;En retard
+2025-03-05;San-Pédro;Riz 25 kg;WhatsApp;5;17900;89500;14507;En retard
+2025-03-06;Abidjan;Huile 5 L;WhatsApp;11;7475;82225;4569;À l'heure
+2025-03-06;Korhogo;Riz 25 kg;WhatsApp;1;18600;18600;2486;En retard
+2025-03-06;Korhogo;Lait en poudre;WhatsApp;13;3325;43225;5867;À l'heure
+2025-03-07;San-Pédro;Lait en poudre;WhatsApp;5;3275;16375;2885;En retard
+2025-03-07;Yamoussoukro;Riz 25 kg;Boutique;3;18350;55050;3295;
+2025-03-07;Bouaké;Riz 25 kg;Site web;4;18725;74900;12291;En retard
+2025-03-07;Korhogo;Riz 25 kg;Site web;7;18450;129150;29102;En retard
+2025-03-08;Bouaké;Huile 5 L;Boutique;6;7150;42900;6040;À l'heure
+2025-03-09;Bouaké;Sucre 5 kg;Site web;4;4175;16700;1596;À l'heure
+2025-03-09;San-Pédro;Savon parfumé;WhatsApp;3;2650;7950;-1911;À l'heure
+2025-03-10;Abidjan;Huile 5 L;Boutique;9;7150;64350;6923;À l'heure
+2025-03-10;Abidjan;Savon parfumé;WhatsApp;;2525;35350;-6464;À l'heure
+2025-03-10;San-Pédro;Sucre 5 kg;Boutique;4;4225;16900;1424;À l'heure
+2025-03-11;Abidjan;Café;Site web;11;4450;48950;6706;À l'heure
+2025-03-11;Abidjan;Lait en poudre;WhatsApp;12;3350;40200;10499;À l'heure
+2025-03-11;San-Pédro;Savon parfumé;Boutique;12;2700;32400;-5882;À l'heure
+2025-03-11;Bouaké;Riz 25 kg;WhatsApp;1;17900;17900;3420;À l'heure
+2025-03-12;Abidjan;Savon parfumé;Boutique;9;2550;22950;-4646;En retard
+2025-03-12;Bouaké;Savon parfumé;WhatsApp;9;2500;22500;-6236;À l'heure
+2025-03-13;Bouaké;Riz 25 kg;WhatsApp;1;18500;18500;2763;À l'heure
+2025-03-13;Bouaké;Savon parfumé;Boutique;11;2500;27500;-4921;En retard
+2025-03-14;Abidjan;Savon parfumé;Boutique;;2550;22950;-4889;À l'heure
+2025-03-14;Bouaké;Riz 25 kg;Site web;3;17900;53700;7496;À l'heure
+2025-03-15;Abidjan;Savon parfumé;Boutique;8;2600;20800;-4400;À l'heure
+2025-03-15;Bouaké;Sucre 5 kg;Boutique;10;4225;42250;1005;À l'heure
+2025-03-15;Yamoussoukro;Riz 25 kg;Boutique;3;18500;55500;1329;En retard
+2025-03-15;Bouaké;Riz 25 kg;WhatsApp;2;19025;38050;4872;À l'heure
+2025-03-15;Korhogo;Sucre 5 kg;WhatsApp;11;4125;45375;5251;En retard
+2025-03-16;Korhogo;Huile 5 L;WhatsApp;3;6950;20850;4166;En retard
+2025-03-16;San-Pédro;Café;WhatsApp;14;4300;60200;14013;À l'heure
+2025-03-17;Korhogo;Riz 25 kg;Boutique;9;19075;171675;21505;En retard
+2025-03-17;Korhogo;Savon parfumé;WhatsApp;12;2575;30900;-4189;À l'heure
+2025-03-17;San-Pédro;Savon parfumé;Site web;3;2525;7575;-1728;À l'heure
+2025-03-17;Yamoussoukro;Huile 5 L;WhatsApp;8;6925;55400;9356;À l'heure
+2025-03-18;Yamoussoukro;Lait en poudre;Site web;10;3450;34500;5687;À l'heure
+2025-03-18;Yamoussoukro;Savon parfumé;Boutique;11;2600;28600;-5956;À l'heure
+2025-03-18;Abidjan;Riz 25 kg;Boutique;2;18100;36200;3532;À l'heure
+2025-03-19;Bouaké;Savon parfumé;Boutique;11;2700;29700;-9348;En retard
+2025-03-19;Abidjan;Café;Boutique;8;4425;35400;8984;À l'heure
+2025-03-19;Abidjan;Huile 5 L;Boutique;10;6925;69250;10385;À l'heure
+2025-03-20;Abidjan;Riz 25 kg;Site web;5;18475;92375;2789;En retard
+2025-03-20;Korhogo;Riz 25 kg;WhatsApp;8;18300;146400;22711;À l'heure
+2025-03-20;San-Pédro;Savon parfumé;WhatsApp;8;2700;21600;-6923;En retard
+2025-03-21;Abidjan;Savon parfumé;Boutique;11;2625;28875;-5484;À l'heure
+2025-03-21;Bouaké;Café;Boutique;9;4325;38925;7634;À l'heure
+2025-03-21;Korhogo;Riz 25 kg;Boutique;6;19150;114900;19150;En retard
+2025-03-21;Abidjan;Riz 25 kg;Boutique;7;18825;131775;21225;À l'heure
+2025-03-22;Bouaké;Huile 5 L;WhatsApp;10;7400;74000;10788;À l'heure
+2025-03-23;Abidjan;Riz 25 kg;WhatsApp;7;18825;131775;31534;À l'heure
+2025-03-24;Korhogo;Sucre 5 kg;WhatsApp;8;4100;32800;2998;En retard
+2025-03-24;Abidjan;Savon parfumé;Boutique;8;2575;20600;-5109;À l'heure
+2025-03-24;Abidjan;Café;WhatsApp;8;4450;35600;7764;À l'heure
+2025-03-24;Abidjan;Savon parfumé;Boutique;6;2650;15900;-3064;À l'heure
+2025-03-25;San-Pédro;Huile 5 L;Boutique;8;7300;58400;9022;À l'heure
+2025-03-25;Bouaké;Riz 25 kg;Boutique;4;18250;73000;12052;À l'heure
+2025-03-25;Yamoussoukro;Sucre 5 kg;Boutique;6;4000;24000;1785;À l'heure
+2025-03-25;Bouaké;Savon parfumé;WhatsApp;6;2550;15300;-2604;En retard
+2025-03-26;Abidjan;Café;Site web;11;4425;48675;13508;À l'heure
+2025-03-26;Bouaké;Café;WhatsApp;8;4325;34600;8781;À l'heure
+2025-03-27;Korhogo;Lait en poudre;WhatsApp;;3425;34250;6430;À l'heure
+2025-03-27;Bouaké;Café;WhatsApp;13;4225;54925;10884;À l'heure
+2025-03-27;Bouaké;Riz 25 kg;Boutique;1;18650;18650;2426;À l'heure
+2025-03-28;Korhogo;Café;Boutique;11;4350;47850;5769;À l'heure
+2025-03-28;Abidjan;Huile 5 L;WhatsApp;12;7200;86400;15638;À l'heure
+2025-03-28;Abidjan;Huile 5 L;Boutique;6;6950;41700;5465;À l'heure
+2025-03-29;Yamoussoukro;Riz 25 kg;Boutique;2;19100;38200;5328;À l'heure
+2025-03-29;Abidjan;Sucre 5 kg;WhatsApp;12;4250;51000;4520;À l'heure
+2025-03-29;Bouaké;Lait en poudre;Site web;10;3450;34500;5045;À l'heure
+2025-03-30;Yamoussoukro;Sucre 5 kg;Site web;11;4100;45100;3613;À l'heure
+2025-03-30;Bouaké;Riz 25 kg;Boutique;9;19175;172575;34451;À l'heure
+2025-03-30;Yamoussoukro;Riz 25 kg;WhatsApp;2;19075;38150;2575;À l'heure
+2025-03-31;Bouaké;Riz 25 kg;Boutique;2;18225;36450;4242;À l'heure
+2025-03-31;Abidjan;Huile 5 L;Site web;10;7150;71500;3212;À l'heure
+2025-03-31;Korhogo;Riz 25 kg;Boutique;1;17875;17875;3876;En retard
+2025-03-31;Bouaké;Savon parfumé;WhatsApp;7;2575;18025;-4335;À l'heure
+2025-04-01;Abidjan;Café;Boutique;9;4225;38025;9176;À l'heure
+2025-04-01;Abidjan;Sucre 5 kg;WhatsApp;9;3950;35550;2770;À l'heure
+2025-04-02;San-Pédro;Lait en poudre;Site web;12;3475;41700;5737;En retard
+2025-04-02;Bouaké;Riz 25 kg;Site web;6;19175;115050;7048;À l'heure
+2025-04-03;Korhogo;Savon parfumé;WhatsApp;7;2575;18025;-4878;À l'heure
+2025-04-03;Abidjan;Riz 25 kg;WhatsApp;5;18200;91000;10825;À l'heure
+2025-04-03;Yamoussoukro;Riz 25 kg;Site web;1;17850;17850;1353;En retard
+2025-04-04;Abidjan;Riz 25 kg;Boutique;3;18075;54225;5704;À l'heure
+2025-04-04;Abidjan;Café;Site web;7;4475;31325;8207;À l'heure
+2025-04-04;Abidjan;Café;Site web;13;4375;56875;13923;À l'heure
+2025-04-04;Abidjan;Sucre 5 kg;WhatsApp;7;4100;28700;3806;À l'heure
+2025-04-05;Bouaké;Savon parfumé;Boutique;10;2700;27000;-7003;En retard
+2025-04-05;Abidjan;Huile 5 L;WhatsApp;9;7125;64125;7028;À l'heure
+2025-04-05;Bouaké;Café;WhatsApp;7;4350;30450;5470;À l'heure
+2025-04-05;Korhogo;Café;WhatsApp;8;4150;33200;10493;À l'heure
+2025-04-06;Bouaké;Sucre 5 kg;Boutique;6;4075;24450;1580;À l'heure
+2025-04-06;Abidjan;Lait en poudre;WhatsApp;14;3375;47250;9383;À l'heure
+2025-04-06;Korhogo;Riz 25 kg;Boutique;2;18400;36800;3339;À l'heure
+2025-04-07;Korhogo;Sucre 5 kg;Boutique;10;4175;41750;3680;À l'heure
+2025-04-08;Abidjan;Savon parfumé;Boutique;8;2650;21200;-5465;À l'heure
+2025-04-08;Korhogo;Savon parfumé;Boutique;7;2500;17500;-3675;À l'heure
+2025-04-08;Bouaké;Huile 5 L;WhatsApp;6;7375;44250;1167;À l'heure
+2025-04-09;Bouaké;Café;Site web;9;4300;38700;11818;À l'heure
+2025-04-09;Yamoussoukro;Riz 25 kg;WhatsApp;6;18550;111300;11498;À l'heure
+2025-04-09;Abidjan;Riz 25 kg;Site web;;19200;57600;10904;À l'heure
+2025-04-09;Yamoussoukro;Lait en poudre;Boutique;8;3450;27600;3065;À l'heure
+2025-04-09;Abidjan;Café;Boutique;11;4150;45650;9847;À l'heure
+2025-04-10;Abidjan;Savon parfumé;Boutique;11;2625;28875;-5812;À l'heure
+2025-04-10;Korhogo;Café;Boutique;10;4350;43500;12296;En retard
+2025-04-10;San-Pédro;Riz 25 kg;WhatsApp;9;18450;166050;19419;À l'heure
+2025-04-11;Bouaké;Savon parfumé;WhatsApp;11;2675;29425;-4354;À l'heure
+2025-04-11;Bouaké;Riz 25 kg;WhatsApp;6;19175;115050;11598;À l'heure
+2025-04-11;Abidjan;Huile 5 L;WhatsApp;8;6975;55800;8398;À l'heure
+2025-04-11;Bouaké;Huile 5 L;Boutique;8;7375;59000;4698;À l'heure
+2025-04-11;Abidjan;Riz 25 kg;Site web;4;18000;72000;5900;À l'heure
+2025-04-12;Abidjan;Riz 25 kg;Boutique;4;18425;73700;16949;À l'heure
+2025-04-12;San-Pédro;Riz 25 kg;Site web;1;18175;18175;2265;À l'heure
+2025-04-12;Korhogo;Sucre 5 kg;Site web;10;4200;42000;6381;À l'heure
+2025-04-13;Yamoussoukro;Huile 5 L;Site web;3;7100;21300;2900;En retard
+2025-04-13;Korhogo;Sucre 5 kg;Boutique;11;4050;44550;6833;En retard
+2025-04-14;Abidjan;Sucre 5 kg;Site web;8;3975;31800;3304;À l'heure
+2025-04-14;Bouaké;Savon parfumé;Boutique;13;2575;33475;-11368;À l'heure
+2025-04-14;San-Pédro;Savon parfumé;Boutique;11;2675;29425;-3776;À l'heure
+2025-04-14;Korhogo;Riz 25 kg;Boutique;4;18350;73400;6417;En retard
+2025-04-15;Yamoussoukro;Savon parfumé;Site web;8;2600;20800;-3420;À l'heure
+2025-04-15;Abidjan;Café;WhatsApp;11;4175;45925;8741;À l'heure
+2025-04-15;Abidjan;Savon parfumé;Boutique;7;2575;18025;-2749;À l'heure
+2025-04-15;Abidjan;Riz 25 kg;Boutique;5;18950;94750;20446;À l'heure
+2025-04-15;Abidjan;Sucre 5 kg;WhatsApp;10;4075;40750;3097;À l'heure
+2025-04-16;San-Pédro;Sucre 5 kg;Boutique;8;4025;32200;5250;À l'heure
+2025-04-16;Korhogo;Café;Boutique;12;4400;52800;10045;À l'heure
+2025-04-17;Bouaké;Café;WhatsApp;10;4400;44000;12670;À l'heure
+2025-04-18;Abidjan;Café;WhatsApp;6;4450;26700;6331;À l'heure
+2025-04-18;San-Pédro;Huile 5 L;WhatsApp;10;7475;74750;4492;À l'heure
+2025-04-18;Abidjan;Café;Site web;6;4250;25500;5325;À l'heure
+2025-04-19;San-Pédro;Café;Boutique;9;4300;38700;9329;À l'heure
+2025-04-19;Bouaké;Riz 25 kg;Boutique;4;17950;71800;12198;À l'heure
+2025-04-19;Yamoussoukro;Huile 5 L;Boutique;9;7350;66150;9597;À l'heure
+2025-04-20;Abidjan;Lait en poudre;Boutique;17;3350;56950;8378;En retard
+2025-04-20;Abidjan;Savon parfumé;Site web;9;2575;23175;-5957;À l'heure
+2025-04-20;Abidjan;Café;WhatsApp;8;4350;34800;6292;À l'heure
+2025-04-20;San-Pédro;Sucre 5 kg;WhatsApp;;4100;45100;1333;À l'heure
+2025-04-21;Abidjan;Huile 5 L;Boutique;17;7100;120700;17547;À l'heure
+2025-04-21;Korhogo;Lait en poudre;Boutique;8;3525;28200;5562;À l'heure
+2025-04-21;Bouaké;Café;WhatsApp;6;4300;25800;3667;À l'heure
+2025-04-22;Abidjan;Huile 5 L;Site web;13;7125;92625;10520;À l'heure
+2025-04-22;Yamoussoukro;Riz 25 kg;WhatsApp;2;18125;36250;5248;À l'heure
+2025-04-22;Bouaké;Savon parfumé;Boutique;9;2625;23625;-4215;À l'heure
+2025-04-23;Abidjan;Lait en poudre;Boutique;9;3525;31725;3877;À l'heure
+2025-04-23;Bouaké;Riz 25 kg;Boutique;5;18975;94875;17570;En retard
+2025-04-24;Bouaké;Lait en poudre;WhatsApp;10;3375;33750;6984;En retard
+2025-04-24;San-Pédro;Café;WhatsApp;11;4225;46475;10682;À l'heure
+2025-04-24;Bouaké;Café;WhatsApp;11;4300;47300;12166;À l'heure
+2025-04-25;Yamoussoukro;Sucre 5 kg;Boutique;4;4050;16200;1959;À l'heure
+2025-04-25;Korhogo;Riz 25 kg;Boutique;3;17975;53925;5614;En retard
+2025-04-26;Bouaké;Lait en poudre;WhatsApp;2;3375;6750;1176;À l'heure
+2025-04-26;Bouaké;Riz 25 kg;WhatsApp;5;18575;92875;6245;À l'heure
+2025-04-26;Korhogo;Riz 25 kg;WhatsApp;4;18075;72300;3149;À l'heure
+2025-04-26;Abidjan;Sucre 5 kg;WhatsApp;10;4050;40500;5105;À l'heure
+2025-04-26;Bouaké;Riz 25 kg;WhatsApp;1;19175;19175;2057;À l'heure
+2025-04-27;Yamoussoukro;Sucre 5 kg;WhatsApp;12;4250;51000;4180;À l'heure
+2025-04-27;Korhogo;Savon parfumé;Boutique;12;2550;30600;-6810;À l'heure
+2025-04-27;Korhogo;Café;Boutique;7;4300;30100;7712;À l'heure
+2025-04-28;Bouaké;Sucre 5 kg;Boutique;11;4075;44825;4881;À l'heure
+2025-04-28;Yamoussoukro;Sucre 5 kg;Boutique;10;4100;41000;2851;À l'heure
+2025-04-28;Yamoussoukro;Savon parfumé;WhatsApp;11;2550;28050;-4008;En retard
+2025-04-29;San-Pédro;Huile 5 L;WhatsApp;11;7250;79750;5391;À l'heure
+2025-04-29;Abidjan;Savon parfumé;Boutique;15;2575;38625;-4046;En retard
+2025-04-29;Abidjan;Huile 5 L;Boutique;12;7100;85200;7315;En retard
+2025-04-30;Abidjan;Sucre 5 kg;WhatsApp;11;3975;43725;3081;À l'heure
+2025-04-30;Korhogo;Café;Boutique;17;4375;74375;17409;En retard
+2025-05-01;Abidjan;Huile 5 L;Boutique;7;7200;50400;6569;En retard
+2025-05-01;Yamoussoukro;Savon parfumé;Site web;14;2675;37450;-8215;À l'heure
+2025-05-01;Bouaké;Huile 5 L;WhatsApp;10;7225;72250;8989;En retard
+2025-05-01;Abidjan;Savon parfumé;Boutique;9;2625;23625;-5371;À l'heure
+2025-05-01;Korhogo;Savon parfumé;WhatsApp;11;2600;28600;-5257;En retard
+2025-05-02;Abidjan;Savon parfumé;Boutique;6;2650;15900;-2141;À l'heure
+2025-05-02;Bouaké;Huile 5 L;Boutique;9;6975;62775;4862;À l'heure
+2025-05-02;Abidjan;Sucre 5 kg;Site web;10;4250;42500;3313;En retard
+2025-05-03;Abidjan;Riz 25 kg;WhatsApp;2;18250;36500;6769;À l'heure
+2025-05-03;Abidjan;Riz 25 kg;WhatsApp;8;19225;153800;21523;En retard
+2025-05-03;Bouaké;Café;WhatsApp;12;4150;49800;11288;À l'heure
+2025-05-03;Yamoussoukro;Riz 25 kg;WhatsApp;7;18575;130025;24083;À l'heure
+2025-05-04;San-Pédro;Savon parfumé;Boutique;9;2700;24300;-6012;À l'heure
+2025-05-04;San-Pédro;Savon parfumé;Boutique;10;2525;25250;-5848;En retard
+2025-05-04;Bouaké;Riz 25 kg;Boutique;5;18875;94375;15814;À l'heure
+2025-05-05;Bouaké;Huile 5 L;WhatsApp;15;7175;107625;20733;À l'heure
+2025-05-05;San-Pédro;Savon parfumé;WhatsApp;9;2600;23400;-6882;À l'heure
+2025-05-05;Yamoussoukro;Riz 25 kg;Boutique;5;18800;94000;18176;À l'heure
+2025-05-06;Abidjan;Riz 25 kg;Boutique;3;18525;55575;3928;En retard
+2025-05-06;Korhogo;Sucre 5 kg;Site web;11;4075;44825;5485;En retard
+2025-05-07;Korhogo;Sucre 5 kg;Boutique;7;4225;29575;2286;À l'heure
+2025-05-08;Bouaké;Lait en poudre;WhatsApp;11;3400;37400;9213;À l'heure
+2025-05-08;Korhogo;Savon parfumé;Boutique;11;2700;29700;-1672;À l'heure
+2025-05-08;Korhogo;Savon parfumé;Boutique;8;2625;21000;-4383;À l'heure
+2025-05-09;Korhogo;Riz 25 kg;WhatsApp;4;19025;76100;6800;En retard
+2025-05-09;Abidjan;Café;Boutique;6;4425;26550;8245;À l'heure
+2025-05-09;Bouaké;Lait en poudre;Boutique;13;3300;42900;7665;À l'heure
+2025-05-10;Bouaké;Sucre 5 kg;Site web;12;3975;47700;6540;En retard
+2025-05-10;Bouaké;Huile 5 L;Boutique;14;7125;99750;10042;À l'heure
+2025-05-11;Abidjan;Huile 5 L;Boutique;14;7200;100800;12674;
+2025-05-11;Yamoussoukro;Riz 25 kg;Boutique;8;18500;148000;7660;À l'heure
+2025-05-12;San-Pédro;Riz 25 kg;Site web;5;18975;94875;8731;En retard
+2025-05-12;Bouaké;Huile 5 L;Boutique;11;7050;77550;10624;À l'heure
+2025-05-12;Yamoussoukro;Riz 25 kg;WhatsApp;4;18000;72000;12187;À l'heure
+2025-05-12;Abidjan;Café;Boutique;12;4200;50400;12656;À l'heure
+2025-05-13;San-Pédro;Sucre 5 kg;WhatsApp;13;4150;53950;1736;À l'heure
+2025-05-13;Abidjan;Lait en poudre;Boutique;6;3300;19800;2753;À l'heure
+2025-05-13;Bouaké;Sucre 5 kg;Boutique;14;4100;57400;5072;À l'heure
+2025-05-14;San-Pédro;Riz 25 kg;Boutique;6;18575;111450;15386;À l'heure
+2025-05-14;Yamoussoukro;Huile 5 L;WhatsApp;10;7475;74750;8922;À l'heure
+2025-05-14;Abidjan;Lait en poudre;WhatsApp;13;3275;42575;9236;À l'heure
+2025-05-15;Abidjan;Riz 25 kg;Boutique;4;18175;72700;5389;À l'heure
+2025-05-15;Yamoussoukro;Savon parfumé;WhatsApp;6;2600;15600;-1971;À l'heure
+2025-05-15;Korhogo;Riz 25 kg;Boutique;3;19025;57075;10075;En retard
+2025-05-16;Yamoussoukro;Sucre 5 kg;Boutique;10;4075;40750;4092;À l'heure
+2025-05-16;Abidjan;Lait en poudre;WhatsApp;9;3400;30600;4736;À l'heure
+2025-05-16;San-Pédro;Savon parfumé;WhatsApp;9;2500;22500;-3134;À l'heure
+2025-05-17;Abidjan;Huile 5 L;WhatsApp;7;7175;50225;7056;À l'heure
+2025-05-17;Abidjan;Huile 5 L;Boutique;10;7200;72000;5342;À l'heure
+2025-05-17;Abidjan;Sucre 5 kg;Site web;10;4075;40750;3260;À l'heure
+2025-05-17;San-Pédro;Savon parfumé;Boutique;6;2650;15900;-2540;À l'heure
+2025-05-18;Abidjan;Riz 25 kg;WhatsApp;7;18150;127050;21674;À l'heure
+2025-05-18;San-Pédro;Lait en poudre;WhatsApp;9;3525;31725;2466;À l'heure
+2025-05-18;Abidjan;Riz 25 kg;WhatsApp;6;19200;115200;14450;À l'heure
+2025-05-18;San-Pédro;Huile 5 L;Boutique;8;6975;55800;5848;À l'heure
+2025-05-19;Korhogo;Savon parfumé;Boutique;17;2525;42925;-12890;À l'heure
+2025-05-19;Abidjan;Sucre 5 kg;WhatsApp;13;4025;52325;2441;À l'heure
+2025-05-20;Abidjan;Savon parfumé;WhatsApp;8;2625;21000;-3725;À l'heure
+2025-05-20;Abidjan;Savon parfumé;WhatsApp;6;2675;16050;-3593;À l'heure
+2025-05-20;Abidjan;Lait en poudre;WhatsApp;8;3425;27400;4163;À l'heure
+2025-05-21;San-Pédro;Savon parfumé;Site web;10;2650;26500;-8600;À l'heure
+2025-05-21;Abidjan;Riz 25 kg;WhatsApp;2;19225;38450;4442;À l'heure
+2025-05-21;San-Pédro;Huile 5 L;Boutique;8;7325;58600;6780;À l'heure
+2025-05-21;Korhogo;Huile 5 L;Boutique;8;7250;58000;9496;À l'heure
+2025-05-22;Abidjan;Riz 25 kg;Boutique;4;18400;73600;14632;À l'heure
+2025-05-22;Abidjan;Riz 25 kg;Boutique;6;17975;107850;7577;À l'heure
+2025-05-23;Abidjan;Lait en poudre;WhatsApp;10;3425;34250;5022;À l'heure
+2025-05-23;San-Pédro;Huile 5 L;Boutique;17;7075;120275;7642;À l'heure
+2025-05-24;San-Pédro;Huile 5 L;Boutique;10;7200;72000;12966;À l'heure
+2025-05-24;Yamoussoukro;Lait en poudre;Boutique;9;3350;30150;5005;À l'heure
+2025-05-25;San-Pédro;Café;WhatsApp;8;4125;33000;9276;À l'heure
+2025-05-25;Yamoussoukro;Huile 5 L;WhatsApp;1;7075;7075;660;En retard
+2025-05-25;Abidjan;Riz 25 kg;WhatsApp;1;18775;18775;4535;À l'heure
+2025-05-25;Bouaké;Lait en poudre;Boutique;7;3325;23275;4359;À l'heure
+2025-05-26;Bouaké;Café;Site web;5;4475;22375;3590;À l'heure
+2025-05-26;San-Pédro;Café;WhatsApp;12;4125;49500;12646;À l'heure
+2025-05-27;San-Pédro;Riz 25 kg;WhatsApp;1;18175;18175;4043;À l'heure
+2025-05-27;Abidjan;Savon parfumé;WhatsApp;6;2625;15750;-2665;À l'heure
+2025-05-27;Abidjan;Café;Boutique;11;4275;47025;11219;À l'heure
+2025-05-27;Abidjan;Café;Boutique;7;4275;29925;5674;En retard
+2025-05-27;San-Pédro;Lait en poudre;Site web;11;3475;38225;2253;À l'heure
+2025-05-28;San-Pédro;Sucre 5 kg;WhatsApp;11;4050;44550;3835;À l'heure
+2025-05-28;Yamoussoukro;Sucre 5 kg;Boutique;11;4000;44000;1710;À l'heure
+2025-05-29;Korhogo;Huile 5 L;WhatsApp;12;7000;84000;7139;À l'heure
+2025-05-29;Abidjan;Huile 5 L;Site web;17;7300;124100;7106;À l'heure
+2025-05-30;Bouaké;Café;WhatsApp;10;4200;42000;8492;En retard
+2025-05-30;Abidjan;Café;WhatsApp;1;4225;4225;894;À l'heure
+2025-05-31;San-Pédro;Riz 25 kg;Site web;3;17975;53925;6385;À l'heure
+2025-05-31;Korhogo;Riz 25 kg;Site web;3;17825;53475;3922;À l'heure
+2025-06-01;Bouaké;Lait en poudre;Boutique;5;3300;16500;1940;À l'heure
+2025-06-01;Abidjan;Savon parfumé;Site web;10;2525;25250;-4292;À l'heure
+2025-06-01;Yamoussoukro;Café;WhatsApp;6;4200;25200;4946;À l'heure
+2025-06-02;San-Pédro;Café;Boutique;6;4325;25950;6898;À l'heure
+2025-06-02;San-Pédro;Lait en poudre;Boutique;9;3475;31275;7701;À l'heure
+2025-06-03;Bouaké;Lait en poudre;WhatsApp;;3400;34000;4539;À l'heure
+2025-06-03;Korhogo;Savon parfumé;WhatsApp;10;2675;26750;-6713;À l'heure
+2025-06-03;Bouaké;Riz 25 kg;Boutique;8;18725;149800;15042;À l'heure
+2025-06-03;Korhogo;Savon parfumé;Boutique;11;2525;27775;-3862;À l'heure
+2025-06-04;Abidjan;Huile 5 L;Boutique;9;7050;63450;5668;À l'heure
+2025-06-04;Korhogo;Huile 5 L;Boutique;9;7000;63000;9403;En retard
+2025-06-04;Bouaké;Huile 5 L;WhatsApp;5;7025;35125;562;À l'heure
+2025-06-05;Korhogo;Savon parfumé;Boutique;7;2600;18200;-1581;À l'heure
+2025-06-05;Bouaké;Riz 25 kg;WhatsApp;6;17975;107850;10684;À l'heure
+2025-06-05;Abidjan;Lait en poudre;Boutique;9;3500;31500;3653;En retard
+2025-06-05;Bouaké;Riz 25 kg;Boutique;2;18900;37800;7315;En retard
+2025-06-05;Abidjan;Café;WhatsApp;7;4200;29400;6798;En retard
+2025-06-06;Korhogo;Savon parfumé;Boutique;7;2550;17850;-5790;À l'heure
+2025-06-06;Bouaké;Lait en poudre;WhatsApp;8;3375;27000;5885;À l'heure
+2025-06-06;Korhogo;Riz 25 kg;Boutique;5;18150;90750;8362;À l'heure
+2025-06-06;Korhogo;Huile 5 L;WhatsApp;11;7125;78375;12959;En retard
+2025-06-07;Bouaké;Riz 25 kg;WhatsApp;9;18250;164250;34482;En retard
+2025-06-07;Abidjan;Sucre 5 kg;Boutique;9;3975;35775;4029;À l'heure
+2025-06-07;Korhogo;Huile 5 L;WhatsApp;8;7350;58800;2196;En retard
+2025-06-08;Abidjan;Riz 25 kg;Boutique;2;18575;37150;3913;À l'heure
+2025-06-08;Abidjan;Huile 5 L;Boutique;12;7100;85200;10118;En retard
+2025-06-08;Abidjan;Savon parfumé;WhatsApp;11;2700;29700;-6294;À l'heure
+2025-06-09;Korhogo;Lait en poudre;Site web;16;3275;52400;5221;En retard
+2025-06-09;Korhogo;Riz 25 kg;WhatsApp;4;18725;74900;12192;À l'heure
+2025-06-09;San-Pédro;Huile 5 L;WhatsApp;7;7450;52150;7659;À l'heure
+2025-06-10;Abidjan;Savon parfumé;Boutique;11;2675;29425;-4726;À l'heure
+2025-06-10;Bouaké;Sucre 5 kg;Boutique;7;3975;27825;3359;À l'heure
+2025-06-10;Bouaké;Huile 5 L;WhatsApp;7;7300;51100;3950;À l'heure
+2025-06-11;Abidjan;Riz 25 kg;Boutique;1;18925;18925;3608;À l'heure
+2025-06-11;Abidjan;Savon parfumé;Boutique;8;2575;20600;-3306;À l'heure
+2025-06-11;Abidjan;Riz 25 kg;Boutique;4;18200;72800;10311;À l'heure
+2025-06-11;Korhogo;Savon parfumé;Boutique;1;2675;2675;-550;À l'heure
+2025-06-12;Abidjan;Café;Boutique;11;4350;47850;17779;En retard
+2025-06-12;Abidjan;Riz 25 kg;Boutique;1;19125;19125;4398;À l'heure
+2025-06-12;Bouaké;Lait en poudre;Site web;11;3425;37675;6903;À l'heure
+2025-06-12;Yamoussoukro;Riz 25 kg;Boutique;8;18375;147000;10958;À l'heure
+2025-06-12;Abidjan;Café;WhatsApp;4;4300;17200;5077;À l'heure
+2025-06-13;San-Pédro;Riz 25 kg;Site web;3;18700;56100;5184;À l'heure
+2025-06-13;Abidjan;Savon parfumé;Site web;10;2675;26750;-7928;À l'heure
+2025-06-13;Korhogo;Sucre 5 kg;WhatsApp;10;4100;41000;3040;En retard
+2025-06-13;Korhogo;Huile 5 L;WhatsApp;15;7375;110625;10713;À l'heure
+2025-06-14;Bouaké;Huile 5 L;Site web;8;7075;56600;5410;À l'heure
+2025-06-14;Abidjan;Huile 5 L;Boutique;13;7150;92950;14216;À l'heure
+2025-06-14;Yamoussoukro;Sucre 5 kg;Boutique;9;4150;37350;4874;À l'heure
+2025-06-15;Yamoussoukro;Riz 25 kg;WhatsApp;3;17775;53325;5131;À l'heure
+2025-06-15;Bouaké;Riz 25 kg;Boutique;3;18675;56025;5278;À l'heure
+2025-06-15;Abidjan;Savon parfumé;Site web;9;2575;23175;-3754;À l'heure
+2025-06-15;Korhogo;Sucre 5 kg;Boutique;15;4250;63750;-3355;En retard
+2025-06-16;Korhogo;Riz 25 kg;WhatsApp;8;18975;151800;19504;En retard
+2025-06-16;Abidjan;Savon parfumé;Boutique;7;2550;17850;-3851;À l'heure
+2025-06-16;Korhogo;Huile 5 L;Boutique;2;7450;14900;1226;À l'heure
+2025-06-16;Korhogo;Café;Boutique;9;4400;39600;10985;À l'heure
+2025-06-16;Korhogo;Savon parfumé;Site web;11;2500;27500;-4153;En retard
+2025-06-17;Abidjan;Café;Boutique;8;4225;33800;8026;À l'heure
+2025-06-17;San-Pédro;Riz 25 kg;WhatsApp;1;18450;18450;2396;À l'heure
+2025-06-17;Korhogo;Riz 25 kg;Site web;11;17850;196350;28937;À l'heure
+2025-06-17;Abidjan;Lait en poudre;WhatsApp;5;3350;16750;2331;À l'heure
+2025-06-17;Korhogo;Sucre 5 kg;WhatsApp;11;4150;45650;2693;En retard
+2025-06-18;Bouaké;Huile 5 L;WhatsApp;9;7225;65025;8227;À l'heure
+2025-06-18;Abidjan;Huile 5 L;Boutique;7;6950;48650;7992;À l'heure
+2025-06-18;Abidjan;Café;Boutique;5;4150;20750;5835;À l'heure
+2025-06-18;Bouaké;Huile 5 L;WhatsApp;10;7125;71250;8753;À l'heure
+2025-06-18;Bouaké;Huile 5 L;WhatsApp;10;7425;74250;7303;À l'heure
+2025-06-19;Bouaké;Riz 25 kg;Boutique;7;18725;131075;25708;À l'heure
+2025-06-19;Abidjan;Huile 5 L;WhatsApp;13;7475;97175;1468;À l'heure
+2025-06-19;Korhogo;Riz 25 kg;Boutique;8;17950;143600;25614;À l'heure
+2025-06-19;Yamoussoukro;Café;Boutique;8;4250;34000;9759;À l'heure
+2025-06-20;Korhogo;Huile 5 L;Boutique;9;7450;67050;5285;En retard
+2025-06-20;Bouaké;Savon parfumé;Boutique;10;2525;25250;-3925;À l'heure
+2025-06-20;Yamoussoukro;Riz 25 kg;Boutique;7;19050;133350;23788;À l'heure
+2025-06-20;Korhogo;Café;Boutique;9;4350;39150;8881;En retard
+2025-06-21;Yamoussoukro;Lait en poudre;WhatsApp;9;3375;30375;4121;À l'heure
+2025-06-21;San-Pédro;Café;Boutique;1;4300;4300;696;À l'heure
+2025-06-21;Bouaké;Savon parfumé;WhatsApp;11;2675;29425;-5165;À l'heure
+2025-06-21;Abidjan;Café;Site web;7;4350;30450;8842;À l'heure
+2025-06-22;Abidjan;Sucre 5 kg;Boutique;11;4025;44275;5457;À l'heure
+2025-06-22;Abidjan;Savon parfumé;Site web;7;2675;18725;-4360;À l'heure
+2025-06-22;Korhogo;Savon parfumé;Boutique;;2675;24075;-5641;À l'heure
+2025-06-22;Abidjan;Café;WhatsApp;5;4475;22375;5611;À l'heure
+2025-06-22;Abidjan;Savon parfumé;Boutique;9;2525;22725;-6305;À l'heure
+2025-06-23;Bouaké;Café;Boutique;12;4400;52800;11153;À l'heure
+2025-06-23;Yamoussoukro;Riz 25 kg;Boutique;6;18300;109800;11150;À l'heure
+2025-06-23;Yamoussoukro;Huile 5 L;Boutique;14;7275;101850;14687;À l'heure
+2025-06-23;Korhogo;Café;Site web;7;4325;30275;8309;À l'heure
+2025-06-23;Yamoussoukro;Huile 5 L;WhatsApp;10;7000;70000;4738;En retard
+2025-06-24;Abidjan;Savon parfumé;Boutique;8;2525;20200;-3987;À l'heure
+2025-06-24;San-Pédro;Riz 25 kg;WhatsApp;5;18050;90250;10259;À l'heure
+2025-06-24;Yamoussoukro;Huile 5 L;Boutique;11;7125;78375;3570;À l'heure
+2025-06-25;Bouaké;Sucre 5 kg;Site web;10;4175;41750;4328;À l'heure
+2025-06-25;Yamoussoukro;Café;Boutique;8;4150;33200;8600;En retard
+2025-06-25;Abidjan;Savon parfumé;Boutique;6;2600;15600;-2343;En retard
+2025-06-26;Korhogo;Riz 25 kg;Boutique;6;18225;109350;15886;En retard
+2025-06-26;Korhogo;Riz 25 kg;WhatsApp;2;18125;36250;6510;À l'heure
+2025-06-26;Abidjan;Café;Site web;13;4300;55900;13773;À l'heure
+2025-06-27;Abidjan;Savon parfumé;Boutique;9;2625;23625;-4487;À l'heure
+2025-06-27;Abidjan;Riz 25 kg;Boutique;6;17775;106650;10855;À l'heure
+2025-06-28;Yamoussoukro;Café;Boutique;6;4300;25800;6084;À l'heure
+2025-06-28;Abidjan;Riz 25 kg;WhatsApp;2;17825;35650;7685;À l'heure
+2025-06-28;San-Pédro;Lait en poudre;Boutique;8;3375;27000;3935;À l'heure
+2025-06-28;San-Pédro;Huile 5 L;WhatsApp;8;7475;59800;7714;À l'heure
+2025-06-29;Abidjan;Huile 5 L;WhatsApp;13;7025;91325;12142;À l'heure
+2025-06-29;Bouaké;Riz 25 kg;Boutique;1;18525;18525;2753;À l'heure
+2025-06-30;Korhogo;Huile 5 L;Boutique;13;7025;91325;1051;À l'heure
+2025-06-30;San-Pédro;Café;WhatsApp;16;4225;67600;17285;À l'heure
+2025-06-30;Korhogo;Lait en poudre;Boutique;11;3325;36575;3084;En retard
+2025-06-30;Abidjan;Lait en poudre;Boutique;8;3450;27600;5620;À l'heure
+2025-06-30;Abidjan;Sucre 5 kg;WhatsApp;14;4125;57750;7550;À l'heure
+2025-07-01;San-Pédro;Riz 25 kg;WhatsApp;8;18125;145000;20429;À l'heure
+2025-07-01;Abidjan;Huile 5 L;Site web;4;6975;27900;5963;À l'heure
+2025-07-01;Abidjan;Sucre 5 kg;WhatsApp;10;4000;40000;3084;À l'heure
+2025-07-02;Abidjan;Huile 5 L;WhatsApp;12;6925;83100;12407;À l'heure
+2025-07-02;Yamoussoukro;Sucre 5 kg;Boutique;6;4125;24750;2899;À l'heure
+2025-07-02;Abidjan;Riz 25 kg;WhatsApp;2;18475;36950;5738;À l'heure
+2025-07-02;Abidjan;Sucre 5 kg;Site web;11;3975;43725;2287;À l'heure
+2025-07-02;San-Pédro;Café;Site web;4;4200;16800;2301;À l'heure
+2025-07-03;Bouaké;Savon parfumé;WhatsApp;7;2600;18200;-3736;À l'heure
+2025-07-03;Abidjan;Huile 5 L;Boutique;8;7050;56400;8661;En retard
+2025-07-04;San-Pédro;Café;Boutique;7;4125;28875;4349;À l'heure
+2025-07-04;Abidjan;Riz 25 kg;Boutique;3;18550;55650;3849;À l'heure
+2025-07-04;Abidjan;Riz 25 kg;WhatsApp;4;18900;75600;8803;À l'heure
+2025-07-04;Abidjan;Huile 5 L;WhatsApp;1;6975;6975;971;En retard
+2025-07-04;Yamoussoukro;Riz 25 kg;WhatsApp;4;18750;75000;10522;À l'heure
+2025-07-05;San-Pédro;Sucre 5 kg;WhatsApp;6;4150;24900;2161;À l'heure
+2025-07-05;Abidjan;Huile 5 L;WhatsApp;9;6925;62325;4373;À l'heure
+2025-07-05;Abidjan;Sucre 5 kg;WhatsApp;8;4225;33800;2670;À l'heure
+2025-07-05;Bouaké;Café;WhatsApp;10;4300;43000;11917;À l'heure
+2025-07-06;Korhogo;Huile 5 L;WhatsApp;12;7175;86100;12550;En retard
+2025-07-06;Korhogo;Riz 25 kg;Boutique;4;17800;71200;14138;À l'heure
+2025-07-06;Abidjan;Riz 25 kg;WhatsApp;1;19225;19225;3360;À l'heure
+2025-07-07;Bouaké;Sucre 5 kg;Boutique;13;4100;53300;5100;À l'heure
+2025-07-07;Abidjan;Savon parfumé;Boutique;6;2650;15900;-3472;À l'heure
+2025-07-08;Korhogo;Huile 5 L;Site web;8;7400;59200;12010;À l'heure
+2025-07-08;Bouaké;Savon parfumé;Site web;10;2575;25750;-3186;
+2025-07-08;Abidjan;Lait en poudre;Site web;3;3275;9825;2257;À l'heure
+2025-07-09;Korhogo;Café;Boutique;5;4225;21125;5015;En retard
+2025-07-09;Bouaké;Huile 5 L;WhatsApp;11;7125;78375;7432;En retard
+2025-07-09;Korhogo;Savon parfumé;WhatsApp;6;2525;15150;-4834;À l'heure
+2025-07-10;Abidjan;Savon parfumé;Boutique;4;2650;10600;-985;À l'heure
+2025-07-10;Abidjan;Riz 25 kg;Site web;4;17800;71200;6953;À l'heure
+2025-07-10;Korhogo;Savon parfumé;WhatsApp;8;2525;20200;-5242;À l'heure
+2025-07-10;Bouaké;Café;Boutique;8;4200;33600;7581;À l'heure
+2025-07-11;San-Pédro;Savon parfumé;WhatsApp;7;2575;18025;-3324;À l'heure
+2025-07-11;Abidjan;Riz 25 kg;Boutique;7;18525;129675;10495;À l'heure
+2025-07-11;Bouaké;Sucre 5 kg;WhatsApp;7;4050;28350;2804;À l'heure
+2025-07-12;Abidjan;Riz 25 kg;WhatsApp;5;17900;89500;16840;À l'heure
+2025-07-12;Yamoussoukro;Riz 25 kg;WhatsApp;3;17825;53475;5700;À l'heure
+2025-07-12;Korhogo;Riz 25 kg;Site web;2;18350;36700;7830;À l'heure
+2025-07-12;Abidjan;Sucre 5 kg;Boutique;7;4000;28000;1280;À l'heure
+2025-07-12;Bouaké;Huile 5 L;Boutique;13;7150;92950;13446;À l'heure
+2025-07-13;Yamoussoukro;Café;Boutique;7;4200;29400;5798;À l'heure
+2025-07-13;Bouaké;Sucre 5 kg;Boutique;12;4075;48900;6809;À l'heure
+2025-07-13;San-Pédro;Huile 5 L;WhatsApp;9;7175;64575;5720;À l'heure
+2025-07-13;San-Pédro;Sucre 5 kg;WhatsApp;6;4125;24750;428;À l'heure
+2025-07-13;Abidjan;Sucre 5 kg;Boutique;1;4000;4000;185;À l'heure
+2025-07-14;Korhogo;Sucre 5 kg;WhatsApp;6;4000;24000;925;À l'heure
+2025-07-14;Korhogo;Lait en poudre;Boutique;11;3450;37950;5338;À l'heure
+2025-07-14;San-Pédro;Lait en poudre;Boutique;4;3425;13700;2835;À l'heure
+2025-07-15;Bouaké;Huile 5 L;Boutique;14;7300;102200;11572;À l'heure
+2025-07-15;Bouaké;Savon parfumé;WhatsApp;7;2525;17675;-3164;À l'heure
+2025-07-15;Bouaké;Huile 5 L;Boutique;11;7100;78100;8837;À l'heure
+2025-07-15;San-Pédro;Lait en poudre;Boutique;7;3425;23975;4124;À l'heure
+2025-07-16;Bouaké;Riz 25 kg;WhatsApp;1;18700;18700;1496;À l'heure
+2025-07-16;Abidjan;Sucre 5 kg;Boutique;8;4075;32600;1759;À l'heure
+2025-07-16;Abidjan;Riz 25 kg;Boutique;3;18700;56100;9882;À l'heure
+2025-07-16;Abidjan;Café;WhatsApp;9;4400;39600;11093;À l'heure
+2025-07-17;Bouaké;Riz 25 kg;Boutique;6;18950;113700;13033;À l'heure
+2025-07-17;Yamoussoukro;Huile 5 L;Boutique;9;7350;66150;5517;À l'heure
+2025-07-17;San-Pédro;Sucre 5 kg;Boutique;13;4050;52650;7942;À l'heure
+2025-07-18;Abidjan;Huile 5 L;Boutique;3;7100;21300;2859;À l'heure
+2025-07-18;Abidjan;Lait en poudre;Boutique;12;3325;39900;8294;À l'heure
+2025-07-18;Bouaké;Huile 5 L;WhatsApp;7;7325;51275;4199;À l'heure
+2025-07-19;Abidjan;Sucre 5 kg;Boutique;7;3975;27825;1448;À l'heure
+2025-07-19;Abidjan;Riz 25 kg;WhatsApp;7;17850;124950;23564;À l'heure
+2025-07-19;Abidjan;Savon parfumé;Boutique;9;2625;23625;-3907;À l'heure
+2025-07-20;Korhogo;Café;Boutique;4;4300;17200;2565;À l'heure
+2025-07-20;Abidjan;Lait en poudre;WhatsApp;10;3500;35000;6418;En retard
+2025-07-20;Yamoussoukro;Sucre 5 kg;WhatsApp;4;4150;16600;912;À l'heure
+2025-07-20;Bouaké;Lait en poudre;Boutique;9;3350;30150;8101;En retard
+2025-07-21;Bouaké;Savon parfumé;Boutique;9;2625;23625;-5231;À l'heure
+2025-07-21;San-Pédro;Riz 25 kg;WhatsApp;6;18950;113700;7723;À l'heure
+2025-07-21;Abidjan;Lait en poudre;Site web;9;3300;29700;3491;À l'heure
+2025-07-22;Bouaké;Savon parfumé;Site web;12;2525;30300;-5654;À l'heure
+2025-07-22;Abidjan;Sucre 5 kg;Site web;8;4150;33200;5244;À l'heure
+2025-07-22;Korhogo;Huile 5 L;WhatsApp;8;7100;56800;7504;À l'heure
+2025-07-23;Abidjan;Sucre 5 kg;WhatsApp;10;4050;40500;5122;À l'heure
+2025-07-23;Bouaké;Lait en poudre;WhatsApp;6;3325;19950;3581;À l'heure
+2025-07-23;Abidjan;Riz 25 kg;Boutique;4;18675;74700;6822;À l'heure
+2025-07-24;Bouaké;Savon parfumé;WhatsApp;12;2525;30300;-4417;En retard
+2025-07-24;Bouaké;Café;WhatsApp;17;4325;73525;24147;À l'heure
+2025-07-24;San-Pédro;Savon parfumé;Boutique;8;2575;20600;-6992;À l'heure
+2025-07-24;Bouaké;Huile 5 L;WhatsApp;7;7350;51450;9772;En retard
+2025-07-24;Abidjan;Café;WhatsApp;9;4175;37575;7840;À l'heure
+2025-07-25;Abidjan;Lait en poudre;WhatsApp;9;3500;31500;5095;À l'heure
+2025-07-25;Yamoussoukro;Lait en poudre;Boutique;10;3300;33000;4090;À l'heure
+2025-07-25;Yamoussoukro;Riz 25 kg;Boutique;;19175;115050;10882;À l'heure
+2025-07-25;Korhogo;Riz 25 kg;Boutique;5;18800;94000;18432;À l'heure
+2025-07-26;Abidjan;Café;WhatsApp;13;4400;57200;6344;À l'heure
+2025-07-26;Abidjan;Sucre 5 kg;WhatsApp;15;4200;63000;7658;À l'heure
+2025-07-27;Abidjan;Huile 5 L;Boutique;7;7075;49525;6874;À l'heure
+2025-07-27;San-Pédro;Café;WhatsApp;10;4325;43250;10486;À l'heure
+2025-07-27;Korhogo;Sucre 5 kg;Boutique;10;3975;39750;-145;À l'heure
+2025-07-27;Bouaké;Huile 5 L;Boutique;8;7450;59600;8296;À l'heure
+2025-07-27;Korhogo;Savon parfumé;Boutique;6;2650;15900;-1944;À l'heure
+2025-07-28;Yamoussoukro;Huile 5 L;Boutique;4;7300;29200;2503;En retard
+2025-07-28;Abidjan;Café;Boutique;15;4400;66000;23750;
+2025-07-28;Korhogo;Huile 5 L;Boutique;10;7250;72500;16290;En retard
+2025-07-28;Abidjan;Huile 5 L;WhatsApp;6;7225;43350;2333;À l'heure
+2025-07-29;Abidjan;Savon parfumé;Boutique;14;2700;37800;-9549;À l'heure
+2025-07-29;Yamoussoukro;Riz 25 kg;Boutique;5;18650;93250;3179;À l'heure
+2025-07-29;Korhogo;Huile 5 L;Boutique;7;7100;49700;6321;À l'heure
+2025-07-30;Abidjan;Lait en poudre;Site web;11;3375;37125;3054;À l'heure
+2025-07-30;San-Pédro;Savon parfumé;Boutique;9;2600;23400;-2372;À l'heure
+2025-07-30;Bouaké;Café;Boutique;5;4275;21375;6630;À l'heure
+2025-07-31;Abidjan;Huile 5 L;WhatsApp;11;7400;81400;9844;À l'heure
+2025-07-31;Abidjan;Huile 5 L;Boutique;14;7125;99750;16140;À l'heure
+2025-07-31;Bouaké;Huile 5 L;Boutique;9;6975;62775;4324;À l'heure
+2025-07-31;Yamoussoukro;Savon parfumé;Boutique;5;2575;12875;-2938;À l'heure
+2025-08-01;Abidjan;Huile 5 L;WhatsApp;14;7400;103600;16133;À l'heure
+2025-08-01;Abidjan;Savon parfumé;WhatsApp;15;2575;38625;-8138;À l'heure
+2025-08-01;Yamoussoukro;Sucre 5 kg;Boutique;7;4175;29225;3032;À l'heure
+2025-08-01;Yamoussoukro;Riz 25 kg;Boutique;3;17850;53550;5331;À l'heure
+2025-08-02;Abidjan;Riz 25 kg;Boutique;3;18100;54300;9486;À l'heure
+2025-08-02;Korhogo;Huile 5 L;Boutique;;7175;57400;10205;En retard
+2025-08-02;Abidjan;Riz 25 kg;Boutique;4;18450;73800;13281;À l'heure
+2025-08-02;San-Pédro;Sucre 5 kg;Site web;7;4025;28175;2225;À l'heure
+2025-08-02;Abidjan;Riz 25 kg;Boutique;7;19125;133875;12676;À l'heure
+2025-08-03;San-Pédro;Savon parfumé;Boutique;9;2525;22725;-5013;En retard
+2025-08-03;Korhogo;Riz 25 kg;WhatsApp;6;18450;110700;15130;En retard
+2025-08-03;Korhogo;Lait en poudre;Site web;3;3325;9975;1290;En retard
+2025-08-03;Yamoussoukro;Huile 5 L;Site web;8;7425;59400;5284;À l'heure
+2025-08-04;Bouaké;Sucre 5 kg;WhatsApp;7;3950;27650;1921;À l'heure
+2025-08-04;Yamoussoukro;Café;Boutique;6;4150;24900;6616;À l'heure
+2025-08-04;Korhogo;Savon parfumé;Boutique;10;2575;25750;-4390;En retard
+2025-08-04;Abidjan;Riz 25 kg;WhatsApp;4;18425;73700;10180;À l'heure
+2025-08-04;Abidjan;Riz 25 kg;Boutique;8;19150;153200;34548;À l'heure
+2025-08-05;Yamoussoukro;Sucre 5 kg;Site web;11;4250;46750;1467;En retard
+2025-08-05;Abidjan;Savon parfumé;Boutique;;2600;18200;-5118;En retard
+2025-08-05;Bouaké;Café;Boutique;14;4325;60550;13486;À l'heure
+2025-08-05;Korhogo;Sucre 5 kg;Boutique;14;4200;58800;9773;En retard
+2025-08-06;Bouaké;Riz 25 kg;Boutique;6;18900;113400;16472;À l'heure
+2025-08-06;Abidjan;Huile 5 L;Boutique;1;7150;7150;1483;À l'heure
+2025-08-06;San-Pédro;Riz 25 kg;Boutique;8;18475;147800;9866;À l'heure
+2025-08-06;Abidjan;Savon parfumé;Boutique;9;2625;23625;-7148;À l'heure
+2025-08-07;Korhogo;Savon parfumé;Site web;10;2650;26500;-7213;À l'heure
+2025-08-07;Bouaké;Lait en poudre;WhatsApp;3;3350;10050;1802;À l'heure
+2025-08-07;Abidjan;Huile 5 L;WhatsApp;5;6975;34875;3184;À l'heure
+2025-08-07;Abidjan;Riz 25 kg;Site web;7;17975;125825;9822;À l'heure
+2025-08-08;Abidjan;Sucre 5 kg;WhatsApp;14;4025;56350;3785;À l'heure
+2025-08-08;Abidjan;Savon parfumé;WhatsApp;12;2700;32400;-7008;En retard
+2025-08-08;Korhogo;Sucre 5 kg;WhatsApp;8;3975;31800;3928;En retard
+2025-08-08;Abidjan;Riz 25 kg;Site web;7;18250;127750;32109;À l'heure
+2025-08-09;Abidjan;Café;Boutique;15;4375;65625;14782;À l'heure
+2025-08-09;Abidjan;Lait en poudre;Boutique;12;3525;42300;8743;À l'heure
+2025-08-09;Bouaké;Riz 25 kg;Boutique;6;18075;108450;13545;À l'heure
+2025-08-10;Abidjan;Sucre 5 kg;Site web;14;4150;58100;1943;À l'heure
+2025-08-10;Korhogo;Lait en poudre;Boutique;13;3300;42900;6870;À l'heure
+2025-08-10;Yamoussoukro;Riz 25 kg;Boutique;5;19150;95750;6391;À l'heure
+2025-08-11;San-Pédro;Riz 25 kg;Site web;4;18375;73500;9149;À l'heure
+2025-08-11;Abidjan;Savon parfumé;Boutique;11;2700;29700;-5382;À l'heure
+2025-08-11;San-Pédro;Riz 25 kg;WhatsApp;3;19175;57525;3552;À l'heure
+2025-08-11;Abidjan;Sucre 5 kg;Boutique;17;4250;72250;5751;À l'heure
+2025-08-12;Abidjan;Savon parfumé;WhatsApp;4;2525;10100;-2082;À l'heure
+2025-08-12;Abidjan;Savon parfumé;Boutique;11;2575;28325;-4877;À l'heure
+2025-08-12;Yamoussoukro;Café;Boutique;7;4325;30275;8845;À l'heure
+2025-08-12;Abidjan;Sucre 5 kg;Boutique;3;4250;12750;279;À l'heure
+2025-08-13;Bouaké;Savon parfumé;WhatsApp;5;2575;12875;-3708;À l'heure
+2025-08-13;Bouaké;Sucre 5 kg;Boutique;10;4100;41000;3823;À l'heure
+2025-08-13;San-Pédro;Huile 5 L;WhatsApp;5;7125;35625;3232;À l'heure
+2025-08-14;Yamoussoukro;Savon parfumé;Boutique;9;2600;23400;-5599;À l'heure
+2025-08-14;San-Pédro;Huile 5 L;WhatsApp;7;7375;51625;2647;À l'heure
+2025-08-14;Bouaké;Huile 5 L;Boutique;11;7375;81125;8564;À l'heure
+2025-08-15;Bouaké;Lait en poudre;WhatsApp;7;3325;23275;3114;À l'heure
+2025-08-15;Korhogo;Riz 25 kg;WhatsApp;4;18500;74000;5972;En retard
+2025-08-16;Abidjan;Savon parfumé;Boutique;8;2700;21600;-5867;À l'heure
+2025-08-16;Abidjan;Sucre 5 kg;Boutique;12;4250;51000;5701;En retard
+2025-08-16;Abidjan;Café;WhatsApp;10;4150;41500;10913;À l'heure
+2025-08-16;Abidjan;Lait en poudre;Site web;5;3450;17250;2875;À l'heure
+2025-08-17;Bouaké;Sucre 5 kg;WhatsApp;3;4075;12225;1785;À l'heure
+2025-08-17;Abidjan;Savon parfumé;Site web;9;2700;24300;-3887;À l'heure
+2025-08-17;Abidjan;Café;WhatsApp;11;4425;48675;15152;À l'heure
+2025-08-17;Abidjan;Savon parfumé;Boutique;9;2675;24075;-5780;À l'heure
+2025-08-18;Korhogo;Riz 25 kg;Boutique;8;18850;150800;19026;À l'heure
+2025-08-18;Yamoussoukro;Café;WhatsApp;14;4175;58450;10855;À l'heure
+2025-08-18;Abidjan;Huile 5 L;Boutique;10;7075;70750;10622;À l'heure
+2025-08-19;Abidjan;Riz 25 kg;WhatsApp;7;18050;126350;32851;À l'heure
+2025-08-19;Bouaké;Café;Boutique;9;4400;39600;9542;À l'heure
+2025-08-19;Korhogo;Café;Site web;6;4375;26250;4250;En retard
+2025-08-20;Abidjan;Savon parfumé;Boutique;5;2675;13375;-2728;À l'heure
+2025-08-20;Yamoussoukro;Riz 25 kg;Boutique;8;18350;146800;16856;À l'heure
+2025-08-20;Abidjan;Café;Boutique;8;4425;35400;6712;À l'heure
+2025-08-20;Abidjan;Savon parfumé;Boutique;15;2625;39375;-6936;À l'heure
+2025-08-20;Abidjan;Sucre 5 kg;Boutique;9;3950;35550;4555;À l'heure
+2025-08-21;Bouaké;Sucre 5 kg;Boutique;8;4225;33800;5869;À l'heure
+2025-08-21;San-Pédro;Savon parfumé;WhatsApp;10;2675;26750;-9275;À l'heure
+2025-08-21;Yamoussoukro;Café;WhatsApp;11;4200;46200;12492;À l'heure
+2025-08-21;Yamoussoukro;Huile 5 L;Boutique;5;7425;37125;4451;À l'heure
+2025-08-21;Korhogo;Sucre 5 kg;WhatsApp;4;4075;16300;1835;À l'heure
+2025-08-22;Abidjan;Sucre 5 kg;WhatsApp;14;4200;58800;2879;À l'heure
+2025-08-22;Abidjan;Huile 5 L;Site web;9;7150;64350;4641;À l'heure
+2025-08-22;Bouaké;Riz 25 kg;Boutique;2;18750;37500;3830;À l'heure
+2025-08-23;Abidjan;Café;Site web;5;4125;20625;4535;En retard
+2025-08-23;Korhogo;Huile 5 L;Boutique;10;7400;74000;10693;En retard
+2025-08-23;Bouaké;Riz 25 kg;Boutique;5;18450;92250;20116;À l'heure
+2025-08-23;Abidjan;Sucre 5 kg;WhatsApp;5;3975;19875;1218;À l'heure
+2025-08-24;Abidjan;Lait en poudre;Boutique;12;3375;40500;5431;À l'heure
+2025-08-24;Abidjan;Savon parfumé;Site web;4;2600;10400;-3684;À l'heure
+2025-08-24;Korhogo;Savon parfumé;WhatsApp;10;2675;26750;-6299;En retard
+2025-08-25;Abidjan;Riz 25 kg;Boutique;5;18800;94000;11934;À l'heure
+2025-08-25;Bouaké;Lait en poudre;WhatsApp;10;3300;33000;6790;À l'heure
+2025-08-25;Bouaké;Huile 5 L;Boutique;9;7375;66375;688;À l'heure
+2025-08-25;San-Pédro;Huile 5 L;WhatsApp;13;6975;90675;7940;À l'heure
+2025-08-25;Yamoussoukro;Savon parfumé;Site web;12;2675;32100;-5777;À l'heure
+2025-08-26;Bouaké;Riz 25 kg;Boutique;1;18850;18850;2320;À l'heure
+2025-08-26;Abidjan;Café;WhatsApp;7;4225;29575;7588;À l'heure
+2025-08-26;Korhogo;Lait en poudre;Site web;6;3350;20100;4497;À l'heure
+2025-08-26;Bouaké;Savon parfumé;Site web;5;2625;13125;-2365;À l'heure
+2025-08-26;Korhogo;Sucre 5 kg;WhatsApp;7;3975;27825;2207;En retard
+2025-08-27;Yamoussoukro;Huile 5 L;Boutique;13;7050;91650;7683;À l'heure
+2025-08-27;Yamoussoukro;Lait en poudre;Site web;9;3375;30375;7826;À l'heure
+2025-08-27;Abidjan;Riz 25 kg;Boutique;3;19200;57600;8472;À l'heure
+2025-08-28;Korhogo;Riz 25 kg;WhatsApp;1;18675;18675;2338;À l'heure
+2025-08-28;Bouaké;Café;Boutique;10;4450;44500;10720;À l'heure
+2025-08-28;Bouaké;Riz 25 kg;Site web;4;18975;75900;8498;À l'heure
+2025-08-28;Bouaké;Riz 25 kg;Boutique;4;18275;73100;9776;À l'heure
+2025-08-29;Bouaké;Lait en poudre;Boutique;8;3325;26600;2882;À l'heure
+2025-08-29;Abidjan;Sucre 5 kg;WhatsApp;12;3975;47700;3734;À l'heure
+2025-08-29;Korhogo;Riz 25 kg;WhatsApp;2;18000;36000;1736;À l'heure
+2025-08-30;Abidjan;Huile 5 L;Boutique;7;7275;50925;6151;À l'heure
+2025-08-30;Abidjan;Riz 25 kg;Site web;4;18625;74500;7315;À l'heure
+2025-08-30;Korhogo;Huile 5 L;Boutique;3;7025;21075;2001;En retard
+2025-08-31;Bouaké;Huile 5 L;Site web;9;7175;64575;7823;En retard
+2025-08-31;Korhogo;Riz 25 kg;WhatsApp;5;18575;92875;3715;À l'heure
+2025-08-31;Abidjan;Riz 25 kg;WhatsApp;3;18300;54900;6866;À l'heure
+2025-08-31;San-Pédro;Savon parfumé;WhatsApp;4;2700;10800;-2224;À l'heure
+2025-09-01;Bouaké;Savon parfumé;Boutique;7;2675;18725;-4097;À l'heure
+2025-09-01;Korhogo;Sucre 5 kg;Boutique;9;4025;36225;3752;À l'heure
+2025-09-01;San-Pédro;Savon parfumé;Boutique;10;2575;25750;-4974;À l'heure
+2025-09-01;Yamoussoukro;Sucre 5 kg;WhatsApp;10;4075;40750;3950;À l'heure
+2025-09-02;Bouaké;Sucre 5 kg;Site web;12;4100;49200;6129;À l'heure
+2025-09-02;Korhogo;Savon parfumé;Boutique;11;2575;28325;-6310;À l'heure
+2025-09-02;Yamoussoukro;Sucre 5 kg;WhatsApp;11;4175;45925;3554;En retard
+2025-09-03;Abidjan;Lait en poudre;Boutique;11;3275;36025;6814;À l'heure
+2025-09-03;Abidjan;Café;Boutique;8;4425;35400;7485;À l'heure
+2025-09-03;San-Pédro;Huile 5 L;Site web;15;7000;105000;14506;À l'heure
+2025-09-04;Korhogo;Café;Boutique;10;4350;43500;9200;À l'heure
+2025-09-04;Abidjan;Savon parfumé;WhatsApp;2;2500;5000;-1301;À l'heure
+2025-09-04;Korhogo;Riz 25 kg;Boutique;;18350;91750;13976;En retard
+2025-09-04;Abidjan;Sucre 5 kg;Site web;3;4225;12675;250;À l'heure
+2025-09-05;San-Pédro;Riz 25 kg;Boutique;5;17850;89250;14942;À l'heure
+2025-09-05;Korhogo;Huile 5 L;Boutique;4;7100;28400;2873;À l'heure
+2025-09-05;Abidjan;Lait en poudre;Site web;12;3325;39900;8096;À l'heure
+2025-09-05;Abidjan;Huile 5 L;WhatsApp;7;7425;51975;5461;À l'heure
+2025-09-06;Korhogo;Huile 5 L;Boutique;10;7275;72750;8780;À l'heure
+2025-09-06;Korhogo;Huile 5 L;WhatsApp;7;7325;51275;3801;À l'heure
+2025-09-06;San-Pédro;Café;Boutique;6;4375;26250;6974;À l'heure
+2025-09-06;Bouaké;Savon parfumé;Boutique;9;2675;24075;-6790;À l'heure
+2025-09-07;Abidjan;Riz 25 kg;Boutique;1;17950;17950;2570;À l'heure
+2025-09-07;San-Pédro;Savon parfumé;Boutique;13;2525;32825;-7282;En retard
+2025-09-07;Abidjan;Savon parfumé;WhatsApp;;2575;38625;-9007;À l'heure
+2025-09-08;Korhogo;Huile 5 L;WhatsApp;8;7150;57200;10816;À l'heure
+2025-09-08;San-Pédro;Sucre 5 kg;Site web;10;4250;42500;7120;À l'heure
+2025-09-08;Abidjan;Savon parfumé;Boutique;15;2600;39000;-7892;À l'heure
+2025-09-08;Abidjan;Huile 5 L;Boutique;9;7150;64350;8491;À l'heure
+2025-09-08;Abidjan;Lait en poudre;Boutique;13;3350;43550;5309;À l'heure
+2025-09-09;Abidjan;Sucre 5 kg;WhatsApp;12;4225;50700;1816;À l'heure
+2025-09-09;Korhogo;Huile 5 L;Boutique;5;7350;36750;5357;À l'heure
+2025-09-09;Abidjan;Café;WhatsApp;7;4175;29225;5507;À l'heure
+2025-09-09;Abidjan;Riz 25 kg;WhatsApp;2;18850;37700;5299;À l'heure
+2025-09-10;Abidjan;Riz 25 kg;Boutique;1;19050;19050;2630;À l'heure
+2025-09-10;Yamoussoukro;Café;WhatsApp;11;4175;45925;9139;À l'heure
+2025-09-10;Abidjan;Savon parfumé;WhatsApp;4;2525;10100;-1971;À l'heure
+2025-09-10;Abidjan;Savon parfumé;Boutique;12;2600;31200;-7187;À l'heure
+2025-09-10;Yamoussoukro;Riz 25 kg;Site web;4;19100;76400;11029;À l'heure
+2025-09-11;Abidjan;Huile 5 L;Site web;10;7225;72250;3970;À l'heure
+2025-09-11;Yamoussoukro;Huile 5 L;Boutique;9;7175;64575;5730;À l'heure
+2025-09-11;Bouaké;Lait en poudre;Boutique;6;3500;21000;3585;À l'heure
+2025-09-11;Abidjan;Riz 25 kg;Boutique;6;19075;114450;21857;À l'heure
+2025-09-11;Yamoussoukro;Lait en poudre;Boutique;14;3525;49350;5171;À l'heure
+2025-09-12;Abidjan;Riz 25 kg;Boutique;1;17975;17975;2869;À l'heure
+2025-09-12;Abidjan;Savon parfumé;Site web;6;2600;15600;-3839;À l'heure
+2025-09-12;Bouaké;Sucre 5 kg;Boutique;10;4075;40750;791;À l'heure
+2025-09-12;Bouaké;Riz 25 kg;Boutique;4;18600;74400;3917;En retard
+2025-09-12;Abidjan;Savon parfumé;WhatsApp;4;2550;10200;-1939;À l'heure
+2025-09-13;Abidjan;Huile 5 L;WhatsApp;16;7100;113600;17319;À l'heure
+2025-09-13;San-Pédro;Lait en poudre;WhatsApp;11;3400;37400;7620;À l'heure
+2025-09-13;Yamoussoukro;Huile 5 L;WhatsApp;5;7400;37000;7422;À l'heure
+2025-09-14;Abidjan;Savon parfumé;Boutique;10;2525;25250;-5246;À l'heure
+2025-09-14;Abidjan;Lait en poudre;WhatsApp;5;3375;16875;949;À l'heure
+2025-09-14;Abidjan;Sucre 5 kg;WhatsApp;15;4175;62625;7764;À l'heure
+2025-09-14;Abidjan;Huile 5 L;WhatsApp;7;7300;51100;7619;À l'heure
+2025-09-14;Abidjan;Sucre 5 kg;Boutique;7;4225;29575;1804;En retard
+2025-09-15;Yamoussoukro;Riz 25 kg;WhatsApp;2;18050;36100;3523;À l'heure
+2025-09-15;Abidjan;Huile 5 L;Boutique;1;7250;7250;916;À l'heure
+2025-09-15;San-Pédro;Lait en poudre;WhatsApp;14;3350;46900;8657;À l'heure
+2025-09-15;Yamoussoukro;Huile 5 L;Boutique;11;6950;76450;7896;À l'heure
+2025-09-15;Korhogo;Riz 25 kg;Boutique;7;18425;128975;14308;À l'heure
+2025-09-16;Abidjan;Huile 5 L;Boutique;21;7050;148050;21179;À l'heure
+2025-09-16;Abidjan;Café;Boutique;12;4175;50100;15241;À l'heure
+2025-09-16;Bouaké;Sucre 5 kg;Boutique;15;4050;60750;5290;À l'heure
+2025-09-17;Abidjan;Lait en poudre;WhatsApp;10;3525;35250;7452;À l'heure
+2025-09-17;Abidjan;Sucre 5 kg;Boutique;8;4050;32400;3085;À l'heure
+2025-09-17;Yamoussoukro;Lait en poudre;Boutique;5;3450;17250;3601;À l'heure
+2025-09-17;Abidjan;Lait en poudre;WhatsApp;8;3350;26800;6069;À l'heure
+2025-09-17;Bouaké;Sucre 5 kg;Boutique;3;4175;12525;1005;À l'heure
+2025-09-18;Korhogo;Lait en poudre;WhatsApp;7;3525;24675;2910;À l'heure
+2025-09-18;Abidjan;Riz 25 kg;WhatsApp;3;18525;55575;4702;À l'heure
+2025-09-18;Abidjan;Riz 25 kg;Boutique;7;18825;131775;20525;À l'heure
+2025-09-18;San-Pédro;Lait en poudre;Boutique;12;3300;39600;7858;À l'heure
+2025-09-19;Korhogo;Lait en poudre;WhatsApp;7;3500;24500;3567;En retard
+2025-09-19;Yamoussoukro;Café;WhatsApp;8;4300;34400;8049;À l'heure
+2025-09-19;Bouaké;Huile 5 L;Boutique;6;7300;43800;3619;À l'heure
+2025-09-20;Bouaké;Riz 25 kg;WhatsApp;6;18725;112350;13476;À l'heure
+2025-09-20;Abidjan;Riz 25 kg;Site web;3;17825;53475;5878;À l'heure
+2025-09-20;Bouaké;Sucre 5 kg;Boutique;11;4250;46750;1614;À l'heure
+2025-09-20;Abidjan;Café;WhatsApp;2;4400;8800;2046;À l'heure
+2025-09-21;Bouaké;Sucre 5 kg;Boutique;8;4250;34000;5193;À l'heure
+2025-09-21;Abidjan;Sucre 5 kg;Boutique;12;4125;49500;2838;À l'heure
+2025-09-21;Abidjan;Savon parfumé;Boutique;7;2675;18725;-4081;À l'heure
+2025-09-22;Abidjan;Lait en poudre;WhatsApp;4;3325;13300;3629;À l'heure
+2025-09-22;Abidjan;Lait en poudre;Site web;14;3275;45850;5389;À l'heure
+2025-09-22;Abidjan;Sucre 5 kg;WhatsApp;6;4250;25500;2791;
+2025-09-23;Yamoussoukro;Huile 5 L;WhatsApp;9;7175;64575;9365;En retard
+2025-09-23;Abidjan;Riz 25 kg;WhatsApp;2;18625;37250;2385;À l'heure
+2025-09-23;Abidjan;Riz 25 kg;WhatsApp;3;18775;56325;11136;À l'heure
+2025-09-23;Korhogo;Sucre 5 kg;WhatsApp;6;4250;25500;1598;À l'heure
+2025-09-24;Korhogo;Sucre 5 kg;WhatsApp;7;4000;28000;3372;En retard
+2025-09-24;Korhogo;Sucre 5 kg;WhatsApp;6;4125;24750;3549;En retard
+2025-09-24;Bouaké;Café;Boutique;11;4175;45925;6817;À l'heure
+2025-09-25;Yamoussoukro;Savon parfumé;WhatsApp;9;2625;23625;-4933;En retard
+2025-09-25;Yamoussoukro;Huile 5 L;WhatsApp;9;7125;64125;10768;À l'heure
+2025-09-25;Abidjan;Huile 5 L;Boutique;5;7150;35750;2136;À l'heure
+2025-09-26;Korhogo;Savon parfumé;WhatsApp;10;2625;26250;-5606;En retard
+2025-09-26;Korhogo;Savon parfumé;Site web;14;2525;35350;-7226;En retard
+2025-09-26;Yamoussoukro;Savon parfumé;Site web;6;2525;15150;-4219;À l'heure
+2025-09-26;Abidjan;Café;Boutique;12;4425;53100;11808;À l'heure
+2025-09-27;San-Pédro;Riz 25 kg;Boutique;5;18575;92875;12770;À l'heure
+2025-09-27;Korhogo;Huile 5 L;Boutique;10;7075;70750;9399;À l'heure
+2025-09-27;Bouaké;Sucre 5 kg;WhatsApp;8;3950;31600;4293;À l'heure
+2025-09-27;Yamoussoukro;Huile 5 L;Boutique;8;6975;55800;4978;À l'heure
+2025-09-27;Abidjan;Huile 5 L;Boutique;4;7225;28900;2726;À l'heure
+2025-09-28;Bouaké;Café;WhatsApp;10;4150;41500;11009;À l'heure
+2025-09-28;Bouaké;Huile 5 L;Boutique;;7425;81675;3358;À l'heure
+2025-09-28;San-Pédro;Huile 5 L;Boutique;6;7450;44700;8486;À l'heure
+2025-09-28;Abidjan;Lait en poudre;WhatsApp;7;3450;24150;4551;À l'heure
+2025-09-28;Bouaké;Huile 5 L;Site web;11;7200;79200;11560;À l'heure
+2025-09-29;Korhogo;Savon parfumé;Site web;11;2625;28875;-4871;En retard
+2025-09-29;Yamoussoukro;Café;Site web;7;4450;31150;4242;En retard
+2025-09-29;Abidjan;Café;Boutique;;4275;42750;9758;À l'heure
+2025-09-29;Abidjan;Huile 5 L;Boutique;8;7025;56200;6591;À l'heure
+2025-09-29;San-Pédro;Huile 5 L;Boutique;7;7150;50050;4325;À l'heure
+2025-09-30;Bouaké;Huile 5 L;Boutique;11;7175;78925;3862;À l'heure
+2025-09-30;Abidjan;Lait en poudre;Boutique;16;3375;54000;11754;À l'heure
+2025-09-30;Bouaké;Lait en poudre;WhatsApp;8;3525;28200;5752;À l'heure
+2025-09-30;Abidjan;Savon parfumé;Site web;5;2625;13125;-3344;À l'heure
+2025-10-01;San-Pédro;Sucre 5 kg;WhatsApp;11;4025;44275;9609;À l'heure
+2025-10-01;San-Pédro;Savon parfumé;WhatsApp;16;2675;42800;-11539;En retard
+2025-10-01;Bouaké;Riz 25 kg;Site web;1;17850;17850;1482;À l'heure
+2025-10-02;Korhogo;Huile 5 L;Boutique;14;7000;98000;7938;En retard
+2025-10-02;Abidjan;Café;Boutique;7;4150;29050;8800;À l'heure
+2025-10-02;Abidjan;Sucre 5 kg;Boutique;10;4175;41750;4119;À l'heure
+2025-10-02;Abidjan;Lait en poudre;WhatsApp;7;3500;24500;1938;À l'heure
+2025-10-03;Bouaké;Savon parfumé;Boutique;17;2575;43775;-7940;À l'heure
+2025-10-03;Abidjan;Sucre 5 kg;Boutique;9;4225;38025;1758;À l'heure
+2025-10-03;San-Pédro;Huile 5 L;Boutique;9;7300;65700;11185;À l'heure
+2025-10-03;Abidjan;Café;Boutique;14;4275;59850;19660;En retard
+2025-10-04;Korhogo;Riz 25 kg;Site web;5;18900;94500;18291;À l'heure
+2025-10-04;Bouaké;Savon parfumé;WhatsApp;4;2525;10100;-3340;À l'heure
+2025-10-04;Abidjan;Savon parfumé;Boutique;7;2625;18375;-4030;À l'heure
+2025-10-05;Korhogo;Sucre 5 kg;Site web;12;4200;50400;1899;À l'heure
+2025-10-05;San-Pédro;Riz 25 kg;Boutique;1;18400;18400;1851;À l'heure
+2025-10-05;Abidjan;Café;WhatsApp;9;4300;38700;8445;À l'heure
+2025-10-05;Bouaké;Sucre 5 kg;WhatsApp;8;3950;31600;5563;À l'heure
+2025-10-06;Abidjan;Riz 25 kg;WhatsApp;4;18150;72600;15261;À l'heure
+2025-10-06;Bouaké;Sucre 5 kg;WhatsApp;7;4200;29400;3937;En retard
+2025-10-06;Korhogo;Huile 5 L;Boutique;7;7150;50050;8213;À l'heure
+2025-10-07;Bouaké;Huile 5 L;Boutique;13;6925;90025;5941;À l'heure
+2025-10-07;Abidjan;Café;WhatsApp;6;4200;25200;5902;En retard
+2025-10-07;Abidjan;Riz 25 kg;Site web;3;18550;55650;9841;À l'heure
+2025-10-08;Bouaké;Savon parfumé;Boutique;4;2575;10300;-2817;À l'heure
+2025-10-08;Korhogo;Riz 25 kg;WhatsApp;3;18075;54225;9244;En retard
+2025-10-08;Korhogo;Riz 25 kg;WhatsApp;9;18900;170100;21956;À l'heure
+2025-10-09;Korhogo;Huile 5 L;Boutique;8;7275;58200;5537;À l'heure
+2025-10-09;Abidjan;Savon parfumé;Boutique;3;2675;8025;-903;À l'heure
+2025-10-09;Abidjan;Sucre 5 kg;WhatsApp;9;4100;36900;4353;À l'heure
+2025-10-10;Yamoussoukro;Café;WhatsApp;11;4250;46750;9617;À l'heure
+2025-10-10;Bouaké;Riz 25 kg;Boutique;3;18400;55200;1413;À l'heure
+2025-10-10;Abidjan;Sucre 5 kg;Boutique;10;4150;41500;2531;À l'heure
+2025-10-10;Bouaké;Riz 25 kg;Site web;1;18950;18950;984;À l'heure
+2025-10-11;Abidjan;Riz 25 kg;WhatsApp;1;18300;18300;2134;À l'heure
+2025-10-11;Korhogo;Sucre 5 kg;Site web;9;4025;36225;723;En retard
+2025-10-11;Abidjan;Lait en poudre;WhatsApp;11;3400;37400;7145;À l'heure
+2025-10-11;Abidjan;Café;WhatsApp;10;4275;42750;12531;À l'heure
+2025-10-11;Abidjan;Lait en poudre;WhatsApp;7;3300;23100;4112;À l'heure
+2025-10-12;Korhogo;Huile 5 L;Boutique;9;7125;64125;9517;À l'heure
+2025-10-12;Abidjan;Savon parfumé;Boutique;11;2625;28875;-4470;À l'heure
+2025-10-12;Bouaké;Riz 25 kg;WhatsApp;4;19000;76000;14229;À l'heure
+2025-10-12;Abidjan;Huile 5 L;Boutique;6;6975;41850;5730;À l'heure
+2025-10-13;Abidjan;Savon parfumé;Site web;10;2675;26750;-4220;À l'heure
+2025-10-13;Abidjan;Huile 5 L;WhatsApp;9;7100;63900;13413;À l'heure
+2025-10-13;Abidjan;Sucre 5 kg;Site web;5;4200;21000;1975;À l'heure
+2025-10-13;Yamoussoukro;Lait en poudre;Site web;14;3500;49000;6445;À l'heure
+2025-03-12;Bouaké;Savon parfumé;WhatsApp;9;2500;22500;-6236;À l'heure
+2025-10-14;Abidjan;Huile 5 L;Site web;10;7300;73000;5581;À l'heure
+2025-10-14;Yamoussoukro;Riz 25 kg;WhatsApp;5;18375;91875;10747;À l'heure
+2025-10-14;Yamoussoukro;Café;WhatsApp;7;4350;30450;6144;À l'heure
+2025-10-14;Korhogo;Sucre 5 kg;Boutique;10;4025;40250;5749;À l'heure
+2025-10-15;Abidjan;Huile 5 L;Boutique;11;7000;77000;4522;En retard
+2025-10-15;Bouaké;Huile 5 L;WhatsApp;7;7275;50925;7197;À l'heure
+2025-10-15;Yamoussoukro;Riz 25 kg;Site web;9;19175;172575;25814;À l'heure
+2025-10-15;Abidjan;Riz 25 kg;Site web;6;18400;110400;7555;À l'heure
+2025-10-15;Bouaké;Riz 25 kg;Boutique;2;18850;37700;7816;À l'heure
+2025-10-16;Abidjan;Huile 5 L;Boutique;7;7175;50225;5759;À l'heure
+2025-10-16;San-Pédro;Riz 25 kg;Boutique;1;19100;19100;3273;À l'heure
+2025-10-16;Bouaké;Huile 5 L;WhatsApp;5;7475;37375;4287;À l'heure
+2025-10-16;San-Pédro;Huile 5 L;WhatsApp;9;7050;63450;7244;À l'heure
+2025-10-17;San-Pédro;Riz 25 kg;WhatsApp;9;18750;168750;29244;À l'heure
+2025-10-17;Abidjan;Riz 25 kg;Boutique;8;18450;147600;22934;À l'heure
+2025-10-17;Yamoussoukro;Savon parfumé;WhatsApp;9;2675;24075;-2104;À l'heure
+2025-10-18;Abidjan;Riz 25 kg;Site web;4;17850;71400;12990;À l'heure
+2025-10-18;Abidjan;Sucre 5 kg;Boutique;;4150;24900;1810;À l'heure
+2025-10-18;Korhogo;Riz 25 kg;Boutique;7;18300;128100;15501;À l'heure
+2025-10-19;Abidjan;Sucre 5 kg;Boutique;13;4175;54275;4777;À l'heure
+2025-10-19;Korhogo;Café;WhatsApp;9;4250;38250;11843;À l'heure
+2025-10-19;Abidjan;Riz 25 kg;Boutique;1;18900;18900;2100;À l'heure
+2025-10-19;Abidjan;Lait en poudre;WhatsApp;4;3475;13900;2067;En retard
+2025-10-20;San-Pédro;Café;Boutique;14;4350;60900;14074;À l'heure
+2025-10-20;Abidjan;Sucre 5 kg;Boutique;10;4100;41000;4902;À l'heure
+2025-10-20;San-Pédro;Savon parfumé;WhatsApp;7;2650;18550;-4485;À l'heure
+2025-10-20;San-Pédro;Lait en poudre;WhatsApp;9;3450;31050;5250;À l'heure
+2025-10-21;Abidjan;Savon parfumé;WhatsApp;10;2700;27000;-8241;À l'heure
+2025-10-21;Bouaké;Huile 5 L;Site web;11;7325;80575;13193;À l'heure
+2025-10-21;Bouaké;Riz 25 kg;Site web;1;17825;17825;2288;À l'heure
+2025-10-22;Abidjan;Lait en poudre;Site web;3;3450;10350;855;À l'heure
+2025-10-22;Abidjan;Huile 5 L;WhatsApp;8;6950;55600;10650;À l'heure
+2025-10-22;Korhogo;Lait en poudre;WhatsApp;6;3500;21000;3850;En retard
+2025-10-22;Korhogo;Huile 5 L;WhatsApp;5;7450;37250;2719;À l'heure
+2025-10-23;Abidjan;Riz 25 kg;Site web;9;19075;171675;30117;À l'heure
+2025-10-23;Abidjan;Huile 5 L;WhatsApp;11;7425;81675;17840;À l'heure
+2025-10-23;Bouaké;Huile 5 L;Boutique;8;7100;56800;3355;À l'heure
+2025-10-23;Korhogo;Café;Boutique;13;4125;53625;12630;En retard
+2025-10-23;Yamoussoukro;Savon parfumé;Boutique;7;2675;18725;-4129;À l'heure
+2025-10-24;Yamoussoukro;Lait en poudre;Boutique;11;3375;37125;6587;À l'heure
+2025-10-24;Abidjan;Café;Boutique;7;4425;30975;6393;En retard
+2025-10-24;Abidjan;Lait en poudre;WhatsApp;8;3400;27200;4978;À l'heure
+2025-10-24;Korhogo;Sucre 5 kg;WhatsApp;11;4200;46200;5507;À l'heure
+2025-10-25;Yamoussoukro;Riz 25 kg;Site web;1;18400;18400;1258;À l'heure
+2025-10-25;Abidjan;Savon parfumé;WhatsApp;7;2675;18725;-4213;À l'heure
+2025-10-25;Abidjan;Café;Boutique;10;4425;44250;11725;À l'heure
+2025-10-26;Korhogo;Huile 5 L;Boutique;9;7025;63225;8362;À l'heure
+2025-10-26;Abidjan;Café;WhatsApp;11;4150;45650;12441;À l'heure
+2025-10-26;Abidjan;Huile 5 L;Boutique;5;7325;36625;5352;En retard
+2025-10-27;Bouaké;Café;Boutique;7;4350;30450;5526;En retard
+2025-10-27;Bouaké;Sucre 5 kg;WhatsApp;10;3950;39500;3314;À l'heure
+2025-10-27;Bouaké;Savon parfumé;Boutique;10;2625;26250;-6612;À l'heure
+2025-10-28;San-Pédro;Sucre 5 kg;WhatsApp;7;4125;28875;279;À l'heure
+2025-10-28;Korhogo;Huile 5 L;Boutique;10;7075;70750;5745;À l'heure
+2025-10-28;Bouaké;Lait en poudre;WhatsApp;10;3425;34250;5318;À l'heure
+2025-10-29;San-Pédro;Sucre 5 kg;Site web;6;4175;25050;1990;À l'heure
+2025-10-29;Abidjan;Huile 5 L;Boutique;10;7375;73750;930;À l'heure
+2025-10-29;Bouaké;Huile 5 L;WhatsApp;7;7350;51450;4889;À l'heure
+2025-10-29;Yamoussoukro;Café;WhatsApp;5;4250;21250;5542;À l'heure
+2025-10-29;San-Pédro;Huile 5 L;Site web;7;7125;49875;9198;À l'heure
+2025-10-30;Korhogo;Café;Site web;8;4250;34000;8575;À l'heure
+2025-10-30;Bouaké;Riz 25 kg;Site web;5;18350;91750;11493;À l'heure
+2025-10-30;Abidjan;Riz 25 kg;Boutique;1;18925;18925;1094;À l'heure
+2025-10-30;San-Pédro;Savon parfumé;WhatsApp;5;2650;13250;-3093;À l'heure
+2025-10-30;Bouaké;Riz 25 kg;WhatsApp;5;18875;94375;15386;À l'heure
+2025-10-31;Abidjan;Savon parfumé;WhatsApp;9;2525;22725;-6297;À l'heure
+2025-10-31;Yamoussoukro;Huile 5 L;Boutique;9;7025;63225;7185;À l'heure
+2025-10-31;Bouaké;Lait en poudre;Boutique;11;3300;36300;4767;À l'heure
+2025-11-01;Abidjan;Savon parfumé;Site web;14;2650;37100;-4276;À l'heure
+2025-11-01;Yamoussoukro;Savon parfumé;WhatsApp;11;2500;27500;-6200;À l'heure
+2025-11-01;Bouaké;Café;Site web;9;4150;37350;10980;En retard
+2025-11-02;Korhogo;Riz 25 kg;Boutique;4;18800;75200;11215;En retard
+2025-11-02;Abidjan;Café;Boutique;9;4250;38250;9249;À l'heure
+2025-11-02;Bouaké;Sucre 5 kg;Boutique;8;4150;33200;2908;À l'heure
+2025-11-03;Abidjan;Sucre 5 kg;WhatsApp;7;3975;27825;7178;À l'heure
+2025-11-03;Bouaké;Café;WhatsApp;12;4425;53100;14087;À l'heure
+2025-11-03;Bouaké;Café;WhatsApp;12;4150;49800;10660;À l'heure
+2025-11-04;Bouaké;Savon parfumé;WhatsApp;8;2525;20200;-3963;À l'heure
+2025-11-04;Abidjan;Riz 25 kg;WhatsApp;1;19100;19100;1471;À l'heure
+2025-11-04;Abidjan;Huile 5 L;WhatsApp;7;7450;52150;5204;À l'heure
+2025-11-04;San-Pédro;Huile 5 L;Boutique;9;6950;62550;8973;À l'heure
+2025-11-04;Abidjan;Riz 25 kg;Site web;6;18275;109650;8429;À l'heure
+2025-11-05;Bouaké;Huile 5 L;Boutique;11;7375;81125;12073;À l'heure
+2025-11-05;Abidjan;Café;Boutique;9;4225;38025;9848;À l'heure
+2025-11-05;Yamoussoukro;Savon parfumé;Site web;9;2675;24075;-7524;À l'heure
+2025-11-05;Bouaké;Lait en poudre;Boutique;8;3325;26600;2741;À l'heure
+2025-11-05;San-Pédro;Savon parfumé;Boutique;5;2675;13375;-2797;À l'heure
+2025-11-06;Korhogo;Savon parfumé;Site web;4;2500;10000;-1538;À l'heure
+2025-11-06;Abidjan;Lait en poudre;WhatsApp;3;3450;10350;435;À l'heure
+2025-11-06;Bouaké;Savon parfumé;WhatsApp;8;2550;20400;-5437;À l'heure
+2025-11-07;Abidjan;Café;Site web;9;4225;38025;8059;À l'heure
+2025-11-07;Abidjan;Savon parfumé;WhatsApp;17;2500;42500;-6463;À l'heure
+2025-11-07;Abidjan;Savon parfumé;Boutique;5;2525;12625;-2469;À l'heure
+2025-11-07;Korhogo;Café;Site web;7;4400;30800;6939;À l'heure
+2025-11-08;Abidjan;Riz 25 kg;Boutique;1;17975;17975;1424;En retard
+2025-11-08;Korhogo;Riz 25 kg;WhatsApp;5;18525;92625;15058;À l'heure
+2025-11-08;Abidjan;Savon parfumé;WhatsApp;11;2575;28325;-8018;À l'heure
+2025-11-09;Abidjan;Sucre 5 kg;Boutique;9;4225;38025;6962;À l'heure
+2025-11-09;Bouaké;Sucre 5 kg;Boutique;6;4000;24000;2575;À l'heure
+2025-11-09;Abidjan;Riz 25 kg;WhatsApp;7;18000;126000;11856;À l'heure
+2025-11-10;Abidjan;Huile 5 L;WhatsApp;7;7325;51275;3241;À l'heure
+2025-11-10;Abidjan;Riz 25 kg;Boutique;;18550;74200;11513;À l'heure
+2025-11-10;Abidjan;Café;Boutique;11;4250;46750;14997;À l'heure
+2025-11-11;Abidjan;Huile 5 L;Boutique;8;7225;57800;2293;À l'heure
+2025-11-11;Korhogo;Café;WhatsApp;12;4200;50400;13344;En retard
+2025-11-11;Abidjan;Huile 5 L;Boutique;8;7300;58400;2712;
+2025-11-11;Abidjan;Sucre 5 kg;WhatsApp;15;4100;61500;3635;À l'heure
+2025-11-12;Abidjan;Huile 5 L;WhatsApp;10;7350;73500;9898;En retard
+2025-11-12;Abidjan;Huile 5 L;WhatsApp;10;7450;74500;11130;À l'heure
+2025-11-12;Abidjan;Riz 25 kg;WhatsApp;3;18975;56925;7384;À l'heure
+2025-11-13;Abidjan;Savon parfumé;Boutique;9;2525;22725;-2734;En retard
+2025-11-13;Bouaké;Café;Boutique;10;4275;42750;6763;À l'heure
+2025-11-13;Abidjan;Riz 25 kg;WhatsApp;2;18025;36050;5122;À l'heure
+2025-11-13;Abidjan;Lait en poudre;WhatsApp;11;3325;36575;3299;À l'heure
+2025-11-13;Bouaké;Huile 5 L;Boutique;15;7000;105000;13356;À l'heure
+2025-11-14;San-Pédro;Café;Boutique;10;4425;44250;12725;À l'heure
+2025-11-14;Korhogo;Lait en poudre;Boutique;4;3450;13800;1891;À l'heure
+2025-11-14;Abidjan;Huile 5 L;Boutique;9;7350;66150;11791;À l'heure
+2025-11-14;Abidjan;Riz 25 kg;Boutique;4;18025;72100;6406;À l'heure
+2025-11-15;Yamoussoukro;Savon parfumé;Boutique;13;2675;34775;-3023;À l'heure
+2025-11-15;Abidjan;Savon parfumé;Boutique;;2500;15000;-2532;À l'heure
+2025-11-15;Yamoussoukro;Huile 5 L;Boutique;;7325;65925;6784;En retard
+2025-11-15;Abidjan;Sucre 5 kg;WhatsApp;12;4000;48000;4044;À l'heure
+2025-11-16;Bouaké;Café;WhatsApp;7;4225;29575;7242;À l'heure
+2025-11-16;Bouaké;Sucre 5 kg;WhatsApp;10;4025;40250;1419;À l'heure
+2025-11-16;Abidjan;Riz 25 kg;WhatsApp;8;18825;150600;29848;À l'heure
+2025-11-17;Yamoussoukro;Café;Boutique;;4200;42000;9535;À l'heure
+2025-11-17;Bouaké;Savon parfumé;Boutique;8;2650;21200;-3820;À l'heure
+2025-11-17;Yamoussoukro;Sucre 5 kg;Boutique;5;4200;21000;-477;À l'heure
+2025-11-18;Yamoussoukro;Riz 25 kg;WhatsApp;5;18350;91750;12336;En retard
+2025-11-18;Yamoussoukro;Riz 25 kg;WhatsApp;9;17800;160200;28268;À l'heure
+2025-11-18;Korhogo;Sucre 5 kg;Boutique;10;4000;40000;6733;À l'heure
+2025-11-19;Bouaké;Lait en poudre;WhatsApp;9;3300;29700;6851;À l'heure
+2025-11-19;San-Pédro;Lait en poudre;Boutique;3;3450;10350;1237;À l'heure
+2025-11-19;Bouaké;Riz 25 kg;WhatsApp;4;17800;71200;10856;À l'heure
+2025-11-19;Yamoussoukro;Riz 25 kg;Site web;2;19025;38050;5609;À l'heure
+2025-11-19;San-Pédro;Lait en poudre;Boutique;9;3275;29475;5556;À l'heure
+2025-11-20;Yamoussoukro;Savon parfumé;WhatsApp;6;2600;15600;-3181;En retard
+2025-11-20;Bouaké;Sucre 5 kg;WhatsApp;7;3950;27650;3159;En retard
+2025-11-20;Yamoussoukro;Savon parfumé;Boutique;7;2625;18375;-3181;À l'heure
+2025-11-20;Abidjan;Riz 25 kg;Site web;3;17825;53475;6394;À l'heure
+2025-11-21;Abidjan;Savon parfumé;Site web;8;2650;21200;-3940;À l'heure
+2025-11-21;Korhogo;Café;Boutique;12;4350;52200;4770;À l'heure
+2025-11-21;Abidjan;Riz 25 kg;WhatsApp;7;18700;130900;11368;À l'heure
+2025-11-21;Abidjan;Sucre 5 kg;Site web;6;4150;24900;173;À l'heure
+2025-11-21;Korhogo;Huile 5 L;WhatsApp;11;7150;78650;5648;À l'heure
+2025-11-22;Bouaké;Lait en poudre;WhatsApp;8;3300;26400;5392;À l'heure
+2025-11-22;Abidjan;Sucre 5 kg;Boutique;9;4150;37350;5436;En retard
+2025-11-22;Bouaké;Huile 5 L;Site web;9;7350;66150;7823;À l'heure
+2025-11-23;Abidjan;Sucre 5 kg;Boutique;;4150;29050;1567;À l'heure
+2025-11-23;Abidjan;Huile 5 L;Site web;10;7450;74500;7926;À l'heure
+2025-11-23;Bouaké;Café;Site web;9;4475;40275;7444;En retard
+2025-11-24;Abidjan;Huile 5 L;Boutique;4;6950;27800;3998;À l'heure
+2025-11-24;Abidjan;Sucre 5 kg;Boutique;11;4025;44275;2464;À l'heure
+2025-11-24;Bouaké;Lait en poudre;WhatsApp;12;3525;42300;5609;À l'heure
+2025-11-24;Bouaké;Savon parfumé;WhatsApp;10;2625;26250;-6372;À l'heure
+2025-11-25;Bouaké;Huile 5 L;WhatsApp;8;7425;59400;8322;À l'heure
+2025-11-25;Korhogo;Riz 25 kg;Boutique;6;18725;112350;12375;En retard
+2025-11-25;Abidjan;Sucre 5 kg;WhatsApp;11;4200;46200;6287;En retard
+2025-11-25;Abidjan;Sucre 5 kg;WhatsApp;8;4075;32600;1722;À l'heure
+2025-11-26;Bouaké;Huile 5 L;WhatsApp;8;7250;58000;3756;À l'heure
+2025-11-26;Korhogo;Riz 25 kg;Boutique;5;19100;95500;15182;En retard
+2025-11-26;Abidjan;Lait en poudre;Boutique;1;3400;3400;341;À l'heure
+2025-11-26;Bouaké;Savon parfumé;Boutique;8;2525;20200;-3922;À l'heure
+2025-11-27;Abidjan;Lait en poudre;Boutique;9;3525;31725;6558;À l'heure
+2025-11-27;Korhogo;Sucre 5 kg;WhatsApp;7;4050;28350;2189;À l'heure
+2025-11-27;San-Pédro;Lait en poudre;Site web;7;3525;24675;5749;À l'heure
+2025-11-27;Bouaké;Riz 25 kg;WhatsApp;3;19175;57525;7829;En retard
+2025-11-28;Abidjan;Savon parfumé;Boutique;13;2575;33475;-7796;À l'heure
+2025-11-28;Abidjan;Savon parfumé;Boutique;9;2700;24300;-5471;À l'heure
+2025-11-28;Abidjan;Café;WhatsApp;6;4425;26550;5507;À l'heure
+2025-11-29;San-Pédro;Sucre 5 kg;Site web;3;4250;12750;1418;À l'heure
+2025-11-29;Bouaké;Sucre 5 kg;WhatsApp;10;4025;40250;-975;À l'heure
+2025-11-29;Bouaké;Savon parfumé;Boutique;10;2625;26250;-3924;À l'heure
+2025-11-29;Abidjan;Riz 25 kg;Site web;2;18400;36800;4177;À l'heure
+2025-11-29;Korhogo;Riz 25 kg;Boutique;3;19100;57300;4076;En retard
+2025-11-30;Bouaké;Café;WhatsApp;15;4225;63375;17250;À l'heure
+2025-11-30;Korhogo;Café;Site web;4;4200;16800;3950;À l'heure
+2025-11-30;Bouaké;Lait en poudre;Boutique;11;3500;38500;8503;À l'heure
+2025-11-30;Korhogo;Savon parfumé;WhatsApp;12;2600;31200;-5193;À l'heure
+2025-11-30;Bouaké;Café;Boutique;10;4425;44250;8555;À l'heure
+2025-12-01;Korhogo;Café;WhatsApp;11;4225;46475;8625;En retard
+2025-12-01;Bouaké;Riz 25 kg;Boutique;3;18450;55350;7136;À l'heure
+2025-12-01;Bouaké;Savon parfumé;Boutique;6;2700;16200;-3585;À l'heure
+2025-12-01;Abidjan;Huile 5 L;Boutique;10;7275;72750;6626;À l'heure
+2025-12-02;Yamoussoukro;Café;WhatsApp;10;4125;41250;11427;En retard
+2025-12-02;Abidjan;Café;Boutique;5;4225;21125;3791;À l'heure
+2025-12-02;Abidjan;Riz 25 kg;WhatsApp;4;19075;76300;11113;À l'heure
+2025-12-03;Abidjan;Riz 25 kg;Site web;1;18025;18025;2477;À l'heure
+2025-12-03;Abidjan;Café;Boutique;11;4325;47575;15694;À l'heure
+2025-12-03;Korhogo;Café;WhatsApp;9;4250;38250;10754;À l'heure
+2025-12-03;Abidjan;Sucre 5 kg;Boutique;11;4250;46750;6630;À l'heure
+2025-12-04;San-Pédro;Sucre 5 kg;WhatsApp;8;4000;32000;3377;À l'heure
+2025-12-04;Bouaké;Café;WhatsApp;10;4200;42000;8290;À l'heure
+2025-12-04;San-Pédro;Huile 5 L;WhatsApp;9;7200;64800;2125;À l'heure
+2025-12-04;San-Pédro;Sucre 5 kg;WhatsApp;9;4250;38250;4456;En retard
+2025-12-04;Korhogo;Savon parfumé;WhatsApp;6;2550;15300;-3324;En retard
+2025-12-05;Abidjan;Café;WhatsApp;10;4450;44500;8961;À l'heure
+2025-12-05;Abidjan;Savon parfumé;Boutique;11;2600;28600;-5567;À l'heure
+2025-12-05;Bouaké;Riz 25 kg;Site web;5;18150;90750;13477;À l'heure
+2025-12-05;Abidjan;Café;Boutique;13;4150;53950;11884;À l'heure
+2025-12-05;Korhogo;Savon parfumé;Boutique;9;2700;24300;-4088;À l'heure
+2025-12-06;Bouaké;Sucre 5 kg;WhatsApp;4;3950;15800;2143;À l'heure
+2025-12-06;Bouaké;Sucre 5 kg;Boutique;4;4125;16500;1344;À l'heure
+2025-12-06;Abidjan;Lait en poudre;Boutique;9;3500;31500;6141;À l'heure
+2025-12-07;Abidjan;Savon parfumé;Boutique;6;2625;15750;-3183;À l'heure
+2025-12-07;Abidjan;Riz 25 kg;WhatsApp;4;18600;74400;8362;À l'heure
+2025-12-07;San-Pédro;Riz 25 kg;Site web;1;18250;18250;2721;En retard
+2025-12-08;Bouaké;Café;WhatsApp;10;4450;44500;11175;En retard
+2025-12-08;Korhogo;Lait en poudre;Boutique;12;3450;41400;5830;À l'heure
+2025-12-08;Korhogo;Savon parfumé;WhatsApp;4;2575;10300;-2226;En retard
+2025-12-08;Yamoussoukro;Café;Boutique;9;4425;39825;10240;À l'heure
+2025-12-08;San-Pédro;Sucre 5 kg;WhatsApp;10;4075;40750;5845;En retard
+2025-12-09;Yamoussoukro;Sucre 5 kg;Site web;7;4200;29400;3831;À l'heure
+2025-12-09;Bouaké;Savon parfumé;Boutique;7;2525;17675;-1759;À l'heure
+2025-12-09;Korhogo;Savon parfumé;Site web;10;2500;25000;-4009;À l'heure
+2025-12-09;Bouaké;Sucre 5 kg;Boutique;6;4250;25500;1674;À l'heure
+2025-12-09;Bouaké;Sucre 5 kg;WhatsApp;15;4050;60750;6106;À l'heure
+2025-12-10;Abidjan;Huile 5 L;WhatsApp;12;6950;83400;8153;À l'heure
+2025-12-10;Yamoussoukro;Sucre 5 kg;Site web;8;4175;33400;2162;En retard
+2025-12-10;Abidjan;Riz 25 kg;WhatsApp;6;18475;110850;9755;À l'heure
+2025-12-11;Bouaké;Riz 25 kg;Site web;6;18125;108750;3535;À l'heure
+2025-12-11;Abidjan;Huile 5 L;Boutique;8;6925;55400;6639;À l'heure
+2025-12-11;Abidjan;Savon parfumé;Boutique;10;2625;26250;-6934;À l'heure
+2025-12-11;San-Pédro;Lait en poudre;Boutique;12;3275;39300;3636;À l'heure
+2025-12-11;Bouaké;Riz 25 kg;Boutique;3;18275;54825;8725;À l'heure
+2025-12-12;Abidjan;Riz 25 kg;Boutique;1;18625;18625;154;À l'heure
+2025-12-12;San-Pédro;Riz 25 kg;WhatsApp;3;18375;55125;6383;À l'heure
+2025-12-12;Abidjan;Café;WhatsApp;10;4175;41750;10079;À l'heure
+2025-12-12;Yamoussoukro;Riz 25 kg;WhatsApp;6;18750;112500;14592;À l'heure
+2025-12-12;San-Pédro;Savon parfumé;Site web;6;2550;15300;-3093;En retard
+2025-12-13;Abidjan;Savon parfumé;WhatsApp;6;2625;15750;-3461;À l'heure
+2025-12-13;Abidjan;Riz 25 kg;Boutique;4;18975;75900;11100;À l'heure
+2025-12-13;Abidjan;Sucre 5 kg;Boutique;11;4000;44000;3867;En retard
+2025-12-13;Abidjan;Riz 25 kg;Boutique;5;18550;92750;7896;À l'heure
+2025-12-14;Yamoussoukro;Riz 25 kg;Boutique;4;19150;76600;14205;À l'heure
+2025-12-14;San-Pédro;Huile 5 L;WhatsApp;11;7425;81675;9268;À l'heure
+2025-12-14;Bouaké;Riz 25 kg;Site web;6;19000;114000;30225;À l'heure
+2025-12-15;Bouaké;Lait en poudre;WhatsApp;11;3350;36850;5260;À l'heure
+2025-12-15;Yamoussoukro;Sucre 5 kg;Boutique;12;4000;48000;4065;À l'heure
+2025-12-15;Korhogo;Huile 5 L;Boutique;9;7325;65925;5484;En retard
+2025-12-15;Abidjan;Huile 5 L;WhatsApp;10;7225;72250;10302;À l'heure
+2025-12-15;Yamoussoukro;Huile 5 L;Boutique;11;7050;77550;17491;À l'heure
+2025-12-16;Korhogo;Café;WhatsApp;1;4150;4150;815;En retard
+2025-12-16;San-Pédro;Lait en poudre;WhatsApp;6;3500;21000;4144;À l'heure
+2025-12-16;San-Pédro;Huile 5 L;WhatsApp;7;6950;48650;4530;En retard
+2025-12-16;Yamoussoukro;Riz 25 kg;Site web;3;17925;53775;2302;À l'heure
+2025-12-17;Bouaké;Lait en poudre;Boutique;9;3400;30600;1627;À l'heure
+2025-12-17;Bouaké;Riz 25 kg;Boutique;1;18525;18525;1534;À l'heure
+2025-12-17;Abidjan;Sucre 5 kg;WhatsApp;11;4250;46750;3440;À l'heure
+2025-12-17;Korhogo;Huile 5 L;Site web;7;7400;51800;6233;À l'heure
+2025-12-18;Abidjan;Sucre 5 kg;Boutique;13;4200;54600;2640;À l'heure
+2025-12-18;Abidjan;Huile 5 L;Boutique;13;7250;94250;9544;À l'heure
+2025-12-18;Abidjan;Huile 5 L;WhatsApp;12;6975;83700;8030;À l'heure
+2025-12-18;Abidjan;Savon parfumé;WhatsApp;8;2650;21200;-3193;À l'heure
+2025-12-19;Abidjan;Riz 25 kg;Boutique;1;18350;18350;1825;En retard
+2025-12-19;Yamoussoukro;Huile 5 L;Boutique;11;7150;78650;12641;À l'heure
+2025-12-19;Bouaké;Savon parfumé;Boutique;6;2525;15150;-4018;À l'heure
+2025-12-20;Bouaké;Lait en poudre;Boutique;10;3350;33500;8466;En retard
+2025-12-20;Yamoussoukro;Sucre 5 kg;Boutique;6;3950;23700;2961;En retard
+2025-12-20;San-Pédro;Savon parfumé;WhatsApp;10;2625;26250;-6154;À l'heure
+2025-12-20;Bouaké;Sucre 5 kg;Boutique;13;3975;51675;2492;À l'heure
+2025-12-21;Abidjan;Riz 25 kg;WhatsApp;5;18050;90250;7556;À l'heure
+2025-12-21;Korhogo;Sucre 5 kg;Site web;11;4000;44000;3341;En retard
+2025-12-21;San-Pédro;Riz 25 kg;WhatsApp;5;18775;93875;17834;À l'heure
+2025-12-21;Bouaké;Sucre 5 kg;WhatsApp;11;3975;43725;8719;À l'heure
+2025-12-22;Bouaké;Sucre 5 kg;Boutique;7;4250;29750;1046;En retard
+2025-12-22;Abidjan;Riz 25 kg;WhatsApp;6;17850;107100;20391;À l'heure
+2025-12-22;Abidjan;Savon parfumé;Boutique;12;2600;31200;-7621;En retard
+2025-12-22;Abidjan;Savon parfumé;Site web;5;2625;13125;-2240;À l'heure
+2025-12-22;Bouaké;Savon parfumé;WhatsApp;7;2700;18900;-3320;À l'heure
+2025-12-23;Korhogo;Lait en poudre;Boutique;6;3475;20850;2619;En retard
+2025-12-23;Bouaké;Lait en poudre;WhatsApp;;3475;45175;4301;À l'heure
+2025-12-23;Abidjan;Riz 25 kg;WhatsApp;6;18350;110100;6016;À l'heure
+2025-12-23;Abidjan;Savon parfumé;WhatsApp;9;2550;22950;-4621;À l'heure
+2025-12-23;Abidjan;Café;Site web;11;4175;45925;10461;À l'heure
+2025-12-24;Bouaké;Lait en poudre;WhatsApp;15;3450;51750;5588;À l'heure
+2025-12-24;Abidjan;Lait en poudre;WhatsApp;9;3425;30825;4949;À l'heure
+2025-12-24;Abidjan;Café;Site web;6;4200;25200;6794;À l'heure
+2025-12-24;Abidjan;Riz 25 kg;Boutique;5;18225;91125;17158;À l'heure
+2025-12-25;Abidjan;Sucre 5 kg;WhatsApp;9;3950;35550;1398;À l'heure
+2025-12-25;Korhogo;Huile 5 L;Site web;11;7300;80300;3123;À l'heure
+2025-12-25;Yamoussoukro;Lait en poudre;Boutique;5;3375;16875;3020;À l'heure
+2025-12-26;Abidjan;Savon parfumé;Boutique;11;2525;27775;-7436;À l'heure
+2025-12-26;Korhogo;Café;WhatsApp;7;4375;30625;9022;En retard
+2025-12-26;San-Pédro;Lait en poudre;WhatsApp;7;3450;24150;5813;À l'heure
+2025-12-26;Abidjan;Riz 25 kg;Site web;8;18100;144800;29487;À l'heure
+2025-12-27;Abidjan;Lait en poudre;Boutique;9;3400;30600;5524;À l'heure
+2025-12-27;Bouaké;Sucre 5 kg;Boutique;11;4175;45925;6912;À l'heure
+2025-12-27;Korhogo;Café;WhatsApp;8;4125;33000;8708;À l'heure
+2025-12-27;Abidjan;Riz 25 kg;Boutique;6;19075;114450;9782;En retard
+2025-12-27;Korhogo;Café;Boutique;14;4350;60900;16761;À l'heure
+2025-12-28;Bouaké;Lait en poudre;WhatsApp;8;3325;26600;3845;À l'heure
+2025-12-28;Korhogo;Savon parfumé;Boutique;5;2675;13375;-1826;En retard
+2025-12-28;San-Pédro;Café;WhatsApp;8;4275;34200;8665;À l'heure
+2025-12-28;Bouaké;Sucre 5 kg;Boutique;11;4075;44825;8144;À l'heure
+2025-12-29;Bouaké;Savon parfumé;Boutique;11;2575;28325;-5972;À l'heure
+2025-12-29;San-Pédro;Sucre 5 kg;WhatsApp;11;4150;45650;1571;En retard
+2025-12-29;Abidjan;Huile 5 L;WhatsApp;10;7275;72750;8569;À l'heure
+2025-12-29;Abidjan;Huile 5 L;Boutique;11;7200;79200;6413;À l'heure
+2025-12-29;San-Pédro;Café;WhatsApp;15;4350;65250;15242;À l'heure
+2025-12-30;Korhogo;Riz 25 kg;Boutique;1;17950;17950;2334;À l'heure
+2025-12-30;San-Pédro;Sucre 5 kg;Boutique;7;4225;29575;3375;À l'heure
+2025-12-30;Yamoussoukro;Riz 25 kg;Boutique;3;19050;57150;7325;À l'heure
+2025-12-30;Korhogo;Savon parfumé;WhatsApp;;2625;39375;-7230;En retard
+2025-12-31;Yamoussoukro;Huile 5 L;Boutique;14;7100;99400;8227;À l'heure
+2025-12-31;San-Pédro;Sucre 5 kg;Boutique;8;4000;32000;3891;À l'heure
+2025-12-31;Bouaké;Café;Site web;10;4150;41500;9798;À l'heure
+2025-12-31;Korhogo;Café;Boutique;8;4325;34600;8369;À l'heure

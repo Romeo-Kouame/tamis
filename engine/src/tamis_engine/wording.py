@@ -40,6 +40,7 @@ GOOD = re.compile(
 )
 OUTCOME = re.compile(
     r"statut|status|\betat\b|resultat|result|issue|satisf|decision|reponse|outcome|conclusion"
+    r"|livraison|delivery|paiement|payment"
 )
 STOP_WORDS = {
     "avec", "dans", "pour", "plus", "moins", "quel", "quels", "quelle", "quelles", "comment",

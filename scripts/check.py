@@ -13,7 +13,7 @@ CHECKS = {
         ["mypy"],
         ["pytest", "-q"],
     ],
-    "web": [["npm", "run", "lint"], ["npm", "run", "typecheck"]],
+    "web": [["npm", "run", "lint"], ["npm", "run", "typecheck"], ["npm", "test"]],
 }
 
 

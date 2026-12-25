@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://tamis-mocha.vercel.app/sitemap.xml

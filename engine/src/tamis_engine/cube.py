@@ -34,8 +34,7 @@ def _choose(analysis: Analysis, conclusion: Conclusion) -> tuple[list[Dimension]
     """Ce que montrent les décisions d'abord, pour que chaque preuve soit visible."""
     findings = {f.id: f for f in analysis.findings}
     shown = [findings[d.finding] for d in conclusion.decisions]
-    known = {m.id for m in analysis.measures}
-    measures = [f.measure for f in shown if f.measure.id in known]
+    measures = [f.measure for f in shown if f.measure is not ROWS]
     dimensions = [f.dimension for f in shown if f.dimension]
     dimensions += [d for f in shown for d in analysis.dimensions if d.column == f.measure.column]
     return (
@@ -90,7 +89,8 @@ def _cells(
         "periods": [start.isoformat() for start in starts],
         "dimensions": described,
         "measures": [
-            {"id": m.id, "label": m.label, "role": m.role.value, "unit": m.unit} for m in measures
+            {"id": m.id, "label": m.label, "role": m.role.value, "unit": m.unit, "value": m.value}
+            for m in measures
         ],
         "cells": {
             "t": [index.get(row[0]) for row in rows],

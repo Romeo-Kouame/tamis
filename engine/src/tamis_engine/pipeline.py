@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import duckdb
+
 from tamis_engine.analysis import analyze
 from tamis_engine.cleaning import Correction, Decision, clean, propose
 from tamis_engine.columns import TypeChoice
@@ -42,7 +44,40 @@ def prepare(
     """Import, diagnostic et corrections proposées. Rien n'est encore modifié."""
     imported = import_file(path, folder, sheet=sheet)
     diagnosis = diagnose(folder, imported.columns, choices)
-    return Prepared(imported, diagnosis, propose(folder, diagnosis))
+    corrections = propose(folder, diagnosis)
+    write_json(folder / "preview.json", preview(folder, imported, diagnosis))
+    write_json(
+        folder / "corrections.json",
+        {
+            "version": 1,
+            "quality": diagnosis.quality,
+            "corrections": [{**vars(c), "safe": c.safe} for c in corrections],
+        },
+    )
+    return Prepared(imported, diagnosis, corrections)
+
+
+def preview(folder: Path, imported: Imported, diagnosis: Diagnosis) -> dict[str, Any]:
+    """Types détectés et premières lignes, telles qu'elles sont dans le fichier."""
+    with duckdb.connect() as db:
+        rows = db.execute(
+            "SELECT * FROM read_parquet(?) ORDER BY n LIMIT 20", [str(folder / "raw.parquet")]
+        ).fetchall()
+    return {
+        "version": 1,
+        "rows": diagnosis.rows,
+        "format": imported.file_format,
+        "sheet": imported.sheet,
+        "columns": [
+            {
+                "index": c.index, "name": c.name, "type": c.type, "filled": c.filled,
+                "distinct": c.distinct, "unit": c.unit, "ambiguous": c.ambiguous,
+                "sensitive": c.sensitive,
+            }
+            for c in diagnosis.columns
+        ],
+        "sample": [{"row": row[0], "cells": row[1:]} for row in rows],
+    }  # fmt: skip
 
 
 def complete(

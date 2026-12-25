@@ -26,6 +26,7 @@ from tamis_engine.diagnosis import (
     load_tidy,
     quoted,
 )
+from tamis_engine.wording import number as written
 
 MAX_GROUPS = 10  # au-delà, les fusions d'une colonne forment une seule question
 MAX_FILL_SHARE = 0.4  # au-delà, remplir reviendrait à inventer la colonne
@@ -365,8 +366,8 @@ def _fill(
             return []
         texts = [_number_text(value, column.decimal) for value in (median, mean)]
         options = (
-            Option(Method.MEDIAN, f"Valeur médiane : {texts[0]}", texts[0]),
-            Option(Method.MEAN, f"Moyenne : {texts[1]}", texts[1]),
+            Option(Method.MEDIAN, f"Valeur médiane : {written(median)}", texts[0]),
+            Option(Method.MEAN, f"Moyenne : {written(mean)}", texts[1]),
         )
     else:
         best = db.execute(

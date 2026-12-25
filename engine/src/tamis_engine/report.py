@@ -132,7 +132,13 @@ def write_report(path: Path, result: dict[str, Any], cube: dict[str, Any]) -> No
 
     pdf.heading("Graphiques")
     measures = {m["id"]: m for m in cube["measures"]}
-    measures["rows"] = {"id": "rows", "label": "Nombre de lignes", "role": "sum", "unit": None}
+    measures["rows"] = {
+        "id": "rows",
+        "label": "Nombre de lignes",
+        "role": "sum",
+        "unit": None,
+        "value": None,
+    }
     for chart in result["dashboard"]["charts"]:
         match chart["type"]:
             case "line":
@@ -184,7 +190,9 @@ def _show(measure: dict[str, Any], value: float) -> str:
 def _title(pdf: Report, measure: dict[str, Any], suffix: str, height: float) -> None:
     pdf.room(height + 14)
     pdf.ln(3)
-    how = {"sum": "total", "mean": "moyenne", "rate": "part de « Oui »"}[measure["role"]]
+    how = {"sum": "total", "mean": "moyenne", "rate": f"part de « {measure['value'] or 'Oui'} »"}[
+        measure["role"]
+    ]
     name = measure["label"] if measure["id"] == "rows" else f"{measure['label']} ({how})"
     pdf.write_text(f"{name} {suffix}", 11, bold=True)
     pdf.ln(1.5)

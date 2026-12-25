@@ -3,6 +3,7 @@
 Aucun nombre n'est écrit en dur : chacun vient d'une Figure du constat.
 """
 
+from collections import Counter
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -11,6 +12,13 @@ from tamis_engine.columns import plain_name
 from tamis_engine.wording import BAD, GOOD, number, words
 
 MAX_DECISIONS = 8
+# Varier les sujets : dix corrélations à la suite n'aident pas à décider.
+MAX_PER_KIND = {
+    FindingKind.COMPARISON: 5,
+    FindingKind.CORRELATION: 2,
+    FindingKind.TREND: 2,
+    FindingKind.ANOMALY: 2,
+}
 
 
 class Confidence(StrEnum):
@@ -66,7 +74,17 @@ def decide(analysis: Analysis, quality: int, objective: str = "") -> Conclusion:
         return level, -related, -abs(finding.effect), finding.id
 
     pairs = [(f, _decision(f, quality, analysis.time)) for f in analysis.findings]
-    decisions = tuple(decision for _, decision in sorted(pairs, key=rank))[:MAX_DECISIONS]
+    kinds, segments = Counter[FindingKind](), set[tuple[str, str | None]]()
+    kept: list[Decision] = []
+    for finding, decision in sorted(pairs, key=rank):
+        segment = (finding.dimension.id, finding.segment) if finding.dimension else None
+        if kinds[finding.kind] == MAX_PER_KIND[finding.kind] or segment in segments:
+            continue
+        kinds[finding.kind] += 1
+        if segment:
+            segments.add(segment)
+        kept.append(decision)
+    decisions = tuple(kept[:MAX_DECISIONS])
     message = None
     if not any(d.confidence is not Confidence.LOW for d in decisions):
         if analysis.tests:
@@ -156,6 +174,11 @@ def _comparison(f: Finding) -> tuple[str, str, str]:
     size = next((x.text for x in f.figures if x.id == "percent"), f["gap"].text)
     average = "" if f.measure.role is Role.RATE else ", en moyenne par ligne,"
     title = f"{where} : {_subject(f.measure)}{average} {size} {side} du reste"
+    if f["mean"].value < 0 < f["rest"].value:  # changer de signe dit plus qu'un écart
+        title = (
+            f"{where} : {_subject(f.measure)} négative, {f['mean'].text} en moyenne par ligne,"
+            f" contre {f['rest'].text} pour le reste"
+        )
     evidence = (
         f"{f['mean'].text} sur {f['rows'].text} lignes, contre {f['rest'].text} sur"
         f" {f['rest_rows'].text} autres lignes. L'écart réel se situe très probablement entre"
