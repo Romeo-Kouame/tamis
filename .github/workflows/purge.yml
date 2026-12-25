@@ -1,4 +1,4 @@
-# Chaque nuit : efface en ligne les fichiers expirés et les vieilles lignes. Un échec envoie un e-mail.
+# Chaque nuit : efface en ligne les fichiers expirés et les vieilles lignes. Un échec envoie un e-mail qui l'explique.
 # Ce journal est public : il ne montre que le nombre d'échecs.
 name: Purge
 on:
@@ -6,7 +6,9 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
+  issues: write
 concurrency: purge
 
 jobs:
@@ -14,14 +16,36 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Effacer ce qui a expiré
         env:
           JETON: ${{ secrets.MAINTENANCE_TOKEN }}
         run: |
           # Le jeton passe par l'entrée de curl, pas par sa ligne de commande.
-          printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
-            curl --config - --silent --show-error --fail --request POST \
+          code=$(printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
+            curl --config - --silent --show-error --request POST \
               --retry 4 --retry-delay 20 --retry-all-errors --max-time 180 \
-              --output reponse.json https://tamis-api-production.up.railway.app/v1/maintenance/purge
-          echo "Échecs : $(jq .failures reponse.json)"
-          jq --exit-status '.failures == 0' reponse.json > /dev/null
+              --output reponse.json --write-out '%{http_code}' \
+              https://tamis-api-production.up.railway.app/v1/maintenance/purge) || true
+          if [ "$code" != 200 ]; then
+            echo "purge $code" >> pannes.txt
+            echo "::error::Purge non faite (réponse $code)."
+            exit 1
+          fi
+          echecs=$(jq --exit-status '.failures' reponse.json)
+          echo "Échecs : $echecs"
+          if [ "$echecs" != 0 ]; then
+            echo "purge echecs-$echecs" >> pannes.txt
+            exit 1
+          fi
+      # Le ticket part par e-mail, avec la cause probable et quoi faire. Son texte : scripts/alerte.py.
+      - name: Prévenir, ou annoncer le retour à la normale
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSSI: ${{ job.status == 'success' }}
+        run: |
+          if [ "$REUSSI" = true ]; then python3 scripts/alerte.py purge --reussi
+          else python3 scripts/alerte.py purge --pannes pannes.txt; fi
