@@ -247,7 +247,13 @@ def _fact(finding: Finding, decision: Decision, used: int) -> _Fact:
     good = favorable(finding)
     content = {
         "constat": text,
-        "effet": "inconnu" if good is None else "favorable" if good else "défavorable",
+        "effet": "contradictoire selon la mesure : ne pas trancher"
+        if decision.mixed
+        else "inconnu"
+        if good is None
+        else "favorable"
+        if good
+        else "défavorable",
         "confiance": CONFIDENCE_NAMES[decision.confidence],
         "reperes": marks,
     }
