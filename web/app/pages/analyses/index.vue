@@ -77,7 +77,7 @@ async function supprimer() {
 
 <template>
   <div class="w page">
-    <div class="tete">
+    <div class="tete une">
       <h1>Vos analyses</h1>
       <NuxtLink v-if="taches?.length" class="btn principal" to="/analyses/nouvelle">Nouvelle analyse</NuxtLink>
     </div>
@@ -114,10 +114,11 @@ async function supprimer() {
 
 <style scoped>
 .page { display: grid; gap: 32px; padding-block: clamp(32px, 5vw, 64px) 96px; }
+@media (min-width: 1000px) { .page { padding-top: 0; } .tete { padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); } }
 .tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
 .ligne { height: 84px; margin-top: 12px; }
 .liste { position: relative; margin: 0; padding: 0; list-style: none; }
-.liste li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 230px 110px 44px; gap: 12px 28px; align-items: center; min-height: 96px; padding-block: 18px; border-top: 1px solid var(--trait); }
+.liste li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 230px 110px 44px; gap: 12px 28px; align-items: center; min-height: 96px; padding-block: 18px; border-top: 1px solid var(--trait); text-align: left; }
 .liste li:hover { background: linear-gradient(90deg, transparent, var(--brume) 12% 88%, transparent); }
 h2 { font-size: clamp(19px, 2vw, 23px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .nom { display: grid; gap: 4px; }

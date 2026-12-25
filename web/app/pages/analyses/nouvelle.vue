@@ -9,6 +9,13 @@ const { public: { analyseUrl } } = useRuntimeConfig()
 
 const fichier = shallowRef<File>(), refus = ref(''), survol = ref(false)
 const objectif = ref(''), mode = ref<'review' | 'auto'>('review'), ia = ref(true)
+const suite = computed(() => [
+  ['Tamis lit le fichier', 'Il reconnaît les colonnes et mesure la qualité des données.'],
+  ...(mode.value === 'review'
+    ? [['Vous vérifiez les colonnes', 'Le type et la confidentialité de chacune se corrigent ici.'], ['Vous validez les corrections', 'Rien de risqué ne change sans votre accord.']]
+    : [['Tamis corrige sans risque', 'Les corrections qui demandent un avis ne sont pas appliquées. Elles sont signalées dans le résultat.']]),
+  ['Vous lisez les décisions', 'Chacune montre sa preuve et son niveau de confiance. Vos fichiers restent accessibles 7 jours.'],
+])
 const etat = ref<EtatEnvoi>('repos'), envoye = ref(0), message = ref('')
 const actif = computed(() => etat.value === 'envoi')
 /* Même clé pour chaque nouvel essai de la même demande : une coupure ne crée pas deux analyses. */
@@ -93,7 +100,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
 <template>
   <div class="w page">
-    <h1>Que <span class="lie">voulez-vous</span> savoir ?</h1>
+    <div class="une"><h1>Que <span class="lie">voulez-vous</span> savoir ?</h1></div>
     <form @submit.prevent="lancer">
       <fieldset class="saisie" :disabled="actif">
         <legend class="cache">Votre analyse</legend>
@@ -119,12 +126,32 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
       </fieldset>
       <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
     </form>
+    <aside>
+      <h2>Ce qui va se passer</h2>
+      <TransitionGroup name="suite" tag="ol"><li v-for="s in suite" :key="s[0]"><strong>{{ s[0] }}</strong><p>{{ s[1] }}</p></li></TransitionGroup>
+    </aside>
   </div>
 </template>
 
 <style scoped>
 .page { display: grid; gap: 36px; max-width: 820px; padding-block: clamp(32px, 5vw, 64px) 96px; }
 .lie { white-space: nowrap; }
+aside { display: none; }
+/* Sur ordinateur, la suite s'explique à côté du formulaire et change avec le mode choisi. */
+@media (min-width: 1000px) {
+  .page { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px clamp(56px, 7vw, 128px); max-width: var(--large); padding-top: 0; align-items: start; }
+  .une { grid-column: 1 / -1; padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); }
+  aside { display: grid; gap: 24px; position: sticky; top: 32px; }
+  aside h2 { font-size: clamp(24px, 2vw, 32px); }
+  aside ol { position: relative; display: grid; counter-reset: rang; }
+  aside li { counter-increment: rang; position: relative; padding: 0 0 26px 52px; }
+  aside li::before { content: counter(rang); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--indigo); color: #fff; font-weight: 700; }
+  aside li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 36px; bottom: 10px; width: 2px; background: var(--trait); }
+  aside li p { margin-top: 4px; text-align: left; color: var(--gris); }
+  .suite-enter-active, .suite-leave-active, .suite-move { transition: opacity .3s, transform .45s var(--sortie); }
+  .suite-enter-from, .suite-leave-to { opacity: 0; }
+  .suite-leave-active { position: absolute; }
+}
 form { display: grid; gap: 32px; }
 fieldset { margin: 0; padding: 0; border: 0; }
 .saisie { display: grid; gap: 32px; transition: opacity .2s; }

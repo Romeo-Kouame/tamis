@@ -83,7 +83,7 @@ const ERREURS = [
 
 <template>
   <div class="w doc">
-    <header>
+    <header class="une">
       <h1>Un fichier, une question, trois appels</h1>
       <p>Envoyez un CSV ou un classeur Excel depuis votre programme. Tamis nettoie les données, les analyse, puis renvoie des décisions avec leurs preuves.</p>
     </header>
@@ -162,6 +162,18 @@ section { display: grid; gap: 20px; scroll-margin-top: 24px; }
 section h2 { font-size: clamp(26px, 3vw, 36px); }
 section > p { max-width: 68ch; }
 code { padding: 1px 6px; border-radius: 5px; background: var(--brume); font-family: var(--mono); font-size: .94em; overflow-wrap: anywhere; }
+@media (min-width: 1000px) {
+  .doc { padding-top: 0; }
+  header { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); margin-bottom: 24px; }
+}
+/* Grand écran : l'explication à gauche, l'exemple à droite, qui reste en vue pendant la lecture. */
+@media (min-width: 1600px) {
+  .doc { grid-template-columns: 180px minmax(0, 1fr); }
+  section:has(> figure) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 48px; align-items: start; }
+  section h2 { grid-column: 1 / -1; }
+  section > figure { grid-area: 2 / 2 / span 3; position: sticky; top: 24px; }
+  section:has(> figure) > :not(h2, figure) { grid-column: 1; }
+}
 @media (max-width: 820px) {
   .doc { grid-template-columns: minmax(0, 1fr); }
   nav ul { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; border-block: 1px solid var(--trait); }

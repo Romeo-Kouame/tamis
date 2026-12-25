@@ -16,7 +16,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
   let montre = 0, cible = 0, large = false
 
   /* Zone du titre, où aucun grain ne doit gêner la lecture. */
-  const cache = (x: number) => large && x < Math.max(w * .03, (w - 1160) / 2) + 590
+  const cache = (x: number) => large && x < Math.max(w * .03, (w - Math.min(1520, Math.max(1160, w * .82))) / 2) + Math.max(590, w * .36)
 
   function mesurer() {
     w = cv.clientWidth

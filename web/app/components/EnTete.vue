@@ -33,7 +33,7 @@ async function quitter() {
 </script>
 
 <template>
-  <header @keydown.esc="fermer">
+  <header :class="{ indigo: route.path === '/' }" @keydown.esc="fermer">
     <div class="w">
       <NuxtLink class="accueil" to="/" aria-label="Tamis, accueil"><LogoTamis /></NuxtLink>
       <nav id="menu" :class="{ ouvert }" aria-label="Menu principal">
@@ -59,7 +59,9 @@ async function quitter() {
 </template>
 
 <style scoped>
-header { position: relative; z-index: 10; border-bottom: 1px solid var(--trait); background: var(--surface); }
+header { position: relative; z-index: 10; border-bottom: 1px solid var(--trait); background: var(--surface); color: var(--encre); }
+/* L'en-tête se fond dans l'aplat indigo qui le suit. */
+.indigo { --encre: #fff; --surface: var(--indigo); --action: #aab1ff; --brume: #ffffff1f; --trait: transparent; }
 .w { display: flex; align-items: center; gap: 4px 20px; min-height: 64px; }
 .accueil { display: flex; align-items: center; min-height: 44px; text-decoration: none; border-radius: 6px; }
 nav { display: flex; gap: 4px; margin-left: auto; }
@@ -67,6 +69,14 @@ nav > * { display: inline-flex; align-items: center; min-height: 44px; padding: 
 nav > :hover { background: var(--brume); }
 nav > .router-link-exact-active, nav > .ici { font-weight: 600; box-shadow: inset 0 -3px 0 var(--action); border-radius: 0; }
 .menu { display: none; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+@media (min-width: 1000px) {
+  header { --encre: #fff; --surface: var(--indigo); --action: #aab1ff; --brume: #ffffff1f; --trait: transparent; }
+  .w { min-height: 80px; }
+  /* L'accueil commence sous l'en-tête : la scène occupe tout l'écran. */
+  .indigo { margin-bottom: -81px; background: none; }
+  nav > * { padding-inline: 16px; }
+  nav > .router-link-exact-active, nav > .ici { box-shadow: inset 0 -3px 0 #fff; }
+}
 @media (max-width: 720px) {
   .accueil { margin-right: auto; }
   .w { gap: 4px; }

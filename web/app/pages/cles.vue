@@ -57,7 +57,7 @@ async function revoquer() {
 
 <template>
   <div class="w page">
-    <div class="tete">
+    <div class="tete une">
       <div>
         <h1>Clés API</h1>
         <p class="muet">Une clé par personne ou par projet. Chacune ne voit que ses propres analyses.</p>
@@ -108,6 +108,7 @@ async function revoquer() {
 
 <style scoped>
 .page { display: grid; gap: 32px; padding-block: clamp(32px, 5vw, 64px) 96px; }
+@media (min-width: 1000px) { .page { padding-top: 0; } .tete { padding-block: clamp(48px, 5vw, 88px) clamp(56px, 5.5vw, 96px); } }
 .tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
 .tete > div { display: grid; gap: 10px; }
 .liste { margin: 0; padding: 0; list-style: none; }

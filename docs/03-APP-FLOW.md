@@ -49,6 +49,7 @@ Présente Tamis en une phrase, puis en quatre temps par une scène 3D qui suit l
 |---|---|
 | « Voir la démo » (bouton principal) | Ouvre `/demo` |
 | « Documentation de l'API » | Ouvre `/documentation` |
+| Étape du fil, sur ordinateur (« Le tri », « Par mois »…) | La page défile jusqu'à cette étape de la scène |
 | « Voir la preuve » | La carte de décision devient un graphique : carte de chaleur, barres par période ou total |
 | « Connexion » | Ouvre `/connexion`, ou `/analyses` si la session est active |
 
@@ -182,6 +183,7 @@ Quatre onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse
 | « Chaleur » ou « Surfaces » | Les cases du croisement changent de taille et de place, sans changer de valeur |
 | Agrandir la courbe | Montre les périodes en détail et compare à la période précédente, si elle existe |
 | « Lien », « Par catégorie », « Répartition » | Les mêmes lignes se rangent autrement. Au-delà de 400 lignes, un échantillon tiré au hasard est affiché et annoncé. |
+| « Volume », dès trois mesures | Une troisième mesure donne la profondeur. « En biais », « De face », « De dessus », « De côté », les flèches ou un glissement changent l'angle. Absent si l'appareil ne sait pas l'afficher. |
 | Cliquer sur une case de la matrice des liens | Ouvre les lignes des deux mesures. La matrice apparaît à partir de 4 mesures. |
 | Onglet Qualité : déplacer le curseur ou « Revoir le nettoyage » | La maille traverse la carte et montre les données avant puis après |
 | Cliquer sur l'étiquette d'un filtre actif | Retire ce filtre. « Tout effacer » les retire tous. |

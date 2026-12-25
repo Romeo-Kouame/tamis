@@ -99,16 +99,17 @@ const APPEL = `curl ${API}/v1/jobs \\
         <h2>À vous de tamiser</h2>
         <p>La démo parcourt une analyse complète : {{ nombre(resultatDemo.rows + doublons) }} ventes fictives, des corrections à valider, puis des décisions que vous pouvez vérifier.</p>
         <NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink>
+        <FaitsPage :faits="faitsDe(resultatDemo)" />
       </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.scene h1 { font-size: clamp(36px, 5.4vw, 72px); letter-spacing: -.025em; line-height: 1.02; max-width: 12ch; }
-.scene h2 { font-size: clamp(30px, 4.2vw, 54px); max-width: 11ch; }
-.scene p { max-width: 38ch; margin-top: 20px; font-size: 18px; color: #e6e8ff; }
-.scene .note { font-size: 15px; }
+.scene h1 { font-size: clamp(36px, 5.2vw, 100px); letter-spacing: -.025em; line-height: 1.02; max-width: 12ch; }
+.scene h2 { font-size: clamp(30px, 4.2vw, 80px); max-width: 11ch; }
+.scene p { max-width: 38ch; margin-top: 20px; font-size: clamp(18px, 1.15vw, 22px); color: #e6e8ff; }
+.scene .note { max-width: none; font-size: 15px; text-align: left; }
 .scene .rang { margin-top: 28px; }
 .scene :focus-visible, .appel :focus-visible { outline-color: #fff; }
 .bloc { display: grid; gap: 32px; padding-block: clamp(64px, 9vw, 120px); }
@@ -121,7 +122,7 @@ const APPEL = `curl ${API}/v1/jobs \\
 .texte { display: grid; gap: 18px; justify-items: start; }
 .texte p { max-width: 48ch; }
 .preuve { background: var(--surface); border-radius: 18px; padding: clamp(20px, 3vw, 36px); }
-.phrase { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.6; min-height: 6.4em; }
+.phrase { text-align: left; hyphens: manual; font-size: clamp(20px, 2.3vw, 26px); line-height: 1.6; min-height: 6.4em; }
 .repere { display: inline-block; padding: 0 8px; border-radius: 7px; background: var(--brume); color: var(--action); font: 500 .82em/1.6 var(--mono); white-space: nowrap; transition: background .3s calc(var(--n) * 90ms), color .3s calc(var(--n) * 90ms); }
 .repere.rempli { background: var(--ok-f); color: var(--ok); }
 .repere span { display: inline-block; }
@@ -138,5 +139,16 @@ code { font-family: var(--mono); color: var(--action); margin-right: 8px; }
 .appel .w { display: grid; justify-items: start; gap: 20px; padding-block: clamp(64px, 9vw, 120px); }
 .appel h2 { font-size: clamp(36px, 6vw, 80px); }
 .appel p { max-width: 52ch; font-size: 18px; color: #dfe2ff; }
+/* Sur ordinateur : titres à gauche, texte à droite, et le bilan de la démo à côté du dernier appel. */
+@media (min-width: 1000px) {
+  .btn { min-height: 56px; padding-inline: 28px; }
+  .bloc:not(.api) .intro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 72px; align-items: end; margin-bottom: 16px; }
+  .intro > p, .texte p, .appel p { font-size: clamp(18px, 1.1vw, 21px); }
+  .preuve { padding: clamp(36px, 3.4vw, 60px); border-radius: 24px; }
+  .appel .w { grid-template-columns: minmax(0, 1fr) auto; column-gap: 96px; }
+  .appel :deep(.faits) { --gris: #d3d8ff; grid-area: 1 / 2 / span 3; align-self: center; flex-direction: column; gap: 36px; }
+  .appel :deep(.faits dt) { max-width: none; }
+  .appel h2 { font-size: clamp(56px, 6.4vw, 116px); }
+}
 @media (max-width: 820px) { .principe .w, .api { grid-template-columns: minmax(0, 1fr); } }
 </style>

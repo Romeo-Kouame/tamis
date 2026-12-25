@@ -29,7 +29,9 @@ const VUES = [
   { vise: [0, -15.5, 0], dir: [0.24, 0.34, 1], l: 40, h: 16 },
   { vise: [0, -17.5, 0.5], dir: [-0.46, 0.8, 1], l: 45, h: 25 },
 ] as const
-const INTRO = 1.9
+const INTRO = 2.8
+/** Plus petit, plus lent : une étape se déroule en deux secondes environ, même si le lecteur défile d'un coup. */
+const RAPPEL = 2.7
 
 export function creerScene(o: Options) {
   const rendu = new WebGLRenderer({ canvas: o.toile, antialias: true, alpha: true, powerPreference: 'low-power' })
@@ -116,7 +118,7 @@ export function creerScene(o: Options) {
     if (g.produit === o.devant) nommer(o.mois[g.mois!]!, new Vector3(g.x, SOL, g.z + 2.2), 3, '-50%, 0', g.mois! % 11 ? 'secondaire' : '')
   }
 
-  let largeur = 1, hauteur = 1, cible = 0, p = 0, avant = 0, demande = 0, arrete = false, pret = false
+  let largeur = 1, hauteur = 1, cible = 0, p = 0, elan = 0, avant = 0, demande = 0, arrete = false, pret = false
   let intro = o.calme ? INTRO : 0, lentes = 0, mesurees = 0
   const penche = new Vector2(), voulu = new Vector2()
   const a = new Vector3(), b = new Vector3(), pos = new Vector3(), vise = new Vector3()
@@ -125,28 +127,45 @@ export function creerScene(o: Options) {
   function cadrer(e: number, dans: Vector3) {
     const v = VUES[e]!, tan = Math.tan(camera.fov * Math.PI / 360)
     // Le texte occupe une partie de l'image : seul le reste compte pour cadrer.
-    const libreL = largeur >= 900 ? 0.58 : 0.94, libreH = largeur >= 900 ? 0.86 : 0.5
+    const libreL = largeur >= 900 ? 0.54 : 0.94, libreH = largeur >= 900 ? 0.86 : 0.5
     const recul = Math.max(v.h / (2 * tan * libreH), v.l / (2 * tan * libreL * largeur / hauteur))
     return dans.set(v.dir[0], v.dir[1], v.dir[2]).normalize().multiplyScalar(recul)
   }
 
+  /* Le groupe sous le pointeur s'éclaire. */
+  let vif: Groupe3D | null = null
+  const eclaire = (i: number) => {
+    const g = o.grains[i]
+    return !!vif && !!g && g.produit === vif.produit && (vif.mois === null || vif.mois === g.mois)
+  }
   function placer() {
     const s = Math.min(2, Math.floor(p)), u = p - s, de = poses[s]!, vers = poses[s + 1]!, c0 = teintes[s]!, c1 = teintes[s + 1]!
     const m = grains.instanceMatrix.array as Float32Array, c = grains.instanceColor!.array as Float32Array
+    // Le geste du tamiseur : le tamis va et vient pendant que les grains passent, et s'arrête avec eux.
+    const secousse = s === 0 ? Math.sin(u * Math.PI) * Math.sin(u * 34) * 0.75 : 0
+    tamis.position.x = secousse
+    tamis.rotation.z = -secousse * 0.02
     for (let i = 0; i < total; i++) {
-      const j = i * 4, d = s === 0 ? retard[i]! : alea[i]!, k = douce(Math.min(1, Math.max(0, (u * 1.7 - d * 0.7))))
+      const j = i * 4, d = s === 0 ? retard[i]! : alea[i]!, k = douce(Math.min(1, Math.max(0, (u * 2.1 - d * 1.1))))
+      let naissance = 1
       let y = de[j + 1]! + (vers[j + 1]! - de[j + 1]!) * k
       if (s === 2) y += Math.sin(k * Math.PI) * (2 + d * 5)
       if (intro < INTRO && s === 0) {
-        const t = Math.min(1, Math.max(0, (intro - retard[i]! * 1.1) / 0.8))
-        y += 24 * (1 - t * t)
+        const t = Math.min(1, Math.max(0, (intro - retard[i]! * 1.6) / 1.2))
+        // Sur téléphone, les grains naissent juste au-dessus du tamis : ils ne passent pas derrière le texte.
+        y += (petit ? 5 : 24) * (1 - t * t)
+        if (petit) naissance = Math.min(1, t * 3)
       }
-      const taille = de[j + 3]! + (vers[j + 3]! - de[j + 3]!) * k, q = i * 16
+      const taille = (de[j + 3]! + (vers[j + 3]! - de[j + 3]!) * k) * naissance, q = i * 16
       m[q] = m[q + 5] = m[q + 10] = taille
-      m[q + 12] = de[j]! + (vers[j]! - de[j]!) * k
+      m[q + 12] = de[j]! + (vers[j]! - de[j]!) * k + secousse * (o.grains[i] ? 1 - k : 1)
       m[q + 13] = y
       m[q + 14] = de[j + 2]! + (vers[j + 2]! - de[j + 2]!) * k
-      for (let n = i * 3; n < i * 3 + 3; n++) c[n] = c0[n]! + (c1[n]! - c0[n]!) * k
+      const blanc = vif && eclaire(i) ? 0.6 : 0
+      for (let n = i * 3; n < i * 3 + 3; n++) {
+        const base = c0[n]! + (c1[n]! - c0[n]!) * k
+        c[n] = base + (1 - base) * blanc
+      }
     }
     grains.instanceMatrix.needsUpdate = grains.instanceColor!.needsUpdate = true
 
@@ -180,8 +199,14 @@ export function creerScene(o: Options) {
     const suite = avant > 0
     avant = t
     if (suite) intro = Math.min(INTRO, intro + dt)
-    p += (cible - p) * (o.calme ? 1 : 1 - Math.exp(-dt * 9))
-    if (Math.abs(cible - p) < 0.0008) p = cible
+    // Ressort sans rebond : départ et arrivée doux, vitesse limitée quel que soit le défilement.
+    const ecart = p - cible, pousse = (elan + RAPPEL * ecart) * dt, frein = Math.exp(-RAPPEL * dt)
+    elan = (elan - RAPPEL * pousse) * frein
+    p = o.calme ? cible : Math.min(3, Math.max(0, cible + (ecart + pousse) * frein))
+    if (Math.abs(cible - p) < 0.0008 && Math.abs(elan) < 0.004) {
+      p = cible
+      elan = 0
+    }
     penche.lerp(voulu, 1 - Math.exp(-dt * 5))
     if (penche.distanceTo(voulu) < 0.002) penche.copy(voulu)
     placer()
@@ -213,7 +238,7 @@ export function creerScene(o: Options) {
     rendu.setSize(largeur, hauteur, false)
     camera.aspect = largeur / hauteur
     // Le sujet se décale pour laisser la place au texte : à droite sur grand écran, en bas sur téléphone.
-    if (largeur >= 900) camera.setViewOffset(largeur, hauteur, -largeur * 0.19, 0, largeur, hauteur)
+    if (largeur >= 900) camera.setViewOffset(largeur, hauteur, -largeur * 0.235, 0, largeur, hauteur)
     else camera.setViewOffset(largeur, hauteur, 0, -hauteur * 0.2, largeur, hauteur)
     camera.updateProjectionMatrix()
     demander()
@@ -222,6 +247,12 @@ export function creerScene(o: Options) {
   /* Survol : quel groupe de lignes est sous le pointeur ? */
   const viseur = new Raycaster(), boite = new Box3(), touche = new Vector3()
   function pointer(x: number, y: number): Groupe3D | null {
+    const avantLui = vif
+    vif = viserGroupe(x, y)
+    if (vif !== avantLui) demander()
+    return vif
+  }
+  function viserGroupe(x: number, y: number): Groupe3D | null {
     const e = Math.round(p)
     if (e < 2 || Math.abs(p - e) > 0.05) return null
     viseur.setFromCamera(new Vector2(x / largeur * 2 - 1, 1 - y / hauteur * 2), camera)
@@ -255,6 +286,7 @@ export function creerScene(o: Options) {
       if (voulue === cible) return
       cible = voulue
       if (e > 0.1) intro = INTRO
+      vif = null
       demander()
     },
     pencher(x: number, y: number) {
@@ -263,6 +295,10 @@ export function creerScene(o: Options) {
       demander()
     },
     pointer,
+    quitter() {
+      if (vif) demander()
+      vif = null
+    },
     recaler,
     detruire() {
       arrete = true

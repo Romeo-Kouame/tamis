@@ -38,6 +38,7 @@ async function envoyer() {
 <template>
   <div class="w page">
     <div class="texte">
+      <TamisAnime class="tamis" mode="accueil" aria-hidden="true" />
       <h1>Votre espace d'analyse</h1>
       <p>Cet accès est réservé au propriétaire de Tamis. Pour voir une analyse complète sans compte, ouvrez la <NuxtLink to="/demo">démo</NuxtLink>. Pour utiliser l'API, demandez une clé. La <NuxtLink to="/documentation">documentation</NuxtLink> explique comment faire.</p>
     </div>
@@ -56,5 +57,15 @@ async function envoyer() {
 .texte { display: grid; gap: 18px; }
 .texte p { max-width: 52ch; font-size: 18px; }
 form { display: grid; gap: 20px; }
+.tamis { display: none; }
+/* Sur ordinateur, deux moitiés : le tamis à gauche, le formulaire à droite. */
+@media (min-width: 1000px) {
+  .page { grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr); gap: 0; max-width: none; padding: 0; min-height: calc(100svh - 80px); align-items: stretch; }
+  .texte { --action: #fff; position: relative; align-content: start; padding: clamp(56px, 6vw, 112px) 40px 56px max(3vw, (100vw - var(--large)) / 2); background: var(--indigo); color: #fff; }
+  .texte > :not(.tamis) { position: relative; max-width: 400px; }
+  .texte h1 { font-size: clamp(40px, 3.3vw, 60px); }
+  .tamis { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  form { width: min(440px, 100%); padding: 40px 32px; place-self: center; }
+}
 @media (max-width: 820px) { .page { grid-template-columns: minmax(0, 1fr); } }
 </style>

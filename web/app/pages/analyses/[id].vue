@@ -165,13 +165,16 @@ const titre = computed(() => {
       <div v-else class="squelette" style="height: 54px; width: min(560px, 90%)" /><div class="squelette" style="height: 320px" />
     </div>
     <template v-else>
+      <div class="une">
       <nav aria-label="Fil d'Ariane"><NuxtLink to="/analyses">Analyses</NuxtLink><span aria-hidden="true">/</span><span class="muet">{{ tache.file.name }}</span></nav>
       <div ref="haut" class="haut" tabindex="-1">
-        <h1 :style="{ viewTransitionName: relie ? 'analyse' : undefined }">{{ titre }}</h1>
+        <TitreLie :texte="titre" :style="{ viewTransitionName: relie ? 'analyse' : undefined }" />
+        <FaitsPage v-if="resultat && tache.status === 'completed'" :faits="faitsDe(resultat)" />
         <p class="muet">
           {{ tache.objective && tache.status !== 'completed' && titre !== tache.objective ? `${lier(`« ${tache.objective} »`)} ` : '' }}{{ poids(tache.file.bytes) }}{{ resultat ? `, ${nombre(resultat.rows)} lignes après nettoyage` : tache.rows ? `, ${nombre(tache.rows)} lignes` : '' }}.
           <template v-if="tache.expires_at && tache.status !== 'expired'">Résultats accessibles jusqu'au {{ dateLongue(tache.expires_at) }}.</template>
         </p>
+      </div>
       </div>
       <p v-if="refus" class="avis erreur" role="alert">{{ refus }}</p>
 
@@ -218,7 +221,8 @@ const titre = computed(() => {
 
 <style scoped>
 .page { display: grid; gap: 28px; padding-block: 20px 72px; }
-nav { display: flex; align-items: center; gap: 10px; margin-bottom: -16px; }
+nav { display: flex; align-items: center; gap: 10px; }
+.une { display: grid; gap: 12px; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; }
 nav .muet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .haut { display: grid; gap: 12px; outline: none; }
@@ -236,6 +240,13 @@ legend { margin-bottom: 14px; padding: 0; }
 fieldset label { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 18px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--champ); font-size: 18px; cursor: pointer; transition: box-shadow .2s, background .2s; overflow-wrap: anywhere; }
 .pris { background: var(--brume); box-shadow: inset 0 0 0 2px var(--action); }
 fieldset input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
+@media (min-width: 1000px) {
+  .page { padding-top: 0; }
+  .une { padding-block: 12px clamp(48px, 5vw, 88px); }
+  .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: end; padding-top: clamp(16px, 2.4vw, 40px); }
+  .haut .faits { grid-area: 1 / 2 / span 2; }
+  .haut h1 { max-width: 16ch; }
+}
 .pied { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--trait); }
 .pied .lien { margin: 0 -8px; color: var(--gris); }
 </style>

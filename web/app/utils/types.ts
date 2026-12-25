@@ -1,4 +1,4 @@
-import { lier } from './nombres'
+import { lier, nombre } from './nombres'
 
 /* Formes échangées avec l'API et le moteur. */
 export type Niveau = 'high' | 'medium' | 'low'
@@ -71,6 +71,17 @@ export function lienProuve(res: Resultat, d: Decision): [string, string] | null 
   const f = d.finding.startsWith('correlation') ? res.findings.find(x => x.id === d.finding) : undefined
   const paire = [f?.measure?.id, f?.other?.id], ids = res.dashboard.sample?.measures.map(m => m.id) ?? []
   return paire.every(id => id && ids.includes(id)) ? paire as [string, string] : null
+}
+
+/** Un chiffre du bandeau de page. */
+export interface Fait { valeur: number, nom: string, suite?: string }
+export function faitsDe(res: Resultat): Fait[] {
+  const sures = res.decisions.filter(d => d.confidence === 'high').length, recues = res.cleaning?.flow.received
+  return [
+    { valeur: res.rows, nom: res.rows > 1 ? 'lignes gardées' : 'ligne gardée', suite: recues ? `sur ${nombre(recues)}` : undefined },
+    { valeur: res.quality.after.score, nom: 'qualité sur 100', suite: `${res.quality.before.score} avant` },
+    { valeur: res.decisions.length, nom: res.decisions.length > 1 ? 'décisions' : 'décision', suite: sures ? `dont ${sures} de confiance élevée` : 'aucune de confiance élevée' },
+  ]
 }
 
 /** Colle les guillemets à leur texte dans tout ce qui vient du moteur. */

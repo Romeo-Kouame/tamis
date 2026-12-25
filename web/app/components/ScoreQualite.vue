@@ -4,7 +4,7 @@ const CRITERES = [['completeness', 'Complétude'], ['validity', 'Validité'], ['
 </script>
 
 <template>
-  <div class="score">
+  <div class="score" :class="{ bilan: avant }">
     <div>
       <p class="note num"><strong>{{ qualite.score }}</strong> sur 100</p>
       <p class="muet">{{ avant ? `Score après nettoyage, ${avant.score} avant` : 'Score de qualité du fichier' }}</p>
@@ -37,6 +37,18 @@ dd > :last-child { width: 126px; flex: none; }
 .barre i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--s1); transform-origin: left; animation: pousse .6s var(--sortie) calc(var(--n) * 60ms) both; }
 .barre b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--encre); }
 @keyframes pousse { from { transform: scaleX(0); } }
+/* Sur ordinateur, le score final est déjà dans le bandeau : ici, ses quatre critères côte à côte. */
+@media (min-width: 1000px) {
+  .bilan { grid-template-columns: minmax(0, 1fr); }
+  .bilan > :first-child { display: none; }
+  .bilan dl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .bilan dl div { display: grid; gap: 14px; }
+  .bilan dt { width: auto; font-weight: 600; }
+  .bilan dd { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+  .bilan dd > :last-child { width: auto; font: 800 clamp(34px, 2.8vw, 50px)/1 var(--titres); letter-spacing: -.02em; }
+  .bilan dd > :last-child span { font: 400 15px/1 "Atkinson Hyperlegible Next Variable", sans-serif; letter-spacing: 0; }
+  .bilan .barre { flex: none; }
+}
 @media (max-width: 820px) { .score { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { dt { width: 88px; } dl div, dd { gap: 10px; } dd > :last-child { width: auto; } }
 </style>

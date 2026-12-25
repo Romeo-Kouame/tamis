@@ -130,6 +130,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <button class="btn" type="button" @click="choisir(VIDE)">Effacer les filtres</button>
     </div>
     <template v-else>
+      <div class="planche" :class="`n${cube.period ? cartes.length : 0}`">
       <CadreGraphique
         v-if="cube.period" :titre="`${nomMesure(mesure)} par ${parPeriode}`" :detail="detailMesure(mesure)" :entetes="[cube.time_label ?? 'Période', nomMesure(mesure)]"
         :lignes="() => courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])"
@@ -139,7 +140,6 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
           @choisir="p => choisir({ ...selection, periode: p })"
         />
       </CadreGraphique>
-      <div class="grille">
         <CadreGraphique
           v-for="c in cartes" :key="c.d.id" :titre="`${nomMesure(c.m)} par ${c.d.label.toLowerCase()}`" :detail="detailMesure(c.m)" :entetes="[c.d.label, nomMesure(c.m)]"
           :lignes="() => [...c.barres].sort((a, b) => b.valeur - a.valeur).map(b => [b.nom, ecrire(c.m, b.valeur)])"
@@ -189,6 +189,25 @@ select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); bord
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; align-items: start; }
 .sous-titre { font-size: clamp(24px, 3vw, 32px); margin-top: 40px; }
 .grille { margin-top: 24px; }
+.planche { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; margin-top: 28px; align-items: start; }
+.planche:not(.n0) > :first-child { grid-column: 1 / -1; }
+/* Sur ordinateur, la courbe et la première comparaison se lisent côte à côte, et le choix de mesure reste en vue. */
+@media (min-width: 1100px) {
+  .planche:is(.n1, .n2, .n3, .n4) { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 40px; }
+  .planche:not(.n0) > * { grid-column: span 4; }
+  .planche:is(.n1, .n3) > :first-child { grid-column: span 8; }
+  .planche:is(.n2) > :first-child { grid-column: span 6; }
+  .planche.n2 > :not(:first-child) { grid-column: span 3; }
+  .planche.n3 > :nth-child(n + 3) { grid-column: span 6; }
+  .planche.n4 > :first-child { grid-column: 1 / -1; }
+  .planche.n4 > :not(:first-child) { grid-column: span 3; }
+  .tdb { gap: 24px; }
+  .tdb > .cadre { margin-top: 48px; scroll-margin-top: 150px; }
+  .mesures button { padding: 22px 26px; }
+}
+@media (min-width: 1100px) and (min-height: 760px) {
+  .mesures { position: sticky; top: 10px; z-index: 5; box-shadow: 0 14px 34px -22px #0b0f3a99; }
+}
 .rien { display: grid; justify-items: center; gap: 16px; padding: 56px 16px; border-radius: 18px; background: var(--brume); font-size: 18px; }
 @media (max-width: 480px) { .mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mesures button { padding: 14px 16px; } .mesures button:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
 </style>

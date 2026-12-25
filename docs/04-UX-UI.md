@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 2.0, refonte en cours (phase 3 : pages et écrans privés) |
+| **Version** | 2.1, refonte en cours (phase 5 : grand écran et scènes 3D) |
 | **Date** | 25 décembre 2026 |
 | **Documents de référence** | [PRD 1.0](01-PRD.md), [App Flow 1.0](03-APP-FLOW.md) |
 | **Référence de la refonte** | Accueil et démo du site |
@@ -104,12 +104,12 @@ Un état associe toujours couleur, signe et mot.
 
 | Usage | Taille | Graisse | Interligne |
 |---|---|---|---|
-| Titre d'accueil | 36 à 72 px | 800 | 1,02 |
-| Titre de page | 30 à 54 px | 800 | 1,05 |
+| Titre d'accueil | 36 à 100 px | 800 | 1,02 |
+| Titre de page | 32 à 76 px | 800 | 1,05 |
 | Grand chiffre | 64 à 116 px | 800 | 0,95 |
 | Titre de section | 24 px | 700 | 1,2 |
 | Titre de carte | 18 px | 700 | 1,3 |
-| Texte | 16 px | 400 | 1,55 |
+| Texte | 16 px, jusqu'à 18 px sur grand écran | 400 | 1,55 |
 | Texte secondaire | 14 px | 400 | 1,5 |
 | Indicateur clé | 30 px | 700 | 1,15 |
 
@@ -117,17 +117,21 @@ Un état associe toujours couleur, signe et mot.
 - Chiffres à largeur fixe dans les tableaux et indicateurs.
 - Format français : `1 248`, `12,6 %`, `3 avril 2025`.
 - Pas de texte tout en majuscules.
+- **Paragraphes justifiés**, avec coupure des mots. Les titres, les colonnes étroites et les valeurs restent alignés à gauche : justifiés, ils s'étireraient.
 
 ## 5. Mise en page
 
 - **Une scène dominante par écran**, en pleine largeur ; les détails en retrait. Pas de cadre systématique autour de chaque bloc.
-- **Largeur** : 1160 px maximum, marges de 16 px au moins.
+- **Largeur** : 82 % de l'écran, entre 1160 et 1520 px (`--large`) ; marges de 16 px au moins.
+- **Haut de page** : à partir de 1000 px, un aplat indigo de bord à bord porte le menu, le titre et les vrais chiffres de la page. La maille en marque le bas.
 - **Espacements** : 4, 8, 12, 16, 24, 32, 48, 64 px.
 - **Arrondis** : boutons et champs 10 px, cartes 14 px, grandes zones 18 px.
 - **Relief** : bordures fines et aplats, pas d'ombre, sauf sous une fenêtre de dialogue.
 
 | Écran | Adaptation |
 |---|---|
+| 1100 px ou plus | Tableau de bord en 12 colonnes, mesures toujours visibles, aperçu du graphique à côté de chaque décision |
+| 1000 px ou plus | Aplat indigo en haut de page |
 | Plus de 820 px | Plusieurs colonnes |
 | 820 px ou moins | Une colonne, indicateurs par deux |
 | 480 px ou moins | Boutons d'action sur toute la largeur |
@@ -149,7 +153,7 @@ Un état associe toujours couleur, signe et mot.
 | **Fenêtre de dialogue** | Titre en question, conséquence, deux boutons. Départ sur « Annuler ». |
 | **Message temporaire** | Pour les réussites simples. Une erreur reste affichée jusqu'à sa résolution. |
 
-**Icônes** : Lucide, trait de 1,75 px, taille 20 px, toujours avec un texte. Pas d'émoji.
+**Icônes** : Lucide, trait de 1,75 px, taille 20 px, avec un texte. Seuls le bouton de thème et ceux dont le dessin suffit (supprimer, tourner) s'affichent sans ; leur nom reste lu par les lecteurs d'écran. Pas d'émoji.
 
 ## 7. Graphiques
 
@@ -159,6 +163,7 @@ Un état associe toujours couleur, signe et mot.
 | Comparaison entre catégories | Barres horizontales triées |
 | Répartition d'une valeur | Histogramme |
 | Lien entre deux mesures | Nuage de points : un grain par ligne réelle, 400 au plus |
+| Lien entre trois mesures | Volume 3D, facultatif : il part du nuage à plat et y revient |
 | Liens entre toutes les mesures | Matrice, à partir de 4 mesures |
 | Chiffre unique | Indicateur, sans graphique |
 | Deux catégories croisées | Carte de chaleur, ou surfaces si aucun total n'est négatif |
@@ -168,7 +173,7 @@ Un état associe toujours couleur, signe et mot.
 - Le titre dit ce qui est mesuré ; l'unité est dessous.
 - Les barres partent toujours de zéro. Jamais deux échelles verticales.
 - Pas de camembert, de radar ni de jauge circulaire.
-- **3D** : interdite, sauf dans deux scènes validées, l'accueil et l'exploration à trois mesures. Elles ne remplacent jamais la preuve à plat, et une version légère existe toujours.
+- **3D** : interdite, sauf dans deux scènes validées, l'accueil et l'exploration à trois mesures. Elles ne remplacent jamais la preuve à plat, et une version légère existe toujours. De face, de dessus et de côté, le volume perd sa perspective : les distances y sont exactes.
 - Un graphique qui change de forme déplace ses éléments : une case devient une barre, elle n'est pas remplacée.
 - Au survol et au clavier : valeur exacte. Bouton « Voir en tableau » sur chaque graphique.
 - Quadrillage discret. Seules les valeurs utiles sont écrites.
@@ -186,15 +191,15 @@ Un état associe toujours couleur, signe et mot.
 
 | Écran | Élément dominant | Points clés |
 |---|---|---|
-| **Accueil** | Grains et tamis sur aplat indigo | « Voir la démo » en citron, puis les 8 étapes |
+| **Accueil** | Grains et tamis sur aplat indigo | « Voir la démo » en citron ; un fil de quatre étapes cliquables sur ordinateur |
 | **Démo** | Le résultat lui-même | Bandeau « Données fictives » permanent |
 | **Documentation** | Exemple de code copiable | Sommaire à gauche, en haut sur mobile |
-| **Connexion** | Formulaire centré | Une colonne, rien d'autre |
+| **Connexion** | Formulaire | Seul sur téléphone ; à côté du tamis sur ordinateur |
 | **Analyses** | Liste | État visible, objectif sous le nom du fichier |
-| **Nouvelle analyse** | Zone d'import | Une seule colonne, options ensuite |
+| **Nouvelle analyse** | Zone d'import | Options ensuite ; sur ordinateur, les étapes à venir selon le mode choisi |
 | **Vérification** | Tableau des données | Type modifiable dans l'en-tête de colonne |
 | **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant |
-| **Décisions** | Carte citron avec la preuve intégrée | Les autres décisions en dessous, plus discrètes |
+| **Décisions** | Carte citron avec la preuve intégrée | Les autres en dessous, plus discrètes, avec un aperçu réel de leur graphique sur ordinateur |
 | **Tableau de bord** | Indicateurs, puis courbe | Graphiques liés et cliquables, filtres actifs toujours visibles |
 | **Qualité** | Score avant et après | Carte du nettoyage traversée par la maille, trajet des lignes, journal en tableau |
 | **Exports** | Trois lignes de téléchargement | Contenu, format et taille de chaque fichier |
@@ -209,7 +214,8 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 
 | Moment | Mouvement | Durée |
 |---|---|---|
-| Accueil | Les grains tombent sur la maille, puis la scène suit la lecture : passage, tours par produit, puis par mois | 1,9 s, une fois ; ensuite selon le défilement |
+| Accueil | Les grains tombent sur la maille, puis la scène suit la lecture : passage, tours par produit, puis par mois | 2,8 s, une fois ; ensuite 2 s environ par étape, sans rebond |
+| Volume à trois mesures | Le nuage à plat prend de la profondeur, tourne vers la vue choisie, puis revient à plat | 1,7 s |
 | Ouverture d'une preuve | La carte de décision s'agrandit, ses barres rejoignent celles des autres produits | 620 ms |
 | Lancement d'une analyse | Le bouton s'étire et devient la barre de progression, puis le bouton du résultat | 500 ms |
 | Changement d'écran | Fondu et légère montée ; le menu reste fixe, l'onglet actif glisse | 280 ms |

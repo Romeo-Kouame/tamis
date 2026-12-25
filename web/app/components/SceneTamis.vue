@@ -8,6 +8,11 @@ const bulle = ref<{ x: number, y: number, titre: string, detail: string } | null
 let scene: ReturnType<typeof import('~/scene/tamis3d')['creerScene']> | undefined
 let taille: ResizeObserver | undefined
 let parti = false
+/* Avancement de la lecture, de 0 à 3 : il déplace le grain du repère en bas de l'écran. */
+const ETAPES = ['Le fichier brut', 'Le tri', 'Par produit', 'Par mois']
+const lecture = ref(0)
+const course = () => racine.value!.getBoundingClientRect().height - innerHeight
+const rejoindre = (i: number) => scrollTo({ top: scrollY + racine.value!.getBoundingClientRect().top + course() * i / 3, behavior: calme() ? 'auto' : 'smooth' })
 
 const produits = cube.dimensions.find(d => d.label === 'Produit')!
 const marge = cube.measures.find(m => m.label === 'Marge')!
@@ -19,10 +24,11 @@ const total = (p: number, m: number | null) => m === null
 const pire = marges.map((_, i) => total(i, null)).reduce((min, v, i, t) => v < t[min]! ? i : min, 0)
 
 const suivre = () => {
-  if (!scene || !racine.value) return
-  const r = racine.value.getBoundingClientRect(), course = r.height - innerHeight
+  if (!racine.value) return
+  const part = -racine.value.getBoundingClientRect().top / course()
+  lecture.value = Math.min(3, Math.max(0, part * 3))
   bulle.value = null
-  scene.aller(avancer(-r.top / course, 4))
+  scene?.aller(avancer(part, 4))
 }
 const pointer = (e: PointerEvent) => {
   if (!scene || !toile.value) return
@@ -45,6 +51,8 @@ const abandonner = () => {
 }
 
 onMounted(async () => {
+  addEventListener('scroll', suivre, { passive: true })
+  suivre()
   const essai = document.createElement('canvas')
   if (!essai.getContext('webgl2')) {
     etat.value = 'plat'
@@ -68,7 +76,6 @@ onMounted(async () => {
     abandonner()
     return
   }
-  addEventListener('scroll', suivre, { passive: true })
   taille = new ResizeObserver(() => {
     scene?.recaler()
     suivre()
@@ -87,7 +94,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section ref="racine" class="scene" @pointermove="pointer" @pointerdown="pointer" @pointerleave="bulle = null; scene?.pencher(0, 0)">
+  <section ref="racine" class="scene" :class="{ repli: etat === 'plat' }" @pointermove="pointer" @pointerdown="pointer" @pointerleave="bulle = null; scene?.pencher(0, 0); scene?.quitter()">
     <div class="fond" :class="etat" aria-hidden="true">
       <TamisAnime v-if="etat === 'plat'" mode="accueil" />
       <template v-else>
@@ -99,22 +106,56 @@ onBeforeUnmount(() => {
       </template>
     </div>
     <div class="textes"><slot /></div>
+    <nav class="fil" aria-label="Étapes de la scène">
+      <ol class="w" :style="{ '--p': lecture / 3 }">
+        <li v-for="(e, i) in ETAPES" :key="e" :style="{ '--i': i / 3 }"><button type="button" :aria-current="Math.round(lecture) === i ? 'step' : undefined" @click="rejoindre(i)">{{ e }}</button></li>
+      </ol>
+    </nav>
   </section>
 </template>
 
 <style scoped>
 .scene { position: relative; background: var(--indigo); color: #fff; }
+/* Une lumière derrière le tamis donne la profondeur ; elle rejoint l'indigo des bords. */
+.fond::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 75% at 73% 46%, color-mix(in oklab, var(--indigo) 72%, #8f9bff), transparent 72%), linear-gradient(transparent 62%, color-mix(in oklab, var(--indigo) 78%, #05082b)); }
+.fond > * { position: relative; }
+.fil { display: none; }
+/* Sans 3D, seul le premier écran reste : la suite décrit une scène absente. */
+.repli .textes :deep(> * + *), .repli .textes :deep(.note), .repli .fil { display: none; }
 .fond { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .fond canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
 .volume canvas, .plat canvas { opacity: 1; }
+.etiquettes { position: absolute; inset: 0; pointer-events: none; }
 .etiquettes :deep(span) { position: absolute; left: 0; top: 0; font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; }
 .etiquettes :deep(.fort) { color: #ffb48c; }
-.bulle { position: absolute; z-index: 2; display: grid; width: max-content; padding: 10px 14px; border-radius: 10px; background: #fff; color: #14173a; font-size: 14px; line-height: 1.4; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none; font-variant-numeric: tabular-nums; }
+.fond .bulle { position: absolute; z-index: 2; display: grid; width: max-content; padding: 10px 14px; border-radius: 10px; background: #fff; color: #14173a; font-size: 14px; line-height: 1.4; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none; font-variant-numeric: tabular-nums; }
 .bulle strong { font-size: 15px; }
 .bulle-enter-active, .bulle-leave-active { transition: opacity .12s; }
 .bulle-enter-from, .bulle-leave-to { opacity: 0; }
 .textes { position: relative; margin-top: -100svh; }
 .textes :deep(> *) { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+@media (min-width: 900px) {
+  /* Plus de chemin entre deux textes : la scène a le temps de se transformer. */
+  .textes :deep(> * + *) { margin-top: 55svh; }
+  .textes :deep(> * > *) { max-width: min(46%, 780px); }
+  .etiquettes :deep(span) { font-size: clamp(15px, 1vw, 18px); }
+}
+@media (min-width: 1000px) and (min-height: 620px) {
+  .fil { display: block; position: sticky; bottom: 0; z-index: 3; height: 84px; margin-top: -84px; }
+  /* Un voile, pour que les textes qui défilent ne croisent pas les étapes. */
+  .fil::before { content: ""; position: absolute; inset: -56px 0 0; background: linear-gradient(transparent, color-mix(in oklab, var(--indigo) 82%, #05082b) 62%); pointer-events: none; }
+  .fil ol { position: relative; max-width: var(--large); height: 100%; }
+  /* Une ligne, et un grain qui avance avec la lecture. */
+  .fil ol::before, .fil ol::after { content: ""; position: absolute; top: 10px; left: max(16px, 3vw); }
+  .fil ol::before { right: max(16px, 3vw); height: 2px; background: #ffffff40; }
+  .fil ol::after { width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: #fff; left: calc(max(16px, 3vw) + (100% - 2 * max(16px, 3vw) - 14px) * var(--p)); }
+  .textes :deep(> *) { padding-bottom: 84px; }
+  .fil li { white-space: nowrap; position: absolute; top: 18px; left: calc(max(16px, 3vw) + (100% - 2 * max(16px, 3vw)) * var(--i)); transform: translateX(calc(var(--i) * -100%)); }
+  .fil button { min-height: 48px; padding: 0 4px; border: 0; border-radius: 6px; background: none; color: #dfe2ff; cursor: pointer; }
+  .fil button:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+  .fil [aria-current] { color: #fff; font-weight: 700; }
+  .fil :focus-visible { outline-color: #fff; }
+}
 @media (max-width: 899px) {
   .textes :deep(> *) { justify-content: flex-start; padding-top: 40px; }
   .etiquettes :deep(span) { font-size: 13px; }
