@@ -10,13 +10,14 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 
 ![Tableau de bord en thème sombre, filtré sur une ville : chaque chiffre et chaque graphique suit le filtre](docs/captures/tableau-de-bord.png)
 
-> Projet en cours de construction. Le moteur fonctionne en local et la démo est en ligne ; l'API et l'analyse de vos propres fichiers sur le site restent à construire. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
+> Projet en cours de construction. La démo et l'API sont en ligne ; les explications par IA et l'analyse de vos propres fichiers sur le site restent à construire. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
 
 ## Ce que le projet montre
 
 - **Nettoyage réversible** : aucune correction risquée sans accord, original jamais modifié, journal complet.
 - **Statistiques prudentes** : chaque écart est testé, corrigé pour les comparaisons multiples et vérifié par une seconde méthode. Sur 264 tableaux tirés au hasard, aucune décision n'a reçu une confiance élevée.
 - **Tableau de bord instantané** : les filtres se calculent dans le navigateur à partir de sommes préparées par DuckDB ; un test vérifie que les deux donnent les mêmes totaux.
+- **Isolation vérifiée** : chaque clé ne voit que ses analyses, grâce aux règles de PostgreSQL (RLS). Les tests tournent sur une vraie base, avec demandes simultanées et pannes provoquées.
 - **Accessibilité** : utilisable au clavier, thèmes clair et sombre, mouvement réduit, chaque graphique disponible en tableau.
 
 ## Technologies
@@ -30,7 +31,8 @@ Prérequis : [uv](https://docs.astral.sh/uv/), Node.js 24 et Docker.
 ```sh
 uv sync
 npm ci --prefix web
-uv run scripts/check.py
+uv run scripts/installer.py   # base locale et .env
+uv run scripts/check.py       # tous les tests
 ```
 
 Pour analyser un fichier sur votre ordinateur, sans rien envoyer en ligne :
@@ -43,9 +45,12 @@ Le dossier créé contient les données propres, un rapport PDF, le journal des 
 
 Pour recalculer les résultats de la démo : `uv run scripts/demo.py`.
 
-Pour lancer l'interface : `npm run dev --prefix web`. Pour l'API : `uv run uvicorn tamis_api.main:app --reload`.
+Pour lancer l'interface : `npm run dev --prefix web`. Pour l'API :
 
-La base locale demande un fichier `.env`, créé à partir de `.env.example`, puis `docker compose up -d`.
+```sh
+uv run --env-file .env tamis-admin cle "Moi"
+uv run --env-file .env uvicorn --factory tamis_api.main:create_app
+```
 
 ## Documentation
 
@@ -57,6 +62,7 @@ La base locale demande un fichier `.env`, créé à partir de `.env.example`, pu
 | [UX/UI](docs/04-UX-UI.md) | Charte graphique |
 | [Schéma backend](docs/05-SCHEMA-BACKEND.md) | Données et règles d'accès |
 | [Plan](docs/06-PLAN-IMPLEMENTATION.md) | Étapes de construction |
+| [Guide de l'API](docs/API.md) | Envoyer un fichier depuis un programme, avec exemples |
 
 ## Licence
 

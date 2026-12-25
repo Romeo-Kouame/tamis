@@ -1,0 +1,145 @@
+# Guide de l'API
+
+Envoyez un fichier CSV ou Excel et une question. Tamis nettoie les données, les analyse, puis recommande en montrant ses preuves.
+
+- **Adresse** : `ADRESSE_API`
+- **Essai dans le navigateur** : [`/docs`](ADRESSE_API/docs). Cliquez sur « Authorize » et collez votre clé.
+- **Votre clé** commence par `tamis_`. Gardez-la dans une variable d'environnement, jamais dans votre code. Si elle fuit, demandez sa révocation.
+
+## En une minute, avec Python
+
+Le script [`exemple_api.py`](../scripts/exemple_api.py) fait tout : envoi, suivi, résultat et rapport PDF. Il ne demande aucune installation.
+
+```sh
+export TAMIS_CLE="tamis_…"
+python exemple_api.py ventes.csv "Quels produits dois-je arrêter ?"
+```
+
+Sous Windows (PowerShell), remplacez la première ligne par `$env:TAMIS_CLE = "tamis_…"`.
+
+## Les étapes, avec curl
+
+**1. Envoyer le fichier**
+
+```sh
+curl ADRESSE_API/v1/jobs \
+  -H "Authorization: Bearer $TAMIS_CLE" \
+  -H "Idempotency-Key: ventes-janvier" \
+  -F file=@ventes.csv \
+  -F objective="Quels produits dois-je arrêter ?" \
+  -F mode=auto
+```
+
+| Champ | Rôle |
+|---|---|
+| `file` | Obligatoire. CSV ou `.xlsx`, 10 Mo au maximum |
+| `objective` | Ce que vous cherchez à savoir, 500 caractères au maximum |
+| `mode` | `review` (par défaut) : vous validez les corrections. `auto` : seules les corrections sans risque sont appliquées. |
+| `sheet` | Feuille Excel à lire. Sans elle, `auto` prend la première feuille remplie et `review` vous demande. |
+| `ai` | `true` (par défaut) ou `false`. Prévu pour les explications rédigées par une IA, pas encore actives. |
+
+La réponse contient un `id`.
+
+**2. Suivre l'analyse**, toutes les 2 à 5 secondes
+
+```sh
+curl ADRESSE_API/v1/jobs/ID -H "Authorization: Bearer $TAMIS_CLE"
+```
+
+| `status` | Sens |
+|---|---|
+| `queued` | En attente ; `position` donne la place dans la file |
+| `running` | En cours ; `step` donne l'étape |
+| `awaiting_review` | Votre réponse est attendue ; `waiting_for` dit laquelle |
+| `completed` | Terminée |
+| `failed` | Échec ; `error` donne la cause |
+| `expired` | Fichiers supprimés, 7 jours après l'envoi |
+
+**3. Lire le résultat**
+
+| Adresse | Contenu |
+|---|---|
+| `GET /v1/jobs/ID/result` | Décisions, preuves, niveau de confiance, qualité avant et après |
+| `GET /v1/jobs/ID/dashboard` | Sommes et effectifs par période et par catégorie, à filtrer vous-même |
+| `POST /v1/jobs/ID/query` | Les mêmes chiffres, filtrés par le serveur |
+| `GET /v1/jobs/ID/files/csv` | Données propres pour Excel. Aussi : `parquet`, `pdf`, `journal` |
+
+Dans `result`, chaque élément de `decisions` contient :
+
+| Champ | Contenu |
+|---|---|
+| `title` | Le constat |
+| `evidence` | Les chiffres qui le prouvent |
+| `action` | Ce que vous pouvez faire |
+| `confidence` | `high`, `medium` ou `low` (une piste, pas une décision) |
+| `reasons` | Pourquoi ce niveau |
+
+Si aucune conclusion n'est fiable, `decisions` est vide et `message` l'explique.
+
+## Valider les corrections
+
+En mode `review`, l'analyse s'arrête à chaque question. Répondez avec `POST /v1/jobs/ID/decisions`, puis reprenez le suivi.
+
+**`waiting_for: "sheet"`** : le classeur a plusieurs feuilles. Leurs noms sont dans `GET /v1/jobs/ID/preview`.
+
+```json
+{"kind": "sheet", "sheet": "Ventes 2025"}
+```
+
+**`waiting_for: "types"`** : vérifiez les types détectés dans `preview`. Ne citez que ce que vous changez.
+
+```json
+{"kind": "types", "columns": {"Code postal": "identifier"}, "sensitive": ["Téléphone"]}
+```
+
+Types possibles : `number`, `date`, `boolean`, `category`, `identifier`, `text`. Une colonne `sensitive` n'est ni analysée ni affichée. Si vous envoyez cette liste, elle remplace la détection automatique. Si tout est juste, envoyez `{"kind": "types"}`.
+
+**`waiting_for: "corrections"`** : lisez `GET /v1/jobs/ID/corrections`. Répondez à chaque correction dont `safe` vaut `false`. Les autres sont appliquées d'office.
+
+```json
+{"kind": "corrections", "corrections": {
+  "duplicates": {"accept": true},
+  "fill-4": {"accept": true, "method": "median"},
+  "outliers-6": {"accept": false}
+}}
+```
+
+Les `method` possibles sont dans `options`. Sans `method`, la première est utilisée.
+
+## Limites
+
+| Limite | Valeur |
+|---|---|
+| Analyses | 20 par jour et par clé. Le compteur repart à minuit UTC. Supprimer une analyse ne rend pas de crédit ; un fichier refusé à l'envoi ne compte pas. |
+| Requêtes | 60 par minute |
+| File d'attente | 5 analyses, tous clients confondus |
+| Durée d'une analyse | 4 minutes |
+| Taille d'un fichier | 10 Mo, 200 colonnes, 3 millions de cellules |
+| Conservation | 7 jours. `DELETE /v1/jobs/ID` efface tout immédiatement. |
+
+`GET /v1/me` donne votre consommation du jour.
+
+## Erreurs
+
+Toutes les erreurs ont la même forme :
+
+```json
+{"error": {"code": "quota_reached", "message": "Vous avez utilisé…", "request_id": "9f2c…"}}
+```
+
+| Code HTTP | Que faire |
+|---|---|
+| `401` | Vérifiez la clé |
+| `404` | Vérifiez l'identifiant : il est faux, ou l'analyse appartient à une autre clé |
+| `409` | Relisez l'état de l'analyse |
+| `410` | Renvoyez le fichier : il a expiré |
+| `413`, `415` | Fichier trop lourd, ou format non accepté |
+| `422` | Corrigez ce que cite `fields` |
+| `429` | Attendez la durée, en secondes, de l'en-tête `Retry-After` |
+| `502`, `503` | Le serveur se réveille : réessayez après 5 secondes |
+
+**Réveil** : le serveur s'endort quand personne ne l'utilise. Le premier appel peut prendre quelques secondes.
+
+**Coupure pendant l'envoi** : renvoyez la même demande avec la même `Idempotency-Key`. Si la première était arrivée, vous recevez l'analyse existante au lieu d'en créer une seconde.
+
+En cas de problème, transmettez le `request_id`, jamais votre clé ni votre fichier.

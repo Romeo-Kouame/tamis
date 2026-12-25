@@ -3,7 +3,18 @@ name = "tamis-api"
 version = "0.1.0"
 description = "API de Tamis"
 requires-python = ">=3.14"
-dependencies = ["fastapi>=0.168", "tamis-engine", "uvicorn>=0.58"]
+dependencies = [
+    "argon2-cffi>=25.1.0",
+    "boto3>=1.45.8",
+    "fastapi>=0.168",
+    "psycopg[binary]>=3.3.11",
+    "python-multipart>=0.0.37",
+    "tamis-engine",
+    "uvicorn>=0.58",
+]
+
+[project.scripts]
+tamis-admin = "tamis_api.admin:main"
 
 [tool.uv.sources]
 tamis-engine = { workspace = true }

@@ -1,0 +1,49 @@
+"""Réglages lus dans l'environnement. Voir .env.example."""
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Self
+
+
+def _required(name: str) -> str:
+    if not (value := os.environ.get(name, "").strip()):
+        raise RuntimeError(f"Variable d'environnement manquante : {name}")
+    return value
+
+
+@dataclass(frozen=True)
+class Settings:
+    database_api: str = field(repr=False)
+    database_system: str = field(repr=False)
+    relay_secret: str = field(repr=False)
+    ip_hash_secret: str = field(repr=False)
+    web_origin: str
+    online: bool = False
+    storage_path: Path = Path("data")
+    s3: dict[str, str] | None = field(default=None, repr=False)
+    retention_days: int | None = None  # None : rien n'expire
+    job_seconds: int = 240  # avant la mise en veille possible de Railway
+
+    @classmethod
+    def from_env(cls) -> Self:
+        online = os.environ.get("APP_ENV", "local") != "local"
+        s3 = None
+        if os.environ.get("STORAGE_BACKEND", "local") == "s3":
+            s3 = {
+                "bucket": _required("S3_BUCKET"),
+                "endpoint": _required("S3_ENDPOINT"),
+                "access_key": _required("S3_ACCESS_KEY"),
+                "secret_key": _required("S3_SECRET_KEY"),
+            }
+        return cls(
+            database_api=_required("DATABASE_URL_API"),
+            database_system=_required("DATABASE_URL_SYSTEM"),
+            relay_secret=_required("RELAY_SECRET"),
+            ip_hash_secret=_required("IP_HASH_SECRET"),
+            web_origin=os.environ.get("WEB_ORIGIN", "http://localhost:3000"),
+            online=online,
+            storage_path=Path(os.environ.get("STORAGE_PATH") or "data"),
+            s3=s3,
+            retention_days=7 if online else None,
+        )

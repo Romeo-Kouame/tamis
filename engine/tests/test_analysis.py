@@ -15,11 +15,13 @@ from tamis_engine.cleaning import Cleaned
 from tamis_engine.cleaning import Decision as Answer
 from tamis_engine.cli import main
 from tamis_engine.columns import Column, ColumnType
-from tamis_engine.cube import aggregate, build_cube, dashboard
+from tamis_engine.cube import build_cube, dashboard
 from tamis_engine.database import connect
 from tamis_engine.decisions import Conclusion, Confidence, decide
 from tamis_engine.diagnosis import Quality
-from tamis_engine.pipeline import EXPORTS, complete, prepare
+from tamis_engine.export_names import EXPORTS
+from tamis_engine.filters import aggregate
+from tamis_engine.pipeline import complete, prepare
 from tamis_engine.stats import (
     Group,
     benjamini_hochberg,

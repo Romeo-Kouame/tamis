@@ -1,0 +1,67 @@
+"""Secrets aléatoires, mots de passe et limites en mémoire."""
+
+import hashlib
+import hmac
+import re
+import secrets
+import time
+from threading import Lock
+
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
+
+KEY_PREFIX = "tamis_"
+FILE_PREFIX = "fichier_"
+SECRET = re.compile(r"(tamis_|fichier_)[A-Za-z0-9_-]{43}")
+
+# Réglage recommandé par l'OWASP. Une vérification à la fois : 19 Mo de mémoire au maximum.
+_hasher = PasswordHasher(time_cost=2, memory_cost=19 * 1024, parallelism=1)
+_one_at_a_time = Lock()
+_DECOY = _hasher.hash(secrets.token_urlsafe(16))
+
+
+def new_secret(prefix: str = "") -> str:
+    return prefix + secrets.token_urlsafe(32)
+
+
+def digest(secret: str) -> bytes:
+    """Suffisant pour un secret aléatoire de 256 bits, impossible à deviner."""
+    return hashlib.sha256(secret.encode()).digest()
+
+
+def hash_address(address: str, secret: str) -> bytes:
+    return hmac.digest(secret.encode(), address.encode(), "sha256")
+
+
+def hash_password(password: str) -> str:
+    return _hasher.hash(password)
+
+
+def password_matches(stored: str | None, password: str) -> bool:
+    """Sans compte, un hachage fictif est vérifié : la durée ne révèle pas si l'email existe."""
+    with _one_at_a_time:
+        try:
+            return _hasher.verify(stored or _DECOY, password) and stored is not None
+        except VerificationError, InvalidHashError:
+            return False
+
+
+class RateLimiter:
+    """Nombre de requêtes par minute et par identité. En mémoire : il n'y a qu'un serveur."""
+
+    def __init__(self, per_minute: int) -> None:
+        self._limit = per_minute
+        self._counts: dict[str, int] = {}
+        self._minute = 0
+        self._lock = Lock()
+
+    def wait_seconds(self, identity: str) -> int:
+        """0 si la requête est acceptée ; sinon, le temps à attendre."""
+        now = int(time.time())
+        with self._lock:
+            if now // 60 != self._minute:
+                self._minute = now // 60
+                self._counts.clear()
+            count = self._counts.get(identity, 0) + 1
+            self._counts[identity] = count
+        return 0 if count <= self._limit else 60 - now % 60

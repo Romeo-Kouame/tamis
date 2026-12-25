@@ -11,7 +11,8 @@ from pathlib import Path
 from tamis_engine.cleaning import Correction, Decision
 from tamis_engine.decisions import CONFIDENCE_NAMES
 from tamis_engine.errors import FileRejected, SheetRequired
-from tamis_engine.pipeline import EXPORTS, complete, prepare
+from tamis_engine.export_names import EXPORTS
+from tamis_engine.pipeline import complete, prepare
 
 
 def main(arguments: Sequence[str] | None = None) -> int:

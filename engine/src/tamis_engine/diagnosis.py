@@ -6,8 +6,8 @@ que l'étape de nettoyage réutilisera.
 
 # ruff: noqa: S608 (seuls des noms c0, c1… et des nombres entrent dans le SQL)
 import re
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Collection, Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
 
@@ -19,6 +19,7 @@ from tamis_engine.sql import MACROS
 
 EXAMPLES = 5
 MIN_VALUES_FOR_OUTLIERS = 20
+MARKED = "signalée à la vérification"
 
 
 class IssueKind(StrEnum):
@@ -82,10 +83,14 @@ def diagnose(
     choices: Mapping[int, TypeChoice] | None = None,
     memory_limit: str = "200MB",
     *,
+    sensitive: Collection[int] | None = None,
     source: str = "raw.parquet",
     target: str = "issues.parquet",
 ) -> Diagnosis:
-    """Lit folder/raw.parquet et écrit folder/issues.parquet."""
+    """Lit folder/raw.parquet et écrit folder/issues.parquet.
+
+    « sensitive » remplace le signalement automatique des colonnes personnelles.
+    """
     choices = choices or {}
     with connect(folder / "tmp", memory_limit) as db:
         raw = folder / source
@@ -103,6 +108,11 @@ def diagnose(
             choose(db, detect(db, i, name), choices[i]) if i in choices else detect(db, i, name)
             for i, name in enumerate(names)
         )
+        if sensitive is not None:
+            columns = tuple(
+                replace(c, sensitive=(c.sensitive or MARKED) if c.index in sensitive else None)
+                for c in columns
+            )
         for column in columns:
             _wrong_type(db, column)
             _outliers(db, column)

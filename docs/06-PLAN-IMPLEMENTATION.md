@@ -110,13 +110,13 @@ Code minimal, destiné à répondre à des questions.
 
 ### Étape 6. API
 
-- [ ] Migrations Alembic à partir de `schema.sql`, rôles et RLS
-- [ ] Clés, sessions, limites de connexion, compte créé en ligne de commande
-- [ ] Création de tâche : vérification du fichier, quota, double envoi
-- [ ] Répartiteur, processus séparé, délai maximal, reprise après arrêt
-- [ ] Validation, résultats, filtres, téléchargements, suppression
-- [ ] Stockage local et bucket
-- [ ] Erreurs uniformes et documentation interactive
+- [x] Migrations Alembic à partir de `schema.sql`, rôles et RLS
+- [x] Clés, sessions, limites de connexion, compte créé en ligne de commande
+- [x] Création de tâche : vérification du fichier, quota, double envoi
+- [x] Répartiteur, processus séparé, délai maximal, reprise après arrêt
+- [x] Validation, résultats, filtres, téléchargements, suppression
+- [x] Stockage local et bucket
+- [x] Erreurs uniformes et documentation interactive
 
 **Terminé quand** : un script Python externe obtient un résultat avec une clé, en suivant seulement la documentation, et les tests d'isolation, de quota et de demandes simultanées passent.
 
