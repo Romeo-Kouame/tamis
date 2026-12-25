@@ -3,21 +3,26 @@
 import { Download } from '@lucide/vue'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
-const { resultat: res, cube, fichiers, prete = true, enCours = '', souci = '' } = defineProps<{
+const { resultat: res, cube, fichiers, prete = true, enCours = '', souci = '', questions = '', ia = true } = defineProps<{
   resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean, enCours?: string, souci?: string
+  /* L'adresse qui répond aux questions. Absente d'un résultat partagé. */
+  questions?: string, ia?: boolean
 }>()
 const emit = defineEmits<{ telecharger: [FichierProduit] }>()
 
-const ONGLETS = { decisions: 'Décisions', tableau: 'Tableau de bord', qualite: 'Qualité', exports: 'Exports' } as const
-type Onglet = keyof typeof ONGLETS
+const TOUS = { decisions: 'Décisions', tableau: 'Tableau de bord', qualite: 'Qualité', exports: 'Exports' } as const
+type Onglet = keyof typeof TOUS
+const ONGLETS = Object.fromEntries(Object.entries(TOUS).filter(([id]) => id !== 'exports' || fichiers.length)) as Partial<typeof TOUS>
 const STATUTS = { applied: 'Appliquée', refused: 'Refusée', not_answered: 'Non appliquée' }
 
 const route = useRoute(), router = useRouter()
+/* L'adresse d'un résultat partagé porte sa clé après « # » : elle y reste. */
+const avec = (query: Record<string, unknown>) => ({ query: { ...route.query, ...query } as typeof route.query, hash: route.hash })
 const q = computed(() => prete ? route.query : {})
 const onglet = computed<Onglet>(() => typeof q.value.vue === 'string' && q.value.vue in ONGLETS ? q.value.vue as Onglet : 'decisions')
 const mesure = computed({
   get: () => typeof q.value.m === 'string' ? q.value.m : cube.measures[0]?.id ?? 'rows',
-  set: m => void router.replace({ query: { ...route.query, m } }),
+  set: m => void router.replace(avec({ m })),
 })
 const selection = computed<Choix>({
   get(): Choix {
@@ -31,12 +36,12 @@ const selection = computed<Choix>({
     return { valeurs, periode: juste ? [de!, a!] : null }
   },
   set(s) {
-    void router.replace({ query: { ...route.query, ...requete(s) } })
+    void router.replace(avec(requete(s)))
   },
 })
 const lien = computed<[string, string] | null>({
   get: () => typeof q.value.l === 'string' && q.value.l.includes('.') ? q.value.l.split('.').slice(0, 2) as [string, string] : null,
-  set: l => void router.replace({ query: { ...route.query, l: l?.join('.') } }),
+  set: l => void router.replace(avec({ l: l?.join('.') })),
 })
 const requete = (s: Choix) => ({
   ...Object.fromEntries(cube.dimensions.map(d => [d.id, s.valeurs[d.id]?.join('.') || undefined])),
@@ -45,14 +50,21 @@ const requete = (s: Choix) => ({
 
 const contenu = useTemplateRef('contenu'), barre = useTemplateRef('barre')
 const pastille = usePastille(barre, '[aria-current]', () => onglet.value)
-const aller = (vue: Onglet) => router.push({ query: { ...route.query, vue } })
+const aller = (vue: Onglet) => router.push(avec({ vue }))
 async function prouver(d: Decision) {
   const dim = cube.dimensions.find(x => x.id === d.filter.dimension)
   const i = dim ? dim.values.findIndex(v => v.label === d.filter.value) : -1
   const bornes = d.filter.period?.map(p => cube.periods.indexOf(p)) as [number, number] | undefined
   const entiere = !bornes || bornes.includes(-1) || (bornes[0] === 0 && bornes[1] === cube.periods.length - 1)
   const paire = lienProuve(res, d)
-  await router.push({ query: { ...route.query, vue: 'tableau', m: d.filter.measure, l: paire?.join('.'), ...requete({ valeurs: dim && i >= 0 ? { [dim.id]: [i] } : {}, periode: entiere ? null : bornes }) } })
+  await router.push(avec({ vue: 'tableau', m: d.filter.measure, l: paire?.join('.'), ...requete({ valeurs: dim && i >= 0 ? { [dim.id]: [i] } : {}, periode: entiere ? null : bornes }) }))
+  await montrer(!!paire)
+}
+async function voir(r: { mesure: string, choix: Choix }) {
+  await router.push(avec({ vue: 'tableau', m: r.mesure, ...requete(r.choix) }))
+  await montrer()
+}
+async function montrer(paire = false) {
   await nextTick()
   // Le changement d'onglet dure un court instant : la preuve n'existe qu'ensuite.
   setTimeout(() => {
@@ -77,6 +89,8 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
       {{ attente > 1 ? `${attente} corrections attendaient votre accord et n'ont pas été appliquées.` : 'Une correction attendait votre accord et n\'a pas été appliquée.' }}
       <button class="lien" type="button" @click="aller('qualite')">Voir lesquelles</button>
     </p>
+
+    <QuestionResultat v-if="questions" v-show="onglet === 'decisions' || onglet === 'tableau'" :adresse="questions" :cube="cube" :ia="ia" @voir="voir" />
 
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">

@@ -164,3 +164,15 @@ def test_suggestions_are_understood(cube: dict[str, Any]) -> None:
         reply(cube, question)
     bare = {**cube, "measures": [], "dimensions": [], "periods": []}
     assert [reply(bare, q)["measure"] for q in suggestions(bare)] == ["rows"]
+
+
+def test_one_word_is_enough_for_a_category(cube: dict[str, Any]) -> None:
+    towns = cube["dimensions"][0]["values"]
+    towns[2]["label"] = "Savon parfumé"
+    reading = read_question(cube, "Montant du savon en janvier")
+    assert reading.sure and reading.filters == {"d1": [2]}
+    assert "avon" not in reading.masked
+    assert "Savon parfumé" in answer(cube, reading)["basis"]
+    # Deux savons : le code ne choisit pas à la place du lecteur.
+    towns[1]["label"] = "Savon noir"
+    assert not read_question(cube, "Montant du savon en janvier").sure

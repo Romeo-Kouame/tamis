@@ -4,13 +4,20 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
 
 <template>
   <PageTexte titre="Politique de confidentialité" maj="25 décembre 2026" forme="bouclier">
-    <p>En bref : pas d'inscription, pas de publicité, et <mark>aucune mesure des visites sans votre accord</mark>. L'envoi de vrais fichiers est réservé à l'auteur et aux personnes à qui il a donné une clé.</p>
+    <p>En bref : pas d'inscription, pas de publicité, et <mark>aucune mesure de votre navigation sans votre accord</mark>. L'envoi de vrais fichiers est réservé à l'auteur et aux personnes à qui il a donné une clé.</p>
     <h2>Quand vous visitez le site</h2>
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
+    <p>L'accueil affiche un nombre de visites. Pour ne pas compter deux fois la même personne le même jour, notre serveur garde une empreinte de l'adresse IP, qui change chaque jour et est effacée dans la nuit qui suit. <mark>Seul le total reste</mark>. Rien n'est écrit sur votre appareil.</p>
     <h2>Quand vous utilisez la démo</h2>
-    <p>Tout se passe dans votre navigateur. Vos clics et vos filtres ne nous sont pas envoyés. Les filtres apparaissent dans l'adresse de la page, pour que vous puissiez la partager.</p>
+    <p>Vos clics et vos filtres restent dans votre navigateur. Les filtres apparaissent dans l'adresse de la page, pour que vous puissiez la partager.</p>
     <h2>Quand vous posez une question à l'assistant</h2>
     <p>Les questions proposées ont une réponse déjà écrite : rien n'est envoyé. Une question que vous écrivez passe par notre serveur, hébergé par Railway, puis par le service d'IA Groq, avec vos trois derniers échanges. Tamis ne l'enregistre pas ; la conversation disparaît quand vous fermez la page. Votre adresse IP sert à limiter le nombre de questions par heure et n'est pas transmise à Groq. N'écrivez rien de personnel.</p>
+    <h2>Quand vous posez une question sur un résultat</h2>
+    <p>Dans la démo comme dans une vraie analyse, votre question va à notre serveur, qui calcule la réponse et ne l'enregistre pas. S'il ne comprend pas vos mots, il demande à l'IA Groq quelle colonne regarder. Groq reçoit alors votre question et le nom des colonnes ; <mark>les catégories du fichier que Tamis reconnaît sont masquées, et aucun chiffre ne part</mark>. Une analyse envoyée sans IA n'utilise jamais Groq.</p>
+    <h2>Quand vous partagez un résultat</h2>
+    <p>La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas. Rien n'est téléchargeable.</p>
+    <h2 id="demande-cle">Quand vous demandez une clé</h2>
+    <p>Le formulaire enregistre votre nom, votre e-mail, votre message et la date, <mark>avec votre accord</mark>, pour vous répondre. Seul l'auteur y a accès. La demande est effacée une fois traitée, au plus tard au bout de 60 jours, et n'est pas copiée dans les sauvegardes. La clé créée garde le nom que vous avez donné.</p>
     <h2>Quand vous lancez l'essai en direct</h2>
     <p>Votre navigateur crée des ventes fictives et les envoie à un serveur hébergé par Railway. Ce serveur reçoit aussi votre adresse IP. Aucune donnée personnelle n'est demandée, et seul le fichier fictif prévu est accepté.</p>
     <h2>Quand vous envoyez un fichier avec une clé</h2>
@@ -25,7 +32,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <p><mark>N'envoyez pas de données personnelles sans en avoir le droit</mark>, et jamais de données de mineurs sans l'accord de leurs parents.</p>
     <p>Après une connexion refusée à l'espace privé, le serveur garde une empreinte de l'adresse IP, pour limiter le nombre d'essais.</p>
     <h2 id="cookies">Cookies et mesure des visites</h2>
-    <p>À votre première visite, le site vous demande votre accord. <mark>Sans accord, aucune mesure n'est faite.</mark> Si vous acceptez, l'outil de Vercel compte les pages publiques vues, avec le type d'appareil, le navigateur, le pays et le site d'où vous venez. Il ne dépose pas de cookie et ne vous suit pas sur d'autres sites. Les pages privées, les filtres et vos fichiers ne sont jamais mesurés. Le lien « Cookies », en bas de chaque page, permet de changer d'avis à tout moment.</p>
+    <p>À votre première visite, le site vous demande votre accord. <mark>Sans accord, cet outil n'est pas chargé.</mark> Seul le compteur de visites décrit plus haut fonctionne toujours, car il ne lit et n'écrit rien sur votre appareil. Si vous acceptez, l'outil de Vercel compte les pages publiques vues, avec le type d'appareil, le navigateur, le pays et le site d'où vous venez. Il ne dépose pas de cookie et ne vous suit pas sur d'autres sites. Les pages privées, les filtres et vos fichiers ne sont jamais mesurés. Le lien « Cookies », en bas de chaque page, permet de changer d'avis à tout moment.</p>
     <h2>Ce qui est gardé sur votre appareil</h2>
     <ul>
       <li>Votre réponse sur les cookies, pendant six mois, dans le stockage du navigateur. Elle ne nous est jamais envoyée.</li>

@@ -39,6 +39,9 @@
   --s2: light-dark(#eb6834, #e06a2c);
   --mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, Consolas, monospace;
   --sortie: cubic-bezier(.2, .8, .2, 1);
+  /* Graphiques : la révélation part doucement, accélère et se pose. Les motifs prennent la couleur du texte de leur élément. */
+  --revele: cubic-bezier(.85, 0, .15, 1);
+  --hachures: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 6px);
   /* Les pages s'élargissent avec l'écran, le texte grandit un peu avec elles. */
   --large: clamp(1160px, 82vw, 1520px);
   /* Hauteur de l'en-tête, qui reste en haut de l'écran. */

@@ -69,3 +69,27 @@ def test_un_essai_ne_fait_pas_peur() -> None:
     objet, texte = message("surveillance", "api 503", essai=True)
     assert objet.startswith("Essai :")
     assert texte.startswith("**Ceci est un essai : ne faites rien.**")
+
+
+@pytest.mark.parametrize(
+    ("attente", "nouvelles", "ouvert", "gestes"),
+    [
+        (0, 0, "", []),
+        (0, 0, "7", ["close"]),
+        (1, 1, "", ["create"]),
+        (2, 0, "7", []),  # déjà annoncées : pas d'e-mail chaque nuit
+        (2, 1, "7", ["edit", "comment"]),
+    ],
+)
+def test_une_demande_de_cle_est_annoncee_une_fois(
+    monkeypatch: pytest.MonkeyPatch, attente: int, nouvelles: int, ouvert: str, gestes: list[str]
+) -> None:
+    faits: list[tuple[str, ...]] = []
+
+    def gh(*arguments: str, entree: str | None = None) -> str:
+        faits.append(arguments)
+        return ouvert if arguments[1] == "list" else ""
+
+    monkeypatch.setattr(alerte, "gh", gh)
+    alerte.signaler(attente, nouvelles)
+    assert [f[1] for f in faits if f[0] == "issue" and f[1] != "list"] == gestes

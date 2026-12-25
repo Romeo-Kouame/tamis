@@ -163,6 +163,14 @@ def read_question(cube: dict[str, Any], question: str) -> Reading:
         else:
             filters.setdefault(d["id"], []).append(i)
 
+    # « savon » suffit pour « Savon parfumé », si aucune autre catégorie ne contient ce mot.
+    for word in _leftover(cube, text):
+        if found_one := _part(cube, word):
+            d, i = found_one
+            filters.setdefault(d["id"], []).append(i)
+            text = re.sub(rf"\b{word}\b", " ", text)
+            masked = _mask(masked, word, d["label"])
+
     stems = {_stem(w) for w in _tokens(text)}
     measure = _measure(cube, text, stems)
     if rate and measure is None:
@@ -197,6 +205,17 @@ def _dimension(cube: dict[str, Any], text: str, stems: set[str], measure: str | 
         return next(i for i, word in enumerate(words) if word in parts)
 
     return str(min(named, key=place)["id"]) if named else None
+
+
+def _part(cube: dict[str, Any], word: str) -> tuple[dict[str, Any], int] | None:
+    if len(word) < 4:
+        return None
+    found = [
+        (d, i)
+        for d, i, name in _values(cube)
+        if _stem(word) in {_stem(w) for w in _tokens(plain_name(name))}
+    ]
+    return found[0] if len(found) == 1 else None
 
 
 def _whole(name: str) -> re.Pattern[str]:

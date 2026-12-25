@@ -29,7 +29,7 @@ const lire = (texte: string | RegExp) => p.getByText(texte).first().waitFor({ ti
 test('chaque page exécute ses scripts, et aucun autre', async () => {
   const page = await contexte.newPage(), bloques: string[] = []
   page.on('console', m => { if (m.text().includes('Content Security Policy')) bloques.push(m.text()) })
-  for (const chemin of ['/', '/demo', '/documentation', '/essai', '/confidentialite', '/connexion', '/nulle-part']) {
+  for (const chemin of ['/', '/demo', '/etude-de-cas', '/partage', '/demander-une-cle', '/documentation', '/essai', '/confidentialite', '/connexion', '/nulle-part']) {
     bloques.length = 0
     await page.goto(SITE + chemin)
     // Nuxt a pris la main : ses propres scripts passent.

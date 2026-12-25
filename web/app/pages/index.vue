@@ -36,6 +36,7 @@ const APPEL = `curl ${API}/v1/jobs \\
         <p>Donnez un fichier et une question. Tamis nettoie, analyse et recommande, en montrant chaque correction et chaque preuve.</p>
         <div class="rang"><NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink></div>
         <p class="note">Chaque grain est une ligne de la démo : {{ nombre(resultatDemo.rows + doublons) }} ventes fictives.</p>
+        <CompteurVisites />
       </div>
       <div class="w">
         <h2>Les erreurs restent sur la maille</h2>
@@ -89,7 +90,7 @@ const APPEL = `curl ${API}/v1/jobs \\
       <div class="intro">
         <h2>Le même tamis dans vos programmes</h2>
         <p><mark>Une requête</mark> envoie le fichier, une autre lit les décisions. L'accès se fait avec une <mark>clé personnelle</mark>, donnée par l'auteur.</p>
-        <NuxtLink class="btn" to="/documentation">Lire la documentation</NuxtLink>
+        <div class="rang"><NuxtLink class="btn" to="/demander-une-cle">Demander une clé gratuite</NuxtLink><NuxtLink class="btn" to="/documentation">Lire la documentation</NuxtLink></div>
       </div>
       <BlocCode titre="Envoyer un fichier" :code="APPEL" />
     </section>

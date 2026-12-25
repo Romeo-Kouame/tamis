@@ -2,6 +2,8 @@
 export const PAGES_AIDE: Record<string, string> = {
   '/demo': 'Voir la démo',
   '/documentation': 'Lire la documentation',
+  '/etude-de-cas': 'Lire l\'étude de cas',
+  '/demander-une-cle': 'Demander une clé',
   '/essai': 'Lancer l\'essai en direct',
   '/connexion': 'Ouvrir la connexion',
   '/confidentialite': 'Lire la page Confidentialité',
@@ -17,8 +19,8 @@ export const FREQUENTES = [
   },
   {
     question: 'Comment analyser mon fichier ?',
-    reponse: 'Il vous faut une clé d\'API, gratuite. Demandez-la à l\'auteur par e-mail : son adresse est dans la documentation. Vous envoyez ensuite votre fichier avec le script Python fourni. En attendant, la démo montre le résultat sur des ventes fictives.',
-    page: '/documentation',
+    reponse: 'Il vous faut une clé d\'API, gratuite. Demandez-la avec le formulaire du site. Vous envoyez ensuite votre fichier avec le script Python fourni. En attendant, la démo montre le résultat sur des ventes fictives.',
+    page: '/demander-une-cle',
   },
   {
     question: 'Mes données sont-elles protégées ?',

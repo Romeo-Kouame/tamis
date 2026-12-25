@@ -95,8 +95,12 @@ def _reply(
             found = _choose(shared, cube, reading, identity) if identity else None
             if found is None:
                 raise Unanswered(LOST)
-            reading, helped = found, True
-        return ResultAnswer(status="answered", ai=helped, **answer(cube, reading))
+            lost, reading, helped = reading.unknown, found, True
+            told = answer(cube, reading)
+            if lost:
+                told["notes"].append(f"Mots non reconnus par le code : {', '.join(lost)}.")
+            return ResultAnswer(status="answered", ai=True, **told)
+        return ResultAnswer(status="answered", **answer(cube, reading))
     except Unanswered as reason:
         return ResultAnswer(
             status="unknown", answer=str(reason), ai=helped, suggestions=suggestions(cube)
@@ -141,6 +145,8 @@ def _choose(
     measure, by, order = (str(reply.get(name)) for name in ("mesure", "regroupement", "ordre"))
     if measure not in measures or by not in ("", *groups) or order not in ORDERS:
         return None
+    if order in ("max", "min") and not by:
+        return None  # « le plus » de quoi ? Un total répondrait à côté.
     return chosen(reading, measure, by or None, order)
 
 

@@ -124,6 +124,28 @@ Types possibles : `number`, `date`, `boolean`, `category`, `identifier`, `text`.
 
 Les `method` possibles sont dans `options`. Sans `method`, la première est utilisée.
 
+## Aller plus loin avec un résultat
+
+**Poser une question**, en français :
+
+```bash
+curl -X POST "$URL/v1/jobs/ID/questions" -H "Authorization: Bearer $TAMIS_API_KEY" \
+  -H "Content-Type: application/json" -d '{"question": "Quel produit a la plus faible marge ?"}'
+```
+
+`answer` contient la réponse, calculée par le code. `basis` dit sur quelles lignes et quelle période, `items` donne le classement. Si `status` vaut `unknown`, `answer` explique pourquoi et `suggestions` propose des questions. Si `ai` vaut `true`, une IA a choisi la mesure à calculer : vérifiez que c'est la bonne. Elle a reçu votre question, où les noms de catégories reconnus sont masqués, et le nom des colonnes, sans aucun chiffre. Une analyse envoyée avec `ai=false` ne l'utilise jamais.
+
+**Comparer** à une analyse plus ancienne, avec les mêmes colonnes :
+
+```json
+POST /v1/jobs/ID/compare
+{"before": "ID de l'analyse de référence"}
+```
+
+`measures` donne chaque mesure avant et après, `dimensions` détaille par catégorie, `warnings` signale ce qui fausse la comparaison, par exemple deux durées différentes.
+
+**Partager en lecture seule** : `POST /v1/jobs/ID/share` avec `{"days": 1}`, `3` ou `7` renvoie un lien, montré une seule fois. La personne qui l'ouvre voit les décisions et le tableau de bord, sans pouvoir télécharger les données. `DELETE` sur la même adresse coupe le lien.
+
 ## Limites
 
 | Limite | Valeur |

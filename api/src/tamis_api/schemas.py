@@ -282,6 +282,8 @@ class Purge(BaseModel):
     orphans: int
     rows: int
     failures: int
+    requests: int = Field(description="Demandes de clé en attente.")
+    new_requests: int = Field(description="Celles arrivées depuis la veille.")
 
 
 class ErrorDetail(BaseModel):

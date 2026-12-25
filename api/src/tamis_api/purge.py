@@ -40,7 +40,7 @@ def purge_now(shared: Shared) -> Purge:
 
 def purge(shared: Services) -> Purge:
     """Un effacement qui échoue n'arrête pas les autres : il sera retenté le lendemain."""
-    done = Purge(expired=0, orphans=0, rows=0, failures=0)
+    done = Purge(expired=0, orphans=0, rows=0, failures=0, requests=0, new_requests=0)
     with shared.database.system() as db:
         late = db.execute(
             "SELECT id FROM jobs WHERE files_deleted_at IS NULL AND expires_at <= now()"
@@ -80,4 +80,11 @@ def purge(shared: Services) -> Purge:
 
     with shared.database.system() as db:
         done.rows = sum(db.execute(query).rowcount for query in OLD_ROWS)
+        # La tâche qui appelle cette purge prévient le propriétaire. Elle ne voit que ces nombres.
+        waiting = db.execute(
+            "SELECT count(*) AS requests, count(*) FILTER"
+            " (WHERE created_at > now() - interval '26 hours') AS new_requests FROM key_requests"
+        ).fetchone()
+    if waiting:
+        done.requests, done.new_requests = waiting["requests"], waiting["new_requests"]
     return done

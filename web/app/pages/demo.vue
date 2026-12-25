@@ -76,7 +76,7 @@ async function aller(v: Vue) {
         <button class="lien passer" type="button" @click="aller('decisions')">Passer directement au résultat</button>
       </section>
 
-      <ResultatAnalyse v-else :resultat="resultatDemo" :cube="cubeDemo" :fichiers="FICHIERS" :prete="prete" />
+      <ResultatAnalyse v-else :resultat="resultatDemo" :cube="cubeDemo" :fichiers="FICHIERS" :prete="prete" questions="demo/questions" />
     </div>
   </div>
 </template>

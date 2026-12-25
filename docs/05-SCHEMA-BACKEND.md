@@ -33,9 +33,10 @@ erDiagram
   clients  ||--o{ file_tokens : "obtient"
   jobs     ||--o{ job_reviews : "reçoit"
   jobs     ||--o{ file_tokens : "concerne"
+  jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures` et `llm_usage_daily` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `visitors` et `visits_daily` sont indépendantes.
 
 ## 3. Tables
 
@@ -49,6 +50,10 @@ erDiagram
 | `file_tokens` | Un droit d'envoi ou de téléchargement | Valable 5 minutes, supprimé dès son utilisation |
 | `usage_daily` | Les analyses d'un client pour un jour | Sert au quota. Supprimer une analyse ne rend pas de crédit. |
 | `llm_usage_daily` | Les appels d'IA d'un jour | Sert à s'arrêter avant le quota de Groq |
+| `shares` | Le lien de lecture d'une analyse | Un seul par analyse ; seule l'empreinte du jeton est gardée |
+| `key_requests` | Une demande de clé | Nom, e-mail et usage prévu ; une seule par e-mail |
+| `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
+| `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 
 **Une seule table `clients`** : une tâche appartient toujours à un client, que ce soit le propriétaire ou une clé. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.
 
@@ -137,6 +142,8 @@ Au début de chaque transaction, l'API indique le client avec `set_config('app.c
 | Analyses des autres | **Rien** | **Rien** |
 | Clés | Voir, créer, renommer, changer le quota, révoquer | Voir la sienne |
 | Consommation | Voir celle de tous | Voir la sienne |
+| Lien de partage de ses analyses | Créer, voir, couper | Créer, voir, couper |
+| Demandes de clé | Voir, effacer | **Rien** |
 
 **Limite à connaître** : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.
 
@@ -151,6 +158,10 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Fiche de l'analyse (nom, objectif, état, scores) | 90 jours |
 | Compteurs d'utilisation | 90 jours |
 | Sessions et jetons expirés, échecs de connexion | 24 heures au plus après expiration |
+| Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
+| Demandes de clé | Jusqu'à la réponse, 60 jours au plus |
+| Empreintes des visiteurs | Le jour même, effacées à la purge suivante |
+| Total des visites par jour | Conservé, sans donnée personnelle |
 | Sauvegardes chiffrées de la base | 14 jours |
 
 - **Purge quotidienne** : effacer les fichiers, puis passer la tâche en `expired`. Si l'effacement échoue, la tâche reste à purger le lendemain.

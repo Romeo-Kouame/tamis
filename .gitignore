@@ -26,3 +26,8 @@ node_modules/
 *.duckdb
 *.duckdb.wal
 /tamis-*/
+
+# Guides pour assistants de code, installés sur ce poste seulement
+/.agents/
+/.claude/
+/skills-lock.json

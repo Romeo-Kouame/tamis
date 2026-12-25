@@ -15,6 +15,9 @@ TOKEN = "jeton-de-maintenance"  # noqa: S105
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 
 
+NOTHING = {"orphans": 0, "failures": 0, "requests": 0, "new_requests": 0}
+
+
 @pytest.fixture
 def tamis(start: Callable[..., Tamis]) -> Tamis:
     return start(maintenance_token=TOKEN)
@@ -59,7 +62,7 @@ def test_expired_files_are_erased(tamis: Tamis, sales: bytes) -> None:
     tamis.sql(
         "INSERT INTO job_reviews (job_id, kind, answer) VALUES (%s, 'types', '{\"a\": 1}')", done
     )
-    assert purge(tamis) == {"expired": 0, "orphans": 0, "rows": 0, "failures": 0}
+    assert purge(tamis) == {**NOTHING, "expired": 0, "rows": 0}
 
     tamis.sql("UPDATE jobs SET expires_at = now() WHERE id <> %s", kept)
     assert purge(tamis)["expired"] == 3
@@ -126,7 +129,7 @@ def test_old_rows(tamis: Tamis, sales: bytes) -> None:
         " SELECT sha256(n::text::bytea), id, now() + n * interval '1 minute'"
         " FROM clients, (VALUES (-1), (1)) v (n)"
     )
-    assert purge(tamis) == {"expired": 2, "orphans": 0, "rows": 4, "failures": 0}
+    assert purge(tamis) == {**NOTHING, "expired": 2, "rows": 4}
     assert tamis.sql("SELECT id::text FROM jobs") == [(recent,)]
     assert tamis.sql("SELECT jobs FROM usage_daily") == [(3,)]
     for table in ("login_failures", "file_tokens"):
@@ -153,3 +156,13 @@ def test_folders_of_the_bucket() -> None:
     s3._bucket, s3._s3 = "essai", Bucket()
     assert s3.folders() == {job: late}
     assert asked == [{"Bucket": "essai", "Prefix": "jobs/"}]
+
+
+def test_waiting_requests_are_counted_without_a_name(tamis: Tamis) -> None:
+    tamis.sql(
+        "INSERT INTO key_requests (name, email, reason, created_at) VALUES"
+        " ('A', 'a@exemple.test', 'Mes ventes', now()),"
+        " ('B', 'b@exemple.test', 'Mes ventes', now() - interval '3 days'),"
+        " ('C', 'c@exemple.test', 'Mes ventes', now() - interval '61 days')"
+    )
+    assert purge(tamis) == {**NOTHING, "expired": 0, "rows": 1, "requests": 2, "new_requests": 1}
