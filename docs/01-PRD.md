@@ -185,7 +185,9 @@ Ajouté le 26 décembre 2026.
 
 Ajouté le 26 décembre 2026.
 
-- Le résultat en plein écran, une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. Un dernier écran résume le tout.
+- Le résultat en plein écran, une décision par écran : ce qu'il faut faire, la preuve en une phrase et son graphique. Un dernier écran donne l'ordre des actions, « Par où commencer ».
+- Une information n'est dite qu'une fois. La confiance n'apparaît que lorsqu'elle est moyenne ou faible, car c'est là qu'elle change la lecture.
+- Chaque graphique a ses repères : axes nommés, unités et graduations rondes. Les mots techniques s'expliquent au survol.
 - L'essai réglé dans « Et si ? » a son propre écran.
 - Se pilote au clavier, à la souris ou au doigt. Disponible dans la démo, pour vos analyses et dans un lien partagé.
 
@@ -194,7 +196,10 @@ Ajouté le 26 décembre 2026.
 Ajouté le 26 décembre 2026, à la demande du propriétaire.
 
 - **Vos données en bref** : après chaque analyse, le fichier est raconté en cinq ou six phrases : de quoi il parle, les chiffres à retenir, ce qui pèse le plus, l'évolution, la confiance à lui accorder. Le code calcule tout, sans IA. Le résumé se copie.
-- **Explications au survol** : les corrections, les méthodes, les critères de qualité et le niveau de confiance s'expliquent en deux phrases, au survol, au clavier ou au toucher.
+- **Explications au survol** : les corrections, les méthodes, les critères de qualité, le niveau de confiance et les mots techniques des décisions s'expliquent en deux phrases, au survol, au clavier ou au toucher.
+- **Pourquoi nettoyer** : chaque correction a sa bulle, avec la raison, un exemple avant et après, et le choix à faire.
+- **Ce que chaque ligne est devenue** : trois tas à ouvrir, les lignes déjà bonnes, réparées et retirées. Chacun montre combien de lignes, pourquoi, et de vrais exemples.
+- **Tableaux** : des cases aérées, un en-tête qui reste en vue, et un bouton pour agrandir le tableau à tout l'écran.
 - **Questions proposées** : le fichier choisi est lu dans le navigateur, avant l'envoi, et donne jusqu'à quatre questions faites avec ses propres colonnes. Une colonne qui semble personnelle n'est jamais citée.
 - **Ligne par ligne** : des axes nommés, une phrase « Comment lire », une conclusion calculée, le milieu de chaque groupe, et la place de chaque ligne parmi les autres.
 - **Frise de la démo** : les sept étapes du parcours, avec celle où l'on se trouve.
@@ -222,6 +227,8 @@ Ajouté le 26 décembre 2026, à la demande du propriétaire.
 Ajouté le 26 décembre 2026.
 
 - **Présentation** : une couverture, l'essentiel, une diapo par décision avec sa preuve et l'action conseillée, une vue d'ensemble, puis la qualité et ses limites. Ce sont de vrais graphiques PowerPoint : textes, couleurs et chiffres se modifient.
+- **Fichiers plus anciens** : une analyse faite avant l'arrivée de la présentation la reçoit à la demande, tant que ses résultats sont en ligne.
+- **Avancement** : chaque téléchargement montre une barre et le poids déjà reçu, puis « Enregistré ». Un échec s'affiche sous le menu.
 - **Images** : la courbe, les barres et la répartition du tableau de bord s'enregistrent en PNG, avec le nom du fichier, les filtres et le nombre de lignes. Le croisement, les grains et la matrice des liens n'ont pas ce bouton.
 - **Même analyse, mêmes chiffres** : la présentation est écrite par le moteur, comme le rapport.
 
@@ -240,6 +247,17 @@ Ajouté le 26 décembre 2026.
 
 - Quand une page plante dans un navigateur, le site le signale au propriétaire : le message, la partie de la page, le navigateur. Ni adresse, ni compte, ni contenu de fichier.
 - La page Messages les liste, une ligne par erreur différente. Un e-mail prévient la nuit suivante s'il y en a une nouvelle.
+
+### F23. Tableau de bord du propriétaire et annonces
+
+Ajouté le 26 décembre 2026, à la demande du propriétaire.
+
+- **Chiffres clés** : visites, comptes ouverts, clés données et analyses, sur 7, 30 ou 90 jours, comparés à la période d'avant.
+- **À traiter** : demandes de clé, messages et erreurs qui attendent une réponse, avec un lien vers chacun.
+- **Annonces** : un texte court, une durée et un lien facultatif. L'annonce passe en bandeau sous le menu de tout le site ; le visiteur peut la fermer.
+- **Parcours** : combien de visites, d'accès demandés, d'accès donnés, puis de personnes qui analysent un fichier. Ce sont des totaux par jour : personne n'est suivi d'une étape à l'autre.
+- **Santé** : analyses réussies, en échec ou en attente d'une réponse, durée habituelle, part du quota d'IA déjà utilisée.
+- **Ce qu'il ne montre pas** : ni le contenu des fichiers, ni les questions posées, ni ce que fait une personne en particulier.
 
 ## 6. Place de l'IA
 

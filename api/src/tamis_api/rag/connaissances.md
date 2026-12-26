@@ -65,7 +65,7 @@ L'onglet « Et si ? » d'un résultat permet de changer un prix, un coût ou des
 ## Présenter un résultat en réunion
 page: /demo
 
-Le bouton « Présenter » d'un résultat ouvre un mode plein écran : une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. On avance avec les flèches du clavier ou en glissant le doigt, et on quitte avec Échap.
+Le bouton « Présenter » d'un résultat ouvre un mode plein écran : une décision par écran, avec l'action conseillée, la preuve et un graphique aux axes nommés, puis une page « Par où commencer ». On avance avec les flèches du clavier ou en glissant le doigt, et on quitte avec Échap.
 
 ## Comparer deux fichiers ou deux périodes
 page: /documentation

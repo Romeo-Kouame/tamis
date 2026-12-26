@@ -120,13 +120,13 @@
   ]
  },
  "fiche#présenter-un-résultat-en-réunion": {
-  "mark": "13b335547bcf",
+  "mark": "d077d42f1c49",
   "questions": [
-   "Comment afficher le rapport en affichage maximal ?",
-   "Puis-je faire defiler les diapositives avec le clavier ?",
-   "Quel indicateur montre la certitude de la recommandation ?",
-   "Le bouton de visualisation ouvre-t-il chaque recommandation separément ?",
-   "Comment quitter la vue agrandie ?"
+   "Comment afficher une donnée en plein écran ?",
+   "Je peux avancer avec le clavier ?",
+   "Quel bouton sert à quitter la présentation ?",
+   "Qu’est-ce qui apparaît sur chaque page ?",
+   "Est-ce possible de glisser le doigt pour changer d’écran ?"
   ]
  },
  "fiche#comparer-deux-fichiers-ou-deux-périodes": {
@@ -530,13 +530,13 @@
   ]
  },
  "confidentialite#ce-qui-est-gardé-sur-votre-appareil": {
-  "mark": "f61f97b32e52",
+  "mark": "e48213a19a38",
   "questions": [
-   "Quelles infos restent sur mon navigateur ?",
-   "Est-ce que mes réponses aux cookies sont envoyées à Tamis ?",
-   "Comment le site garde-t-il mon thème préféré ?",
-   "Quel cookie est créé quand je me connecte ?",
-   "Y a-t-il de la pub ou de la revente de mes données ?"
+   "Où sont conservées mes réponses aux cookies ?",
+   "Je veux savoir si mon thème est enregistré localement.",
+   "Quel est le délai de vie du cookie de session ?",
+   "Est-ce que les données sont vendues à des tiers ?",
+   "Comment le site se souvient-il de la dernière annonce fermée ?"
   ]
  },
  "confidentialite#pays-de-traitement": {
@@ -900,23 +900,33 @@
   ]
  },
  "01-PRD#f16-mode-présentation": {
-  "mark": "55370c83db06",
+  "mark": "686492f4850e",
   "questions": [
-   "Peut-on parcourir chaque recommandation en affichage maximal ?",
-   "Comment acceder a la vue recapitulatif a la fin ?",
-   "Le mode de navigation accepte-t-il la souris ainsi que le tactile ?",
-   "Quel composant montre le degre de certitude de chaque option ?",
-   "Est-ce que le lien partage garde les reglages de la vue presentee ?"
+   "Combien d’écrans montre-t-on pour chaque décision ?",
+   "Je peux piloter la présentation à la souris ?",
+   "Quand la confiance est-elle affichée ?",
+   "Les graphiques ont-ils des unités visibles ?",
+   "Y a-t-il un écran dédié à l’essai « Et si ? » ?"
   ]
  },
  "01-PRD#f17-comprendre-sans-être-du-métier": {
-  "mark": "1fd930efabb2",
+  "mark": "c2657cbec7c8",
   "questions": [
-   "Le résumé est-il créé automatiquement ou besoin d’un modèle ?",
-   "Puis-je voir les critères de qualité sans cliquer ?",
-   "Combien de questions le système propose-t-il avant l’envoi ?",
-   "Les colonnes contenant des données sensibles sont-elles masquées ?",
-   "Quelles sont les étapes visibles dans la démo ?"
+   "Quel résumé obtient-on après chaque analyse ?",
+   "Je peux copier le texte récapitulatif ?",
+   "Comment les corrections sont-elles expliquées ?",
+   "Quelles sont les trois catégories de lignes ?",
+   "Le tableau peut-il être agrandi en plein écran ?"
+  ]
+ },
+ "01-PRD#f17-comprendre-sans-être-du-métier~2": {
+  "mark": "0dc989efe383",
+  "questions": [
+   "Le fichier lu dans le navigateur génère-t-il des questions ?",
+   "Je ne veux pas que les colonnes personnelles soient citées, c’est-bien ?",
+   "Quel texte apparaît pour chaque ligne ?",
+   "Comment savoir où je suis dans la démo ?",
+   "Combien d’étapes comporte le parcours de la frise ?"
   ]
  },
  "01-PRD#f18-contact-et-nouvelles": {
@@ -940,13 +950,13 @@
   ]
  },
  "01-PRD#f20-présentation-powerpoint-et-images": {
-  "mark": "2841bbc94ee4",
+  "mark": "a9c6e2ab6876",
   "questions": [
-   "What sections does the slide deck contain?",
-   "How are the charts in the deck made editable?",
-   "In which image format are the curve and bar visuals saved, and what naming details are included?",
-   "Does the system automatically generate the slide deck from the analysis?",
-   "Can I change the words, hues, and figures directly in the slides?"
+   "Comment changer les teintes d’une slide ?",
+   "Est-ce que je peux récupérer une analyse précédente ?",
+   "Quel indicateur montre l’avancement du téléchargement ?",
+   "Les illustrations sont-elles exportables en PNG avec le nom du fichier ?",
+   "Qui génère automatiquement le diaporama à partir des données ?"
   ]
  },
  "01-PRD#f21-réutiliser-un-nettoyage": {
@@ -967,6 +977,16 @@
    "Where can I see a list of different errors that occurred?",
    "Will I get an email notification if a new error appears after midnight?",
    "Does the system record which browser and page section caused the problem?"
+  ]
+ },
+ "01-PRD#f23-tableau-de-bord-du-propriétaire-et-annonces": {
+  "mark": "751ee822812e",
+  "questions": [
+   "Peux-tu voir le nombre de consultations des 30 derniers jours ?",
+   "Comment fermer la notification d’annonce ?",
+   "Où sont affichées les demandes d’accès en attente ?",
+   "Quel pourcentage de la part du quota IA est déjà consommé ?",
+   "Est-ce que le tableau montre les documents analysés ?"
   ]
  },
  "01-PRD#6-place-de-lia": {
@@ -1180,13 +1200,13 @@
   ]
  },
  "02-TRD#7-api~3": {
-  "mark": "1a52f6cd3128",
+  "mark": "b765d27fc16f",
   "questions": [
-   "Comment savoir si le service est opérationnel ?",
-   "Quelles sont les différents statuts possibles d’une analyse ?",
-   "Comment éviter d’envoyer deux fois la même tâche ?",
-   "Quel format d’erreur renvoie l’API en cas de problème ?",
-   "Est-ce que je peux filtrer les résultats avec des expressions SQL libres ?"
+   "Which endpoint returns the current status ?",
+   "How do I prevent duplicate task creation ?",
+   "What are the possible values for a task's status ?",
+   "Can I filter results with custom queries ?",
+   "Where can I delete a specific notice ?"
   ]
  },
  "02-TRD#exécution-des-tâches": {
@@ -1570,13 +1590,13 @@
   ]
  },
  "04-UX-UI#14-demandes-du-26-décembre-2026": {
-  "mark": "28596442e5de",
+  "mark": "59fefed54d6a",
   "questions": [
-   "Quel motif apparaît en arrière-plan sur toutes les pages ?",
-   "Où le formulaire de connexion utilise-t-il un effet de verre dépoli ?",
-   "Comment sont indiqués les essais d’analyse restés ?",
-   "Quelle couleur a le bas de page du site ?",
-   "Les aides s’affichent-elles sans que je les demande ?"
+   "Quel arrière-plan doit être utilisé sur les pages ?",
+   "Comment le champ code d’accès s’affiche-t-il sur le mobile ?",
+   "Combien de cercles apparaissent quand on utilise toutes les analyses ?",
+   "Est-il possible de voir deux diagrammes en même temps sur le tableau du propriétaire ?",
+   "Quel style de verre est appliqué au formulaire de connexion ?"
   ]
  },
  "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {
@@ -1590,13 +1610,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#2-vue-densemble": {
-  "mark": "5aff60cec35a",
+  "mark": "98f954817d17",
   "questions": [
-   "Quelles tables fonctionnent totalement indépendamment les unes des autres ?",
-   "Les logs de navigation sont-ils liés aux comptes utilisateurs ?",
-   "Peut-on croiser les données de login_failures avec celles des visiteurs ?",
-   "Y a-t-il des dépendances entre les différentes tables ?",
-   "Les statistiques quotidiennes sont-elles isolées des autres jeux de données ?"
+   "Quelle table stocke les échecs de connexion ?",
+   "Où sont enregistrées les utilisations quotidiennes du modèle IA ?",
+   "Quel tableau contient les demandes de clé ?",
+   "Les usagers sont-ils liés aux visites quotidiennes ?",
+   "Les notifications sont-elles reliées aux autres tables ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables": {
@@ -1620,13 +1640,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~3": {
-  "mark": "d9b425cb7303",
+  "mark": "508b5b47eedf",
   "questions": [
-   "Comment l'identifiant d'un visiteur change-t-il chaque jour ?",
-   "Quel chiffre est conservé pour le compteur d'accueil ?",
-   "Un même utilisateur avec deux clés est-il considéré comme un seul client ?",
-   "Quel type de donnée est stocké dans la table des visiteurs ?",
-   "Est-ce que les visites quotidiennes sont gardées longtemps ?"
+   "Qu’est-ce qui est enregistré chaque jour pour les requêtes de clé ?",
+   "Comment voir les messages affichés sur le site ?",
+   "Où sont stockées les identifiants temporaires des usagers ?",
+   "Quel compteur montre le trafic à l’accueil ?",
+   "Comment le système différencie deux profils d’un même ami ?"
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
@@ -1710,23 +1730,23 @@
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation": {
-  "mark": "de1cafcabe1b",
+  "mark": "d5cf2ac9e71b",
   "questions": [
-   "Combien de jours les fichiers et résultats restent-ils dans le stockage ?",
-   "Après combien de temps les jetons expirés sont-ils supprimés ?",
-   "Quelle est la durée maximale de conservation d'un compte inactif ?",
-   "Pendant combien de jours les sauvegardes chiffrées de la base sont-elles conservées ?",
-   "Quel est le délai de suppression des liens de partage ?"
+   "Combien de temps les fichiers restent-ils accessibles ?",
+   "Quand les réponses aux contrôles sont-elles supprimées ?",
+   "Quelle est la durée de conservation des rapports d’analyse ?",
+   "Après combien d’heures les jetons expirés disparaissent-ils ?",
+   "Si je me désabonne, que devient mon inscription à la newsletter ?"
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation~2": {
-  "mark": "2e5adc62ffd0",
+  "mark": "879a1629185b",
   "questions": [
-   "Que fait la purge quotidienne ?",
-   "Que se passe-t-il si la suppression d’un fichier échoue ?",
-   "Comment sont gérés les dossiers orphelins ?",
-   "Que se passe-t-il lorsqu’une suppression est demandée ?",
-   "Pourquoi rien n’expire en local ?"
+   "Quel est le délai de conservation des copies chiffrées ?",
+   "Que se passe-t-il si la suppression d’une mission échoue ?",
+   "Comment les répertoires sans mission sont-ils gérés ?",
+   "Quand les traces d’une suppression restent-elles dans les copies ?",
+   "Est-ce que les éléments en local expirent jamais ?"
   ]
  }
 }

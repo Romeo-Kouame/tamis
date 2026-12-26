@@ -114,9 +114,14 @@ test('la présentation se pilote au clavier et au doigt, et se quitte sans perdr
   assert.ok(await boite.getByRole('button', { name: 'Écran précédent' }).isDisabled())
   await page.keyboard.press('ArrowRight')
   await titre.getByText(/Savon parfumé est en négatif/).waitFor()
+  await boite.getByText('Produit', { exact: true }).waitFor()
+  await boite.getByText(/élevée/).waitFor({ state: 'detached' })
+  // Un mot du métier s'explique au survol.
+  await boite.getByRole('button', { name: 'moyenne par ligne' }).hover()
+  await page.getByText(/Une ligne est souvent une vente/).waitFor()
   await garder('presentation', page)
   await page.keyboard.press('End')
-  await titre.getByText(/Ce qu'il faut retenir/).waitFor()
+  await titre.getByText(/Par où commencer/).waitFor()
   assert.equal(await boite.getByRole('listitem').count(), 7)
   // L'essai en cours a son écran, juste avant la fin.
   await page.keyboard.press('PageUp')

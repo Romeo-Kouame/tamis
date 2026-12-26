@@ -186,7 +186,7 @@ async function supprimer() {
           </div>
         </template>
         <div v-if="souci && !taches" class="refus" role="alert"><p>{{ souci }}</p><button class="lien" type="button" @click="charger">Réessayer</button></div>
-        <p v-if="refus" class="refus" role="alert">{{ refus }}</p>
+        <AvisErreur v-model="refus" />
         <p v-if="taches" class="glisser">{{ survol ? 'Lâchez votre fichier : le formulaire s\'ouvre avec lui.' : 'Vous pouvez aussi glisser un fichier sur cette page.' }}</p>
       </div>
       <div class="illustration">

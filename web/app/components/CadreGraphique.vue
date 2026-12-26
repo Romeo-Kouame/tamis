@@ -51,12 +51,12 @@ onBeforeUnmount(() => {
         <button class="lien" type="button" :aria-pressed="tableau" @click="tableau = !tableau">{{ tableau ? 'Voir le graphique' : 'Voir en tableau' }}</button>
       </div>
     </div>
-    <div v-if="tableau" class="defile" tabindex="0" :aria-label="`Tableau : ${titre}`" role="region">
+    <CadreTableau v-if="tableau" :nom="`Tableau : ${titre}`" hauteur="440px">
       <table>
-        <thead><tr><th v-for="e in entetes" :key="e" scope="col">{{ e }}</th></tr></thead>
+        <thead><tr><th v-for="(e, i) in entetes" :key="e" scope="col" :class="{ num: i }">{{ e }}</th></tr></thead>
         <tbody><tr v-for="(l, i) in lignes()" :key="i"><th scope="row">{{ l[0] }}</th><td v-for="(c, j) in l.slice(1)" :key="j" class="num">{{ c }}</td></tr></tbody>
       </table>
-    </div>
+    </CadreTableau>
     <div v-else class="graphe"><slot /></div>
   </section>
 </template>
@@ -70,10 +70,5 @@ onBeforeUnmount(() => {
 .outils .lien { flex: none; }
 .attend .graphe { opacity: 0; }
 .attend .graphe, .attend .graphe :deep(*) { animation: none; }
-.defile { max-height: 380px; overflow: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 8px 4px 8px 16px; border-bottom: 1px solid var(--trait); text-align: right; font-weight: 400; white-space: nowrap; }
-th:first-child { padding-left: 4px; text-align: left; white-space: normal; }
-thead th { font-weight: 600; position: sticky; top: 0; background: var(--fond); }
 @media (max-width: 480px) { .tete { flex-wrap: wrap; } .outils { justify-content: start; } }
 </style>

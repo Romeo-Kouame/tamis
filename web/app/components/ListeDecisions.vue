@@ -53,8 +53,8 @@ const preuve = computed(() => {
       <div class="texte">
         <h2>{{ phare.title }}</h2>
         <p v-if="phare.explanation">{{ phare.explanation }}</p>
-        <p>{{ phare.evidence }}</p>
-        <p class="action">{{ phare.action }}</p>
+        <p><TexteExplique :texte="phare.evidence" /></p>
+        <p class="action"><TexteExplique :texte="phare.action" /></p>
         <NiveauConfiance :niveau="phare.confidence" />
         <button v-if="visible(phare)" class="btn" type="button" @click="emit('prouver', phare)">Voir la preuve</button>
       </div>
@@ -82,8 +82,8 @@ const preuve = computed(() => {
         </div>
         <div class="suite">
           <p v-if="d.explanation">{{ d.explanation }}</p>
-          <p>{{ d.evidence }}</p>
-          <p class="action">{{ d.action }}</p>
+          <p><TexteExplique :texte="d.evidence" /></p>
+          <p class="action"><TexteExplique :texte="d.action" /></p>
           <details>
             <summary>Pourquoi ce niveau de confiance</summary>
             <ul class="raisons"><li v-for="r in d.reasons" :key="r">{{ r }}</li></ul>

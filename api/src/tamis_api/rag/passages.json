@@ -197,15 +197,15 @@
   "title": "Présenter un résultat en réunion",
   "url": "/demo",
   "page": "/demo",
-  "text": "Le bouton « Présenter » d'un résultat ouvre un mode plein écran : une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. On avance avec les flèches du clavier ou en glissant le doigt, et on quitte avec Échap.",
+  "text": "Le bouton « Présenter » d'un résultat ouvre un mode plein écran : une décision par écran, avec l'action conseillée, la preuve et un graphique aux axes nommés, puis une page « Par où commencer ». On avance avec les flèches du clavier ou en glissant le doigt, et on quitte avec Échap.",
   "questions": [
-   "Comment afficher le rapport en affichage maximal ?",
-   "Puis-je faire defiler les diapositives avec le clavier ?",
-   "Quel indicateur montre la certitude de la recommandation ?",
-   "Le bouton de visualisation ouvre-t-il chaque recommandation separément ?",
-   "Comment quitter la vue agrandie ?"
+   "Comment afficher une donnée en plein écran ?",
+   "Je peux avancer avec le clavier ?",
+   "Quel bouton sert à quitter la présentation ?",
+   "Qu’est-ce qui apparaît sur chaque page ?",
+   "Est-ce possible de glisser le doigt pour changer d’écran ?"
   ],
-  "vectors": "DhHX3RbtBPr78vr37fkMBQD49/n0+vj1+/P6BwfzC/4KARHt+wD+/efv6QAM+vsZ/gsBAgIC9fgcAQzmCPkK+vgFAfwOAfr0AQf7+u/9B/0C9fj+7+0H+e7zBgb7+gH1AQsE7wYA9wMBAPv87/cIAPn/9gEEAPYG8wAI+v8CBwgbCu3oFAb9/+0I+PLzCRsE++31ABED7P8CA/0FAuAKBwP6B/8E8+v0APrr///z7Qz+DAT1/hX07PcDDwUIGvTqAgIEBQP7//MACgUL7/r49fn57Qr1AQAAA/kGA/wKDgMMBAbr+vX7AQv+Au7yCQ37+v4B+PP9+vUBEwUM9fv9BwLtAf0I3Q0EBO3/+/j8CwQT7QP79Ajw7Qj8AAP0Bu8B+P4CBOYD7wsLCe/+AfD8AvcP+wUMBfL3AvwX8fsS8gIC+wf5+Bn88Q0L/Qz38xAE+e37AAAKEgXnFQMI/PUP+vsN/e8T/P78CPoGBwv0AgAA//f8FPwOCgv0/Pzo//wAHhDv9x37CQX68PEEF/MOEgn5APwQ+Pf2BPzy/w0J+gD+Bf796/jv8/EE//v+AfwTBPv79gAQ+RAOHwPmJPn79wYA9Pr68On3+AEQBQQFCvfy/gMG9PoR9wX6+Ar6BQYJ9g77/wX5EwMQCAH99fUL9/cAAf3//P0H9Pj++PkO/PwhD9v6Ev8P9fzk/fkFAgIUAvb/CAr88w/7AAIDCQIJAPoJ9/QBBPjw7v30Ff0E9xv+AwAI9AMK8RgBBf0YAw/2DQT3+/0F7+r1DQwAA/cc/fj5Agr3+RID+vsC/PsEBQD9Av/9BfQCBA8AAvzt7QrzAgIC+PcI/f/x9wID7gT4FQb56hENCvQEFOcC5/QN/gvwCAgAAwgn8PcJFv4G/fQE9/0I9fX+9vYL7xH9DPr0BwME8wUC/woKKw/3Bgb9Be8FBg4NEP7u8wT8/gD3/AsD/gD0BAr3+PYBBAAJ/f/0AwkJ+PMLBvsEAgQBCOj7BPX/8PHu/fIH9wD5Bf0J/P4G"
+  "vectors": "DxLZ4RbwAvj58/b26vcRBf/9+vv3/PT1+fH8BQTyA/wM/Q/r/Pv9/+Ty4QUK+fcV9wgGAv4E9vgZ/QfpDfwH9fQF//4NAPvzAwX9+PL8CQIC8/T87+0D+u7zBwf//AT2/wwH7wUE9QEBAPr+8fgI//sA+P8GAfME9AIH/v8ACwofDfjsGAcG+fn9/vfi7gIEEf//9/wD6Pnz9uwQ9e4CBAX2CO4HCfrq/QfyCwD/BQv+/PoH+Ar/7RsIGgkJCwX99gwGDgP6/wYACwIE8vEDA/D/+Ajt9QD79PYRDwMBBgQI/P/9CPjuAQUBBerw/Q/x7fgABQb59g3/BxIABP0AAxgG5vL96gcR9fr59/UCGQ0H6wIW/wfz+fT99QP9AeoUBwcL8u4I+Pz7DQAECPUPDQAL+gcK/fIEC/0S4/IN/BH58gHs/hP8AAQO9vz69hcG/fX6/gD/FQHuDggN+P8S+QUEB/EQ8vgI/woEAwf1/wYO/vz/BgUFDAD2+Pbu/AMACATZ6grz8/cG+OMM+gAEBfj/AwcQBSADAQoWDgoNBfX6CwYA+wMDAQT2CxIB//MFAwQB+wMB++8c+gb+CfkA9wX/9vEMA/ziFOz+/+f+BRP4+fkS/foO+/3xFAD8/fv8AwYB6AMN+P8CCPf84wEG//H++gID/wf68v4IAf8C/fwWKwMGAPH+8gDo8evxBQ3+/gYQ9wIL/PL3+v4H/gH9DP3w7vgP9O8D+gH7DQIP9Q8GDAkK8xH1BRn1Bgn+CQTl9fwCDBv/8/oE9AL7A/sMCP0H+wXt+PQFDOoB/w4F//7vAAX6+wcA9wUDCQL0Ag36+Pf1DwAbBvH3+/kH/QEF9xkH4/kFA+MOAPcG/e32BvcE9vP+7AQG3Af57Q33Ce39EvT28wT+F/0OAvcDBPYJCQEG+AgCDQD/IfUM9gsM9g7zCf0H/AX+9g4W+gb88AIG+wb3BfsF9Pbz+woODf4DAAT6Av8a9+sF7wL68fz2AAf2//kB/v72A/38AvMNCAj+"
  },
  {
   "id": "fiche#comparer-deux-fichiers-ou-deux-périodes",
@@ -853,15 +853,15 @@
   "title": "Ce qui est gardé sur votre appareil",
   "url": "/confidentialite",
   "page": "/confidentialite",
-  "text": "Votre réponse sur les cookies, pendant six mois, dans le stockage du navigateur. Elle ne nous est jamais envoyée.\n\nVotre choix de thème clair ou sombre, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.\n\nUn cookie nommé tamis_session, seulement si vous vous connectez à l'espace privé. Il dure 7 jours au plus et disparaît à la déconnexion.\n\nUn cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
+  "text": "Votre réponse sur les cookies, pendant six mois, dans le stockage du navigateur. Elle ne nous est jamais envoyée.\n\nVotre choix de thème clair ou sombre, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.\n\nLe numéro de la dernière annonce que vous avez fermée, dans le stockage du navigateur, pour ne pas vous la remontrer. Il ne nous est jamais envoyé.\n\nUn cookie nommé tamis_session, seulement si vous vous connectez à l'espace privé. Il dure 7 jours au plus et disparaît à la déconnexion.\n\nUn cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
   "questions": [
-   "Quelles infos restent sur mon navigateur ?",
-   "Est-ce que mes réponses aux cookies sont envoyées à Tamis ?",
-   "Comment le site garde-t-il mon thème préféré ?",
-   "Quel cookie est créé quand je me connecte ?",
-   "Y a-t-il de la pub ou de la revente de mes données ?"
+   "Où sont conservées mes réponses aux cookies ?",
+   "Je veux savoir si mon thème est enregistré localement.",
+   "Quel est le délai de vie du cookie de session ?",
+   "Est-ce que les données sont vendues à des tiers ?",
+   "Comment le site se souvient-il de la dernière annonce fermée ?"
   ],
-  "vectors": "CALU7v3x+P/m7OP46/7/+B0ODQMH8fsACQUJ+vD/BPkN+fn4AwL/AA32+Rf7AfoJCAQHAvMU+/8Z/AACBAAVAhEACfL++/vxB/4MBgYKAwgC6vXx8/4F+vz5Dgj5AP32AvsP/RgGAQ0I/RDu//r5+vTxBgL4+vb59P/8DP7++PsnAPvkDvv89vPy+/AE//0REQL+AOj7CAsC7vIF+f3v+QP++QIM/v35BQb7EP758uMG9AkB7gvxARfyDvcI+QURAvcR8v8BCAsRDe4ODRATCQr/8ffy9AL++/kLB/0DAfz7/wkE/xACBBADDfD5/w4EAfgTAfP2AfXw+/P9/Qn4/hIJEggG3/wT9/zxCfsH/e0dGhH/B/nuCAkMAvsO9wny+gf2Bvb5CPr+8Q/9/PQBBRr8Efn4DPAIB/MCAwMLCAUR+gXxCPMI+wD5CAP3HfwPBe/8+QkL8/n38wMS8gYC8/fyDwIIBAENBPYE9A8C9fb77w4R/Af1A/ED/An9/f798Qnh8vYJBf4D9QkH+AEOBRMEEgUABgDu6uUO9QII/fz6AvH3CQL3/PPo8REFBQP7CgP+/AH6CPkRBvkA8AcU9/btAxEC7QXz/QT8BgsH+QD0BATw5vb+AO8OGvsB/urq/wkL7hH4AQwX+gUBDAj7/v39Ae//BgH//w/9+hEBD/z3CfQABNv/H/fu7PfwAfrxDwUU/goIBAQQ7Qj3/fwOAf4P9/QFAPsE9vT+EPwDCAIKDwYF7wn8DBDqABTw/Q39AvUE9Q0G/vgB9BcJBgUF/QL1BfL9EvkACP0JDPf99/kK+Q0DAw/5EATxCvsNCPry/fEPFfoD8PYA9vUF6gv3BvPs5eb+BQfw8v0B8fj37vXzEBnk9fgCEAAJDBD3BwH/6QLuAA4Q/v0M5PAaBAboCAMD/vz89gD49gD/APsFCgcKFgj5DhXvDQQBB/4QCgUDAvr1BPgECPsFAQsC/hEQAPoD+Pz+CQEGDAT+7gEFBvj1AQUMAQQJCwTtBg7wAAD8"
+  "vectors": "CgXT6vry+P3k7OLw8P8A+RkMEAUD9v7/CQEH+uv9A/gM+vr6BwD/AA/29xX7//4HCAYFAfET/QEcAP8ABf8TAw/8CvD9+frzBwIIBQYKAAkC7PTw9v4C+/v2DQf3BP33BPwM/RcHBA0IABDtAfz6+fjxBgD2+ff39P79Df3++P0c/g4FA+ADE/n48gX8A/v6HBQMBwrz8QYGAQP1BPsD+AEP7Qr8+AP5AOcYC/j2/wMRBRT7/g/zD//9Bf3/Cg8MBvf/9xH2BAQM9QYABhn7Au7u/fcDCfD68/4NEPUH//L+AgoFCgv7DQf7BPEJBPn28/YRHvsH+QAE/e0D+wkAAukV1+f5/fPxB+v6APr5Eg8U9w389vXrEff0/+z9+gX++gT79A3/9gIA6/AWCPj+9gDy/f4B/ggADvUGA/nwBfoP8xgKDvb+BAf/CgMG/gX1APgH7vT9BPICBg3/D/f89/wO9/sC/AEDFPgGAhcH+wYACvjvAg0JEAIO/gECBgIK7wHv8frl/RL++fX38/P28RkHFPUJCQQYE/4b9Pn2Dv0G9/8G/Qr4/v77Df4I/PQUBP4QCQMX8RUI7QP+9f0KDhH4CP0KCfbw/fUP8AEIAf8B/f8A+BT8+gkBBBMF8vz9//gT/QwOAQX9+vv6/vv0/PLuDxH1Be/6CAL2B/n+7/gC7+rvDBEE9fEC/eH/9wHwEfIl/f3o7vfnBgb49xUK+vsE+vXxCwbvEff6AQ338gcC+AIL8/cHAg0LBQsCAxsG9/UN+wUEBhAC9A3yEhD4AgD48wcJBf0A/vcTCv/3Dw8GA/8H+gj7Av8CDP4BAPn+9vwMCQL6AhED8wn87/74BhYd5vb96/bY9fnu5f4FBf4G+gv5/Q8Y9AHsDQL87QMD/w0FAw7pC/UK8/IK+vn8+P4B7/n7ABECBwUB/wr/Afz8BhEFDfn49An/+/UACPgH9fsFBf4B7gn68xEHBAgF+goA9ukEDBf3Agv69Qf/CfcA+AkJ+/sM8QEKBATrCf3/"
  },
  {
   "id": "confidentialite#pays-de-traitement",
@@ -1445,15 +1445,15 @@
   "title": "Mode présentation",
   "url": "",
   "page": "",
-  "text": "Ajouté le 26 décembre 2026.\n\n- Le résultat en plein écran, une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. Un dernier écran résume le tout.\n- L'essai réglé dans « Et si ? » a son propre écran.\n- Se pilote au clavier, à la souris ou au doigt. Disponible dans la démo, pour vos analyses et dans un lien partagé.",
+  "text": "Ajouté le 26 décembre 2026.\n\n- Le résultat en plein écran, une décision par écran : ce qu'il faut faire, la preuve en une phrase et son graphique. Un dernier écran donne l'ordre des actions, « Par où commencer ».\n- Une information n'est dite qu'une fois. La confiance n'apparaît que lorsqu'elle est moyenne ou faible, car c'est là qu'elle change la lecture.\n- Chaque graphique a ses repères : axes nommés, unités et graduations rondes. Les mots techniques s'expliquent au survol.\n- L'essai réglé dans « Et si ? » a son propre écran.\n- Se pilote au clavier, à la souris ou au doigt. Disponible dans la démo, pour vos analyses et dans un lien partagé.",
   "questions": [
-   "Peut-on parcourir chaque recommandation en affichage maximal ?",
-   "Comment acceder a la vue recapitulatif a la fin ?",
-   "Le mode de navigation accepte-t-il la souris ainsi que le tactile ?",
-   "Quel composant montre le degre de certitude de chaque option ?",
-   "Est-ce que le lien partage garde les reglages de la vue presentee ?"
+   "Combien d’écrans montre-t-on pour chaque décision ?",
+   "Je peux piloter la présentation à la souris ?",
+   "Quand la confiance est-elle affichée ?",
+   "Les graphiques ont-ils des unités visibles ?",
+   "Y a-t-il un écran dédié à l’essai « Et si ? » ?"
   ],
-  "vectors": "FxDe4hbo+/n58vvz7fUR+wz9/fr99e7tAf0BCgD0/gQQ9gTv/Q8ABf347v0S+AoI/wUCAwADAu4k9xTqCQAPAPEJBAAE/v4GDgEB9fX7BP4A9fP98PEBAOn2AQj/+P/8CgAB8BH+9wT8AAD17PwIAO7/7/8BBfwG9QMF+AMCCQQ+IO0DGwEKAPL5/gEFAhAK/QMHDBb76QIE9gsAAPIJDAT1APwBAPDo+QLn/P388wH4BAj++g8DAv4H/PYSB/fvCQIB+/UA9fj3DwQJBfsY+fwC+wL3+Qr4CQkD+/oGAwYCDAkB/fECBgX8Ae/29gP1+fcI9e78/P35A/sG/wn0COLl5gAjDQf0Af8I3/ERHgPxBw8CDwD8CgASEw0C7xgGBf4G8Qbm+hHwBe//A/L1EfUHBPsADvsL+Q0H+wcP/wcM/Qf5BvX4FQX6+Pb9Agr2/P/8AwECA/f1+AL+9g74AQIL9gEE9wL7AgcC/gH8AgEA8/L4BfMF9AX7/P0M/wAACwDX9f/p9foTFO3xFQMGAA7+AgkL//frC/oG9wUD8vYSBuLl7/MPBwT/8AQI/wn8EgoEAu8MAwEYAAfx+wL/BPX0D/T7AAkI/v8H9gMDGAAPAen8/e4I+vEACwsH6wP99f/7+ALy/Af29fz9BvkDAvb7BwoC/Qbx+gEA9gEH/APn/OvvAfsSAvzl8QUS+hoCDO39AQT3BOgIAfj8AgcFBgIDA/fs9vTt7AIDDQwGBSAD+/YLBQb4Dx0EBegPCA/wCPvtAADx4wD0+QQDCf4IAP37/Ab5AA74Cf79AvsPBQD/CfkFAw0M/wsMBgsJ9gMK6ff8/wQKAQn4+ADwCQP8/Or14vEGCRH7+uj95vT1FhEKDv3tABMF8vf6Hub+AfgF9Av18P4R9/vw8fME+vP2FPsF9Qf/9gT+Ggj9/v8EGfH4CwkF/u/wAvn58foA/P0ABAoB+/4A/v/0/wr6AgX9//X/AugJ9/4DCvcBBwQCA+/99wD7BvsKAQf4/QIL9QMT"
+  "vectors": "DhPg2gfv/fnw7vXv6/oY9xH7APf97PPr+/f+/f75+QUP9Pnx9wkABff56gUV9/sXA/sGBv8A/fUi/wTrCwIS+PcIBwII/QD4BwH/9Pb9BwX++Or99fgB/O/0AAgEAAIC/wT/7Av/+f/8AAH38fQNAPL6+PgHBvj++QQI/fz/BwYLDv33AwED+vTm8PoB+g7/A/oJ+QXx9/n2CecM/vcK/xT2CfcHDfkAA/z+9RUBAST8+/sJDREB9hcFDPYHAQYA/QL2CATv7Pb9EQwG/OwS7wDzAwXv+PsD+/DvCfYM/P8FCAIFDPoC+fEU+PL26gEL5Pb3Cv4G8g79+wntEf8GARz18OkC6ArxDAD7Bxf2BOYLEPgPBhYH8wgKEgX/A/MJAf/59+MIBwn9DvcBCvb58xQHCgMCCgPtFfwI7AP///zw+wbqAvYA/gnzCvH0CgYH+fXuBwL6AQP0AQcKAfQABgn/8+z+A/8E+goG9PAEAv36/fL4BQMS9PEJC/YFCPgN+Brf8hjvCwH06gj89gH0/g4G9ggP/AD6AvT29gH5EQP7DAoA+wwB+w7u/QQP/f4IDQjp8vz8/QMVGQv77vEf/f37DvYE8/P08vrz+f8D8PT4Ae75AwYIA/r4DwTyB/72AgsC8f4ADAcE+QT58P4QAOT7AQcHCPoDA/YIEPb8/f0zCPjtCPf57BD8DfPtCwT1++T4+gcEAPT8Df74AgEFB/fw7PD59wP9///8/Ar39Q/4/gQG6gjw5QsI9A8SCQ3++A38DfT3/f0K+w4J9vYD+AkF8gYA+voB/Pv8+/v9BBvxBv0A+/zx/A8GAP/4/w7y9wn7DAML8+3+/AYM/vT+/w8M6/IbCPf3/PnyC9v1AxEdE/j4+ffrCPwD6gf9+PkOD/P/9QMKAgAHAvH+E/sVCvkJ+wD/CQrtGfscAQb//v74AgQI8wEBAgkF/QT7+A7++fwK9vT1+Art9QkL//sD+Qv+Bv0c9/sE+vn67/j6//7lB/cA+wABBfYDBv0OBQj7"
  },
  {
   "id": "01-PRD#f17-comprendre-sans-être-du-métier",
@@ -1461,15 +1461,31 @@
   "title": "Comprendre sans être du métier",
   "url": "",
   "page": "",
-  "text": "Ajouté le 26 décembre 2026, à la demande du propriétaire.\n\n- Vos données en bref : après chaque analyse, le fichier est raconté en cinq ou six phrases : de quoi il parle, les chiffres à retenir, ce qui pèse le plus, l'évolution, la confiance à lui accorder. Le code calcule tout, sans IA. Le résumé se copie.\n- Explications au survol : les corrections, les méthodes, les critères de qualité et le niveau de confiance s'expliquent en deux phrases, au survol, au clavier ou au toucher.\n- Questions proposées : le fichier choisi est lu dans le navigateur, avant l'envoi, et donne jusqu'à quatre questions faites avec ses propres colonnes. Une colonne qui semble personnelle n'est jamais citée.\n- Ligne par ligne : des axes nommés, une phrase « Comment lire », une conclusion calculée, le milieu de chaque groupe, et la place de chaque ligne parmi les autres.\n- Frise de la démo : les sept étapes du parcours, avec celle où l'on se trouve.",
+  "text": "Ajouté le 26 décembre 2026, à la demande du propriétaire.\n\n- Vos données en bref : après chaque analyse, le fichier est raconté en cinq ou six phrases : de quoi il parle, les chiffres à retenir, ce qui pèse le plus, l'évolution, la confiance à lui accorder. Le code calcule tout, sans IA. Le résumé se copie.\n- Explications au survol : les corrections, les méthodes, les critères de qualité, le niveau de confiance et les mots techniques des décisions s'expliquent en deux phrases, au survol, au clavier ou au toucher.\n- Pourquoi nettoyer : chaque correction a sa bulle, avec la raison, un exemple avant et après, et le choix à faire.\n- Ce que chaque ligne est devenue : trois tas à ouvrir, les lignes déjà bonnes, réparées et retirées. Chacun montre combien de lignes, pourquoi, et de vrais exemples.\n- Tableaux : des cases aérées, un en-tête qui reste en vue, et un bouton pour agrandir le tableau à tout l'écran.",
   "questions": [
-   "Le résumé est-il créé automatiquement ou besoin d’un modèle ?",
-   "Puis-je voir les critères de qualité sans cliquer ?",
-   "Combien de questions le système propose-t-il avant l’envoi ?",
-   "Les colonnes contenant des données sensibles sont-elles masquées ?",
-   "Quelles sont les étapes visibles dans la démo ?"
+   "Quel résumé obtient-on après chaque analyse ?",
+   "Je peux copier le texte récapitulatif ?",
+   "Comment les corrections sont-elles expliquées ?",
+   "Quelles sont les trois catégories de lignes ?",
+   "Le tableau peut-il être agrandi en plein écran ?"
   ],
-  "vectors": "CRHh7P7jCvbl6v378v0e8hT/Cvr/5Pbx8fIJ+PoHBw0G/QQB8gvq/v316BEE+O0QCfsBBQAB/PsfBwr8CQcX9wcABu8E//oB8wj6+QgC/wb89O768QEQ+//4B/kCC/v1AgQG9ggA/QL8Cgz59fcL/fzz/PkD/fr//gAFA/f5BQj8HufxAvLz/+3s8f3/AQn/CvX5BAbu//QF7ATs9/8HEgcB9/ECBeYHA/XuEwUACgHxBgUO7/8G8yLzBwMLAwn46un77QH0BvQL8xD98gcACPvr/vL+/AwEBPgN9f4N/vMRAQz5+vv7DAYHEP77+gHwB/gH+QQF/gL9Bf3+9fsHDv4L5/z+5fwI+uER9Pz0JQ388xMBEPf3+Ob9Cfr7BgIEBPUC+fcF8/YHEwQIAPvzFPn5EgMBBxL+FggH8fv9AfXt/ggEAf798wEMAv4M+Rj8Cv79+vD+C/r69hUJC//58gMFEAX88Pr/B/wJ+v3vAvL2+Pfw9u7vB/0C+PUIAAL09hfs8wbzBene7uzsCP4L9hYLCf8C+fHq+AwF/PEHDPII9gICBiID+gT9Df0J7gIRA/L57//3/fkQ+P4BEQUG/AXy+/L49/zx9g78BwYB9wMH/P0G9vkHAf7+//0JDvvy9vv7AP/5/QruAALwA/v5/Pz6+PkHCv8P6xYEABTqAf4H9wD++/QC9+L18AHs9Q38EP/++enf9QH79vX4AhD39fcJ9wHYDf/0AgHlBwQB6g0IBfgLAwQB7QkWDg8DEBQG+f8G/ggC/QoD/RL8DwYBFPf+/AQP+fkB+PQZAwAYCQL9/P/8BwT7AwsJ+vsF8f31+vL2AAAA+gIN8wj9+gD//iYK1f8JBfvy/PYA+fD/DQUNAPD8+Pv+CQoN+gv9+BMK+/MG8+/s7gj1/gP7/u/5APP8AxHr/Pz7DgQGDAoIBg788wUG9AX1/xEHCwEG9QQDCwH7CvXt+f0E/foIDvj/EwAL+ALy9O4PCfwF+ffzD/r08PoG/f/jCgEC+QAJ8u8H"
+  "vectors": "CxHj8QDuCffq7Pj0+wQf9g76C/gE3/T29PYE9/YMBgoM/PsJ+Qvx+/307hAF+vIYAgD/BgT+//giDQz6BgQZ+QL/BvQG/vEA+Qj6+AcA/wH07+798QEP9/ryCP8EBvr5BQUC9wr9/f/9DQ/38ewE/fz39vgFAvb8/PsKBfb2Aw4OEvIHF/wA8+r39QL3FxAHCf37Bf3wCgb+9Av7AP0DEAT4+QLsA/H8Bu/zCAv+7x739PoP+gL79gz4H/YSAw/w++j5+gT8/wz7AgcJ/RIG/Pbm+ATy7gv5/vsM7/oJ+PgJAxAACPnzA/kPBvHz8fvz/fr7+/YD//r8+vgF6PkABevtA/Ud4wT+Av4A9xAJDvcKBQ7yC/D6//v9DAAA/wMNE/T3CAb7+A4HFukM8fD6DPYVBfIA++MMGgL+9wYU+/YGCAPz9gj3GQf2/Pbj9PYD+fn+AhT7/vj+Agr0AgX09QD7ARQL9Ab0APwAAvv7A/34/v/0CAT88AL2+fYHBQoCBh/qCgv6C/f3++IC+PQU5/gC/gb58/n+9P/n9v0E9hb1/e4Q7Pv5A/jq+P4GAvsLAf4BCwT8A+gN/ggNAvwHCP8B9vIIA/r9Avv7//r7Bxb4/P0E8v34/ezd/AIH+A74+P4IAwv6AQT3FQ74+O4H/QHyAwQJAv/+/uwJ+/z/ACAgBQH9+PIF//r+Avb6AB0CAfEA+O/78vvw+BD16hQFDgr2A/j4Fe8K+Pjy/wrv+BTw/gQC/gT9+AQU9wwD+hP6+AUM8f3y8vP38gYEBhMEBhDvBv4ECAT79PIa+AIE8AH2EBP8/ffoDwALBQUK7/j/CPb+9/oB+fkR9gf9EfQDBO//+t8ODRHyAgb89+gUDxD/AxUH+Pzo+gTx/QQF8PkECPD+6xEM8PjoBu/0AfwKDP8K+P/0B/3zGw8U9xH+Afn0FQkZCQUH/QQA/f726P/0/vcBDfDx8/z9/QcG/QMGAAT6Cf0RAPQECQD/8fr7DfvzAf0KAgT4CvQD//8KAwcJ"
+ },
+ {
+  "id": "01-PRD#f17-comprendre-sans-être-du-métier~2",
+  "place": "Exigences produit",
+  "title": "Comprendre sans être du métier",
+  "url": "",
+  "page": "",
+  "text": "- Questions proposées : le fichier choisi est lu dans le navigateur, avant l'envoi, et donne jusqu'à quatre questions faites avec ses propres colonnes. Une colonne qui semble personnelle n'est jamais citée.\n- Ligne par ligne : des axes nommés, une phrase « Comment lire », une conclusion calculée, le milieu de chaque groupe, et la place de chaque ligne parmi les autres.\n- Frise de la démo : les sept étapes du parcours, avec celle où l'on se trouve.",
+  "questions": [
+   "Le fichier lu dans le navigateur génère-t-il des questions ?",
+   "Je ne veux pas que les colonnes personnelles soient citées, c’est-bien ?",
+   "Quel texte apparaît pour chaque ligne ?",
+   "Comment savoir où je suis dans la démo ?",
+   "Combien d’étapes comporte le parcours de la frise ?"
+  ],
+  "vectors": "/Qra9PfrCPbh6vn/9/kg8xMFDfLz7/Xz9O4R+foDBQ8L9wjy8wnnAPr04RcB+OkFCfkEBP4E/vsYBAYADAcU+wgAB+4A+/z89wL//AYDBgoG/PP69foIAAD9CP0DEfr1+QAI+AL++gj6CAH+9/0L+/rv/vgC//sC+wIHAgP8DAoI/wrnB/r99fvzAPry9AD8Efb/9/n/A/j48gT+/fb9BA4D8RQRCe4LCQXrG/zw9/EH/A4C8wj49xvnDf3+AgsE+/AZ8/z6AQ8JBvUW/wYFCw0C8e/u9gv8+/UUCP8L+e8E+Q0C/wT4DQ3/COr4ABMLBfcM8gH5+/X09vAFAe/+AQUJ8QoC6xTr8OMCB/XzE/QU+wz/9Oz9Cvz4EPQBAwf5/gz/9ecG7/MA9ukaC//n/f3y+gL+AAv8GhUHEAkLFhcGFPb0Afv7A/X+EO8H/AIC9f7u9AQFBP/99g7+/gEI/gcHBvMDAwIC/fn6+wn+AgT99fL19fwBAPjuAvQABQAA9RP++gbx9fYA9/Lv/wQS/BABEuX78/bv9uj68wUB8g8K9fn/BQn0EwoK9w7r//sQ/gcFAgAI7Awn9AgDCAIJ4f0PCwb6BgAOAvcB/+n5/gH9BPwKC/v4+goDC/gJCPvw8eYDAQP69/0C+QcK+PwM8/sADf4LD//r+/3/+goBDAHfCtYR+vrh+uUA+PX75wQACAMCAw76AAsJ9AD4/AEJ+gL4/gUE8AYGBPAOCAj+3Ob6C/L9CvH0/xAFFfkB/RQZBfjxC/UH+vgOBAT7Bv8GBvMA+fX39gIACgnvCPjwAAMBAvz6/gD//xLzAQIAAf3+A/n9/wAMAAb3Bgj9Ef/+CAcD6PUN/Br05/f/C/sBE+8QFwEG7O7x/QH7AwL27RMVB/kI9PcH8PgA9gILDOj1DQfxDgoECPsAB/f5BRgCBgkD3A3sBP0B/+n//vwD/wkJCf39//YBBgcUBAT5AwjyAP8S/PP8/fIJ+QkF/O///Abu8foB/PnxBP4D9AMKBf4G"
  },
  {
   "id": "01-PRD#f18-contact-et-nouvelles",
@@ -1509,15 +1525,15 @@
   "title": "Présentation PowerPoint et images",
   "url": "",
   "page": "",
-  "text": "Ajouté le 26 décembre 2026.\n\n- Présentation : une couverture, l'essentiel, une diapo par décision avec sa preuve et l'action conseillée, une vue d'ensemble, puis la qualité et ses limites. Ce sont de vrais graphiques PowerPoint : textes, couleurs et chiffres se modifient.\n- Images : la courbe, les barres et la répartition du tableau de bord s'enregistrent en PNG, avec le nom du fichier, les filtres et le nombre de lignes. Le croisement, les grains et la matrice des liens n'ont pas ce bouton.\n- Même analyse, mêmes chiffres : la présentation est écrite par le moteur, comme le rapport.",
+  "text": "Ajouté le 26 décembre 2026.\n\n- Présentation : une couverture, l'essentiel, une diapo par décision avec sa preuve et l'action conseillée, une vue d'ensemble, puis la qualité et ses limites. Ce sont de vrais graphiques PowerPoint : textes, couleurs et chiffres se modifient.\n- Fichiers plus anciens : une analyse faite avant l'arrivée de la présentation la reçoit à la demande, tant que ses résultats sont en ligne.\n- Avancement : chaque téléchargement montre une barre et le poids déjà reçu, puis « Enregistré ». Un échec s'affiche sous le menu.\n- Images : la courbe, les barres et la répartition du tableau de bord s'enregistrent en PNG, avec le nom du fichier, les filtres et le nombre de lignes. Le croisement, les grains et la matrice des liens n'ont pas ce bouton.\n- Même analyse, mêmes chiffres : la présentation est écrite par le moteur, comme le rapport.",
   "questions": [
-   "What sections does the slide deck contain?",
-   "How are the charts in the deck made editable?",
-   "In which image format are the curve and bar visuals saved, and what naming details are included?",
-   "Does the system automatically generate the slide deck from the analysis?",
-   "Can I change the words, hues, and figures directly in the slides?"
+   "Comment changer les teintes d’une slide ?",
+   "Est-ce que je peux récupérer une analyse précédente ?",
+   "Quel indicateur montre l’avancement du téléchargement ?",
+   "Les illustrations sont-elles exportables en PNG avec le nom du fichier ?",
+   "Qui génère automatiquement le diaporama à partir des données ?"
   ],
-  "vectors": "Hwrv3gnoA/fn7/779AAQ+AH+BfUJ8Oj09fb/9vwICQUIAvbz+gjyCPjz8Qz98ecXAPoJBwEM9+ka+/8AGQgL7/79+/QIAAP/BvAD+v/+8vz//PME8vwG+/nwDP78Cv8D9v8H7gYC+AEMCAb57f8HA/kDA/YNA/7u+gMECAD4CQwK/NkAAert9xL89O/n4QT1C/EA/QP4/voI/A4O7w3zAgL7CPYLBPgH4/nvAff37wv4E/H+AwT1BP3+BwgEA/oQ+Pn7CA8E+fQL7PX4BPjvBgAB9BH6BvwACwoA7w4K6fsL+fv6/QMJAQgRCfT6AggI7/MB/PsADRH8/vz8Cvz1Cvny8gT3/wIcDgXz8+3n/vEU/RDvAAH1Afjv9RLsIPQVBAQB7xTrABb08+sICQP7CAgMBP3xCgEIAvT3/vMN+woG/e79BgAN/wkBAPgK+fQB+Pn4BQgI/vwBAP73EBHw9f0J+/4P/Ab//fgA+fkJFAT9Af/z/xH/DfX1+Q4IB/IO/ffUA/3wAfwE6/7Y7/vzDAvqBQoB+fUH4AP5BfH/+g0G++flBALeEO8A/v8C6u4TCQAAEPn/BfgE/wH8CAsFCAUJCAX9+/76/AD6AfH9/fkCA/UE7/gDB/XzC/0EBPP79Qz3/v0B8wEL+/348P0D//oF8fcH/v75BvoD/v4BBAzv6eXs/vzv+e8N+9/i/h74/fb6AvTy9OYE/xH98w/s//vn/PX6CQYI9OHx+ggC+wAC/PH3AP0G/QX6CAIECfcC8PQH/QMEBvEI/f4DBAQJ//H18xb7AgT/CQEI+RQL+f4P+PgAAfz/Fv0JCvr9/AIA/Pn++wsGAAIDAPrw9/z4DgP+4vj26+bzEfnz8PD4BO4C9fEB8/Tm9PT+CRbvAvYD+gDsAvYDAAr17QME8fLpEgz4Bvf+9//4Dwvq9gMQAwAGDf4ABAH49AX8CAD28/EMAPr9CQcK/ukNCf/9GAT2Cf38APz7A/H/+Qz7/PEJEAT+/BEHDP8G9QDwB/vv+AT6"
+  "vectors": "GxLn3QnxA/bl8vr58wQQ+gEDCfcI9enx+ff++/wGDQMGBP7x+gfzBvzw8Ar/7e4dBPkLBAAL9ekb+Ab+FwoM8wL6AvMG+v8BA/EB+voF8vn89vMG7voF9vvzDQD7CwIA9v0I7gAA+AILCwP18gAEA/sD//kIBPvy9wYBBv7yCwwE+9gACPjc+xT48Pj76gQHAewQ8vX1Au0GCQT9+A3r+hQI9/vwBfj79foBDO4I9B7+DfMD/fQG+xD49/MREvoC+fkJBggI9P8J7vwF//P4EPoD9v78+/rx/AwFBRgC9gYP8Qb1APf0BwkMCfT9CQUD//EJ+gr/BPz6AfoADAUG/AMZ6uMH+gX45wHu9PENCfb3CBH+Bfj+6fwE+vUH8QIA/Af4CP8D9fkW7usCCuz9GwD7DQP49wLuBwAO8QIBE/8H9AfzAhD8E/n2/vABEwoC9vHy9/n+B/gBAf7p+w35Avn/9v7+8AIMBAX+++j8+PUFBP0O+AX39AMBAgHs9hX/Lw/x6RIQ/wLr8OoFAQIMBQvrAP0IA/blAwHkBwn2+wAGBgHo8fj9/vf6Af7//wwdEPcKDgIM9wMPEwzsFAIA+Qn0+/f48/MD+QD5Cu37A/f69ggF8wEK+/4B8AUEBAUIAQII+AL5Gf8LBAUA//kE///+AQz9APb99AL5APj0/QH79v/eA/MF+fAB8Pfy/gH0A/IN+P8L5vkBCOj+9hP7AQrm8AsF+PQFA/vvCf759AoH/wz3+gb97f4B7AwHDAT1Cf3vAv/yBhIG+v346Pv7AvvyBPMK8f77DugF9wP/+gDw/Ab48xYABAwAC/b3FA4ABPz57AL4BPb46Q0K/PP6EBwP9egHAf3z5/cA6fnk8gAX+Pnl+/X/7/r0Bv3rBxEDDfXz/gQKCOj6BvcW//73DADrAQ4G//zyFvsCCAkQ+Q/0Agzs/ggACA4MCvn9AfgL+vT+BPcABQH+9BT+DRAKBQr1AAD+Bv0LEwIE/+v++/f++AL9B/kA/wnwCf78+P4J"
  },
  {
   "id": "01-PRD#f21-réutiliser-un-nettoyage",
@@ -1550,6 +1566,22 @@
    "Does the system record which browser and page section caused the problem?"
   ],
   "vectors": "BBHu2/zt9/Lu6fjeAP//9hQIHfb3BgP69vEC/voEBPQGBgEIC/3z+wwH7QoF7vn0DAD+Ae4OAgIl8Qz0C/wI/fT6Evv7/AUGCv78+woH/AME/en39vgA+/zpFQgKBgLr//kJ+wQDAQcO/A35AQgA+wH3/vwD/wX77vgDBfz+/QD4EvDrA+r0+wP56e/v/wj1BwgO9ff+CfTr9vIH7/75+QQN+ggG9gIFCAH8CRf89fQP/wP49fv0+xztD/z+B/L55v4HBP8ACeUT/QXsDxUDAQsG8AACB/sL//4MDQP97/L/9v8D9AEF8wINDgsHCQcQ+v7zDfwQBvz5BgkA9xMCCfAF5ewB7/YI9/Lq5PcC9eABBgX7AfwCBu8B6RAH+gr5+Qf+/Ab6+BcM+u3yGvv5DAv+/P3n+/kJDfkZAwUL/hjx+wr6AP8K7Qf6/fIGDvQG+/cBAO4FCQn4BwsG/wT79vr1/gL9AwQJ/AoOCgIPAAMD9/oC8/QM/fwZCfz6Bv4T/gH1Av3sABT76+HZ/vkA9gIBBPz5DBAH9v/u+O7y+gkQ9fcM++z4EP0cABMQ5u8eA/n+7Or8D/kDCBH5+v/4/PkF9gIAAPsBBwMAABLvAPn+DQUCDO4JBfPuCQgCBv/1DAH8BQb7+goBAwcJ/QL7BvoB++8ABv7++fj//v0EBxL8HvTuCv7sC+f76+IQAfbwAAkMBfwY+/fzE+kQ8+8E8QYD/xQLB/D6Cw77/Q3nAwYG/vb2+g30CQ35Be0J7voBCfsJAu8ECvn9/wD9+gT3/vv7AAP9+AgB+vQDDwQPAvP45fUNBPT9CfT19/4Y+/j1+v7+AwD2AQgA+gL6BfwDC/IJ9/by7gbx+/7f8PT7F+fr9wHp9vYT+f8C9P3gC+32DfXpCAAH+xvwAPT5Ce38Awf78gH0AAACCAIHDPf5+vL58Az0GAMB8gT4Bg36+/P/AwL6APcDAw4D8AoGC/YN9QEL/f0JCAAC+QIE+QgE8/j3++0D+Az89f/9/PECAQML"
+ },
+ {
+  "id": "01-PRD#f23-tableau-de-bord-du-propriétaire-et-annonces",
+  "place": "Exigences produit",
+  "title": "Tableau de bord du propriétaire et annonces",
+  "url": "",
+  "page": "",
+  "text": "Ajouté le 26 décembre 2026, à la demande du propriétaire.\n\n- Chiffres clés : visites, comptes ouverts, clés données et analyses, sur 7, 30 ou 90 jours, comparés à la période d'avant.\n- À traiter : demandes de clé, messages et erreurs qui attendent une réponse, avec un lien vers chacun.\n- Annonces : un texte court, une durée et un lien facultatif. L'annonce passe en bandeau sous le menu de tout le site ; le visiteur peut la fermer.\n- Parcours : combien de visites, d'accès demandés, d'accès donnés, puis de personnes qui analysent un fichier. Ce sont des totaux par jour : personne n'est suivi d'une étape à l'autre.\n- Santé : analyses réussies, en échec ou en attente d'une réponse, durée habituelle, part du quota d'IA déjà utilisée.\n- Ce qu'il ne montre pas : ni le contenu des fichiers, ni les questions posées, ni ce que fait une personne en particulier.",
+  "questions": [
+   "Peux-tu voir le nombre de consultations des 30 derniers jours ?",
+   "Comment fermer la notification d’annonce ?",
+   "Où sont affichées les demandes d’accès en attente ?",
+   "Quel pourcentage de la part du quota IA est déjà consommé ?",
+   "Est-ce que le tableau montre les documents analysés ?"
+  ],
+  "vectors": "Axrm4Af0AvLk+O/z7/8Q7xcAGfT+9/YE6vYN8v8BB/4BCAoA+RL4/gv39AcJ8usR/vX/+voC/PshAQT/BQoTCgXzFv8H+vQC9wn+8gQF9f739vP9+AEM9wL7FwMLA/7+A/4C8AcB/AMEBQvy8wAH+/nxAPn69/0A+wQACffwCgL7I/Lq9vH4/QD8BfD/9wD3DA4I+/n+8Rb35PrqAgYG+wQACQYOCf8CBu8J+gX24xvz7f0DBxb59gcB+fsFABgKEQ0LDQX98QADAQnwDfn89gD49+7xCv4A+gYOBQ4C8xQCCOz4+gYA/vkK/P8N/ggI/P8I7A/9/Pf8DgUH/fIB9vEF7NYG8fUA4erw8wr9CgH2+g8GBiESBO32+/fw+gP0EQgDEv/w/fMCC//97/H37wX08/0I/f8RBwgC+g789/kD9gIJC/sP8gYL/Qb8B/z98fQECxb4/wT2+gUUDAUS/Pv78fr8+RD5B/8GAgIB/vz6+Q8G9foKAP0LBgUB9/cADhfi8BUOA//qBvrw7vYK/AsRCwwBCvEG7AD78P3y+/XrFhDv8QoC9Qzs9/4L+f0TAfz+9OoJ/gAc/vn7BAEOBwH6FwMO8OL09f4NAfr5/Pv5CvcB//z9Avr/Eg32ARD89QMF9fEF/wMA/gfx+woI+QT/AQH6AvwECgsHBQX8Bff+EQkTCAEc8+nr8RAJA/b+Bg36AQzrBPT8BxIE+wEM+wH1CPoAFQsICAYB9gz74AAF6/oTAQX7CwMH+P4EAATwBvbrAPr/Bvvv9woI9foB6f3y+vHv/gv5AfgF+On+8fgLDAH6Av76Fw4O8/X4/QkD/evv/P8B/voE/v0G+Ov9F+8A+dj3+Q728BHu7QMHEfoZ8g30B/Dl+vv38vULBvEH9/n9B/wC7v7y+vQJ+vP0HAcJA/0BFvPqEggN7QUH/+74+QkECf73+QABAO39/f399/T4D/77+QQPAvoBBf8GAwP7CPYLCf0ABAP2Cu4O+f7wDAELAgnw+wn9+f309wcD"
  },
  {
   "id": "01-PRD#6-place-de-lia",
@@ -1893,15 +1925,15 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "GET /v1/browser-errors, DELETE /v1/browser-errors/{id} : Lire et effacer les erreurs vues par les visiteurs (propriétaire)\nPOST /v1/browser-errors, /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/messages, /v1/subscribers, /v1/unsubscribe, /v1/visits ; GET /v1/visits : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "text": "GET /v1/browser-errors, DELETE /v1/browser-errors/{id} : Lire et effacer les erreurs vues par les visiteurs (propriétaire)\nGET /v1/overview?days=30 : Tableau de bord : totaux par jour, ce qui attend, parcours, santé (propriétaire)\nGET /v1/announcements, POST /v1/announcements, DELETE /v1/announcements/{id} : Lister, afficher ou retirer une annonce (propriétaire)\nPOST /v1/browser-errors, /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/messages, /v1/subscribers, /v1/unsubscribe, /v1/visits ; GET /v1/visits, /v1/announcements/current : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
   "questions": [
-   "Comment savoir si le service est opérationnel ?",
-   "Quelles sont les différents statuts possibles d’une analyse ?",
-   "Comment éviter d’envoyer deux fois la même tâche ?",
-   "Quel format d’erreur renvoie l’API en cas de problème ?",
-   "Est-ce que je peux filtrer les résultats avec des expressions SQL libres ?"
+   "Which endpoint returns the current status ?",
+   "How do I prevent duplicate task creation ?",
+   "What are the possible values for a task's status ?",
+   "Can I filter results with custom queries ?",
+   "Where can I delete a specific notice ?"
   ],
-  "vectors": "IQ3c5gf7/vID7vTb/fcR9f4EGAQACvb4+g/x+/fvCfQJA/kA+Qf9EBT/+A4N7P0QBQX8/ewJ9fQm8vn4BwAC8vz9EgP9DPYHBQDz+AP2/w0B+/X5+vr8BP/wCfsNAADyAAEHBv78+wcB/g36BvYB8wID/P/99/349vb4/f75BggpA/L7Be4F9/sC7/UP+gICEO/2C/IVEg4GCwXv6AgLBwr3Dw3v/wr87Pb2Hh0R+gP+BQby7vD89goCA/AK9fz2DPQHBQr97xT6CwH/DgcG9gUNBAgE7/sE+wIKCvEH+w36/AMDDAD8/QP+Av4H+gH0+//0//z7Agj0BRQJ/fX9/w8W++3+6gje6w/9AvkDEAP98gT4+OD2DffzBe4ACP8XB+z7AuwE9BMF7QrzBvnZCfQBEAf5AP/1BPwCA/oH+vIAAAj6//YAAfv+AwcD+fUD/APuFPbx+/IKBAfr+gf2AQT8Ef/1AvgF+wUC8gT+9P/7Bf/t+wv+9QH++AL4+QMT9CTaA/gE/gD/AfkMEgUE/AwJDfgI+/4L7wP2+uUIBAUWAQsA8v0EBAMJ2xH5AwcODxIDBPzy8QMe+fjzEAgEA/7/AfjzBAD99A/u8f4I+/f98vbz/OcB9/zs/PoABBD5CAICAgr0AAv9/RD7BPn28vT/+PUC+QQG9/gBCgL4AwEJFf32BAIM9PPz8+H8+hj89BAO9ALvAgDwGvT87uX8+AP/5RD/BwAPBfnq/P3qAQMH//n29/n2/Bv6BwD88gUACwYI9PT+8/b8/vsF9fP+AwoAA/kA5ggB+PD//xL6AeUFBvoEA/8ICQL8D/YIBOwBBPjv9gEAAgf37gwAAAMJDRvsA+T34fbzBvj4/wP2Evf+9fwC/v7l0/oB8woECgAIAAAODvf+/f4I+wD89/n2EQ35FP7/C/nu/f3+DP73HQP8BRcBBhMFAf7++/cF/PQE9OcF8Ab4CO8AAPsE/wX9+PoM9gQEAvkACgMDCfAJEfYK9AQHBf36CwkBAvP+ABgB"
+  "vectors": "GQ3g5An7/OwC7vXV/PwO9QAAFgf+DPX6+g739fTwC/UHAfr6/Qj6DRb8+Q0K6v0SAQP6/u8J9fkj9vv2CwEA8/z8FQUACfgHCf7u9QT1/AgC+/X/+AD/AgPyC/gRAAHxBAMFBAD++wcBAAz7BPj+8AEC+gL58/z28vn5///3BgvsDOb3H/Pw9QIM6/fxE/4E7QEH+9/sAvoIAwv98AkVAwX++fX9FukI/PcC+gXw+Qz57/0R7ggAAwkMBfD6B+nxCwABAQYJ8fYMAgQK9wAC/wP8+wr67w/19fMLCf8FA/4G+/rmBAYEBwP++vsDFf4DAvcFAvMEBvcD+BH5+Q3+BQb/8+0N+gIT/f7r5/L3DwDx9gz3/OkD/eT/7ggEDwIE+QAD9/X7BBn7C94a9QIN+/f69fnyAfUJBun38fgLCu8PAAoEAQkCARAG/foG9vn0AgT6/Qv58BQN9/QBAgQD+vYO/A76+f8P7A0EA/DzB//19Pz6/fkRA//5Awbz+wkL9Aje8PD9CO/6+vXh+RcBFv3rBPbx4/EI8gjz8/EEB/4E5QoTAA8DGPkM/fL67QfzDf0EAPr99QQH8w0C9RD6/fj8ERIADv/5+QgE/fz0//YWFvoFAfX7/A/6AwEA+f0O9wTx9f/2A//5AfABCf0FAPwC9gvxBf8D+v4EAPf+Avr2/v0LG/EGCAv36foK/RMD9/L89urw8P36GgQH8QkA+QjoAvT+AO0L/QMA/vTw3gwN+QUBAQH76fgHAv8D9/YL7vf4BBL09w72AAIQ6gj3/f/lDPYR+wgABPP6/v/1+vP//O7/CADzAAT/+gACCwb9/vfq6QHz7vsI9wUBAgQKAvQH3OgN6vH36vT27PLyCfn68Qj48fYBBu4EBQvm+Pv1A/ryDBfj+AwDAPAMAuX3DwEBAgH6+/8OEQb9//UC8wMLAQT5AAr/8CADAfnv+wL6/gD0AwP7A/b4+wj++v0BDgcQ9gwJ9P8O/gX8AQD1AvT37PsA+QIBA/rxAvQEA/QB"
  },
  {
   "id": "02-TRD#exécution-des-tâches",
@@ -2517,15 +2549,15 @@
   "title": "Demandes du 26 décembre 2026",
   "url": "",
   "page": "",
-  "text": "1. Fond de page : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.\n2. Verre dépoli : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.\n3. Pied de page : aplat indigo, inscription aux nouvelles, trois groupes de liens.\n4. Connexion en étapes : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.\n5. Analyses restantes : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.\n6. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.",
+  "text": "1. Fond de page : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.\n2. Verre dépoli : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.\n3. Pied de page : aplat indigo, inscription aux nouvelles, trois groupes de liens.\n4. Connexion en étapes : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.\n5. Analyses restantes : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.\n6. Ne pas répéter : la présentation dit chaque chose une fois. La confiance n'y apparaît que si elle est moyenne ou faible.\n7. Tableau de bord du propriétaire : ce qui attend une réponse d'abord, les chiffres ensuite, un seul graphique à la fois.\n8. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.",
   "questions": [
-   "Quel motif apparaît en arrière-plan sur toutes les pages ?",
-   "Où le formulaire de connexion utilise-t-il un effet de verre dépoli ?",
-   "Comment sont indiqués les essais d’analyse restés ?",
-   "Quelle couleur a le bas de page du site ?",
-   "Les aides s’affichent-elles sans que je les demande ?"
+   "Quel arrière-plan doit être utilisé sur les pages ?",
+   "Comment le champ code d’accès s’affiche-t-il sur le mobile ?",
+   "Combien de cercles apparaissent quand on utilise toutes les analyses ?",
+   "Est-il possible de voir deux diagrammes en même temps sur le tableau du propriétaire ?",
+   "Quel style de verre est appliqué au formulaire de connexion ?"
   ],
-  "vectors": "Awvf7PHk+PHr7fP48/Ud+QkLCe708Ovx7vMF7foCAAz6AfwC/gbsAvr38wkP9/caAgL6Bfv18v8nBP//DwQTAQf+DPsJAvkA7AME+wL0/QgE9/b2+QQB+fH3DQf++v31/QsI9Q0B/QMAAA3z/P0EA/X0AwQMBfv9+AABBPwCAggbI/jo8/wCAPICB+8HBgv3Av0D+gL8+O35Af8M9QP4EA36APoT9fb99fHtDAUF+RP7/AYAAAIB9xj7CwMDBvwF+gAAChL4+woW3gzuAfzvEfsH8Ab9AusV/fQJAQAJ+P/rCf37AvMB+gMLBArxD/j5+f/3AP0lAPv8BPwAAgMH+fILz+cD/gjn/uH67PgAB/kL//7y/QX58ecE/+z29QT9AQX9//zzCv757u8M+wz/9/0H+QPm+wb8CvECAf7v/QkD9QwB9wjw9QEJAAIF+f39AfX37vD8Ev/y/wD5+fT+8O8M/v0C/wUKDukN/Pj2Bffx9AoBBQb//fjz+PH///0IEwru+iD//OnqCPoE5AMaBQQb//P65+wQAQri8wgE7hD69fz99gEK+Afl/gEI6PUD/v4UBf8FBfAOBwX9DQAN+gD/+PEA9AMC8vj3+wIHAPf59Qf6A/f0/O8BAgAFBwQDCwAO8w79CAD4+gMB9AIF9e8FBAz7/+/yAAT8CPr/Cf37+/Tw5un76f7y6vH0CBD89gb+9An18Pj58/zz+wv7+QUJ9v0A8QcD7vMADAQPBAMM/QL/+Ab6+Av5AvwN9fP47/sEBxcEBf367xHwB/YDBAgS8wb3+/7/+OkPAQnt7+73Bgb49gIL7RIHCgMGFBAC9/4E/RMM/+nyB/UJBwEN7wME5AIXEvr05BP58OL5FvoNDA4PDAvqB/0NBv77++z19wQF7OsH9fT5/vj4/vT0EQYK9+L8+f/yCfbmCPcAAw3/DAv4Bfny9gT7+gD4/AH6AwUJDgP2Aw7/8gILBgQNAgACEPn66f7xCf8J/PcKA/QD+wYG//4D8Q0OBQMD/gAJ"
+  "vectors": "AhLe6/Pn/e3s7vP48vgb+QcKCvL78+/z8vQG7foDBQr7Afz+/gXsAvr38wkR+PAdAQP5Af339f4nAwP9EAQWAAb7DPgL//v77gAD+QH3/AID8fH09wH/9/X2DQX//f72/w0H9w8C/QIDAg/v9vsGA/L2/wMKAv37+AABBvz+BQcIHO3m//kB7e//6uvz9wLsAvcI9/v6/vfyCv774goDEQ709/sJ9/4N9fbhBwsOAwXrA/8A/f396R/0A/EHBAUM+fz+Cv35AwcS7gjtDwnzAAD97Pzy//8RCv8B+wH8+PH3FAP4DvoGAv8KBf3+B/cF9P72AvwJ/fX+BPwFCPwL/QH79Nzv9gAO7wT85/MOC/sWCQ4BDA3s+QQG+ATt4wPzDQoF9gUB9gEA+OIAA+r7DAUJ9/z4/P0BCvn3BRH49QH9BBcC++/6AvwCAwfp8gUF/fjy/fUDBQD/9RX//hAB++4DDv38+/r5FgETBf8B/ef2+Af7Awzx8gMDAQEJCgUKJSj4/gv3/fz76+/78gAU9/MBBwT87Ob06/0C8PwA+gj6Bvz5+vz0APf39fcPCecQ8/nvAfH/A+sUAA35/AALAQDr//f8/vUD+BEKBgr+BvT69QYH8gQN+vz0/P//EPYF8AMO+g0A+Qr+Dwr48+33/vEB+/4DDP7x/f74/v78/AQBGuzw8/sM+w77COsA/wUEGfcO+AUI8wsG8g3w6Q0OBwft/e4I/AH8BvnxAvf34/r6APEN/wIH8igBE/AJAAT19P4KEAr2/Pz6Cvv2/Pb99f325P4DAfrpAf0HAwwFBvcFCQwBEAr2CgIJC/z5BfwC+f72BfXz9//+8AUN9vgDDPkU0Nz8/wHvA/MB6/cHFAEB9gkE/wvv9uP5Auj9+QMF/Qv88fECAvz79e4P/AwEAfIK9wTvBf39FfoBBgPy/Qn+8wv+Bvv/+fEFAQQHAP8DA/v48vv+EvoA/w338Pn+6esF/v4AAwD+AfED/fL7B/z18hj7CwT99/3x+PcI/P8O"
  },
  {
   "id": "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où",
@@ -2549,15 +2581,15 @@
   "title": "Vue d'ensemble",
   "url": "",
   "page": "",
-  "text": "login_failures, llm_usage_daily, key_requests, messages, subscribers, visitors, visits_daily, login_codes, accounts_daily et browser_errors sont indépendantes.",
+  "text": "login_failures, llm_usage_daily, key_requests, messages, subscribers, visitors, visits_daily, login_codes, accounts_daily, browser_errors, events_daily et announcements sont indépendantes.",
   "questions": [
-   "Quelles tables fonctionnent totalement indépendamment les unes des autres ?",
-   "Les logs de navigation sont-ils liés aux comptes utilisateurs ?",
-   "Peut-on croiser les données de login_failures avec celles des visiteurs ?",
-   "Y a-t-il des dépendances entre les différentes tables ?",
-   "Les statistiques quotidiennes sont-elles isolées des autres jeux de données ?"
+   "Quelle table stocke les échecs de connexion ?",
+   "Où sont enregistrées les utilisations quotidiennes du modèle IA ?",
+   "Quel tableau contient les demandes de clé ?",
+   "Les usagers sont-ils liés aux visites quotidiennes ?",
+   "Les notifications sont-elles reliées aux autres tables ?"
   ],
-  "vectors": "DAzv4Ozr6v/79urc+vUN4AkJEPMAEPYB/QDv6wL4/vAJB/b//xEAEQYD+wwR8foMBPH3BP8O/fgQ8wUB7wwL8fj8FvsBDPb6BwEL/QYF/BD7+P/v/Pb9+wb/FgQI9/4K9/v/+/b7Bfv99/8I/gL97Pj+Cf7/+gH2BO0DCPv7BQPmBP/tGwP39PXx1gP4AP4YBeEC8Oj99usDCvb99gEcDQr7A/f+9fwC9QbzBP4A7/sKC/YF8vv/9QsG/gL8CP4IEPUD/h8P8g/3CwcBAAIE/wTx+gYG8QUB+gT/BwUIEgv5BATzEf8GBgL//gD99Pz9+/T4+u0DBwPz+wMLBQAID/kS8OEG6v338/fk9//7APAJ/AHw9P/6CgAID+QGDvj99hD6Av3+BxIK/vQDEvfxCgb4DPruFPLyGvgABvQCEhD1/BL1/gL5Ee4DD/8O+wX8Ad8H+vX2+AcAAwr3C/0FDAb8/fP/Cf3//goO8wP7BvXx+AEM/PoG+f7tBAkA+/oIAPvm3+72/AMA+fzy8fcS5AkLEu/0AQAD9f735wf3Cur+BQYD7AoFAgoH9gwS6u//A/0FAPkICu8GBgcM7g8QC/v+DvQEFQAK//sG+hIT9/76+P74///+CfsAGQYU/f0G/vX8AecQDAQGAQkE9QP9+PX0AAkF8QL+A/ADAu8IBP8uEwT0AQj77wcUAAHq8gsD/fcI9gX36wn2Cgn29gf2/Pj76Qv28/bx//ABAQH/5hX9EvUEBQL47gkD/A3o/Ar5DPsE+w4I/ff9+///GgMGAgbtAxMD/g4ACg0I/gL9+ADvAwoCBA0AGAEHCuYGBv8JAAD8AwAMAf0D/gYO+v8OEAQB/Pn4+vbk9QL9+ez7Ee4V/gjo7/DvAO/2+e74A/T4CPf1+vgSBOkP9QD4GQryCgnyBQMM/vrrDAn/DfISF/v/DQbz/gMGDPYBBvYDBPr47e8HAwMBCPX+9RX6AAsQBArxAPfvCwADAAAM//T3+vn6ARMF/vkQ+gkECwDz6AIF"
+  "vectors": "BQ714O7v6Pr4+Ojc9fcJ4QwLEPP7DvQA/fzx7P/4A/QKBPr7ABX7CwMA9gsR8PgNAe36BgAN/fwM8wb+8w0I7vn8FvsDCvX5CgEL/AcG9g/4/AT1+/oA/AgAGQQL9/0J+vv8+vf5Bff59v0MAQD87PX/CwIA+AH4A+4ICPz7BQYI/wDb/u8B+gYM+gXqBgQHEgYL+AYQ7hAFAvwG6AX6AQINFP0KCg3z+O3u9AIKCRcLDP0A9/T//hEMCAX49w/3/AkC9v8J///68AUBEQ3xCPre/AkABgT0/v0H+/sCA+ns6/HsCA8BC/Hz/gHvAwQEAQYJ//8O8gv57/r4/fsFCCMaBPYO9ur0/AL07/sCBfYJ+Pvw9QP4/PoI/ez+AgH99f/y/vf39gEK7wgIFgoM+uYF/vv3FfnwD/oEAwYDCwL58A0F/+4HAhTxDvf//PoJ7uED+v4UE/8K9xb/AQAQ8v0BAesGDQP//foIAgjwAALz/QkPAfoB+BEKB/MD+AUF+gPi9gniCAL0/eT/6PcLBA3zEvwK5e4F6AII7gUN/fj6Ag7+7wTv8/z56BH6/fQXAv4G8PX99u0YDALv//wP/vz+BwUMAfPu/AYN8QLs/PkBAwIDAPcK/wb/F/wECQj79f0J7PsH/AQNBwbwAgkB9wMB/wP5AQYB/QQCDvn/BgIC+Pr/AwDr9g/1+vH7DBfrERgU8f8YAQD4+QLiDQr4+/r+8AD4FAr7Cgj3/RHu7wX07QAS/A70AAj68A3xDAgF+voT9wPy+g8SBPUEGwEBBP74CAQB+/H7/QoYDPwABwv5+gb/9AQE8vny/QP8+gzw7fX+DQMFAfcKAQkF+vL7/QEY7vIL9vH/6wXu9AX/Gf0ACwXy7xXeGvj6BPEGEPn++fkBEvH99+r7/e/9AOr0CBAD/A33Cu3xDhj7AfgBBfwC/goE//4B7/35CQUABQgNAPIEDgf97wL1AQUBBgQM/+37/gn/BAwL9fz99RH4DfMC/wYOAgcGCwPzDQT/+AQS"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables",
@@ -2597,15 +2629,15 @@
   "title": "Tables",
   "url": "",
   "page": "",
-  "text": "visitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
+  "text": "events_daily : Les demandes de clé ou les comptes ouverts d'un jour : Un total : il reste juste quand une demande est effacée ou un compte supprimé\nannouncements : Une annonce affichée sur le site : Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes\nvisitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
   "questions": [
-   "Comment l'identifiant d'un visiteur change-t-il chaque jour ?",
-   "Quel chiffre est conservé pour le compteur d'accueil ?",
-   "Un même utilisateur avec deux clés est-il considéré comme un seul client ?",
-   "Quel type de donnée est stocké dans la table des visiteurs ?",
-   "Est-ce que les visites quotidiennes sont gardées longtemps ?"
+   "Qu’est-ce qui est enregistré chaque jour pour les requêtes de clé ?",
+   "Comment voir les messages affichés sur le site ?",
+   "Où sont stockées les identifiants temporaires des usagers ?",
+   "Quel compteur montre le trafic à l’accueil ?",
+   "Comment le système différencie deux profils d’un même ami ?"
   ],
-  "vectors": "ABPd6/Pk+PH78vXmA/sT8RMFGf0BBvsF6PAL+v4LDvEHBA7zAAj5/w7w9hAQ/PUN+gb4//D++AMU/wb7/AgNCAXyCwEM+O0A/wMC8hD6/v719+r0+///7wACFQQOCQAIBv39/AgO/wMFBgfu/PwB/vL5AgABAQD9/PEIEvTyAgQVGN8DDP3++/X2EPD2AQP7CwgL+fkPDfr+/e37Cf0L+v8I7/D6BfP/FPsJGhET7AkFCQQG/Qb/+R7+BPz6EQcKEAEAAAgI6OkJ+gL6E/oQAQQC9f79Ef/yBvoMCBEMBBUD7/cECQUBCQL7A/j4+QH79PwRCQH/DvD58wYLAe/4/yIJ8O387f/++vf09foCBQEH/QgIAwAD+PDv/gT6Cg73DhcM/wT+/vcQ8AAKDPf/FQUK+/r7C+MU/xUL8xkABALv8//vBOn3GfgBBfUD+Pr35+MA9wQGAgMGBwP/CQr/AgkM6gEHCPkDEg4G8gMG+/nxAv0QCwMD+gcLBPr4BQYD9xbs+/bh8fb69PT4+/oP6gryCwEN9gH88foF+gQLCf8D8wX69Af/EAj+8wwKCvX9+RH/9OTzCesZ/Qv7/BAOCv7zBQoH+vD6+AIK/A79BPkA6Ovz9fkQ9PkIF/wKAQL7/fIC8QsA+//2Ag/08/MCBP39+Pj/4fz+Bvf/A/b8AQsMAvfg8fQH8QQCA9718wHwF/sU7goG9AH89vfz7wgW9OwDBu4KAPXtBPTxAQv89gkGA/wS+wcD8wwNDAv9Cwfv+wQcAQr0/gX++Qn8CRH8+/oB7/z8+QT+AQQVBRYH+fv49/8C+hf/DAgBAPbxAAb38v0T+wX89QQP+gEG/vj/AQ4K7gbuDAYBDvQL9vcIDfkbCw4A+BALBvTrEucH/fr++gfyBggQ8OoI8Av7E+UCDf369P8ID/v8Cgb2DfsQGAn58RH9/f7uAgAN9PAOA/UH/AAL/f4F+Pn0/RYJAQsFCP3xAffwCPr2//AACAAAB/ns7wgCDfsB8wgHAwcI7gL7"
+  "vectors": "/Rfb6/3j+fDv9O3p+PoS9BMAEvsA/foC6e8J9/sFEfkIAhL3AQn2/w/v7xQK+PIX/AP9+fcB9wQXAQL8/gkRAwX1EgEH++n9/AID9An2+v/x+PH2/PwB9AECGAAJCf8EBv789QUKAQAEBAny/v8D+fb4AwIA/wT7/vYJEff0AgX7D/D7EOX8AgDt9fTz6hb8/g0L+/zu+gvv+wf4Af8D+ggDCgUJDvP19uXuEhcNDQvy9wj59f72/xL6AQD8/BMEC+4OAxAD7f8GAhD0FOrwCPH4/PIBBgX8CgEkBQ0DCAYF9QXu+QoF+gQBAfUHAQMA+/0EAvrwAwQH/P0F+fH//fMb6N/47vH+CPAA8QcADwsVERD8DhTx9vf77/QF+wHw+Qj0/gX8AwQD/fUCBPP9+wcA+/X1Df71HAML+QUEBPrtBhEF+/oA9QEMDAX3C/QH+urp+PT57AH06xYNBAkF+fX5APr+/wH8/PkD/gkMGOUGAAEACgMBBfsHBAn8AwL6EfX6/xH++/H/C/cBAhQGAQIBCvj9DP/1Bf/o7PH7CQH97efs5QkDEh8G9QoMEegJBQsECvcF+fsfCPEN7AQHBf0DAv0B8/LzEOr7/Qj6EO8H9AIMBP34/AABBQT2EAAJ/f74AAwIAgj9+v8D+/YD6usICA77+gkIB/0A/QL47vcUA+rh8/sGFggD5OkNDwz4CfwU9wAF/vUG+vMD8QUD9hYJEO4AAwrxDvT2/A7x8w32+AH79QfmCQEMCfYdBv78++4C/v/p7wv6DA/xBgQK/wT/+QUEEfr7DBPxBQwDDAr7BAD2CQYG9hAMCPkEBPYE9/8ECPsGAfr7BAP9AAgD/O8L+O4H+fDy4/gH9/zqHeYI+QnyAv707wMGC+/1ABX/F/jz9f0BCA4AAQQBFfbp+gv1/fz+AfrbDwQG/PgLEgP/7vr89QL/BQkBBgoSA/0C/PP1DvnzAgAFCAnyBv8W9/0L8PIL//0E6wAQ9wkCCPwM9QH+/gcAAgDvBAQG+wEB"
  },
  {
   "id": "05-SCHEMA-BACKEND#4-fichiers-dune-tâche",
@@ -2741,15 +2773,15 @@
   "title": "Conservation",
   "url": "",
   "page": "",
-  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé et messages : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nInscrits aux nouvelles : Jusqu'à la désinscription\nEmpreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour : Conservé, sans donnée personnelle\nSauvegardes chiffrées de la base : 14 jours",
+  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé et messages : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nAnnonces : Jusqu'à leur retrait, ou 30 jours après leur fin\nTotaux des demandes et des comptes par jour : Conservés, sans donnée personnelle\nInscrits aux nouvelles : Jusqu'à la désinscription\nEmpreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour : Conservé, sans donnée personnelle",
   "questions": [
-   "Combien de jours les fichiers et résultats restent-ils dans le stockage ?",
-   "Après combien de temps les jetons expirés sont-ils supprimés ?",
-   "Quelle est la durée maximale de conservation d'un compte inactif ?",
-   "Pendant combien de jours les sauvegardes chiffrées de la base sont-elles conservées ?",
-   "Quel est le délai de suppression des liens de partage ?"
+   "Combien de temps les fichiers restent-ils accessibles ?",
+   "Quand les réponses aux contrôles sont-elles supprimées ?",
+   "Quelle est la durée de conservation des rapports d’analyse ?",
+   "Après combien d’heures les jetons expirés disparaissent-ils ?",
+   "Si je me désabonne, que devient mon inscription à la newsletter ?"
   ],
-  "vectors": "/wvg5wf48/zq+OXz6/cG8Q0ODPP49vP89AIE9/MEEQILCAcO/hf4+wn59Q8J8fciAvEGBvEI8fEMAAMCAQwSCxT4CPD/DPMCAvsD7BL/9gPv6Pv29P4E+QD4GAMLA/8CAv8D/PsDA/z5/gb/9vwI+vjqBgEG+wD8//4HCwXyAP0FAfrs+fX67/b47fn5+gD+/vcF7fjv7gf+BQb/3/4X+Ar5+QQJFvH2EvcB+AX5+BsB8hEFCRD4/AIF/wP1FAcACv8OA/H2+g7/9gQBDAbd9Pnt/u/6+gj9D/UI+/cc9P0O//7z/BIK//4J/AD1/QgBCAP29g4E9wf8AP0UBekEBPsH+hAQEf/38fjdDAX+FAoEFxQA++YE9vwJAP/tBgL4APn9CRAaAAIk7vQBBAD4HPrzCQL6AvzuC//zCggFCAMG6P3lBgDr7vYBCPYB/Qr49O74APn7/gD1/f75Bw37/v4OBAUBDPnv9wz8/vH1Cvz78wX8AwQB/vwB+AIM9/n/ABHs+QEBAwnp+v7x9gED//z19QUJ5//+BfwG+OcDERkM9w/69QLv+AQAAP0IAvIR+wf0EwADCP0D//3k9gwG/Av/FP/3Bfz8BgYABwT69u/y8fv78/0N8g72CvQDEfr49hcA//8F/gAUEA/p/gEA+vfsCAnq7xID+AgAEg4E5wPvAPUE7v8G8+/y8P/58AL+DQ8IBf728vzo+wX56gsSBgoU/Az3CuvuDOz/EAX0AxkMAQADBQj3+gAIAwb5FhMNB/H48/v+9wP6AP36GADz+tryDP8D9wIA/PYN+wMd/PP3B/3xBwUHCwMFDvr2/wb1+vYBCAf/DAMU//gGCvz8B/kO4uEF//0J5AoD/vnZ/fUIAAPnDwUJA/j2EO/0//MCDAv7EAEjBPcL/vYD6vPjGf7//hDxAwH+CvT5BQH5DAQFAvrz/Q338fj2BvYB+wUHBAQK9wQHBPf09gUDCPgG+Pr8B/gBCALrAf0EBAMEDv4A5woC/wAA/AP/9AcF/AUB"
+  "vectors": "BQ3k6Av49f3o+uTw7PcE8g8ODfT58/T89gAG9vIEEAEIBgkM/xf6+Qz29w4I8fUhAPEEBfMK8PQMAwMBAwsTDRL6CvECCvECAvwC7RD/9QPt6Pr49f8F+gD5GgMKAQAFAgEA+/kEAfz5Agf++P0H+vftCAIF+gD+//8JDQTy//0TF/rxCf/5+/gA9AL8Ahb/D/kN/AT76Aj5/hEE5gAVBQX/9wUBI/XwGQP7Bg3y8hr+7fr+/wP38Bn4/QbtGf0LA/AIBO/76vkAAQMJAPL3+wH3AfT2+wz+BPoQ/gMQ9v0BCAT89QcD/AUOBPXv+wwJ/vQCAAUB8f4B+O4FD/T/+SgZBQML+/n7+gDwAQPsDfz3AQH+AvH7+vEG9/wC8fv8BAD2E/X/AwUL+vgBBO76DgD//vf38/LtDAQCAPMJKA3/+AjwBg36/AAC9vP/CAwLAvbxAAUC5e3c+foAEQkAAPEMAAYCA/oH9QYEBAH8B+784w4MBAQLAQEBAf4N+QcIFgX74QMBEf7yBfjw8wMG9fsC+wD15f0F9/gD8gIDBxL9/fUF+AXt/gDjCPj/7ukPAwL6FfoRBPMCBg7u/xYS8hfvBvL8Av31A/z9AP8W9PD48/YD9wwK8wH1AP35Cvb3AAELAAYA/wQIEhDw8xID+vf2BQDy9wf9AwrxC/D0AAbdA+kICgT89vPx3QwFBhEEACYO+fbvCfwDCv4B6QgH+//4/wYCHQYBFvT5+RIH9hLx8Q0J/gr98ggK7wQP+Qb8BPT+6QH26fT1CAnz/PgF+fTq/P759wn//vz9+wEI/gABAQgFAAP89P8JAfv17gAK9/z/8/0HBwP5AQMBCfn2/e8H6gQDAPzy7ffo8fj1+v37EhPx+QkGBfPq8Pn7EvjoAQn6Aej5+gf4+fgg8wf+EAT/AAsJ//8GBgr8Bfvy8PgHBwnlDwIS7hD/8fgAAPwK5fAB+wcS+foABQ8KFAYQ9fb6/Ab0DwsEAgL3+gf8EP31Bf8DBBH6/QUBBfYFCvr/"
  },
  {
   "id": "05-SCHEMA-BACKEND#8-conservation~2",
@@ -2757,14 +2789,14 @@
   "title": "Conservation",
   "url": "",
   "page": "",
-  "text": "- Purge quotidienne : effacer les fichiers, puis passer la tâche en expired. Si l'effacement échoue, la tâche reste à purger le lendemain.\n- Fichiers orphelins : la purge efface aussi les dossiers sans tâche correspondante, s'ils ont plus d'un jour. Elle n'y touche pas si la base ne contient aucun client : c'est le signe d'une base perdue ou pas encore restaurée.\n- Suppression demandée : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.\n- En local : expires_at est vide, donc rien n'expire.",
+  "text": "Sauvegardes chiffrées de la base : 14 jours\n\n- Purge quotidienne : effacer les fichiers, puis passer la tâche en expired. Si l'effacement échoue, la tâche reste à purger le lendemain.\n- Fichiers orphelins : la purge efface aussi les dossiers sans tâche correspondante, s'ils ont plus d'un jour. Elle n'y touche pas si la base ne contient aucun client : c'est le signe d'une base perdue ou pas encore restaurée.\n- Suppression demandée : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.\n- En local : expires_at est vide, donc rien n'expire.",
   "questions": [
-   "Que fait la purge quotidienne ?",
-   "Que se passe-t-il si la suppression d’un fichier échoue ?",
-   "Comment sont gérés les dossiers orphelins ?",
-   "Que se passe-t-il lorsqu’une suppression est demandée ?",
-   "Pourquoi rien n’expire en local ?"
+   "Quel est le délai de conservation des copies chiffrées ?",
+   "Que se passe-t-il si la suppression d’une mission échoue ?",
+   "Comment les répertoires sans mission sont-ils gérés ?",
+   "Quand les traces d’une suppression restent-elles dans les copies ?",
+   "Est-ce que les éléments en local expirent jamais ?"
   ],
-  "vectors": "BgPR7g39AQL0/OgF/P4K8gUNCPf6APoI8AH99+j4DQcW/f8MAfztARP46yD+8QAcFBAAA+j8+foPAgMD8w8OARUBDfb/CfIEC/nx7QX++wH0+fb68+v7+/buB/0DBQL5BAL+Af76BAIB/QL2+QAE8fry/gIE/fwGBP8MBwz5AAUF+Pn3BfIICvL49wIGCPTj/wsFAQL8/QL0+gv3+PDyAhcC+g0BCe/zEP7/HA37EQ/2/fMR/AD3AfYM+/nrCRMCAwgI9f4LAP8ZBOjlDAP3CgH4Dvv87fj0/fsJ/Qf/BhQO+gEA8/b78fb27/309f3x+OwABwAM9P8MABQKGfYG/fz/8u4K+vwC+QfuFPLx+u8QCwD3BQUNEAEI6Qj68AsPGQIFFQoM8gsP+egU8eH7FRYKCQX5AP/xC/X3CvUVEwcCBgrq8Qf7Agj++wHw+P0O9/z78PEA/PIE9QQCEQYP/wL6Avv7+wD2EPb6+v76DgIL+BL2Af4H/QQA/v4G+v4IFuAD+xcMF/z87/YFDt4Y+gYI8QzoEwYE8uj53vj6BPb16/EH7g0LBfr79x8aBPkUDvL9AfH4//wFAAYE9w38/f3yA//88/UJAwkE+AAF/wYG9QAI/PX8Bvv3Bf//9/71BAIAAPII/v7yAwf8+wQKBv4DAvwCBQL+Bf4G/wcFBgYIH+b1AfIG/u8I8AYM7PfrBRATCBD9FgLqBwL19t/5/PsE/woBDPsGD/j0Ffbz+xUHBvgE/QYB+QP2+g7//x0JD/4N7gYK+uf5/QX0/fj+C/0Q7PH4BgT29AQHBA39Bwj5B//7+AL49v/7BPP9+gX3/fIZAfsCA/wAAwD5FAMCCPID+AwMAfgJ9e318hT+DvcCERL+7wYDAv7/9wPz+QkQEPH2EBwJ+f0W9O8NAwPtEggK7/cB9hMJA/UNBfbr//wQ/Qf2Dgjh/gn4+vYG9wIFCAr3+grxCPH0+An7DAH08gIE8wT69gUGDPsNFgj8Cv789AH5CwHuE/0BAPz2FAAG"
+  "vectors": "AQLT7wr9AgD1/OkF+vwK8QYOB/f7APoI7gH/9uj6DgcXAP8MAPzs/xL46yH/8AEdFA8BA+r8+PkOAAID8g8OARb/C/X+CfIECvny7Aj++AHy+Pj79Ov8+/bvB/0EBwL4AwH+///6BgIC/AT39wAE8Pvy/gIF/f0GBv8LBwv5AQUGCgH+AvMVF/T4Bfr28grqCP8C/P3/Bf34+Arz4xcWEBMH+RD9BOb0Dff2+fvp6yMECQYP8QgHAQ/7AfD/DRD/FPD/+PoA9fIH9v33+f79//D7APgJ/QD+//j5/wYH/+TtC/sH/P8E8vwJEPz6DQL8+Ov/AwTzBAoG/fMKBvn7AAsA7fX+/O8J8QjpDwMB/PIVIPr//AUUCgUM7QAG+AsKFPoS/PkR/xQI/fEN/OQQDhMPBA7wCQb/DPf1B/INF/kI//zi+A0B9AUJ/vf2/gUDCAXw+/j9Af8B9P8DCQQLC/gA//0E8Qn2A/7++gL8Du4B7Q/59AMS//UFCf4JBP8AJvkB/g4F+f359vYFCvciCQgT9hDzCxf79fwL7AT9DwT86ATy9RT7C/wA8w8N8yEDBgMECfsHEvkN8fQB9f0J8wXzCur5+vwBBwn9+f0C+PwS7vAFAPcQCPv3DgHuBwj//AYJAwgG/wj+DAjy+QMP6fz5/Pr3AggI9/wLBAQHBf8gA/Lp//35DgkQ9QgJBBfu9AcRAvL1DAEDAPkEBPvzBQLz7gT4BvoBFPz2Bfbr7iD8DvEH7P707P4J+hPwDRoED/wA5PoQ+fkJ/AT5/vkHEPX3AAMKCPT57vTy/Q0BAf77C/8G9P399PoD/fz6BAH2+fcTBgsMAPoE+/AACfz6BPwK7fn3AvMH8fL0+gIJCwUWCgkB7Qn59vv+7QDyBgQXAO/8BREK9fUT9vob+wLwEwwB+gPu+gP+EfQDEvP4+PoR+v7xEAXj8RD9APgL8gwCBPsI/AjvBPf2Awb6Cf706wkO+wf8+wcGDvkFFgv9AQT89g72+u7wDwMBAgHwFAD5"
  }
 ]

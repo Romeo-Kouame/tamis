@@ -1,15 +1,18 @@
 /* Le mode présentation : une idée par écran, et la place des grains sur chacun. Les grains gardent leur numéro : ils se déplacent d'un graphique au suivant. */
 import { type Cube, EFFECTIF, type Mesure, regrouper, valeurDe } from './cube.ts'
 import { hasard } from './grains.ts'
-import { nombre, periode } from './nombres.ts'
+import { crans } from './echelle.ts'
+import { court, nombre, periode } from './nombres.ts'
 import type { Trace } from './toile.ts'
 import type { Decision, Resultat } from './types.ts'
 
 export interface Colonne { nom: string, v: number, texte: string, vise: boolean }
 export type Figure =
   | { sorte: 'pluie' | 'sol' }
-  | { sorte: 'colonnes', legende: string, colonnes: Colonne[] }
-  | { sorte: 'nuage', legende: string, points: [number, number][] }
+  | { sorte: 'colonnes', axes: Axes, colonnes: Colonne[], taux?: boolean }
+  | { sorte: 'nuage', axes: Axes, points: [number, number][] }
+/** Ce que mesure chaque axe, en toutes lettres : un graphique sans eux ne parle de rien. */
+export interface Axes { x: string, y: string, note?: string }
 export interface Cadre { x: number, y: number, l: number, h: number }
 
 export const GRAINS = 400
@@ -17,6 +20,8 @@ const VIDE = { valeurs: {}, periode: null }
 
 /** La moyenne par ligne : c'est elle que compare une décision, jamais le total. */
 const parLigne = (m: Mesure, g: { somme: number, remplies: number, lignes: number }) => g.remplies ? g.somme / g.remplies : null
+const avecUnite = (nom: string, unite?: string | null) => unite && unite !== '%' ? `${nom} (${unite.toUpperCase()})` : nom
+const PERIODES: Record<string, string> = { day: 'Jours', week: 'Semaines', month: 'Mois', year: 'Années' }
 const ecrire = (m: Mesure, v: number) => m.role === 'rate' ? `${nombre(Math.round(v * 1000) / 10)}\u00a0%` : nombre(v)
 
 export function figureDe(cube: Cube, res: Resultat, d: Decision): Figure | null {
@@ -27,24 +32,28 @@ export function figureDe(cube: Cube, res: Resultat, d: Decision): Figure | null 
     const x = rang(constat?.measure?.id), y = rang(constat?.other?.id)
     if (!e || x < 0 || y < 0) return null
     const points = e.v[x]!.flatMap((v, i): [number, number][] => v === null || e.v[y]![i] == null ? [] : [[v, e.v[y]![i]!]])
-    return { sorte: 'nuage', points: points.slice(0, GRAINS), legende: `${e.measures[y]!.label} selon ${e.measures[x]!.label.toLowerCase()}. Un grain est une ligne${e.rows > points.length ? ' tirée au hasard' : ''}.${points.some(p => p[1] < 0) ? ' En orange, sous zéro.' : ''}` }
+    return { sorte: 'nuage', points: points.slice(0, GRAINS), axes: {
+      x: avecUnite(e.measures[x]!.label, constat!.measure?.unit), y: avecUnite(e.measures[y]!.label, constat!.other?.unit),
+      note: `Un grain est une ligne${e.rows > points.length ? ' tirée au hasard' : ''}.${points.some(p => p[1] < 0) ? ' En orange, sous zéro.' : ''}`,
+    } }
   }
   const dimension = cube.dimensions.find(x => x.id === d.filter.dimension)
-  const unite = mesure?.unit && mesure.role !== 'rate' ? `, en ${mesure.unit.toUpperCase()}` : ''
+  const part = (m: { label: string, value: string | null }) => `${m.label}, part «\u00a0${m.value ?? 'Oui'}\u00a0»`
   if (dimension && mesure && mesure !== EFFECTIF) {
     const colonnes = [...regrouper(cube, mesure.id, dimension.id, VIDE)].flatMap(([i, g]): Colonne[] => {
       const v = parLigne(mesure, g)
       return v === null || i === dimension.empty ? [] : [{ nom: dimension.values[i!]!.label, v, texte: ecrire(mesure, v), vise: dimension.values[i!]!.label === d.filter.value }]
     }).sort((a, b) => b.v - a.v)
-    const quoi = mesure.role === 'rate' ? `Part «\u00a0${mesure.value ?? 'Oui'}\u00a0»` : `${mesure.label}, moyenne par ligne`
-    return colonnes.length > 1 ? { sorte: 'colonnes', colonnes, legende: `${quoi}, selon ${dimension.label.toLowerCase()}${unite}` } : null
+    const taux = mesure.role === 'rate', y = taux ? part(mesure) : avecUnite(`${mesure.label}, moyenne par ligne`, mesure.unit)
+    return colonnes.length > 1 ? { sorte: 'colonnes', colonnes, taux, axes: { x: dimension.label, y } } : null
   }
   if (d.filter.dimension) {
     // La mesure n'est pas dans le tableau de bord : le constat porte ses deux moyennes.
     const chiffre = (id: string) => constat?.figures.find(f => f.id === id) as { value?: number, text: string } | undefined
     const ici = chiffre('mean'), autres = chiffre('rest')
     if (typeof ici?.value !== 'number' || typeof autres?.value !== 'number') return null
-    return { sorte: 'colonnes', legende: 'Moyennes par ligne', colonnes: [
+    const m = constat!.measure!, taux = m.role === 'rate'
+    return { sorte: 'colonnes', taux, axes: { x: constat!.dimension?.label ?? 'Groupes comparés', y: taux ? part(m) : avecUnite(`${m.label}, moyenne par ligne`, m.unit) }, colonnes: [
       { nom: d.filter.value ?? 'Ce groupe', v: ici.value, texte: ici.text, vise: true },
       { nom: 'Les autres', v: autres.value, texte: autres.text, vise: false },
     ] }
@@ -56,7 +65,33 @@ export function figureDe(cube: Cube, res: Resultat, d: Decision): Figure | null 
     const v = valeurDe(mesure.role, g.get(i)) ?? 0
     return { nom: periode(p, cube.period, true), v, texte: ecrire(mesure, v), vise: precis && i >= de && i <= a }
   })
-  return { sorte: 'colonnes', colonnes, legende: `${mesure.role === 'rate' ? `Part «\u00a0${mesure.value ?? 'Oui'}\u00a0»` : mesure.label}, de ${periode(cube.periods[0]!, cube.period)} à ${periode(cube.periods.at(-1)!, cube.period)}${unite}` }
+  const y = mesure.role === 'rate' ? part(mesure) : avecUnite(mesure.role === 'mean' ? `${mesure.label}, en moyenne` : mesure.label, mesure.unit)
+  return { sorte: 'colonnes', colonnes, taux: mesure.role === 'rate', axes: { x: `${PERIODES[cube.period ?? ''] ?? 'Périodes'}, de ${periode(cube.periods[0]!, cube.period)} à ${periode(cube.periods.at(-1)!, cube.period)}`, y } }
+}
+
+/** La preuve, sans redire les deux chiffres du titre : le graphique les montre déjà. */
+export function justifier(res: Resultat, d: Decision): string {
+  if (d.explanation) return d.explanation
+  const f = res.findings.find(x => x.id === d.finding), dit = (id: string) => f?.figures.find(x => x.id === id)?.text
+  const suite = d.evidence.indexOf('L\'écart réel')
+  return f?.kind === 'comparison' && suite > 0 && dit('rows') && dit('rest_rows') ? `Calculé sur ${dit('rows')} lignes, comparées à ${dit('rest_rows')} autres. ${d.evidence.slice(suite)}` : d.evidence
+}
+
+/** La dernière page : non pas les titres une seconde fois, mais dans quel ordre s'en occuper. */
+export function suiteDe(res: Resultat): { titre: string, points: { cle: string, nom: string, texte: string }[] }[] {
+  const groupes = { regarder: [] as { cle: string, nom: string, texte: string }[], suivre: [] as { cle: string, nom: string, texte: string }[], verifier: [] as { cle: string, nom: string, texte: string }[] }
+  for (const d of res.decisions) {
+    const f = res.findings.find(x => x.id === d.finding), dit = (id: string) => f?.figures.find(x => x.id === id)?.text, quoi = f?.measure?.label ?? d.title
+    const point = (nom: string, texte: string) => ({ cle: d.id, nom, texte })
+    if (f?.kind === 'comparison' && d.mixed) groupes.verifier.push(point((f.segment ?? d.title), `${quoi} : ${dit('mean')}, contre ${dit('rest')} ailleurs. Un autre chiffre dit l'inverse.`))
+    else if (f?.kind === 'comparison') groupes.regarder.push(point((f.segment ?? d.title), `${f.measure?.value ? `«\u00a0${f.measure.value}\u00a0»` : `${quoi} par ligne`} : ${dit('mean')}, contre ${dit('rest')} ailleurs.`))
+    else if (f?.kind === 'trend') groupes.suivre.push(point(quoi, `De ${dit('start')} à ${dit('end')} sur ${dit('periods')} périodes.`))
+    else if (f?.kind === 'correlation') groupes.verifier.push(point(`${quoi} et ${f.other?.label.toLowerCase()}`, 'Liés, mais l\'un n\'explique pas forcément l\'autre.'))
+    else groupes.verifier.push(point(d.title, d.action))
+  }
+  return [
+    { titre: 'À regarder en premier', points: groupes.regarder }, { titre: 'À suivre dans le temps', points: groupes.suivre }, { titre: 'À vérifier avant d\'agir', points: groupes.verifier },
+  ].filter(g => g.points.length)
 }
 
 /** Sur un écran étroit, on garde la valeur visée et les plus grandes. */
@@ -83,6 +118,28 @@ export function calibrer(colonnes: { v: number }[], l: number, h: number) {
   }
 }
 
+/** La place d'un nuage dans son cadre : la même pour les grains et pour les graduations. */
+export function placerNuage(points: [number, number][], l: number, h: number) {
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1])
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), x1 = Math.max(...xs), y1 = Math.max(...ys), d = Math.max(5, Math.min(12, l / 60))
+  return { d, x0, x1, y0, y1, x: (v: number) => d + (v - x0) / (x1 - x0 || 1) * (l - 2 * d), y: (v: number) => h - d - (v - y0) / (y1 - y0 || 1) * (h - 2 * d) }
+}
+
+/** Les lignes de repère d'un graphique : leur texte et leur place, dans un cadre de l par h. */
+export function graduations(f: Figure, l: number, h: number): { x: { p: number, texte: string }[], y: { p: number, texte: string, zero: boolean }[] } {
+  const rangs = Math.max(2, Math.min(5, Math.floor(h / 60)))
+  if (f.sorte === 'colonnes') {
+    const vs = f.colonnes.map(c => c.v), { parUnite, zero } = mettreAEchelle(f.colonnes, h)
+    return { x: [], y: crans(Math.min(0, ...vs), Math.max(0, ...vs), rangs).map(v => ({ p: zero - v * parUnite, zero: v === 0, texte: f.taux ? `${nombre(Math.round(v * 1000) / 10)}\u00a0%` : court(v) })) }
+  }
+  if (f.sorte !== 'nuage') return { x: [], y: [] }
+  const e = placerNuage(f.points, l, h)
+  return {
+    x: crans(e.x0, e.x1, Math.max(2, Math.min(6, Math.floor(l / 90)))).map(v => ({ p: e.x(v), texte: court(v) })),
+    y: crans(e.y0, e.y1, rangs).map(v => ({ p: e.y(v), zero: v === 0, texte: court(v) })),
+  }
+}
+
 const grain = (i: number, x: number, y: number, d: number, teinte: Trace['teinte'], opacite = 1): Trace =>
   ({ cle: `g${i}`, x: x - d / 2, y: y - d / 2, l: d, h: d, arrondi: d / 2, teinte, opacite, retard: i % 40 * 6 })
 
@@ -90,10 +147,8 @@ const grain = (i: number, x: number, y: number, d: number, teinte: Trace['teinte
 export function disposer(figure: Figure | null, zone: Cadre, ecran: { l: number, h: number }): Trace[] {
   const r = hasard(23), sortie: Trace[] = []
   if (figure?.sorte === 'nuage') {
-    const xs = figure.points.map(p => p[0]), ys = figure.points.map(p => p[1])
-    const x0 = Math.min(...xs), y0 = Math.min(...ys), lx = Math.max(...xs) - x0 || 1, ly = Math.max(...ys) - y0 || 1
-    const d = Math.max(5, Math.min(12, zone.l / 60))
-    figure.points.forEach(([x, y], i) => sortie.push(grain(i, zone.x + d + (x - x0) / lx * (zone.l - 2 * d), zone.y + zone.h - d - (y - y0) / ly * (zone.h - 2 * d), d, y < 0 ? 's2' : 's1', 0.85)))
+    const e = placerNuage(figure.points, zone.l, zone.h)
+    figure.points.forEach(([x, y], i) => sortie.push(grain(i, zone.x + e.x(x), zone.y + e.y(y), e.d, y < 0 ? 's2' : 's1', 0.85)))
   }
   else if (figure?.sorte === 'colonnes') {
     const { colonnes } = figure, { d, parRang, zero, pas, nombres } = calibrer(colonnes, zone.l, zone.h)

@@ -64,6 +64,7 @@ export default defineNuxtConfig({
     '/analyses/**': prive,
     '/cles': prive,
     '/messages': prive,
+    '/tableau-de-bord': prive,
     '/comptes': prive,
     '/compte': prive,
     '/comparer': prive,

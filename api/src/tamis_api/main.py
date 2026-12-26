@@ -209,6 +209,6 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
         allow_origins=[settings.web_origin],
         allow_methods=["GET", "POST"],
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
-        expose_headers=["X-Request-ID", "Retry-After"],
+        expose_headers=["X-Request-ID", "Retry-After", "X-File-Size"],
     )
     return app

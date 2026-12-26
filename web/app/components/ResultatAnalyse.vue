@@ -1,15 +1,36 @@
 <script setup lang="ts">
 /* Le résultat d'une analyse, le même pour la démo et pour les vraies données. L'adresse garde l'onglet et les filtres. */
-import { Download, Presentation } from '@lucide/vue'
+import { Check, Download, Presentation } from '@lucide/vue'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
-const { resultat: res, cube, fichiers, prete = true, enCours = '', questions = '', ia = true } = defineProps<{
-  resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean, enCours?: string
+const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true } = defineProps<{
+  resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean
+  /** Prépare un fichier et rend son adresse. Inutile quand le fichier a déjà la sienne. */
+  chercher?: (f: FichierProduit, dire: (texte: string) => void) => Promise<string>
   /* L'adresse qui répond aux questions. Absente d'un résultat partagé. */
   questions?: string, ia?: boolean
 }>()
-const souci = defineModel<string>('souci', { default: '' })
-const emit = defineEmits<{ telecharger: [FichierProduit] }>()
+
+/* --- Téléchargements : chacun sa barre, du clic jusqu'au fichier enregistré --- */
+const souci = ref(''), avances = reactive<Record<string, Avancement>>({})
+const enCours = (f: FichierProduit) => !!avances[f.id] && avances[f.id]!.etat !== 'fait'
+const part = (a: Avancement) => a.etat === 'fait' ? 1 : a.total ? a.recu / a.total : 0
+async function telecharger(f: FichierProduit) {
+  if (enCours(f)) return
+  const a = avances[f.id] = reactive<Avancement>({ etat: 'prepare', recu: 0, total: 0 })
+  try {
+    const adresse = f.href ?? await chercher!(f, t => a.texte = t)
+    await telechargerFichier(adresse, f.nom ?? f.id, f.octets ?? 0, (recu, total) => Object.assign(a, { etat: 'arrive', recu, total }))
+    a.etat = 'fait'
+    setTimeout(() => {
+      if (avances[f.id] === a) Reflect.deleteProperty(avances, f.id)
+    }, 6000)
+  }
+  catch (e) {
+    Reflect.deleteProperty(avances, f.id)
+    souci.value = `${f.titre} : ${e instanceof ErreurApi ? texteErreur(e) : (e as Error).message}`
+  }
+}
 
 const TOUS = { decisions: 'Décisions', tableau: 'Tableau de bord', simulation: 'Et si ?', qualite: 'Qualité', exports: 'Exports' } as const
 type Onglet = keyof typeof TOUS
@@ -155,17 +176,17 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
           <ScoreQualite :qualite="res.quality.after" :avant="res.quality.before" />
           <template v-if="res.cleaning">
             <CarteNettoyage :impact="res.cleaning" :colonnes="res.columns" />
-            <FluxNettoyage :flux="res.cleaning.flow" />
+            <FluxNettoyage :flux="res.cleaning.flow" :journal="res.corrections.journal" />
           </template>
           <p v-if="refus" class="etroit">{{ refus > 1 ? `${refus} corrections ont été refusées` : 'Une correction a été refusée' }}. Une case laissée vide vaut mieux qu'une valeur inventée, qui fausserait les totaux.</p>
-          <div v-if="tri.length" class="defile" tabindex="0" role="region" aria-label="Journal des corrections">
+          <CadreTableau v-if="tri.length" nom="Journal des corrections" hauteur="640px" class="journal">
             <table>
-              <thead><tr><th scope="col">Correction</th><th scope="col">Décision</th><th scope="col">Changements</th></tr></thead>
+              <thead><tr><th scope="col">Correction</th><th scope="col">Pourquoi</th><th scope="col">Décision</th><th scope="col" class="num">Changements</th></tr></thead>
               <tbody>
-                <tr v-for="j in tri" :key="j.id"><td><MotAide :mot="j.id.split('-')[0]!">{{ j.title }}</MotAide><span class="raison petit muet">{{ j.reason }}</span></td><td><strong :class="j.status">{{ STATUTS[j.status] }}</strong></td><td class="num">{{ nombre(j.count) }}</td></tr>
+                <tr v-for="j in tri" :key="j.id"><td><MotAide :mot="j.id.split('-')[0]!">{{ j.title }}</MotAide></td><td class="raison">{{ j.reason }}</td><td><strong :class="j.status">{{ STATUTS[j.status] }}</strong></td><td class="num">{{ nombre(j.count) }}</td></tr>
               </tbody>
             </table>
-          </div>
+          </CadreTableau>
           <p v-else class="avis">Aucune correction n'était nécessaire.</p>
         </section>
         <section v-else key="exports" class="pile">
@@ -174,8 +195,17 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
             <li v-for="f in fichiers" :key="f.id">
               <div><h2>{{ f.titre }}</h2><p class="muet">{{ f.quoi }}</p></div>
               <p class="num muet">{{ f.format }}{{ f.octets ? `, ${poids(f.octets)}` : '' }}</p>
-              <a v-if="f.href" class="btn" :href="f.href" :download="f.nom"><Download :size="20" :stroke-width="1.75" aria-hidden="true" />Télécharger<span class="cache"> : {{ f.titre }}</span></a>
-              <button v-else class="btn" type="button" :disabled="!!enCours" @click="emit('telecharger', f)"><Download :size="20" :stroke-width="1.75" aria-hidden="true" />{{ enCours === f.id ? 'Téléchargement…' : 'Télécharger' }}<span class="cache"> : {{ f.titre }}</span></button>
+              <a v-if="f.href" class="btn" :href="f.href" :download="f.nom" @click.prevent="telecharger(f)"><Download :size="20" :stroke-width="1.75" aria-hidden="true" />Télécharger<span class="cache"> : {{ f.titre }}</span></a>
+              <button v-else class="btn" type="button" :disabled="enCours(f)" @click="telecharger(f)"><Download :size="20" :stroke-width="1.75" aria-hidden="true" />Télécharger<span class="cache"> : {{ f.titre }}</span></button>
+              <Transition name="avance">
+                <div v-if="avances[f.id]" class="avance" :class="avances[f.id]!.etat">
+                  <div class="barre" role="progressbar" :aria-label="`Téléchargement : ${f.titre}`" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="avances[f.id]!.total || avances[f.id]!.etat === 'fait' ? Math.round(part(avances[f.id]!) * 100) : undefined"><i :class="{ court: avances[f.id]!.etat !== 'fait' && !avances[f.id]!.total }" :style="avances[f.id]!.total || avances[f.id]!.etat === 'fait' ? { transform: `scaleX(${part(avances[f.id]!)})` } : undefined" /></div>
+                  <p>
+                    <strong aria-live="polite"><Check v-if="avances[f.id]!.etat === 'fait'" :size="18" :stroke-width="2.5" aria-hidden="true" />{{ avances[f.id]!.etat === 'fait' ? 'Enregistré dans vos téléchargements' : avances[f.id]!.etat === 'arrive' ? 'Téléchargement…' : avances[f.id]!.texte ?? 'Préparation du fichier…' }}</strong>
+                    <span v-if="avances[f.id]!.etat === 'arrive'" class="num">{{ avances[f.id]!.total ? `${Math.round(part(avances[f.id]!) * 100)}\u00a0%, ${poids(avances[f.id]!.recu)} sur ${poids(avances[f.id]!.total)}` : poids(avances[f.id]!.recu) }}</span>
+                  </p>
+                </div>
+              </Transition>
             </li>
           </ul>
         </section>
@@ -202,19 +232,26 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 .contenu { outline: none; min-height: 60svh; padding-block: 28px clamp(56px, 8vw, 104px); }
 .pile { display: grid; gap: 32px; }
 .etroit { max-width: 68ch; }
-.defile { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 12px 16px 12px 0; text-align: left; border-bottom: 1px solid var(--trait); }
-th { color: var(--gris); font-weight: 400; }
-td:first-child { min-width: 200px; }
-td { vertical-align: top; }
-th:last-child, td:last-child { padding-right: 0; text-align: right; }
-.raison { display: block; max-width: 68ch; }
+.journal td { min-width: 150px; white-space: normal; }
+.journal td:first-child { min-width: 260px; }
+.journal .raison { min-width: 340px; max-width: 68ch; color: var(--gris); }
 .applied { color: var(--ok); }
 .not_answered { color: var(--att); }
 .refused { color: var(--gris); }
 .exports { margin: 0; padding: 0; list-style: none; }
 .exports li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px 32px; align-items: center; padding-block: 24px; border-bottom: 1px solid var(--trait); }
+.avance { grid-column: 1 / -1; display: grid; gap: 8px; }
+.avance p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; }
+.avance strong { display: inline-flex; align-items: center; gap: 7px; }
+.avance .barre { height: 10px; border-radius: 5px; background: var(--trait); overflow: hidden; }
+.avance i { display: block; height: 100%; border-radius: 5px; background: var(--action); transform-origin: left; transition: transform .3s var(--sortie), background .3s; }
+/* Tant que la taille est inconnue, la barre va et vient au lieu d'inventer un chiffre. */
+.avance .court { width: 32%; animation: aller 1.1s ease-in-out infinite alternate; }
+@keyframes aller { to { transform: translateX(212%); } }
+.avance.fait i { background: var(--ok); }
+.avance.fait strong { color: var(--ok); }
+.avance-leave-active { transition: opacity .3s; }
+.avance-leave-to { opacity: 0; }
 .exports h2 { font-size: 24px; margin-bottom: 6px; }
 .vue-enter-active { transition: opacity .28s, transform .28s var(--sortie); }
 .vue-leave-active { transition: opacity .1s; }
@@ -226,7 +263,7 @@ th:last-child, td:last-child { padding-right: 0; text-align: right; }
   .onglets button { padding: 0 7px; font-size: 14px; }
   .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .exports li { grid-template-columns: minmax(0, 1fr); }
-  th, td { padding-right: 10px; }
-  td:first-child { min-width: 150px; }
+  .journal td:first-child { min-width: 170px; }
+  .journal .raison { min-width: 260px; }
 }
 </style>

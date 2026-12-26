@@ -82,4 +82,4 @@ export const texteErreur = (e: unknown) => {
   return e.numero && e.status >= 500 ? `${e.message} Numéro à transmettre : ${e.numero}.` : e.message
 }
 /** Une adresse interne seulement : jamais un autre site. */
-export const adresseInterne = (v: unknown) => typeof v === 'string' && /^\/(?![/\\\s])/.test(v) ? v : '/analyses'
+export const adresseInterne = (v: unknown, defaut = '/analyses') => typeof v === 'string' && /^\/(?![/\\\s])/.test(v) ? v : defaut

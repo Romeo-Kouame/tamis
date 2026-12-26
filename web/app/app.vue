@@ -32,6 +32,7 @@ useSeoMeta({
 <template>
   <div>
     <a class="btn passer-au-contenu" href="#contenu">Aller au contenu</a>
+    <BandeauSite v-if="!nue" />
     <EnTete />
     <main id="contenu" tabindex="-1">
       <NuxtLayout>

@@ -69,8 +69,8 @@ h3::before { content: counter(temps); font-weight: 800; color: var(--action); }
 li > p { color: var(--gris); }
 .image { display: grid; align-items: end; height: 250px; padding-bottom: 20px; border-bottom: 2px solid var(--action); }
 table { width: 100%; border-collapse: collapse; font: 14px/1.3 var(--mono); }
-th { padding: 0 10px 8px 0; font: 600 14px/1.3 "Atkinson Hyperlegible Next Variable", sans-serif; text-align: left; color: var(--gris); }
-td { padding: 9px 10px 9px 0; border-top: 1px solid var(--trait); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+th { padding: 0 14px 12px 0; font: 600 14px/1.3 "Atkinson Hyperlegible Next Variable", sans-serif; text-align: left; color: var(--gris); }
+td { padding: 13px 14px 13px 0; border-top: 1px solid var(--trait); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :is(th, td):last-child { padding-right: 0; text-align: right; }
 .faute { background: linear-gradient(var(--s2), var(--s2)) 0 100% / 0 3px no-repeat; transition: background-size .5s var(--sortie) .2s; }
 .vu .faute { background-size: 100% 3px; }

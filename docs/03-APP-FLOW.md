@@ -25,6 +25,7 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | `/partage` | Résultat ouvert par un lien, en lecture seule | Qui a le lien |
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales | Public |
 | `/connexion` | Connexion | Public |
+| `/tableau-de-bord` | Chiffres du site, ce qui attend, annonces | Propriétaire |
 | `/analyses` | Liste des analyses | Propriétaire, compte |
 | `/analyses/nouvelle` | Nouvelle analyse | Propriétaire, compte |
 | `/analyses/{id}` | Une analyse, de l'import au résultat | Propriétaire, compte |
@@ -36,11 +37,13 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | Toute autre adresse | Page 404 | Public |
 
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
-**Menu du propriétaire** : Analyses, Comparer, Comptes, Clés API, Messages, Déconnexion.
+**Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages, Déconnexion. « Comparer » s'ouvre depuis Analyses.
 **Menu d'un compte** : Analyses, Comparer, Démo, Mon compte, Déconnexion. Dans les deux cas, le bouton principal est « Nouvelle analyse ».
 **Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
 
-**Messages d'erreur** : un message passager s'efface au bout de cinq secondes, avec une barre qui montre le temps restant. Il attend tant que la souris ou le clavier est dessus. Une page qui n'a pas pu se charger garde son message et son bouton « Réessayer ».
+**Annonce** : un bandeau sous le menu de toutes les pages, quand le propriétaire en a publié une. « Fermer » la fait disparaître sur cet appareil ; la suivante s'affichera.
+
+**Messages d'erreur** : ils s'affichent juste sous le menu, au-dessus de la page, où que l'on soit dans celle-ci. Un message passager s'efface au bout de cinq secondes, avec une barre qui montre le temps restant. Il attend tant que la souris ou le clavier est dessus. Une page qui n'a pas pu se charger garde son message et son bouton « Réessayer ».
 
 ## 2. Vue d'ensemble des parcours
 
@@ -101,7 +104,7 @@ Par mot de passe :
 
 | Action ou situation | Résultat |
 |---|---|
-| Identifiants corrects | Ouvre la page demandée au départ, sinon `/analyses` |
+| Identifiants corrects | Ouvre la page demandée au départ, sinon `/tableau-de-bord` |
 | Email ou mot de passe faux | « Identifiants incorrects. » L'email reste rempli. |
 | 5 échecs en 15 minutes | « Trop de tentatives. Réessayez plus tard. » |
 | Serveur en veille | « Démarrage du serveur… », avec nouvelles tentatives automatiques pendant 1 minute |
@@ -243,7 +246,7 @@ En haut, « Vos données en bref » raconte le fichier et la boîte de questions
 | **Décisions** | Recommandations triées par confiance : constat, preuve, action, niveau de confiance |
 | **Tableau de bord** | Indicateurs, graphiques et filtres |
 | **Et si ?** | Simulateur : prix, coûts et quantités, total avant et après. Absent si aucune colonne ne s'additionne ou s'il n'y a pas de catégorie |
-| **Qualité** | Score avant et après nettoyage, carte des problèmes, trajet des lignes, journal des corrections avec leurs raisons, corrections refusées |
+| **Qualité** | Score avant et après nettoyage, carte des problèmes, « Ce que chaque ligne est devenue », journal des corrections avec leurs raisons, corrections refusées |
 | **Exports** | Rapport PDF, présentation PowerPoint, données propres, journal |
 
 | Action ou situation | Résultat |
@@ -252,7 +255,7 @@ En haut, « Vos données en bref » raconte le fichier et la boîte de questions
 | « Voir la preuve » | Ouvre le tableau de bord déjà filtré sur le constat, avec la bonne mesure |
 | « Faire un essai », sous la décision principale | Ouvre « Et si ? » avec la bonne valeur déjà choisie |
 | Déplacer un curseur | Le total, l'écart et les barres suivent aussitôt ; l'essai est gardé dans l'adresse |
-| « Présenter », sous le résumé et à côté des onglets | Plein écran, une décision par écran. Flèches, espace ou glissement du doigt pour avancer ; Échap, « Quitter » ou le retour du navigateur pour fermer, sans perdre l'onglet |
+| « Présenter », sous le résumé et à côté des onglets | Plein écran, une décision par écran, avec un graphique aux axes nommés, puis « Par où commencer ». Flèches, espace ou glissement du doigt pour avancer ; Échap, « Quitter » ou le retour du navigateur pour fermer, sans perdre l'onglet |
 | Cliquer sur une barre | Filtre tout le tableau de bord sur cette valeur. Plusieurs choix possibles ; un second clic la retire. |
 | Glisser sur la courbe | Sélectionne une période. Deux listes « De » et « à » font la même chose au clavier. |
 | Changer de mesure (ventes, marge…) | Les graphiques se transforment et les barres se reclassent |
@@ -276,7 +279,11 @@ En haut, « Vos données en bref » raconte le fichier et la boîte de questions
 | Aucune conclusion fiable | « Les données ne permettent pas de conclure », avec les raisons |
 | IA indisponible ou désactivée | Mention « Textes standards, sans IA ». Les chiffres sont identiques. |
 | Mode automatique | Bandeau indiquant le nombre de corrections non appliquées, avec un lien vers l'onglet Qualité |
-| Télécharger | Lance le téléchargement ; en cas d'échec, propose de réessayer |
+| Onglet Qualité : ouvrir un tas de lignes | « Déjà bonnes », « réparées » ou « retirées » : le détail s'ouvre dessous, avec les raisons et des exemples |
+| « Agrandir le tableau » | Le tableau s'ouvre dans une fenêtre à la taille de l'écran ; Échap la ferme |
+| Survoler un mot souligné de points | Une bulle l'explique en deux phrases ; aussi au clavier et au toucher |
+| Télécharger | Le bouton montre une barre et le poids reçu, puis « Enregistré ». En cas d'échec, le message s'affiche sous le menu et le bouton permet de réessayer |
+| Présentation d'une analyse plus ancienne | Elle est écrite à la demande : le premier téléchargement prend quelques secondes de plus |
 | Poser une question | Réponse calculée, ses six premières valeurs en barres, et un lien vers le tableau de bord filtré |
 | Question non comprise | L'écran le dit et propose des questions |
 | « Partager » | Durée du lien, puis lien montré une seule fois. « Couper le lien » l'arrête aussitôt. |
@@ -323,7 +330,22 @@ Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une 
 | « Bloquer » | La personne est déconnectée aussitôt et ne peut plus entrer ; « Débloquer » annule |
 | « Supprimer » | Confirmation, puis effacement du compte, de ses analyses et de ses fichiers |
 
-### 4.7 Mon compte
+### 4.7 Tableau de bord
+
+Première page du propriétaire après sa connexion.
+
+| Action ou situation | Résultat |
+|---|---|
+| Rien n'attend | « Rien ne vous attend. » |
+| « Répondre », « Lire », « Voir » | Ouvre Clés API, Messages ou les erreurs du site |
+| « 7 jours », « 30 jours », « 90 jours » | Tous les chiffres suivent |
+| Clic sur un chiffre clé | Le graphique montre ce chiffre, jour par jour |
+| Pas assez de recul | « Pas encore de comparaison » |
+| « Publier l'annonce » | Elle passe sur tout le site d'ici dix minutes, pendant la durée choisie |
+| « Retirer » | L'annonce disparaît du site d'ici dix minutes |
+| Chiffres indisponibles | Message et « Réessayer » |
+
+### 4.8 Mon compte
 
 | Action | Résultat |
 |---|---|

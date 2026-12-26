@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* Un seul menu, selon que l'on est visiteur, titulaire d'un compte ou propriétaire. Sur téléphone, il s'ouvre sous l'en-tête. */
-import { Menu, X } from '@lucide/vue'
+import { LogOut, Menu, X } from '@lucide/vue'
 
 const compte = useCompte(), route = useRoute(), { appeler } = useApi()
 const ouvert = ref(false), sortie = ref(false), souci = ref('')
@@ -45,21 +45,22 @@ async function quitter() {
   <header :class="{ accueil: route.path === '/', defile, ouvert }" @keydown.esc="fermer">
     <div class="w">
       <NuxtLink class="logo" to="/" aria-label="Tamis, accueil"><LogoTamis /></NuxtLink>
-      <nav id="menu" ref="menu" :class="{ ouvert }" aria-label="Menu principal">
+      <nav id="menu" ref="menu" :class="{ ouvert, proprio: compte?.kind === 'owner' }" aria-label="Menu principal">
         <i class="pastille" :class="{ vue: pastille }" :style="pastille" aria-hidden="true" />
         <template v-if="compte">
+          <NuxtLink v-if="compte.kind === 'owner'" to="/tableau-de-bord">Tableau de bord</NuxtLink>
           <NuxtLink to="/analyses" :class="{ ici: route.path.startsWith('/analyses') }">Analyses</NuxtLink>
-          <NuxtLink to="/comparer">Comparer</NuxtLink>
           <template v-if="compte.kind === 'owner'">
             <NuxtLink to="/comptes">Comptes</NuxtLink>
             <NuxtLink to="/cles">Clés API</NuxtLink>
             <NuxtLink to="/messages">Messages</NuxtLink>
           </template>
           <template v-else>
+            <NuxtLink to="/comparer">Comparer</NuxtLink>
             <NuxtLink to="/demo">Démo</NuxtLink>
             <NuxtLink to="/compte">Mon compte</NuxtLink>
           </template>
-          <button type="button" :disabled="sortie" @click="quitter">{{ sortie ? 'Déconnexion…' : 'Déconnexion' }}</button>
+          <button class="sortir" type="button" :disabled="sortie" title="Déconnexion" @click="quitter"><LogOut :size="21" :stroke-width="1.9" aria-hidden="true" /><span>{{ sortie ? 'Déconnexion…' : 'Déconnexion' }}</span></button>
         </template>
         <template v-else>
           <NuxtLink to="/demo">Démo</NuxtLink>
@@ -74,7 +75,7 @@ async function quitter() {
         <component :is="ouvert ? X : Menu" :size="24" :stroke-width="1.75" aria-hidden="true" />
       </button>
     </div>
-    <div v-if="souci" class="w alerte"><AvisErreur v-model="souci" /></div>
+    <AvisErreur v-model="souci" />
   </header>
 </template>
 
@@ -94,11 +95,14 @@ nav > .router-link-exact-active, nav > .ici { font-weight: 650; }
 nav > .entrer { margin-left: 8px; background: #fff; color: #1d2580; font-weight: 650; }
 nav > .entrer:hover { background: #dfe3ff; }
 .menu { display: none; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
-.alerte { --err: #ffc9c9; --err-f: #5a1d2b; min-height: 0; padding-block: 0 12px; }
 header :focus-visible { outline-color: #fff; }
 /* L'accueil commence sous l'en-tête : la scène occupe tout l'écran. */
 .accueil { margin-bottom: calc(var(--nav) * -1); }
 .accueil:not(.defile, .ouvert) { background: transparent; }
+.sortir { gap: 9px; }
+/* Le propriétaire a une page de plus : la déconnexion se réduit à son icône, et les onglets se serrent sur un petit écran. */
+.proprio .sortir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1080px) { .proprio { gap: 0; } nav.proprio > :not(.pastille) { padding: 0 9px; font-size: 15px; } }
 @media (max-height: 430px) { header { position: relative; } .w { min-height: 64px; } .accueil { margin-bottom: -65px; } }
 @media (max-width: 720px) {
   .logo { margin-right: auto; }
@@ -107,7 +111,8 @@ header :focus-visible { outline-color: #fff; }
   .pastille { display: none; }
   nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 4px; padding: 8px max(16px, 3vw) 20px; border-bottom: 1px solid #ffffff2e; background: var(--indigo); }
   nav.ouvert { display: flex; animation: descend .22s var(--sortie); }
-  nav > :not(.pastille) { min-height: 52px; font-size: 18px; }
+  nav > :not(.pastille), nav.proprio > :not(.pastille) { min-height: 52px; padding: 0 16px; font-size: 18px; }
+  .proprio .sortir span { position: static; width: auto; height: auto; clip-path: none; }
   nav > .router-link-exact-active:not(.entrer), nav > .ici { background: #ffffff2b; }
   nav > .entrer { margin: 8px 0 0; justify-content: center; }
 }
