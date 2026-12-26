@@ -159,7 +159,7 @@ onBeforeUnmount(() => taille?.disconnect())
           <p>{{ decision.explanation ?? decision.evidence }}</p>
           <p class="action">{{ decision.action }}</p>
           <NiveauConfiance :niveau="decision.confidence" />
-          <button ref="ouvrir" class="btn" type="button" @click="basculer(true)">Voir la preuve</button>
+          <div class="rang"><button ref="ouvrir" class="btn" type="button" @click="basculer(true)">Voir la preuve</button><slot /></div>
         </template>
         <button v-else ref="retour" class="lien" type="button" @click="basculer(false)"><ArrowLeft :size="20" :stroke-width="1.75" aria-hidden="true" />Revenir à la décision</button>
       </div>

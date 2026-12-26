@@ -68,6 +68,7 @@ export default defineNuxtConfig({
     '/comptes': prive,
     '/compte': prive,
     '/comparer': prive,
+    '/suivi': prive,
     '/partage': prive,
     '/etude-de-cas': { prerender: true },
     '/demander-une-cle': { prerender: true },

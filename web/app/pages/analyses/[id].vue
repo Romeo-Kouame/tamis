@@ -208,7 +208,7 @@ const titre = computed(() => {
         <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" :modele="modele" :oublier="oublier" @appliquer="(r, remember) => repondre({ kind: 'corrections', corrections: r, remember })" />
       </div>
 
-      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="fichiers" :chercher="chercher" :questions="`jobs/${id}/questions`" :ia="tache.ai" />
+      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="fichiers" :chercher="chercher" :questions="`jobs/${id}/questions`" :ia="tache.ai" :analyse="id" />
 
       <div v-else-if="tache.status === 'failed'" class="panne">
         <p>{{ tache.error?.message }}</p>

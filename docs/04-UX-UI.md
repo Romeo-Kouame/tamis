@@ -234,6 +234,7 @@ Un état associe toujours couleur, signe et mot.
 | **Et si ?** | Le total après changement | Curseurs à gauche, barres avant et après à droite ; citron si le total monte, rouge s'il baisse. Sur téléphone, le total reste en vue |
 | **Présentation** | Une phrase et son graphique | Plein écran indigo dans les deux thèmes ; les mêmes 400 grains passent d'un graphique au suivant ; axes nommés et graduations rondes ; hauteur des colonnes proportionnelle aux valeurs |
 | **Qualité** | Score avant et après | Carte du nettoyage traversée par la maille, trois tas de lignes à ouvrir, journal en tableau |
+| **Décisions suivies** | Ce que la personne a décidé, dans ses mots | Le groupe suivi en indigo, le reste du fichier en gris. Vert ou rouge seulement si le groupe a bougé plus que le reste ; sinon, `brume` |
 | **Exports** | Une ligne par fichier | Contenu, format et taille de chaque fichier |
 | **Clés API** | Tableau | Clé nouvelle dans une fenêtre, bouton « Copier » |
 | **404** | Un grain resté sur le tamis | Lien de retour |

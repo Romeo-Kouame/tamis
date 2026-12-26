@@ -30,6 +30,7 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | `/analyses/nouvelle` | Nouvelle analyse | Propriétaire, compte |
 | `/analyses/{id}` | Une analyse, de l'import au résultat | Propriétaire, compte |
 | `/comparer` | Comparer deux analyses | Propriétaire, compte |
+| `/suivi` | Décisions suivies et leurs mesures | Propriétaire, compte |
 | `/compte` | Analyses restantes, données gardées, suppression | Compte |
 | `/comptes` | Comptes ouverts et leur consommation | Propriétaire |
 | `/cles` | Clés API | Propriétaire |
@@ -37,7 +38,7 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | Toute autre adresse | Page 404 | Public |
 
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
-**Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages, Déconnexion. « Comparer » s'ouvre depuis Analyses.
+**Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages, Déconnexion. « Comparer » et « Décisions suivies » s'ouvrent depuis Analyses.
 **Menu d'un compte** : Analyses, Comparer, Démo, Mon compte, Déconnexion. Dans les deux cas, le bouton principal est « Nouvelle analyse ».
 **Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
 
@@ -254,6 +255,8 @@ En haut, « Vos données en bref » raconte le fichier et la boîte de questions
 | « Image », au-dessus d'un graphique | Enregistre le graphique en PNG, avec ses filtres |
 | « Voir la preuve » | Ouvre le tableau de bord déjà filtré sur le constat, avec la bonne mesure |
 | « Faire un essai », sous la décision principale | Ouvre « Et si ? » avec la bonne valeur déjà choisie |
+| « Suivre cette décision », si elle vise un groupe | Fenêtre : ce que vous avez décidé, à partir de quel jour, hausse ou baisse espérée. Ensuite, « C'est noté » explique la suite, et le bouton devient « Décision suivie » |
+| Ouvrir un résultat dont le fichier parle d'une décision suivie | « Votre décision a-t-elle marché ? » s'affiche tout en haut, avec le chiffre avant et après, face au reste du fichier |
 | Déplacer un curseur | Le total, l'écart et les barres suivent aussitôt ; l'essai est gardé dans l'adresse |
 | « Présenter », sous le résumé et à côté des onglets | Plein écran, une décision par écran, avec un graphique aux axes nommés, puis « Par où commencer ». Flèches, espace ou glissement du doigt pour avancer ; Échap, « Quitter » ou le retour du navigateur pour fermer, sans perdre l'onglet |
 | Cliquer sur une barre | Filtre tout le tableau de bord sur cette valeur. Plusieurs choix possibles ; un second clic la retire. |
@@ -353,6 +356,16 @@ Première page du propriétaire après sa connexion.
 |---|---|
 | Ouverture de la page | Analyses restantes aujourd'hui, et ce que Tamis garde |
 | « Supprimer mon compte » | Confirmation, puis effacement immédiat et retour à l'accueil |
+
+### 4.9 Décisions suivies
+
+| Action ou situation | Résultat |
+|---|---|
+| Ouverture de la page | Une carte par décision : ce qui a été décidé, la dernière mesure, l'évolution du groupe et du reste |
+| Aucune décision suivie | Explication, et bouton « Voir mes analyses » |
+| Pas encore de fichier plus récent | « En attente d'un fichier plus récent », avec le chiffre de départ |
+| Ouvrir « Les N mesures » | Tableau : période, chiffre du groupe, chiffre du reste, lecture |
+| « Arrêter de suivre » | Confirmation, puis effacement de la note et de toutes ses mesures |
 
 ## 5. Parcours par API
 

@@ -260,6 +260,17 @@ Ajouté le 26 décembre 2026, à la demande du propriétaire.
 - **Santé** : analyses réussies, en échec ou en attente d'une réponse, durée habituelle, part du quota d'IA déjà utilisée.
 - **Ce qu'il ne montre pas** : ni le contenu des fichiers, ni les questions posées, ni ce que fait une personne en particulier.
 
+### F24. Suivi des décisions
+
+Ajouté le 26 décembre 2026.
+
+- **Noter** : sur une décision qui vise un groupe (un produit, une ville…), l'utilisateur écrit ce qu'il a décidé, à partir de quel jour, et s'il espère une hausse ou une baisse.
+- **Mesurer** : à chaque nouvelle analyse d'un fichier qui a les mêmes colonnes, Tamis refait le calcul sur les seules lignes d'après la décision. Les lignes du premier fichier ne comptent jamais deux fois.
+- **Ne pas conclure trop vite** : un écart minime, dû au hasard ou calculé sur moins de 30 lignes n'est jamais présenté comme un effet. Si le reste du fichier a bougé autant, Tamis dit que la décision n'y est sans doute pour rien. Il rappelle toujours qu'un chiffre qui bouge n'est pas une preuve.
+- **Retrouver** : une page liste les décisions suivies, leur dernière mesure et leur évolution, face au reste du fichier. 30 au plus par personne.
+- **Oublier** : « Arrêter de suivre » efface tout. Sinon, tout disparaît un an après la dernière mesure.
+- **Limite** : un lien entre deux colonnes ou une tendance ne vise pas un groupe. Ces décisions ne se suivent pas.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |

@@ -16,6 +16,8 @@ Ce document explique l'organisation des données et les règles d'accès. En cas
 
 **Règle principale : aucune valeur issue des fichiers n'est copiée dans PostgreSQL.** Les données restent dans le bucket, ce qui permet de les effacer vraiment au bout de 7 jours. Copiées en base, elles survivraient dans les sauvegardes.
 
+**Une seule exception, demandée par l'utilisateur** : quand il suit une décision, `followups` garde sa note, le nom du groupe visé et quelques moyennes. Sans eux, il n'y aurait rien à comparer le mois suivant, car le premier fichier est effacé. Aucune ligne du fichier n'y entre, et cette table est absente des sauvegardes.
+
 | Lieu | Contenu |
 |---|---|
 | **PostgreSQL** | Clients, sessions, état des tâches, réponses aux validations, compteurs |
@@ -31,6 +33,7 @@ erDiagram
   clients  ||--o{ sessions : "ouvre"
   clients  ||--o{ usage_daily : "consomme"
   clients  ||--o{ recipes : "retient"
+  clients  ||--o{ followups : "suit"
   clients  ||--o{ file_tokens : "obtient"
   jobs     ||--o{ job_reviews : "reçoit"
   jobs     ||--o{ file_tokens : "concerne"
@@ -51,6 +54,7 @@ erDiagram
 | `jobs` | Une analyse | État, étape, options, empreinte du fichier, scores, dates |
 | `job_reviews` | Une réponse de validation | Une seule par type : feuille, types, corrections |
 | `recipes` | Les choix retenus pour une famille de fichiers | Noms de colonnes, types et réponses ; une fusion n'est gardée que par son empreinte. 20 au plus par client |
+| `followups` | Une décision suivie | Note, date d'effet, sens espéré, chiffres de départ (`target`) et mesures (`checks`, 24 au plus). 30 au plus par client. Survit à l'analyse d'origine ; absente des sauvegardes |
 | `file_tokens` | Un droit d'envoi ou de téléchargement | Valable 5 minutes, supprimé dès son utilisation |
 | `usage_daily` | Les analyses d'un client pour un jour | Sert au quota. Supprimer une analyse ne rend pas de crédit. |
 | `llm_usage_daily` | Les appels d'IA d'un jour | Sert à s'arrêter avant le quota de Groq |
@@ -181,6 +185,7 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
 | Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
 | Choix de nettoyage retenus | Jusqu'à leur oubli, ou un an sans servir |
+| Décisions suivies | Jusqu'à leur arrêt, ou un an après la dernière mesure |
 | Erreurs du site | Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition |
 | Annonces | Jusqu'à leur retrait, ou 30 jours après leur fin |
 | Totaux des demandes et des comptes par jour | Conservés, sans donnée personnelle |

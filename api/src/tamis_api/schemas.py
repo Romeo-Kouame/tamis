@@ -214,6 +214,65 @@ class CompareWith(Input):
     before: UUID = Field(description="L'analyse qui sert de référence.")
 
 
+class NewFollowup(Input):
+    job_id: UUID
+    decision: str = Field(max_length=100, description="Le champ `id` d'une décision du résultat.")
+    note: Annotated[
+        Text, Field(min_length=1, max_length=500, description="Ce que vous avez décidé.")
+    ]
+    since: date | None = Field(
+        default=None,
+        ge=date(2000, 1, 1),
+        le=date(2100, 1, 1),
+        description="Premier jour d'effet. Par défaut, aujourd'hui.",
+    )
+    direction: Literal[-1, 1] | None = Field(
+        default=None,
+        description="`1` si vous espérez une hausse, `-1` une baisse. Par défaut, la valeur de"
+        " `follow` dans la décision.",
+    )
+
+
+class Checked(BaseModel):
+    job_id: UUID
+    at: datetime
+    state: Literal["better", "worse", "stable", "few", "gone", "early"] = Field(
+        description="`better` ou `worse` : va dans le sens espéré ou dans l'autre. `stable` : pas"
+        " de changement net. `few` : trop peu de lignes. `gone` : groupe disparu. `early` : pas"
+        " encore de lignes d'après la décision."
+    )
+    title: str
+    text: str
+    notes: list[str]
+    shared: bool = Field(description="Le reste du fichier a bougé dans les mêmes proportions.")
+    rows: int
+    start: date | None
+    end: date | None
+    before: float
+    after: float | None
+    rest_before: float | None
+    rest_after: float | None
+    before_text: str
+    after_text: str | None
+    rest_before_text: str | None
+    rest_after_text: str | None
+
+
+class Followup(BaseModel):
+    id: UUID
+    job_id: UUID
+    decision: str
+    title: str
+    note: str
+    since: date
+    direction: int
+    dimension: str
+    segment: str
+    text: str = Field(description="Le chiffre de départ.")
+    created_at: datetime
+    checks: list[Checked]
+
+
 class NewShare(Input):
     days: Literal[1, 3, 7] = 3
 

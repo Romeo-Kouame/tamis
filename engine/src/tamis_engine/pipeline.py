@@ -3,7 +3,7 @@
 # ruff: noqa: S608 (seuls des noms c0, c1… entrent dans le SQL)
 import json
 from collections.abc import Callable, Collection, Mapping
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -15,10 +15,12 @@ from tamis_engine.database import connect
 from tamis_engine.decisions import Conclusion, decide
 from tamis_engine.diagnosis import Diagnosis, diagnose, load_tidy
 from tamis_engine.export import export_data, result_document, write_json
+from tamis_engine.followup import baseline, expected
 from tamis_engine.impact import impact
 from tamis_engine.importer import Imported, OverflowRow, import_file
 from tamis_engine.report import write_report
 from tamis_engine.slides import write_slides
+from tamis_engine.tracks import build_tracks
 
 
 def silent(step: str) -> None:
@@ -112,6 +114,16 @@ def preview(folder: Path, imported: Imported, diagnosis: Diagnosis) -> dict[str,
     }  # fmt: skip
 
 
+def _followable(tracks: dict[str, Any], conclusion: Conclusion) -> Conclusion:
+    def direction(target: dict[str, Any] | None) -> int | None:
+        return expected(target) if target else None
+
+    return replace(conclusion, decisions=tuple(
+        replace(d, follow=direction(baseline(tracks, asdict(d.filter))))
+        for d in conclusion.decisions
+    ))  # fmt: skip
+
+
 def complete(
     folder: Path,
     prepared: Prepared,
@@ -137,6 +149,8 @@ def complete(
         cube = build_cube(db, analysis, conclusion)
         charts = dashboard(db, analysis, cube)
         changed = impact(db, folder, cleaned)
+        tracks = build_tracks(db, analysis)
+        conclusion = _followable(tracks, conclusion)
         if explain:
             conclusion = explain(analysis, conclusion)
         progress("export")
@@ -153,6 +167,7 @@ def complete(
     )
     write_json(folder / "result.json", result)
     write_json(folder / "cube.json", cube)
+    write_json(folder / "tracks.json", tracks)
     write_report(folder / "report.pdf", result, cube)
     write_slides(folder / "slides.pptx", result, cube)
     return result

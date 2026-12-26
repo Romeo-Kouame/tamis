@@ -15,6 +15,8 @@ export interface Decision {
   explanation: string | null
   /** Une autre mesure dit l'inverse. Absent des analyses anciennes. */
   mixed?: boolean
+  /** Sens espéré dans les fichiers suivants. Vide si elle ne vise pas un groupe, absent des analyses d'avant le suivi. */
+  follow?: -1 | 1 | null
   filter: { measure: string, dimension: string | null, value: string | null, period: [string, string] | null }
 }
 interface MesureConstat { id: string, label: string, role: string, unit: string | null, value: string | null }

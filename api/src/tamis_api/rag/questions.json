@@ -139,6 +139,16 @@
    "Est-ce possible de lancer la comparaison via l'API ?"
   ]
  },
+ "fiche#savoir-si-une-décision-a-marché": {
+  "mark": "a76f06fc4efb",
+  "questions": [
+   "Comment savoir si mon choix a eu un impact ?",
+   "Est-ce que le bouton me montre l’évolution du prix ?",
+   "Je veux comparer les données d’un mois à l’autre, comment faire ?",
+   "Le système indique-il si le reste du tableau a bougé ?",
+   "Quel identifiant faut-il fournir pour activer le suivi ?"
+  ]
+ },
  "fiche#partager-un-résultat-avec-quelquun": {
   "mark": "27e6ba4252a2",
   "questions": [
@@ -519,6 +529,16 @@
    "Comment limitent-ils le nombre d’essais de connexion ?"
   ]
  },
+ "confidentialite#quand-vous-suivez-une-décision": {
+  "mark": "6d98d641eaf8",
+  "questions": [
+   "Quelles infos le serveur conserve quand je lance le suivi ?",
+   "Est-ce que les enregistrements du fichier restent sauvegardés ?",
+   "Comment supprimer toutes mes données de suivi ?",
+   "Après combien de temps les traces disparaissent-elles si je n’agis pas ?",
+   "Le nom du produit que j’ai indiqué est-il stocké ?"
+  ]
+ },
  "confidentialite#cookies-et-mesure-des-visites": {
   "mark": "89cec7111688",
   "questions": [
@@ -707,6 +727,16 @@
    "Que voit la personne qui ouvre le lien ?",
    "Peut-on télécharger les données depuis le lien partagé ?",
    "Comment désactiver le lien après l'avoir créé ?"
+  ]
+ },
+ "API#suivre-une-décision": {
+  "mark": "bca898dd6af4",
+  "questions": [
+   "Quelle requête crée un suivi pour une action ?",
+   "Comment indiquer si j’attends une hausse ou une baisse ?",
+   "Quel code de réponse indique que le groupe a disparu ?",
+   "Comment récupérer la liste de mes suivis actifs ?",
+   "Après combien de temps les données du suivi sont-elles automatiquement supprimées ?"
   ]
  },
  "API#limites": {
@@ -999,6 +1029,16 @@
    "Y a-t-il une façon de voir les réponses individuelles dans le tableau de bord ?"
   ]
  },
+ "01-PRD#f24-suivi-des-décisions": {
+  "mark": "5cbfd34c493a",
+  "questions": [
+   "Comment enregistrer ce que j’ai décidé pour un produit ?",
+   "Quand je charge un nouveau tableau, comment Tamis calcule-t-il le résultat ?",
+   "Quelles conditions empêchent l’affichage d’un effet minime ?",
+   "Combien de suivis puis-je voir sur ma page personnelle ?",
+   "Quelles décisions ne peuvent pas être suivies par le système ?"
+  ]
+ },
  "01-PRD#6-place-de-lia": {
   "mark": "d73dde6c42f4",
   "questions": [
@@ -1210,13 +1250,23 @@
   ]
  },
  "02-TRD#7-api~3": {
-  "mark": "b765d27fc16f",
+  "mark": "bf2cf70eb098",
   "questions": [
-   "Which endpoint returns the current status ?",
-   "How do I prevent duplicate task creation ?",
-   "What are the possible values for a task's status ?",
-   "Can I filter results with custom queries ?",
-   "Where can I delete a specific notice ?"
+   "How can I list the site problems?",
+   "Can I delete a particular issue?",
+   "Which request returns daily totals and status?",
+   "I need to post a new notice, which method should I call?",
+   "Is there an endpoint to check service status?"
+  ]
+ },
+ "02-TRD#7-api~4": {
+  "mark": "c8d72986b37e",
+  "questions": [
+   "Quels sont les différents statuts d’une tâche ?",
+   "Quand une tâche attend une révision, que indique le champ ?",
+   "Comment éviter d’envoyer deux fois la même requête ?",
+   "Quelle structure ont les messages d’erreur renvoyés ?",
+   "Quelles limitations s’appliquent aux filtres de recherche ?"
   ]
  },
  "02-TRD#exécution-des-tâches": {
@@ -1610,13 +1660,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {
-  "mark": "21ec51247665",
+  "mark": "7f65041edc5e",
   "questions": [
-   "Où sont conservées les infos brutes ?",
-   "Combien de temps les documents restent-ils avant d’être supprimés ?",
-   "Quel type de détails ne doit pas être enregistré dans la base ?",
-   "Est-ce que les statistiques d’utilisation sont stockées dans la même zone que les documents ?",
-   "Comment l’outil empêche-t-elle l’ajout d’infos privées ?"
+   "Where are the source documents kept?",
+   "Do I need to worry about personal data in the SQL store?",
+   "How long are files automatically removed?",
+   "Can I see the name of a file in the system?",
+   "What is stored in the bucket versus the database?"
   ]
  },
  "05-SCHEMA-BACKEND#2-vue-densemble": {
@@ -1640,23 +1690,23 @@
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~2": {
-  "mark": "0f16c20170f3",
+  "mark": "f2bc4e9ccbb4",
   "questions": [
-   "Quel est le nombre maximal d'entrées qu'un client peut avoir ?",
-   "Combien de temps un jeton d'envoi reste-t-il valable ?",
-   "Est-ce que supprimer une analyse me rend des crédits ?",
-   "Comment sont limitées les requêtes d'IA chaque jour ?",
-   "Combien de liens de partage peut-on créer pour une même analyse ?"
+   "How many templates can a user store?",
+   "Where are follow-up comments saved once the original data is deleted?",
+   "How long does a download permission last?",
+   "Do daily usage rows count toward my limit?",
+   "Which table holds the read-only link for an analysis?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~3": {
-  "mark": "ea4b7490ed77",
+  "mark": "bd5a8f93486f",
   "questions": [
-   "Quelles données sont conservées quotidiennement ?",
-   "Comment publier une annonce sur le site ?",
-   "Quel type d’identifiant est enregistré pour chaque visiteur ?",
-   "Où sont stockées les visites provenant d’autres plateformes ?",
-   "Comment le système différencie-t-il deux clés appartenant au même ami ?"
+   "Can I retrieve details about a site glitch?",
+   "How are daily visit counts recorded?",
+   "What information is kept for a visitor fingerprint?",
+   "Are announcement texts stored permanently?",
+   "How are client identities linked to tasks?"
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
@@ -1740,23 +1790,23 @@
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation": {
-  "mark": "dcd1ba3d1eec",
+  "mark": "3c3f66dd8d67",
   "questions": [
-   "Combien de temps les fichiers restent-ils accessibles ?",
-   "Que se passe-t-il si ma session expire après 24 h ?",
-   "Quelle est la durée de vie d’un code de connexion ?",
-   "Comment les statistiques d’utilisation sont-elles archivées ?",
-   "Quel délai s’applique aux liens partagés ?"
+   "How long do uploaded files stay online?",
+   "When are validation answers deleted?",
+   "What is the expiry time for shared links?",
+   "How long are account records kept without activity?",
+   "Do visitor fingerprints survive past the same day?"
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation~2": {
-  "mark": "879a1629185b",
+  "mark": "29ac54a308d5",
   "questions": [
-   "Quel est le délai de conservation des copies chiffrées ?",
-   "Que se passe-t-il si la suppression d’une mission échoue ?",
-   "Comment les répertoires sans mission sont-ils gérés ?",
-   "Quand les traces d’une suppression restent-elles dans les copies ?",
-   "Est-ce que les éléments en local expirent jamais ?"
+   "Quelle est la durée de conservation des sauvegardes chiffrées ?",
+   "Est-ce que je peux accéder à des informations personnelles dans les logs de visites ?",
+   "Que se passe-t-il quand la purge quotidienne ne réussit pas ?",
+   "Comment les répertoires orphelins sont-ils traités après plus d’un jour ?",
+   "Pourquoi aucune donnée n’expire lorsqu’on travaille en local ?"
   ]
  }
 }
