@@ -7,6 +7,7 @@ import json
 import logging
 import re
 import tempfile
+import threading
 from collections.abc import Iterator
 from contextlib import suppress
 from datetime import UTC, datetime, timedelta
@@ -54,7 +55,7 @@ from tamis_api.schemas import (
     TypesAnswer,
 )
 from tamis_api.schemas import Query as DashboardQuery
-from tamis_api.storage import Missing, read
+from tamis_api.storage import Missing, Storage, read
 
 log = logging.getLogger("tamis")
 MAX_QUEUED = 5
@@ -640,9 +641,9 @@ def download(
     try:
         size, chunks = shared.storage.open(job_id, name)
     except Missing:
-        # Une analyse faite avant l'arrivée de cet export n'a pas ce fichier.
-        message = "Cette analyse n'a pas ce fichier. Relancez-la pour l'obtenir."
-        raise ApiError(404, "not_found", message) from None
+        if file_type != "pptx":
+            raise not_found() from None
+        size, chunks = _slides(shared.storage, job_id)
     base = re.sub(r"[^A-Za-z0-9_-]+", "-", Path(row["file_name"]).stem).strip("-")[:60]
     label = "-".join(filter(None, ("tamis", base, EXPORTS[name])))
     return StreamingResponse(
@@ -653,6 +654,24 @@ def download(
             "Content-Length": str(size),
         },
     )
+
+
+_drawing = threading.Lock()  # une présentation à la fois : le serveur a peu de mémoire
+
+
+def _slides(storage: Storage, job: UUID) -> tuple[int, Iterator[bytes]]:
+    """Une analyse d'avant le 26 décembre 2026 n'a pas de présentation. Son résultat est gardé :
+    elle s'écrit au premier téléchargement, avec les mêmes chiffres."""
+    from tamis_engine.slides import restore, write_slides  # lourd, et rarement utile ici
+
+    with _drawing, tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "slides.pptx"
+        result, cube = (
+            json.loads(read(storage, job, name)) for name in ("result.json", "cube.json")
+        )
+        write_slides(path, restore(result), cube)
+        storage.put(job, path.name, path)
+    return storage.open(job, path.name)
 
 
 def _closing(chunks: Iterator[bytes]) -> Iterator[bytes]:

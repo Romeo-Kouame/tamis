@@ -3,6 +3,7 @@
 import datetime as dt
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 from pptx import Presentation
@@ -16,8 +17,9 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 from xlsxwriter import Workbook
 
-from tamis_engine.cleaning import Status
-from tamis_engine.decisions import CONFIDENCE_NAMES, Confidence, Decision
+from tamis_engine.cleaning import JournalEntry, Status
+from tamis_engine.decisions import CONFIDENCE_NAMES, Confidence, Decision, Filter
+from tamis_engine.diagnosis import Quality
 from tamis_engine.filters import aggregate, shown
 from tamis_engine.wording import number, period_name
 
@@ -71,6 +73,25 @@ def write_slides(path: Path, result: dict[str, Any], cube: dict[str, Any]) -> No
         _draw(slide, chart, LEFT, 1.75, WIDTH, 5.0)
     _quality(deck, result)
     deck.save(str(path))
+
+
+def restore(document: dict[str, Any]) -> dict[str, Any]:
+    """Le document relu de result.json, tel que write_slides l'attend."""
+    decisions = [
+        {**d, "confidence": Confidence(d["confidence"]), "filter": Filter(**d["filter"])}
+        for d in document["decisions"]
+    ]
+    journal = [{**e, "status": Status(e["status"])} for e in document["corrections"]["journal"]]
+    return {
+        **document,
+        "quality": {when: Quality(**notes) for when, notes in document["quality"].items()},
+        "decisions": tuple(Decision(**d) for d in decisions),
+        "corrections": {**document["corrections"], "journal": [JournalEntry(**e) for e in journal]},
+        "findings": [
+            {**f, "figures": [SimpleNamespace(**figure) for figure in f["figures"]]}
+            for f in document["findings"]
+        ],
+    }
 
 
 def _title(result: dict[str, Any]) -> str:
@@ -167,11 +188,16 @@ def _summary(deck: Any, result: dict[str, Any]) -> None:
         _shape(slide, MSO_SHAPE.OVAL, LEFT, top + 0.08, 0.26, 0.26, SERIES if high else PALE)
         size = 19 if len(decision.title) < 95 else 16
         _text(
-            slide, LEFT + 0.55, top, 8.6, step, (decision.title, size, INK, True)
+            slide, LEFT + 0.55, top, 11.2 if high else 8.6, step, (decision.title, size, INK, True)
         )  # fmt: skip
-        level = f"Confiance {CONFIDENCE_NAMES[decision.confidence]}"
-        _text(slide, 10.4, top + 0.03, 2.2, 0.4, (level, 15, GREY, False))
+        if not high:
+            _text(slide, 10.4, top + 0.03, 2.2, 0.4, (_level(decision), 15, GREY, False))
         top += step
+
+
+def _level(decision: Decision) -> str:
+    """Sur la page seulement si la confiance n'est pas élevée : sinon, il se répète partout."""
+    return f"Confiance {CONFIDENCE_NAMES[decision.confidence]}"
 
 
 def _decision(deck: Any, decision: Decision, chart: Chart | None) -> None:
@@ -188,12 +214,18 @@ def _decision(deck: Any, decision: Decision, chart: Chart | None) -> None:
         slide, LEFT + 0.28, middle, width - 0.28, 1.45,
         ("Ce que Tamis conseille", 13, GREY, False), (decision.action, 17, INDIGO, True),
     )  # fmt: skip
-    level = f"Confiance {CONFIDENCE_NAMES[decision.confidence]}"
-    _text(slide, LEFT, 6.6, width, 0.4, (level, 14, GREY, False))
+    if decision.confidence is not Confidence.HIGH:
+        _text(slide, LEFT, 6.6, width, 0.4, (_level(decision), 14, GREY, False))
     if chart:
         _draw(slide, chart, 5.95, 1.7, 6.7, 5.1)
     slide.notes_slide.notes_text_frame.text = _printable(
-        " ".join([f"{level}.", *decision.reasons, "Les chiffres sont calculés, jamais estimés."])
+        " ".join(
+            [
+                f"{_level(decision)}.",
+                *decision.reasons,
+                "Les chiffres sont calculés, jamais estimés.",
+            ]
+        )
     )
 
 
