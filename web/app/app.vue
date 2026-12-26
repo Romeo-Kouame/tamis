@@ -6,19 +6,25 @@ onMounted(() => {
   addEventListener('keydown', () => delete racine.dataset.souris, { capture: true, passive: true })
   animerBoutons()
 })
-const route = useRoute()
+const route = useRoute(), router = useRouter(), { choix } = useCookies()
 /* La connexion n'a ni pied de page ni bouton flottant : elle tient dans l'écran. */
 const nue = computed(() => !!route.meta.nu)
 /* Après une déconnexion, aucun résultat ne reste dans la mémoire de la page. */
 watch(useCompte(), (compte) => {
   if (!compte) useState<unknown>('derniere-analyse').value = null
 })
-/* Une visite par personne et par jour, comptée par le serveur sans rien garder sur l'appareil. Les pages privées et les robots n'en font pas partie. */
-onMounted(() => setTimeout(async () => {
-  if (navigator.webdriver || PRIVEES.test(route.path)) return
-  const compter = () => $fetch('/api/v1/visits', { method: 'POST', body: {}, retry: 0 })
-  await compter().catch(() => setTimeout(() => compter().catch(() => {}), 15_000))
-}, 4000))
+/* Une visite par personne et par jour, comptée par le serveur sans rien garder sur l'appareil. Les pages privées et les robots n'en font pas partie.
+   Avec elle part la famille de sites d'où l'on vient, sauf si les cookies ont été refusés. */
+onMounted(() => {
+  const source = origineDe(location.href, document.referrer)
+  // La marque du lien a servi : sans elle, l'adresse recopiée ailleurs ne ment pas.
+  if ('de' in route.query) void router.replace({ query: { ...route.query, de: undefined }, hash: route.hash })
+  setTimeout(async () => {
+    if (navigator.webdriver || PRIVEES.test(route.path)) return
+    const compter = () => $fetch('/api/v1/visits', { method: 'POST', body: choix.value === 'non' ? {} : { source }, retry: 0 })
+    await compter().catch(() => setTimeout(() => compter().catch(() => {}), 15_000))
+  }, 4000)
+})
 const adresse = computed(() => SITE + (route.path === '/' ? '/' : route.path.replace(/\/$/, '')))
 useHead({ link: [{ rel: 'canonical', href: adresse }] })
 useSeoMeta({

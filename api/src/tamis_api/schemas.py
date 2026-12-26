@@ -389,6 +389,21 @@ class Backup(BaseModel):
 
 # --- Tableau de bord ---
 
+# Une liste fermée : le site n'envoie jamais l'adresse d'où vient le visiteur.
+Source = Literal[
+    "whatsapp", "linkedin", "facebook", "instagram", "x", "tiktok", "telegram", "email", "cv",
+    "search", "ai", "github", "other", "direct",
+]  # fmt: skip
+
+
+class NewVisit(Input):
+    source: Source = "direct"
+
+
+class VisitSource(BaseModel):
+    source: str
+    visits: int
+
 
 class Figure(BaseModel):
     now: int
@@ -443,6 +458,8 @@ class Overview(BaseModel):
     daily: list[OverviewDay]
     todo: ToDo
     funnel: Funnel
+    sources: list[VisitSource] = Field(description="Origine des visites, la plus forte d'abord.")
+    sources_since: date | None = Field(description="Premier jour où l'origine est comptée.")
     health: Health
     ai: AiQuota | None = Field(description="Part du quota du jour ; `null` sans IA.")
 

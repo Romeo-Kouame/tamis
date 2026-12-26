@@ -8,6 +8,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <h2>Quand vous visitez le site</h2>
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
     <p>L'accueil affiche un nombre de visites. Pour ne pas compter deux fois la même personne le même jour, notre serveur garde une empreinte de l'adresse IP, qui change chaque jour et est effacée dans la nuit qui suit. <mark>Seul le total reste</mark>. Rien n'est écrit sur votre appareil.</p>
+    <p>Le site compte aussi d'où viennent les visites, par grandes familles : WhatsApp, LinkedIn, moteur de recherche… Nous gardons <mark>un total par jour et par famille</mark>, jamais l'adresse de la page précédente, et rien ne le relie à vous. Si vous avez refusé les cookies, cette origine n'est pas envoyée.</p>
     <h2 id="erreurs">Quand une page plante</h2>
     <p>Votre navigateur signale l'erreur à notre serveur : le message technique, la partie de la page, le nom du navigateur et celui du système. Les textes cités et les longs nombres y sont masqués. <mark>Ni votre adresse IP ni votre compte n'y sont attachés</mark> ; l'adresse sert seulement, sur le moment, à limiter le nombre de signalements. L'erreur est effacée une fois corrigée, au plus tard 30 jours après sa dernière apparition.</p>
     <h2>Quand vous utilisez la démo</h2>

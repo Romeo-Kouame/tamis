@@ -145,7 +145,7 @@ Chaque compte et chaque clé ne voit que ses propres analyses. L'auteur administ
 ## Compteur de visites et cookies
 page: /confidentialite
 
-Les visiteurs ne sont ni suivis ni pistés d'un site à l'autre. L'accueil affiche un nombre de visites, compté sans cookie. La mesure détaillée des visites ne se charge qu'avec l'accord du visiteur, et on peut changer d'avis avec le lien « Cookies » en bas de page.
+Les visiteurs ne sont ni suivis ni pistés d'un site à l'autre. L'accueil affiche un nombre de visites, compté sans cookie. L'auteur voit aussi d'où elles viennent, par grandes familles de sites (WhatsApp, LinkedIn, moteur de recherche), en totaux seulement. La mesure détaillée des visites ne se charge qu'avec l'accord du visiteur, et on peut changer d'avis avec le lien « Cookies » en bas de page.
 
 ## Le site est lent ou ne répond pas
 page: /documentation

@@ -255,6 +255,7 @@ Ajouté le 26 décembre 2026, à la demande du propriétaire.
 - **Chiffres clés** : visites, comptes ouverts, clés données et analyses, sur 7, 30 ou 90 jours, comparés à la période d'avant.
 - **À traiter** : demandes de clé, messages et erreurs qui attendent une réponse, avec un lien vers chacun.
 - **Annonces** : un texte court, une durée et un lien facultatif. L'annonce passe en bandeau sous le menu de tout le site ; le visiteur peut la fermer.
+- **Origine des visites** : WhatsApp, LinkedIn, moteur de recherche… en totaux par jour. Le site n'envoie qu'une famille, jamais l'adresse de la page précédente, et rien si les cookies ont été refusés. Des liens marqués (`?de=whatsapp`) comptent au bon endroit les visites que les applications ne signalent pas.
 - **Parcours** : combien de visites, d'accès demandés, d'accès donnés, puis de personnes qui analysent un fichier. Ce sont des totaux par jour : personne n'est suivi d'une étape à l'autre.
 - **Santé** : analyses réussies, en échec ou en attente d'une réponse, durée habituelle, part du quota d'IA déjà utilisée.
 - **Ce qu'il ne montre pas** : ni le contenu des fichiers, ni les questions posées, ni ce que fait une personne en particulier.

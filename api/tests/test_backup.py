@@ -76,6 +76,7 @@ def test_back_up_then_restore(
     )
     tamis.sql("INSERT INTO visits_daily (day, visits) VALUES ('2026-12-25', 7)")
     tamis.sql("INSERT INTO events_daily (kind) VALUES ('request')")
+    tamis.sql("INSERT INTO visits_sources (day, source) VALUES ('2026-12-26', 'linkedin')")
 
     answer = tamis.http.post(PATH, headers=HEADERS)
     assert answer.status_code == 200, answer.text
@@ -93,7 +94,7 @@ def test_back_up_then_restore(
             ]
 
     before = everything(tamis.url)
-    assert [len(rows) for rows in before] == [2, 2, 1, 2, 1, 1, 1, 1]
+    assert [len(rows) for rows in before] == [2, 2, 1, 2, 1, 1, 1, 1, 1]
     with psycopg.connect(empty) as db:
         assert admin._restore(db, key[0], file) == 0
     assert everything(empty) == before

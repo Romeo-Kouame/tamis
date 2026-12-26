@@ -1,4 +1,4 @@
-"""Compteur de visites de l'accueil : une par personne et par jour, sans cookie."""
+"""Visites : une par personne et par jour, sans cookie, avec la famille de sites d'où elle vient."""
 
 from datetime import date
 
@@ -6,6 +6,7 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel
 
 from tamis_api.access import RelayOnly, Shared, address
+from tamis_api.schemas import NewVisit
 from tamis_api.security import hash_address
 
 router = APIRouter(prefix="/visits", include_in_schema=False, dependencies=[RelayOnly])
@@ -17,7 +18,7 @@ class Visits(BaseModel):
 
 
 @router.post("", status_code=204)
-def count_visit(request: Request, shared: Shared) -> None:
+def count_visit(request: Request, shared: Shared, sent: NewVisit | None = None) -> None:
     settings = shared.settings
     with shared.database.system() as db:
         today = db.execute("SELECT (now() AT TIME ZONE 'UTC')::date AS day").fetchall()[0]["day"]
@@ -32,6 +33,11 @@ def count_visit(request: Request, shared: Shared) -> None:
                 "INSERT INTO visits_daily AS v (day) VALUES (%s)"
                 " ON CONFLICT (day) DO UPDATE SET visits = v.visits + 1",
                 [today],
+            )
+            db.execute(
+                "INSERT INTO visits_sources AS v (day, source) VALUES (%s, %s)"
+                " ON CONFLICT (day, source) DO UPDATE SET visits = v.visits + 1",
+                [today, sent.source if sent else "direct"],
             )
 
 

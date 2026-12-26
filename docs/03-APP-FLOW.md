@@ -340,6 +340,8 @@ Première page du propriétaire après sa connexion.
 | « Répondre », « Lire », « Voir » | Ouvre Clés API, Messages ou les erreurs du site |
 | « 7 jours », « 30 jours », « 90 jours » | Tous les chiffres suivent |
 | Clic sur un chiffre clé | Le graphique montre ce chiffre, jour par jour |
+| « Copier », à côté d'un lien | Copie l'adresse marquée pour WhatsApp, LinkedIn, Facebook, un e-mail ou un CV |
+| Ouverture d'un lien marqué, par un visiteur | La page s'ouvre normalement, et la marque disparaît de l'adresse |
 | Pas assez de recul | « Pas encore de comparaison » |
 | « Publier l'annonce » | Elle passe sur tout le site d'ici dix minutes, pendant la durée choisie |
 | « Retirer » | L'annonce disparaît du site d'ici dix minutes |

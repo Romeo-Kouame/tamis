@@ -19,6 +19,7 @@ from tamis_api.schemas import (
     Overview,
     OverviewDay,
     ToDo,
+    VisitSource,
 )
 
 MAX_ANNOUNCEMENTS = 20
@@ -92,6 +93,12 @@ def overview(
             " (SELECT count(*) FROM messages)::int AS messages,"
             " (SELECT count(*) FROM browser_errors)::int AS errors"
         ).fetchall()[0]
+        sources = db.execute(
+            "SELECT source, sum(visits)::int AS visits FROM visits_sources WHERE day >= %s"
+            " GROUP BY source ORDER BY 2 DESC, 1",
+            [first],
+        ).fetchall()
+        sources_since = db.execute("SELECT min(day) AS day FROM visits_sources").fetchall()[0]
         health = db.execute(HEALTH, [first]).fetchall()[0]
         used = db.execute(
             "SELECT coalesce(sum(calls), 0)::int AS calls, coalesce(sum(tokens), 0)::int AS tokens"
@@ -126,6 +133,8 @@ def overview(
             granted=total(current, "keys", "accounts"),
             active=users,
         ),
+        sources=[VisitSource(**row) for row in sources],
+        sources_since=sources_since["day"],
         health=Health(**health),
         ai=AiQuota(
             calls=used["calls"], max_calls=settings.ai_daily_calls,
