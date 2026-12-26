@@ -59,7 +59,7 @@ test('une question reçoit un chiffre calculé, ou un aveu', async () => {
   await garder('question')
   await question.fill('Quel temps fera-t-il demain ?')
   await p.keyboard.press('Enter')
-  await boite.locator('.exemples button').first().waitFor()
+  await boite.getByText('Quel temps fera-t-il demain ?', { exact: true }).waitFor()
   await question.fill('Quel produit a le plus fort montant ?')
   await p.keyboard.press('Enter')
   await boite.getByRole('button', { name: /^Riz/ }).click()
@@ -222,7 +222,7 @@ test('une demande de clé arrive au propriétaire, qui l\'efface', async () => {
   // Sans accord, rien ne part.
   await envoyer.click()
   assert.equal(new URL(page.url()).pathname, '/demander-une-cle')
-  await page.getByRole('checkbox').check()
+  await page.locator('main').getByRole('checkbox').check()
   await envoyer.dblclick()
   await page.getByRole('heading', { name: 'Merci, votre demande est arrivée' }).waitFor({ timeout: 30_000 })
   await autre.close()

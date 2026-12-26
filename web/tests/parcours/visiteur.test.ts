@@ -1,5 +1,6 @@
 /* Ce qu'un visiteur voit et envoie : la connexion, la frise de la démo, les ancres, le contact et les nouvelles.
-   Mêmes variables que parcours.test.ts, qui doit être passé avant. */
+   Mêmes variables que parcours.test.ts, qui doit être passé avant. Sans 3D : le site doit aussi vivre sans elle,
+   et un ordinateur sans carte graphique la prépare trop lentement pour ces mesures de temps. */
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { type Browser, type BrowserContext, chromium, type Page } from 'playwright-core'
@@ -8,7 +9,7 @@ const { SITE = 'http://127.0.0.1:3111', EMAIL = 'moi@exemple.test', MOT_DE_PASSE
 let navigateur: Browser, contexte: BrowserContext, page: Page
 const erreurs: string[] = []
 before(async () => {
-  navigateur = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
+  navigateur = await chromium.launch({ channel: 'chrome', args: ['--disable-3d-apis'] })
   contexte = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: 'light', reducedMotion: 'reduce' })
   await contexte.addInitScript(() => localStorage.setItem('tamis-cookies', JSON.stringify({ choix: 'non', le: Date.now() })))
   page = await contexte.newPage()
@@ -60,26 +61,36 @@ test('la frise situe chaque étape de la démo, et un onglet amène à sa partie
   await page.waitForURL(u => u.hash === '#tableau-de-bord')
   assert.match(await ici.innerText(), /Explorer/)
   // Les onglets se posent juste sous la frise ; les mesures et les filtres suivent.
-  const enPlace = () => page.waitForFunction(() => Math.abs(document.querySelector('.zone')!.getBoundingClientRect().top - document.querySelector('.frise')!.getBoundingClientRect().bottom - 16) < 3)
-  await enPlace()
+  const enPlace = (page: Page) => page.waitForFunction(() => {
+    const bord = (s: string) => document.querySelector(s)?.getBoundingClientRect()
+    return Math.abs((bord('.zone')?.top ?? NaN) - (bord('.frise')?.bottom ?? NaN) - 16) < 3
+  }, undefined, { polling: 50 })
+  await enPlace(page)
   await page.locator('.filtres select').first().waitFor()
   // Un filtre ne fait pas bouger la page.
   await page.mouse.wheel(0, 500)
   await page.waitForTimeout(300)
   const avant = await page.evaluate(() => scrollY)
-  await page.locator('.mesures').getByRole('button', { name: /^Montant/ }).click()
+  // Clic direct : celui de Playwright fait d'abord défiler la page lui-même.
+  await page.locator('.mesures').getByRole('button', { name: /^Montant/ }).evaluate((b: HTMLElement) => b.click())
   await page.waitForURL(u => u.searchParams.get('m') === 'm6')
   await page.waitForTimeout(300)
   assert.equal(await page.evaluate(() => scrollY), avant)
   // La même adresse, ouverte ailleurs, mène au même endroit.
-  await page.reload()
-  await enPlace()
+  const ailleurs = await contexte.newPage()
+  await ailleurs.goto(page.url())
+  await enPlace(ailleurs)
+  await ailleurs.close()
 })
 
 test('un mot souligné s\'explique au survol et au clavier', async () => {
   await aller('/demo?vue=corrections')
   const bulle = page.getByRole('tooltip')
-  await page.getByRole('button', { name: /^Supprimer 13 doublons/ }).first().hover()
+  // La bulle se ferme si la page défile : l'amener à l'écran d'abord, la survoler ensuite.
+  const doublons = page.getByRole('button', { name: /^Supprimer 13 doublons/ }).first()
+  await doublons.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
+  await doublons.hover()
   await bulle.getByText('Lignes en double').waitFor()
   await page.keyboard.press('Escape')
   await bulle.waitFor({ state: 'hidden' })
