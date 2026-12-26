@@ -6,7 +6,7 @@ Chaque nuit à 2 h 47 (UTC), GitHub Actions demande à l'API de copier la base. 
 
 | Gardé | Pas gardé |
 |---|---|
-| Compte du propriétaire et clés API (empreintes seulement), analyses, réponses aux validations, compteurs | Fichiers envoyés et résultats (effacés au bout de 7 jours), sessions, jetons, échecs de connexion |
+| Compte du propriétaire, comptes ouverts par e-mail, clés API (empreintes seulement), analyses, réponses aux validations, compteurs | Fichiers envoyés et résultats (effacés au bout de 7 jours), sessions, jetons, codes et échecs de connexion |
 
 La structure des tables n'est pas dans la copie : elle est dans les migrations du dépôt.
 
@@ -35,6 +35,7 @@ La dernière sauvegarde est téléchargée, ouverte et restaurée dans une base 
 4. Remplissez-les : `uv run --env-file .env.production tamis-admin restaurer`. La commande refuse d'écrire dans une base qui contient déjà des lignes.
 5. Donnez un mot de passe aux rôles `tamis_api` et `tamis_system`, puis mettez les adresses `DATABASE_URL_API` et `DATABASE_URL_SYSTEM` à jour dans `.env.production` et sur Railway.
 6. **Révoquez à nouveau les clés révoquées depuis la sauvegarde** : elles sont redevenues actives. Si vous avez changé votre mot de passe entre-temps, changez-le encore.
+7. **Supprimez à nouveau les comptes supprimés depuis la sauvegarde** : ils sont revenus, eux aussi. Leurs propriétaires avaient demandé leur effacement.
 
 Si l'API ne répond plus, téléchargez le fichier depuis Railway, puis ajoutez `--fichier CHEMIN` à la commande de l'étape 4.
 

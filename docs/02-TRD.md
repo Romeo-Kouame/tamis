@@ -57,6 +57,7 @@ En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et 
 | Graphiques | SVG et moteur Canvas maison (`toile.ts`), `d3-hierarchy` pour les surfaces | Chaque forme garde son identité et glisse d'une disposition à l'autre | Apache ECharts : plus lourd et transitions moins libres |
 | Animations | CSS, transitions de Vue, View Transitions, animations du navigateur | Aucune bibliothèque à charger | Motion : 62 Ko pour deux glissements ; GSAP : double emploi |
 | Scènes 3D | Three.js, chargé après le texte et seulement si WebGL 2 existe | Seule voie réaliste ; 135 Ko compressés, dans un fichier à part commun aux deux scènes. Celle à trois mesures se charge à la demande. La présence de WebGL 2 est vérifiée hors de la page (Web Worker) et la scène se construit par étapes, pour ne pas figer l'écran | TresJS : inutile pour deux scènes ; repli sur le tamis en Canvas |
+| Envoi des codes | nodemailer, par une boîte Gmail | Gratuit, sans nom de domaine ; aucune dépendance en plus | Resend, Brevo : domaine à acheter pour écrire à tout le monde |
 | Icônes | Lucide pour Vue | Chaque icône est importée seule | |
 | Tests | pytest, Playwright | Moteur et API, puis parcours web | |
 | Qualité | Ruff, mypy, ESLint | Vérifications automatiques | |
@@ -280,8 +281,11 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `DELETE /v1/jobs/{id}` | Supprimer la tâche et ses fichiers |
 | `GET /v1/me` | Son accès et sa consommation du jour |
 | `POST /v1/keys`, `GET /v1/keys`, `PATCH /v1/keys/{id}`, `DELETE /v1/keys/{id}` | Gérer les clés (propriétaire) |
-| `POST /v1/file-tokens` | Jeton à usage unique pour un envoi ou un téléchargement (propriétaire) |
-| `POST /v1/session`, `DELETE /v1/session` | Connexion et déconnexion (propriétaire) |
+| `POST /v1/file-tokens` | Jeton à usage unique pour un envoi ou un téléchargement (propriétaire et comptes) |
+| `POST /v1/session`, `DELETE /v1/session` | Connexion par mot de passe (propriétaire), déconnexion (tous) |
+| `POST /v1/codes`, `POST /v1/codes/check` | Créer un code de connexion, puis le vérifier : seul le relais du site peut les appeler |
+| `DELETE /v1/me` | Supprimer son compte, ses analyses et ses fichiers (comptes) |
+| `GET /v1/accounts`, `POST /v1/accounts/{id}/block`, `DELETE /v1/accounts/{id}` | Voir, bloquer ou supprimer un compte (propriétaire) |
 | `GET /v1/key-requests`, `DELETE /v1/key-requests/{id}` | Lire et effacer les demandes de clé (propriétaire) |
 | `GET /v1/messages`, `DELETE /v1/messages/{id}`, `GET /v1/subscribers` | Lire et effacer les messages, lire les inscrits aux nouvelles (propriétaire) |
 | `POST /v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits` | Pages publiques : seul le relais du site peut les appeler |
@@ -386,15 +390,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 155 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 164 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 92 % | 94 % |
-| Par sens seulement | 69 % | 69 % |
-| Les deux | 94 % | 91 % |
+| Par mots seulement | 90 % | 91 % |
+| Par sens seulement | 71 % | 69 % |
+| Les deux | 92 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies font à peine mieux que les mots seuls : une question de plus sur le premier jeu, autant sur le second. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 
@@ -405,8 +409,10 @@ Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et
 | Sujet | Mesure |
 |---|---|
 | Clés API | 256 bits aléatoires, préfixe visible `tamis_`, seule l'empreinte SHA-256 est stockée |
-| Mot de passe | Argon2id ; compte créé en ligne de commande, pas d'inscription |
-| Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures, révocable côté serveur |
+| Mot de passe | Argon2id ; réservé au propriétaire, créé en ligne de commande |
+| Code de connexion | 6 chiffres, 10 minutes, une seule utilisation, 5 essais. Empreinte calculée avec un secret absent de la base. Par heure : 5 codes par adresse e-mail, 10 codes et 30 vérifications par adresse IP. En tout, 200 codes par jour |
+| Réponse à une demande de code | Toujours la même : elle ne dit ni si l'adresse a un compte, ni si c'est celle du propriétaire |
+| Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures pour le propriétaire, 7 jours pour un compte, révocable côté serveur. Bloquer un compte coupe ses sessions |
 | Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture |
 | Limites par adresse | Un abonné IPv6, qui dispose de milliards d'adresses, compte pour un seul visiteur |
 | Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
@@ -439,11 +445,23 @@ Accepté pour l'instant : les sauvegardes sont chiffrées, mais pas signées (il
 
 **Session et domaines** : Vercel et Railway sont sur des domaines différents. Une route serveur Nuxt relaie donc les appels ordinaires vers l'API, et le cookie reste sur le domaine de l'interface. Pour envoyer ou télécharger un fichier, l'interface obtient un jeton à usage unique valable 5 minutes, puis échange directement avec Railway, car les fonctions Vercel limitent les requêtes et les réponses à 4,5 Mo. CORS n'autorise que le domaine de l'interface.
 
-**Quotas** : 20 analyses par jour et par clé, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.
+### Envoi des codes
+
+1. Le site demande un code à l'API. Elle le crée, garde son empreinte et le rend **au serveur du site**, jamais au navigateur.
+2. Le serveur du site l'envoie par e-mail. Railway bloque l'envoi d'e-mails sur son offre gratuite ; [Vercel l'autorise](https://vercel.com/kb/guide/serverless-functions-and-smtp) sur les ports 465 et 587.
+3. L'e-mail part d'une boîte Gmail, avec un « mot de passe d'application » : il se révoque sans changer le mot de passe de la boîte.
+
+- **Réglage** : `NUXT_COURRIER_ADRESSE` et `NUXT_COURRIER_MOT_DE_PASSE`, saisies dans Vercel par le propriétaire. `NUXT_COURRIER_HOTE` et `NUXT_COURRIER_PORT` ne changent que pour les essais. Sans ces variables, les comptes sont fermés et la page de connexion ne propose que le mot de passe.
+- **Limites** : Gmail accepte quelques centaines d'envois par jour ; Tamis s'arrête à 200. Un code peut arriver dans les indésirables, ce que l'écran rappelle.
+- **Pas de lien de désinscription** dans ce message : il ne part que lorsqu'une personne demande un code. Il l'explique et ne contient aucune publicité.
+- **Limite acceptée** : quelqu'un peut demander des codes pour l'adresse d'un autre, 5 par heure au plus. Il ne peut pas les lire.
+- **Dépendance** : nodemailer est figé à une version éprouvée plutôt qu'à la toute dernière.
+
+**Quotas** : 20 analyses par jour et par clé, 5 par compte et 30 pour tous les comptes réunis, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.
 
 ## 10. Données et conservation
 
-- **PostgreSQL** : propriétaire, sessions, clés, tâches, réponses aux validations, compteurs. Détail dans le [schéma backend](05-SCHEMA-BACKEND.md).
+- **PostgreSQL** : propriétaire, comptes, sessions, clés, tâches, réponses aux validations, compteurs. Détail dans le [schéma backend](05-SCHEMA-BACKEND.md).
 - **Bucket** : fichiers, corrections et résultats, rangés par tâche. Aucune valeur issue des fichiers n'est copiée dans PostgreSQL. Accès uniquement par l'API.
 - **Expiration à 7 jours** : l'accès est refusé dès l'échéance. La suppression réelle est faite par une purge quotidienne, lancée par GitHub Actions car le plan gratuit de Railway n'a pas de tâches planifiées. Elle appelle `POST /v1/maintenance/purge` avec `MAINTENANCE_TOKEN`, un secret connu seulement du serveur et de GitHub.
 - **Local** : pas d'expiration ; les fichiers restent sur le PC.
@@ -464,7 +482,7 @@ Accepté pour l'instant : les sauvegardes sont chiffrées, mais pas signées (il
 
 Deux fichiers séparés, jamais versionnés : `.env` pour le PC, `.env.production` pour les commandes vers la base en ligne. Ils ne doivent pas viser la même base : deux serveurs se prendraient leurs tâches.
 
-Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement par le serveur Nuxt, et `NUXT_PUBLIC_FILES_URL`, publique, pour la page `/essai`. Pour les écrans privés : `NUXT_ANALYSE_URL` et `NUXT_ANALYSE_SECRET` (égal à `RELAY_SECRET`), utilisées uniquement par le serveur, et `NUXT_PUBLIC_ANALYSE_URL`, l'adresse où le navigateur envoie et télécharge les fichiers.
+Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement par le serveur Nuxt, et `NUXT_PUBLIC_FILES_URL`, publique, pour la page `/essai`. Pour les écrans privés : `NUXT_ANALYSE_URL` et `NUXT_ANALYSE_SECRET` (égal à `RELAY_SECRET`), utilisées uniquement par le serveur, et `NUXT_PUBLIC_ANALYSE_URL`, l'adresse où le navigateur envoie et télécharge les fichiers. Pour les comptes : les variables de la section « Envoi des codes ».
 
 **Relais** : `/api/v1/…` ne transmet qu'une liste fermée d'adresses, refuse toute écriture venue d'un autre site et n'envoie à l'API que le cookie `tamis_session`. Le secret reste sur le serveur.
 

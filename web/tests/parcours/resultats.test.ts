@@ -34,6 +34,7 @@ const ventes = (mois: string, riz: number) => Buffer.from(`Date;Produit;Ville;Mo
 test('deux mois de ventes sont analysés sans pause', async () => {
   await p.goto(`${SITE}/connexion?suite=/analyses/nouvelle`)
   await p.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { polling: 50 })
+  await p.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await p.getByLabel('Email').fill(EMAIL)
   await p.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
   await p.keyboard.press('Enter')

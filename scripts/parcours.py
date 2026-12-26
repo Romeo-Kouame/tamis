@@ -83,6 +83,9 @@ def main() -> int:
         web = {
             **os.environ, "HOST": "127.0.0.1", "PORT": "3111",
             "NUXT_ANALYSE_URL": API, "NUXT_ANALYSE_SECRET": SECRET,
+            # Une fausse boîte d'envoi, tenue par comptes.test.ts : aucun e-mail ne sort.
+            "NUXT_COURRIER_HOTE": "127.0.0.1", "NUXT_COURRIER_PORT": "2525",
+            "NUXT_COURRIER_ADRESSE": "tamis@exemple.test", "NUXT_COURRIER_MOT_DE_PASSE": "essai",
         }  # fmt: skip
         started = [
             subprocess.Popen([sys.executable, "-c", SERVER], cwd=ROOT, env=api),  # noqa: S603
@@ -92,7 +95,7 @@ def main() -> int:
             wait(API + "/health")
             wait(SITE)
             # L'un après l'autre : ces fichiers se partagent la même base.
-            names = ("parcours", "resultats", "visiteur")
+            names = ("parcours", "resultats", "visiteur", "comptes")
             files = [f"tests/parcours/{name}.test.ts" for name in names]
             test = [node, "--test", "--test-concurrency=1", *files]
             access = {"SITE": SITE, "EMAIL": EMAIL, "MOT_DE_PASSE": PASSWORD}

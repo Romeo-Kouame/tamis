@@ -8,7 +8,7 @@ Envoyez un fichier CSV ou Excel et une question. Tamis nettoie les données, les
 
 ## En une minute, avec Python
 
-Le script [`exemple_api.py`](../scripts/exemple_api.py) fait tout : envoi, suivi, résultat et rapport PDF. Il ne demande aucune installation.
+Le script [`exemple_api.py`](../web/public/exemple_api.py) fait tout : envoi, suivi, résultat et rapport PDF. Il ne demande aucune installation.
 
 ```sh
 export TAMIS_CLE="tamis_…"

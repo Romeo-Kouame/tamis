@@ -141,7 +141,9 @@ def test_keys_from_creation_to_revocation(tamis: Tamis, sales: bytes) -> None:
 
     assert tamis.send(awa, sales).status_code == 202
     me = tamis.http.get("/v1/me", headers=awa).json()
-    assert me == {"kind": "key", "name": "Awa", "daily_quota": 20, "used_today": 1}
+    assert me == {
+        "kind": "key", "name": "Awa", "email": None, "daily_quota": 20, "used_today": 1,
+    }  # fmt: skip
     listed = tamis.http.get("/v1/keys", headers=owner)
     assert key["key"] not in listed.text and "hash" not in listed.text
     assert listed.json()[0]["used_today"] == 1 and listed.json()[0]["last_used_at"]

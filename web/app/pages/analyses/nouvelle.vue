@@ -7,6 +7,13 @@ useSeoMeta({ title: 'Nouvelle analyse', robots: 'noindex' })
 const { appeler, patienter } = useApi()
 const { public: { analyseUrl } } = useRuntimeConfig()
 
+/* Combien d'analyses restent aujourd'hui. Le propriétaire n'a pas de limite. */
+const compte = useCompte()
+const reste = computed(() => compte.value?.daily_quota ? Math.max(0, compte.value.daily_quota - compte.value.used_today) : null)
+onMounted(async () => {
+  compte.value = await appeler<Compte>('me').catch(() => compte.value)
+})
+
 const fichier = shallowRef<File>(), refus = ref(''), survol = ref(false)
 /* Des questions tirées du fichier choisi, lu dans le navigateur : rien ne part avant l'envoi. */
 const idees = ref<string[]>([])
@@ -148,6 +155,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
         <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à Groq, un service externe. <mark>Vos lignes de données ne le sont pas.</mark></span></label>
       </fieldset>
+      <p v-if="reste !== null && etat === 'repos'" class="reste" role="status"><strong>{{ reste ? `Il vous reste ${compter(reste, 'analyse')} aujourd'hui.` : 'Vos analyses du jour sont faites.' }}</strong> Le compteur repart à minuit UTC.</p>
       <AvisErreur v-model="souci" />
       <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
     </form>

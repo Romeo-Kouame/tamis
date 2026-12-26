@@ -27,6 +27,11 @@ OLD_ROWS = (
     "DELETE FROM key_requests WHERE created_at < now() - interval '60 days'",
     "DELETE FROM messages WHERE created_at < now() - interval '60 days'",
     "DELETE FROM file_tokens WHERE expires_at < now()",
+    "DELETE FROM login_codes WHERE created_at < now() - interval '1 day'",
+    "DELETE FROM accounts_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
+    # Un compte oublié pendant un an disparaît. Ses analyses sont parties depuis longtemps.
+    "DELETE FROM clients c WHERE kind = 'account' AND last_used_at < now() - interval '1 year'"
+    " AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.client_id = c.id)",
     "DELETE FROM login_failures WHERE failed_at < now() - interval '1 day'",
 )
 router = APIRouter()

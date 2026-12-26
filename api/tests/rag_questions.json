@@ -10,7 +10,7 @@
   "question": "Vous allez garder mes documents pendant combien de jours ?",
   "sources": [
    "fiche#combien-de-temps-les-données-sont-gardées",
-   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé",
+   "confidentialite#quand-vous-envoyez-un-fichier",
    "05-SCHEMA-BACKEND#8-conservation",
    "API#limites"
   ]
@@ -57,7 +57,7 @@
   "sources": [
    "fiche#place-de-lintelligence-artificielle",
    "API#ce-que-lia-reçoit",
-   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé",
+   "confidentialite#quand-vous-envoyez-un-fichier",
    "02-TRD#8-ia",
    "01-PRD#6-place-de-lia"
   ]
@@ -76,7 +76,7 @@
   "question": "Quelqu'un d'autre peut-il lire mes fichiers ?",
   "sources": [
    "fiche#qui-peut-voir-les-données",
-   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé",
+   "confidentialite#quand-vous-envoyez-un-fichier",
    "05-SCHEMA-BACKEND#qui-peut-faire-quoi"
   ]
  },
@@ -111,8 +111,7 @@
  {
   "question": "Où trouver le code ?",
   "sources": [
-   "fiche#code-source-et-licence",
-   "conditions#code-source"
+   "fiche#code-source"
   ]
  },
  {
@@ -136,7 +135,7 @@
   "sources": [
    "confidentialite#vos-droits",
    "fiche#combien-de-temps-les-données-sont-gardées",
-   "confidentialite#quand-vous-envoyez-un-fichier-avec-une-clé"
+   "confidentialite#quand-vous-envoyez-un-fichier"
   ]
  },
  {

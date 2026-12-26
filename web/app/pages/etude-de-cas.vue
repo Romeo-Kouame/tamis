@@ -103,7 +103,7 @@ const CHOIX = [
         <h2>Comment c'est construit</h2>
         <p>Python, DuckDB et FastAPI pour l'analyse, PostgreSQL pour la base, Nuxt et Vue pour ce site. Six choix comptent plus que les outils :</p>
         <ListeTermes :lignes="CHOIX" />
-        <div class="rang"><NuxtLink class="btn principal" to="/demo">Ouvrir la démo</NuxtLink><NuxtLink class="btn" to="/demander-une-cle">Demander une clé</NuxtLink><a class="btn" :href="CODE">Lire le code</a></div>
+        <div class="rang"><NuxtLink class="btn principal" to="/demo">Ouvrir la démo</NuxtLink><NuxtLink class="btn" to="/demander-une-cle">Demander une clé</NuxtLink></div>
       </section>
     </div>
   </div>

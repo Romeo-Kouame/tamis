@@ -52,6 +52,7 @@ test('chaque page exécute ses scripts, et aucun autre', async () => {
 test('une page privée renvoie à la connexion, puis revient', async () => {
   await p.goto(`${SITE}/cles`)
   await p.waitForURL('**/connexion?suite=/cles')
+  await p.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await p.getByLabel('Email').fill(EMAIL)
   await p.getByLabel('Mot de passe').fill('un-mauvais-mot-de-passe')
   await p.getByRole('button', { name: 'Se connecter' }).click()
@@ -194,6 +195,7 @@ test('coupure, double-clic et session expirée : une seule analyse, rien de perd
   await contexte.clearCookies()
   await p.waitForURL(u => u.pathname === '/connexion', { timeout: 30_000 }).catch(() => p.reload())
   await p.waitForURL(u => u.pathname === '/connexion')
+  await p.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await p.getByLabel('Email').fill(EMAIL)
   await p.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
   await p.keyboard.press('Enter')

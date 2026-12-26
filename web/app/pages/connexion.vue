@@ -1,12 +1,26 @@
 <script setup lang="ts">
-/* Une page nue : ni pied de page, ni bouton flottant. Rien ne recouvre le formulaire. */
+/* Une page nue : ni pied de page, ni bouton flottant. Rien ne recouvre le formulaire.
+   Un visiteur entre avec un code reçu par e-mail ; le propriétaire garde son mot de passe. */
 definePageMeta({ nu: true })
-useSeoMeta({ title: 'Connexion', description: 'Accès du propriétaire de Tamis.', robots: 'noindex' })
-const compte = useCompte(), route = useRoute(), { appeler, patienter } = useApi()
-const email = ref(''), motDePasse = ref('')
-const occupe = ref(false), dort = ref(false), souci = ref('')
-const champ = useTemplateRef('champ')
+useSeoMeta({ title: 'Connexion', description: 'Ouvrez votre espace Tamis avec votre adresse e-mail.', robots: 'noindex' })
+const compte = useCompte(), route = useRoute(), ouverts = useOuverts(), { appeler, patienter } = useApi()
+type Etape = 'email' | 'code' | 'regles' | 'motdepasse'
+const choisie = ref<Etape>('email')
+const etape = computed<Etape>(() => ouverts.value === false ? 'motdepasse' : choisie.value)
+const email = ref(''), code = ref(''), motDePasse = ref(''), accord = ref(false)
+const occupe = ref(false), dort = ref(false), souci = ref(''), attente = ref(0)
+const forme = useTemplateRef('forme')
 const entrer = () => navigateTo(adresseInterne(route.query.suite), { replace: true })
+/* Le premier champ vide de l'étape reçoit le clavier. */
+async function viser() {
+  await nextTick()
+  forme.value?.querySelector<HTMLInputElement>('input:invalid')?.focus()
+}
+function aller(e: Etape) {
+  choisie.value = e
+  souci.value = ''
+  void viser()
+}
 
 /* Déjà connecté ? Cet appel réveille aussi le serveur pendant la saisie. */
 onMounted(async () => {
@@ -16,41 +30,95 @@ onMounted(async () => {
   }
   catch { /* pas de session, ou serveur endormi : le formulaire suffit */ }
 })
+let minuteur: ReturnType<typeof setInterval> | undefined
+onBeforeUnmount(() => clearInterval(minuteur))
+function patienterAvantRenvoi() {
+  clearInterval(minuteur)
+  attente.value = 45
+  minuteur = setInterval(() => --attente.value || clearInterval(minuteur), 1000)
+}
+async function demanderCode() {
+  await patienter(() => appeler('codes', { method: 'POST', body: { email: email.value.trim() } }), oui => dort.value = oui)
+  code.value = ''
+  patienterAvantRenvoi()
+  aller('code')
+}
+async function donnerCode() {
+  await patienter(() => appeler('codes/check', { method: 'POST', body: { email: email.value.trim(), code: code.value.replace(/\s/g, ''), consent: accord.value } }), oui => dort.value = oui)
+  await ouvrir()
+}
+async function ouvrir() {
+  compte.value = await appeler<Compte>('me')
+  await entrer()
+}
 async function envoyer() {
   if (occupe.value) return
   occupe.value = true
   souci.value = ''
   try {
-    await patienter(() => appeler('session', { method: 'POST', body: { email: email.value, password: motDePasse.value } }), oui => dort.value = oui)
-    compte.value = await appeler<Compte>('me')
-    await entrer()
+    if (etape.value === 'email') await demanderCode()
+    else if (etape.value === 'motdepasse') {
+      await patienter(() => appeler('session', { method: 'POST', body: { email: email.value, password: motDePasse.value } }), oui => dort.value = oui)
+      await ouvrir()
+    }
+    else await donnerCode()
   }
   catch (e) {
-    souci.value = texteErreur(e)
+    // L'adresse est vérifiée, mais aucun compte n'existe encore : il reste à accepter les règles.
+    if (e instanceof ErreurApi && e.code === 'consent_needed') return aller('regles')
+    if (e instanceof ErreurApi && e.code === 'wrong_code') choisie.value = 'code'
     motDePasse.value = ''
-    await nextTick()
-    champ.value?.focus()
+    code.value = ''
+    souci.value = texteErreur(e)
+    void viser()
   }
   finally {
     occupe.value = false
   }
 }
+async function renvoyer() {
+  if (occupe.value || attente.value) return
+  occupe.value = true
+  try {
+    await demanderCode()
+  }
+  catch (e) {
+    souci.value = texteErreur(e)
+  }
+  finally {
+    occupe.value = false
+  }
+}
+const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> = {
+  email: { titre: 'Votre espace d\'analyse', action: 'Recevoir mon code', encours: 'Envoi du code…' },
+  code: { titre: 'Regardez vos e-mails', action: 'Ouvrir mon espace', encours: 'Vérification…' },
+  regles: { titre: 'Une dernière chose', action: 'Créer mon compte', encours: 'Création…' },
+  motdepasse: { titre: 'Votre espace d\'analyse', action: 'Se connecter', encours: 'Connexion…' },
+}
 </script>
 
 <template>
   <div class="page">
-    <div class="tamis"><SculptureGrains forme="cadenas" /></div>
-    <form class="verre" @submit.prevent="envoyer">
+    <div class="tamis"><SculptureGrains :forme="etape === 'code' ? 'lettre' : 'cadenas'" /></div>
+    <form ref="forme" class="verre" @submit.prevent="envoyer">
       <div>
-        <h1>Votre espace d'analyse</h1>
-        <p>Accès réservé au propriétaire de Tamis.</p>
+        <h1>{{ TEXTES[etape].titre }}</h1>
+        <p v-if="etape === 'email'">Entrez votre e-mail : un code arrive aussitôt. Aucun mot de passe à retenir, 5 analyses gratuites par jour.</p>
+        <p v-else-if="etape === 'code'" role="status">Un code à 6 chiffres est parti vers <strong class="adresse">{{ email }}</strong>. Il peut être dans les indésirables.</p>
+        <p v-else-if="etape === 'regles'">Votre adresse est vérifiée. Vos fichiers restent les vôtres : ils sont effacés au bout de 7 jours.</p>
+        <p v-else>Accès réservé au propriétaire de Tamis.</p>
       </div>
-      <label class="champ">Email<input v-model="email" type="email" name="email" autocomplete="username" required maxlength="254" :aria-invalid="!!souci"></label>
-      <label class="champ">Mot de passe<input ref="champ" v-model="motDePasse" type="password" name="password" autocomplete="current-password" required maxlength="200" :aria-invalid="!!souci"></label>
-      <button class="btn citron" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? 'Connexion…' : 'Se connecter' }}</button>
+      <label v-if="etape === 'email' || etape === 'motdepasse'" class="champ">Email<input v-model="email" type="email" name="email" :autocomplete="etape === 'email' ? 'email' : 'username'" required maxlength="254"></label>
+      <label v-if="etape === 'motdepasse'" class="champ">Mot de passe<input v-model="motDePasse" type="password" name="password" autocomplete="current-password" required maxlength="200"></label>
+      <label v-if="etape === 'code'" class="champ">Code<input v-model="code" class="code num" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*(\d\s*){6}" title="Les 6 chiffres reçus par e-mail" required maxlength="12"></label>
+      <label v-if="etape === 'regles'" class="accord"><input v-model="accord" type="checkbox" required><span>J'ai 16 ans ou plus, ou l'accord de mes parents. J'accepte les <a href="/conditions" target="_blank" rel="noopener">conditions</a> et la <a href="/confidentialite#compte" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+      <button class="btn citron" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? TEXTES[etape].encours : TEXTES[etape].action }}</button>
       <!-- Une seule ligne à la fois sous le bouton : le panneau garde sa taille, et la page ne défile pas. -->
       <AvisErreur v-if="souci" v-model="souci" />
       <p v-else-if="dort" class="note" role="status">Le serveur s'endort quand personne ne l'utilise. Il répond en général en moins d'une minute.</p>
+      <p v-else-if="etape === 'code'" class="note duo"><button type="button" :disabled="!!attente || occupe" @click="renvoyer">{{ attente ? `Renvoyer dans ${attente} s` : 'Renvoyer un code' }}</button><button type="button" @click="aller('email')">Changer d'adresse</button></p>
+      <p v-else-if="etape === 'regles'" class="note">Vous pourrez supprimer votre compte à tout moment.</p>
+      <p v-else-if="ouverts" class="note duo"><button v-if="etape === 'email'" type="button" @click="aller('motdepasse')">J'ai un mot de passe</button><button v-else type="button" @click="aller('email')">Recevoir un code par e-mail</button><NuxtLink to="/demo">Voir la démo</NuxtLink></p>
       <p v-else class="note">Pas de compte ? <NuxtLink to="/demo">Voyez la démo</NuxtLink> ou <NuxtLink to="/demander-une-cle">demandez une clé</NuxtLink>.</p>
     </form>
   </div>
@@ -85,6 +153,13 @@ p { text-align: left; hyphens: manual; }
 .btn { width: 100%; min-height: 52px; }
 .verre :focus-visible { outline-color: #fff; }
 .note { min-height: 44px; font-size: 15px; }
+.duo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
+.duo > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; color: #fff; font: inherit; font-weight: 600; text-decoration: underline 1px; text-underline-offset: 4px; cursor: pointer; }
+.duo > :disabled { color: #c5caf0; font-weight: 400; text-decoration: none; cursor: default; }
+.adresse { overflow-wrap: anywhere; }
+.champ .code { font-size: 28px; font-weight: 700; letter-spacing: .3em; }
+.accord a { color: #fff; }
+.accord input { accent-color: var(--citron, #d8f24a); }
 @media (max-width: 999px) {
   .tamis { inset: 0 -20% 0 -20%; }
   .verre { justify-self: center; padding: 28px 24px; }

@@ -30,7 +30,6 @@ from tamis_api.rag.search import HERE, Index, Passage, open_index
 from tamis_api.rag.vectors import START, Words, cut, words_of
 
 ROOT = Path(__file__).parent.parent
-GITHUB = "https://github.com/Romeo-Kouame/tamis/blob/main/"
 LONGEST = 1100  # caractères par passage : une idée, et cinq passages tiennent dans une demande
 SIZE = 128  # dimensions gardées ; le modèle range les plus utiles d'abord
 SMALL_WORDS = 2  # les morceaux courts permettent de lire n'importe quel mot nouveau
@@ -71,7 +70,7 @@ def _plain(markdown: str) -> str:
 
 
 def _slug(title: str) -> str:
-    """L'ancre que GitHub donne à un titre."""
+    """Le titre, réduit à un nom court et stable."""
     return re.sub(r" ", "-", re.sub(r"[^\w\- ]", "", title.lower()).strip())
 
 
@@ -117,7 +116,9 @@ def _from_document(path: str, place: str) -> list[Passage]:
         for n, part in enumerate(_pieces(text)):
             anchor = _slug(titles[-1])
             identity = f"{Path(path).stem}#{anchor}{f'~{n + 1}' if n else ''}"
-            found.append(Passage(identity, place, name, f"{GITHUB}{path}#{anchor}", part))
+            # Les autres documents n'ont pas de page sur le site : le passage se lit sans lien.
+            url = "/documentation" if path == "docs/API.md" else ""
+            found.append(Passage(identity, place, name, url, part))
     return found
 
 
@@ -143,8 +144,8 @@ def _from_cards() -> list[Passage]:
         page = re.match(r"page: (\S+)\n", body)
         if page:
             slug, text = _slug(titles[-1]), _plain(body[page.end() :])
-            url = f"{GITHUB}api/src/tamis_api/rag/connaissances.md#{slug}"
-            found.append(Passage(f"fiche#{slug}", "Tamis en bref", titles[-1], url, text, page[1]))
+            card = Passage(f"fiche#{slug}", "Tamis en bref", titles[-1], page[1], text, page[1])
+            found.append(card)
     return found
 
 

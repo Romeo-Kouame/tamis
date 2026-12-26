@@ -1,5 +1,6 @@
 """La recherche de l'assistant : à jour, juste, et mesurée sur des questions de visiteurs."""
 
+import re
 import sys
 from math import sumprod
 from pathlib import Path
@@ -25,7 +26,8 @@ def test_every_card_leads_to_a_page() -> None:
     for passage in open_index().passages:
         assert passage.text
         assert len(passage.text) < 2 * rag.LONGEST
-        assert passage.url.startswith((rag.GITHUB, "/"))
+        # Une page du site, ou rien : aucun lien vers le code source.
+        assert re.fullmatch(r"(/[a-z-]+)?", passage.url)
         assert len(passage.vectors) == 1 + len(passage.questions)
 
 

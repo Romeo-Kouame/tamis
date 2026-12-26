@@ -8,12 +8,13 @@ useHead({
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Tamis', 'url': SITE, 'inLanguage': 'fr',
-      'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': true, 'license': `${CODE}/blob/main/LICENSE`,
+      'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': true,
       'description': 'Nettoie un fichier de données, l\'analyse et recommande des décisions avec leurs preuves.',
       'author': { '@type': 'Person', 'name': 'Romeo Kouame' },
     }),
   }],
 })
+const ouverts = useOuverts()
 const doublons = propositionsDemo.corrections.find(c => c.id === 'duplicates')!.count
 const decision = resultatDemo.decisions[0]!, preuve = preuveDe(cubeDemo, decision)!
 const prouver = () => navigateTo({ path: '/demo', query: { vue: 'tableau', m: decision.filter.measure } })
@@ -34,7 +35,7 @@ const APPEL = `curl ${API}/v1/jobs \\
       <div class="w">
         <h1>Des données brutes aux décisions justifiées</h1>
         <p>Donnez un fichier et une question. Tamis nettoie, analyse et recommande, en montrant chaque correction et chaque preuve.</p>
-        <div class="rang"><NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink></div>
+        <div class="rang"><NuxtLink class="btn citron" to="/demo">Voir la démo</NuxtLink><NuxtLink v-if="ouverts" class="btn" to="/connexion?suite=/analyses/nouvelle">Analyser mon fichier</NuxtLink></div>
         <p class="note">Chaque grain est une ligne de la démo : {{ nombre(resultatDemo.rows + doublons) }} ventes fictives.</p>
         <CompteurVisites />
       </div>

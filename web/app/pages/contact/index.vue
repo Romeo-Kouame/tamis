@@ -37,7 +37,6 @@ async function partir() {
         <ul>
           <li><NuxtLink to="/demander-une-cle">Demander une clé</NuxtLink><span>pour analyser vos propres fichiers.</span></li>
           <li><NuxtLink to="/documentation">Lire la documentation</NuxtLink><span>si votre programme reçoit une erreur.</span></li>
-          <li><a :href="`${CODE}/issues`">Signaler un défaut sur GitHub</a><span>si vous avez un compte. Les échanges y sont publics.</span></li>
           <li><a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a><span>depuis votre messagerie, sans formulaire.</span></li>
         </ul>
       </aside>

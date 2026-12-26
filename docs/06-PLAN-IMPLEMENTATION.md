@@ -175,6 +175,8 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Assistant du site fondé sur une vraie recherche dans la documentation (RAG), avec ses sources et une mesure de sa qualité
 - [x] Simulateur, mode présentation, comparaisons qui changent de forme
 - [x] Résumé du fichier, explications au survol, frise de la démo, contact et nouvelles
+- [x] Comptes par e-mail : code à 6 chiffres, 5 analyses par jour, page « Comptes » du propriétaire
+- [ ] Régler la boîte d'envoi dans Vercel (propriétaire), puis essayer un vrai code
 
 **Terminé quand** : chaque nouveauté a son parcours automatique dans un vrai navigateur.
 
@@ -186,6 +188,7 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 | Étape 1 | Des comptes gratuits Railway, Neon, Vercel et Groq, **sans carte bancaire** |
 | Étape 5 | Les informations des mentions légales : nom et moyen de contact |
 | Étape 9 | Un ami prêt à essayer l'API |
+| Étape 10 | Une boîte Gmail réservée à Tamis et son mot de passe d'application, à saisir dans Vercel (TRD, « Envoi des codes ») |
 
 Les clés et mots de passe sont saisis par le propriétaire dans `.env` ou dans les réglages des services, jamais dans une conversation.
 
@@ -200,7 +203,7 @@ Les clés et mots de passe sont saisis par le propriétaire dans `.env` ou dans 
 | Surveillance et sauvegardes | 9 |
 | SEO et accessibilité | 5 et 9 |
 
-**Non applicables à ce projet** : paiement, remboursement, avis clients, fiche d'entreprise locale, inscription publique et emails, donc confirmation d'inscription et désinscription. Les emails arrivent en V4 avec les alertes.
+**Non applicables à ce projet** : paiement, remboursement, avis clients, fiche d'entreprise locale. Depuis les comptes, l'adresse est confirmée par le code reçu ; ce message n'a pas de lien de désinscription, car il ne part qu'à la demande de la personne.
 
 **Mesure des visites** : absente à l'ouverture, ajoutée le 25 décembre 2026 avec un bandeau de choix.
 

@@ -8,7 +8,7 @@ interface Lu { n: number, titre: string, source?: Source }
 interface Tour { question: string, reponse: string, page?: string, lus: Lu[], etat: 'attente' | 'redige' | 'ia' | 'ecrite' | 'passages' | 'inconnue' | 'panne' }
 type Etape = { type: 'found', titles: string[] } | { type: 'kept', numbers: number[], sources: Source[] } | { type: 'text', text: string }
   | { type: 'done', status: 'answered' | 'unknown' | 'passages', answer: string | null, page: string | null, sources: Source[] }
-const { suivre, patienter } = useApi(), route = useRoute()
+const { suivre, patienter } = useApi(), route = useRoute(), ouverts = useOuverts()
 const boite = useTemplateRef('boite'), bouton = useTemplateRef('bouton'), champ = useTemplateRef('champ'), fil = useTemplateRef('fil'), corps = useTemplateRef('corps')
 const id = useId()
 const ouvert = ref(false), dort = ref(false), texte = ref(''), tours = ref<Tour[]>([])
@@ -44,7 +44,8 @@ async function montrer() {
 }
 function frequente(f: typeof FREQUENTES[number]) {
   if (occupe.value) return
-  tours.value.push({ question: f.question, reponse: f.reponse, page: f.page, lus: [], etat: 'ecrite' })
+  const { reponse, page } = (ouverts.value && f.compte) || f
+  tours.value.push({ question: f.question, reponse, page, lus: [], etat: 'ecrite' })
   void montrer()
 }
 const source = (s: Source, i: number, numeros?: number[]): Lu => ({ n: numeros?.[i] ?? i + 1, titre: s.title, source: s })
@@ -107,7 +108,7 @@ async function envoyer() {
                   <details v-if="l.source" :open="t.etat === 'passages' && !j">
                     <summary><strong>{{ l.titre }}</strong><span>{{ l.source.place }}</span></summary>
                     <p class="extrait">{{ l.source.text }}</p>
-                    <NuxtLink :to="l.source.url" :target="l.source.url.startsWith('/') ? undefined : '_blank'">Ouvrir la source</NuxtLink>
+                    <NuxtLink v-if="l.source.url" :to="l.source.url">Ouvrir la page</NuxtLink>
                   </details>
                   <p v-else class="lu petit" :style="{ '--i': j }">{{ l.titre }}</p>
                 </template>

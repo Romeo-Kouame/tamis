@@ -331,4 +331,6 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 1. **Fond de page** : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.
 2. **Verre dépoli** : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.
 3. **Pied de page** : aplat indigo, inscription aux nouvelles, trois groupes de liens.
-4. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.
+4. **Connexion en étapes** : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.
+5. **Analyses restantes** : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.
+6. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.

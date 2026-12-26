@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/* Un seul menu, selon que le propriétaire est connecté ou non. Sur téléphone, il s'ouvre sous l'en-tête. */
+/* Un seul menu, selon que l'on est visiteur, titulaire d'un compte ou propriétaire. Sur téléphone, il s'ouvre sous l'en-tête. */
 import { Menu, X } from '@lucide/vue'
 
 const compte = useCompte(), route = useRoute(), { appeler } = useApi()
@@ -50,9 +50,15 @@ async function quitter() {
         <template v-if="compte">
           <NuxtLink to="/analyses" :class="{ ici: route.path.startsWith('/analyses') }">Analyses</NuxtLink>
           <NuxtLink to="/comparer">Comparer</NuxtLink>
-          <NuxtLink to="/cles">Clés API</NuxtLink>
-          <NuxtLink to="/messages">Messages</NuxtLink>
-          <NuxtLink to="/documentation">Documentation</NuxtLink>
+          <template v-if="compte.kind === 'owner'">
+            <NuxtLink to="/comptes">Comptes</NuxtLink>
+            <NuxtLink to="/cles">Clés API</NuxtLink>
+            <NuxtLink to="/messages">Messages</NuxtLink>
+          </template>
+          <template v-else>
+            <NuxtLink to="/demo">Démo</NuxtLink>
+            <NuxtLink to="/compte">Mon compte</NuxtLink>
+          </template>
           <button type="button" :disabled="sortie" @click="quitter">{{ sortie ? 'Déconnexion…' : 'Déconnexion' }}</button>
         </template>
         <template v-else>

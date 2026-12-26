@@ -31,6 +31,8 @@ class Settings:
     ollama_url: str = "http://127.0.0.1:11434"
     ai_daily_calls: int = 90  # l'offre gratuite de Groq s'arrête à 100 appels et 200 000 jetons
     ai_daily_tokens: int = 180_000
+    account_daily_jobs: int = 5  # par compte
+    accounts_daily_jobs: int = 30  # tous comptes réunis : l'offre gratuite a ses limites
     job_seconds: int = 240  # avant la mise en veille possible de Railway
 
     @classmethod

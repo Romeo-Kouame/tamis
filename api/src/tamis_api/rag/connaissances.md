@@ -78,14 +78,24 @@ page: /demo
 La démo, sur des ventes fictives, est ouverte à tous, sans compte ni inscription. L'essai en direct envoie un fichier fictif au vrai serveur pour le voir travailler.
 
 ## Analyser son propre fichier
-page: /demander-une-cle
+page: /connexion
 
-Pour analyser son propre fichier, il faut une clé d'API, gratuite, donnée à la main par l'auteur. On la demande avec un formulaire du site ; la réponse arrive par e-mail. La clé s'utilise depuis un programme, par exemple avec le script Python fourni. Un visiteur ne peut pas envoyer ou téléverser son propre fichier depuis les pages du site.
+Il y a deux façons d'analyser son propre fichier. Depuis le site : ouvrir un compte avec son e-mail, sur la page Connexion, puis envoyer ou téléverser le fichier ; 5 analyses par jour. Depuis un programme : demander une clé d'API gratuite, que l'auteur donne à la main par e-mail ; 20 analyses par jour. Si la page Connexion ne propose pas de recevoir un code, les comptes sont fermés pour le moment : il reste la clé d'API.
 
 ## Créer un compte, s'inscrire, se connecter
-page: /demander-une-cle
+page: /connexion
 
-On ne peut pas créer de compte. L'espace privé, avec connexion et mot de passe, est réservé à l'auteur. Les autres personnes utilisent une clé d'API.
+On crée un compte sur la page Connexion, avec une adresse e-mail : Tamis y envoie un code à 6 chiffres, à recopier sur la page. Il n'y a ni mot de passe, ni numéro de téléphone. La première fois, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents. Pour revenir, on demande un nouveau code. Si la page ne propose pas de code, les comptes sont fermés pour le moment.
+
+## Code de connexion non reçu
+page: /connexion
+
+Le code arrive en général en moins d'une minute. S'il manque, regardez les courriers indésirables, ou spam, et vérifiez l'adresse saisie. On peut en demander un autre au bout d'une minute, 5 par heure au plus. Il est valable 10 minutes, et seul le dernier code envoyé fonctionne.
+
+## Supprimer son compte
+page: /confidentialite
+
+On supprime son compte depuis la page « Mon compte », avec le bouton « Supprimer mon compte ». L'adresse e-mail, les analyses et les fichiers sont effacés aussitôt. Une trace peut rester 14 jours dans les sauvegardes chiffrées. Un compte inutilisé pendant un an est supprimé.
 
 ## Clé perdue, volée ou qui fuit
 page: /documentation
@@ -103,9 +113,9 @@ page: /documentation
 Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image, de photo ni de Google Sheets, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.
 
 ## Nombre d'analyses par jour
-page: /documentation
+page: /conditions
 
-20 analyses par jour et par clé. Le compteur repart à minuit, heure UTC. Supprimer une analyse ne rend pas de crédit.
+5 analyses par jour avec un compte, 20 par jour avec une clé d'API. Tous les comptes réunis ont aussi une limite commune de 30 par jour. Le compteur repart à minuit, heure UTC. Supprimer une analyse ne rend pas de crédit.
 
 ## Téléphone et application mobile
 page: /demo
@@ -120,7 +130,7 @@ Un fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi, pu
 ## Qui peut voir les données
 page: /confidentialite
 
-Chaque clé ne voit que ses propres analyses. L'auteur administre le serveur : il a techniquement accès aux fichiers mais ne les consulte pas. Pas de publicité, pas de revente. Il ne faut pas envoyer de données personnelles sans en avoir le droit.
+Chaque compte et chaque clé ne voit que ses propres analyses. L'auteur administre le serveur : il a techniquement accès aux fichiers mais ne les consulte pas. Pas de publicité, pas de revente. Il ne faut pas envoyer de données personnelles sans en avoir le droit.
 
 ## Compteur de visites et cookies
 page: /confidentialite
@@ -137,10 +147,10 @@ page: /etude-de-cas
 
 Python, DuckDB et FastAPI pour l'analyse et l'API ; PostgreSQL pour la base ; Nuxt et Vue pour le site ; Three.js pour les dessins 3D. Hébergement : Vercel, Railway et Neon. L'IA vient de Groq.
 
-## Code source et licence
-page: /conditions
+## Code source
+page: /contact
 
-Le code est public sur GitHub, sous licence MIT : on peut le lire et le réutiliser. Le lien est en bas de chaque page.
+Le site ne propose pas le code source de Tamis. Pour en parler avec l'auteur, par exemple pour un recrutement ou un projet, écrivez-lui depuis la page Contact. L'étude de cas explique comment Tamis est construit.
 
 ## Qui a créé Tamis
 page: /mentions-legales

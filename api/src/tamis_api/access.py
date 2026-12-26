@@ -1,4 +1,4 @@
-"""Qui fait la requête : une clé, le propriétaire connecté, ou un jeton de fichier."""
+"""Qui fait la requête : une clé, une personne connectée, ou un jeton de fichier."""
 
 import asyncio
 import hmac
@@ -45,6 +45,8 @@ class Services:
         self.key_requests = RateLimiter(3, 3600)
         self.messages = RateLimiter(3, 3600)
         self.subscriptions = RateLimiter(6, 3600)
+        self.codes = RateLimiter(10, 3600)
+        self.code_checks = RateLimiter(30, 3600)
 
 
 def services(request: Request) -> Services:
@@ -58,9 +60,14 @@ Shared = Annotated[Services, Depends(services)]
 @dataclass(frozen=True)
 class Client:
     id: UUID
-    owner: bool
+    kind: str  # owner, key ou account
     name: str
     daily_quota: int | None
+    email: str | None = None
+
+    @property
+    def owner(self) -> bool:
+        return self.kind == "owner"
 
 
 def _relayed(request: Request, settings: Settings) -> bool:
@@ -135,7 +142,7 @@ def _from_key(shared: Services, key: str | None) -> Client | None:
         ).fetchone()
         if row and row["stale"]:
             db.execute("UPDATE clients SET last_used_at = now() WHERE id = %s", [row["id"]])
-    return Client(row["id"], False, row["name"], row["daily_quota"]) if row else None
+    return Client(row["id"], "key", row["name"], row["daily_quota"]) if row else None
 
 
 def _from_session(shared: Services, token: str | None) -> Client | None:
@@ -143,12 +150,12 @@ def _from_session(shared: Services, token: str | None) -> Client | None:
         return None
     with shared.database.system() as db:
         row = db.execute(
-            "SELECT c.id, c.name, c.daily_quota"
+            "SELECT c.id, c.kind, c.name, c.daily_quota, c.email"
             " FROM sessions s JOIN clients c ON c.id = s.client_id"
-            " WHERE s.token_hash = %s AND s.expires_at > now() AND c.kind = 'owner'",
+            " WHERE s.token_hash = %s AND s.expires_at > now() AND c.revoked_at IS NULL",
             [digest(token)],
         ).fetchone()
-    return Client(row["id"], True, row["name"], row["daily_quota"]) if row else None
+    return Client(**row) if row else None
 
 
 def use_file_token(
@@ -168,7 +175,7 @@ def use_file_token(
         ).fetchone()
     if row is None:
         return None
-    return Client(row["id"], row["kind"] == "owner", row["name"], row["daily_quota"])
+    return Client(row["id"], row["kind"], row["name"], row["daily_quota"])
 
 
 def current_owner(client: Annotated[Client, Depends(current_client)]) -> Client:
@@ -177,8 +184,16 @@ def current_owner(client: Annotated[Client, Depends(current_client)]) -> Client:
     return client
 
 
+def current_member(client: Annotated[Client, Depends(current_client)]) -> Client:
+    """Quelqu'un qui passe par le site : le propriétaire ou un compte."""
+    if client.kind == "key":
+        raise ApiError(403, "session_only", "Cette action se fait depuis le site.")
+    return client
+
+
 Anyone = Annotated[Client, Depends(current_client)]
 Owner = Annotated[Client, Depends(current_owner)]
+Member = Annotated[Client, Depends(current_member)]
 
 
 def _check_relay(request: Request, shared: Shared) -> None:

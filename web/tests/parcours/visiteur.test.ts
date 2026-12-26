@@ -25,7 +25,7 @@ test('la connexion tient dans l\'écran, sans pied de page ni bouton flottant', 
   for (const [width, height] of [[1265, 551], [1366, 700], [1920, 950], [820, 1100], [390, 780], [360, 600]] as const) {
     await page.setViewportSize({ width, height })
     await aller('/connexion')
-    const bouton = (await page.getByRole('button', { name: 'Se connecter' }).boundingBox())!
+    const bouton = (await page.getByRole('button', { name: 'Recevoir mon code' }).boundingBox())!
     assert.ok(bouton.y + bouton.height < height, `${width} × ${height} : bouton visible`)
     assert.equal(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), 0, `${width} × ${height} : aucun défilement`)
   }
@@ -36,6 +36,7 @@ test('la connexion tient dans l\'écran, sans pied de page ni bouton flottant', 
 
 test('une erreur s\'efface seule après cinq secondes, sauf pendant sa lecture', async () => {
   await aller('/connexion')
+  await page.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await page.getByLabel('Email').fill('personne@exemple.test')
   await page.getByLabel('Mot de passe').fill('un-mauvais-mot-de-passe')
   await page.keyboard.press('Enter')
@@ -127,6 +128,7 @@ test('un message et une inscription arrivent au propriétaire, et une désinscri
   await page.getByText('Merci, c\'est noté.').waitFor()
 
   await aller('/connexion?suite=/messages')
+  await page.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await page.getByLabel('Email').fill(EMAIL)
   await page.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
   await page.keyboard.press('Enter')
