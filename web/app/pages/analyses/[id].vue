@@ -147,7 +147,7 @@ const forme = computed<Forme>(() => {
   if (t?.waiting_for === 'corrections') return 'entonnoir'
   if (t?.status === 'failed' || t?.status === 'expired') return 'question'
   if (t?.status !== 'completed') return 'fichier'
-  return ({ tableau: 'barres', qualite: 'bouclier', exports: 'depot' } as Record<string, Forme>)[String(route.query.vue)] ?? 'coche'
+  return ({ tableau: 'barres', simulation: 'balance', qualite: 'bouclier', exports: 'depot' } as Record<string, Forme>)[String(route.query.vue)] ?? 'coche'
 })
 const titre = computed(() => {
   const t = tache.value

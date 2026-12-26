@@ -382,13 +382,13 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 25 décembre 2026. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 144 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
-| Recherche | 44 questions de réglage | 32 questions de contrôle |
+| Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 91 % | 94 % |
-| Par sens seulement | 75 % | 75 % |
-| Les deux | 95 % | 94 % |
+| Par mots seulement | 92 % | 94 % |
+| Par sens seulement | 73 % | 75 % |
+| Les deux | 94 % | 94 % |
 
 Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies font jeu égal avec les mots seuls. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots. Commande : `uv run scripts/rag.py mesurer --controle`.
 

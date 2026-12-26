@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* Le résultat d'une analyse, le même pour la démo et pour les vraies données. L'adresse garde l'onglet et les filtres. */
-import { Download } from '@lucide/vue'
+import { Download, Presentation } from '@lucide/vue'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
 const { resultat: res, cube, fichiers, prete = true, enCours = '', souci = '', questions = '', ia = true } = defineProps<{
@@ -10,9 +10,10 @@ const { resultat: res, cube, fichiers, prete = true, enCours = '', souci = '', q
 }>()
 const emit = defineEmits<{ telecharger: [FichierProduit] }>()
 
-const TOUS = { decisions: 'Décisions', tableau: 'Tableau de bord', qualite: 'Qualité', exports: 'Exports' } as const
+const TOUS = { decisions: 'Décisions', tableau: 'Tableau de bord', simulation: 'Et si ?', qualite: 'Qualité', exports: 'Exports' } as const
 type Onglet = keyof typeof TOUS
-const ONGLETS = Object.fromEntries(Object.entries(TOUS).filter(([id]) => id !== 'exports' || fichiers.length)) as Partial<typeof TOUS>
+const simulable = !!cube.dimensions.length && !!additives(cube).length
+const ONGLETS = Object.fromEntries(Object.entries(TOUS).filter(([id]) => id === 'exports' ? fichiers.length : id !== 'simulation' || simulable)) as Partial<typeof TOUS>
 const STATUTS = { applied: 'Appliquée', refused: 'Refusée', not_answered: 'Non appliquée' }
 
 const route = useRoute(), router = useRouter()
@@ -43,6 +44,16 @@ const lien = computed<[string, string] | null>({
   get: () => typeof q.value.l === 'string' && q.value.l.includes('.') ? q.value.l.split('.').slice(0, 2) as [string, string] : null,
   set: l => void router.replace(avec({ l: l?.join('.') })),
 })
+const scenario = computed({
+  get: () => typeof q.value.si === 'string' ? q.value.si : undefined,
+  set: si => void router.replace(avec({ si })),
+})
+const depart = ref<{ dimension: string, valeur: string } | null>(null)
+async function essayer(d: Decision) {
+  depart.value = { dimension: d.filter.dimension!, valeur: d.filter.value! }
+  await router.push(avec({ vue: 'simulation', si: undefined }))
+  await montrer()
+}
 const requete = (s: Choix) => ({
   ...Object.fromEntries(cube.dimensions.map(d => [d.id, s.valeurs[d.id]?.join('.') || undefined])),
   p: s.periode?.join('.'),
@@ -74,6 +85,26 @@ async function montrer(paire = false) {
     else contenu.value?.scrollIntoView({ block: 'start' })
   }, 160)
 }
+/* La présentation vit dans l'adresse : le bouton « retour » du téléphone la ferme. */
+const diapo = computed({
+  get: () => Math.max(0, Math.floor(Number(q.value.diapo)) || 0),
+  set: n => void router.replace(avec({ diapo: n })),
+})
+const boutonPresenter = useTemplateRef('boutonPresenter')
+let ouverteIci = false
+function presenter() {
+  // Le plein écran n'est permis qu'au moment du clic.
+  void document.documentElement.requestFullscreen?.().catch(() => {})
+  ouverteIci = true
+  void router.push(avec({ diapo: 1 }))
+}
+async function finPresentation() {
+  if (!diapo.value) return
+  if (ouverteIci) router.back()
+  else await router.replace(avec({ diapo: undefined }))
+  ouverteIci = false
+  setTimeout(() => boutonPresenter.value?.focus({ preventScroll: true }), 60)
+}
 const refus = computed(() => res.corrections.journal.filter(j => j.status === 'refused').length)
 const attente = computed(() => res.corrections.journal.filter(j => j.status === 'not_answered').length)
 const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.localeCompare(b.status)))
@@ -81,10 +112,14 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 
 <template>
   <div>
+    <div class="tete">
     <nav ref="barre" class="onglets" aria-label="Parties du résultat">
       <i class="pastille" :class="{ vue: pastille }" :style="pastille" aria-hidden="true" />
-      <button v-for="(nom, id) in ONGLETS" :key="id" type="button" :aria-current="onglet === id ? 'true' : undefined" @click="aller(id)">{{ nom }}</button>
+      <button v-for="(nom, id) in ONGLETS" :key="id" type="button" :aria-current="onglet === id ? 'true' : undefined" @click="aller(id)">{{ id === 'tableau' ? 'Tableau' : nom }}<span v-if="id === 'tableau'" class="long">&nbsp;de bord</span></button>
     </nav>
+    <button ref="boutonPresenter" class="btn presenter" type="button" @click="presenter"><Presentation :size="20" :stroke-width="1.75" aria-hidden="true" />Présenter</button>
+    </div>
+    <LazyModePresentation v-if="diapo" v-model="diapo" :resultat="res" :cube="cube" :scenario="scenario" @fermer="finPresentation" />
     <p v-if="attente && onglet !== 'qualite'" class="avis attente bas">
       {{ attente > 1 ? `${attente} corrections attendaient votre accord et n'ont pas été appliquées.` : 'Une correction attendait votre accord et n\'a pas été appliquée.' }}
       <button class="lien" type="button" @click="aller('qualite')">Voir lesquelles</button>
@@ -94,8 +129,9 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">
-        <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" @prouver="prouver" /></section>
+        <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" @prouver="prouver" @simuler="essayer" /></section>
         <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
+        <section v-else-if="onglet === 'simulation'" key="simulation"><SimulateurEtSi v-model:scenario="scenario" :cube="cube" :depart="depart" /></section>
         <section v-else-if="onglet === 'qualite'" key="qualite" class="pile">
           <ScoreQualite :qualite="res.quality.after" :avant="res.quality.before" />
           <template v-if="res.cleaning">
@@ -130,7 +166,8 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 </template>
 
 <style scoped>
-.onglets { position: relative; display: flex; gap: 4px; width: fit-content; max-width: 100%; margin-top: 24px; padding: 5px; overflow-x: auto; border-radius: 16px; background: var(--brume); scrollbar-width: none; }
+.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+.onglets { position: relative; display: flex; gap: 4px; width: fit-content; max-width: 100%; padding: 5px; overflow-x: auto; border-radius: 16px; background: var(--brume); scrollbar-width: none; }
 .onglets button { position: relative; flex: none; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: none; color: var(--gris); font-size: 17px; font-weight: 600; cursor: pointer; transition: color .2s; }
 .pastille { position: absolute; inset: 5px auto 5px 0; border-radius: 12px; background: var(--action); opacity: 0; transition: transform .5s var(--sortie), width .5s var(--sortie), opacity .2s; }
 .pastille.vue { opacity: 1; }
@@ -163,7 +200,8 @@ th:last-child, td:last-child { padding-right: 0; text-align: right; }
 @media (max-width: 600px) {
   .onglets { width: auto; justify-content: space-between; }
   .onglets { gap: 0; padding: 4px; }
-  .onglets button { padding: 0 8px; font-size: 14px; }
+  .onglets button { padding: 0 7px; font-size: 14px; }
+  .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .exports li { grid-template-columns: minmax(0, 1fr); }
   th, td { padding-right: 10px; }
   td:first-child { min-width: 150px; }

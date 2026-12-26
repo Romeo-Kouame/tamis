@@ -37,6 +37,16 @@ page: /demo
 
 On peut écrire une question en français sur un résultat, par exemple « quelle ville vend le plus ? », dans la démo aussi. Le code calcule la réponse, et dit quand il ne peut pas répondre. Cette boîte se trouve dans la page du résultat : l'assistant du site, lui, ne voit aucun résultat.
 
+## Simuler un changement de prix, de coût ou de quantités
+page: /demo
+
+L'onglet « Et si ? » d'un résultat permet de changer un prix, un coût ou des quantités, par exemple arrêter un produit, et montre l'effet sur la marge totale. Il donne aussi le prix à partir duquel un produit ne perd plus d'argent. Le calcul porte sur les ventes passées : ce n'est pas une prévision, car Tamis ne sait pas comment les clients réagiraient.
+
+## Présenter un résultat en réunion
+page: /demo
+
+Le bouton « Présenter » d'un résultat ouvre un mode plein écran : une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. On avance avec les flèches du clavier ou en glissant le doigt, et on quitte avec Échap.
+
 ## Comparer deux fichiers ou deux périodes
 page: /documentation
 

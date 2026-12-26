@@ -197,18 +197,22 @@ Il n'y a pas de bouton « Tout accepter » : une correction à risque mérite d'
 
 #### D. Résultat
 
-Quatre onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
+Cinq onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
 
 | Onglet | Contenu |
 |---|---|
 | **Décisions** | Recommandations triées par confiance : constat, preuve, action, niveau de confiance |
 | **Tableau de bord** | Indicateurs, graphiques et filtres |
+| **Et si ?** | Simulateur : prix, coûts et quantités, total avant et après. Absent si aucune colonne ne s'additionne ou s'il n'y a pas de catégorie |
 | **Qualité** | Score avant et après nettoyage, carte des problèmes, trajet des lignes, journal des corrections avec leurs raisons, corrections refusées |
 | **Exports** | Données propres, rapport PDF, journal |
 
 | Action ou situation | Résultat |
 |---|---|
 | « Voir la preuve » | Ouvre le tableau de bord déjà filtré sur le constat, avec la bonne mesure |
+| « Faire un essai », sous la décision principale | Ouvre « Et si ? » avec la bonne valeur déjà choisie |
+| Déplacer un curseur | Le total, l'écart et les barres suivent aussitôt ; l'essai est gardé dans l'adresse |
+| « Présenter » | Plein écran, une décision par écran. Flèches, espace ou glissement du doigt pour avancer ; Échap, « Quitter » ou le retour du navigateur pour fermer, sans perdre l'onglet |
 | Cliquer sur une barre | Filtre tout le tableau de bord sur cette valeur. Plusieurs choix possibles ; un second clic la retire. |
 | Glisser sur la courbe | Sélectionne une période. Deux listes « De » et « à » font la même chose au clavier. |
 | Changer de mesure (ventes, marge…) | Les graphiques se transforment et les barres se reclassent |

@@ -330,5 +330,33 @@
   "sources": [
    "confidentialite#quand-vous-demandez-une-clé"
   ]
+ },
+ {
+  "question": "Et si j'augmente mes prix ?",
+  "sources": [
+   "fiche#simuler-un-changement-de-prix-de-coût-ou-de-quantités",
+   "01-PRD#f15-simulateur--et-si"
+  ]
+ },
+ {
+  "question": "Que se passe-t-il si j'arrête un produit ?",
+  "sources": [
+   "fiche#simuler-un-changement-de-prix-de-coût-ou-de-quantités",
+   "01-PRD#f15-simulateur--et-si"
+  ]
+ },
+ {
+  "question": "Comment montrer le résultat en réunion ?",
+  "sources": [
+   "fiche#présenter-un-résultat-en-réunion",
+   "01-PRD#f16-mode-présentation"
+  ]
+ },
+ {
+  "question": "Il y a un mode plein écran ?",
+  "sources": [
+   "fiche#présenter-un-résultat-en-réunion",
+   "01-PRD#f16-mode-présentation"
+  ]
  }
 ]

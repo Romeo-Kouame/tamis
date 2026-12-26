@@ -112,6 +112,38 @@
   "vectors": "7Bvg9vvrA+fw5fjq8ggU9Aj8BO4B6fbs+/8BBPj/BQEBAfMCCv/zCPj59v/1A/8EAvsB8vr/+/0c/Qv1AAAJAAYIC/wJ7/UE8Pj+APoG+QH56Pbv+f0G9P7w/voFAvDtCAUB+goABv0EDAQA+AEH6P7v9QELBvkH8g8F+Pr3GwDyC+rqAPMO2/Lp+gzxBQrs/hD///r08+kGDAP29f339e4M7gED+/oQ+PsM9QIE8fcB6QkKBgT36AYKB/X/AAEHDQEM/grzAwf1+QcBCP/6BALzA/8A/AP8+fj8Awf89Of8A/j7EPwJ+PII8vLvAv3s9e36AAYI9Av4Cw38CfUX//wAAvD7+gn46PMH/wD4EfkD9Pn/AOv17eP1+vD9+hwQ/A4ABfsA9v3+/PUO/RD0CgjxGPACBfv9Gvn3/Q/qIgIGCRP5EPD45er5BPf+9vr79fvtCQn5F///A/vz/fv5Af0JBfgEAQEF9v0N//AH+gAE9gj3/wT6A/8PBQAIAw/+9RPk5O/zBfvp/O/7Fv4LCQ4I+vUP+gntDhkO/Ov6BQ0NB/zwBAoLAPn96g8BBfv7Bv0C+AoKAPgXAAnzAAMKCvnuE+v4+fUGBPj//QoH+BQHAvH7AQYG7/8ACAn7EPEI+wsG+Az2AQkHBhbwBf8M8QDsAP3+BAEG9AEL/gIGBwXzAuTuBewB3gUC+fHyBQP8DgsA9/379+75+Qjw9PMG/wMN9O0D+vv0/u/jAQYLABQN+wcJ/fwC8BsAAvz/8w3t/gIbAAv++gH49QH1AwcC9P789ufzAAL4/ucHAAr/APH5CP/zBgfyCA4A/A31AgPt/P/uCwsS+vT/AwH68gEP9ef1++j99Qnu6AT52+kKDfQJ8gXvCfIB+PALAg8EJPz7+BP8+wMEDAH8+PQNF/nz+hL/APr+DQf5FfgW+PIKEf76/wMH/AwJAgQICfsDF/r49/r3D/kA/gQD9BMODgMG/gX1Cv8IDvwI/vsJ/e/+DPr9AQL///4F/gYC/f/s+f77"
  },
  {
+  "id": "fiche#simuler-un-changement-de-prix-de-coût-ou-de-quantités",
+  "place": "Tamis en bref",
+  "title": "Simuler un changement de prix, de coût ou de quantités",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#simuler-un-changement-de-prix-de-coût-ou-de-quantités",
+  "page": "/demo",
+  "text": "L'onglet « Et si ? » d'un résultat permet de changer un prix, un coût ou des quantités, par exemple arrêter un produit, et montre l'effet sur la marge totale. Il donne aussi le prix à partir duquel un produit ne perd plus d'argent. Le calcul porte sur les ventes passées : ce n'est pas une prévision, car Tamis ne sait pas comment les clients réagiraient.",
+  "questions": [
+   "Comment tester une hausse de tarif ?",
+   "Et si je baisse la depense d'un article, que se passe-t-il ?",
+   "Peut-on voir a quel moment un article devient rentable ?",
+   "Le calcul utilise-t-il les transactions historiques uniquement ?",
+   "Quel indicateur montre le tarif ou le deficit devient nul ?"
+  ],
+  "vectors": "BQbm7f76BATf6en1CfwD9vvzEAQJ4/vi8QoLAucTCPoQ8vT8BQUP+w/5APEL+/ojAvwDA/UHD/sKBf7xBwANBgH6+QMJ8+/v7PcO+v8B+u7x8gcL/f4L9gX++wAKEfQA/fb2AAcGBQQLC/gB+Pb8+ff6/gIM+/4H/QT7/f/8Awb2AOfoCgT6B/Xy7vn1Bgbs8fwPAhD3+eX5EvHe9BUP8vMA+P0A/w3rCwAG7/8C+BELBf4BFfryEvME/PMH9Qf9+e3+CAT//v35DwQMDfH6/fUD+w/2CAfzBBEH+/wBCfYK6gAGFP4RAxcN+gb5//4JAwED+QUA9+4DBQH7AP8DB/cV9PD57Qbz5gDy+fT6BPHzDRUC9PkI+AEZ8O/n7Pf1+gL5Cv39DvkX/vMH7fryFgsD+AEbBQYQAgwK8gsSAu/5/wzq/xEC9vIF7gf0Ce4C/Pz/BAb9Df75BAMDB//9APX68gAA/QkCCw77BPT9Cv0EAAUC//kF/AQOAOrxEQAEFSPeCRD4+fQE6vHnBQMMG+sAAPoC8f79CPsC+gENGAP5+fr9AQUG8Q0D9/4GDvQA9RAMEfICFA38/AcB+Avq9Or2AA8I7u71Awf/BgwD+QX69PoH7/kHAPcCA/UNCQECBwIF/wAI8vgCBwT3/fj79usA+QrzCfcG9vkF+PsCAg0XJuzzE+cL+fD/7/EHBAb2AeoB9QPw+wHn/vT16wkLAAH2AgEH9//7Cvv9/wgN/Ar5+g783AAL8xAMBPwCBQEDD/QDAQQH+Ar1DQHzFfwH9fftAgnwBAP0EwYC9QP8CwH4AgEBAgX9DwoFDvb55vn59P3/A/X3+fL4Agj9+fn9C/EB5gMK/vYI7fr08BMCA//55Az++v4O6gAJ7ff4BwfsBvQCAAH0+PkF+vgE//f3GR76CPr4A/IJABH95BID+QML8PUF/+/u+u/1FAP/7Qb5/Pb/B/cQE/bzBfAMAgEMAAgKAAAVCA0IFAYBDff7B/Tz+goIBQT/APQEAwD0AgUH"
+ },
+ {
+  "id": "fiche#présenter-un-résultat-en-réunion",
+  "place": "Tamis en bref",
+  "title": "Présenter un résultat en réunion",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#présenter-un-résultat-en-réunion",
+  "page": "/demo",
+  "text": "Le bouton « Présenter » d'un résultat ouvre un mode plein écran : une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. On avance avec les flèches du clavier ou en glissant le doigt, et on quitte avec Échap.",
+  "questions": [
+   "Comment afficher le rapport en affichage maximal ?",
+   "Puis-je faire defiler les diapositives avec le clavier ?",
+   "Quel indicateur montre la certitude de la recommandation ?",
+   "Le bouton de visualisation ouvre-t-il chaque recommandation separément ?",
+   "Comment quitter la vue agrandie ?"
+  ],
+  "vectors": "DhHX3RbtBPr78vr37fkMBQD49/n0+vj1+/P6BwfzC/4KARHt+wD+/efv6QAM+vsZ/gsBAgIC9fgcAQzmCPkK+vgFAfwOAfr0AQf7+u/9B/0C9fj+7+0H+e7zBgb7+gH1AQsE7wYA9wMBAPv87/cIAPn/9gEEAPYG8wAI+v8CBwgbCu3oFAb9/+0I+PLzCRsE++31ABED7P8CA/0FAuAKBwP6B/8E8+v0APrr///z7Qz+DAT1/hX07PcDDwUIGvTqAgIEBQP7//MACgUL7/r49fn57Qr1AQAAA/kGA/wKDgMMBAbr+vX7AQv+Au7yCQ37+v4B+PP9+vUBEwUM9fv9BwLtAf0I3Q0EBO3/+/j8CwQT7QP79Ajw7Qj8AAP0Bu8B+P4CBOYD7wsLCe/+AfD8AvcP+wUMBfL3AvwX8fsS8gIC+wf5+Bn88Q0L/Qz38xAE+e37AAAKEgXnFQMI/PUP+vsN/e8T/P78CPoGBwv0AgAA//f8FPwOCgv0/Pzo//wAHhDv9x37CQX68PEEF/MOEgn5APwQ+Pf2BPzy/w0J+gD+Bf796/jv8/EE//v+AfwTBPv79gAQ+RAOHwPmJPn79wYA9Pr68On3+AEQBQQFCvfy/gMG9PoR9wX6+Ar6BQYJ9g77/wX5EwMQCAH99fUL9/cAAf3//P0H9Pj++PkO/PwhD9v6Ev8P9fzk/fkFAgIUAvb/CAr88w/7AAIDCQIJAPoJ9/QBBPjw7v30Ff0E9xv+AwAI9AMK8RgBBf0YAw/2DQT3+/0F7+r1DQwAA/cc/fj5Agr3+RID+vsC/PsEBQD9Av/9BfQCBA8AAvzt7QrzAgIC+PcI/f/x9wID7gT4FQb56hENCvQEFOcC5/QN/gvwCAgAAwgn8PcJFv4G/fQE9/0I9fX+9vYL7xH9DPr0BwME8wUC/woKKw/3Bgb9Be8FBg4NEP7u8wT8/gD3/AsD/gD0BAr3+PYBBAAJ/f/0AwkJ+PMLBvsEAgQBCOj7BPX/8PHu/fIH9wD5Bf0J/P4G"
+ },
+ {
   "id": "fiche#comparer-deux-fichiers-ou-deux-périodes",
   "place": "Tamis en bref",
   "title": "Comparer deux fichiers ou deux périodes",
@@ -1166,6 +1198,38 @@
    "Mes interrogations sont-elles conservées quelque part ?"
   ],
   "vectors": "9CTl5frt/e3n+vfo7gQS8RYMDe0D8fHu8vgC+QsACgT2DPL5AAj4Cfnu8RP59QEIAQT9/fUJ9vUh/wb+/wEW9w35DPMD9PX8+f/7+v0A9gn/9vL8+gEK8/r2//cGB/7tBPkD8wf6BAcDBgX69QIH/vP7/QUCCP8E+wIC+P74DgfvC9b7EP8C9/Dx+fLy8BT+Cu8H7gIB8fvn9QzsAAQC//cf9u8EAgb9/PHmCO0E9Ab9/f389vsI/ST7C//+9RD3AwwUAfnr9fT6AAX/Av8I+AcN+vf9/wgE+vYPBgEJB+r5+gnv/wEGAgMADwT8CQj1Avz4A/wHAPgEBv4G9f0IAQIX3fMA6f318Pnw9QcKFgQI9RDr//Hj8vf0Aurq/Af+CvXv+AUJ//wH9PcVCPUCDwEE9vr59f7rEAb2CQABDvwXAxD0+gcBAhAN8gv89AECB/Tt//35DP36+xABBhMS8vcS+v/+BvwI/f4KBwX7AgUEAff4Dgf7BwAIA/gC8wAE5g/oBBD2C+jl6vv3+wUP/Q77+/H87gP0+PLt/QT1AgwS9eny+AH/+vPu7wYCBwAcAvUQBvP68P4NBAv+Dv0O+v/9DvQR7fkM+O8EAgAI+vL77Qbt/fwP/QDs/AATBPP4Af79/f3+BQoKAgf59QQA9v3/+AwAA/QF9AkFBvT7CAXzF9zz9fgP/ev0+gH29+oIBhQaCPn6+/P5+Pz13vcIDAUMD/fxBPIFCvHjCQ788BX+8v8M+xL/Bgn++/MJAhIHAPYD+wL4+/z0/gL4/Qr9/v0C8vf0+g3/BwoMCRECD/f5BQX5AQn7BgkHF/QH/wEDBfQI/vX/AQoEEvr+Avf8CxIT/RDz+g0B+fDtC/4ICAgPFgoI9APs9+no8fsFDPQO/gvzBfQB9v0B4QcM/ALzAgARAQUHBvYABg4JAvwBJgsB9fXxAvn2+AH5BPkL+/wB3f389A38/P7t/AT9AA788/kM//0LA/0I9xcB7A8MBgP2+QgSAQEMAAr4+v0B+/wH"
+ },
+ {
+  "id": "01-PRD#f15-simulateur--et-si",
+  "place": "Exigences produit",
+  "title": "Simulateur « Et si ? »",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/01-PRD.md#f15-simulateur--et-si",
+  "page": "",
+  "text": "Ajouté le 26 décembre 2026.\n\n- On change le prix, les coûts ou les quantités d'une valeur (un produit, une ville), de plusieurs, ou de toutes. Le total se recalcule aussitôt, avec le total d'aujourd'hui à côté.\n- Calcul exact sur les ventes passées : marge simulée = (ventes × prix − coûts × coût) × quantités. Ce n'est pas une prévision : la réaction des clients est une hypothèse de l'utilisateur, et l'écran le dit.\n- Il donne le changement de prix qui ramène une perte à zéro, et les quantités qu'on peut perdre avant de gagner moins qu'aujourd'hui.\n- Les colonnes de ventes, de marge ou de coût sont reconnues par leur nom, et modifiables. Sans elles, seules les quantités se règlent.\n- L'essai est gardé dans l'adresse de la page.",
+  "questions": [
+   "Est-il possible d'ajuster le tarif d'un article et voir le resultat immediatement ?",
+   "Comment definir une hypothese de comportement client dans le simulateur ?",
+   "Le calcul utilise-t-il les donnees historiques uniquement ?",
+   "Quelle formule applique-t-on pour estimer le benefice simule ?",
+   "L'URL conserve-t-elle les parametres de la simulation ?"
+  ],
+  "vectors": "EAbo+AP3/fzi6Orw+wIF/f32DgoJ3PLr7A0J9ukQDfAP6vf2AQgM+Bj9//MO9/sd//oBCvYED/oKA/r0DAMX9gAD9gQI/fH18fgK9gMA9vL28v0F+gEN+gQB/foFEQH+/vn9AgICAwUQDfv++Pr/+fD8/AYOAv8F+gMF/Pz6BgX8It/vFPMG+PL9+uwKABMBBfQZ9w356vb1//T37Pv+APz/8wkLAfr1A/j+/QD6AyL9ABISBPftCQT9//EL+vgI9/0AEgr46Pf6Df4NCPn8BPz5/APpBAjo/fMF/AIDAe0K+/QGFQQEAwoEAAX7/wnzAPv7+v0H8/39CAT3/QkLDv4P6uYK7PX8AwH4DgIHCAEJ7vYA/P/1/Av/AQj87A7+Dff1/9v0Bw0Y+/T7CAPk5goCAwf3ABP+C/8P6wj8EfkDAhoDA/v2APYMB/r7Cwrx+f3kB/oFGPcRCwf/AwL38BT//v3/AfUG/wQM9/zxA/b1//v7Bv0OAAABDfz0BgIEBx3qBAfuCPXw/Pbt/gEN6g/r/vT98u8E5PP68/cKBQDz/fsE/fAE+hL4+AcEEv0JBfwEAPEFAegIFPABCAoKBgzyAf3+Bfn/+f8F7gIADPT59gYN5AYN9Q71CPMKCgT8/fz98AT4EBIWCgr8+uv6+/f1Cf/98Pv5+goJ+fnxBQ0FD+T2D/P89eL08gjzAxAC+/TrAQ733PTsCvgBBPEUCBn1Cffs+e4AD/byBfsE+BAQ9QL7C/cA/w78AQAD9RDvCAYS/vj0/PrvBPj6/AT18PP38gkA+RT7BwP57AEM//cN/Ab+CvryAfcJCwD79wL7+QAR9gD5+vgG+gj+/AUBABjz5uoJ7/MCAfrg/A39/QcAA/QQBe35+/cSCwLx+AYDAvf68fD+/wQJ+/cI7/z48fjt6gj4+QX8BfAK9g35FgkA+/4D9/fxAwT57//3DwHv6+36EAj/B/v//QPx+RgE8wYO//kB//APBRQN+woLA/fx/f8CBPIW+gn5/gP6D/gD"
+ },
+ {
+  "id": "01-PRD#f16-mode-présentation",
+  "place": "Exigences produit",
+  "title": "Mode présentation",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/01-PRD.md#f16-mode-présentation",
+  "page": "",
+  "text": "Ajouté le 26 décembre 2026.\n\n- Le résultat en plein écran, une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. Un dernier écran résume le tout.\n- L'essai réglé dans « Et si ? » a son propre écran.\n- Se pilote au clavier, à la souris ou au doigt. Disponible dans la démo, pour vos analyses et dans un lien partagé.",
+  "questions": [
+   "Peut-on parcourir chaque recommandation en affichage maximal ?",
+   "Comment acceder a la vue recapitulatif a la fin ?",
+   "Le mode de navigation accepte-t-il la souris ainsi que le tactile ?",
+   "Quel composant montre le degre de certitude de chaque option ?",
+   "Est-ce que le lien partage garde les reglages de la vue presentee ?"
+  ],
+  "vectors": "FxDe4hbo+/n58vvz7fUR+wz9/fr99e7tAf0BCgD0/gQQ9gTv/Q8ABf347v0S+AoI/wUCAwADAu4k9xTqCQAPAPEJBAAE/v4GDgEB9fX7BP4A9fP98PEBAOn2AQj/+P/8CgAB8BH+9wT8AAD17PwIAO7/7/8BBfwG9QMF+AMCCQQ+IO0DGwEKAPL5/gEFAhAK/QMHDBb76QIE9gsAAPIJDAT1APwBAPDo+QLn/P388wH4BAj++g8DAv4H/PYSB/fvCQIB+/UA9fj3DwQJBfsY+fwC+wL3+Qr4CQkD+/oGAwYCDAkB/fECBgX8Ae/29gP1+fcI9e78/P35A/sG/wn0COLl5gAjDQf0Af8I3/ERHgPxBw8CDwD8CgASEw0C7xgGBf4G8Qbm+hHwBe//A/L1EfUHBPsADvsL+Q0H+wcP/wcM/Qf5BvX4FQX6+Pb9Agr2/P/8AwECA/f1+AL+9g74AQIL9gEE9wL7AgcC/gH8AgEA8/L4BfMF9AX7/P0M/wAACwDX9f/p9foTFO3xFQMGAA7+AgkL//frC/oG9wUD8vYSBuLl7/MPBwT/8AQI/wn8EgoEAu8MAwEYAAfx+wL/BPX0D/T7AAkI/v8H9gMDGAAPAen8/e4I+vEACwsH6wP99f/7+ALy/Af29fz9BvkDAvb7BwoC/Qbx+gEA9gEH/APn/OvvAfsSAvzl8QUS+hoCDO39AQT3BOgIAfj8AgcFBgIDA/fs9vTt7AIDDQwGBSAD+/YLBQb4Dx0EBegPCA/wCPvtAADx4wD0+QQDCf4IAP37/Ab5AA74Cf79AvsPBQD/CfkFAw0M/wsMBgsJ9gMK6ff8/wQKAQn4+ADwCQP8/Or14vEGCRH7+uj95vT1FhEKDv3tABMF8vf6Hub+AfgF9Av18P4R9/vw8fME+vP2FPsF9Qf/9gT+Ggj9/v8EGfH4CwkF/u/wAvn58foA/P0ABAoB+/4A/v/0/wr6AgX9//X/AugJ9/4DCvcBBwQCA+/99wD7BvsKAQf4/QIL9QMT"
  },
  {
   "id": "01-PRD#6-place-de-lia",

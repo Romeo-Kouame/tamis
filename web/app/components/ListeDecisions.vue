@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { resultat: res, cube } = defineProps<{ resultat: Resultat, cube: Cube }>()
-const emit = defineEmits<{ prouver: [Decision] }>()
+const emit = defineEmits<{ prouver: [Decision], simuler: [Decision] }>()
 
 const phare = computed(() => res.decisions[0]?.confidence === 'high' ? res.decisions[0] : undefined)
 const autres = computed(() => phare.value ? res.decisions.slice(1) : res.decisions)
@@ -10,6 +10,11 @@ const visible = (d: Decision) => d.finding.startsWith('correlation')
   ? !!lienProuve(res, d)
   : d.filter.measure === 'rows' || cube.measures.some(m => m.id === d.filter.measure)
 
+/* Une décision sur une somme (marge, ventes…) peut s'essayer dans « Et si ? ». */
+const essayable = computed(() => {
+  const f = phare.value?.filter, r = devinerRoles(cube)
+  return !!f?.value && cube.dimensions.some(d => d.id === f.dimension) && [r.ventes, r.marge, r.cout].includes(f.measure)
+})
 /* La carte principale contient sa preuve quand la mesure se découpe dans le temps ; sinon, un graphique simple. */
 const vivante = computed(() => phare.value && preuveDe(cube, phare.value))
 const preuve = computed(() => {
@@ -64,6 +69,11 @@ const preuve = computed(() => {
       </div>
     </article>
 
+    <div v-if="phare && essayable" class="essayer">
+      <p><strong>Et si vous agissiez sur «&nbsp;{{ phare.filter.value }}&nbsp;» ?</strong> Changez un prix, un coût ou des quantités, et voyez l'effet sur le total.</p>
+      <button class="btn" type="button" @click="emit('simuler', phare)">Faire un essai</button>
+    </div>
+
     <ol v-if="autres.length" class="autres">
       <li v-for="d in autres" :key="d.id">
         <div>
@@ -105,6 +115,8 @@ const preuve = computed(() => {
 .phare .btn { --plein: var(--sur-citron); --socle: #6f7f1c; background: var(--sur-citron); border-color: var(--sur-citron); color: #fff; margin-top: 6px; }
 .phare .btn:hover { background: #2a2f63; }
 .action { font-weight: 600; }
+.essayer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: 18px clamp(20px, 3.4vw, 40px); border-radius: 18px; background: var(--brume); }
+.essayer p { flex: 1 1 320px; max-width: 70ch; text-align: left; }
 .preuve ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .preuve li { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
 .vise { font-weight: 700; }
