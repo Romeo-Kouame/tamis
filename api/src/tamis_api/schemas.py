@@ -506,6 +506,11 @@ class AiQuota(BaseModel):
     max_tokens: int
 
 
+class OwnerCard(BaseModel):
+    created_at: datetime
+    connected_at: datetime | None = Field(description="Dernière connexion encore ouverte.")
+
+
 class Overview(BaseModel):
     days: int
     since: date = Field(description="Premier jour compté.")
@@ -515,12 +520,16 @@ class Overview(BaseModel):
     accounts: Figure
     own_jobs: int
     daily: list[OverviewDay]
+    previous: list[OverviewDay] = Field(
+        description="Les jours de la période précédente ; vide si elle est incomplète."
+    )
     todo: ToDo
     funnel: Funnel
     sources: list[VisitSource] = Field(description="Origine des visites, la plus forte d'abord.")
     sources_since: date | None = Field(description="Premier jour où l'origine est comptée.")
     health: Health
     ai: AiQuota | None = Field(description="Part du quota du jour ; `null` sans IA.")
+    owner: OwnerCard
 
 
 class NewAnnouncement(Input):

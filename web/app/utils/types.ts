@@ -119,14 +119,16 @@ export interface MessageRecu { id: string, name: string, email: string, body: st
 export interface Inscrit { email: string, created_at: string }
 export interface Annonce { id: string, text: string, link: string | null, starts_at: string, ends_at: string }
 interface Chiffre { now: number, before: number | null }
+export interface JourCompte { day: string, visits: number, jobs: number, keys: number, accounts: number }
 /** Le tableau de bord du propriétaire. */
 export interface VueEnsemble {
   days: number, since: string, visits: Chiffre, jobs: Chiffre, keys: Chiffre, accounts: Chiffre, own_jobs: number
-  daily: { day: string, visits: number, jobs: number, keys: number, accounts: number }[]
+  daily: JourCompte[], previous: JourCompte[]
   todo: { key_requests: number, messages: number, errors: number }
   funnel: { visits: number, asked: number, granted: number, active: number }
   sources: { source: string, visits: number }[], sources_since: string | null
   health: { completed: number, failed: number, waiting: number, seconds: number | null }
   ai: { calls: number, max_calls: number, tokens: number, max_tokens: number } | null
+  owner: { created_at: string, connected_at: string | null }
 }
 export interface DemandeCle { id: string, name: string, email: string, reason: string, created_at: string }

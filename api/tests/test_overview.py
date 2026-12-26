@@ -17,7 +17,8 @@ def see(tamis: Tamis, owner: dict[str, str], days: int = 7) -> dict[str, Any]:
 
 def test_an_empty_site(tamis: Tamis) -> None:
     seen = see(tamis, tamis.owner())
-    assert len(seen["daily"]) == 7
+    assert (len(seen["daily"]), seen["previous"]) == (7, [])
+    assert seen["owner"]["created_at"] <= seen["owner"]["connected_at"]
     assert seen["visits"] == {"now": 0, "before": None}  # rien avant : rien à comparer
     assert seen["funnel"] == {"visits": 0, "asked": 0, "granted": 0, "active": 0}
     assert seen["health"] == {"completed": 0, "failed": 0, "waiting": 0, "seconds": None}
@@ -59,6 +60,10 @@ def test_the_period_before(tamis: Tamis) -> None:
     )
     week = see(tamis, owner)
     assert week["visits"] == {"now": sum(range(10, 17)), "before": sum(range(17, 24))}
+    # Les jours des deux périodes se suivent, et leur somme est celle des totaux.
+    assert [day["visits"] for day in week["previous"]] == list(range(23, 16, -1))
+    assert week["previous"][-1]["day"] < week["daily"][0]["day"]
+    assert see(tamis, owner, 30)["previous"] == []
     assert see(tamis, owner, 30)["visits"] == {"now": sum(range(10, 31)), "before": None}
     assert tamis.http.get("/v1/overview?days=8", headers=owner).status_code == 422
 

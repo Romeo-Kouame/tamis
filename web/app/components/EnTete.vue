@@ -2,8 +2,8 @@
 /* Un seul menu, selon que l'on est visiteur, titulaire d'un compte ou propriétaire. Sur téléphone, il s'ouvre sous l'en-tête. */
 import { LogOut, Menu, X } from '@lucide/vue'
 
-const compte = useCompte(), route = useRoute(), { appeler } = useApi()
-const ouvert = ref(false), sortie = ref(false), souci = ref('')
+const compte = useCompte(), route = useRoute(), { sortie, souci, quitter } = useSortie()
+const ouvert = ref(false)
 const bouton = useTemplateRef('bouton'), menu = useTemplateRef('menu')
 /* La pastille glisse d'un onglet à l'autre. */
 const pastille = usePastille(menu, '.ici, .router-link-exact-active', () => [route.path, compte.value])
@@ -22,22 +22,6 @@ const fermer = () => {
   if (!ouvert.value) return
   ouvert.value = false
   bouton.value?.focus()
-}
-async function quitter() {
-  if (sortie.value) return
-  sortie.value = true
-  souci.value = ''
-  try {
-    await appeler('session', { method: 'DELETE' })
-    compte.value = null
-    await navigateTo('/')
-  }
-  catch (e) {
-    if (compte.value) souci.value = texteErreur(e)
-  }
-  finally {
-    sortie.value = false
-  }
 }
 </script>
 

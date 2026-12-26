@@ -1020,13 +1020,13 @@
   ]
  },
  "01-PRD#f23-tableau-de-bord-du-propriétaire-et-annonces~2": {
-  "mark": "845226243464",
+  "mark": "238febb5fd08",
   "questions": [
-   "Le tableau de bord révèle-t-il le contenu des fichiers ?",
-   "Puis-je accéder aux questions posées par un utilisateur ?",
-   "Est-ce que les actions d’une personne sont suivies ?",
-   "Quels éléments restent cachés pour protéger la confidentialité ?",
-   "Y a-t-il une façon de voir les réponses individuelles dans le tableau de bord ?"
+   "Comment voir mes propres rapports dans le panneau ?",
+   "Je veux retrouver un rapport en cherchant son titre, comment faire ?",
+   "Quelle journée attire le plus de visiteurs ?",
+   "Est-ce que je peux accéder aux données des documents d’autres utilisateurs ?",
+   "Quand une journée est-elle mise en avant par le système ?"
   ]
  },
  "01-PRD#f24-suivi-des-décisions": {
@@ -1650,13 +1650,23 @@
   ]
  },
  "04-UX-UI#14-demandes-du-26-décembre-2026": {
-  "mark": "59fefed54d6a",
+  "mark": "61d931f93ff4",
   "questions": [
-   "Quel arrière-plan doit être utilisé sur les pages ?",
-   "Comment le champ code d’accès s’affiche-t-il sur le mobile ?",
-   "Combien de cercles apparaissent quand on utilise toutes les analyses ?",
-   "Est-il possible de voir deux diagrammes en même temps sur le tableau du propriétaire ?",
-   "Quel style de verre est appliqué au formulaire de connexion ?"
+   "Quel arrière-plan doit apparaître sur chaque écran ?",
+   "Comment la zone de connexion doit-elle être affichée avec un effet flou ?",
+   "Quel style de bas de page est prévu, couleur et liens ?",
+   "Combien de phases comporte la connexion et que montre chaque écran ?",
+   "Comment les indicateurs restants sont-ils représentés, forme et couleur ?"
+  ]
+ },
+ "04-UX-UI#14-demandes-du-26-décembre-2026~2": {
+  "mark": "c2730db83e83",
+  "questions": [
+   "Comment le menu latéral doit-il être coloré ?",
+   "Quel agencement de vignettes doit être affiché selon le modèle choisi ?",
+   "Quelle vignette doit ressortir avec le graphique, et quelles couleurs utiliser ?",
+   "Comment les colonnes de poids sont-elles graduées du plus sombre au plus clair ?",
+   "Quel type d’information chaque vignette doit-elle contenir, chiffre ou action ?"
   ]
  },
  "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {

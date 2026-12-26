@@ -56,6 +56,15 @@
 @media (min-width: 1000px) { :root { --nav: 80px; } }
 /* Écran très bas ou page très agrandie : l'en-tête défile avec le reste, pour laisser la place au texte. */
 @media (max-height: 430px) { :root { --nav: 0px; } }
+/* Sans pied de page, une marge en bas : « Aide » et « Haut de page » ne recouvrent jamais le dernier bouton d'une liste. */
+.espace main { padding-bottom: 140px; }
+/* L'espace du propriétaire, sur ordinateur : le menu passe sur le côté et l'en-tête s'efface. */
+@media (min-width: 1100px) {
+  :root:has(.espace) { --nav: 0px; }
+  .espace { --cote: 252px; padding-left: var(--cote); transition: padding-left .32s var(--sortie); }
+  .espace.reduit { --cote: 76px; }
+  .espace > header { display: none; }
+}
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + var(--repere) + 20px); }
 html:has(.frise) { --repere: 56px; }
 @media (max-height: 430px) { html:has(.frise) { --repere: 0px; } }

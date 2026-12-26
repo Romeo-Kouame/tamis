@@ -41,7 +41,7 @@ watch(ouvert, async (o) => {
 </template>
 
 <style scoped>
-.cookies { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 12; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; width: min(440px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; padding: 22px; border: 1px solid var(--champ); border-radius: 20px; background: var(--surface); color: var(--encre); }
+.cookies { position: fixed; left: calc(var(--cote, 0px) + max(16px, env(safe-area-inset-left))); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 12; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; width: min(440px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; padding: 22px; border: 1px solid var(--champ); border-radius: 20px; background: var(--surface); color: var(--encre); }
 .dessin-cookie { color: var(--action); }
 .texte { display: grid; gap: 8px; justify-items: start; }
 h2 { font-size: 21px; line-height: 1.2; outline: none; }

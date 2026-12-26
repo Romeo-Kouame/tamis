@@ -18,6 +18,7 @@ from tamis_api.schemas import (
     NewAnnouncement,
     Overview,
     OverviewDay,
+    OwnerCard,
     ToDo,
     VisitSource,
 )
@@ -66,7 +67,7 @@ def count_event(db: Connection, kind: Literal["request", "account"]) -> None:
 
 @router.get("/overview", tags=["Propriétaire"], summary="Tableau de bord")
 def overview(
-    _: Owner,
+    owner: Owner,
     shared: Shared,
     days: Annotated[int, Query(description="7, 30 ou 90.")] = 30,
 ) -> Overview:
@@ -100,6 +101,12 @@ def overview(
         ).fetchall()
         sources_since = db.execute("SELECT min(day) AS day FROM visits_sources").fetchall()[0]
         health = db.execute(HEALTH, [first]).fetchall()[0]
+        card = db.execute(
+            "SELECT created_at, (SELECT max(s.created_at) FROM sessions s"
+            "  WHERE s.client_id = c.id AND s.expires_at > now()) AS connected_at"
+            " FROM clients c WHERE c.id = %s",
+            [owner.id],
+        ).fetchall()[0]
         used = db.execute(
             "SELECT coalesce(sum(calls), 0)::int AS calls, coalesce(sum(tokens), 0)::int AS tokens"
             " FROM llm_usage_daily WHERE day = %s",
@@ -126,6 +133,7 @@ def overview(
         accounts=figure("accounts"),
         own_jobs=total(current, "own_jobs"),
         daily=[OverviewDay(**row) for row in current],
+        previous=[OverviewDay(**row) for row in before] if whole else [],
         todo=ToDo(**waiting),
         funnel=Funnel(
             visits=total(current, "visits"),
@@ -140,6 +148,7 @@ def overview(
             calls=used["calls"], max_calls=settings.ai_daily_calls,
             tokens=used["tokens"], max_tokens=settings.ai_daily_tokens,
         ) if settings.ai_provider else None,
+        owner=OwnerCard(**card),
     )  # fmt: skip
 
 
