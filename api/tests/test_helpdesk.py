@@ -77,7 +77,7 @@ def test_an_answer(ask: Callable[..., Any]) -> None:
     # Mot par mot, et jamais un mot à moitié ni une marque de mise en forme.
     assert [t["text"] for t in texts] == ["Oui,", " Tamis", " est", " gratuit."]
     assert (source["title"], source["text"]) == (first["titre"], first["texte"])
-    assert source["url"].startswith("https://github.com/Romeo-Kouame/tamis/blob/main/")
+    assert source["url"] == "/conditions"
     assert {k: v for k, v in last.items() if k not in ("type", "sources")} == {
         "status": "answered", "answer": "Oui, Tamis est gratuit.", "page": "/conditions",
     }  # fmt: skip
