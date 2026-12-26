@@ -28,7 +28,9 @@ SUFFIX = ".zip.age"
 # Dans l'ordre de restauration. Sessions, jetons, liens de partage et échecs de connexion ne sont
 # pas gardés : ils ne servent plus après une panne. Les demandes de clé non plus : une adresse
 # effacée doit l'être partout.
-TABLES = ("clients", "jobs", "job_reviews", "usage_daily", "llm_usage_daily", "visits_daily")
+TABLES = (
+    "clients", "jobs", "job_reviews", "recipes", "usage_daily", "llm_usage_daily", "visits_daily",
+)  # fmt: skip
 router = APIRouter(prefix="/maintenance/backup", include_in_schema=False)
 
 

@@ -28,6 +28,8 @@ OLD_ROWS = (
     "DELETE FROM messages WHERE created_at < now() - interval '60 days'",
     "DELETE FROM file_tokens WHERE expires_at < now()",
     "DELETE FROM login_codes WHERE created_at < now() - interval '1 day'",
+    "DELETE FROM browser_errors WHERE last_seen < now() - interval '30 days'",
+    "DELETE FROM recipes WHERE updated_at < now() - interval '1 year'",
     "DELETE FROM accounts_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
     # Un compte oublié pendant un an disparaît. Ses analyses sont parties depuis longtemps.
     "DELETE FROM clients c WHERE kind = 'account' AND last_used_at < now() - interval '1 year'"
@@ -48,7 +50,7 @@ def purge(shared: Services) -> Purge:
     """Un effacement qui échoue n'arrête pas les autres : il sera retenté le lendemain."""
     done = Purge(
         expired=0, orphans=0, rows=0, failures=0,
-        requests=0, new_requests=0, messages=0, new_messages=0,
+        requests=0, new_requests=0, messages=0, new_messages=0, errors=0, new_errors=0,
     )  # fmt: skip
     with shared.database.system() as db:
         late = db.execute(
@@ -90,11 +92,18 @@ def purge(shared: Services) -> Purge:
     with shared.database.system() as db:
         done.rows = sum(db.execute(query).rowcount for query in OLD_ROWS)
         # La tâche qui appelle cette purge prévient le propriétaire. Elle ne voit que ces nombres.
-        recent = "count(*) FILTER (WHERE created_at > now() - interval '26 hours') AS recent"
-        requests, messages = (
-            db.execute(f"SELECT count(*) AS n, {recent} FROM {table}").fetchall()[0]  # noqa: S608
-            for table in ("key_requests", "messages")
+        requests, messages, errors = (
+            db.execute(
+                f"SELECT count(*) AS n, count(*) FILTER (WHERE {arrival}"  # noqa: S608
+                f" > now() - interval '26 hours') AS recent FROM {table}"
+            ).fetchall()[0]
+            for table, arrival in (
+                ("key_requests", "created_at"),
+                ("messages", "created_at"),
+                ("browser_errors", "first_seen"),
+            )
         )
     done.requests, done.new_requests = requests["n"], requests["recent"]
     done.messages, done.new_messages = messages["n"], messages["recent"]
+    done.errors, done.new_errors = errors["n"], errors["recent"]
     return done

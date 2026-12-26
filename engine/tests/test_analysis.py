@@ -1,12 +1,14 @@
 """Critère de l'étape 4 : chaque chiffre renvoie à un calcul, et le hasard ne décide de rien."""
 
 import datetime as dt
+import io
 import json
 import os
 import random
 import re
 import subprocess
 import sys
+import zipfile
 from math import isclose
 from pathlib import Path
 from typing import Any
@@ -392,6 +394,9 @@ def test_two_runs_give_the_same_files(tmp_path: Path, name: str) -> None:
         files["report.pdf"] = re.sub(
             rb"/CreationDate \(.*?\)|/ID \[.*?\]", b"", files["report.pdf"]
         )
+        # Une présentation est un zip daté, qui contient des classeurs datés : on compare les pages.
+        with zipfile.ZipFile(io.BytesIO(files.pop("slides.pptx"))) as deck:
+            files |= {n: deck.read(n) for n in deck.namelist() if re.search(r"/(slide|chart)s/", n)}
         runs.append(files)
     first, second = runs
     assert {"clean.parquet", "clean.csv", "result.json", "cube.json"} <= first.keys()

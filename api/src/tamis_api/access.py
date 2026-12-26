@@ -45,6 +45,7 @@ class Services:
         self.key_requests = RateLimiter(3, 3600)
         self.messages = RateLimiter(3, 3600)
         self.subscriptions = RateLimiter(6, 3600)
+        self.browser_errors = RateLimiter(20, 3600)
         self.codes = RateLimiter(10, 3600)
         self.code_checks = RateLimiter(30, 3600)
 

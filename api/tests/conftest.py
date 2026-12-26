@@ -67,7 +67,8 @@ def start(database: str, tmp_path: Path) -> Iterator[Callable[..., Tamis]]:
     with psycopg.connect(database) as db:
         db.execute(
             "TRUNCATE clients, login_failures, llm_usage_daily, key_requests, messages,"
-            " subscribers, visitors, visits_daily, login_codes, accounts_daily CASCADE"
+            " subscribers, visitors, visits_daily, login_codes, accounts_daily,"
+            " browser_errors CASCADE"
         )
     opened = []
 

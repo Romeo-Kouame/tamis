@@ -9,7 +9,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 JobStatus = Literal["queued", "running", "awaiting_review", "completed", "failed", "expired"]
 Step = Literal["import", "diagnose", "propose", "clean", "analyze", "decide", "export"]
 Waiting = Literal["sheet", "types", "corrections"]
-FileType = Literal["csv", "parquet", "pdf", "journal"]
+FileType = Literal["csv", "parquet", "pdf", "pptx", "journal"]
 Type = Literal["number", "date", "boolean", "category", "identifier", "text"]
 
 
@@ -108,6 +108,10 @@ class TypesAnswer(Input):
         default=None,
         description="Liste complète des colonnes personnelles. Absente : la détection est gardée.",
     )
+    remember: bool = Field(
+        default=False,
+        description="Retenir ces réponses pour vos prochains fichiers du même modèle.",
+    )
 
 
 class CorrectionAnswer(Input):
@@ -120,6 +124,25 @@ class CorrectionsAnswer(Input):
     corrections: dict[str, CorrectionAnswer] = Field(
         default_factory=dict,
         description="Une réponse pour chaque correction dont `safe` vaut `false`.",
+    )
+    remember: bool = Field(
+        default=False,
+        description="Retenir ces réponses pour vos prochains fichiers du même modèle.",
+    )
+
+
+class Recipe(BaseModel):
+    id: UUID
+    file_name: str = Field(description="Le fichier sur lequel ces choix ont été faits.")
+    updated_at: datetime
+    columns: dict[str, Type] = Field(
+        default_factory=dict, description="Types à changer par rapport à la détection."
+    )
+    sensitive: list[str] = Field(
+        default_factory=list, description="Colonnes personnelles à ajouter à la détection."
+    )
+    corrections: dict[str, CorrectionAnswer] = Field(
+        default_factory=dict, description="Réponses des corrections déjà rencontrées."
     )
 
 
@@ -243,6 +266,24 @@ class ReceivedMessage(BaseModel):
     created_at: datetime
 
 
+class BrowserError(Input):
+    message: Annotated[Text, Field(min_length=1, max_length=1000)]
+    place: str = Field(default="", pattern=r"^[A-Za-z0-9_-]{0,60}$", description="Composant.")
+    page: str = Field(pattern=r"^/[a-z0-9/\[\]-]{0,79}$", description="Modèle de page.")
+    browser: str = Field(default="", pattern=r"^[A-Za-z0-9 .,]{0,60}$")
+
+
+class SeenError(BaseModel):
+    id: UUID
+    message: str
+    place: str
+    page: str
+    browser: str
+    times: int
+    first_seen: datetime
+    last_seen: datetime
+
+
 class Subscription(Input):
     email: Email
     consent: Literal[True]
@@ -355,6 +396,8 @@ class Purge(BaseModel):
     new_requests: int = Field(description="Celles arrivées depuis la veille.")
     messages: int = Field(description="Messages de contact en attente.")
     new_messages: int = Field(description="Ceux arrivés depuis la veille.")
+    errors: int = Field(description="Erreurs du site non effacées.")
+    new_errors: int = Field(description="Celles apparues depuis la veille.")
 
 
 class ErrorDetail(BaseModel):

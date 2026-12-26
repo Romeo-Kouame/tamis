@@ -18,6 +18,7 @@ HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 NOTHING = {
     "orphans": 0, "failures": 0,
     "requests": 0, "new_requests": 0, "messages": 0, "new_messages": 0,
+    "errors": 0, "new_errors": 0,
 }  # fmt: skip
 
 

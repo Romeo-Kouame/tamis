@@ -4,6 +4,7 @@
     python scripts/alerte.py surveillance --reussi
     python scripts/alerte.py demandes --attente 2 --nouvelles 1
     python scripts/alerte.py messages --attente 1 --nouvelles 1
+    python scripts/alerte.py erreurs --attente 1 --nouvelles 1
 
 Chaque ligne de « pannes.txt » nomme un contrôle raté et ce qu'il a reçu : « api 503 ».
 Une panne ouvre un ticket, la suivante s'y ajoute, le retour à la normale le ferme.
@@ -207,9 +208,23 @@ def messages(attente: int) -> tuple[str, str]:
     return titre, f"Quelqu'un vous a écrit par la page Contact de Tamis.\n\n{liste}"
 
 
+def erreurs(attente: int) -> tuple[str, str]:
+    """Le navigateur d'un visiteur a buté. Le détail reste sur le site : ce ticket est public."""
+    titre = f"{attente} erreurs sur le site" if attente > 1 else "Une erreur sur le site"
+    gestes = [
+        "Connectez-vous à Tamis, puis ouvrez [Messages](https://tamis-mocha.vercel.app/messages).",
+        "Dans « Erreurs du site », cliquez sur « Copier le détail ».",
+        "Collez-le à Claude, en lui demandant de corriger.",
+        "Une fois la correction en ligne, effacez l'erreur. Si elle revient, vous le saurez.",
+    ]
+    liste = "\n".join(f"{i}. {geste}" for i, geste in enumerate(gestes, 1))
+    return titre, f"Un visiteur a rencontré un problème. Tamis fonctionne toujours.\n\n{liste}"
+
+
 COURRIER = {
     "demandes": (demandes, "demande-cle", "Un visiteur demande une clé"),
     "messages": (messages, "message", "Un visiteur a écrit par la page Contact"),
+    "erreurs": (erreurs, "erreur-site", "Le navigateur d'un visiteur a buté"),
 }
 
 
@@ -252,7 +267,9 @@ def main() -> None:
     lecteur.add_argument("--reussi", action="store_true")
     lecteur.add_argument("--essai", action="store_true", help="annonce une panne simulée")
     lecteur.add_argument("--montrer", action="store_true", help="affiche le message sans l'envoyer")
-    lecteur.add_argument("--attente", type=int, default=0, help="demandes ou messages à lire")
+    lecteur.add_argument(
+        "--attente", type=int, default=0, help="demandes, messages ou erreurs à lire"
+    )
     lecteur.add_argument("--nouvelles", type=int, default=0, help="dont celles de la veille")
     choix = lecteur.parse_args()
     if choix.verification in COURRIER:

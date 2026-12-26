@@ -18,6 +18,7 @@ from tamis_engine.export import export_data, result_document, write_json
 from tamis_engine.impact import impact
 from tamis_engine.importer import Imported, OverflowRow, import_file
 from tamis_engine.report import write_report
+from tamis_engine.slides import write_slides
 
 
 def silent(step: str) -> None:
@@ -153,4 +154,5 @@ def complete(
     write_json(folder / "result.json", result)
     write_json(folder / "cube.json", cube)
     write_report(folder / "report.pdf", result, cube)
+    write_slides(folder / "slides.pptx", result, cube)
     return result
