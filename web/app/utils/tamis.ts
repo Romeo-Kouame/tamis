@@ -1,4 +1,4 @@
-/* Le tamis : des grains en désordre traversent une maille et se rangent en colonnes. */
+/* Le tamis : des grains en désordre traversent un trait de lumière et se rangent en colonnes. */
 interface Grain { x: number, y: number, r: number, c: string, carre: boolean, angle: number, v: number, ordre: number }
 interface Range { x: number, y: number, dx: number, depart: number, c: string }
 
@@ -56,7 +56,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
     cx.fill()
   }
 
-  function dessiner(t: number, vibre: number) {
+  function dessiner(t: number) {
     cx.clearRect(0, 0, w, h)
     const p = Math.min(1, t / DUREE)
     for (const g of haut) {
@@ -89,36 +89,25 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
       const k = Math.min(1, e)
       rond(g.x + g.dx * (1 - Math.min(1, k * 1.25)) ** 2, maille + 8 + (g.y - maille - 8) * k * k, pas * .37 * (.55 + .45 * Math.min(1, k * 3)), g.c)
     }
-    cx.fillStyle = '#14173a'
-    cx.fillRect(0, maille, w, 16)
-    cx.strokeStyle = '#aab1ff'
-    cx.lineWidth = 1.6
-    cx.beginPath()
-    for (let q = -6; q < w + 10; q += 10) {
-      cx.moveTo(q + vibre, maille)
-      cx.lineTo(q + 8 + vibre, maille + 16)
-      cx.moveTo(q + 8 + vibre, maille)
-      cx.lineTo(q + vibre, maille + 16)
-    }
-    cx.stroke()
+    // Un simple trait de lumière sépare ce qui reste de ce qui passe.
+    cx.fillStyle = '#aab1ff'
+    cx.fillRect(0, maille, w, 3)
   }
 
   function image(maintenant: number) {
     force = Math.max(0, force - .02)
-    let t: number, continuer: boolean, vibre = 0
+    let t: number, continuer: boolean
     if (mode === 'accueil') {
       t = (maintenant - debut) / 1000
       continuer = t < DUREE
-      if (t < 2.6) vibre = Math.sin(t * 34) * 1.6 * (1 - t / 2.6)
     }
     else {
       montre += (cible - montre) * .09
       continuer = Math.abs(cible - montre) > .002
       if (!continuer) montre = cible
-      else vibre = Math.sin(maintenant * .034) * 1.2
       t = montre * DUREE
     }
-    dessiner(t, vibre)
+    dessiner(t)
     raf = continuer || force > 0 ? requestAnimationFrame(image) : 0
   }
   const relancer = () => {
@@ -133,7 +122,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
     jouer() {
       arreter()
       if (!mesurer()) return
-      if (calme.matches) return dessiner(99, 0)
+      if (calme.matches) return dessiner(99)
       debut = performance.now()
       relancer()
     },
@@ -142,7 +131,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
       arreter()
       if (!mesurer()) return
       debut = -1e6
-      dessiner(mode === 'accueil' ? 99 : montre * DUREE, 0)
+      dessiner(mode === 'accueil' ? 99 : montre * DUREE)
       if (mode === 'progres') relancer()
     },
     progresser(p: number) {
@@ -150,7 +139,7 @@ export function creerTamis(cv: HTMLCanvasElement, mode: 'accueil' | 'progres') {
       if (p === 0) montre = 0
       if (calme.matches) {
         montre = p
-        if (w) dessiner(p * DUREE, 0)
+        if (w) dessiner(p * DUREE)
       }
       else relancer()
     },

@@ -326,7 +326,7 @@ Ajouté le 26 décembre 2026.
 ### Légal et accessibilité
 
 - Mentions légales, politique de confidentialité et conditions d'utilisation publiées avec la V1.
-- Mesure des visites par Vercel Web Analytics, sans cookie publicitaire, seulement après « Accepter ». « Refuser » a le même poids ; le choix dure six mois et se change en pied de page. Pages privées, filtres et liens partagés ne sont jamais mesurés.
+- Mesure des visites par Vercel Web Analytics, sans cookie publicitaire, seulement après « Accepter ». « Accepter » est mis en avant, « Refuser » reste à côté, en un clic ; le choix dure six mois et se change en pied de page. Pages privées, filtres et liens partagés ne sont jamais mesurés.
 - Contrastes suffisants, navigation au clavier, textes alternatifs.
 - Interface en français.
 

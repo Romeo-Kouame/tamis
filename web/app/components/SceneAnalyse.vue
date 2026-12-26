@@ -1,11 +1,11 @@
 <script setup lang="ts">
-/* Les lignes d'une analyse, versées sur la maille puis rangées. Le dessin est muet : la légende et les colonnes disent la même chose en texte. */
+/* Les lignes d'une analyse, versées sur un trait de lumière puis rangées. Le dessin est muet : la légende et les colonnes disent la même chose en texte. */
 const { cube, vise = null, depart = '', sur = false, retirees = 0, exemple = false } = defineProps<{
   cube: Cube, vise?: { dimension: string | null, valeur: string | null } | null, depart?: string, sur?: boolean, retirees?: number, exemple?: boolean
 }>()
 /* La page recrée la scène pour chaque analyse : les données ne changent pas en cours de route. */
 const lignes = computed(() => lignesDe(cube))
-const choisi = ref(depart), actif = ref<number | null>(null), verse = ref(false)
+const choisi = ref(depart), actif = ref<number | null>(null)
 const rang = computed(() => lignes.value.rangs.find(r => r.id === choisi.value) ?? lignes.value.rangs[0]!)
 const vises = computed(() => {
   const r = lignes.value.rangs.find(x => x.id === vise?.dimension), c = r?.colonnes.findIndex(x => x.nom === vise?.valeur) ?? -1
@@ -39,7 +39,6 @@ function jouer() {
   versement.dimensionner(taille.value.l, taille.value.h)
   versement.charger(vises.value, { vise: sur ? '#d8f24a' : '#ffffff' })
   versement.verser(rang.value, empile(), reposees.value, maille.value)
-  verse.value = true
 }
 onMounted(() => {
   versement = creerVersement(toile.value!)
@@ -72,7 +71,7 @@ const legende = computed(() => {
   return [
     exemple ? 'Exemple : un grain est une vente fictive de la démo.' : montrees < total ? `Un grain est une ligne de votre fichier : ${nombre(montrees)} tirées sur ${nombre(total)}.` : 'Un grain est une ligne de votre fichier.',
     marque.value ? `En ${sur ? 'citron' : 'blanc'} : ${marque.value}.` : '',
-    retirees ? `Sur la maille : ${compter(retirees, 'ligne retirée', 'lignes retirées')}.` : '',
+    retirees ? `Restées en haut : ${compter(retirees, 'ligne retirée', 'lignes retirées')}.` : '',
   ].filter(Boolean).join(' ')
 })
 </script>
@@ -80,7 +79,7 @@ const legende = computed(() => {
 <template>
   <figure class="versement">
     <div ref="boite" class="boite" @pointermove="viser" @pointerdown="viser" @pointerleave="$event.pointerType === 'touch' || survoler(null)">
-      <div class="maille" :class="{ vibre: verse }" :style="{ top: `${maille}px` }" aria-hidden="true" />
+      <div class="maille" :style="{ top: `${maille}px` }" aria-hidden="true" />
       <canvas ref="toile" aria-hidden="true" />
     </div>
     <ul class="colonnes" :class="[ecrits, { serre: serre && ecrits === 'noms' }]" :style="{ gridTemplateColumns: `repeat(${rang.colonnes.length}, minmax(0, 1fr))` }">
@@ -100,10 +99,8 @@ const legende = computed(() => {
 .versement { display: grid; grid-template-rows: minmax(0, 1fr) auto auto auto; margin: 0; color: #fff; }
 .boite { position: relative; min-height: 300px; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* La maille entre par le bord droit de l'écran. */
-.maille { position: absolute; left: -22px; right: -100vmax; height: 16px; border-left: 5px solid #aab1ff; border-radius: 4px 0 0 4px; background: #14173a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16'%3E%3Cpath d='M0 0L10 16M10 0L0 16' stroke='%23aab1ff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") 0 0 / 10px 16px; }
-.vibre { animation: tamise .11s ease-in-out 16 alternate; }
-@keyframes tamise { from { translate: -1.6px 0; } to { translate: 1.6px 0; } }
+/* Le trait entre par le bord droit de l'écran. */
+.maille { position: absolute; left: 0; right: -100vmax; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #aab1ff66, #e6e8ff 260px, #aab1ff); box-shadow: 0 0 18px #98a4ffa6; }
 /* Hauteur réservée : la scène garde sa taille quand le rangement change. */
 .colonnes { display: grid; min-height: 68px; margin: 10px 0 0; padding: 0; border-top: 1px solid #ffffff59; list-style: none; }
 .colonnes li { display: grid; align-content: start; gap: 2px; padding: 8px 1px 0; text-align: center; font-size: 14px; line-height: 1.25; color: #d3d8ff; hyphens: auto; transition: color .15s; }

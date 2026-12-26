@@ -1,8 +1,10 @@
 <script setup lang="ts">
-/* Un seul menu, selon que l'on est visiteur, titulaire d'un compte ou propriétaire. Sur téléphone, il s'ouvre sous l'en-tête. */
-import { LogOut, Menu, X } from '@lucide/vue'
+/* Un seul ordre pour tous : le logo, les pages, puis à droite l'action principale, le thème et, tout au bout, le compte.
+   Les pages changent selon que l'on est visiteur, titulaire d'un compte ou propriétaire. Sur téléphone, elles s'ouvrent sous l'en-tête. */
+import { Menu, Plus, X } from '@lucide/vue'
 
 const compte = useCompte(), route = useRoute(), { sortie, souci, quitter } = useSortie()
+const NOUVELLE = '/analyses/nouvelle'
 const ouvert = ref(false)
 const bouton = useTemplateRef('bouton'), menu = useTemplateRef('menu')
 /* La pastille glisse d'un onglet à l'autre. */
@@ -40,24 +42,26 @@ const fermer = () => {
             <NuxtLink to="/messages">Messages</NuxtLink>
           </template>
           <template v-else>
-            <NuxtLink to="/comparer">Comparer</NuxtLink>
+            <NuxtLink to="/suivi">Suivi</NuxtLink>
             <NuxtLink to="/demo">Démo</NuxtLink>
-            <NuxtLink to="/compte">Mon compte</NuxtLink>
           </template>
-          <button class="sortir" type="button" :disabled="sortie" title="Déconnexion" @click="quitter"><LogOut :size="21" :stroke-width="1.9" aria-hidden="true" /><span>{{ sortie ? 'Déconnexion…' : 'Déconnexion' }}</span></button>
+          <NuxtLink v-if="route.path !== NOUVELLE" class="btn citron tel" :to="NOUVELLE"><Plus :size="20" :stroke-width="2.25" aria-hidden="true" />Nouvelle analyse</NuxtLink>
         </template>
         <template v-else>
           <NuxtLink to="/demo">Démo</NuxtLink>
           <NuxtLink to="/etude-de-cas">Étude de cas</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
           <NuxtLink to="/contact" :class="{ ici: route.path.startsWith('/contact') }">Contact</NuxtLink>
-          <NuxtLink class="entrer" to="/connexion">Connexion</NuxtLink>
+          <NuxtLink class="entrer tel" to="/connexion">Connexion</NuxtLink>
         </template>
       </nav>
+      <NuxtLink v-if="compte && route.path !== NOUVELLE" class="btn citron ordi" :to="NOUVELLE"><Plus :size="20" :stroke-width="2.25" aria-hidden="true" /><span>Nouvelle analyse</span></NuxtLink>
       <BoutonTheme />
+      <NuxtLink v-if="!compte" class="entrer ordi" to="/connexion">Connexion</NuxtLink>
       <button ref="bouton" class="menu" type="button" :aria-expanded="ouvert" aria-controls="menu" :aria-label="ouvert ? 'Fermer le menu' : 'Ouvrir le menu'" @click="ouvert = !ouvert">
         <component :is="ouvert ? X : Menu" :size="24" :stroke-width="1.75" aria-hidden="true" />
       </button>
+      <MenuCompte v-if="compte" :compte="compte" :sortie="sortie" @quitter="quitter" />
     </div>
     <AvisErreur v-model="souci" />
   </header>
@@ -67,38 +71,38 @@ const fermer = () => {
 header { --encre: #fff; --action: #d3d8ff; --brume: #ffffff1f; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid transparent; background: var(--indigo); color: #fff; transition: background .3s, border-color .3s; }
 :root:not(.change-theme) header { view-transition-name: entete; }
 .defile { border-color: #ffffff2e; }
-.w { display: flex; align-items: center; gap: 4px 20px; min-height: calc(var(--nav) - 1px); }
+.w { display: flex; align-items: center; gap: 4px 12px; min-height: calc(var(--nav) - 1px); }
 .logo { display: flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; border-radius: 6px; }
-nav { position: relative; display: flex; gap: 6px; margin-left: auto; }
-nav > :not(.pastille) { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: #fff; font-weight: 500; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
-nav > :not(.pastille, .entrer):hover { background: #ffffff17; }
+nav { position: relative; display: flex; gap: 4px; margin: 0 auto 0 clamp(12px, 2.4vw, 44px); }
+nav > :not(.pastille, .tel) { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: #fff; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+nav > :not(.pastille, .tel):hover { background: #ffffff17; }
 nav > .router-link-exact-active, nav > .ici { font-weight: 650; }
 .pastille { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: #ffffff2b; opacity: 0; transition: transform .5s var(--sortie), width .5s var(--sortie), opacity .2s; }
 .pastille.vue { opacity: 1; }
 /* La connexion est une action : elle a l'allure d'un bouton. */
-nav > .entrer { margin-left: 8px; background: #fff; color: #1d2580; font-weight: 650; }
-nav > .entrer:hover { background: #dfe3ff; }
-.menu { display: none; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.entrer { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 46px; padding: 0 20px; border-radius: 12px; background: #fff; color: #1d2580; font-weight: 650; text-decoration: none; transition: background .15s; }
+.entrer:hover { background: #dfe3ff; }
+.btn.ordi { flex: none; min-height: 44px; padding: 0 16px 0 13px; }
+.tel { display: none; }
+.menu { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
 header :focus-visible { outline-color: #fff; }
 /* L'accueil commence sous l'en-tête : la scène occupe tout l'écran. */
 .accueil { margin-bottom: calc(var(--nav) * -1); }
 .accueil:not(.defile, .ouvert) { background: transparent; }
-.sortir { gap: 9px; }
-/* Le propriétaire a une page de plus : la déconnexion se réduit à son icône, et les onglets se serrent sur un petit écran. */
-.proprio .sortir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 1080px) { .proprio { gap: 0; } nav.proprio > :not(.pastille) { padding: 0 9px; font-size: 15px; } }
+/* Le propriétaire a deux pages de plus : sur un écran moyen, les onglets se serrent et le bouton se réduit à son signe. */
+@media (max-width: 1080px) { .proprio { gap: 0; } nav.proprio > :not(.pastille, .tel) { padding: 0 9px; font-size: 15px; } .btn.ordi { padding: 0 12px; } .btn.ordi span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-height: 430px) { header { position: relative; } .w { min-height: 64px; } .accueil { margin-bottom: -65px; } }
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .logo { margin-right: auto; }
+  .entrer.ordi, .btn.ordi { display: none; }
   .w { gap: 4px; }
   .menu { display: grid; }
   .pastille { display: none; }
-  nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 4px; padding: 8px max(16px, 3vw) 20px; border-bottom: 1px solid #ffffff2e; background: var(--indigo); }
+  nav { display: none; position: absolute; inset: 100% 0 auto; margin: 0; flex-direction: column; gap: 4px; padding: 8px max(16px, 3vw) 20px; border-bottom: 1px solid #ffffff2e; background: var(--indigo); }
   nav.ouvert { display: flex; animation: descend .22s var(--sortie); }
-  nav > :not(.pastille), nav.proprio > :not(.pastille) { min-height: 52px; padding: 0 16px; font-size: 18px; }
-  .proprio .sortir span { position: static; width: auto; height: auto; clip-path: none; }
-  nav > .router-link-exact-active:not(.entrer), nav > .ici { background: #ffffff2b; }
-  nav > .entrer { margin: 8px 0 0; justify-content: center; }
+  nav > :not(.pastille, .tel), nav.proprio > :not(.pastille, .tel) { min-height: 52px; padding: 0 16px; font-size: 18px; }
+  nav > .router-link-exact-active:not(.tel), nav > .ici { background: #ffffff2b; }
+  .tel { display: inline-flex; min-height: 52px; margin-top: 8px; font-size: 18px; }
 }
 @keyframes descend { from { opacity: 0; transform: translateY(-8px); } }
 </style>

@@ -69,7 +69,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-t
 html:has(.frise) { --repere: 56px; }
 @media (max-height: 430px) { html:has(.frise) { --repere: 0px; } }
 /* Une barre qui reste à l'écran ne cache jamais l'élément choisi au clavier. */
-html:has(.fin) { scroll-padding-bottom: 150px; }
+html:has(.barre-fixe) { scroll-padding-bottom: 150px; }
 html:has(.barre-action) { scroll-padding-block: calc(var(--nav) + var(--repere) + 130px) 150px; }
 @media (min-width: 1100px) and (min-height: 760px) { html:has(.tdb) { scroll-padding-top: calc(var(--nav) + var(--repere) + 134px); } }
 body {
@@ -146,8 +146,8 @@ main { overflow-x: clip; }
 .btn.principal:hover { background: color-mix(in oklab, var(--action) 88%, var(--encre)); }
 .btn.citron { --plein: var(--citron); background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
 .btn.citron:hover { background: #e4f97a; }
-.btn.danger { --plein: var(--err); background: var(--err); border-color: var(--err); color: var(--fond); }
-.btn.danger:hover { background: color-mix(in oklab, var(--err) 88%, var(--encre)); }
+.btn.danger { --plein: #c02634; background: var(--plein); border-color: var(--plein); color: #fff; }
+.btn.danger:hover { background: color-mix(in oklab, var(--plein) 88%, #000); }
 .btn:disabled { transform: none; box-shadow: none; background: var(--brume); border-color: var(--trait); color: var(--gris); cursor: not-allowed; }
 
 /* Un petit bouton : fond teinté, jamais souligné, pour ne pas le confondre avec du texte. */
@@ -191,10 +191,6 @@ main { overflow-x: clip; }
   }
   :root:not(.change-theme) .une { view-transition-name: scene; }
   .une .dessin { height: clamp(280px, 25vw, 400px); margin: 0; border-radius: 0; background: none; }
-  .une::after {
-    content: ""; position: absolute; inset: auto 0 0; height: 18px; pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 0L18 18M18 0L0 18M0 .5H18M0 17.5H18' stroke='%23aab1ff' stroke-opacity='.55' fill='none'/%3E%3C/svg%3E") 0 0 / 18px 18px;
-  }
   .une :focus-visible { outline-color: #fff; }
   .une .btn.principal { --plein: var(--citron); background: var(--citron); border-color: var(--citron); color: var(--sur-citron); }
   .une .btn.principal:hover { background: #e4f97a; }

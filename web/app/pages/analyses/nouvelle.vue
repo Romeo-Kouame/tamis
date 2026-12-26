@@ -155,9 +155,11 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
         <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à Groq, un service externe. <mark>Vos lignes de données ne le sont pas.</mark></span></label>
       </fieldset>
-      <p v-if="reste !== null && etat === 'repos'" class="reste" role="status"><strong>{{ reste ? `Il vous reste ${compter(reste, 'analyse')} aujourd'hui.` : 'Vos analyses du jour sont faites.' }}</strong> Le compteur repart à minuit UTC.</p>
       <AvisErreur v-model="souci" />
-      <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
+      <div class="barre-lancer">
+        <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
+        <p v-if="reste !== null && etat === 'repos'" class="reste" role="status"><strong>{{ reste ? `Il vous reste ${compter(reste, 'analyse')} aujourd'hui.` : 'Vos analyses du jour sont faites.' }}</strong> Le compteur repart à minuit UTC.</p>
+      </div>
     </form>
     <aside>
       <h2>Ce qui va se passer</h2>
@@ -173,8 +175,11 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 aside { display: none; }
 /* Sur ordinateur, la suite s'explique à côté du formulaire et change avec le mode choisi. */
 @media (min-width: 1000px) {
-  .page { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px clamp(56px, 7vw, 128px); max-width: var(--large); padding-top: 0; align-items: start; }
-  .une { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; padding-block: 24px 42px; }
+  .page { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px clamp(56px, 7vw, 128px); max-width: var(--large); padding-top: 0; align-items: start; }
+  .une { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; padding-block: 12px 16px; }
+  .une .dessin { height: clamp(190px, 17vw, 300px); }
+  .une h1 { font-size: clamp(32px, 3.6vw, 62px); }
+  @media (max-height: 700px) { .une { padding-block: 4px 8px; } .une .dessin { height: 164px; } .depot { padding-block: 26px; } }
   aside { display: grid; gap: 24px; position: sticky; top: calc(var(--nav) + 32px); }
   aside h2 { font-size: clamp(24px, 2vw, 32px); }
   aside ol { position: relative; display: grid; counter-reset: rang; }
@@ -187,6 +192,14 @@ aside { display: none; }
   .suite-leave-active { position: absolute; }
 }
 form { display: grid; gap: 32px; }
+/* Le bouton reste en bas de l'écran tant que l'on remplit le formulaire : jamais à chercher. */
+.barre-lancer { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 12px 24px; padding-block: 14px; border-top: 1px solid var(--trait); background: var(--fond); }
+.barre-lancer :deep(.suivi) { flex: none; min-height: 0; }
+.barre-lancer :deep(:is(.envoi, .traitement, .echec)) { flex: 1; }
+.barre-lancer :deep(.repos .forme) { width: 250px; height: 58px; border-radius: 14px; background: var(--citron); color: var(--sur-citron); font-size: 20px; }
+.barre-lancer :deep(p:empty) { display: none; }
+.reste { text-align: left; font-size: 15px; line-height: 1.4; }
+@media (max-width: 600px) { .barre-lancer { display: grid; gap: 8px; } .barre-lancer :deep(.repos .forme) { width: 100%; } }
 fieldset { margin: 0; padding: 0; border: 0; }
 .saisie { display: grid; gap: 32px; transition: opacity .2s; }
 .saisie:disabled { opacity: .6; }
