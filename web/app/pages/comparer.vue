@@ -103,8 +103,8 @@ const barre = (v: number | null) => {
         <label class="champ">À comparer<select v-model="apres"><option value="">Choisir une analyse</option><option v-for="t in taches" :key="t.id" :value="t.id">{{ nom(t) }}</option></select></label>
       </form>
 
-      <p v-if="echec" class="avis erreur" role="alert">{{ echec }}</p>
-      <div v-else-if="occupe" role="status"><span class="cache">Comparaison en cours</span><div class="squelette" style="height: 280px" /></div>
+      <AvisErreur v-model="echec" />
+      <div v-if="occupe" role="status"><span class="cache">Comparaison en cours</span><div class="squelette" style="height: 280px" /></div>
       <p v-else-if="!vue" class="muet">Choisissez une référence, puis l'analyse à lui comparer.</p>
       <div v-else class="resultat">
         <section class="bilan" aria-live="polite">

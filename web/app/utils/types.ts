@@ -104,4 +104,6 @@ export interface Comparaison {
   only_before: string[], only_after: string[], warnings: string[], summary: string[]
 }
 export interface Partage { created_at: string, expires_at: string }
+export interface MessageRecu { id: string, name: string, email: string, body: string, created_at: string }
+export interface Inscrit { email: string, created_at: string }
 export interface DemandeCle { id: string, name: string, email: string, reason: string, created_at: string }

@@ -34,6 +34,8 @@ const barres = computed(() => {
   if (!r?.by || r.by === 'period' || r.items.length < 2) return []
   return r.items.slice(0, 6).map(x => ({ i: x.place!, nom: x.label!, valeur: x.value }))
 })
+/* Après une réponse, d'autres questions restent à portée de clic. */
+const suites = computed(() => (reponse.value?.suggestions?.length ? reponse.value.suggestions : exemples.value).filter(e => e !== posee.value))
 const voir = (i?: number) => {
   const r = reponse.value!, choix = filtres(r)
   if (i !== undefined && r.by) choix.valeurs[r.by] = [i]
@@ -51,7 +53,7 @@ const voir = (i?: number) => {
       </div>
       <p id="question-aide" class="petit muet">{{ ia ? 'Le code calcule la réponse. S\'il ne comprend pas vos mots, l\'IA Groq l\'aide : elle reçoit la question, pas les chiffres.' : 'Le code calcule la réponse. L\'IA est désactivée pour cette analyse : rien ne sort du serveur.' }}</p>
     </form>
-    <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
+    <AvisErreur v-model="souci" />
     <div aria-live="polite">
       <Transition name="reponse" mode="out-in">
         <div v-if="reponse" :key="posee" class="reponse">
@@ -66,14 +68,14 @@ const voir = (i?: number) => {
         </div>
       </Transition>
     </div>
-    <ul v-if="!reponse || reponse.status === 'unknown'" class="exemples" aria-label="Exemples de questions">
-      <li v-for="e in reponse?.suggestions ?? exemples" :key="e"><button class="lien" type="button" :disabled="occupe" @click="demander(e)">{{ e }}</button></li>
+    <ul v-if="suites.length" class="exemples" aria-label="Exemples de questions">
+      <li v-for="e in suites" :key="e"><button class="lien" type="button" :disabled="occupe" @click="demander(e)">{{ e }}</button></li>
     </ul>
   </section>
 </template>
 
 <style scoped>
-.question { display: grid; gap: 16px; margin-top: 24px; padding: clamp(18px, 2.4vw, 32px); border-radius: 18px; background: var(--brume); }
+.question { display: grid; gap: 16px; padding: clamp(18px, 2.4vw, 32px); border-radius: 18px; background: var(--brume); }
 form { display: grid; gap: 10px; }
 form .champ { font: 700 clamp(20px, 1.6vw, 26px)/1.2 var(--titres); letter-spacing: -.01em; }
 .saisie { display: flex; gap: 10px; }

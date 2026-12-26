@@ -232,6 +232,6 @@ summary::before { content: "+"; width: 20px; font-weight: 700; }
 }
 /* Sur un petit écran, le total reste en vue pendant qu'on déplace un curseur. */
 @media (max-width: 899px) and (min-height: 560px) {
-  .bilan { position: sticky; top: calc(var(--nav) + 8px); z-index: 4; box-shadow: 0 14px 30px -20px #0b0f3a; }
+  .bilan { position: sticky; top: calc(var(--nav) + var(--repere) + 8px); z-index: 4; box-shadow: 0 14px 30px -20px #0b0f3a; }
 }
 </style>

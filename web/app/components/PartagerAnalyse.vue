@@ -60,7 +60,7 @@ const couper = () => faire(async () => {
         </fieldset>
         <p v-if="expire" class="petit muet">Au plus tard, il s'arrête avec l'analyse, le {{ dateLongue(expire) }}.</p>
       </template>
-      <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
+      <AvisErreur v-model="souci" />
       <div class="rang fin">
         <button v-if="actif" class="btn" type="button" :disabled="occupe" @click="couper">Couper le lien</button>
         <button class="btn" type="button" :disabled="occupe" @click="fenetre?.fermer()">Fermer</button>

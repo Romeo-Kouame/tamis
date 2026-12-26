@@ -37,6 +37,16 @@ page: /demo
 
 On peut écrire une question en français sur un résultat, par exemple « quelle ville vend le plus ? », dans la démo aussi. Le code calcule la réponse, et dit quand il ne peut pas répondre. Cette boîte se trouve dans la page du résultat : l'assistant du site, lui, ne voit aucun résultat.
 
+## Comprendre un résultat sans être spécialiste
+page: /demo
+
+En haut d'un résultat, « Vos données en bref » raconte le fichier en quelques phrases simples : de quoi il parle, les chiffres à retenir, ce qui pèse le plus, l'évolution et la confiance à lui accorder. Dans la page, un mot souligné de points s'explique au survol ou au toucher : doublon, médiane, valeur inhabituelle, score de qualité. Dans « Ligne par ligne », chaque point est une ligne du fichier, avec une phrase qui dit comment lire le graphique et ce que l'on y voit.
+
+## Trouver quoi demander à son fichier
+page: /demo
+
+Dès qu'un fichier est choisi, Tamis propose des questions faites avec ses propres colonnes. Il les prépare dans le navigateur, avant l'envoi. Sur un résultat, d'autres questions sont proposées à côté du résumé.
+
 ## Simuler un changement de prix, de coût ou de quantités
 page: /demo
 
@@ -135,7 +145,17 @@ Le code est public sur GitHub, sous licence MIT : on peut le lire et le réutili
 ## Qui a créé Tamis
 page: /mentions-legales
 
-Romeo Kouame. Tamis est un projet personnel. Pour le contacter, son adresse est sur la page des mentions légales.
+Romeo Kouame. Tamis est un projet personnel.
+
+## Contacter l'auteur
+page: /contact
+
+On écrit à l'auteur avec le formulaire de la page Contact, pour une question, une idée ou un problème. Il lit chaque message et répond par e-mail. Le message est effacé après la réponse, au plus tard au bout de 60 jours. Son adresse e-mail est aussi sur cette page.
+
+## Recevoir les nouvelles, ou newsletter
+page: /contact
+
+On s'inscrit aux nouvelles de Tamis en bas de chaque page, avec son e-mail. L'auteur écrit quand il y a une nouveauté importante, sans rythme fixe. On se désinscrit à tout moment avec le lien présent dans chaque envoi ou la page « Ne plus recevoir les nouvelles ».
 
 ## Ce que Tamis ne fait pas encore
 page: /etude-de-cas

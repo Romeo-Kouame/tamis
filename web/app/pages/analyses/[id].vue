@@ -190,7 +190,7 @@ const titre = computed(() => {
         </div>
       </div>
       </div>
-      <p v-if="refus" class="avis erreur" role="alert">{{ refus }}</p>
+      <AvisErreur v-model="refus" />
 
       <SuiviAnalyse v-if="avance" :tache="tache" @annuler="confirmation?.ouvrir()" />
 
@@ -212,7 +212,7 @@ const titre = computed(() => {
         <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" @appliquer="r => repondre({ kind: 'corrections', corrections: r })" />
       </div>
 
-      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="FICHIERS" :en-cours="enCours" :souci="echec" :questions="`jobs/${id}/questions`" :ia="tache.ai" @telecharger="telecharger" />
+      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" v-model:souci="echec" :resultat="resultat" :cube="cube" :fichiers="FICHIERS" :en-cours="enCours" :questions="`jobs/${id}/questions`" :ia="tache.ai" @telecharger="telecharger" />
 
       <div v-else-if="tache.status === 'failed'" class="panne">
         <p>{{ tache.error?.message }}</p>

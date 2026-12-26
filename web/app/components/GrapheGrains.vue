@@ -99,6 +99,17 @@ const axes = computed(() => {
   return { x: nommer(x.value, ex.value), y: nommer(y.value, ey.value), z: nommer(z.value, echelle(z.value)) }
 })
 const lieu = ref<{ x: number, y: number } | null>(null)
+/* Les valeurs dessinées et gardées par la sélection : le commentaire décrit ce que l'on voit. */
+const vus = (id: string) => colonne(id).filter((v, i): v is number => v !== null && garde.value[i]!)
+const tas = computed(() => vue.value === 'groupes' ? grouper(colonne(y.value), groupes.value, garde.value, i => nomDe(dim.value!, i)) : [])
+/* Le trait du milieu : la moitié des lignes sont au-dessus, l'autre en dessous. */
+const milieux = computed(() => tas.value.filter(g => g.n >= 5).map(g => ({ ...g, x: (ordre.value.indexOf(g.i) + 0.5) / ordre.value.length * 100, y: part(g.milieu, ey.value) * 100 })))
+const milieu = computed(() => {
+  const v = vue.value === 'tranches' ? vus(y.value).sort((a, b) => a - b) : []
+  return v.length < 5 ? null : { v: quantile(v, 0.5), part: part(quantile(v, 0.5), ey.value) * 100 }
+})
+const negatifs = computed(() => vus(y.value).some(v => v < 0))
+const titreAxe = (id: string) => `${de(id).label}${de(id).unit ? `, en ${de(id).unit!.toUpperCase()}` : ''}`
 const formes = computed(() => {
   const { l, h } = taille.value, r = l < 560 ? 6 : 8, vy = colonne(y.value), vx = colonne(x.value)
   const places = vue.value === 'tranches' ? empilerGrains(vy, ey.value, l, h, r)
@@ -134,20 +145,40 @@ const decrire = (i: number) => [
 ] as [string, string][]
 const lu = computed(() => {
   const f = actif.value === null ? undefined : vue.value === 'volume' && pret.value ? lieu.value : formes.value[actif.value]
-  return f && { x: Math.min(taille.value.l - 130, Math.max(110, f.x)), y: f.y, sous: f.y < 190, lignes: decrire(actif.value!) }
+  if (!f) return
+  const r = formes.value[actif.value!]!.l / 2, v = colonne(y.value)[actif.value!]
+  return {
+    x: Math.min(taille.value.l - 140, Math.max(120, f.x)), y: f.y, sous: f.y < 230, lignes: decrire(actif.value!),
+    // Du grain jusqu'aux deux axes, comme sur un repère tracé à la règle.
+    vise: vue.value === 'volume' ? null : { x: f.x + r, y: f.y + r }, situe: v == null ? '' : lier(situer(v, vus(y.value), de(y.value))),
+  }
+})
+const survole = ref<number | null>(null)
+const commente = computed(() => {
+  const g = tas.value.find(t => t.i === survole.value)
+  return g && direGroupe(g, de(y.value))
 })
 const dedans = computed(() => garde.value.filter(Boolean).length)
+/* D'abord comment lire, ensuite ce que l'on voit. */
+const guide = computed(() => lier({
+  groupes: `Chaque point est une ligne du fichier. Plus il est haut, plus « ${de(y.value).label} » est grand. Un amas large veut dire beaucoup de lignes à cette valeur.`,
+  tranches: `Chaque point est une ligne du fichier. Plus il est à droite, plus « ${de(y.value).label} » est grand. Une pile haute veut dire beaucoup de lignes à cette valeur.`,
+  lien: `Chaque point est une ligne du fichier. Plus il est à droite, plus « ${de(x.value).label} » est grand ; plus il est haut, plus « ${de(y.value).label} » est grand. Si les points forment une pente, les deux bougent ensemble.`,
+  volume: 'Chaque point est une ligne du fichier, placée selon trois mesures à la fois.',
+}[vue.value]))
 const phrase = computed(() => {
-  if (vue.value === 'groupes') return `Chaque grain est posé à sa valeur : ${de(y.value).label.toLowerCase()} en hauteur.`
+  if (vue.value === 'groupes') return commente.value ?? lireGroupes(tas.value, de(y.value))
   if (panne.value) return 'Le volume n\'a pas pu s\'ouvrir sur cet appareil. Le nuage à plat donne les mêmes valeurs.'
   if (vue.value === 'volume') return pret.value ? 'Faites glisser pour tourner. De face, de dessus et de côté, les distances sont exactes.' : 'Ouverture du volume…'
-  if (vue.value === 'tranches') return 'Une pile haute regroupe beaucoup de lignes de valeur proche.'
+  if (vue.value === 'tranches') return lireRepartition(vus(y.value), de(y.value))
   const l = matrice?.links.find(k => [k.a, k.b].includes(x.value) && [k.a, k.b].includes(y.value))
   if (!l) return 'Un lien n\'est pas une cause.'
   if (l.state === 'computed') return 'L\'une de ces mesures se calcule à partir de l\'autre : le lien est attendu.'
   if (l.state === 'same') return 'Ces deux colonnes disent la même chose.'
   const faible = Math.abs(l.pearson) < Math.abs(l.spearman) ? l.pearson : l.spearman
-  return l.state === 'linked' ? `Lien de ${nombre(faible)} sur ${nombre(l.rows)} lignes, sans filtre (de −1 à 1). Un lien n'est pas une cause.` : `Aucun lien sûr entre ces deux mesures sur ${nombre(l.rows)} lignes.`
+  return l.state === 'linked'
+    ? `${lireLien(faible, de(x.value), de(y.value))} Force mesurée : ${nombre(Math.round(faible * 100) / 100)}, où 0 veut dire aucun lien et 1 un lien parfait (${nombre(l.rows)} lignes, sans filtre). Un lien n'est pas une cause.`
+    : `Aucun lien sûr : connaître l'une de ces mesures n'aide pas à deviner l'autre (${nombre(l.rows)} lignes, sans filtre).`
 })
 </script>
 
@@ -163,21 +194,36 @@ const phrase = computed(() => {
       <label v-if="vue === 'volume'">Profondeur <select v-model="z"><option v-for="m in e.measures.filter(k => k.id !== x && k.id !== y)" :key="m.id" :value="m.id">{{ m.label }}</option></select></label>
       <label v-if="vue === 'groupes'">Par <select v-model="d"><option v-for="c in cube.dimensions" :key="c.id" :value="c.id">{{ c.label }}</option></select></label>
     </div>
-    <p class="petit muet" aria-live="polite">{{ phrase }}</p>
+    <div class="lecture">
+      <p><strong>Comment lire</strong>{{ guide }}</p>
+      <p aria-live="polite"><strong>Ce que l'on voit</strong>{{ phrase }}</p>
+    </div>
+    <p v-if="vue !== 'volume'" class="legende petit muet">
+      <span><i class="s1" />{{ negatifs ? 'zéro ou plus' : 'une ligne' }}</span><span v-if="negatifs"><i class="s2" />en dessous de zéro</span>
+      <span v-if="milieux.length || milieu"><i class="trait" /><MotAide mot="median">le milieu</MotAide></span>
+      <span>Survolez un point pour lire sa ligne<template v-if="vue === 'groupes'">, ou un nom pour comprendre son groupe</template>.</span>
+    </p>
     <div class="corps num" :class="{ profond: vue === 'volume' && pret }">
-      <div class="axe-y" aria-hidden="true"><span v-for="g in axeY" :key="g.v" :style="{ bottom: `${g.part}%` }">{{ court(g.v) }}</span></div>
+      <p v-if="vue !== 'tranches'" class="nom-y" aria-hidden="true">{{ titreAxe(y) }}</p>
+      <div class="axe-y" :class="{ sans: vue === 'tranches' }" aria-hidden="true"><span v-for="g in axeY" :key="g.v" :style="{ bottom: `${g.part}%` }">{{ court(g.v) }}</span></div>
       <div ref="zone" class="zone" tabindex="0" role="group" aria-label="Lignes du fichier. Les flèches gauche et droite lisent chaque grain." @keydown="touche" @blur="actif = null">
         <i v-for="g in axeY" :key="g.v" class="grille" :class="{ zero: !g.v }" :style="{ bottom: `${g.part}%` }" />
+        <template v-if="vue === 'lien' || vue === 'tranches'"><i v-for="g in axeX" :key="g.nom" class="grille droite" :class="{ zero: g.nom === '0' }" :style="{ left: `${g.part}%` }" /></template>
+        <i v-if="vue !== 'tranches'" class="fleche haut" /><i v-if="vue !== 'groupes'" class="fleche bas" />
         <ToileFormes v-if="taille.l" class="toile" :formes="formes" :largeur="taille.l" :hauteur="taille.h" :actif="actif" :duree="760" :marge="14" @survol="i => actif = i" />
         <SceneGrains
           v-if="vue === 'volume'" ref="volume" :points="points" :axes="axes" :largeur="taille.l" :hauteur="taille.h" :grain="taille.l < 560 ? 6 : 9" :actif="actif"
           @survol="i => actif = i" @place="p => lieu = p" @pret="pret = true" @echec="renoncer"
         />
-        <dl v-if="lu" class="bulle" :class="{ sous: lu.sous }" aria-hidden="true" :style="{ left: `${lu.x}px`, top: `${lu.y}px` }"><div v-for="c in lu.lignes" :key="c[0]"><dt>{{ c[0] }}</dt><dd>{{ c[1] }}</dd></div></dl>
+        <i v-for="g in milieux" :key="g.i" class="milieu" aria-hidden="true" :style="{ left: `${g.x}%`, bottom: `${g.y}%`, width: `${Math.min(16, 70 / ordre.length)}%` }"><span>{{ court(g.milieu) }}</span></i>
+        <i v-if="milieu" class="milieu debout" aria-hidden="true" :style="{ left: `${milieu.part}%` }"><span>{{ court(milieu.v) }}</span></i>
+        <template v-if="lu?.vise"><i v-if="vue !== 'tranches'" class="vise" :style="{ left: 0, top: `${lu.vise.y}px`, width: `${lu.vise.x}px`, height: 0 }" /><i class="vise" :style="{ left: `${lu.vise.x}px`, top: `${lu.vise.y}px`, width: 0, bottom: 0 }" /></template>
+        <dl v-if="lu" class="bulle" :class="{ sous: lu.sous }" aria-hidden="true" :style="{ left: `${lu.x}px`, top: `${lu.y}px` }"><div v-if="lu.situe" class="situe">{{ lu.situe }}</div><div v-for="c in lu.lignes" :key="c[0]"><dt>{{ c[0] }}</dt><dd>{{ c[1] }}</dd></div></dl>
       </div>
-      <div class="axe-x" :class="{ noms: vue === 'groupes' }" aria-hidden="true"><span v-for="g in axeX" :key="g.nom" :style="{ left: `${g.part}%`, width: vue === 'groupes' ? `${100 / axeX.length}%` : undefined }">{{ g.nom }}</span></div>
+      <div class="axe-x" :class="{ noms: vue === 'groupes' }" aria-hidden="true"><span v-for="(g, k) in axeX" :key="g.nom" :class="{ vu: vue === 'groupes' && survole === ordre[k] }" :style="{ left: `${g.part}%`, width: vue === 'groupes' ? `${100 / axeX.length}%` : undefined }" @pointerenter="survole = vue === 'groupes' ? ordre[k]! : null" @pointerleave="survole = null">{{ g.nom }}</span></div>
+      <p v-if="vue !== 'groupes'" class="nom-x" aria-hidden="true">{{ titreAxe(vue === 'tranches' ? y : x) }}</p>
     </div>
-    <p class="cache" aria-live="polite">{{ lu ? lu.lignes.map(c => c.join(' : ')).join(', ') : '' }}</p>
+    <p class="cache" aria-live="polite">{{ lu ? [lu.situe, ...lu.lignes.map(c => c.join(' : '))].filter(Boolean).join(', ') : '' }}</p>
   </CadreGraphique>
 </template>
 
@@ -190,19 +236,50 @@ select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); bord
 .axe-y span { position: absolute; right: 12px; transform: translateY(50%); white-space: nowrap; }
 .zone { position: relative; height: clamp(280px, 30vw, 540px); margin-right: 14px; }
 .grille { position: absolute; inset-inline: 0; height: 1px; background: var(--trait); }
+.grille.droite { inset: 0 auto 0 0; width: 1px; height: auto; }
 .zero { background: var(--champ); }
+/* Le repère : deux axes fléchés, chacun avec le nom de sa mesure. */
+.fleche { position: absolute; background: var(--encre); }
+.haut { left: 0; bottom: 0; top: -14px; width: 1.5px; }
+.bas { left: 0; right: -10px; bottom: 0; height: 1.5px; }
+.fleche::after { content: ""; position: absolute; width: 7px; height: 7px; border: solid var(--encre); border-width: 1.5px 1.5px 0 0; }
+.haut::after { top: 0; left: -3px; transform: rotate(-45deg); }
+.bas::after { right: 0; top: -3px; transform: rotate(45deg); }
+.nom-y, .nom-x { color: var(--encre); font-size: 14px; font-weight: 600; }
+.nom-y { grid-column: 1 / -1; margin-bottom: 22px; }
+.nom-x { grid-column: 2; margin-top: -6px; text-align: right; }
+.milieu { position: absolute; z-index: 1; height: 0; border-top: 3px solid var(--encre); border-radius: 2px; transform: translate(-50%, 50%); pointer-events: none; }
+.milieu span { position: absolute; left: 100%; top: -1.5px; margin-left: 6px; padding: 0 5px; border-radius: 5px; background: var(--fond); color: var(--encre); font-size: 13px; font-weight: 700; white-space: nowrap; transform: translateY(-50%); }
+.debout { inset-block: 0; height: auto; border-top: 0; border-left: 3px solid var(--encre); transform: translateX(-50%); }
+.debout span { top: 10px; }
+.vise { position: absolute; z-index: 1; border: 0 dashed var(--encre); pointer-events: none; opacity: .7; }
+.vise[style*="height: 0"] { border-top-width: 1.5px; }
+.vise[style*="width: 0"] { border-left-width: 1.5px; }
+.lecture { display: grid; gap: 10px 40px; max-width: 1100px; margin-top: 18px; }
+.lecture p { text-align: left; }
+.lecture strong { display: block; }
+@media (min-width: 900px) { .lecture { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.legende { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+.legende span { display: inline-flex; align-items: center; gap: 7px; }
+.legende i { width: 10px; height: 10px; border-radius: 50%; }
+.legende .s1 { background: var(--s1); }
+.legende .s2 { background: var(--s2); }
+.legende .trait { width: 16px; height: 3px; border-radius: 2px; background: var(--encre); }
 .toile { position: absolute; inset: 0; overflow: visible; }
 /* En volume, les axes à plat laissent leur place à ceux de la scène. */
-.axe-y, .axe-x, .grille { transition: opacity .4s; }
-.profond :is(.axe-y, .axe-x, .grille, .toile) { opacity: 0; }
+.axe-y, .axe-x, .nom-x, .nom-y, .grille, .fleche { transition: opacity .4s; }
+.profond :is(.axe-y, .axe-x, .nom-x, .nom-y, .grille, .fleche, .toile) { opacity: 0; }
 .profond .toile { visibility: hidden; }
 .profond .axe-x { height: 56px; }
-.axe-x { pointer-events: none; position: relative; grid-column: 2; height: 40px; margin: 10px 14px 0 0; }
+.axe-x { position: relative; grid-column: 2; height: 40px; margin: 10px 14px 0 0; }
 .axe-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.noms span { cursor: help; border-radius: 6px; transition: background .15s; }
+.noms .vu { background: var(--brume); }
 .noms span { padding-inline: 2px; color: var(--encre); font-size: 14px; line-height: 1.25; text-align: center; white-space: normal; overflow-wrap: anywhere; }
 .bulle { position: absolute; z-index: 2; width: max-content; max-width: 260px; padding: 10px 14px; border-radius: 10px; background: var(--encre); color: var(--fond); font-size: 14px; line-height: 1.5; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none; }
 .bulle.sous { transform: translate(-50%, 18px); }
 .bulle div { display: flex; justify-content: space-between; gap: 18px; }
 .bulle dd { font-weight: 600; }
+.bulle .situe { display: block; margin-bottom: 4px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in oklab, currentColor 35%, transparent); font-weight: 650; }
 @media (max-width: 560px) { .profond .axe-x { height: 104px; } .noms span { font-size: 12px; } .corps { grid-template-columns: 48px minmax(0, 1fr); } }
 </style>

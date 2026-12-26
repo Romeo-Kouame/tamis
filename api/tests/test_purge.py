@@ -15,7 +15,10 @@ TOKEN = "jeton-de-maintenance"  # noqa: S105
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 
 
-NOTHING = {"orphans": 0, "failures": 0, "requests": 0, "new_requests": 0}
+NOTHING = {
+    "orphans": 0, "failures": 0,
+    "requests": 0, "new_requests": 0, "messages": 0, "new_messages": 0,
+}  # fmt: skip
 
 
 @pytest.fixture
@@ -168,4 +171,10 @@ def test_waiting_requests_are_counted_without_a_name(tamis: Tamis) -> None:
         " ('B', 'b@exemple.test', 'Mes ventes', now() - interval '3 days'),"
         " ('C', 'c@exemple.test', 'Mes ventes', now() - interval '61 days')"
     )
-    assert purge(tamis) == {**NOTHING, "expired": 0, "rows": 1, "requests": 2, "new_requests": 1}
+    tamis.sql(
+        "INSERT INTO messages (name, email, body, created_at) VALUES"
+        " ('A', 'a@exemple.test', 'Bonjour', now()),"
+        " ('C', 'c@exemple.test', 'Bonjour', now() - interval '61 days')"
+    )
+    counted = {"requests": 2, "new_requests": 1, "messages": 1, "new_messages": 1}
+    assert purge(tamis) == {**NOTHING, "expired": 0, "rows": 2, **counted}

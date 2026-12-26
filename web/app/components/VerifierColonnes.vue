@@ -27,11 +27,11 @@ const continuer = () => emit('continuer', {
           <strong>{{ c.name }}</strong>
           <span class="petit muet num">{{ compter(c.filled, 'case remplie', 'cases remplies') }}, {{ compter(c.distinct, 'valeur différente', 'valeurs différentes') }}</span>
         </div>
-        <label v-if="c.type !== 'empty'" class="type"><span class="cache">Type de {{ c.name }}</span>
+        <label v-if="c.type !== 'empty'" class="type" data-aide="type"><span class="cache">Type de {{ c.name }}</span>
           <select v-model="types[c.name]"><option v-for="t in CHOIX" :key="t" :value="t">{{ TYPES[t] }}</option></select>
         </label>
         <span v-else class="muet">Colonne vide</span>
-        <label class="sensible"><input v-model="sensibles" type="checkbox" :value="c.name">Sensible<span class="cache"> : {{ c.name }}</span></label>
+        <label class="sensible" data-aide="sensible"><input v-model="sensibles" type="checkbox" :value="c.name">Sensible<span class="cache"> : {{ c.name }}</span></label>
         <p v-if="illisibles(c)" class="attention petit" role="status">! {{ compter(illisibles(c), 'valeur ne se lit pas ainsi et sera proposée', 'valeurs ne se lisent pas ainsi et seront proposées') }} à la correction.</p>
         <p v-if="c.sensitive && sensibles.includes(c.name)" class="petit muet">Signalée automatiquement. Elle n'est ni analysée ni transmise à l'IA.</p>
       </li>

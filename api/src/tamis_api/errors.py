@@ -72,7 +72,9 @@ def install(app: FastAPI) -> None:
     async def invalid_request(request: Request, error: RequestValidationError) -> JSONResponse:
         fields = []
         for problem in error.errors():
-            place = [str(p) for p in problem["loc"] if p not in ("body", "query", "path", "header")]
+            place = [str(p) for p in problem["loc"]]
+            if place[:1] in (["body"], ["query"], ["path"], ["header"]):
+                del place[0]  # la partie de la requête, pas un champ
             kind = problem["type"]
             message = problem["msg"] if kind == "refused" else MESSAGES.get(kind)
             allowed = (problem.get("ctx") or {}).get("expected")

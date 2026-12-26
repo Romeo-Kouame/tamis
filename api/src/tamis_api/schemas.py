@@ -20,6 +20,8 @@ def _clean(text: str) -> str:
 
 
 Text = Annotated[str, AfterValidator(_clean)]
+Email = Annotated[Text, Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
+Trap = Annotated[str, Field(max_length=200)]  # piège : seul un robot le remplit
 
 
 class Input(BaseModel):
@@ -211,10 +213,10 @@ class SharedToken(Input):
 
 class KeyRequest(Input):
     name: Annotated[Text, Field(min_length=1, max_length=60)]
-    email: Annotated[Text, Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
+    email: Email
     reason: Annotated[Text, Field(min_length=10, max_length=500)]
     consent: Literal[True]
-    website: str = Field(default="", max_length=200)  # piège : seul un robot le remplit
+    website: Trap = ""
 
 
 class ReceivedRequest(BaseModel):
@@ -222,6 +224,37 @@ class ReceivedRequest(BaseModel):
     name: str
     email: str
     reason: str
+    created_at: datetime
+
+
+class Message(Input):
+    name: Annotated[Text, Field(min_length=1, max_length=60)]
+    email: Email
+    body: Annotated[Text, Field(min_length=10, max_length=2000)]
+    consent: Literal[True]
+    website: Trap = ""
+
+
+class ReceivedMessage(BaseModel):
+    id: UUID
+    name: str
+    email: str
+    body: str
+    created_at: datetime
+
+
+class Subscription(Input):
+    email: Email
+    consent: Literal[True]
+    website: Trap = ""
+
+
+class Unsubscription(Input):
+    email: Email
+
+
+class Subscriber(BaseModel):
+    email: str
     created_at: datetime
 
 
@@ -284,6 +317,8 @@ class Purge(BaseModel):
     failures: int
     requests: int = Field(description="Demandes de clé en attente.")
     new_requests: int = Field(description="Celles arrivées depuis la veille.")
+    messages: int = Field(description="Messages de contact en attente.")
+    new_messages: int = Field(description="Ceux arrivés depuis la veille.")
 
 
 class ErrorDetail(BaseModel):

@@ -66,8 +66,8 @@ def start(database: str, tmp_path: Path) -> Iterator[Callable[..., Tamis]]:
     """Le répartiteur ne tourne pas seul : chaque test décide quand il travaille."""
     with psycopg.connect(database) as db:
         db.execute(
-            "TRUNCATE clients, login_failures, llm_usage_daily, key_requests, visitors,"
-            " visits_daily CASCADE"
+            "TRUNCATE clients, login_failures, llm_usage_daily, key_requests, messages,"
+            " subscribers, visitors, visits_daily CASCADE"
         )
     opened = []
 

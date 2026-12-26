@@ -101,6 +101,12 @@ export const FORMES = {
     const r = Math.hypot(x, y)
     return r < 4.4 && r > 3.5 ? 1 : 0
   },
+  /** Contact : une enveloppe. */
+  lettre: (x, y, z) => {
+    if (!plat(z, 0.7) || Math.abs(x) > 4.8 || Math.abs(y) > 3.3) return 0
+    const c = Math.abs(x)
+    return trait(c, y, 0, -0.5, 4.9, 3.3) < 0.42 ? 2 : 1
+  },
   /** Question. */
   question: (x, y, z) => {
     if (!plat(z)) return 0

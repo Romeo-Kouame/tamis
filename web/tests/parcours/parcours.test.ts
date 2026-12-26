@@ -29,11 +29,11 @@ const lire = (texte: string | RegExp) => p.getByText(texte).first().waitFor({ ti
 test('chaque page exécute ses scripts, et aucun autre', async () => {
   const page = await contexte.newPage(), bloques: string[] = []
   page.on('console', m => { if (m.text().includes('Content Security Policy')) bloques.push(m.text()) })
-  for (const chemin of ['/', '/demo', '/etude-de-cas', '/partage', '/demander-une-cle', '/documentation', '/essai', '/confidentialite', '/connexion', '/nulle-part']) {
+  for (const chemin of ['/', '/demo', '/etude-de-cas', '/partage', '/contact', '/demander-une-cle', '/documentation', '/essai', '/confidentialite', '/connexion', '/nulle-part']) {
     bloques.length = 0
     await page.goto(SITE + chemin)
     // Nuxt a pris la main : ses propres scripts passent.
-    await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { timeout: 20_000 })
+    await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { timeout: 20_000, polling: 50 })
     assert.deepEqual(bloques, [], chemin)
     const glisse = await page.evaluate(() => {
       const script = document.createElement('script')
@@ -146,7 +146,7 @@ test('les graphiques se manipulent au clavier, et l\'adresse garde la sélection
   await q.getByRole('group', { name: 'Forme du croisement' }).getByRole('button', { name: 'Surfaces' }).click()
   await q.getByRole('button', { name: /^Marge et Prix unitaire/ }).click()
   await parametre('l', 'm7.m5')
-  await q.locator('#grains').getByText(/Lien de 0,5 sur/).waitFor()
+  await q.locator('#grains').getByText(/Force mesurée\s: 0,5/).waitFor()
   // Trois mesures en volume, orientées au clavier, puis retour au nuage à plat.
   const rangement = q.getByRole('group', { name: 'Rangement des grains' })
   await rangement.getByRole('button', { name: 'Volume' }).click()
@@ -158,7 +158,7 @@ test('les graphiques se manipulent au clavier, et l\'adresse garde la sélection
   await q.locator('#grains .bulle').waitFor()
   await rangement.getByRole('button', { name: 'Lien' }).click()
   await dessus.waitFor({ state: 'detached' })
-  await q.locator('#grains').getByText(/Lien de 0,5 sur/).waitFor()
+  await q.locator('#grains').getByText(/Force mesurée\s: 0,5/).waitFor()
   // Une mesure négative ne se dessine pas en surfaces.
   await q.locator('.mesures').getByRole('button', { name: /^Marge/ }).click()
   await q.getByRole('group', { name: 'Forme du croisement' }).waitFor({ state: 'detached' })
@@ -295,8 +295,8 @@ test('à l\'accueil, le titre reste sous le menu et le bouton reste visible, mê
 test('l\'assistant répond aux questions fréquentes, et reste utile sans IA', async () => {
   const page = await contexte.newPage()
   await page.goto(`${SITE}/confidentialite`)
-  const ouvrir = page.getByRole('button', { name: 'Une question ?' })
-  await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__)
+  const ouvrir = page.getByRole('button', { name: 'Aide', exact: true })
+  await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { polling: 50 })
   await ouvrir.click()
   const boite = page.getByRole('dialog', { name: 'Une question sur Tamis ?' })
   await boite.getByRole('button', { name: 'Est-ce gratuit ?' }).click()

@@ -131,14 +131,14 @@ onBeforeUnmount(() => arret?.abort())
       <TamisAnime class="toile" mode="progres" :progres="progres" aria-hidden="true" />
       <div class="commande">
         <button v-if="!enCours" class="btn blanc" type="button" @click="lancer">
-          {{ resultat || erreur ? 'Relancer l\'essai (9,4 Mo)' : 'Lancer l\'essai (9,4 Mo)' }}
+          {{ resultat || etats.includes('echec') ? 'Relancer l\'essai (9,4 Mo)' : 'Lancer l\'essai (9,4 Mo)' }}
         </button>
         <button v-else class="btn contour" type="button" @click="arret?.abort()">Arrêter l'essai</button>
         <p>{{ enCours ? 'Vous pouvez arrêter à tout moment.' : 'L\'envoi utilise votre connexion internet : préférez le Wi-Fi.' }}</p>
       </div>
     </div>
 
-    <p v-if="erreur" class="erreur" role="alert"><strong>× Essai interrompu.</strong> {{ erreur }}</p>
+    <AvisErreur v-model="erreur" class="erreur" />
 
     <Transition name="resultat">
       <section v-if="resultat" class="resultat">

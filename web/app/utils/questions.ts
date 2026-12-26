@@ -8,6 +8,7 @@ export const PAGES_AIDE: Record<string, string> = {
   '/connexion': 'Ouvrir la connexion',
   '/confidentialite': 'Lire la page Confidentialité',
   '/conditions': 'Lire les conditions',
+  '/contact': 'Écrire à l\'auteur',
   '/mentions-legales': 'Voir les mentions légales',
 }
 
