@@ -22,8 +22,8 @@ const adresse = computed(() => SITE + (route.path === '/' ? '/' : route.path.rep
 useHead({ link: [{ rel: 'canonical', href: adresse }] })
 useSeoMeta({
   ogUrl: adresse, ogType: 'website', ogLocale: 'fr_FR', ogSiteName: 'Tamis',
-  ogImage: `${SITE}/partage.png`, ogImageWidth: 1200, ogImageHeight: 630,
-  ogImageAlt: 'Tamis : des données brutes aux décisions justifiées',
+  ogImage: `${SITE}/partage-tamis.png`, ogImageWidth: 1200, ogImageHeight: 630,
+  ogImageAlt: 'Tamis : des données brutes aux décisions justifiées. À droite, une décision de la démo : un savon qui fait perdre un million de FCFA.',
   twitterCard: 'summary_large_image',
 })
 </script>

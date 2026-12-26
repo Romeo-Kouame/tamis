@@ -125,7 +125,7 @@ Le pipeline du prototype est simplifié : ces mesures seront refaites avec le vr
 
 Le compte Neon est géré par Vercel : la base `tamis-db` a été créée depuis Vercel et se gère depuis son tableau de bord. Elle n'est pas reliée au projet web, qui ne doit pas accéder aux données. Railway ne reçoit que l'accès `tamis_api`.
 
-L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 12 essais par heure, dont 4 par visiteur. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
+L'essai public n'accepte qu'un fichier fictif, reconnu par son empreinte SHA-256, et 60 essais par heure, dont 20 par adresse IP : une classe sur le même réseau partage une seule adresse. Ce compteur est en mémoire : il repart de zéro à chaque redémarrage du service.
 
 **Mesures de l'API finale (25 décembre 2026)**, service `tamis-api`, 0,5 Go et 1 processeur :
 
@@ -354,7 +354,7 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 
 - Modèle `openai/gpt-oss-20b` : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (`groq-assistant`), avec les mêmes plafonds.
 - La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, numéros des passages utilisés. Un texte avec une adresse web, ou sans source valable, est rejeté.
-- 12 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.
+- 30 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.
 - IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.
 
 ### Recherche dans la documentation (RAG)

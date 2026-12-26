@@ -40,7 +40,7 @@ class Services:
         self.per_sender = RateLimiter(60, 3600)  # fichiers reçus, même refusés
         self.per_address = RateLimiter(120)
         self.helper: Assistant | None = open_helper(settings, database)
-        self.questions = RateLimiter(12, 3600)
+        self.questions = RateLimiter(30, 3600)
         self.ai_choices = RateLimiter(20, 3600)
         self.key_requests = RateLimiter(3, 3600)
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Image affichée sous le lien du site (WhatsApp, LinkedIn…) : à photographier en 1200 × 630 vers web/public/partage-tamis.png. Les barres sont la marge mensuelle du savon parfumé dans la démo. -->
+<html lang="fr">
+<meta charset="utf-8">
+<title>Image de partage</title>
+<style>
+@font-face { font-family: Mona; src: url(../../web/node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2); font-weight: 200 900; font-stretch: 75% 125%; }
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(70% 110% at 78% 0, #4a57d6, transparent 72%), #2a349f; color: #fff; font-family: Mona; }
+canvas { position: absolute; inset: 0; }
+.marque { position: absolute; left: 60px; top: 52px; display: flex; align-items: center; gap: 22px; font-size: 66px; font-weight: 800; letter-spacing: -.03em; }
+h1 { position: absolute; left: 60px; top: 192px; width: 600px; font-size: 73px; line-height: 1.02; font-weight: 850; letter-spacing: -.035em; font-stretch: 108%; }
+.maille { position: absolute; left: 0; right: 0; bottom: 64px; height: 20px; border-block: 1.5px solid #aab1ff; background: repeating-linear-gradient(45deg, #aab1ff 0 1.5px, transparent 1.5px 13px), repeating-linear-gradient(-45deg, #aab1ff 0 1.5px, #14173a 1.5px 13px); }
+.carte { position: absolute; right: 60px; top: 92px; width: 440px; height: 494px; padding: 34px 34px 0; border-radius: 26px; background: #d8f24a; color: #14173a; transform: rotate(2.5deg); box-shadow: 0 26px 60px #0b0f3a80; }
+.carte strong { display: block; font-size: 45px; line-height: 1.04; font-weight: 850; letter-spacing: -.035em; }
+.barres { display: flex; gap: 8px; height: 214px; margin-top: 28px; border-top: 5px solid #14173a; }
+.barres i { flex: 1; background: #14173a; border-radius: 0 0 5px 5px; }
+.carte small { position: absolute; left: 34px; bottom: 24px; font-size: 24px; font-weight: 600; }
+</style>
+<canvas width="1200" height="630"></canvas>
+<div class="maille"></div>
+<div class="marque">
+  <svg width="72" height="72" viewBox="0 0 30 30" id="logo"></svg>Tamis
+</div>
+<h1>Des données brutes aux décisions justifiées</h1>
+<div class="carte">
+  <strong>Ce savon fait perdre 1 million de FCFA</strong>
+  <div class="barres"></div>
+  <small>Démo, données fictives</small>
+</div>
+<script>
+const MARGES = [-48730, -35614, -113760, -77536, -84899, -93013, -70947, -120498, -102115, -78433, -103774, -94860]
+const bas = Math.min(...MARGES)
+document.querySelector('.barres').innerHTML = MARGES.map(m => `<i style="height:${Math.round(m / bas * 100)}%"></i>`).join('')
+logo.innerHTML = Array.from({ length: 9 }, (_, i) => `<circle cx="${5 + i % 3 * 10}" cy="${5 + Math.floor(i / 3) * 10}" r="3.9" fill="${i === 4 ? '#d8f24a' : '#fff'}"/>`).join('')
+let g = 7
+const h = () => (g = g * 16807 % 2147483647) / 2147483647
+const c = document.querySelector('canvas').getContext('2d')
+for (let i = 0; i < 90; i++) {
+  c.fillStyle = ['#fff', '#aab1ff', '#7e88f0', '#5b67dc'][Math.floor(h() * 4)]
+  const x = 560 + h() * 640, y = h() * 530, r = 3 + h() * 7
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.fill()
+}
+for (let x = 14; x < 1200; x += 24) for (let y = 0; y < 2; y++) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, 588 + y * 24, 8, 0, 7); c.fill() }
+</script>

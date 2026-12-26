@@ -970,13 +970,13 @@
   ]
  },
  "02-TRD#assistant-du-site": {
-  "mark": "5aa132425b0c",
+  "mark": "f81974b09405",
   "questions": [
-   "Quelle URL doit-on appeler pour poser une question ?",
-   "Quel modèle d'IA alimente le service ?",
-   "Est-ce que mon quota personnel est affecté par les réponses ?",
-   "Combien de requêtes puis-je envoyer chaque heure ?",
-   "Que se passe-t-il si le moteur d'IA est indisponible ?"
+   "Comment accéder à l'API ?",
+   "Est-ce que je peux poser plus de 30 questions par heure ?",
+   "Quel modèle est utilisé et ça compte-t-il dans mon quota ?",
+   "Quelle taille maximale a la réponse ?",
+   "Que se passe-t-il si le service est hors ligne ?"
   ]
  },
  "02-TRD#recherche-dans-la-documentation-rag": {

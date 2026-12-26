@@ -20,9 +20,9 @@ one_at_a_time = asyncio.Lock()
 
 # Essai public : le navigateur envoie un fichier fictif connu d'avance, et rien d'autre.
 ESSAI_SHA256 = "143379b6db45fc90b0d31e7bff9a67b585761de0d8b0a597a19a2d83c8f2802b"
-ESSAIS_PAR_HEURE = 12
+ESSAIS_PAR_HEURE = 60
 jetons: dict[str, float] = {}
-PAR_VISITEUR = 4
+PAR_VISITEUR = 20  # une classe derrière la même box partage une seule adresse
 emissions: deque[tuple[float, str]] = deque()
 
 

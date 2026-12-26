@@ -126,8 +126,8 @@ def test_only_the_site_can_ask(ask: Callable[..., Any]) -> None:
 
 
 def test_a_visitor_is_limited_alone(ask: Callable[..., Any]) -> None:
-    codes = [ask(GOOD, ASKED, **RELAY, **{"X-Visitor-IP": "1.1.1.1"})[0] for _ in range(13)]
-    assert [c.status_code for c in codes] == [200] * 12 + [429]
+    codes = [ask(GOOD, ASKED, **RELAY, **{"X-Visitor-IP": "1.1.1.1"})[0] for _ in range(31)]
+    assert [c.status_code for c in codes] == [200] * 30 + [429]
     assert 0 < int(codes[-1].headers["retry-after"]) <= 3600
     assert ask(GOOD, ASKED, **RELAY, **{"X-Visitor-IP": "2.2.2.2"})[0].status_code == 200
 
