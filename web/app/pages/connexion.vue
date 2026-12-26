@@ -142,7 +142,7 @@ const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> 
 :root:not(.change-theme) .page { view-transition-name: scene; }
 /* Deux lueurs, derrière, montrent que la plaque est translucide. */
 .tamis { position: absolute; z-index: -1; inset: 0 calc(var(--bord) + 440px + 24px) 0 var(--bord); }
-.page::before { content: ""; position: absolute; z-index: -1; right: max(-60px, (100vw - var(--large)) / 2 - 140px); width: 560px; height: 100%; background: radial-gradient(circle 190px at 78% 24%, #6fd3ffb3, transparent), radial-gradient(circle 210px at 40% 84%, #d8f24a8c, transparent); }
+.page::before { content: ""; position: absolute; z-index: -1; right: calc(max(-60px, (100vw - var(--large)) / 2 - 140px) - 100px); width: 660px; height: 100%; background: radial-gradient(circle 190px at 437px 24%, #6fd3ffb3, transparent), radial-gradient(circle 210px at 224px 84%, #d8f24a8c, transparent); }
 .verre {
   --action: #fff; --marque: #ffffff2b;
   display: grid; gap: 18px; justify-self: end; width: min(440px, 100%); padding: 32px;
