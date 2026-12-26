@@ -30,6 +30,7 @@ SUFFIX = ".zip.age"
 # effacée doit l'être partout.
 TABLES = (
     "clients", "jobs", "job_reviews", "recipes", "usage_daily", "llm_usage_daily", "visits_daily",
+    "events_daily",
 )  # fmt: skip
 router = APIRouter(prefix="/maintenance/backup", include_in_schema=False)
 

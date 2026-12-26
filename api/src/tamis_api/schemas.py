@@ -1,10 +1,10 @@
 """Formes des requêtes et des réponses. Elles alimentent aussi la documentation interactive."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
 
 JobStatus = Literal["queued", "running", "awaiting_review", "completed", "failed", "expired"]
 Step = Literal["import", "diagnose", "propose", "clean", "analyze", "decide", "export"]
@@ -385,6 +385,83 @@ class FileToken(BaseModel):
 class Backup(BaseModel):
     bytes: int
     kept: int
+
+
+# --- Tableau de bord ---
+
+
+class Figure(BaseModel):
+    now: int
+    before: int | None = Field(description="Période précédente ; `null` si elle est incomplète.")
+
+
+class OverviewDay(BaseModel):
+    day: date
+    visits: int
+    jobs: int
+    keys: int
+    accounts: int
+    requests: int
+    own_jobs: int
+
+
+class ToDo(BaseModel):
+    key_requests: int
+    messages: int
+    errors: int
+
+
+class Funnel(BaseModel):
+    visits: int
+    asked: int = Field(description="Demandes de clé et comptes ouverts.")
+    granted: int = Field(description="Clés données et comptes ouverts.")
+    active: int = Field(description="Clés et comptes qui ont lancé au moins une analyse.")
+
+
+class Health(BaseModel):
+    completed: int
+    failed: int
+    waiting: int = Field(description="En attente d'une réponse.")
+    seconds: float | None = Field(description="Durée médiane du calcul final.")
+
+
+class AiQuota(BaseModel):
+    calls: int
+    max_calls: int
+    tokens: int
+    max_tokens: int
+
+
+class Overview(BaseModel):
+    days: int
+    since: date = Field(description="Premier jour compté.")
+    visits: Figure
+    jobs: Figure = Field(description="Analyses des autres, sans celles du propriétaire.")
+    keys: Figure
+    accounts: Figure
+    own_jobs: int
+    daily: list[OverviewDay]
+    todo: ToDo
+    funnel: Funnel
+    health: Health
+    ai: AiQuota | None = Field(description="Part du quota du jour ; `null` sans IA.")
+
+
+class NewAnnouncement(Input):
+    text: Annotated[Text, Field(min_length=1, max_length=160)]
+    link: (
+        Annotated[str, Field(max_length=300, pattern=r"^(/([^/\\\s]\S*)?|https://[^\s]+)$")] | None
+    ) = Field(default=None, description="Une page du site, comme `/demo`, ou une adresse https.")
+    starts_at: AwareDatetime | None = Field(default=None, description="Absent : tout de suite.")
+    ends_at: AwareDatetime
+
+
+class Announcement(BaseModel):
+    id: UUID
+    text: str
+    link: str | None
+    starts_at: datetime
+    ends_at: datetime
 
 
 class Purge(BaseModel):

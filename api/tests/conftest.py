@@ -68,7 +68,7 @@ def start(database: str, tmp_path: Path) -> Iterator[Callable[..., Tamis]]:
         db.execute(
             "TRUNCATE clients, login_failures, llm_usage_daily, key_requests, messages,"
             " subscribers, visitors, visits_daily, login_codes, accounts_daily,"
-            " browser_errors CASCADE"
+            " browser_errors, events_daily, announcements CASCADE"
         )
     opened = []
 

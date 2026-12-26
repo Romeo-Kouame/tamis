@@ -7,6 +7,7 @@ from fastapi import APIRouter, Request, Response
 
 from tamis_api.access import COOKIE, Anyone, Member, Owner, RelayOnly, Shared, address, limit
 from tamis_api.errors import ApiError, invalid, not_found
+from tamis_api.overview import count_event
 from tamis_api.schemas import (
     CreatedKey,
     FileToken,
@@ -181,11 +182,13 @@ def request_key(asked: KeyRequest, request: Request, shared: Shared) -> None:
         if waiting >= MAX_REQUESTS:
             message = "Trop de demandes en attente. Écrivez à l'auteur par e-mail."
             raise ApiError(429, "too_many_requests", message, {"Retry-After": "86400"})
-        db.execute(
+        new = db.execute(
             "INSERT INTO key_requests (name, email, reason) VALUES (%s, %s, %s)"
             " ON CONFLICT DO NOTHING",
             [asked.name, asked.email.lower(), asked.reason],
-        )
+        ).rowcount
+        if new:
+            count_event(db, "request")
 
 
 @router.get("/key-requests", tags=["Propriétaire"], summary="Lister les demandes de clé")
