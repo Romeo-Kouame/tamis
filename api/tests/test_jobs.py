@@ -6,6 +6,7 @@ import subprocess
 import sys
 import threading
 import time
+import zipfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -325,6 +326,26 @@ def test_downloads(tamis: Tamis, sales: bytes) -> None:
         assert answer.headers["content-disposition"].startswith('attachment; filename="tamis-')
         assert answer.headers["cache-control"] == "no-store"
     assert tamis.http.get(f"/v1/jobs/{job}/files/source", headers=awa).status_code == 422
+
+
+def test_old_analysis_gets_its_slides(tamis: Tamis, sales: bytes, tmp_path: Path) -> None:
+    awa = tamis.key()
+    job = tamis.send(awa, sales, mode="auto").json()["id"]
+    tamis.work()
+    [slides] = tmp_path.glob(f"**/{job}/slides.pptx")
+    first = tamis.http.get(f"/v1/jobs/{job}/files/pptx", headers=awa).content
+    slides.unlink()  # comme une analyse d'avant cet export
+    answer = tamis.http.get(f"/v1/jobs/{job}/files/pptx", headers=awa)
+    assert answer.status_code == 200
+    assert slides.exists()
+
+    def pages(content: bytes) -> dict[str, bytes]:
+        with zipfile.ZipFile(io.BytesIO(content)) as deck:
+            return {
+                n: deck.read(n) for n in deck.namelist() if n.endswith(".xml") and "/slides/" in n
+            }
+
+    assert pages(answer.content) == pages(first) != {}
 
 
 def test_expired_analysis(tamis: Tamis, sales: bytes) -> None:
