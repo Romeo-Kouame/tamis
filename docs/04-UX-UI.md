@@ -222,6 +222,8 @@ Un état associe toujours couleur, signe et mot.
 | **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant |
 | **Décisions** | Carte citron avec la preuve intégrée | Les autres en dessous, plus discrètes, avec un aperçu réel de leur graphique sur ordinateur |
 | **Tableau de bord** | Indicateurs, puis courbe | Graphiques liés et cliquables, filtres actifs toujours visibles |
+| **Et si ?** | Le total après changement | Curseurs à gauche, barres avant et après à droite ; citron si le total monte, rouge s'il baisse. Sur téléphone, le total reste en vue |
+| **Présentation** | Une phrase et son graphique | Plein écran indigo dans les deux thèmes ; les mêmes 400 grains passent d'un graphique au suivant ; hauteur des colonnes proportionnelle aux valeurs |
 | **Qualité** | Score avant et après | Carte du nettoyage traversée par la maille, trajet des lignes, journal en tableau |
 | **Exports** | Trois lignes de téléchargement | Contenu, format et taille de chaque fichier |
 | **Clés API** | Tableau | Clé nouvelle dans une fenêtre, bouton « Copier » |

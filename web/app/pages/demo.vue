@@ -4,11 +4,12 @@ const VUES = {
   corrections: { titre: 'Que faut-il corriger ?', page: 'Démo : les corrections à valider' },
   decisions: { titre: '', page: 'Démo : les décisions et leurs preuves' },
   tableau: { titre: '', page: 'Démo : le tableau de bord' },
+  simulation: { titre: '', page: 'Démo : et si vous changiez un prix ?' },
   qualite: { titre: '', page: 'Démo : la qualité des données' },
   exports: { titre: '', page: 'Démo : les fichiers à télécharger' },
 } as const
 type Vue = keyof typeof VUES
-const FORMES_VUES: Record<Vue, Forme> = { fichier: 'fichier', corrections: 'entonnoir', decisions: 'coche', tableau: 'barres', qualite: 'bouclier', exports: 'depot' }
+const FORMES_VUES: Record<Vue, Forme> = { fichier: 'fichier', corrections: 'entonnoir', decisions: 'coche', tableau: 'barres', simulation: 'balance', qualite: 'bouclier', exports: 'depot' }
 const ETAPES = [{ nom: 'Vérifier le fichier', vue: 'fichier' }, { nom: 'Valider les corrections', vue: 'corrections' }, { nom: 'Lire le résultat', vue: 'decisions' }] as const
 const FICHIERS = [
   { id: 'rapport.pdf', titre: 'Rapport', quoi: 'Décisions, graphiques, qualité et corrections, prêts à partager.', format: 'PDF' },

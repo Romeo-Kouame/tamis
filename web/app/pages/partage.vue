@@ -19,7 +19,7 @@ async function ouvrir() {
 }
 onMounted(ouvrir)
 watch(() => route.hash, ouvrir)
-const forme = computed<Forme>(() => ({ tableau: 'barres', qualite: 'bouclier' } as Record<string, Forme>)[String(route.query.vue)] ?? 'coche')
+const forme = computed<Forme>(() => ({ tableau: 'barres', simulation: 'balance', qualite: 'bouclier' } as Record<string, Forme>)[String(route.query.vue)] ?? 'coche')
 </script>
 
 <template>

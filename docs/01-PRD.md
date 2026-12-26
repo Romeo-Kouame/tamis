@@ -167,6 +167,24 @@ Ajouté le 25 décembre 2026.
 - **Demande de clé** : un formulaire, une page de remerciement, et la liste des demandes chez le propriétaire, prévenu par e-mail.
 - **Compteur de visites** sur l'accueil : un vrai total, parti de zéro, une visite par personne et par jour, sans cookie. Il s'affiche à partir de 50 visites.
 
+### F15. Simulateur « Et si ? »
+
+Ajouté le 26 décembre 2026.
+
+- On change le prix, les coûts ou les quantités d'une valeur (un produit, une ville), de plusieurs, ou de toutes. Le total se recalcule aussitôt, avec le total d'aujourd'hui à côté.
+- Calcul exact sur les ventes passées : marge simulée = (ventes × prix − coûts × coût) × quantités. Ce n'est pas une prévision : la réaction des clients est une hypothèse de l'utilisateur, et l'écran le dit.
+- Il donne le changement de prix qui ramène une perte à zéro, et les quantités qu'on peut perdre avant de gagner moins qu'aujourd'hui.
+- Les colonnes de ventes, de marge ou de coût sont reconnues par leur nom, et modifiables. Sans elles, seules les quantités se règlent.
+- L'essai est gardé dans l'adresse de la page.
+
+### F16. Mode présentation
+
+Ajouté le 26 décembre 2026.
+
+- Le résultat en plein écran, une décision par écran, avec son graphique, l'action conseillée et le niveau de confiance. Un dernier écran résume le tout.
+- L'essai réglé dans « Et si ? » a son propre écran.
+- Se pilote au clavier, à la souris ou au doigt. Disponible dans la démo, pour vos analyses et dans un lien partagé.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |

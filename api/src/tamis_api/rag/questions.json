@@ -69,6 +69,26 @@
    "Le chatbot du site voit-il les données analysées ?"
   ]
  },
+ "fiche#simuler-un-changement-de-prix-de-coût-ou-de-quantités": {
+  "mark": "9d19bfffc3e7",
+  "questions": [
+   "Comment tester une hausse de tarif ?",
+   "Et si je baisse la depense d'un article, que se passe-t-il ?",
+   "Peut-on voir a quel moment un article devient rentable ?",
+   "Le calcul utilise-t-il les transactions historiques uniquement ?",
+   "Quel indicateur montre le tarif ou le deficit devient nul ?"
+  ]
+ },
+ "fiche#présenter-un-résultat-en-réunion": {
+  "mark": "13b335547bcf",
+  "questions": [
+   "Comment afficher le rapport en affichage maximal ?",
+   "Puis-je faire defiler les diapositives avec le clavier ?",
+   "Quel indicateur montre la certitude de la recommandation ?",
+   "Le bouton de visualisation ouvre-t-il chaque recommandation separément ?",
+   "Comment quitter la vue agrandie ?"
+  ]
+ },
  "fiche#comparer-deux-fichiers-ou-deux-périodes": {
   "mark": "ad948178fd16",
   "questions": [
@@ -727,6 +747,26 @@
    "Est-ce que chaque résultat indique son origine ?",
    "Que se passe-t-il si la demande dépasse le champ prévu ?",
    "Mes interrogations sont-elles conservées quelque part ?"
+  ]
+ },
+ "01-PRD#f15-simulateur--et-si": {
+  "mark": "34c4764269ac",
+  "questions": [
+   "Est-il possible d'ajuster le tarif d'un article et voir le resultat immediatement ?",
+   "Comment definir une hypothese de comportement client dans le simulateur ?",
+   "Le calcul utilise-t-il les donnees historiques uniquement ?",
+   "Quelle formule applique-t-on pour estimer le benefice simule ?",
+   "L'URL conserve-t-elle les parametres de la simulation ?"
+  ]
+ },
+ "01-PRD#f16-mode-présentation": {
+  "mark": "55370c83db06",
+  "questions": [
+   "Peut-on parcourir chaque recommandation en affichage maximal ?",
+   "Comment acceder a la vue recapitulatif a la fin ?",
+   "Le mode de navigation accepte-t-il la souris ainsi que le tactile ?",
+   "Quel composant montre le degre de certitude de chaque option ?",
+   "Est-ce que le lien partage garde les reglages de la vue presentee ?"
   ]
  },
  "01-PRD#6-place-de-lia": {

@@ -3,7 +3,7 @@
    Hors de la page, sans calcul de style ni de mise en page : c'est ce qui garde l'animation fluide sur un petit téléphone. */
 import { adoucir, animer } from './mouvement.ts'
 
-export type Teinte = 's1' | 's2' | 'encre' | 'fond' | 'sur-citron'
+export type Teinte = 's1' | 's2' | 'encre' | 'fond' | 'sur-citron' | 'citron'
 export interface Trace {
   cle: string
   x: number, y: number, l: number, h: number
