@@ -1,13 +1,14 @@
 /* Un compte, de l'adresse e-mail à sa suppression. Le test tient la boîte d'envoi : aucun message ne sort.
    Mêmes variables que parcours.test.ts, qui doit être passé avant. Sans 3D, comme visiteur.test.ts. */
 import assert from 'node:assert/strict'
+import { createServer as serveurHttp, type Server as ServeurHttp } from 'node:http'
 import { createServer, type Server } from 'node:net'
 import { after, before, test } from 'node:test'
 import { type Browser, chromium, type Page } from 'playwright-core'
 
-const { SITE = 'http://127.0.0.1:3111', EMAIL = 'moi@exemple.test', MOT_DE_PASSE = 'mot-de-passe-test' } = process.env
-const AWA = 'awa@exemple.test'
-let navigateur: Browser, page: Page, boite: Server
+const { SITE = 'http://localhost:3111', EMAIL = 'moi@exemple.test', MOT_DE_PASSE = 'mot-de-passe-test' } = process.env
+const AWA = 'awa@exemple.test', KOFFI = 'koffi@gmail.com'
+let navigateur: Browser, page: Page, boite: Server, google: ServeurHttp
 const erreurs: string[] = [], messages: string[] = []
 
 /* Le strict nécessaire du protocole SMTP. */
@@ -38,6 +39,29 @@ const tenirBoite = () => createServer((prise) => {
     }
   })
 })
+/* Google, réduit à ses deux adresses : le choix du compte, puis le jeton. */
+let compteGoogle = KOFFI, refuse = false
+function tenirGoogle() {
+  let nonce: string | null
+  return serveurHttp((demande, reponse) => {
+    const { pathname, searchParams: q } = new URL(demande.url!, 'http://google')
+    if (pathname === '/choix') {
+      nonce = q.get('nonce')
+      assert.equal(q.get('scope'), 'openid email')
+      const suite = new URLSearchParams({ state: q.get('state')!, ...(refuse ? { error: 'access_denied' } : { code: 'un-code' }) })
+      return void reponse.writeHead(302, { location: `${q.get('redirect_uri')}?${suite}` }).end()
+    }
+    const dit = { iss: 'https://accounts.google.com', aud: 'tamis-essai', exp: Date.now() / 1000 + 60, nonce, email: compteGoogle, email_verified: true }
+    reponse.setHeader('Content-Type', 'application/json')
+    reponse.end(JSON.stringify({ id_token: `e30.${Buffer.from(JSON.stringify(dit)).toString('base64url')}.x` }))
+  })
+}
+/* Un appareil avec lecteur d'empreinte, qui reconnaît toujours son propriétaire. */
+async function donnerLecteur(p: Page) {
+  const cdp = await p.context().newCDPSession(p)
+  await cdp.send('WebAuthn.enable')
+  await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } })
+}
 /** Le code du dernier message, une fois arrivé. */
 async function dernierCode(rang: number) {
   for (let i = 0; i < 100 && messages.length < rang; i++) await new Promise(r => setTimeout(r, 100))
@@ -53,12 +77,15 @@ async function onglet() {
 }
 before(async () => {
   boite = tenirBoite().listen(2525, '127.0.0.1')
+  google = tenirGoogle().listen(2526, '127.0.0.1')
   navigateur = await chromium.launch({ channel: 'chrome', args: ['--disable-3d-apis'] })
   page = await onglet()
+  await donnerLecteur(page)
 })
 after(async () => {
   await navigateur?.close()
   boite?.close()
+  google?.close()
 })
 const tient = () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
 const menu = (p: Page) => p.getByRole('navigation', { name: 'Menu principal' })
@@ -85,10 +112,18 @@ test('un code reçu par e-mail ouvre un compte, une fois les règles acceptées'
   assert.equal(new URL(page.url()).pathname, '/connexion')
   await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: 'Créer mon compte' }).click()
-  await page.waitForURL('**/analyses/nouvelle')
+  await page.getByRole('heading', { name: 'Plus vite la prochaine fois' }).waitFor()
+  assert.equal(await tient(), 0)
+  await page.getByRole('button', { name: 'Activer' }).click()
+  await page.waitForURL(u => u.pathname === '/analyses/nouvelle')
   await page.getByText('Il vous reste 5\u00a0analyses aujourd\'hui.').waitFor()
   const cookie = (await page.context().cookies()).find(c => c.name === 'tamis_session')!
   assert.ok(cookie.httpOnly && cookie.sameSite === 'Strict')
+  // On reste connecté 90 jours, et l'accueil le sait.
+  assert.ok(Math.abs(cookie.expires - Date.now() / 1000 - 90 * 86400) < 600)
+  await page.goto(SITE)
+  await page.getByRole('button', { name: 'Votre compte' }).waitFor()
+  await page.goto(`${SITE}/analyses/nouvelle`)
 })
 
 test('un compte analyse son fichier et suit ce qui lui reste', async () => {
@@ -138,14 +173,77 @@ test('le propriétaire voit le compte, le bloque, puis le débloque', async () =
   await chef.context().close()
 })
 
-test('on revient avec un nouveau code, puis on supprime son compte', async () => {
-  await page.getByLabel('Email').fill(AWA)
-  await page.getByRole('button', { name: 'Recevoir mon code' }).click()
+test('on revient d\'un geste, avec son empreinte', async () => {
+  // Cet appareil connaît l'adresse : rien à taper, aucun e-mail à attendre.
+  await page.getByRole('button', { name: /^Continuer/ }).getByText(AWA).waitFor()
+  assert.equal(await tient(), 0)
+  await page.getByRole('button', { name: /^Continuer/ }).click()
+  await page.waitForURL(u => u.pathname === '/compte')
+  assert.equal(messages.length, 1)
+  await page.getByRole('button', { name: /^Retirer la clé/ }).click()
+  await page.getByText('Clé retirée').waitFor()
+  await page.getByRole('button', { name: 'Fermer ma session' }).click()
+  await page.waitForURL(u => u.pathname === '/')
+  await page.goto(`${SITE}/connexion?suite=/compte`)
+})
+
+test('Google ouvre un compte, et une adresse qu\'il ne gère pas passe par un code', async () => {
+  const p = await onglet()
+  refuse = true
+  await p.goto(`${SITE}/connexion?suite=/suivi`)
+  await p.getByRole('link', { name: 'Continuer avec Google' }).click()
+  await p.getByText('Vous avez quitté Google avant la fin.').waitFor()
+  refuse = false
+  await p.getByRole('link', { name: 'Continuer avec Google' }).click()
+  await p.getByRole('heading', { name: 'Une dernière chose' }).waitFor()
+  await p.getByRole('checkbox').check()
+  await p.getByRole('button', { name: 'Créer mon compte' }).click()
+  await p.waitForURL(u => u.pathname === '/suivi')
+  await p.goto(`${SITE}/compte`)
+  await p.locator('main').getByText(KOFFI).waitFor()
+  // Un retour que ce navigateur n'a pas demandé n'ouvre rien.
+  await p.goto(`${SITE}/api/google/retour?code=x&state=y`)
+  await p.waitForURL(u => u.pathname !== '/api/google/retour')
+  await p.context().close()
+  const q = await onglet()
+  compteGoogle = 'koffi@yahoo.test'
+  await q.goto(`${SITE}/connexion`)
+  await q.getByRole('link', { name: 'Continuer avec Google' }).click()
+  await q.getByText('Google ne gère pas lui-même cette adresse.').waitFor()
+  assert.equal(await q.getByLabel('Email').inputValue(), compteGoogle)
+  assert.ok(!q.url().includes('koffi'))
+  // L'adresse vérifiée vient de la session chiffrée : le navigateur ne peut pas en donner une autre.
+  assert.equal(await q.evaluate(email => fetch('/api/v1/google', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, consent: true }) }).then(r => r.status), AWA), 400)
+  await q.context().close()
+})
+
+test('le lien de l\'e-mail évite de recopier le code, puis on supprime son compte', async () => {
+  await page.getByRole('button', { name: /^Continuer/ }).click()
   assert.equal(await page.getByRole('button', { name: /^Renvoyer le code dans \d+/ }).isDisabled(), true)
-  await page.getByLabel('Code').fill(await dernierCode(2))
+  await dernierCode(2)
+  const lien = /http:\/\/localhost:3111\/connexion#\S+/.exec(messages[1]!.replace(/=\r\n/g, '').replace(/=3D/g, '='))![0]
+  // Ouvert ailleurs, sur un appareil partagé : l'adresse est montrée avant d'entrer, et n'est pas retenue.
+  const autre = await onglet()
+  await autre.goto(lien)
+  await autre.locator('form').getByText(AWA).waitFor()
+  assert.equal(new URL(autre.url()).hash, '')
+  await autre.getByRole('checkbox', { name: 'Rester connecté' }).uncheck()
+  await autre.getByRole('button', { name: 'Ouvrir mon espace' }).click()
+  await autre.waitForURL(u => u.pathname === '/analyses')
+  assert.equal((await autre.context().cookies()).find(c => c.name === 'tamis_session')!.expires, -1)
+  assert.equal(await autre.evaluate(() => localStorage.getItem('tamis-connu')), null)
+  await page.goto(`${SITE}/connexion?suite=/compte`)
+  await page.getByRole('button', { name: /^Continuer/ }).click()
+  await page.getByLabel('Code').fill(await dernierCode(3))
   await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: 'Plus tard' }).click()
   // Le compte existe déjà : les règles ne sont pas redemandées.
   await page.waitForURL(u => u.pathname === '/compte')
+  await page.getByRole('button', { name: 'Déconnecter' }).click()
+  await page.getByText('Vos autres appareils sont déconnectés.').waitFor()
+  await autre.goto(`${SITE}/analyses`)
+  await autre.waitForURL(u => u.pathname === '/connexion')
+  await autre.context().close()
   // La zone dangereuse est la dernière de la page, et demande de recopier un mot.
   assert.equal(await page.locator('main section').last().getByRole('heading').textContent(), 'Zone dangereuse')
   await page.getByRole('button', { name: 'Supprimer mon compte' }).click()
@@ -154,6 +252,7 @@ test('on revient avec un nouveau code, puis on supprime son compte', async () =>
   await page.getByLabel(/^Pour confirmer/).fill('supprimer')
   await oui.click()
   await page.waitForURL(u => u.pathname === '/')
+  assert.equal(await page.evaluate(() => localStorage.getItem('tamis-connu')), null)
   assert.equal(await page.evaluate(() => fetch('/api/v1/me').then(r => r.status)), 401)
   assert.deepEqual(erreurs, [])
 })

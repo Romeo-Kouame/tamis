@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* Mon compte, rangé comme des réglages de téléphone : le profil en haut, les rubriques à gauche, une ligne par réglage.
    Ce qui ne se rattrape pas est seul, tout en bas. */
-import { BookOpen, ChartNoAxesColumn, ChevronRight, CircleHelp, CirclePlay, Cookie, FileClock, LogOut, Mail, Palette, ShieldCheck, Target, Timer, TriangleAlert } from '@lucide/vue'
+import { BookOpen, ChartNoAxesColumn, ChevronRight, CircleHelp, CirclePlay, Cookie, FileClock, KeyRound, Mail, Palette, ShieldCheck, Target, Timer, TriangleAlert } from '@lucide/vue'
 
 definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Mon compte', robots: 'noindex' })
@@ -10,6 +10,7 @@ const { ouvert: cookies, choix } = useCookies(), { sortie, souci, quitter } = us
 const reste = computed(() => compte.value?.daily_quota ? Math.max(0, compte.value.daily_quota - compte.value.used_today) : null)
 const RUBRIQUES = computed(() => [
   ...(reste.value === null ? [] : [{ id: 'utilisation', nom: 'Utilisation', icone: ChartNoAxesColumn }]),
+  { id: 'connexion', nom: 'Connexion', icone: KeyRound },
   { id: 'preferences', nom: 'Préférences', icone: Palette },
   { id: 'donnees', nom: 'Vos données', icone: ShieldCheck },
   { id: 'aide', nom: 'Aide', icone: CircleHelp },
@@ -32,6 +33,7 @@ onBeforeUnmount(() => removeEventListener('scroll', suivre))
 const confirmation = useTemplateRef('confirmation')
 async function supprimer() {
   await appeler('me', { method: 'DELETE' })
+  retenir(null)
   await navigateTo('/', { replace: true })
   compte.value = null
 }
@@ -55,46 +57,50 @@ async function supprimer() {
     <div ref="corps" class="corps">
       <section v-if="reste !== null" id="utilisation" aria-labelledby="titre-utilisation">
         <h2 id="titre-utilisation">Utilisation</h2>
-        <div class="carte jour">
+        <div class="reglages jour">
           <p class="gros"><strong>{{ reste ? `Il vous reste ${compter(reste, 'analyse')} aujourd'hui` : 'Vos analyses du jour sont faites' }}</strong></p>
           <p class="jauge" aria-hidden="true"><i v-for="i in compte.daily_quota!" :key="i" :class="{ pris: i <= compte.used_today }" /></p>
           <p class="muet">{{ compte.used_today }} sur {{ compte.daily_quota }}. Le compteur repart chaque nuit, à minuit UTC : l'heure d'Abidjan.</p>
         </div>
       </section>
 
+      <section id="connexion" aria-labelledby="titre-connexion">
+        <h2 id="titre-connexion">Connexion</h2>
+        <ReglagesConnexion :sortie="sortie" @quitter="quitter" @souci="t => souci = t" />
+      </section>
+
       <section id="preferences" aria-labelledby="titre-preferences">
         <h2 id="titre-preferences">Préférences</h2>
-        <div class="carte">
-          <div class="ligne"><Palette :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Apparence</strong><span>{{ sombre ? 'Thème sombre' : 'Thème clair' }}</span></p><BoutonTheme /></div>
-          <button class="ligne" type="button" @click="cookies = true"><Cookie :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Cookies</strong><span>Mesure des visites {{ choix === 'oui' ? 'acceptée' : choix === 'non' ? 'refusée' : 'sans réponse' }}</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></button>
-          <button class="ligne" type="button" :disabled="sortie" @click="quitter"><LogOut :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>{{ sortie ? 'Fermeture…' : 'Fermer ma session' }}</strong><span>Sur cet appareil seulement</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></button>
+        <div class="reglages">
+          <div class="reglage"><Palette :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Apparence</strong><span>{{ sombre ? 'Thème sombre' : 'Thème clair' }}</span></p><BoutonTheme /></div>
+          <button class="reglage" type="button" @click="cookies = true"><Cookie :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Cookies</strong><span>Mesure des visites {{ choix === 'oui' ? 'acceptée' : choix === 'non' ? 'refusée' : 'sans réponse' }}</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></button>
         </div>
       </section>
 
       <section id="donnees" aria-labelledby="titre-donnees">
         <h2 id="titre-donnees">Vos données</h2>
-        <div class="carte">
-          <NuxtLink class="ligne" to="/analyses"><FileClock :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Fichiers et résultats</strong><span>Gardés 7 jours. Vous pouvez les effacer avant, depuis vos analyses.</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
-          <NuxtLink class="ligne" to="/suivi"><Target :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Décisions suivies</strong><span>Votre note, le nom du groupe et ses moyennes, gardés un an après leur dernière mesure.</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
-          <div class="ligne"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Adresse e-mail</strong><span>Elle sert à vous reconnaître et à recevoir vos codes, rien d'autre.</span></p></div>
-          <div v-if="compte.kind === 'account'" class="ligne"><Timer :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Compte oublié</strong><span>Sans visite pendant un an, il est supprimé.</span></p></div>
-          <NuxtLink class="ligne" to="/confidentialite#compte"><ShieldCheck :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Politique de confidentialité</strong><span>Tout ce que <b>Tamis</b> garde, et pourquoi</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
+        <div class="reglages">
+          <NuxtLink class="reglage" to="/analyses"><FileClock :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Fichiers et résultats</strong><span>Gardés 7 jours. Vous pouvez les effacer avant, depuis vos analyses.</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
+          <NuxtLink class="reglage" to="/suivi"><Target :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Décisions suivies</strong><span>Votre note, le nom du groupe et ses moyennes, gardés un an après leur dernière mesure.</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
+          <div class="reglage"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Adresse e-mail</strong><span>Elle sert à vous reconnaître et à recevoir vos codes, rien d'autre.</span></p></div>
+          <div v-if="compte.kind === 'account'" class="reglage"><Timer :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Compte oublié</strong><span>Sans visite pendant un an, il est supprimé.</span></p></div>
+          <NuxtLink class="reglage" to="/confidentialite#compte"><ShieldCheck :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Politique de confidentialité</strong><span>Tout ce que <b>Tamis</b> garde, et pourquoi</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
         </div>
       </section>
 
       <section id="aide" aria-labelledby="titre-aide">
         <h2 id="titre-aide">Aide</h2>
-        <div class="carte">
-          <NuxtLink class="ligne" to="/demo"><CirclePlay :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Démo</strong><span>Une analyse complète, expliquée étape par étape</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
-          <NuxtLink class="ligne" to="/documentation"><BookOpen :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Documentation</strong><span>Se servir de <b>Tamis</b> depuis un programme, et ses limites</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
-          <NuxtLink class="ligne" to="/contact"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Écrire à l'auteur</strong><span>Un problème, une idée</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
+        <div class="reglages">
+          <NuxtLink class="reglage" to="/demo"><CirclePlay :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Démo</strong><span>Une analyse complète, expliquée étape par étape</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
+          <NuxtLink class="reglage" to="/documentation"><BookOpen :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Documentation</strong><span>Se servir de <b>Tamis</b> depuis un programme, et ses limites</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
+          <NuxtLink class="reglage" to="/contact"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Écrire à l'auteur</strong><span>Un problème, une idée</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
         </div>
       </section>
 
       <section v-if="compte.kind === 'account'" id="danger" class="danger" aria-labelledby="titre-danger">
         <h2 id="titre-danger">Zone dangereuse</h2>
-        <div class="carte">
-          <div class="ligne">
+        <div class="reglages">
+          <div class="reglage">
             <p><strong>Supprimer mon compte</strong><span>Votre adresse, vos analyses et vos fichiers disparaissent aussitôt. Les liens de partage s'arrêtent. Rien ne peut être récupéré.</span></p>
             <button class="btn danger" type="button" @click="confirmation?.ouvrir()">Supprimer mon compte</button>
           </div>
@@ -120,18 +126,6 @@ h1 { font-size: clamp(27px, 2.6vw, 36px); }
 .corps { display: grid; gap: 32px; }
 section { display: grid; gap: 12px; scroll-margin-top: 8px; }
 h2 { padding-left: 4px; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
-.carte { overflow: clip; border: 1px solid var(--trait); border-radius: 18px; background: var(--surface); }
-.ligne { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 18px; width: 100%; min-height: 74px; padding: 12px 20px; border: 0; background: none; color: inherit; text-decoration: none; }
-.ligne + .ligne { border-top: 1px solid var(--trait); }
-.ligne > svg { color: var(--action); }
-.ligne > .fleche { color: var(--gris); transition: transform .2s var(--sortie); }
-.ligne p { display: grid; gap: 1px; text-align: left; hyphens: none; }
-.ligne strong { font-weight: 650; }
-.ligne span { color: var(--gris); font-size: 15px; line-height: 1.45; }
-.ligne:is(a, button) { cursor: pointer; transition: background .15s; }
-.ligne:is(a, button):hover { background: var(--brume); }
-.ligne:is(a, button):hover .fleche { transform: translateX(4px); }
-.ligne:focus-visible { outline-offset: -4px; border-radius: 16px; }
 .jour { display: grid; justify-items: start; gap: 16px; padding: 22px; }
 .jour p { text-align: left; }
 .gros { font-size: 20px; line-height: 1.3; }
@@ -142,8 +136,8 @@ h2 { padding-left: 4px; font-size: 21px; font-weight: 700; letter-spacing: -.01e
 /* --- Ce qui ne se rattrape pas --- */
 section.danger { margin-top: 20px; }
 .danger h2 { color: var(--err); }
-.danger .carte { border-color: var(--err); }
-.danger .ligne { grid-template-columns: minmax(0, 1fr) auto; }
+.danger .reglages { border-color: var(--err); }
+.danger .reglage { grid-template-columns: minmax(0, 1fr) auto; }
 @media (min-width: 960px) {
   .page { grid-template-columns: 236px minmax(0, 1fr); align-items: start; gap: 34px 48px; }
   .profil { grid-column: 1 / -1; }
@@ -156,7 +150,7 @@ section.danger { margin-top: 20px; }
 @media (max-width: 600px) {
   .profil { gap: 0 14px; }
   .avatar { width: 88px; height: 88px; margin: -40px 0 0 12px; font-size: 38px; }
-  .ligne { gap: 14px; padding-inline: 16px; }
-  .danger .ligne { grid-template-columns: minmax(0, 1fr); padding-block: 18px; }
+  .reglage { gap: 14px; padding-inline: 16px; }
+  .danger .reglage { grid-template-columns: minmax(0, 1fr); padding-block: 18px; }
 }
 </style>

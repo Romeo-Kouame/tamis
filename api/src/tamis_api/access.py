@@ -48,6 +48,7 @@ class Services:
         self.browser_errors = RateLimiter(20, 3600)
         self.codes = RateLimiter(10, 3600)
         self.code_checks = RateLimiter(30, 3600)
+        self.passkeys = RateLimiter(60, 3600)
 
 
 def services(request: Request) -> Services:

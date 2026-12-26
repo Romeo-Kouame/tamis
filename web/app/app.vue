@@ -7,6 +7,7 @@ onMounted(() => {
   animerBoutons()
 })
 const route = useRoute(), router = useRouter(), { choix } = useCookies()
+useReconnaissance()
 /* La connexion n'a ni pied de page ni bouton flottant : elle tient dans l'écran. */
 const nue = computed(() => !!route.meta.nu)
 /* Les pages privées du propriétaire ont leur menu sur le côté, et pas le pied de page des visiteurs. */

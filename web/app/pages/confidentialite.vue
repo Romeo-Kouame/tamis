@@ -29,6 +29,11 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>Il faut avoir 16 ans, ou l'accord de ses parents.</li>
     </ul>
     <p>Vous avez reçu un code sans l'avoir demandé ? Quelqu'un a saisi votre adresse, peut-être par erreur. Ignorez le message : sans le code, aucun compte n'est ouvert.</p>
+    <h2 id="entrer">Quand vous entrez avec Google ou une clé d'accès</h2>
+    <ul>
+      <li>Si vous choisissez « Continuer avec Google », Google nous confirme votre adresse et sait que vous utilisez Tamis. <mark>Nous ne demandons que l'adresse</mark> : ni votre nom, ni votre photo, ni vos contacts ne nous servent, et rien d'autre n'est gardé. Vous pouvez retirer cet accès dans les réglages de votre compte Google.</li>
+      <li>Si vous créez une clé d'accès, votre empreinte ou votre visage <mark>ne quittent jamais votre appareil</mark>. Le serveur garde une clé publique, qui ne permet pas de les retrouver, le nom du navigateur et la date du dernier usage. La clé s'efface depuis « Mon compte ».</li>
+    </ul>
     <h2 id="demande-cle">Quand vous demandez une clé</h2>
     <p>Le formulaire enregistre votre nom, votre e-mail, votre message et la date, <mark>avec votre accord</mark>, pour vous répondre. Seul l'auteur y a accès. La demande est effacée une fois traitée, au plus tard au bout de 60 jours, et n'est pas copiée dans les sauvegardes. La clé créée garde le nom que vous avez donné.</p>
     <h2 id="contact">Quand vous écrivez à l'auteur</h2>
@@ -58,7 +63,9 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>Votre réponse sur les cookies, pendant six mois, dans le stockage du navigateur. Elle ne nous est jamais envoyée.</li>
       <li>Votre choix de thème clair ou sombre, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.</li>
       <li>Le numéro de la dernière annonce que vous avez fermée, dans le stockage du navigateur, pour ne pas vous la remontrer. Il ne nous est jamais envoyé.</li>
-      <li>Un cookie nommé <code>tamis_session</code>, seulement si vous vous connectez à l'espace privé. Il dure 7 jours au plus et disparaît à la déconnexion.</li>
+      <li>Un cookie nommé <code>tamis_session</code>, seulement si vous vous connectez à l'espace privé. Il dure 90 jours, prolongés à chaque visite, un an au plus. Si vous ne restez pas connecté, il disparaît avec la fermeture du navigateur. La déconnexion l'efface.</li>
+      <li>Votre adresse e-mail et votre façon d'entrer, dans le stockage du navigateur, seulement si vous restez connecté sur cet appareil. Elles servent au bouton « Continuer » et restent après la déconnexion ; « Utiliser une autre adresse » les efface. Le navigateur note aussi qu'une session est ouverte, et si vous avez refusé la clé d'accès.</li>
+      <li>Un cookie nommé <code>tamis-google</code>, seulement si vous passez par Google. Il est chiffré et expire au bout de 10 minutes.</li>
       <li>Un cookie nommé <code>tamis-essai</code>, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.</li>
     </ul>
     <p>Ces éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.</p>

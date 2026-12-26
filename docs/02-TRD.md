@@ -297,6 +297,8 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /health` | État du service |
 | `POST /v1/followups`, `GET /v1/followups`, `DELETE /v1/followups/{id}` | Suivre une décision, lister ses suivis, en arrêter un |
 | `POST /v1/jobs/{id}/followups` | Mesurer les décisions suivies avec cette analyse |
+| `POST /v1/google` | Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur |
+| `/v1/passkeys`, `/v1/entry`, `DELETE /v1/sessions` | Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
 - **Attente** : avec `awaiting_review`, le champ `waiting_for` précise ce qui est attendu : `sheet`, `types` ou `corrections`.
@@ -397,15 +399,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 182 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 190 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 90 % | 94 % |
-| Par sens seulement | 75 % | 66 % |
+| Par mots seulement | 88 % | 94 % |
+| Par sens seulement | 75 % | 59 % |
 | Les deux | 92 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Aucun réglage de la recherche n'a suivi sa mesure. Une fois, il a servi d'alerte : les textes sur le suivi des décisions, mêlés à d'autres sections, l'avaient fait descendre à 88 % ; ils ont été rangés dans leurs propres sections. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : deux fois, des textes neufs mêlés à d'anciennes sections l'ont fait descendre, et ils ont été rangés dans leurs propres sections. La seconde fois, avec 190 passages, il restait à 84 % : la fusion a été réglée de nouveau. Les valeurs retenues sont les meilleures sur le premier jeu, qui seul a servi à choisir ; le contrôle est ensuite remonté à 91 %. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : deux questions de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 
@@ -419,7 +421,7 @@ Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et
 | Mot de passe | Argon2id ; réservé au propriétaire, créé en ligne de commande |
 | Code de connexion | 6 chiffres, 10 minutes, une seule utilisation, 5 essais. Empreinte calculée avec un secret absent de la base. Par heure : 5 codes par adresse e-mail, 10 codes et 30 vérifications par adresse IP. En tout, 200 codes par jour |
 | Réponse à une demande de code | Toujours la même : elle ne dit ni si l'adresse a un compte, ni si c'est celle du propriétaire |
-| Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures pour le propriétaire, 7 jours pour un compte, révocable côté serveur. Bloquer un compte coupe ses sessions |
+| Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures pour le propriétaire ; pour un compte, 90 jours prolongés à chaque visite, un an au plus, ou le temps d'ouverture du navigateur s'il ne veut pas rester connecté. Révocable côté serveur. Bloquer un compte coupe ses sessions |
 | Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture |
 | Limites par adresse | Un abonné IPv6, qui dispose de milliards d'adresses, compte pour un seul visiteur |
 | Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
@@ -459,13 +461,29 @@ Accepté pour l'instant : les sauvegardes sont chiffrées, mais pas signées (il
 
 1. Le site demande un code à l'API. Elle le crée, garde son empreinte et le rend **au serveur du site**, jamais au navigateur.
 2. Le serveur du site l'envoie par e-mail. Railway bloque l'envoi d'e-mails sur son offre gratuite ; [Vercel l'autorise](https://vercel.com/kb/guide/serverless-functions-and-smtp) sur les ports 465 et 587.
-3. L'e-mail part d'une boîte Gmail, avec un « mot de passe d'application » : il se révoque sans changer le mot de passe de la boîte.
+3. Le message contient aussi un lien qui évite de recopier le code. Le code y est placé après le dièse : ni Vercel ni aucun journal ne le voit. Le lien seul n'ouvre rien, il faut encore toucher un bouton : un antivirus qui visite les liens n'use pas le code.
+4. L'e-mail part d'une boîte Gmail, avec un « mot de passe d'application » : il se révoque sans changer le mot de passe de la boîte.
 
 - **Réglage** : `NUXT_COURRIER_ADRESSE` et `NUXT_COURRIER_MOT_DE_PASSE`, saisies dans Vercel par le propriétaire. `NUXT_COURRIER_HOTE` et `NUXT_COURRIER_PORT` ne changent que pour les essais. Sans ces variables, les comptes sont fermés et la page de connexion ne propose que le mot de passe.
 - **Limites** : Gmail accepte quelques centaines d'envois par jour ; Tamis s'arrête à 200. Un code peut arriver dans les indésirables, ce que l'écran rappelle.
 - **Pas de lien de désinscription** dans ce message : il ne part que lorsqu'une personne demande un code. Il l'explique et ne contient aucune publicité.
 - **Limite acceptée** : quelqu'un peut demander des codes pour l'adresse d'un autre, 5 par heure au plus. Il ne peut pas les lire.
 - **Dépendance** : nodemailer est figé à une version éprouvée plutôt qu'à la toute dernière.
+
+### Clé d'accès
+
+WebAuthn, vérifié par la bibliothèque `webauthn`. L'empreinte, le visage ou le code de l'appareil sont toujours exigés. Chaque défi est à usage unique et dure 5 minutes. Le serveur ne garde que la clé publique. Elle est liée au domaine : elle ne marche pas sur un site qui imite Tamis. Le propriétaire ne peut en ajouter une que dans le quart d'heure qui suit son mot de passe.
+
+### Entrée par Google
+
+OpenID Connect par le serveur du site, avec `state`, `nonce` et PKCE. Seules les adresses gérées par Google (Gmail, messagerie d'entreprise) entrent directement ; les autres passent par un code.
+
+1. `/api/google/depart` crée `state`, `nonce` et la preuve PKCE, les garde dix minutes dans un cookie chiffré, puis envoie la personne chez Google.
+2. `/api/google/retour` vérifie `state`, échange le code contre un jeton directement auprès de Google, puis contrôle émetteur, destinataire, expiration, `nonce` et `email_verified`.
+3. L'adresse vérifiée reste dans le cookie chiffré. La page termine l'entrée par `POST /api/v1/google`, ce qui laisse le temps au serveur d'analyse de se réveiller et à la personne d'accepter les règles.
+
+- **Réglage** : `NUXT_GOOGLE_ID` et `NUXT_GOOGLE_SECRET`, saisies dans Vercel par le propriétaire. Sans elles, le bouton est caché. `NUXT_SITE` donne l'adresse de retour ; elle ne vient jamais de la demande.
+- **Le propriétaire** n'entre jamais par Google : mot de passe ou clé d'accès seulement.
 
 **Quotas** : 20 analyses par jour et par clé, 5 par compte et 30 pour tous les comptes réunis, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.
 

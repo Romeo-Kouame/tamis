@@ -53,6 +53,10 @@ export default defineNuxtConfig({
     analyseSecret: '',
     // La boîte qui envoie les codes de connexion. Réglée chez Vercel : NUXT_COURRIER_ADRESSE et NUXT_COURRIER_MOT_DE_PASSE.
     courrier: { hote: 'smtp.gmail.com', port: 465, adresse: '', motDePasse: '' },
+    // L'adresse de ce site, pour le lien des e-mails et le retour de Google. Elle ne vient jamais de la demande d'un visiteur.
+    site: 'https://tamis-mocha.vercel.app',
+    // Connexion par Google, cachée tant que NUXT_GOOGLE_ID et NUXT_GOOGLE_SECRET ne sont pas réglés chez Vercel.
+    google: { id: '', secret: '', autorisation: 'https://accounts.google.com/o/oauth2/v2/auth', jeton: 'https://oauth2.googleapis.com/token' },
     public: { filesUrl: api, analyseUrl: analyse },
   },
   routeRules: {

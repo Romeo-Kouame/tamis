@@ -21,7 +21,8 @@ from alembic.config import Config
 from tamis_api.security import hash_password
 
 ROOT = Path(__file__).parent.parent
-SITE, API = "http://127.0.0.1:3111", "http://127.0.0.1:8000"
+# « localhost » et non 127.0.0.1 : une clé d'accès est liée à un nom, pas à un numéro.
+SITE, API = "http://localhost:3111", "http://127.0.0.1:8000"
 # Un robot clique plus vite qu'une personne : il dépasserait 60 requêtes par minute et
 # par client, 120 par adresse. Ces limites restent celles du vrai serveur ; les tests de l'API les
 # vérifient.
@@ -35,6 +36,14 @@ app.state.services.per_address = RateLimiter(1200)
 uvicorn.run(app, port=8000, access_log=False)
 """
 EMAIL, PASSWORD, SECRET = "moi@exemple.test", "mot-de-passe-test", "secret-du-relais-de-test"
+
+# Un faux Google, tenu par le même test. Le vrai n'est jamais appelé.
+GOOGLE = {
+    "NUXT_SITE": SITE, "NUXT_SESSION_PASSWORD": "phrase-de-test-de-plus-de-32-lettres",
+    "NUXT_GOOGLE_ID": "tamis-essai", "NUXT_GOOGLE_SECRET": "secret-de-test",
+    "NUXT_GOOGLE_AUTORISATION": "http://127.0.0.1:2526/choix",
+    "NUXT_GOOGLE_JETON": "http://127.0.0.1:2526/jeton",
+}  # fmt: skip
 
 
 def prepare(server: str) -> dict[str, str]:
@@ -88,6 +97,7 @@ def main() -> int:
             # Une fausse boîte d'envoi, tenue par comptes.test.ts : aucun e-mail ne sort.
             "NUXT_COURRIER_HOTE": "127.0.0.1", "NUXT_COURRIER_PORT": "2525",
             "NUXT_COURRIER_ADRESSE": "tamis@exemple.test", "NUXT_COURRIER_MOT_DE_PASSE": "essai",
+            **GOOGLE,
         }  # fmt: skip
         started = [
             subprocess.Popen([sys.executable, "-c", SERVER], cwd=ROOT, env=api),  # noqa: S603

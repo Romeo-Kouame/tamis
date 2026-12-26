@@ -190,13 +190,23 @@
   ]
  },
  "fiche#créer-un-compte-sinscrire-se-connecter": {
-  "mark": "65276bacf4b1",
+  "mark": "30ef70bffa36",
   "questions": [
-   "Comment créer un compte sur la plateforme ?",
-   "Faut-il saisir un mot de passe lors de l’inscription ?",
-   "Quel âge minimum est requis pour s’inscrire ?",
-   "Comment demander un nouveau code de connexion si le précédent a expiré ?",
-   "Que se passe-t-il quand la page ne propose pas de code ?"
+   "Comment s'enregistrer ?",
+   "Je veux accéder, que faire ?",
+   "Quel numéro faut-il saisir ?",
+   "Dois-je créer un secret pour me connecter ?",
+   "Puis-je m'enregistrer si j'ai moins de 16 ans ?"
+  ]
+ },
+ "fiche#revenir-sur-son-compte-rester-connecté": {
+  "mark": "a6ee1fab5211",
+  "questions": [
+   "Quelle durée de liaison est prévue ?",
+   "Je reviens, comment reprendre ma session ?",
+   "Puis-je m'identifier avec mon portable ?",
+   "Comment désactiver la persistance sur un appareil partagé ?",
+   "Où supprimer une empreinte d’accès ?"
   ]
  },
  "fiche#code-de-connexion-non-reçu": {
@@ -452,21 +462,31 @@
  "confidentialite#quand-vous-ouvrez-un-compte": {
   "mark": "14632612098e",
   "questions": [
-   "Quels renseignements mon compte conserve-t-il ?",
-   "Mon mot de passe est-il stocké quelque part ?",
-   "Qui reçoit le code de connexion que je demande ?",
-   "Que se passe-t-il si je ne me connecte pas pendant un an ?",
-   "Puis-je créer un compte si j’ai moins de 16 ans ?"
+   "Quelles données personnelles sont enregistrées à l’inscription ?",
+   "Mon mot de passe est-il requis pour le compte ?",
+   "Combien de temps les résultats restent-ils conservés ?",
+   "Comment puis-je supprimer mon profil immédiatement ?",
+   "Quel âge minimum est demandé pour s’inscrire ?"
   ]
  },
  "confidentialite#quand-vous-ouvrez-un-compte~2": {
   "mark": "c47c9e7d4383",
   "questions": [
-   "Que faire si je reçois un code sans l’avoir demandé ?",
-   "Un code reçu crée-t-il automatiquement un compte ?",
-   "Dois-je répondre à ce message inattendu ?",
-   "Est-ce que quelqu’un a pu saisir mon adresse par erreur ?",
-   "Puis-je ignorer le mail et rester sans compte ?"
+   "Pourquoi ai-je reçu un code sans le demander ?",
+   "Dois-je ignorer ce message ?",
+   "Est-ce qu’un compte s’ouvre automatiquement avec ce code ?",
+   "Qui pourrait avoir tapé mon adresse par erreur ?",
+   "Que se passe-t-il si je ne saisis pas le code ?"
+  ]
+ },
+ "confidentialite#quand-vous-entrez-avec-google-ou-une-clé-daccès": {
+  "mark": "a73257e4b61b",
+  "questions": [
+   "Quel champ Google renvoie-t-il lors de l’authentification ?",
+   "Quelles informations sont stockées côté serveur pour une clé d’accès ?",
+   "Comment révoquer l’accès Google depuis mon compte ?",
+   "Quel type de donnée le serveur ne conserve-t-il jamais ?",
+   "Quelle donnée identifie le navigateur dans la base ?"
   ]
  },
  "confidentialite#quand-vous-demandez-une-clé": {
@@ -550,13 +570,23 @@
   ]
  },
  "confidentialite#ce-qui-est-gardé-sur-votre-appareil": {
-  "mark": "e48213a19a38",
+  "mark": "ed5037b3da58",
   "questions": [
-   "Où sont conservées mes réponses aux cookies ?",
-   "Je veux savoir si mon thème est enregistré localement.",
-   "Quel est le délai de vie du cookie de session ?",
-   "Est-ce que les données sont vendues à des tiers ?",
-   "Comment le site se souvient-il de la dernière annonce fermée ?"
+   "Où sont conservés mes goûts d’apparence ?",
+   "Je reste lié, quelles infos restent sur mon explorateur ?",
+   "Quel est le délai d’expiration du jeton de séance ?",
+   "Comment effacer les repères d’accès enregistrés ?",
+   "Le jeton Google disparaît-il rapidement ?"
+  ]
+ },
+ "confidentialite#ce-qui-est-gardé-sur-votre-appareil~2": {
+  "mark": "1de39eff0549",
+  "questions": [
+   "Quel petit fichier est mis sur mon appareil pendant le test ?",
+   "Combien de temps il reste actif ?",
+   "Est-ce qu’on me montre de la pub à cause de ce fichier ?",
+   "Mes données sont-elles vendues à des tiers ?",
+   "Dois-je accepter ce fichier pour que le test fonctionne ?"
   ]
  },
  "confidentialite#pays-de-traitement": {
@@ -600,13 +630,13 @@
   ]
  },
  "conditions#règles-des-comptes": {
-  "mark": "5512acf202c3",
+  "mark": "c91c7e9451b0",
   "questions": [
-   "Quel âge minimum pour créer un compte ?",
-   "Puis-je partager mon mot de passe ?",
-   "Combien d’analyses puis-je faire chaque jour ?",
-   "Quelle est la limite globale du serveur ?",
-   "Comment supprimer mon compte et mes résultats ?"
+   "Quel âge faut-il avoir pour créer un compte ?",
+   "Puis-je partager mon mot de passe avec un ami ?",
+   "Combien d’analyses puis-je lancer chaque jour ?",
+   "Que se passe-t-il si je dépasse la limite globale du serveur ?",
+   "Comment effacer mon compte et mes résultats ?"
   ]
  },
  "conditions#règles-de-lapi": {
@@ -1039,6 +1069,16 @@
    "Quelles décisions ne peuvent pas être suivies par le système ?"
   ]
  },
+ "01-PRD#f25-revenir-facilement": {
+  "mark": "6fceac27f7b9",
+  "questions": [
+   "Pendant combien de temps je reste connecté sans me reconnecter ?",
+   "Que se passe-t-il si je décoche la case « rester connecté » ?",
+   "Puis-je ouvrir le service avec mon compte Google ?",
+   "Comment créer une clé d’accès après mon mot de passe ?",
+   "Où puis-je voir et supprimer mes clés d’accès ?"
+  ]
+ },
  "01-PRD#6-place-de-lia": {
   "mark": "d73dde6c42f4",
   "questions": [
@@ -1050,13 +1090,13 @@
   ]
  },
  "01-PRD#sécurité-et-données-personnelles": {
-  "mark": "5de154f92d24",
+  "mark": "2720d918bd00",
   "questions": [
-   "Les permissions sont-elles vérifiées côté backend ?",
-   "Je veux me connecter, combien de fois puis-je essayer ?",
-   "Comment les mots de passe sont-ils stockés ?",
-   "Les téléchargements CSV sont-ils protégés contre les formules malveillantes ?",
-   "Quand les documents en ligne sont-ils automatiquement retirés ?"
+   "Comment le serveur protège-t-il mes droits d’accès ?",
+   "Quel type de code utilise-t-on pour se connecter et combien de temps il dure ?",
+   "Est-ce que mon mot de passe est stocké en clair ?",
+   "Que se passe-t-il avec mes fichiers après une semaine ?",
+   "Les journaux contiennent-ils des informations sur le contenu de mes fichiers ?"
   ]
  },
  "01-PRD#fiabilité": {
@@ -1242,21 +1282,21 @@
  "02-TRD#7-api~2": {
   "mark": "0d78527478ec",
   "questions": [
-   "Comment supprimer définitivement mon compte et toutes mes données ?",
-   "Quelle requête crée un nouveau jeton d’accès unique ?",
-   "Comment voir les clés d’API que je possède ?",
-   "Quelle opération déconnecte tous les appareils en même temps ?",
-   "Comment bloquer un utilisateur depuis l’interface d’administration ?"
+   "Quelle URL supprime une tâche et ses fichiers ?",
+   "Comment récupérer ma consommation du jour via l’API ?",
+   "Quelle requête crée une nouvelle clé d’accès ?",
+   "Quel endpoint permet de bloquer un compte ?",
+   "Comment effacer les demandes de clé en attente ?"
   ]
  },
  "02-TRD#7-api~3": {
-  "mark": "bf2cf70eb098",
+  "mark": "438fd50a00c4",
   "questions": [
-   "How can I list the site problems?",
-   "Can I delete a particular issue?",
-   "Which request returns daily totals and status?",
-   "I need to post a new notice, which method should I call?",
-   "Is there an endpoint to check service status?"
+   "Quelle route donne le tableau de bord des 30 derniers jours ?",
+   "Comment lire les erreurs rencontrées par les visiteurs ?",
+   "Quelle URL sert à publier une annonce ?",
+   "Quel endpoint vérifie l’état de santé du service ?",
+   "Comment suivre une décision liée à une analyse ?"
   ]
  },
  "02-TRD#7-api~4": {
@@ -1360,93 +1400,123 @@
   ]
  },
  "02-TRD#9-sécurité": {
-  "mark": "9c3360a82c27",
+  "mark": "da94cddf4465",
   "questions": [
-   "Comment sont générées les clés d’API ?",
-   "Quel algorithme protège mon mot de passe ?",
-   "Combien de temps mon code de connexion reste valable ?",
-   "Qu’est-ce qui arrive à mes sessions si je change mon mot de passe ?",
-   "Y a-t-il une limite d’envois de codes par jour ?"
+   "Quel est le format des codes d’accès générés ?",
+   "Combien de tentatives d’identification sont autorisées en 15 minutes ?",
+   "Comment sont protégés les biscuits de session ?",
+   "Quelle durée maximale peut avoir une période d’utilisation pour un compte standard ?",
+   "Que se passe-t-il si on change le code secret pendant une identification ?"
   ]
  },
  "02-TRD#9-sécurité~2": {
-  "mark": "c28686f61e37",
+  "mark": "c447b3d416ae",
   "questions": [
-   "Qui peut voir les données dans la base ?",
-   "Combien de fichiers puis-je envoyer avec une même clé ?",
-   "Quelle taille maximale accepte-t-on pour un fichier Excel ?",
-   "Est-ce que le processus d’analyse peut accéder à mes secrets ?",
-   "Comment les formules sont-elles neutralisées dans les CSV ?"
+   "Combien de documents puis-je transmettre simultanément ?",
+   "Mon IP IPv6 est-il compté comme un seul visiteur ?",
+   "Que se passe-t-il si l’analyse dépasse la RAM disponible ?",
+   "Les calculs dans les exports CSV sont-ils neutralisés ?",
+   "Puis-je charger un tableur de plus de 100 Mo ?"
   ]
  },
  "02-TRD#9-sécurité~3": {
   "mark": "3e73f963c360",
   "questions": [
-   "Comment les programmes sont-ils autorisés sur le site ?",
-   "Quel type de jeton est utilisé pour les liens partagés ?",
-   "Puis-je demander un code d’accès plus souvent que trois fois par heure ?",
-   "Je veux m’enregistrer, quelles limites s’appliquent ?",
-   "Est-ce que la machine enlève les données invisibles avant de les renvoyer ?"
+   "Quels programmes sont autorisés sur le site ?",
+   "Comment le lien partagé protège-t-il mon token ?",
+   "Combien de requêtes de token puis-je faire chaque heure ?",
+   "Y a-t-il une restriction au nombre de courriels que je peux envoyer ?",
+   "Les enregistrements affichent-ils qui est inscrit ?"
   ]
  },
  "02-TRD#9-sécurité~4": {
   "mark": "f6551b36dc9f",
   "questions": [
-   "Les graphiques contiennent-ils des calculs cachés ?",
-   "Combien d’anomalies un visiteur peut-il signaler chaque heure ?",
-   "Qu’est-ce qui est enregistré dans les logs ?",
-   "Les schémas du code sont-ils publiés ?",
-   "Comment les modules sont-ils mis à jour automatiquement ?"
+   "Les calculs dans les diagrammes PowerPoint sont-ils désactivés ?",
+   "Combien de bugs je peux signaler en une heure ?",
+   "Quelles données les logs conservent-ils ?",
+   "Les champs sensibles sont-ils partagés ?",
+   "Les mises à jour des bibliothèques sont-elles automatiques ?"
   ]
  },
  "02-TRD#9-sécurité~5": {
   "mark": "a8d1159673c8",
   "questions": [
-   "Quels défauts ont été corrigés lors de la revue du 25 /12 2026 ?",
+   "Quels anomalies ont été corrigées lors de la dernière révision ?",
    "Y a-t-il encore une faille liée à Pillow ?",
+   "Le service pouvait-il accéder aux secrets de l’API ?",
    "Combien d’examinateurs automatiques ont participé à l’audit complet ?",
-   "Le hôte d’essai exposait-il des accès inutiles ?",
-   "Quel type de vérification a été ajouté pour chaque problème du serveur ?"
+   "Des vérifications ont-elles été ajoutées pour chaque problème du service ?"
   ]
  },
  "02-TRD#9-sécurité~6": {
   "mark": "5bd425f9d21b",
   "questions": [
-   "Une sortie partagée peut-elle contenir des données privées ?",
-   "Combien de tableurs piégés ont contourné les limites de taille ?",
-   "Un code unique peut-il bloquer toute la file d’attente ?",
-   "Les copies sont-elles chiffrées mais non signées ?",
-   "Est-ce que les limites IPv6 sont trop souples ?"
+   "Un jeton peut-il monopoliser toute la file d’attente ?",
+   "Les tableurs piégés contournent-ils les restrictions de volume ?",
+   "Les copies sont-elles authentifiées en plus d’être chiffrées ?",
+   "Le service garde-t-il les discussions après la déconnexion ?",
+   "Les champs « Nom du client » sont-ils traités comme données privées ?"
   ]
  },
  "02-TRD#9-sécurité~7": {
   "mark": "9f05f3c7ec3d",
   "questions": [
-   "Pourquoi les biscuits restent-ils sur le domaine de l’interface ?",
-   "Quel est le délai de validité du code à usage unique ?",
-   "Quel volume maximal les fonctions Vercel acceptent-elles ?",
-   "Le CORS autorise-il uniquement le domaine de l’interface ?",
-   "Comment les requêtes sont-elles redirigées vers l’API ?"
+   "Comment les demandes sont-elles acheminées entre les deux hébergeurs ?",
+   "Puis-je transférer un gros document depuis l’application ?",
+   "Combien de temps le token à usage unique reste-il valable ?",
+   "Pourquoi les retours sont limités à quelques mégaoctets ?",
+   "Quel site est autorisé à faire des appels cross-origin ?"
   ]
  },
  "02-TRD#envoi-des-codes": {
-  "mark": "8ddd14695b75",
+  "mark": "9b869565fa18",
   "questions": [
-   "Qui génère le code que je reçois par mail ?",
-   "Est-ce que mon mot de passe Gmail change quand le code est envoyé ?",
-   "Pourquoi le site ne montre-t-il jamais le code dans le navigateur ?",
-   "Quels ports sont acceptés pour l’envoi d’e-mail depuis le serveur ?",
-   "Le service gratuit empêche-t-il l’envoi de messages ?"
+   "Le code généré est-il visible dans le navigateur ?",
+   "Quel service empêche l’envoi d’e-mail en version gratuite ?",
+   "Le lien envoyé contient-il le code en clair après le dièse ?",
+   "Un antivirus qui suit les URLs peut-il exploiter le code ?",
+   "Le mot de passe d’application Gmail peut-il être révoqué sans changer le mot de passe principal ?"
   ]
  },
  "02-TRD#envoi-des-codes~2": {
-  "mark": "b4d5c878fa27",
+  "mark": "538cb31e8e4b",
   "questions": [
-   "Où faut-il entrer les identifiants de la boîte mail ?",
-   "Combien de messages puis-je envoyer chaque jour avec le compte gratuit ?",
-   "Pourquoi je ne vois pas de lien pour me désabonner dans le mail reçu ?",
-   "Quelle est la restriction de demandes de codes par heure pour un même utilisateur ?",
-   "Quelle bibliothèque d’envoi est bloquée à une version ancienne ?"
+   "Comment configurer les identifiants d’envoi ?",
+   "Quel est le plafond quotidien d’envois ?",
+   "Pourquoi le message ne propose pas de désabonnement ?",
+   "Combien de demandes peut-on faire par heure ?",
+   "Quelle version du module d’envoi est utilisée ?"
+  ]
+ },
+ "02-TRD#clé-daccès": {
+  "mark": "073b18d13ef6",
+  "questions": [
+   "Quel mécanisme d’identification est employé ?",
+   "Dois-je fournir mon empreinte biométrique à chaque connexion ?",
+   "Quelle est la durée de validité d’un challenge ?",
+   "Quel renseignement le serveur garde-t-il après l’enregistrement ?",
+   "Dans quel délai le propriétaire peut-il enregistrer une nouvelle clé ?"
+  ]
+ },
+ "02-TRD#entrée-par-google": {
+  "mark": "7e3e0c98d21d",
+  "questions": [
+   "Comment se passe la connexion avec Google ?",
+   "Est-ce que je dois entrer mon mot de passe Google chaque fois ?",
+   "Quel fichier stocke les données temporaires pendant l’authentification ?",
+   "Quels paramètres d’environnement doivent être renseignés sur Vercel ?",
+   "Le propriétaire peut-il se connecter via Google ?"
+  ]
+ },
+ "02-TRD#entrée-par-google~2": {
+  "mark": "3473a3bb984c",
+  "questions": [
+   "Combien d’analyses puis-je lancer par jour ?",
+   "Quel est le plafond total de demandes par minute ?",
+   "Y a-t-il une limite de travaux en attente par utilisateur ?",
+   "Quel nombre d’opérations est autorisé pour tous les comptes ensemble ?",
+   "Combien d’analyses sont permises par clé d’accès ?"
   ]
  },
  "02-TRD#10-données-et-conservation": {
@@ -1660,13 +1730,13 @@
   ]
  },
  "04-UX-UI#14-demandes-du-26-décembre-2026~2": {
-  "mark": "c2730db83e83",
+  "mark": "8bba72128621",
   "questions": [
-   "Comment le menu latéral doit-il être coloré ?",
-   "Quel agencement de vignettes doit être affiché selon le modèle choisi ?",
-   "Quelle vignette doit ressortir avec le graphique, et quelles couleurs utiliser ?",
-   "Comment les colonnes de poids sont-elles graduées du plus sombre au plus clair ?",
-   "Quel type d’information chaque vignette doit-elle contenir, chiffre ou action ?"
+   "À quoi ressemble la barre latérale du tableau de bord ?",
+   "Quel texte apparaît sur le gros bouton de connexion ?",
+   "Comment le logo Google est-il affiché ?",
+   "Quand une explication s’ouvre-t-elle automatiquement ?",
+   "Quel style a la courbe principale sur la carte ?"
   ]
  },
  "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {
@@ -1690,33 +1760,43 @@
   ]
  },
  "05-SCHEMA-BACKEND#3-tables": {
-  "mark": "c83a1201fb4b",
+  "mark": "c3705c12fe9c",
   "questions": [
-   "Quel champ identifie le propriétaire d’un client dans la base ?",
-   "Combien de temps une session reste-elle active avant d’expirer ?",
-   "Comment fonctionne le code de connexion envoyé aux utilisateurs ?",
-   "Que se passe-t-il avec les totaux journaliers lorsqu’un compte est supprimé ?",
-   "Quel type d’information stocke la table job_reviews ?"
+   "Qu’est-ce qui identifie un client dans la base ?",
+   "Combien de temps dure une session avant expiration ?",
+   "Que contient la table des codes de connexion ?",
+   "Comment les échecs de connexion sont-ils stockés ?",
+   "Quel type d’information est enregistré pour chaque analyse ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~2": {
   "mark": "f2bc4e9ccbb4",
   "questions": [
-   "How many templates can a user store?",
-   "Where are follow-up comments saved once the original data is deleted?",
-   "How long does a download permission last?",
-   "Do daily usage rows count toward my limit?",
-   "Which table holds the read-only link for an analysis?"
+   "Quel est le nombre maximum de menus par client ?",
+   "Comment sont enregistrés les suivis de décision ?",
+   "Combien de temps reste valide un jeton d’envoi ?",
+   "Est-ce que retirer une analyse redonne du crédit ?",
+   "Quelles données sont conservées pour un abonné ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~3": {
-  "mark": "bd5a8f93486f",
+  "mark": "b59ada177641",
   "questions": [
-   "Can I retrieve details about a site glitch?",
-   "How are daily visit counts recorded?",
-   "What information is kept for a visitor fingerprint?",
-   "Are announcement texts stored permanently?",
-   "How are client identities linked to tasks?"
+   "Quel type d’information est enregistré pour chaque erreur de navigation ?",
+   "Comment le site compte-t-il les ouvertures de comptes chaque jour ?",
+   "Quelle longueur maximale a le texte d’un avis affiché ?",
+   "Comment l’adresse du visiteur est-elle protégée quotidiennement ?",
+   "Combien de clés d’accès peut-on attribuer à un client ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#3-tables~4": {
+  "mark": "204d0bdcb451",
+  "questions": [
+   "Y a-t-il une seule table pour les clients ?",
+   "Comment mes tâches sont-elles liées à mon compte ?",
+   "Les règles d’accès sont-elles identiques pour tous les clients ?",
+   "Comment un ami avec deux clés est-il comptabilisé ?",
+   "Peut-on différencier le propriétaire d’une clé d’un compte ?"
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
@@ -1760,13 +1840,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#comptes": {
-  "mark": "39b3892c894d",
+  "mark": "818c3feb7226",
   "questions": [
-   "Comment le code à six chiffres est-il protégé dans la base ?",
-   "Combien de tentatives sont acceptées avant que le code ne soit bloqué ?",
-   "Que se passe-t-il lorsqu’un code valide est utilisé sans compte existant ?",
-   "Quel est le nombre maximum de comptes que l’API peut créer ?",
-   "Comment le système gère-il la suppression d’un compte bloqué ?"
+   "Comment le code à six chiffres est-il protégé ?",
+   "Que se passe-t-il après cinq tentatives de connexion ?",
+   "Comment un compte est-il créé lorsqu’un code valide est entré ?",
+   "Quelles données Google conserve-t-elle après vérification ?",
+   "Que fait le système quand on bloque un compte ?"
   ]
  },
  "05-SCHEMA-BACKEND#clés-api": {
@@ -1800,23 +1880,23 @@
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation": {
-  "mark": "3c3f66dd8d67",
+  "mark": "8818a440e693",
   "questions": [
-   "How long do uploaded files stay online?",
-   "When are validation answers deleted?",
-   "What is the expiry time for shared links?",
-   "How long are account records kept without activity?",
-   "Do visitor fingerprints survive past the same day?"
+   "Combien de temps les fichiers et résultats restent-ils dans le bucket ?",
+   "Après combien de jours les réponses aux validations sont-elles supprimées ?",
+   "Quelle est la durée de conservation des fiches d’analyse ?",
+   "Quand les sessions expirées sont-elles effacées ?",
+   "Combien de temps un code de connexion reste-il valide ?"
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation~2": {
-  "mark": "29ac54a308d5",
+  "mark": "72fba6325e71",
   "questions": [
-   "Quelle est la durée de conservation des sauvegardes chiffrées ?",
-   "Est-ce que je peux accéder à des informations personnelles dans les logs de visites ?",
-   "Que se passe-t-il quand la purge quotidienne ne réussit pas ?",
-   "Comment les répertoires orphelins sont-ils traités après plus d’un jour ?",
-   "Pourquoi aucune donnée n’expire lorsqu’on travaille en local ?"
+   "À quelle fréquence le nettoyage quotidien supprime-t-il les documents ?",
+   "Que se passe-t-il si l’effacement d’un document échoue ?",
+   "Comment les dossiers abandonnés sont-ils gérés ?",
+   "Que se passe-t-il lorsqu’un effacement est demandé ?",
+   "Pourquoi rien n’expire en local ?"
   ]
  }
 }

@@ -92,7 +92,8 @@ Par e-mail, si les comptes sont ouverts :
 
 | Action ou situation | Résultat |
 |---|---|
-| « Recevoir mon code » | Un code à 6 chiffres part à cette adresse ; la page demande de le saisir |
+| « Recevoir mon code » | Un code à 6 chiffres et un lien partent à cette adresse ; la page demande le code |
+| Lien de l'e-mail | Montre l'adresse et « Ouvrir mon espace » ; un clic suffit |
 | Code juste, compte existant | Ouvre la page demandée au départ, sinon `/analyses` |
 | Code juste, première fois | Demande d'accepter les conditions et de confirmer l'âge, puis « Créer mon compte » |
 | Code faux ou expiré | « Code faux ou expiré », sans quitter l'écran ; 5 essais par code |
@@ -100,6 +101,18 @@ Par e-mail, si les comptes sont ouverts :
 | Plus de 5 codes en une heure | « Trop de codes demandés. Réessayez plus tard. » |
 | Compte bloqué | Le dit et renvoie vers la page Contact |
 | « J'ai un mot de passe » | Montre la connexion du propriétaire |
+
+Sans attendre d'e-mail :
+
+| Action ou situation | Résultat |
+|---|---|
+| Retour sur un appareil connu | « Bon retour » et un seul bouton, « Continuer », qui reprend la dernière façon d'entrer |
+| « Utiliser une autre adresse » | L'appareil oublie l'ancienne adresse |
+| « Continuer avec Google » | Choix du compte chez Google, puis retour ; les règles sont demandées la première fois |
+| Adresse que Google ne gère pas | Retour au formulaire, adresse déjà écrite : un code la confirme |
+| « Clé d'accès » | L'appareil demande l'empreinte, le visage ou son code, puis l'espace s'ouvre |
+| Entrée par code, sur un appareil avec lecteur | Propose une clé d'accès ; « Plus tard » ne la propose plus |
+| Session encore ouverte | L'en-tête montre le compte sur toutes les pages, et la connexion mène à l'espace |
 
 Par mot de passe :
 
@@ -361,6 +374,8 @@ Première page du propriétaire après sa connexion.
 | Action | Résultat |
 |---|---|
 | Ouverture de la page | Le profil, puis une ligne par réglage : utilisation du jour, préférences, données gardées, aide. La liste des rubriques reste à gauche sur ordinateur |
+| « Ajouter une clé » | L'appareil demande l'empreinte, le visage ou son code ; la clé s'ajoute à la liste, avec « Retirer » |
+| « Déconnecter », sur la ligne « Autres appareils » | Ferme toutes les autres sessions ; celle-ci reste ouverte |
 | « Supprimer mon compte », dans la « Zone dangereuse », tout en bas | Il faut recopier « supprimer » pour confirmer. Effacement immédiat et retour à l'accueil |
 
 ### 4.9 Décisions suivies
