@@ -404,6 +404,35 @@ class CodeAnswer(Input):
     email: Email
     code: Annotated[Text, Field(pattern=r"^[0-9]{6}$")]
     consent: bool = False
+    remember: bool = False
+
+
+class GoogleAnswer(Input):
+    email: Email
+    consent: bool = False
+    remember: bool = False
+
+
+class NewPasskey(Input):
+    credential: dict[str, Any]
+    name: Annotated[Text, Field(min_length=1, max_length=60)]
+
+
+class PasskeyLogin(Input):
+    credential: dict[str, Any]
+    remember: bool = False
+
+
+class Passkey(BaseModel):
+    id: UUID
+    name: str
+    created_at: datetime
+    last_used_at: datetime | None
+
+
+class Entry(BaseModel):
+    passkeys: list[Passkey]
+    other_sessions: int
 
 
 class Account(BaseModel):

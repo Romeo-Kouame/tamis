@@ -25,9 +25,11 @@ from tamis_api import (
     jobs,
     members,
     overview,
+    passkeys,
     purge,
     recipes,
     results,
+    sessions,
     visits,
 )  # fmt: skip
 from tamis_api.access import Services, check_address
@@ -189,6 +191,8 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     v1.include_router(followups.router)
     v1.include_router(accounts.router)
     v1.include_router(members.router)
+    v1.include_router(passkeys.router)
+    v1.include_router(sessions.router)
     v1.include_router(contact.router)
     v1.include_router(browser_errors.router)
     v1.include_router(overview.router)

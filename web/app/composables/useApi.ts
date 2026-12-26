@@ -15,12 +15,17 @@ export const useCompte = () => useState<Compte | null>('compte', () => null)
 
 /** Vrai quand un visiteur peut créer un compte, faux sinon ; indéfini tant que le site n'a pas répondu. */
 export function useOuverts() {
-  const ouverts = useState<boolean | undefined>('comptes-ouverts', () => undefined)
+  const ouverts = useState<boolean | undefined>('comptes-ouverts', () => undefined), google = useGoogle()
   onMounted(async () => {
-    ouverts.value ??= await $fetch<{ ouverts: boolean }>('/api/comptes', { retry: 1 }).then(r => r.ouverts, () => false)
+    if (ouverts.value !== undefined) return
+    const r = await $fetch<{ ouverts: boolean, google: boolean }>('/api/comptes', { retry: 1 }).catch(() => ({ ouverts: false, google: false }))
+    google.value = r.google
+    ouverts.value = r.ouverts
   })
   return ouverts
 }
+/** Vrai quand la connexion par Google est réglée. */
+export const useGoogle = () => useState('google-ouvert', () => false)
 
 export function useApi() {
   const compte = useCompte(), router = useRouter()
@@ -81,5 +86,3 @@ export const texteErreur = (e: unknown) => {
   if (!(e instanceof ErreurApi)) return 'Une erreur est survenue. Rechargez la page.'
   return e.numero && e.status >= 500 ? `${e.message} Numéro à transmettre : ${e.numero}.` : e.message
 }
-/** Une adresse interne seulement : jamais un autre site. */
-export const adresseInterne = (v: unknown, defaut = '/analyses') => typeof v === 'string' && /^\/(?![/\\\s])/.test(v) ? v : defaut

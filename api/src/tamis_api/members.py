@@ -1,4 +1,4 @@
-"""Comptes ouverts par e-mail : code à usage unique, suppression, et suivi par le propriétaire."""
+"""Comptes : entrée par code ou par Google, suppression, et suivi par le propriétaire."""
 
 import hmac
 import secrets
@@ -11,14 +11,21 @@ from tamis_api.access import COOKIE, Member, Owner, RelayOnly, Services, Shared,
 from tamis_api.database import Connection
 from tamis_api.errors import ApiError, not_found
 from tamis_api.overview import count_event
-from tamis_api.schemas import Account, Accounts, Block, CodeAnswer, CodeRequest, IssuedCode
-from tamis_api.security import digest, new_secret
+from tamis_api.schemas import (
+    Account,
+    Accounts,
+    Block,
+    CodeAnswer,
+    CodeRequest,
+    GoogleAnswer,
+    IssuedCode,
+)
+from tamis_api.sessions import open_session, welcome
 
 CODES_PER_HOUR = 5  # par adresse e-mail : personne ne peut remplir la boîte d'un autre
 CODES_PER_DAY = 200  # en tout : la boîte qui envoie a sa propre limite
 TRIES = 5
 MAX_ACCOUNTS = 500
-SESSION_DAYS = 7
 router = APIRouter()
 
 
@@ -61,7 +68,7 @@ def issue_code(asked: CodeRequest, request: Request, shared: Shared) -> IssuedCo
 def check_code(given: CodeAnswer, request: Request, response: Response, shared: Shared) -> None:
     """Ouvre la session. À la première connexion, crée le compte, si les règles sont acceptées."""
     limit(shared.code_checks, address(request, shared.settings))
-    email, token = given.email.lower(), new_secret()
+    email, token = given.email.lower(), ""
     with shared.database.system() as db:
         # L'essai est compté avant la comparaison : des essais simultanés ne passent pas au travers.
         row = db.execute(
@@ -75,9 +82,7 @@ def check_code(given: CodeAnswer, request: Request, response: Response, shared: 
         raise wrong_code()
     with shared.database.system() as db:
         _lock(db, "comptes")
-        account = db.execute(
-            "SELECT id, revoked_at FROM clients WHERE kind = 'account' AND email = %s", [email]
-        ).fetchone()
+        account = _find(db, email)
         if account is None and not given.consent:
             # Le code reste bon : la même personne le renvoie avec son accord.
             db.execute("UPDATE login_codes SET tries = tries - 1 WHERE id = %s", [row["id"]])
@@ -88,16 +93,49 @@ def check_code(given: CodeAnswer, request: Request, response: Response, shared: 
         else:
             account = account or _create(shared, db, email)
             if account["revoked_at"] is None:
-                _open_session(db, account["id"], token)
+                token = open_session(db, account["id"], given.remember)
+    _check_open(account)
+    welcome(response, shared, token, given.remember)
+
+
+@router.post("/google", status_code=204, include_in_schema=False, dependencies=[RelayOnly])
+def enter_with_google(
+    given: GoogleAnswer, request: Request, response: Response, shared: Shared
+) -> None:
+    """Le serveur du site a vérifié l'adresse auprès de Google. Le navigateur n'y a pas accès.
+
+    Même adresse, même compte : qui entrait par code retrouve ses analyses.
+    """
+    limit(shared.code_checks, address(request, shared.settings))
+    email, token = given.email.lower(), ""
+    with shared.database.system() as db:
+        _lock(db, "comptes")
+        if db.execute(
+            "SELECT 1 FROM clients WHERE kind = 'owner' AND email = %s", [email]
+        ).fetchone():
+            message = "Cette adresse entre avec son mot de passe."
+            raise ApiError(403, "password_only", message)
+        account = _find(db, email)
+        if account is None and given.consent:
+            account = _create(shared, db, email)
+        if account and account["revoked_at"] is None:
+            token = open_session(db, account["id"], given.remember)
+    _check_open(account)
+    welcome(response, shared, token, given.remember)
+
+
+def _find(db: Connection, email: str) -> dict[str, Any] | None:
+    return db.execute(
+        "SELECT id, revoked_at FROM clients WHERE kind = 'account' AND email = %s", [email]
+    ).fetchone()
+
+
+def _check_open(account: dict[str, Any] | None) -> None:
     if account is None:
         raise ApiError(409, "consent_needed", "Votre adresse est vérifiée. Acceptez les règles.")
     if account["revoked_at"] is not None:
         message = "Ce compte est bloqué. Écrivez à l'auteur depuis la page Contact."
         raise ApiError(403, "blocked", message)
-    response.set_cookie(
-        COOKIE, token, max_age=SESSION_DAYS * 86400, httponly=True,
-        secure=shared.settings.online, samesite="strict",
-    )  # fmt: skip
 
 
 def wrong_code() -> ApiError:
@@ -121,16 +159,6 @@ def _create(shared: Services, db: Connection, email: str) -> dict[str, Any]:
         " RETURNING id, revoked_at",
         [email.split("@")[0][:60], email, shared.settings.account_daily_jobs],
     ).fetchall()[0]
-
-
-def _open_session(db: Connection, account: UUID, token: str) -> None:
-    db.execute("UPDATE clients SET last_used_at = now() WHERE id = %s", [account])
-    db.execute("DELETE FROM sessions WHERE expires_at < now()")
-    db.execute(
-        "INSERT INTO sessions (token_hash, client_id, expires_at)"
-        " VALUES (%s, %s, now() + make_interval(days => %s))",
-        [digest(token), account, SESSION_DAYS],
-    )
 
 
 # --- Suppression ---

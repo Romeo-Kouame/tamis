@@ -23,8 +23,10 @@ from tamis_api.rag.vectors import STOP, Words
 
 HERE = Path(__file__).parent
 K1, B = 1.4, 0.6  # réglages usuels de BM25, avec une pénalité modérée pour les longs passages
-FUSION, DEPTH = 60, 50  # constante usuelle de RRF, et rangs pris en compte
-WORDS_WEIGHT = 1.5  # la recherche par mots se trompe moins ici : `scripts/rag.py mesurer`
+# Réglés sur les questions de réglage, puis vérifiés sur d'autres : `scripts/rag.py mesurer`.
+FUSION, DEPTH = 20, 50  # constante de RRF : petite, les premiers rangs comptent plus ; et rangs lus
+WORDS_WEIGHT = 3.0  # la recherche par mots se trompe moins ici
+CARD_WEIGHT = 1.1  # une fiche est écrite pour un visiteur, les autres documents pour un développeur
 
 
 @dataclass(frozen=True)
@@ -87,6 +89,9 @@ class Index:
         for method, weight in rankings:
             for rank, (_, i) in enumerate(method(question)[:DEPTH], 1):
                 merged[i] += weight / (FUSION + rank)
+        for i in merged:
+            if self.passages[i].id.startswith("fiche#"):
+                merged[i] *= CARD_WEIGHT
         best = sorted(merged, key=lambda i: (-merged[i], i))[:limit]
         return [self.passages[i] for i in best]
 

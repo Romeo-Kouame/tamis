@@ -28,6 +28,7 @@ from tamis_api.security import (
     new_secret,
     password_matches,
 )
+from tamis_api.sessions import extend
 
 MAX_FAILURES = 5
 MAX_REQUESTS = 100  # demandes en attente : au-delà, c'est un abus
@@ -41,7 +42,8 @@ KEYS = (
 
 
 @router.get("/me", tags=["Accès"], summary="Votre accès et votre consommation du jour")
-def me(client: Anyone, shared: Shared) -> Me:
+def me(client: Anyone, request: Request, response: Response, shared: Shared) -> Me:
+    extend(request, response, shared, client)
     with shared.database.client(client.id) as db:
         row = db.execute(
             "SELECT jobs FROM usage_daily WHERE client_id = %s"

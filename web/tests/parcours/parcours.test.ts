@@ -321,8 +321,9 @@ test('coupure, double-clic et session expirée : une seule analyse, rien de perd
   await contexte.clearCookies()
   await p.waitForURL(u => u.pathname === '/connexion', { timeout: 30_000 }).catch(() => p.reload())
   await p.waitForURL(u => u.pathname === '/connexion')
-  await p.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
-  await p.getByLabel('Email').fill(EMAIL)
+  // Cet appareil connaît le propriétaire : il ne reste que le mot de passe à donner.
+  await p.getByLabel('Mot de passe').waitFor()
+  assert.equal(await p.getByLabel('Email').inputValue(), EMAIL)
   await p.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
   await p.keyboard.press('Enter')
   await p.waitForURL(adresse)

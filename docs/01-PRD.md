@@ -273,6 +273,17 @@ Ajouté le 26 décembre 2026.
 - **Oublier** : « Arrêter de suivre » efface tout. Sinon, tout disparaît un an après la dernière mesure.
 - **Limite** : un lien entre deux colonnes ou une tendance ne vise pas un groupe. Ces décisions ne se suivent pas.
 
+### F25. Revenir facilement
+
+Ajouté le 26 décembre 2026 : se reconnecter demandait un nouvel e-mail et un code à recopier.
+
+- **Rester connecté** : 90 jours, prolongés à chaque visite, un an au plus. La case est cochée au départ ; décochée, la session se ferme avec le navigateur. L'en-tête reconnaît la personne dès l'accueil.
+- **Continuer** : l'appareil retient l'adresse et la façon d'entrer. Au retour, un seul bouton. « Utiliser une autre adresse » oublie l'ancienne.
+- **Lien dans l'e-mail** : un bouton ouvre l'espace, sans recopier le code. La page montre l'adresse avant d'entrer.
+- **Google** : « Continuer avec Google ». Même adresse, même compte. Tamis ne demande à Google que l'adresse.
+- **Clé d'accès** : empreinte, visage ou code de l'appareil, proposée après un code. Le propriétaire peut aussi en créer une, dans le quart d'heure qui suit son mot de passe.
+- **Garder la main** : « Mon compte » liste les clés, les retire, et ferme les autres sessions.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |
@@ -305,7 +316,7 @@ Ajouté le 26 décembre 2026.
 - Droits vérifiés côté serveur, RLS activée sur PostgreSQL, HTTPS et CORS configurés.
 - Secrets uniquement dans les variables d'environnement.
 - Connexion du propriétaire : mot de passe haché, session qui expire, nombre de tentatives limité, message d'erreur générique.
-- Connexion d'un compte : code à usage unique, valable 10 minutes, 5 essais ; seule son empreinte est gardée.
+- Connexion d'un compte : code à usage unique, valable 10 minutes, 5 essais ; seule son empreinte est gardée. Google ou une clé d'accès peuvent remplacer le code.
 - Type réel et taille des fichiers vérifiés, y compris la taille une fois décompressés.
 - Exports CSV protégés contre l'injection de formules dans les tableurs.
 - Fichiers en ligne supprimés après 7 jours, ou à tout moment sur demande de leur propriétaire.

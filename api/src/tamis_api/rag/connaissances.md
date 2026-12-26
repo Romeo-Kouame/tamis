@@ -100,7 +100,12 @@ Il y a deux façons d'analyser son propre fichier. Depuis le site : ouvrir un co
 ## Créer un compte, s'inscrire, se connecter
 page: /connexion
 
-On crée un compte sur la page Connexion, avec une adresse e-mail : Tamis y envoie un code à 6 chiffres, à recopier sur la page. Il n'y a ni mot de passe, ni numéro de téléphone. La première fois, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents. Pour revenir, on demande un nouveau code. Si la page ne propose pas de code, les comptes sont fermés pour le moment.
+On crée un compte sur la page Connexion, avec une adresse e-mail : Tamis y envoie un code à 6 chiffres, à recopier sur la page, et un lien qui évite de le recopier. Il n'y a ni mot de passe, ni numéro de téléphone. La première fois, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents. Si la page ne propose pas de code, les comptes sont fermés pour le moment.
+
+## Revenir sur son compte, rester connecté
+page: /connexion
+
+On reste connecté 90 jours, prolongés à chaque visite. Au retour, la page Connexion propose un seul bouton, « Continuer ». On peut entrer avec un code reçu par e-mail, avec une clé d'accès, c'est-à-dire l'empreinte, le visage ou le code de son téléphone ou de son ordinateur, ou avec son compte Google si la page montre ce bouton. La même adresse ouvre toujours le même compte. Sur un appareil partagé, décochez « Rester connecté sur cet appareil ». La page Mon compte permet de retirer une clé d'accès et de déconnecter ses autres appareils.
 
 ## Code de connexion non reçu
 page: /connexion

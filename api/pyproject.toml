@@ -12,6 +12,7 @@ dependencies = [
     "python-multipart>=0.0.37",
     "tamis-engine",
     "uvicorn>=0.58",
+    "webauthn>=3.1",
 ]
 
 [project.scripts]

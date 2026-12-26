@@ -31,6 +31,7 @@ PostgreSQL contient tout de même le nom du fichier, l'objectif et les noms de c
 erDiagram
   clients  ||--o{ jobs : "lance"
   clients  ||--o{ sessions : "ouvre"
+  clients  ||--o{ passkeys : "entre avec"
   clients  ||--o{ usage_daily : "consomme"
   clients  ||--o{ recipes : "retient"
   clients  ||--o{ followups : "suit"
@@ -47,7 +48,7 @@ erDiagram
 | Table | Une ligne représente | Points importants |
 |---|---|---|
 | `clients` | Le propriétaire, une clé API **ou** un compte (`owner`, `key`, `account`) | Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse et un quota, sans mot de passe. |
-| `sessions` | Une connexion à l'interface | Expire après 12 heures, 7 jours pour un compte. La supprimer déconnecte. |
+| `sessions` | Une connexion à l'interface | Expire après 12 heures. `lasting` : 90 jours prolongés à chaque visite, un an au plus. La supprimer déconnecte. |
 | `login_codes` | Un code de connexion envoyé | Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes |
 | `accounts_daily` | Les analyses de tous les comptes pour un jour | Un total, sans adresse. Il ne baisse pas quand un compte est supprimé |
 | `login_failures` | Un échec de connexion | Adresse IP hachée avec une clé secrète, effacée après 24 heures |
@@ -68,6 +69,8 @@ erDiagram
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 | `visits_sources` | Les visites d'un jour venues d'une famille de sites | Un mot d'une liste fermée (`whatsapp`, `search`…), jamais une adresse |
+| `passkeys` | Une clé d'accès | Clé publique seulement, 10 au plus par client ; absente des sauvegardes |
+| `passkey_challenges` | Un défi envoyé à un appareil | Empreinte seulement, une seule utilisation, 5 minutes |
 
 **Une seule table `clients`** : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.
 
@@ -135,7 +138,8 @@ L'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le rel
 1. L'API crée un code à 6 chiffres et n'en garde que l'empreinte, calculée avec un secret du serveur : la base seule ne permet pas de le deviner.
 2. Chaque essai est compté **avant** la comparaison. Au cinquième, le code ne sert plus.
 3. Un code juste ouvre une session. S'il n'y a pas encore de compte, il est créé dans la même transaction, avec l'accord de la personne. 500 comptes au plus.
-4. Bloquer un compte remplit `revoked_at` et supprime ses sessions. Le supprimer efface aussi ses analyses et ses fichiers.
+4. Une adresse vérifiée par Google suit le même chemin, sans code. Rien de plus n'est gardé : ni nom, ni photo, ni identifiant Google.
+5. Bloquer un compte remplit `revoked_at` et supprime ses sessions. Le supprimer efface aussi ses analyses et ses fichiers.
 
 ### Clés API
 
@@ -182,6 +186,7 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Sessions et jetons expirés, échecs de connexion | 24 heures au plus après expiration |
 | Comptes | Jusqu'à leur suppression, ou un an sans connexion |
 | Codes de connexion | 10 minutes utiles, effacés par la purge après un jour |
+| Clés d'accès | Jusqu'à leur retrait, ou la suppression du compte |
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
 | Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
 | Choix de nettoyage retenus | Jusqu'à leur oubli, ou un an sans servir |
