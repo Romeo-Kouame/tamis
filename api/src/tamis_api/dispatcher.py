@@ -31,7 +31,7 @@ log = logging.getLogger("tamis")
 
 # Gardés pendant les pauses de validation, pour reprendre sans tout refaire.
 WORKING = ("import.json", "raw.parquet", "preview.json", "corrections.json")
-RESULTS = ("clean.parquet", "changes.parquet", *EXPORTS)
+RESULTS = ("clean.parquet", "changes.parquet", "tracks.json", *EXPORTS)
 STEPS = {"import", "diagnose", "propose", "clean", "analyze", "decide", "export"}
 RETRIES = 5
 MESSAGES = {

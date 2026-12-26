@@ -35,6 +35,7 @@ async function supprimer() {
       <ul>
         <li><strong>Votre adresse e-mail</strong>, pour vous reconnaître. Elle ne sert pas à vous écrire autre chose que vos codes.</li>
         <li><strong>Vos fichiers et leurs résultats</strong>, 7 jours. Vous pouvez les effacer avant, depuis vos analyses.</li>
+        <li><strong>Les décisions que vous suivez</strong>, un an après leur dernière mesure : votre note, le nom du groupe et ses moyennes. <NuxtLink to="/suivi">Les voir ou les effacer</NuxtLink>.</li>
         <li><strong>Un compte oublié</strong> pendant un an est supprimé.</li>
       </ul>
       <p><NuxtLink to="/confidentialite#compte">Lire la politique de confidentialité</NuxtLink></p>

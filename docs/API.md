@@ -148,6 +148,17 @@ POST /v1/jobs/ID/compare
 
 **Partager en lecture seule** : `POST /v1/jobs/ID/share` avec `{"days": 1}`, `3` ou `7` renvoie un lien, montré une seule fois. La personne qui l'ouvre voit les décisions et le tableau de bord, sans pouvoir télécharger les données. `DELETE` sur la même adresse coupe le lien.
 
+## Suivre une décision
+
+Tamis peut refaire la même mesure dans un fichier plus récent. Une décision se suit si son champ `follow` vaut `1` (hausse espérée) ou `-1` (baisse) :
+
+```json
+POST /v1/followups
+{"job_id": "ID", "decision": "ID de la décision", "note": "Prix relevé de 500 FCFA", "since": "2026-01-01"}
+```
+
+Le mois suivant, analysez le nouveau fichier, puis appelez `POST /v1/jobs/ID/followups` avec sa nouvelle analyse. La dernière mesure de `checks` donne l'état : `better`, `worse`, `stable`, `few` (moins de 30 lignes), `gone` (groupe absent) ou `early` (aucune ligne d'après la décision). `shared` vaut `true` si le reste du fichier a bougé autant : la décision n'y est alors sans doute pour rien. `GET /v1/followups` liste vos suivis ; `DELETE /v1/followups/ID` en efface un. Tamis garde votre note, le nom du groupe et ses moyennes, un an après la dernière mesure.
+
 ## Limites
 
 | Limite | Valeur |

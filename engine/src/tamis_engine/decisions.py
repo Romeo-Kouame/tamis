@@ -57,6 +57,8 @@ class Decision:
     filter: Filter
     explanation: str | None = None  # ajoutée après coup, jamais par le moteur
     mixed: bool = False  # une autre mesure dit l'inverse : ne pas trancher sur celle-ci seule
+    # Sens espéré dans les fichiers suivants : 1 hausse, -1 baisse. None : rien à suivre.
+    follow: int | None = None
 
 
 @dataclass(frozen=True)

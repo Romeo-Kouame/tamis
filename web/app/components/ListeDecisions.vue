@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { resultat: res, cube } = defineProps<{ resultat: Resultat, cube: Cube }>()
+/* « analyse » : son numéro, sur les pages privées. Absent, rien ne se suit. */
+const { resultat: res, cube, analyse = '' } = defineProps<{ resultat: Resultat, cube: Cube, analyse?: string }>()
 const emit = defineEmits<{ prouver: [Decision], simuler: [Decision] }>()
 
 const phare = computed(() => res.decisions[0]?.confidence === 'high' ? res.decisions[0] : undefined)
@@ -48,7 +49,7 @@ const preuve = computed(() => {
     </div>
     <p v-else-if="res.message" class="avis">{{ res.message }}</p>
 
-    <PreuveVivante v-if="phare && vivante" :key="phare.id" balise="h2" :cube="cube" :decision="phare" :preuve="vivante" @prouver="emit('prouver', phare)" />
+    <PreuveVivante v-if="phare && vivante" :key="phare.id" balise="h2" :cube="cube" :decision="phare" :preuve="vivante" @prouver="emit('prouver', phare)"><BoutonSuivre v-if="analyse && phare.follow" :analyse="analyse" :decision="phare" /></PreuveVivante>
     <article v-else-if="phare" class="phare" :class="{ seul: !preuve }">
       <div class="texte">
         <h2>{{ phare.title }}</h2>
@@ -56,7 +57,10 @@ const preuve = computed(() => {
         <p><TexteExplique :texte="phare.evidence" /></p>
         <p class="action"><TexteExplique :texte="phare.action" /></p>
         <NiveauConfiance :niveau="phare.confidence" />
-        <button v-if="visible(phare)" class="btn" type="button" @click="emit('prouver', phare)">Voir la preuve</button>
+        <div class="rang">
+          <button v-if="visible(phare)" class="btn plein" type="button" @click="emit('prouver', phare)">Voir la preuve</button>
+          <BoutonSuivre v-if="analyse && phare.follow" :analyse="analyse" :decision="phare" />
+        </div>
       </div>
       <div v-if="preuve" class="preuve">
         <p><strong>{{ preuve.titre }}</strong></p>
@@ -89,7 +93,10 @@ const preuve = computed(() => {
             <ul class="raisons"><li v-for="r in d.reasons" :key="r">{{ r }}</li></ul>
             <dl><div v-for="c in chiffres(d)" :key="c.id"><dt>{{ c.label }}</dt><dd class="num">{{ c.text }}</dd></div></dl>
           </details>
-          <button v-if="visible(d)" class="lien" type="button" :aria-label="`Voir la preuve : ${d.title}`" @click="emit('prouver', d)">Voir la preuve</button>
+          <div class="rang">
+            <button v-if="visible(d)" class="lien" type="button" :aria-label="`Voir la preuve : ${d.title}`" @click="emit('prouver', d)">Voir la preuve</button>
+            <BoutonSuivre v-if="analyse && d.follow" discret :analyse="analyse" :decision="d" />
+          </div>
         </div>
         <MiniPreuve class="apercu" :cube="cube" :resultat="res" :decision="d" />
       </li>

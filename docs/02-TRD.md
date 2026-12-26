@@ -295,6 +295,8 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/announcements`, `POST /v1/announcements`, `DELETE /v1/announcements/{id}` | Lister, afficher ou retirer une annonce (propriétaire) |
 | `POST /v1/browser-errors`, `/v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits`, `/v1/announcements/current` | Pages publiques : seul le relais du site peut les appeler |
 | `GET /health` | État du service |
+| `POST /v1/followups`, `GET /v1/followups`, `DELETE /v1/followups/{id}` | Suivre une décision, lister ses suivis, en arrêter un |
+| `POST /v1/jobs/{id}/followups` | Mesurer les décisions suivies avec cette analyse |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
 - **Attente** : avec `awaiting_review`, le champ `waiting_for` précise ce qui est attendu : `sheet`, `types` ou `corrections`.
@@ -395,15 +397,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 176 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 181 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
 | Par mots seulement | 90 % | 94 % |
-| Par sens seulement | 75 % | 62 % |
+| Par sens seulement | 75 % | 66 % |
 | Les deux | 92 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Aucun réglage de la recherche n'a suivi sa mesure. Une fois, il a servi d'alerte : les textes sur le suivi des décisions, mêlés à d'autres sections, l'avaient fait descendre à 88 % ; ils ont été rangés dans leurs propres sections. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 

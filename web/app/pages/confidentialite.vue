@@ -49,6 +49,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     </ul>
     <p><mark>N'envoyez pas de données personnelles sans en avoir le droit</mark>, et jamais de données de mineurs sans l'accord de leurs parents.</p>
     <p>Après une connexion refusée à l'espace privé, le serveur garde une empreinte de l'adresse IP, pour limiter le nombre d'essais.</p>
+    <h2 id="suivi">Quand vous suivez une décision</h2>
+    <p>Si vous choisissez « Suivre cette décision », le serveur garde votre note, le nom du groupe visé, par exemple un produit, son chiffre moyen et celui du reste, à chaque mesure. <mark>Aucune ligne du fichier</mark>, et rien dans les sauvegardes. « Arrêter de suivre » efface tout. Sinon, tout disparaît un an après la dernière mesure.</p>
     <h2 id="cookies">Cookies et mesure des visites</h2>
     <p>À votre première visite, le site vous demande votre accord. <mark>Sans accord, cet outil n'est pas chargé.</mark> Seul le compteur de visites décrit plus haut fonctionne toujours, car il ne lit et n'écrit rien sur votre appareil. Si vous acceptez, l'outil de Vercel compte les pages publiques vues, avec le type d'appareil, le navigateur, le pays et le site d'où vous venez. Il ne dépose pas de cookie et ne vous suit pas sur d'autres sites. Les pages privées, les filtres et vos fichiers ne sont jamais mesurés. Le lien « Cookies », en bas de chaque page, permet de changer d'avis à tout moment.</p>
     <h2>Ce qui est gardé sur votre appareil</h2>

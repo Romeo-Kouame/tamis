@@ -6,7 +6,7 @@ Chaque nuit à 2 h 47 (UTC), GitHub Actions demande à l'API de copier la base. 
 
 | Gardé | Pas gardé |
 |---|---|
-| Compte du propriétaire, comptes ouverts par e-mail, clés API (empreintes seulement), analyses, réponses aux validations, choix de nettoyage retenus, compteurs | Fichiers envoyés et résultats (effacés au bout de 7 jours), sessions, jetons, codes et échecs de connexion, erreurs du site, annonces |
+| Compte du propriétaire, comptes ouverts par e-mail, clés API (empreintes seulement), analyses, réponses aux validations, choix de nettoyage retenus, compteurs | Fichiers envoyés et résultats (effacés au bout de 7 jours), sessions, jetons, codes et échecs de connexion, erreurs du site, annonces, décisions suivies |
 
 La structure des tables n'est pas dans la copie : elle est dans les migrations du dépôt.
 

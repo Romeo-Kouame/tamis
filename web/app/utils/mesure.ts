@@ -1,4 +1,4 @@
-export const PRIVEES = /^\/(analyses|cles|connexion|comparer|messages|comptes?|tableau-de-bord)(\/|$)/
+export const PRIVEES = /^\/(analyses|cles|connexion|comparer|messages|comptes?|tableau-de-bord|suivi)(\/|$)/
 /** Seules les pages publiques sont comptées, sans filtre ni identifiant dans l'adresse. `null` : ne rien envoyer. */
 export const adresseMesuree = (url: string) => {
   const { origin, pathname } = new URL(url)

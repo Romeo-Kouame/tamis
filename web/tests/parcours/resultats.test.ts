@@ -160,6 +160,52 @@ test('deux analyses se comparent, et l\'adresse garde le choix', async () => {
   await p.getByText(/7\s756/).first().waitFor()
 })
 
+/* Des marges irrégulières, comme en vrai : le savon rapporte moins que les autres. Le tirage est toujours le même. */
+function marges(debut: string, jours: number, savon: number) {
+  let graine = 7
+  const hasard = () => (graine = graine * 16807 % 2147483647) / 2147483647
+  return Buffer.from(`Date;Ville;Produit;Marge\n${Array.from({ length: 400 }, () => {
+    const jour = new Date(Date.parse(debut) + Math.floor(hasard() * jours) * 864e5).toISOString().slice(0, 10), produit = ['Savon', 'Riz', 'Café'][Math.floor(hasard() * 3)]!
+    return `${jour};${hasard() < 0.5 ? 'Bouaké' : 'Abidjan'};${produit};${Math.round((produit === 'Savon' ? savon : 7000) + (hasard() + hasard() + hasard() - 1.5) * 7000)}\n`
+  }).join('')}`)
+}
+
+test('une décision suivie est mesurée dans le fichier suivant, puis oubliée', async () => {
+  const analyser = async (nom: string, buffer: Buffer) => {
+    await p.goto(`${SITE}/analyses/nouvelle`)
+    await p.locator('input[type=file]').setInputFiles({ name: nom, mimeType: 'text/csv', buffer })
+    await p.getByRole('radio', { name: /^Automatique/ }).check()
+    await p.getByRole('button', { name: 'Lancer l\'analyse' }).click()
+    await p.getByRole('button', { name: 'Tableau de bord' }).waitFor({ timeout: 90_000 })
+  }
+  await analyser('decembre.csv', marges('2025-11-01', 61, 2000))
+  await p.getByRole('button', { name: /^Suivre cette décision.*Savon/ }).click()
+  const envoyer = p.getByRole('button', { name: 'Commencer le suivi' })
+  assert.equal(await envoyer.isDisabled(), true)
+  const fenetre = p.getByRole('dialog', { name: 'Suivre cette décision' })
+  await fenetre.getByLabel('Qu\'avez-vous décidé ?').fill('Prix du savon relevé')
+  await fenetre.getByLabel(/^À partir de quel jour/).fill('2026-01-01')
+  assert.equal(await fenetre.getByRole('radio', { name: 'monte' }).isChecked(), true)
+  await garder('suivre')
+  await envoyer.click()
+  await p.getByRole('heading', { name: 'C\'est noté' }).waitFor()
+  await p.getByRole('button', { name: 'Fermer', exact: true }).click()
+  await p.getByRole('link', { name: /^Décision suivie/ }).click()
+  await p.getByText('En attente d\'un fichier plus récent').waitFor()
+
+  await analyser('janvier.csv', marges('2026-01-01', 31, 9000))
+  const panneau = p.getByRole('region', { name: 'Votre décision a-t-elle marché ?' })
+  await panneau.getByText('Le chiffre va dans le sens attendu').waitFor()
+  await panneau.getByRole('img', { name: /^Savon : de .* à .*Le reste : de/ }).waitFor()
+  await garder('suivi-mesure')
+  await panneau.getByRole('link', { name: 'Toutes mes décisions suivies' }).click()
+  await p.getByRole('heading', { name: 'Prix du savon relevé' }).waitFor()
+  await garder('suivi')
+  await p.getByRole('button', { name: /^Arrêter de suivre/ }).click()
+  await p.getByRole('button', { name: 'Effacer le suivi' }).click()
+  await p.getByRole('heading', { name: 'Aucune décision suivie' }).waitFor()
+})
+
 test('un lien partagé s\'ouvre sans compte, en lecture seule, puis se coupe', async () => {
   await p.goto(`${SITE}/analyses/${analyses[1]}`)
   await p.getByRole('button', { name: 'Partager' }).click()

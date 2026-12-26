@@ -72,6 +72,11 @@ page: /documentation
 
 On peut comparer deux analyses qui ont les mêmes colonnes, par exemple janvier et février. Tamis montre les écarts et signale quand les durées ne sont pas comparables. Cela se fait depuis l'espace privé ou par l'API.
 
+## Savoir si une décision a marché
+page: /documentation
+
+Le bouton « Suivre cette décision » d'un résultat note ce que vous avez décidé, par exemple un prix relevé. Le mois suivant, analysez un fichier plus récent avec les mêmes colonnes : Tamis refait la mesure sur les lignes d'après la décision et dit si le chiffre a bougé, avant et après. Il regarde aussi si le reste du fichier a bougé autant. Ce n'est jamais une preuve : une saison peut aussi expliquer un changement. Cela demande un compte ou une clé.
+
 ## Partager un résultat avec quelqu'un
 page: /confidentialite
 

@@ -183,6 +183,7 @@ async function supprimer() {
             <NuxtLink class="btn plein depot" to="/analyses/nouvelle">Nouvelle analyse</NuxtLink>
             <NuxtLink v-if="lue && derniere" class="btn" :to="`/analyses/${derniere.id}`" @click="ouvrir(derniere, true)">Lire cette analyse</NuxtLink>
             <NuxtLink v-if="taches.filter(t => t.status === 'completed').length > 1" class="btn" to="/comparer">Comparer deux analyses</NuxtLink>
+            <NuxtLink v-if="taches.some(t => t.status === 'completed')" class="btn" to="/suivi">Décisions suivies</NuxtLink>
           </div>
         </template>
         <div v-if="souci && !taches" class="refus" role="alert"><p>{{ souci }}</p><button class="lien" type="button" @click="charger">Réessayer</button></div>

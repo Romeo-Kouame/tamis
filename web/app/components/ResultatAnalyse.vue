@@ -3,12 +3,14 @@
 import { Check, Download, Presentation } from '@lucide/vue'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
-const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true } = defineProps<{
+const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true, analyse = '' } = defineProps<{
   resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean
   /** Prépare un fichier et rend son adresse. Inutile quand le fichier a déjà la sienne. */
   chercher?: (f: FichierProduit, dire: (texte: string) => void) => Promise<string>
   /* L'adresse qui répond aux questions. Absente d'un résultat partagé. */
   questions?: string, ia?: boolean
+  /* Son numéro, sur les pages privées : ses décisions peuvent être suivies. */
+  analyse?: string
 }>()
 
 /* --- Téléchargements : chacun sa barre, du clic jusqu'au fichier enregistré --- */
@@ -149,6 +151,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 
 <template>
   <div class="resultat">
+    <SuivisDuFichier v-if="analyse" :analyse="analyse" />
     <div class="ouverture" :class="{ seule: !questions }">
       <ResumeDonnees :cube="cube" :resultat="res" @presenter="presenter" />
       <QuestionResultat v-if="questions" :adresse="questions" :cube="cube" :ia="ia" @voir="voir" />
@@ -169,7 +172,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">
-        <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" @prouver="prouver" @simuler="essayer" /></section>
+        <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" :analyse="analyse" @prouver="prouver" @simuler="essayer" /></section>
         <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:forme="forme" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
         <section v-else-if="onglet === 'simulation'" key="simulation"><SimulateurEtSi v-model:scenario="scenario" :cube="cube" :depart="depart" /></section>
         <section v-else-if="onglet === 'qualite'" key="qualite" class="pile">
