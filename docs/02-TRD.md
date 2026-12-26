@@ -353,7 +353,10 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 `POST /v1/questions`, réservé au relais du site (absent de la documentation publique).
 
 - Modèle `openai/gpt-oss-20b` : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (`groq-assistant`), avec les mêmes plafonds.
-- La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, numéros des passages utilisés. Un texte avec une adresse web, ou sans source valable, est rejeté.
+- La réponse arrive au fur et à mesure (`text/event-stream`), en quatre étapes : `found` (titres des passages trouvés), `kept` (passages utilisés), `text` (morceaux du texte), `done` (réponse complète, qui fait foi). Le relais du site les transmet sans les retenir.
+- L'IA écrit d'abord les numéros de ses sources, puis son texte. Le serveur vérifie les sources avant d'envoyer un seul mot : sans source valable, rien ne s'affiche.
+- Le texte est limité à 900 caractères et part mot par mot. S'il contient une adresse web ou devient trop long, l'envoi s'arrête avant ce mot et le début déjà affiché est retiré.
+- Groq ne permet pas de combiner envoi progressif et schéma JSON strict (documentation relue le 26 décembre) : ce format texte remplace le schéma. Les analyses, elles, gardent le schéma strict.
 - 30 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.
 - IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.
 
@@ -382,15 +385,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 144 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 145 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 92 % | 94 % |
-| Par sens seulement | 73 % | 75 % |
-| Les deux | 94 % | 94 % |
+| Par mots seulement | 94 % | 94 % |
+| Par sens seulement | 71 % | 78 % |
+| Les deux | 94 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies font jeu égal avec les mots seuls. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : égalité sur le premier jeu, une question de moins sur le second. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 

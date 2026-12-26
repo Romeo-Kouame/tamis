@@ -169,7 +169,7 @@ Un état associe toujours couleur, signe et mot.
 | **Score de qualité** | Grand nombre et quatre barres. Pas de cadran. |
 | **Tableau de données** | Police Mono, en-tête fixe. Une valeur manquante s'affiche « vide », en gris. |
 | **Fenêtre de dialogue** | Titre en question, conséquence, deux boutons. Départ sur « Annuler ». |
-| **Assistant** | Bouton à contour en bas à droite, icône seule sur téléphone ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. |
+| **Assistant** | Bouton à contour en bas à droite, icône seule sur téléphone ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. Les passages trouvés se posent un par un ; ceux qui ne servent pas tombent. |
 | **Message temporaire** | Pour les réussites simples. Une erreur reste affichée jusqu'à sa résolution. |
 
 **Icônes** : Lucide, trait de 1,75 px, taille 20 px, avec un texte. Seuls le bouton de thème et ceux dont le dessin suffit (supprimer, tourner) s'affichent sans ; leur nom reste lu par les lecteurs d'écran. Pas d'émoji.
@@ -180,6 +180,8 @@ Un état associe toujours couleur, signe et mot.
 |---|---|
 | Évolution dans le temps | Courbe |
 | Comparaison entre catégories | Barres horizontales triées |
+| Évolution de chaque catégorie | Une petite courbe par catégorie, depuis zéro, chacune à son échelle |
+| Nombre de lignes et valeur moyenne par catégorie | Nuage : un point par catégorie, nommé là où il y a la place |
 | Répartition d'une valeur | Histogramme |
 | Lien entre deux mesures | Nuage de points : un grain par ligne réelle, 400 au plus |
 | Lien entre trois mesures | Volume 3D, facultatif : il part du nuage à plat et y revient |
@@ -247,6 +249,7 @@ Le mouvement raconte le produit : **les données tombent, passent la maille et s
 | Arrivée des décisions | La carte principale d'abord, puis les autres ; les barres poussent depuis zéro | 500 à 600 ms |
 | Filtre du tableau de bord | La courbe se transforme, les nombres défilent, les barres se reclassent | 480 à 500 ms |
 | Changement de forme d'un graphique | Chaque case ou grain glisse de son ancienne place à la nouvelle | 620 à 760 ms |
+| Barres, évolution, nuage | Chaque barre est un trait : il s'étire en courbe, puis se ramasse en point ; son nom le suit | 560 ms |
 | Première apparition d'un graphique | La courbe se trace, les barres poussent l'une après l'autre, les grains se posent | 1,1 s au plus, une fois |
 | Lecture d'une courbe | Le viseur, la valeur et la date glissent jusqu'au point suivant | 160 à 200 ms |
 | Carte du nettoyage | La maille traverse les données et retire les problèmes | 1,9 s, ou au curseur |

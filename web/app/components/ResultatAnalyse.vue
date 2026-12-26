@@ -25,6 +25,10 @@ const mesure = computed({
   get: () => typeof q.value.m === 'string' ? q.value.m : cube.measures[0]?.id ?? 'rows',
   set: m => void router.replace(avec({ m })),
 })
+const forme = computed({
+  get: () => q.value.f as string | undefined ?? 'barres',
+  set: f => void router.replace(avec({ f: f === 'barres' ? undefined : f })),
+})
 const selection = computed<Choix>({
   get(): Choix {
     const valeurs: Record<string, number[]> = {}
@@ -130,7 +134,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">
         <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" @prouver="prouver" @simuler="essayer" /></section>
-        <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
+        <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:forme="forme" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
         <section v-else-if="onglet === 'simulation'" key="simulation"><SimulateurEtSi v-model:scenario="scenario" :cube="cube" :depart="depart" /></section>
         <section v-else-if="onglet === 'qualite'" key="qualite" class="pile">
           <ScoreQualite :qualite="res.quality.after" :avant="res.quality.before" />

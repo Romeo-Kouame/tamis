@@ -11,7 +11,7 @@ from weakref import WeakValueDictionary
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from tamis_api.assistant import Assistant, open_helper
+from tamis_api.assistant import Helper, open_helper
 from tamis_api.config import Settings
 from tamis_api.database import Database
 from tamis_api.dispatcher import Dispatcher
@@ -39,7 +39,7 @@ class Services:
         self.per_client = RateLimiter(60)
         self.per_sender = RateLimiter(60, 3600)  # fichiers reçus, même refusés
         self.per_address = RateLimiter(120)
-        self.helper: Assistant | None = open_helper(settings, database)
+        self.helper: Helper | None = open_helper(settings, database)
         self.questions = RateLimiter(30, 3600)
         self.ai_choices = RateLimiter(20, 3600)
         self.key_requests = RateLimiter(3, 3600)

@@ -1,10 +1,13 @@
 """Accès à l'IA : Groq en ligne, Ollama en local. Une panne n'arrête jamais une analyse."""
 
+import http.client
 import json
 import logging
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
@@ -65,6 +68,36 @@ class Groq:
             lambda: (answer["choices"][0]["message"]["content"], answer["usage"]["total_tokens"])
         )
 
+    def stream(self, question: Question) -> Iterator[str | int]:
+        """Le texte par morceaux, puis le nombre de jetons. Groq refuse ici tout format imposé."""
+        body = {
+            "model": self._model,
+            "messages": _messages(question),
+            "temperature": 0.2,
+            "reasoning_effort": "medium",
+            "include_reasoning": False,
+            "max_completion_tokens": MAX_TOKENS,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+        size = 0
+        with _open(
+            GROQ_URL, body, self.seconds, {"Authorization": f"Bearer {self._key}"}
+        ) as answer:
+            for line in answer:
+                size += len(line)
+                if size > MAX_REPLY:
+                    raise Unavailable("bad_reply")
+                data = line.removeprefix(b"data: ").strip()
+                if data == line.strip() or data == b"[DONE]":
+                    continue
+                part = json.loads(data)
+                for choice in part.get("choices", []):
+                    if text := choice["delta"].get("content"):
+                        yield str(text)
+                if usage := part.get("usage"):
+                    yield int(usage["total_tokens"])
+
 
 class Ollama:
     name, attempts, seconds = "ollama", 1, 150  # un petit modèle sans carte graphique est lent
@@ -107,11 +140,8 @@ class Assistant:
         started, reason, tokens = time.monotonic(), "ok", 0
         content = None
         for attempt in range(self._provider.attempts):
-            if len(question.system) + len(question.content) > MAX_QUESTION:
-                reason = "question_too_long"
-                break
-            if not self._reserve(share):
-                reason = "daily_limit"
+            if refused := self._refused(question, share):
+                reason = refused
                 break
             try:
                 reply = self._provider.ask(question)
@@ -124,11 +154,19 @@ class Assistant:
             content, tokens, reason = reply.content, reply.tokens, "ok"
             self._count(tokens)
             break
+        self._log(job, reason, tokens, started)
+        return content
+
+    def _refused(self, question: Question, share: float) -> str | None:
+        if len(question.system) + len(question.content) > MAX_QUESTION:
+            return "question_too_long"
+        return None if self._reserve(share) else "daily_limit"
+
+    def _log(self, job: str, reason: str, tokens: int, started: float) -> None:
         write(
             log, "ia", job_id=job, provider=self._provider.name, outcome=reason, tokens=tokens,
             ms=round((time.monotonic() - started) * 1000),
         )  # fmt: skip
-        return content
 
     def _reserve(self, share: float) -> bool:
         """Compte l'appel avant de le faire : des appels simultanés ne dépassent pas le plafond."""
@@ -152,6 +190,42 @@ class Assistant:
             )
 
 
+class Helper(Assistant):
+    """L'assistant du site : le même plafond, mais une réponse qui arrive par morceaux."""
+
+    _provider: Groq
+
+    def stream(self, question: Question, job: str, share: float = 1) -> Iterator[str]:
+        """Le texte au fur et à mesure. Lève Unavailable, même après un début de réponse."""
+        started, reason, tokens = time.monotonic(), "abandoned", 0
+        try:
+            for attempt in range(self._provider.attempts):
+                if refused := self._refused(question, share):
+                    raise Unavailable(refused)
+                begun = False
+                try:
+                    for part in self._provider.stream(question):
+                        if isinstance(part, int):
+                            tokens = part
+                        else:
+                            begun = True
+                            yield part
+                    reason = "ok"
+                    return
+                except Unavailable as problem:
+                    # Un texte déjà montré ne se recommence pas.
+                    if begun or problem.wait is None or attempt + 1 == self._provider.attempts:
+                        raise
+                    time.sleep(problem.wait)
+        except Unavailable as problem:
+            reason = problem.reason
+            raise
+        finally:
+            if tokens:
+                self._count(tokens)
+            self._log(job, reason, tokens, started)
+
+
 def open_assistant(settings: Settings, database: Database) -> Assistant | None:
     provider: Groq | Ollama
     match settings.ai_provider:
@@ -164,11 +238,11 @@ def open_assistant(settings: Settings, database: Database) -> Assistant | None:
     return Assistant(provider, settings, database)
 
 
-def open_helper(settings: Settings, database: Database) -> Assistant | None:
+def open_helper(settings: Settings, database: Database) -> Helper | None:
     """L'assistant du site. Groq compte chaque modèle à part : il ne prive pas les analyses."""
     if settings.ai_provider == "groq" and settings.groq_key:
         groq = Groq("openai/gpt-oss-20b", settings.groq_key, "groq-assistant", seconds=8)
-        return Assistant(groq, settings, database)
+        return Helper(groq, settings, database)
     return None
 
 
@@ -180,6 +254,13 @@ def _messages(question: Question) -> list[dict[str, str]]:
 
 
 def _post(url: str, body: dict[str, Any], seconds: float, headers: dict[str, str]) -> Any:
+    with _open(url, body, seconds, headers) as answer:
+        return json.loads(answer.read(MAX_REPLY))
+
+
+@contextmanager
+def _open(url: str, body: dict[str, Any], seconds: float, headers: dict[str, str]) -> Iterator[Any]:
+    """La réponse ouverte. Toute panne, à l'ouverture ou à la lecture, devient Unavailable."""
     request = urllib.request.Request(  # noqa: S310 (adresse fixe ou réglée par le propriétaire)
         url,
         json.dumps(body).encode(),
@@ -187,7 +268,7 @@ def _post(url: str, body: dict[str, Any], seconds: float, headers: dict[str, str
     )
     try:
         with urllib.request.urlopen(request, timeout=seconds) as answer:  # noqa: S310
-            return json.loads(answer.read(MAX_REPLY))
+            yield answer
     except urllib.error.HTTPError as error:
         code = error.code
         wait: float | None = 1 if code >= 500 or code == 400 else None  # 400 : JSON mal formé
@@ -203,7 +284,7 @@ def _post(url: str, body: dict[str, Any], seconds: float, headers: dict[str, str
     except OSError as error:
         late = isinstance(getattr(error, "reason", None), TimeoutError)
         raise Unavailable("timeout" if late else "network", 1) from None
-    except ValueError:
+    except KeyError, IndexError, TypeError, ValueError, http.client.HTTPException:
         raise Unavailable("bad_reply", 1) from None
 
 

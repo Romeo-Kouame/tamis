@@ -50,13 +50,13 @@
   ]
  },
  "fiche#ce-quon-obtient-à-la-fin": {
-  "mark": "9f551e807cf6",
+  "mark": "a737e4dad4c7",
   "questions": [
-   "Qu'est-ce que je reçois à la fin ?",
-   "Est-ce que je peux obtenir un tableau de bord interactif ?",
-   "Y a-t-il un rapport PDF disponible ?",
-   "Puis-je télécharger les données nettoyées en CSV ou Parquet ?",
-   "Le système garde-t-il trace de chaque modification ?"
+   "Quel résultat obtient-on à la fin ?",
+   "Puis-je télécharger les données nettoyées ?",
+   "Puis-je obtenir un document PDF ?",
+   "Comment voir les graphiques sur mobile ?",
+   "Où se trouve le journal des modifications ?"
   ]
  },
  "fiche#poser-une-question-sur-un-résultat": {
@@ -290,13 +290,13 @@
   ]
  },
  "fiche#comment-fonctionne-lassistant-du-site": {
-  "mark": "caaeadf9f996",
+  "mark": "87cae2901532",
   "questions": [
    "Comment l’assistant trouve-t-il les infos ?",
-   "Est-ce que je peux lui faire lire un fichier PDF ?",
-   "Peut-il faire des calculs complexes pour moi ?",
-   "L’assistant garde-t-il une trace de mes questions ?",
-   "Quelle méthode utilise-t-il pour générer les réponses ?"
+   "Est-ce qu’il garde mes questions ?",
+   "Peut-il analyser un fichier que je charge ?",
+   "Quel procédé utilise-il pour répondre ?",
+   "L’IA peut-elle faire des calculs ?"
   ]
  },
  "confidentialite#quand-vous-visitez-le-site": {
@@ -680,13 +680,13 @@
   ]
  },
  "01-PRD#f6-tableau-de-bord": {
-  "mark": "f466dade2b39",
+  "mark": "ed35781b845c",
   "questions": [
-   "Quelles métriques sont montrées en premier ?",
-   "Je peux choisir une période ou une catégorie pour filtrer ?",
-   "Si je touche une barre, les autres graphiques changent-ils ?",
-   "Chaque diagramme possède-il un titre clair et un tableau associé ?",
-   "Ça marche bien sur mobile et avec le clavier ?"
+   "Quels filtres sont disponibles sur le tableau de bord ?",
+   "Puis-je naviguer avec le clavier ?",
+   "Les graphiques réagissent-ils entre eux ?",
+   "Comment afficher les données sous forme de tableau ?",
+   "Le tableau de bord s’adapte-t-il aux téléphones ?"
   ]
  },
  "01-PRD#f7-décisions": {
@@ -740,13 +740,13 @@
   ]
  },
  "01-PRD#f12-assistant-du-site": {
-  "mark": "2f4660cf931d",
+  "mark": "970658fdf62f",
   "questions": [
-   "Où se trouve le lien « Une demande ? » sur le site ?",
-   "Comment le système trouve les infos quand je tape librement ?",
-   "Est-ce que chaque résultat indique son origine ?",
-   "Que se passe-t-il si la demande dépasse le champ prévu ?",
-   "Mes interrogations sont-elles conservées quelque part ?"
+   "Où cliquer pour poser une question ?",
+   "Qu’arrive-t-il si l’IA ne trouve aucune source ?",
+   "Y a-t-il des réponses déjà prêtes ?",
+   "Les questions que je pose sont-elles enregistrées ?",
+   "Comment l’assistant indique-t-il qu’il ne sait pas répondre ?"
   ]
  },
  "01-PRD#f15-simulateur--et-si": {
@@ -1010,13 +1010,23 @@
   ]
  },
  "02-TRD#assistant-du-site": {
-  "mark": "f81974b09405",
+  "mark": "a2574cc52234",
   "questions": [
-   "Comment accéder à l'API ?",
-   "Est-ce que je peux poser plus de 30 questions par heure ?",
-   "Quel modèle est utilisé et ça compte-t-il dans mon quota ?",
-   "Quelle taille maximale a la réponse ?",
-   "Que se passe-t-il si le service est hors ligne ?"
+   "Quelle URL utilise-t-on pour envoyer une question ?",
+   "Quel modèle d’IA alimente l’assistant ?",
+   "Comment la réponse est-elle transmise au navigateur ?",
+   "Y a-t-il une limite de taille pour le texte renvoyé ?",
+   "Que se passe-t-il si le texte contient une URL ?"
+  ]
+ },
+ "02-TRD#assistant-du-site~2": {
+  "mark": "ff33b0f823ee",
+  "questions": [
+   "Pourquoi le format texte remplace le schéma JSON strict ?",
+   "Combien de questions puis-je poser chaque heure ?",
+   "Quelle est la longueur maximale autorisée pour une question ?",
+   "Que se passe-t-il si le quota d’IA est épuisé ?",
+   "Les FAQ fonctionnent-elles quand l’IA ne répond pas ?"
   ]
  },
  "02-TRD#recherche-dans-la-documentation-rag": {
@@ -1220,13 +1230,13 @@
   ]
  },
  "04-UX-UI#7-graphiques": {
-  "mark": "6709b51c5e63",
+  "mark": "81203169c5e9",
   "questions": [
-   "Which visual is recommended for showing evolution over time?",
-   "What diagram should I pick to compare several categories?",
-   "How to display the distribution of a single value?",
-   "Which chart can link three measurements together?",
-   "What visual helps locate errors inside a file?"
+   "Quel graphique montre l’évolution au fil du temps ?",
+   "Comment comparer plusieurs catégories entre elles ?",
+   "Quelle visualisation utilise un point unique par catégorie ?",
+   "Quel type représente simultanément trois mesures ?",
+   "Quel affichage sert à indiquer un seul chiffre sans graphique ?"
   ]
  },
  "04-UX-UI#7-graphiques~2": {
@@ -1260,33 +1270,33 @@
   ]
  },
  "04-UX-UI#9-mouvement~2": {
-  "mark": "e2c77ab9eab7",
+  "mark": "86c1a8f7e602",
   "questions": [
-   "Quel est le temps d’apparition d’un nouveau bloc quand on change de section ?",
-   "Combien de millisecondes pour que les barres des décisions apparaissent ?",
-   "Quel délai la courbe du tableau de bord met-elle à se réorganiser ?",
-   "C’est quoi la durée maximale pour le premier affichage d’un graphique ?",
-   "Après la connexion, combien de temps l’en-tête indigo s’étend ?"
+   "Combien de temps dure l’apparition d’un nouveau graphique ?",
+   "Que se passe-t-il quand on change la forme d’un diagramme ?",
+   "Comment les barres s’animent lors d’une évolution ?",
+   "Quelle animation suit le curseur sur une courbe ?",
+   "Quel effet visuel apparaît après la connexion ?"
   ]
  },
  "04-UX-UI#9-mouvement~3": {
-  "mark": "461f78df157e",
+  "mark": "28dfb600218a",
   "questions": [
-   "Combien de temps dure l'animation du bouton qui devient zone d'import ?",
-   "Est-ce que le fond change quand je survole un fichier ?",
-   "Comment le nom du fichier se déplace-t-il lors de l'ouverture d'une analyse ?",
-   "Quel effet visuel apparaît quand je copie du texte ?",
-   "Le cookie accepte-t-il la même animation que le refus ?"
+   "Que voit-on quand les lignes arrivent sur la page d’analyse ?",
+   "Combien de secondes dure le réarrangement d’une ligne ?",
+   "Quelle animation montre le bouton d’import ?",
+   "Comment le nom du fichier se déplace lorsqu’on l’ouvre ?",
+   "Que se passe-t-il quand on accepte un cookie ?"
   ]
  },
  "04-UX-UI#9-mouvement~4": {
-  "mark": "9fcb9a6d85c0",
+  "mark": "5f3e3f02368f",
   "questions": [
-   "Est-ce que cliquer pendant une animation l’interrompt ?",
-   "Les graphiques hors-écran se mettent-ils à jour sans effet visuel ?",
-   "Doit-on ajouter un délai pour simuler l’attente ?",
-   "Quel nombre d’images par seconde vise le projet sur un PC ?",
-   "Si le dispositif limite les animations, que se passe-t-il ?"
+   "L’animation peut-elle ralentir une action ?",
+   "Que se passe-t-il si on filtre une courbe ?",
+   "Les graphiques hors écran se mettent-ils à jour sans animation ?",
+   "Que fait le système quand l’appareil désactive les animations ?",
+   "Quelle fréquence d’images le projet vise-t-il sur un PC ?"
   ]
  },
  "04-UX-UI#10-ton-des-textes": {

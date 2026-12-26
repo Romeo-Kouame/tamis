@@ -85,15 +85,15 @@
   "title": "Ce qu'on obtient à la fin",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#ce-quon-obtient-à-la-fin",
   "page": "/demo",
-  "text": "Un tableau de bord interactif avec des filtres, les décisions, un rapport PDF, les données propres en CSV ou Parquet, et le journal de chaque correction.",
+  "text": "Un tableau de bord interactif avec des filtres et des graphiques en barres, en courbes ou en nuage de points, les décisions, un rapport PDF, les données propres en CSV ou Parquet, et le journal de chaque correction.",
   "questions": [
-   "Qu'est-ce que je reçois à la fin ?",
-   "Est-ce que je peux obtenir un tableau de bord interactif ?",
-   "Y a-t-il un rapport PDF disponible ?",
-   "Puis-je télécharger les données nettoyées en CSV ou Parquet ?",
-   "Le système garde-t-il trace de chaque modification ?"
+   "Quel résultat obtient-on à la fin ?",
+   "Puis-je télécharger les données nettoyées ?",
+   "Puis-je obtenir un document PDF ?",
+   "Comment voir les graphiques sur mobile ?",
+   "Où se trouve le journal des modifications ?"
   ],
-  "vectors": "Jvbk3hnwGe3z//n69f0K/wr1++n39PcD/AwGA/gIBQwLCe8A+gru+AYA7BAJ/vIZ+//+AvcO6/QL/RXw/g4F/gb/DwIRCQv5CgT/+Qv8Afv68fcE/vgD9/P5Bfj9Cwj6AwQM+Q8H+/j/AwT28wQFAgT7Afv4AP77APP5Cfr6ChPi+wYiKvnv6Pf++vT6BQYP9h4D+fbr6/8V+RD69fkL+PwF9/8IAwP8Agb1CgLjDP//Dw3yBwX2CfL/+vkMAwL+C+Xv/hL8Agr3BfYBAP0N//n3/QUH/Pvu+fryBgAEBAMCCuz5AQgG+QQA/ggK/gH//fv4Cf8NDf4C/wcFBw8C/AQM2e4K+A/9+An07vgOBRQG+QD2DRTq/wb78/T9C/v/CATz2wgA8/LwBfj+BvnqDwgZBv75//HwD/cH+AX/8gH/BhIGEwwP+fr9BAP78AfrBPnzDQP1BOj9BQb+AwAF9PsCCf4WBvAACwcJ+wABAQD9Awj/9v/4AfIE+A77/QgL/Qfw1QjvDP7xBu/sAvD89fr99fP9/vEDAxL5/Qr0E/jwAe8MAQH1AQ3v+gYG9fwM+g3+/wAT8ewM+A0GDhIF6/zzAgwG/P32BPn08/UC5fsU+Pn+//YCBAj5Av38DwT2AP0D7vcJAvME/vwA8RwMBAEJ/f35AP7//wfrB/P0EQUF8enYCOwQ9PsB+/fm5v8HDfkN9/zq+fjyF/0G9gb9AvoKAAABCgXsFgTnGQDvBfwA7PYL8PTs9gYKEfj0EgcB+AkTAP0ECQcF/Aj5+/b3CvD7Bvf7AhD/A/4PAgMIAQMN+AQBAgkD+QQI+/vuAgQAAAYC8Qf9+v///P0M8fUIDPsH1uX1BAUD8vv69/4CFvII8AH89vgM7fcD/+fq+P0LBP/p8gP69/fz4QYLAvcRGAAJ9QPtAAb3FwHu/vwOEPgL+f/z9fj5+gMC7AYVBQMJ8wbyB/cE//kGAgvyBgwG/P4H+QAI8/cP/P4B/hD5+QD7+AX/B/z4AfT/AvcP7/wD"
+  "vectors": "L/Dq5BHvF/Px+vf48gQE/vz2APT99vH99wgCAPUL/QcSAu74+wTt+AX57hAL9+0aAfwEBfcP6+8Q/wzxCA0I9gUDEvgLBg79Cf4F/wj+/QD8+fYE+vYA9PL5BvYADgL+9wgP9Q0J9/wABgP17wII/gIBAf76Bfj2Afj7Cvf5CBIWA+8RJRT09f31+QICEvsIAfDs+PAAE/4N/hEM/QAOC/0A+Qbl8/b4B/L9BgwR9iP68QkF/QHx//71GPoN9vwCBvX/DBb3AhgA/QkJ+gIE+PLh+fj27Q8B9PcBAAMC+vMACv//AQr0AgIGBvsDAQLzCvv6BfYC+//5+/8E8QAE/+EF7toLCfr+7Ab06e7k+foI9wf1+vHy8PQI+QP2BwfyAAb2CwAJAucV/fMZB/oDBQn6BwoA9e/qEQISCv8LDv/2Aw399Q0GFQ/6BP/7AfX98vf+9/P8Cf0D/hEBCAoFCgH3Awv9BAn+Cwr8BvUF+voBAgjxCfr4/wD3BAbu+AIG/Q/84Rf6Df3zBOr0+OH48xP79QEN/gDy/gDqAfr8EAfvAfEP/Qv3/gAI8BTx9f4Q7/wEBfz+7/EQ8AD9Bwf3AfYADAoH+/IDC/r3+/f47gEJ/ugBAucFBQz5APkNBP7uAvYB8ff98+gI8/z5+xj/BfYI/fkD+f7y++/0Bf3+AQYXCAvo+vj8ABL3BPX/CQv5A/AG9QoN9+sAAvr6+v3+8Q305fIV6gH9+vf39Qfp9wj2Aw0C+wr38hXxBQASCwT//Q0SEPf5CgQLBxYA6vb+AwYH6f/6BfYMAPUE+e4A+Ajp+wwAAvbx9wj8BwnzBQT1/xEDAwsN9OYH+gcL/gYKCAka7ukGAfsG9/ID8ggCDPEO5vQF9vn1+Oz99/z//wADBA7e+hb89QIB4/cF/P4AF+8HBgv6Egv6HfcB9AIN+/cR/f3s9gP6AQT27PsACwUB9wD0AgIG9PT4AQfs+BEN/vv+BPsQBQf78QP9AgcPCAMHAv8FCQ//5AHuAvsF+AAE"
  },
  {
   "id": "fiche#poser-une-question-sur-un-résultat",
@@ -469,15 +469,15 @@
   "title": "Comment fonctionne l'assistant du site",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#comment-fonctionne-lassistant-du-site",
   "page": "/confidentialite",
-  "text": "L'assistant cherche les passages utiles dans la documentation du projet, puis une IA rédige la réponse à partir de ces seuls passages et cite ses sources. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche. Il ne peut ni lire un fichier, ni faire un calcul, ni voir un compte ou une analyse. Les questions ne sont pas enregistrées.",
+  "text": "L'assistant cherche les passages utiles dans la documentation du projet, puis une IA rédige la réponse à partir de ces seuls passages et cite ses sources. Les titres des passages trouvés s'affichent pendant que l'IA écrit. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche. Il ne peut ni lire un fichier, ni faire un calcul, ni voir un compte ou une analyse. Les questions ne sont pas enregistrées.",
   "questions": [
    "Comment l’assistant trouve-t-il les infos ?",
-   "Est-ce que je peux lui faire lire un fichier PDF ?",
-   "Peut-il faire des calculs complexes pour moi ?",
-   "L’assistant garde-t-il une trace de mes questions ?",
-   "Quelle méthode utilise-t-il pour générer les réponses ?"
+   "Est-ce qu’il garde mes questions ?",
+   "Peut-il analyser un fichier que je charge ?",
+   "Quel procédé utilise-il pour répondre ?",
+   "L’IA peut-elle faire des calculs ?"
   ],
-  "vectors": "+x7b4RDwAvXq//fq7gIY7AwHAvAK8vH47/sH8QgABwsA/Pb8+wLyAe/25xD48vsIAgcA+fUJ+/Mb/////wAQ8hb+DfT38+0G+v33+gP///f99Pj/9/8I9wT2CfYLB//6CP0M+AD1/wwGCAj29foF/fb6/v0AAvr4AwD8+vr6BxAGIufoEfsC8eMC9Ov3DxnwE/8FCgME3wD27gED/v0F8vwN/fD7/v72+vUB///9+AYBBPTuAvLx7Rn+/QMA9PkEHhUN8f7u7g4B//ED+Q4M+/0HAvsB9QL9AvUJ/AUGBQv7/wD7A/kGAgIBDQjv+gz6AAUKAQoCA/gDBAQC8gUE/O77/ucM9AAD+PwF/fbnC+0G//3kCQT3AQME+AD79AsKCwj2HAcJ8QcMCOsY9e38DQYEEwAHBvrpCu78AgEXCfb+/hEK+P70DQf96/30+Pj8B/z67gH2Av0KAA0ECBD68wTuCPz1AQD2DfL0+/4MDw0ECPvoDPf3+/jz9xD9+gYKJAv79f3nGhL3Bv8H9f8O+ffl9v0I3ecB6fv//fsP9g/5/v8Q7gL9+/cE9v77/PcMB/IC//H++/ANB/4NCxIPAAr4BQQH+fv59AH0/gv3//X1+QMH9ff++wgD++b6FgcDDBT5BvELAQH0DAUB/fMDCgDw/QcDCvYCDfwB9ff4BAYAENzm/A0LAfgOA/ryCxbwCwcLCv0E/e/3ABDy9/v7+voG8/D4BfT/7OMF/gX8Bg8FEeLv9Prz+hYL+v7x/Bf6D/8P+vTp8wH4BPAEABAGCfoMBAP2BQUE+wYI//MF9v3/Bwj8Cen+DgMG//f9Avr/7fwC/Aj1AQQAAwP+CuwD/hwg8O0Q+vf29+38BQL4DQML+O77A/ju8/QGCOf/Bv8J/Prq+fv28Qfr9u8M+gYF+fkQBgD08/z3FPr8+P//DwAK7wr97QP7/QEOAQMFBAr2+er49ewBGe376PbyDAH/8AkEBwAL/PUNDAAE9wHw//77+ff5Bf31AO8L/QEB9wQK"
+  "vectors": "ACPe4xDwAPTtAvrt7AUb8RAJBe8I9PP38fcF8wv/BQz//vb4/ATwBe/06BLz7PwJAwUF+PQM/u4aAQAD/wIQ8RT/D/L48u4E/AD2+gD+//j78fz++P4H9wL3CPULCP/7Bf4K9wL4/wwCCAb5+foF/Pj7//0BBfv4AwH7+/v8Cg4GIufoEfsC8eMC9Ov3DxnwE/8FCgME3wD27gED/v0F8vwN/fD7/v72+vUB///9+AYBBPTuAvLx7Rn+/QMA9PkEHhUN8f7u7g4B//ED+Q4M+/0HAvsB9QL9AvUJ/AUGBQv7/wD7A/kGAgIBDQjv+gz6AAUKAQoCA/gDBAQC8gUE/Pn/9P7zBwsD9/UE+vMDBPkJDgAE/QQP5+0BEev8Bfz87gbr/vsO7gLt7wj/EPwEBgYQ6/sE+Pz7FAv3+vD9H/sB9QUH/ezs9vMI7foBDPgM9RD9AOwD/gHpCw8F9Qnu9fwICvIN7/4SAAP59wj/9f/u9v37CfYHBgEIBPgS7AoC7wv41wH9Bv/kCPzx7vwX8v/zDfsB+/n28wjx/vEBB/8WBAEYAQT2Awn+8BT+8f0MEAQUAAIN7/AG6wP9BBMBBQP9Cwv3/PsOAwX7A/0D/QYE8f0J7wAG7g4ACwf+D/kAEfYRAwf8/QMVAvv09f4H/wsB8u8JBPL+BQD/DfLo/AUZKuLpIQME8u/09gHx8wT8AAHw/QkB7vb9Cwro+/QACgYA+fT+9vcM9u7yBwIJBPf9CwT68AQA9xD4CPD/Aw8DD+kM+/L6/AX/BQT5/QIJ/fb6/ffu/w/6/vb89gX4BvADAw8EEAL7CgL+CPAC7fj2/f3w+f/y8gP2AgUDB/T9BQ4Q+gj95hcL9xP1//oCBwAG9Pf5BOjz+Ob9+/oAF/QN+fH7FvUKAgrxA/787PP9AQf3EPX0A/T7CBX9BwkJ/vgS+PwHEPn89uoC9PAJAgLu7PQFCu8IBgEQAvrp/BkCBgsN8/v6DfoE+gsKBP37EwX8+gEF/AT5ABT8/fL29gcK"
  },
  {
   "id": "confidentialite#quand-vous-visitez-le-site",
@@ -1093,15 +1093,15 @@
   "title": "Tableau de bord",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/01-PRD.md#f6-tableau-de-bord",
   "page": "",
-  "text": "- Indicateurs clés en tête, puis graphiques choisis selon le type de données et l'objectif.\n- Filtres par période et par catégorie, appliqués à tout le tableau de bord.\n- Graphiques liés : cliquer sur une barre ou glisser sur une courbe filtre tous les autres éléments, avec retour en arrière.\n- Chaque graphique a un titre explicite et une version en tableau.\n- Lisible sur mobile et utilisable au clavier.",
+  "text": "- Indicateurs clés en tête, puis graphiques choisis selon le type de données et l'objectif.\n- Filtres par période et par catégorie, appliqués à tout le tableau de bord.\n- Graphiques liés : cliquer sur une barre ou glisser sur une courbe filtre tous les autres éléments, avec retour en arrière.\n- Les comparaisons changent de forme ensemble : des barres pour comparer, des courbes pour voir l'évolution de chaque valeur, un nuage pour croiser le nombre de lignes et la valeur moyenne.\n- Chaque graphique a un titre explicite et une version en tableau.\n- Lisible sur mobile et utilisable au clavier.",
   "questions": [
-   "Quelles métriques sont montrées en premier ?",
-   "Je peux choisir une période ou une catégorie pour filtrer ?",
-   "Si je touche une barre, les autres graphiques changent-ils ?",
-   "Chaque diagramme possède-il un titre clair et un tableau associé ?",
-   "Ça marche bien sur mobile et avec le clavier ?"
+   "Quels filtres sont disponibles sur le tableau de bord ?",
+   "Puis-je naviguer avec le clavier ?",
+   "Les graphiques réagissent-ils entre eux ?",
+   "Comment afficher les données sous forme de tableau ?",
+   "Le tableau de bord s’adapte-t-il aux téléphones ?"
   ],
-  "vectors": "EwDr5QDmCfgB+fzw9A0W+gXnCuz+A+Xx9voD+u8J9QcU8vPy/gLy+vv46gUF8PcbBwgI/PIF8eof+wf7EQcK/vQCFf4BCA34CgAE//75CfoA9PcEAPcK+ff2CfkABfwB8QQJ8RT/9wcOBwP48f8A+/wEBv4DB/n1AvoBCvr/CQT19RD9GBruA/Hr9RIZ6xER/AQH+QThAOcPBwEM/u4AE+oGCObzAgf98/H9CRXz/v/t+QAI8g799P8N+fUJCBLo/Pj/CAbn9vrx+QAF+P8ADfv0A/0BBf78/wAB+/8DAwD+Ef7w///7CAX6Cfn/9wH//fjzBAL88vP+/QD9/wX5BP3x/tnx6xH8+ekR+gL/DPUG7Qr9/AD37u/8/f/4Av0MFfoGCQgN9fwADQEGAPb5DQgBEv4CEvYEAgL8/wT3BgX4AfwBAAH55gsA5wEf/xHwDQQK+AP/Av/98QfwEPv+//ED9fMH9gIWBvr9DvXv/ggA8wr8Avf5Aw0D+vQQCxfrEv7z7v39//wEBP/+9wkB++zzBvoJAwDs7fL2/v8b9fULAfXkCd8LCQzq8QQH+/0dCAYCB+wE8fQb9fkEDQkH9f8LCvcDDAf8A/sIB/j6AvH3CvH7+PT8+/f6CfL6AfsP8vsC8woJ9AAF/f398QcMDf0TAQEDEPLk/v3+Dv3/Dg35DefyDOcPAfQGA/r49A39Fu0K+BH78v/58wLu8gIGDgzuAe38BO328/DrDPf87xIFB/wa9wgC9R0EB/UP/hDr7fkG+gL5BQn2AgEH8fMK/vjy+wP6/gz5Bf0B+QQIBf/5AgX8FQ36CwoHCfb+BPf8+QX+9v8RAv369gkR+AAQEBP99PPi8PQdB+r9+BgKEAYQ8Aj5Af3r9fEL9AL0//8MDvoF7Pr8/P/y9u/6//MHD/cP9/8DCPILFAcV5+8BBwUE+xT8/f8G/QMN/AP68hIUAvjv+AETFPr4Bw0G8AD/+PcHEfUQ9fj+/wEFDAj5/vsAAAIBBwH+AgL0+fn6BwT+"
+  "vectors": "GP7p6f3rCPv37fru8wwU/gLrB/QD/OTv8vv/9/UL+Aob8vHw/AHy9//38AcE8e0iCAIGB/YK9+seAgj1DgcK+fb/Dvf8AAj4AP4DAgb7Avr9+PUB+vgK9vj8CvoFCvoB8gUL8hIC9gcKCgL78/gG+f8CBP4BCPXzAfwBBvn8CAYR/OLl/voS7P719vz8BQoJ//kR9f4O4QEG/g707QQF/g4G+ekEBe78+Qv5BPv06w8PEwXx+Qn18BH8CfwK/Qr5+QkQCQ0JCOkH+fgAA/cK7Qj1+Av97//18fUC/AUMBPj8Bwj8HPsEDgYCCvP5AP/8+/wL/wf+AAL2/+wMEQAKCSX06vj86wAVAu4K9vv7+xL96ggV+QgC/Pn9/QL3Ce4NC/oC+/P17f0DA/AJBP4B/foE/QX6Bu/7HAId6PgGCQjy+wTo/Ab8/QMR/RAE+xr8BvDs9QEGC/zqAAoD/f8P+PsKDfYUAPUDAw0F+Qj0AAAA+vr8APcMBvvx/f3zAf39//IR8x398vQJBfX/6gMX/fgBAAX9AgT0AgP69gQG/f7/5OT/GgH9Cffr8e4I6u4JAQcH+vwM8vAP+/UFFBMVBgQLAfL/CwwMBPcLAvXt+vwEBPn8Avb0Afv0APn9/wUL8fkM+Pb98fb/Av0B8QIMAAQR9QYIEgLh+/UIDvcGBgf8AuzeBvYP6/sQ+d71AAICG/YA8AP84/j1+//+9wUA/v769/4BBe/t9gX1F/H38REPAwQE+Ajz5hEHDA0LAv31+AwNAgcGC/0B/wf//vf6++H/8BP/+AYAAPEP/goJCgT8/gX5BA/xDRQC//nvBgD8+f4KAwAA/wAC/wYM8/f8BRUK6uf7BRL4AA7r9PMHDv4E+RLwBQ7eBwUEB/X1A/zvDwv08AMB9Pz3/vj6AfXxDwkX+/QBCe36GgQD8gz4B/kHAw8LC/oJ8f4FBv/39gf7A+nqB/cJAv3z8A7++/0A+PMCEAgbBf4O/goG+gf6+fj/C//7CwH2/vgDBAgC/wkU"
  },
  {
   "id": "01-PRD#f7-décisions",
@@ -1189,15 +1189,15 @@
   "title": "Assistant du site",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/01-PRD.md#f12-assistant-du-site",
   "page": "",
-  "text": "Ajouté le 25 décembre 2026, à la demande du propriétaire.\n\n- Un bouton « Une question ? » sur toutes les pages. Quatre questions fréquentes ont une réponse écrite d'avance, sans IA.\n- Une question libre lance une recherche dans la documentation du projet. L'IA rédige ensuite une réponse à partir des seuls passages trouvés. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche.\n- Chaque réponse montre ses sources : le passage exact et un lien vers le document. Une réponse sans source n'est pas affichée.\n- Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur. IA en panne : il montre les passages trouvés.\n- Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.",
+  "text": "Ajouté le 25 décembre 2026, à la demande du propriétaire.\n\n- Un bouton « Une question ? » sur toutes les pages. Quatre questions fréquentes ont une réponse écrite d'avance, sans IA.\n- Une question libre lance une recherche dans la documentation du projet. L'IA rédige ensuite une réponse à partir des seuls passages trouvés. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche.\n- Chaque réponse montre ses sources : le passage exact et un lien vers le document. Une réponse sans source n'est pas affichée.\n- L'attente est lisible : les passages trouvés apparaissent d'abord, puis le texte au fur et à mesure. Les passages que l'IA n'utilise pas disparaissent, les autres deviennent les sources.\n- Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur. IA en panne : il montre les passages trouvés.\n- Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.",
   "questions": [
-   "Où se trouve le lien « Une demande ? » sur le site ?",
-   "Comment le système trouve les infos quand je tape librement ?",
-   "Est-ce que chaque résultat indique son origine ?",
-   "Que se passe-t-il si la demande dépasse le champ prévu ?",
-   "Mes interrogations sont-elles conservées quelque part ?"
+   "Où cliquer pour poser une question ?",
+   "Qu’arrive-t-il si l’IA ne trouve aucune source ?",
+   "Y a-t-il des réponses déjà prêtes ?",
+   "Les questions que je pose sont-elles enregistrées ?",
+   "Comment l’assistant indique-t-il qu’il ne sait pas répondre ?"
   ],
-  "vectors": "9CTl5frt/e3n+vfo7gQS8RYMDe0D8fHu8vgC+QsACgT2DPL5AAj4Cfnu8RP59QEIAQT9/fUJ9vUh/wb+/wEW9w35DPMD9PX8+f/7+v0A9gn/9vL8+gEK8/r2//cGB/7tBPkD8wf6BAcDBgX69QIH/vP7/QUCCP8E+wIC+P74DgfvC9b7EP8C9/Dx+fLy8BT+Cu8H7gIB8fvn9QzsAAQC//cf9u8EAgb9/PHmCO0E9Ab9/f389vsI/ST7C//+9RD3AwwUAfnr9fT6AAX/Av8I+AcN+vf9/wgE+vYPBgEJB+r5+gnv/wEGAgMADwT8CQj1Avz4A/wHAPgEBv4G9f0IAQIX3fMA6f318Pnw9QcKFgQI9RDr//Hj8vf0Aurq/Af+CvXv+AUJ//wH9PcVCPUCDwEE9vr59f7rEAb2CQABDvwXAxD0+gcBAhAN8gv89AECB/Tt//35DP36+xABBhMS8vcS+v/+BvwI/f4KBwX7AgUEAff4Dgf7BwAIA/gC8wAE5g/oBBD2C+jl6vv3+wUP/Q77+/H87gP0+PLt/QT1AgwS9eny+AH/+vPu7wYCBwAcAvUQBvP68P4NBAv+Dv0O+v/9DvQR7fkM+O8EAgAI+vL77Qbt/fwP/QDs/AATBPP4Af79/f3+BQoKAgf59QQA9v3/+AwAA/QF9AkFBvT7CAXzF9zz9fgP/ev0+gH29+oIBhQaCPn6+/P5+Pz13vcIDAUMD/fxBPIFCvHjCQ788BX+8v8M+xL/Bgn++/MJAhIHAPYD+wL4+/z0/gL4/Qr9/v0C8vf0+g3/BwoMCRECD/f5BQX5AQn7BgkHF/QH/wEDBfQI/vX/AQoEEvr+Avf8CxIT/RDz+g0B+fDtC/4ICAgPFgoI9APs9+no8fsFDPQO/gvzBfQB9v0B4QcM/ALzAgARAQUHBvYABg4JAvwBJgsB9fXxAvn2+AH5BPkL+/wB3f389A38/P7t/AT9AA788/kM//0LA/0I9xcB7A8MBgP2+QgSAQEMAAr4+v0B+/wH"
+  "vectors": "+inj6P3x/Ozp+PTr7QgT8hQOCe4G8vLv8vYD9QcBBgv5C/D1+wb1C/nu8RH29fkKAAX/APIK9/UhAgYA/QIU8w36DfT/9PT9+v/7+PoB9wj99PT5+wAK9Pv2/fYHBf7w//oF9Qf7AQoBBgb59/4G/vX7/gABCP4A+///9wH4DQUICN/6/uMJ8ffjAAr0/Rjd/hAGAwQF++/9Cf/z7/jv8/IF/wD++gEE/A8GDPIJ8+8D8gUIAAX49RoNBPz8BfQFAvoGAPz0/gD6Bw4BD/AUDgIDBAcE/AMA8vsBBAb3+ecABP38EvAF9vAE9uf6/APw8+//AQcH+Aj9/wj3D/oHBeMX2BAF/wP08vzx9PcHCvoLBgH7+gH+6/Xy/Qb86RD9Cvrw6+0B9AEH5/0N8fv7EAD7/gzyAP8AEgMFCPgKAeUPAgD+/+z19fX7Cf/xEAULBPfz6vruF/T3+gcD9wv//fwB//wDAgcTBwQV+fn3BPIGBfgBAgL3+f76/P77AgoCHybvCyH7Gubv8PoGDfAK+/kZCP4F8+bz/PgaA/sDBfz1AAcC9wEA/AHxEfwG/vkB+P778/n7+vgX/Pn4+wgU+wz6DAP/8/sN+fgH/foD/wv/9AQE9gD8+vf69QP+Bwn1AAsN+Pr4/gL1BQPwBwAAAf/oAgsC+wAP+AsNCwUBEAEHGer7Bvb45Pb07gPx+Rjv/hkGAecH6wT9CQLyBAAA++kE/fDs8/sMAQIBBQr7BPsC+Pj9CAv+7AcL/Qn2AwkNCvoO/wTxCAPy9g4B//IAC/T2CwT6EfID9PUVCgcBDe7wCP/uDQUIBPEJ+PUDA/oG7vP+Dgz8BQwKCAvwAfEBC+8x4OwQ7wLn3RH57/f+Gf0MCv0GHAP5/PQCAfkMBAH6AQX88/cGAPz2+vID/gr6AwcE8+33APP4GQYO9wb4CAITCQnu/On2BPf9AAnyCAX8+QECAf/4/wD6+wL///r6AgICC/8O8wcA//sM8/cCDvj49wL8BgIECPcDBAX+/gb/"
  },
  {
   "id": "01-PRD#f15-simulateur--et-si",
@@ -1621,15 +1621,31 @@
   "title": "Assistant du site",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#assistant-du-site",
   "page": "",
-  "text": "POST /v1/questions, réservé au relais du site (absent de la documentation publique).\n\n- Modèle openai/gpt-oss-20b : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (groq-assistant), avec les mêmes plafonds.\n- La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, numéros des passages utilisés. Un texte avec une adresse web, ou sans source valable, est rejeté.\n- 30 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.\n- IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.",
+  "text": "POST /v1/questions, réservé au relais du site (absent de la documentation publique).\n\n- Modèle openai/gpt-oss-20b : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (groq-assistant), avec les mêmes plafonds.\n- La réponse arrive au fur et à mesure (text/event-stream), en quatre étapes : found (titres des passages trouvés), kept (passages utilisés), text (morceaux du texte), done (réponse complète, qui fait foi). Le relais du site les transmet sans les retenir.\n- L'IA écrit d'abord les numéros de ses sources, puis son texte. Le serveur vérifie les sources avant d'envoyer un seul mot : sans source valable, rien ne s'affiche.\n- Le texte est limité à 900 caractères et part mot par mot. S'il contient une adresse web ou devient trop long, l'envoi s'arrête avant ce mot et le début déjà affiché est retiré.",
   "questions": [
-   "Comment accéder à l'API ?",
-   "Est-ce que je peux poser plus de 30 questions par heure ?",
-   "Quel modèle est utilisé et ça compte-t-il dans mon quota ?",
-   "Quelle taille maximale a la réponse ?",
-   "Que se passe-t-il si le service est hors ligne ?"
+   "Quelle URL utilise-t-on pour envoyer une question ?",
+   "Quel modèle d’IA alimente l’assistant ?",
+   "Comment la réponse est-elle transmise au navigateur ?",
+   "Y a-t-il une limite de taille pour le texte renvoyé ?",
+   "Que se passe-t-il si le texte contient une URL ?"
   ],
-  "vectors": "DRzs3/3kBPbsAuzv9wkY8w0ICAEB8/b26/gD9/cFCPr++v/6Cw/9AAzs9wgK7u4R+f728f0J7P0qAv0CBf4Q8QoBCvr58O78+f4B/f77/wj89PPy+QQH8/72EPj/B/Xy+QoG+QUA+wAHDgv5/vsD+fX4APwBBf369QQBAP/4Dwb7EvrqBgEP8uYRAfDxCRr1AQMJGgwZ6wf2DxAE/PH18PoE9vX7CP4D+evrAwQGEQAF9Pz68fLuBhD8Dgjz/ekFAv8A/fAQ5/D0CgAAAPEBAf79/PwF6Pz2AAYD/QkLAwHv+vn68f/zCw/9CQj7/v4C8/kDAPX99/X28QX+/gcAAvsX6/b68wTy8+vpAvoD/usLEgINAwvt7gMDAursDvoD+PwE8v8UBwQGBRIHDwH4APzw+vUHDOryDgnu/AoHCAAUAwIFBO7r9f39BfsFAv4DAP7+/vAIDALlAwkKDfj57fwO//4V9gUGAQny8Qf0+gP09QQADQr6A/4MEQEP8Avw9RPw6gfp///n6uLuAQ326wbuAvYI6gr08hgL9/cMEfgGAvr6AvsFBAoD8/kdCvwJ8Qv+AAcIAPwZ+/75BfAH/Pf2+wT58f4AA/QU+AD7APL65Ozw9gMTAQ34BfwBBvv1+g8A8gUDAQQMCgL3APf/AfL3/wH9/f71/wIFAAXxAQrrDeX/9fjzBvEDCvYEBg/7+fkH9BXc9O0G/QP68/ELDATxCRj0/PHwAwkB/g3+CwwIAfkJBAr69BP7A+8EBAzz/gf49/f3+wPvBgMI5wL6Afz+8O34Bvz1AgME7wH79uoDCff1BgD4+w78++QD+xAC7vj48vL69wfwDgoFDQAA/PkB4urq6v/59QTr7gr+C/YKCRf66BT+9Pf9COHsCfr9BQ387wAYEQUEBPwV/Pz+BQcCBuoB//kFDfv9Avr2DAcL+wnx9gT5AAj++/gCAf0GDQj7/AL/9wQNEBoOAgbx+vX5BewACPUQ+wELCvj0DvoA/Qb/AgEDAwIIGvAG/Qf9"
+  "vectors": "CBjf3QLxB/nw9+Tv+wUi+w8LDf0A8vXt+fYM+/v/CPwB/f75AA30BALx8A8C6/QS/wQG+PcC6Pko+AICCQIL8Qf/AfX18fIBAf39+fb5/Qf08vr2+/0G9f/3DPYECPnv/AP89goB+/4HBg/6AvsD+fL9A/r/B/3/9QMB///6DAYTJfPyFfPx9ADt6OkBAvnsAAP89gz97+3hDf739gUK9v0B/QAI+vwN+/jwAPkMBPsBCf337PL9+BXxEvX9+QwGA/AH+ub58vz9DgYB/AEA//3y/vz7AQ76+u/4+AL4+/bwAAv1DPj9BwP8DfMJBvXw9/jy8fn4+AXvAAP8Cfb/Bu0D9uvxD+7/1wz67/wQD+sXBAP8CQTp9PMSCAz+BfvrAP349+8A7/b/8g74/A4D+gAW+fP7BPgNCQAFDA/7DfAFFP3/CPIC/xT4+P4CGQT/9/UI+QkFCAUCCA0CDf7++vn6Af4D7fcFAfYS/vD6DQX69wkH/QPz9wMM9w0DBAsDGQX63gUDAfsAAQPuBAP4CxAFBAP+9gfyCgP7Agn09/cJAfoL/fz//Qj9+hTw+PzlBvoCA+UL9gYZ8Bf3CQYVA/3oEur4ABENBQ/zFP4RCRQN+e/0+f0G+Pv9BgH5/gDz/P4IBQcI+QwHAxLm+/4R/vz3EAH3/f4F7fz79Qn9BPbV8/T+Cf/w/Aj6+vEMABIGCgUL6Qje8QL78AnxA/j+BxPzCAUACvsBBQDzDfr0/hUCCQD9/QDzCiMF+v0H/APr+w38AfIG/gb3Af353fr7+vsH8vYH/fn6DAcH7wj09PH8/wACDvn/+gn5Bfr++gf89vcC8goA9vDwBPkCC/4ICfYD6fcM7QH29/fZCPgABQATBAfzCuD7+/H1De0FAgMJD/kC/fUG9AsPC+sW6P33EPkCA/3/Cer/IQIM/AQSD/z8+/796fwAB/z9/vvnCPT9AP39Awj5DO39BBHuAQPx8/n9CfoL/PkFDAMG/wb4AfT48Qr4AAAA9Pj5+QECBQYJ"
+ },
+ {
+  "id": "02-TRD#assistant-du-site~2",
+  "place": "Choix techniques",
+  "title": "Assistant du site",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#assistant-du-site",
+  "page": "",
+  "text": "- Groq ne permet pas de combiner envoi progressif et schéma JSON strict (documentation relue le 26 décembre) : ce format texte remplace le schéma. Les analyses, elles, gardent le schéma strict.\n- 30 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.\n- IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.",
+  "questions": [
+   "Pourquoi le format texte remplace le schéma JSON strict ?",
+   "Combien de questions puis-je poser chaque heure ?",
+   "Quelle est la longueur maximale autorisée pour une question ?",
+   "Que se passe-t-il si le quota d’IA est épuisé ?",
+   "Les FAQ fonctionnent-elles quand l’IA ne répond pas ?"
+  ],
+  "vectors": "CRHg4QHoAfX1COoD8AAf+hcB9v/99Pv35/Xy9/EGAwQK+/7zDA72Bf7q9gIE8fAT+vT1/f8J9fsk+AUDCPsR8RIGCfX99PX69wT9AfwF/w8A9fb7/AIE9Pj1DvcFCAHy8gQN/P0B8AYBDQn9+/8H/gH4AfQJAf37+Af9Cf74BQn7BOvxB+n36QIJ7AgC7xcBDvrw/vneA/vx+/f66v4A/hj6+g4QCvEbAPv1BvUC/hf19vQH+Ab5ABzpAQEH+APqDQsE9v3+//sABf4A8/r+CQP77wwOB/z68vMS6woHBfMA9gYIAf71AAcEBPn3+gsA//v87QgB+P38APYMCgQEDuwS8Abz9RHs6OTmAwIBBuwKEBAGAgHy+PUEDfHuAQcA/PoA/gUa+fwF/w0EGQX1Cfzy9v8UBvP6EwPz+wMIBvsS9fz4AO3w9e0ICgEJ/AH9//8D+/EIEwP4AQAGBQn18gEHAf0R+gj/+Qv28ffy+APt8f4FBhX/BP4DBAQU7wf6AB3wB/IH9f/p+wb5BwAK9vL09vcJ4/L0+fEK/OzvAxsEAwIT8wn5/wj7AfEVBQgI/PcBAgMC//gR//n/A/QJ+v4MC/4C+gD9+AgJ/+n6/QEE//7v+wMD8gYEBAAT//vh7gv68gsAABQL+gToAfwBCvL4/vLw8/cQ7AYFDBH79RP6CewQB/ESBO326AUDG+/zFxwF/P36F/31FAYH+vkLAg0BDwQIHgMCCxIBARHv9AsQ/f/7DAQG/xQJ+gsA/gnwCfj79foNA/bv/wj2+v3+9/747e72/A//CgYP/fX49P38Dfrx+gP3DBAH+//6+BIDAPADAPz5+w0I/QD4/vMGEvYc6xUW+wD89PLmAvwGBgQE/e358fsB7fEECvoKChwAC/QCA+0KBAn1+/IDAQ3u4wcG+f78CvX2EwsFCfIDDvcX7gXuEwX0BvMKBwr9/goH+vz9A/z/C/n1+P0NAQoC/QAGC/UV/PkH/wsM+gPy/ej5+AH88/MBBfUFB/gJ+AwM"
  },
  {
   "id": "02-TRD#recherche-dans-la-documentation-rag",
@@ -1957,15 +1973,15 @@
   "title": "Graphiques",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/04-UX-UI.md#7-graphiques",
   "page": "",
-  "text": "Question : Forme\nÉvolution dans le temps : Courbe\nComparaison entre catégories : Barres horizontales triées\nRépartition d'une valeur : Histogramme\nLien entre deux mesures : Nuage de points : un grain par ligne réelle, 400 au plus\nLien entre trois mesures : Volume 3D, facultatif : il part du nuage à plat et y revient\nLiens entre toutes les mesures : Matrice, à partir de 4 mesures\nChiffre unique : Indicateur, sans graphique\nDeux catégories croisées : Carte de chaleur, ou surfaces si aucun total n'est négatif\nÉtapes d'un traitement : Flux : largeur proportionnelle au nombre de lignes\nEmplacement des problèmes d'un fichier : Carte : colonnes du fichier, lignes regroupées par tranches",
+  "text": "Question : Forme\nÉvolution dans le temps : Courbe\nComparaison entre catégories : Barres horizontales triées\nÉvolution de chaque catégorie : Une petite courbe par catégorie, depuis zéro, chacune à son échelle\nNombre de lignes et valeur moyenne par catégorie : Nuage : un point par catégorie, nommé là où il y a la place\nRépartition d'une valeur : Histogramme\nLien entre deux mesures : Nuage de points : un grain par ligne réelle, 400 au plus\nLien entre trois mesures : Volume 3D, facultatif : il part du nuage à plat et y revient\nLiens entre toutes les mesures : Matrice, à partir de 4 mesures\nChiffre unique : Indicateur, sans graphique\nDeux catégories croisées : Carte de chaleur, ou surfaces si aucun total n'est négatif\nÉtapes d'un traitement : Flux : largeur proportionnelle au nombre de lignes\nEmplacement des problèmes d'un fichier : Carte : colonnes du fichier, lignes regroupées par tranches",
   "questions": [
-   "Which visual is recommended for showing evolution over time?",
-   "What diagram should I pick to compare several categories?",
-   "How to display the distribution of a single value?",
-   "Which chart can link three measurements together?",
-   "What visual helps locate errors inside a file?"
+   "Quel graphique montre l’évolution au fil du temps ?",
+   "Comment comparer plusieurs catégories entre elles ?",
+   "Quelle visualisation utilise un point unique par catégorie ?",
+   "Quel type représente simultanément trois mesures ?",
+   "Quel affichage sert à indiquer un seul chiffre sans graphique ?"
   ],
-  "vectors": "Ffzs5fj0/gbp8fgB+f0i+fjr//D25+vs5gMD+ewJDQcR+fD6+gnz/fX67wID7OQeAfkEEgAF+PoWC/YBEgEQ9QQCBPP5+/n++fkBBAIA8fgIAvv19gEG9Pn/DfwAA/379wgC8wcB8gcFB/3/9PoBBQT1+Pn7Avj7AAP8Av31Bgr5As8FDf4H9x7jDtsADgQTEvQEEAn87/0H/PsHCQEG/wD2/u0KAvED6AH++fft+RP2/fQS+wwc7wT6DAMQAxD7AQMB/wAK7vAK/Qz97gAE8v//+Rb7/f/7+PwC+QP+BAwB+wECB/v1/wb+BAH3BgH+///7+gAF9vsJ/AX7BQEBCOfr6xcF3/wE9fL88PrtDwLrBBr8Bf8L4e4OCRT2/v4EC+7w9wAJ7AT5AO/+Be/oGgT/9wYI+PsLBQQC9e4DEfwPAPQIB/79Af/9/AwWEAr8+/4ADP4BAwAJAQv+/P/7Au/9EAEC+wv7BQIF/v33CwH7CvP49g0A/wH5AfsK9AYE8PzX9+sCCvL3AArW8OL48gD09u//8v779xH3AvP4AvX94wYO/Q4HCPft+ff05/L9DAD2DPn4A/gAABcJ/AIF8vX4AwD0APj8/QsBBu/+BvMSBwbz+/MQ+Av6//L9A/j3Af7w/Qb/+P36BAHyCfkG/P8B+v79DgMM/fv/A/v7+QDsEPEN6+8ABgcC5PsG/Av+CAQG9QL//OjpB/4E+x8HGRIHAPv8AAAL6PjyCAPu+fv88/YV9QsHAgoC/gD3AAT3CAILBfH3APT19vUJBv4DAP3uDPYDBhztBv4b/vsI8fQBCwQCBfvs+/3/9gMDAwX/+vL69PYD/P4B6AIT/AcAGAL+2vb+7vL4COf12PcEDQAF6QLp8g31/gMC+gD37vj7AAfx//34/xoEFvoFCukDC//6+PX6BA3uCfL+/ekA//kBChYA/vz1CBP6+gD69QP9Cg37BAHy9hMK7AcH/fv5+gX7+gj47fQIBvQEBu/2DAX/APv5CQH+BQbzAQP7+woE"
+  "vectors": "FPzw6Pfx/QTn7vr79gAe+/zr//X05+zt5gEE+e4ICwUY9vP6/gfu/PX68gQH7+ghA/sDEQIF+f0XDff+EAMP8AECBfL5+Pr8+/cCBgYC7vkIA/vz9wIE9fr/D/sCBPz99QcC8gYC8gsICf4A9vgEAwX1+fz7Aff4AQX+Af/zBgcG//TuAv4C/wb08/j3AQ/5Den18PQD9uH68/f0+QQHCBH3+e4E7/v19Ov8/gn58yQBCgQLCxP/9xvwB/MNFAz7++X4+PL85f30Agf59vr98/b7/QjwBgX99wH1Av4CAxD89A32AP799AEOCAb9BQQFAPsOBAcE5vYA/Af98f/+/h8YAwD89Q376+34A/f6FwX/7v8GBQP0AeoA+wD8EAcGB+jw/P0A7PQCAuvuAwDpFwH6/A38BQHpCB4E7/QFAPv8/Pz0+fnt//LyAQ4PBwUGCvX+Dvn8AfwA9Qv8Bgb8/gAHDAIG+fYO/gsJAQbnAfX88Pv35/gE+gX2+/IP+QkFFxPd8BDx+PIK7Q7t7A/+BQfs8gUE+/D99Av++/0EBgr8+fTsBPr3BvAB/goL+/4G+gcCCuv5Fe0P/QT0+AL97Q4BCf/y++r1CPcNBAYACPkJ8PX88vsPAf3tBfUD+P0N/Pv9/Ar58hAV/w769Oz/+AH8+ff4+wbyBfsC+P/09xIDI+P68AT8Be76+wcS/xn+Avz9AAzo/ff8DwD15/YHDAf6+fbrDfMAAfnsAArz9gns9/sfAQwDAggH7/wCAAkCAfz+/+/o9/T38/f69AEF+f7q/fj6ARD49vYHBBAB/AgGDAT9CwLtAPf/7RH/9/AIAO8M+/rtCQH+9QAEAf8CCQwL4fcQ6vnl9v/3/e7vHgj53v4FEQQA7vDr+QD0/Qr+FPj68wb2//wC/+0AAv31F/4CBvLzAPEBEAYA+RQNAvf6Ag3z/vH9Cvb+DAjs8wT1++r6/PX6Awf++gQI/QAADggA/vgKAvP/D/7/9fICBPbz+QEDDP79+/8MDgbrAv0J"
  },
  {
   "id": "04-UX-UI#7-graphiques~2",
@@ -2021,15 +2037,15 @@
   "title": "Mouvement",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/04-UX-UI.md#9-mouvement",
   "page": "",
-  "text": "D'une section à la suivante : Le bloc arrive arrondi puis s'ouvre jusqu'aux bords, ou monte à sa place : Suit le défilement\nArrivée des décisions : La carte principale d'abord, puis les autres ; les barres poussent depuis zéro : 500 à 600 ms\nFiltre du tableau de bord : La courbe se transforme, les nombres défilent, les barres se reclassent : 480 à 500 ms\nChangement de forme d'un graphique : Chaque case ou grain glisse de son ancienne place à la nouvelle : 620 à 760 ms\nPremière apparition d'un graphique : La courbe se trace, les barres poussent l'une après l'autre, les grains se posent : 1,1 s au plus, une fois\nLecture d'une courbe : Le viseur, la valeur et la date glissent jusqu'au point suivant : 160 à 200 ms\nCarte du nettoyage : La maille traverse les données et retire les problèmes : 1,9 s, ou au curseur\nAprès la connexion : L'aplat indigo s'étend et devient le haut de la page des analyses : 600 ms\nArrivée sur les analyses : Les lignes tombent, traversent la maille et se rangent ; celles que Tamis a retirées restent dessus : 2,6 s, une fois, sans rien bloquer",
+  "text": "D'une section à la suivante : Le bloc arrive arrondi puis s'ouvre jusqu'aux bords, ou monte à sa place : Suit le défilement\nArrivée des décisions : La carte principale d'abord, puis les autres ; les barres poussent depuis zéro : 500 à 600 ms\nFiltre du tableau de bord : La courbe se transforme, les nombres défilent, les barres se reclassent : 480 à 500 ms\nChangement de forme d'un graphique : Chaque case ou grain glisse de son ancienne place à la nouvelle : 620 à 760 ms\nBarres, évolution, nuage : Chaque barre est un trait : il s'étire en courbe, puis se ramasse en point ; son nom le suit : 560 ms\nPremière apparition d'un graphique : La courbe se trace, les barres poussent l'une après l'autre, les grains se posent : 1,1 s au plus, une fois\nLecture d'une courbe : Le viseur, la valeur et la date glissent jusqu'au point suivant : 160 à 200 ms\nCarte du nettoyage : La maille traverse les données et retire les problèmes : 1,9 s, ou au curseur\nAprès la connexion : L'aplat indigo s'étend et devient le haut de la page des analyses : 600 ms",
   "questions": [
-   "Quel est le temps d’apparition d’un nouveau bloc quand on change de section ?",
-   "Combien de millisecondes pour que les barres des décisions apparaissent ?",
-   "Quel délai la courbe du tableau de bord met-elle à se réorganiser ?",
-   "C’est quoi la durée maximale pour le premier affichage d’un graphique ?",
-   "Après la connexion, combien de temps l’en-tête indigo s’étend ?"
+   "Combien de temps dure l’apparition d’un nouveau graphique ?",
+   "Que se passe-t-il quand on change la forme d’un diagramme ?",
+   "Comment les barres s’animent lors d’une évolution ?",
+   "Quelle animation suit le curseur sur une courbe ?",
+   "Quel effet visuel apparaît après la connexion ?"
   ],
-  "vectors": "EPja8+7++Prm8PD3/QsW8O8M/fb68v7n+gL/7+4CAAUHAAHj7Qn7+Pzu+Q0A6fogCQL7CAMIAPscC/0ADgQL7gj1CvT7Avr+AfUD/AcO+QQF+Pf/7fcB9f4EBQwIBvn7+Q0M8wYG+gsJBgj29P/+BvX+/Pz/A/b38gYDBAL2AQf3E+fn9f3u+/37AeL9EwP59/sI+vgCCPoM6uoG6v748wL9CwQUAwv87fcH/QT3BBAH/PsH9wsABCP79AD7A/r0+vDvBQ8K7+oS6P39AvP4CPoK/wkGEP/z7voMAg4FBRP5BQT5AQT+D/4N+vwD9wX/APQDBwIN9vD68vkC8/f5+hUPAwT8BQLy3Ov09wMADwHuDgr2Eu3/A/v+8PTzBgj8BgD/+OcO9/YB8gHxDP3rGgj2CBENFPvsCxz5BP36Efr4+f3yB/H7/foABAYL+wYAAP/6D/779vUA+/r+/w7pAfUSAAD9BwP//xH89O7yCAry/vX9/g/z+v4C/PIH7wIC8v7p7gr7Fw/z9uTvA/T6CQcBB+0LAv4VCu8W7+0B9Qga/AL8/RHj9PX8+gAF/uQeCRD9Bv0J+v4M+QTwGfQE/wsBBPkJBQj09vQH9PsHAwn+/vgIAvkH8P/8BgcQBvrv9QAO+RIK//wFDwUDBQb4AP39AvcGAfT/AwQCDvz4BQkLCur0Dg8A+fQDCP7o8QoB+uj+/g73++YD7wYB5+YPFQ7rCPv6/vj6APzy+Qr3+Q/39AP+/QcC7Qj29u8FFgXo+wUOCv318gX5/goI5//89wj8+P3x/wj6//4FAf4FAwQDAwXrAwHwBhb2Cer+9AEA9/H38/b0+/P5CAcNBwrzAfca6wUF/O8A9wD5AfQIBQYPERjc8wD49QYCAQv3///2CgjsBP8Z8/r2+vz8FwEFEw0L7Av++QUFFfYC/wAG/wf97Pb7AfXvAOv3DgAa+gD88+sK9uv1FPkE/P8HAwL3BPT7BfMCD/4LBwEA+e31Agv4/Ar7DggF/O/+Cgb+9AH6"
+  "vectors": "CPLe8+78+/rk7+72+g0P7/IM/Pr88/vo9gP98O0IAAkK/f/j7gb2+fzs+Q4D6foeCgH3CwMI//sYCfoADAQK6gn1C/T6APoA/vUFAQoL+AUC+fX/6vcE9AACBgwHCPj7+Q4L8wYI+AoHCAX08wD/Bvf//Pz/A/X58gQGAwL0AAj6Gev9Cgn8/vz9/u7t/f/v+/0IBgb5+uXu5v4A4f0NAw7p+/EIBwP5AewF9hb67BwB+PsJCBAA8h35/fkNEv338e34+fr18/UDAgoA+fz69gAEAQHr+Qj6+P0DAf0S/xT8+wPz/wX3BfwM/fzy9AkF9vgCCggI+fH5AwAP9ff5AQUS6ej6+f8R9fcB5/vm9vgLBATt//n99P7+AvrlAQkFFPz88wr4BgIF+gIX9fnsChL69BD+C/oAG/L89wgDFPAL/f/7/AIA9vv9+QgA9/QO+wTi/AoI//r8+gf7EQn3COQHAfoDFPIU9Qv5//cFAgsJBAsJAwb38wb7BAHzAf4PCPoD/fENCv7s6usD7w4BAfsV+P8A/gAD+vjp7u4QAA0UCALs7Pf3//PpEPr/APsYCQECHAEN9vcR+gb+CfwBBgHpA/D/Cfb+AgH3CwkA7/z4BvkP9P4C6v38Cfr//PgK/gX89/7+Bv4AEg3r+/ENCwb9Bwr+Ad/+/gP99ff0+xEe8Pb69fb6IgT47ffzEPjp/wgEFRf7+vzyAAcDBOvxEigA+ubwBPgTA/jyDvEB9AcN//8S+P8G+AHr//EL9foCBQAJ8+/4AwXuAAj7/P3/CvQE/f34BQP/Bfb6CAoC/wT7Agr9AhDw+P4SEP0CDP8FAf777/7+CAL4CAP5/QkC/gcT0fYD/vrxFe0X5+0UEAoL8gACCQP/+PwO+fv+9hAICQXr+v4EEQrz+vEC/vfvEvIC/RjkBQntFvENCPoBBAL0/QUB+gD4BAD+DQn79wX1Af4CAfD5+v34+AUC//UCAu/w+gcCBfMGC/ULBO/9BPr69wL+Af/7+AT1C/z1AgMB"
  },
  {
   "id": "04-UX-UI#9-mouvement~3",
@@ -2037,15 +2053,15 @@
   "title": "Mouvement",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/04-UX-UI.md#9-mouvement",
   "page": "",
-  "text": "Changement de rangement : Chaque ligne quitte sa colonne et rejoint la nouvelle : 1,2 s\nNouvelle analyse : Le bouton s'agrandit et devient la zone d'import : 500 ms\nToile de fond des analyses : Elle se creuse sous le pointeur ou sous un fichier, puis revient au repos : Le temps du geste\nOuverture d'une analyse de la liste : Le nom du fichier se déplace jusqu'au titre de la page : 420 ms\nCorrection acceptée ou refusée : La valeur retenue avance ou s'efface, la progression s'allonge : 300 ms\nAttente : Le tamis en réduction, avec le nom réel de l'étape en cours : Durée du traitement\nBoutons : Soulèvement, enfoncement, onde au point touché : 150 à 500 ms\nCopier : L'icône devient une coche, une lumière passe sur le texte copié : 600 ms environ\nRéponse aux cookies : Accepter : le cookie est croqué. Refuser : il roule. Même durée pour les deux : Moins d'une seconde\nDemande envoyée : L'avion décolle quand l'envoi part vraiment : Moins d'une seconde",
+  "text": "Arrivée sur les analyses : Les lignes tombent, traversent la maille et se rangent ; celles que Tamis a retirées restent dessus : 2,6 s, une fois, sans rien bloquer\nChangement de rangement : Chaque ligne quitte sa colonne et rejoint la nouvelle : 1,2 s\nNouvelle analyse : Le bouton s'agrandit et devient la zone d'import : 500 ms\nToile de fond des analyses : Elle se creuse sous le pointeur ou sous un fichier, puis revient au repos : Le temps du geste\nOuverture d'une analyse de la liste : Le nom du fichier se déplace jusqu'au titre de la page : 420 ms\nCorrection acceptée ou refusée : La valeur retenue avance ou s'efface, la progression s'allonge : 300 ms\nAttente : Le tamis en réduction, avec le nom réel de l'étape en cours : Durée du traitement\nBoutons : Soulèvement, enfoncement, onde au point touché : 150 à 500 ms\nCopier : L'icône devient une coche, une lumière passe sur le texte copié : 600 ms environ\nRéponse aux cookies : Accepter : le cookie est croqué. Refuser : il roule. Même durée pour les deux : Moins d'une seconde",
   "questions": [
-   "Combien de temps dure l'animation du bouton qui devient zone d'import ?",
-   "Est-ce que le fond change quand je survole un fichier ?",
-   "Comment le nom du fichier se déplace-t-il lors de l'ouverture d'une analyse ?",
-   "Quel effet visuel apparaît quand je copie du texte ?",
-   "Le cookie accepte-t-il la même animation que le refus ?"
+   "Que voit-on quand les lignes arrivent sur la page d’analyse ?",
+   "Combien de secondes dure le réarrangement d’une ligne ?",
+   "Quelle animation montre le bouton d’import ?",
+   "Comment le nom du fichier se déplace lorsqu’on l’ouvre ?",
+   "Que se passe-t-il quand on accepte un cookie ?"
   ],
-  "vectors": "+gTa9QHz+QPj8uHt/gMT7QYMBf775frxCQIB/vryEPoNAgHu+wr/+Afr8Qz/8fYgDAYGBwII8wAhA//3CA4I9Av3EfUA+/H6//P/+f4I9v8C/er9+PsJ+QL+DwYFBf32+PoL/A8D/wsKCAjz/PcCAvf3+f3/AvL39/8CBvn9+gPxBuD58xD4/PDy7ur0CgDxCPkJCAzv+/n5Bf8A4QcS+CAH+eMMFAkK//vv/gcVAxgO9fUPE/wM8xnw/P0FCP7+AvP++/v9+PD/AwT0/fX6+/YBBPoA/BD8+fYE+g0GBAHz/wn7BQntDAcMBfv9+gwK9vgBBAMJAvzzAwAB/QT78OQG+fP/AQL68+r98/z3//MM6Qb0+vgK8gEA/v756Bv1FBj7CBf/9AEBBfsT+e/wFhr8EPT3//vxDeX2AvUMBQAJ+A4CAQf6BgX19QIJ5fL19AT1/Pn+A/cI9AQDCBAB+gP4+vgG/Ab/AAAG+wUHCRIRCQj0BQjy9wXw+RD8+vz7AQnv8RDvDPXZ+u/r8/kJ8gr2BQHx+vr/+PUA6uftCfkNAQ4JBfj5/AD06A//7ewT/gAE/fv8+fYIAfcHCAYFAgXoBwP0/PUF+wj/CewD/Pv/+fn17vkMAAT8DQn6FvMAAvkECQsC+wcM/wHq9/UR9f39APL2/fn39vH/BOf0+QH7B+H7Bu3//BLnEub6Cw8CFvEC/gzw+/f1Avf6APwHDw7y8foBAgASBwbqCvHr8hv0CgQF7AP49yP2BgcADAXx+gMM//sB9Q0H/AYA4u318v8C+gUE8v3//Pz+9wT7/Pv18/sPBPT3+wj7BgH0AgX49AEF+QgK+/IG+v/+//8FBAD99fYB/vkg4ADz7vgUBuwKFRgRC/cKCBD/BgEG7A30CQP6+vb4EQgI8AEL8vryDBEGFP38B/kSDOgA+fICCQkGBgEEE/77+QTxDgf6DAP1+ffxAgQL8vEJ9wUZ+fr/+foEEAYA/fn7BQQG8wIK9Pf0+QkN7wL4+/wB+ALyDfgG"
+  "vectors": "AwDa8wL1+ATl9OPxAQYX8P0NA/r44/zyCgID/PvyDPoMBALu+AgB+Afq8g/98PMgDQYHCgII9gAjCf35Bg0I9An2DvUA//P7APT/+P4J9v0E/Oz/9/sG9gAAEQcIBPz2+v4K+A8E/gwLBQr0+vQCAvX4+wEABPH1+QIABfn//AMJEe3wC/b89eP9AO3vCRr78wIQ9vED8PD7+QwBAAD2BwEKAvH3GPwN//Lw+wzx6RkL/f0G/w77/Br7Gv0OAw71AP0B/gz58v38AAv3ABgJ8wkA8gD4+AUC+P0G9AIM8AD69Rbv9/z9CgUFBgH8AwX3BPf7+wcN9Or7BQYA8vsN/eH+9/PrA+/6/Qju6hPhDPXzEBLtB/MB6vn7CAP4+AcFEf/vAQsZBwQF+AP8EgL1Dwz2AwcPC+76F/T69AgDCQUO/wr58PLpAQcF//kL+u/7/f4OBwsK//8HCAUFCg/y/PwB/e3zDfwA/QUECvLrDQf6+v4JAQIA/vsE+v//AfryAv7m5u4N9wfu8O3xARUB+Q/mBQsT/vv3BQz5Ff4EAvAZCu/fBP4IEPr68Aj2ChAZDwIDDQUFBe8S7//xCgQBBv319voF+fnw+wED9e/4BAbs9gr/CAEKBfvw9voG/QUI8/YO+QEE/wMNCggDAQUNBPT+/Qz5AAQF9P4B+vgJ/fv3/fb9F/oM/e/09u0D8QbzFPsE+e4HBQb36wX33+wM+xD/Bw0C8O/9/vvoJfX76hUH+QT99vT49Az/9A4F+/8BAOwIA/nz+wsGCPsF8vD++/r89e30/Q4DCPwTCwAO+fwJ/wT/9wn5Bgj0BfT9+xX9CwQC9gf+/vnw9AUH9fn2BfcE8wT94AQc6vbw/PsK+O8RDx4FCQEFCBIBCv399BH2AwT9+AD+DAEH9QgM//f0FQ8CEfcCEPUXDvkDCuwEFQwL/AkCDwH++wP4CAQCFQb1BPr3+/8N+O0NBgwR/AL4+wAAE/0HA/4NAvwA9Qf/8/vw8hMa+wHx9wH88wTyAPoE"
  },
  {
   "id": "04-UX-UI#9-mouvement~4",
@@ -2053,15 +2069,15 @@
   "title": "Mouvement",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/04-UX-UI.md#9-mouvement",
   "page": "",
-  "text": "Règles :\n- Une animation ne retarde jamais une action : un nouveau clic l'interrompt et repart de l'état affiché.\n- Une courbe se transforme depuis ses valeurs précédentes ; elle ne repart pas de zéro à chaque filtre.\n- Un graphique hors de l'écran se met à jour sans s'animer.\n- Pas de mouvement permanent, de défilement détourné ni de texte qui apparaît lettre par lettre.\n- Une scène liée à la lecture suit le défilement normal de la page, dans les deux sens. Elle ne le bloque ni ne l'accélère, et ne dessine rien quand elle est immobile.\n- L'attente suit la vraie progression. On n'ajoute jamais de délai pour montrer l'animation.\n- Si l'appareil demande moins d'animations, le résultat s'affiche immédiatement.\n- Objectif : 60 images par seconde sur le PC du projet, 30 au minimum sur un téléphone modeste.",
+  "text": "Demande envoyée : L'avion décolle quand l'envoi part vraiment : Moins d'une seconde\n\nRègles :\n- Une animation ne retarde jamais une action : un nouveau clic l'interrompt et repart de l'état affiché.\n- Une courbe se transforme depuis ses valeurs précédentes ; elle ne repart pas de zéro à chaque filtre.\n- Un graphique hors de l'écran se met à jour sans s'animer.\n- Pas de mouvement permanent, de défilement détourné ni de texte qui apparaît lettre par lettre.\n- Une scène liée à la lecture suit le défilement normal de la page, dans les deux sens. Elle ne le bloque ni ne l'accélère, et ne dessine rien quand elle est immobile.\n- L'attente suit la vraie progression. On n'ajoute jamais de délai pour montrer l'animation.\n- Si l'appareil demande moins d'animations, le résultat s'affiche immédiatement.\n- Objectif : 60 images par seconde sur le PC du projet, 30 au minimum sur un téléphone modeste.",
   "questions": [
-   "Est-ce que cliquer pendant une animation l’interrompt ?",
-   "Les graphiques hors-écran se mettent-ils à jour sans effet visuel ?",
-   "Doit-on ajouter un délai pour simuler l’attente ?",
-   "Quel nombre d’images par seconde vise le projet sur un PC ?",
-   "Si le dispositif limite les animations, que se passe-t-il ?"
+   "L’animation peut-elle ralentir une action ?",
+   "Que se passe-t-il si on filtre une courbe ?",
+   "Les graphiques hors écran se mettent-ils à jour sans animation ?",
+   "Que fait le système quand l’appareil désactive les animations ?",
+   "Quelle fréquence d’images le projet vise-t-il sur un PC ?"
   ],
-  "vectors": "/w/Y3QIC7wbs+fft7f0c+AYGBvcB8/rsBPr9Au3t+gIh8QHk/QYCB/zx9g35+v0PAQICE/oL+fwe+gPqCQsJ8QkGCfcA+vb6/v0B/u3s8wb2APf8/PwG/ff4CwwD/gP5/gYKAQT87vwHBwv/AAQC/QP3/AD1+vn5+AgF+/4BAAj3BxPjB/jpCAAB9uP3DAn3/QMPAAcBB+sH+vsZ7PHy/wsL+/H49v8F8Qr4DugG/wQM/Poa9wsMBQbvBfAEBvIA+wEU+fQHAfj7CwMN7+sJA+YBEP4AAAQA+u4FDgsEBAAE/QoACgft/P8KB/EE/Af+BO7/+u3wCQUAAwYA+xXz/wn36u8GAfPyE/MN8OoDDw8K6P3+/f/18fAB6wD//QIEEPTo7xACCwX/APkADvP+EfD9CgbzD/rrFPMOBA8YBgLzCwcF/Qb9/xQEDwTo7vzy/Qf4BPTy8gr48gcB/vIACfn2/gYB+u75Bvf8/esDBwHyCgACAgr67gYCDAUA/QoF9hfK+gQC/fzrBfPw+tf+6gf4DvcRA/z4/AIO/+/1BAYT+AD7AAn3CAYH+ff+A/0UBv0KDvsFBf8f5QLsCQIK/wP8BAn0Aur3+vv68vYA+gH/Av8ECPoEBgMFCAcIAA7rAf4H8wn/+wv3CAL8Cf4GA/j4B///8v0JDAYFAvz2/fb6CNjk/OH/5/3xDf72+wr1Df4N/QD/8/z7CP8DAfkHBxDyAOIA/AMJ/P36CQft9QEA7fkK8QkF8BL88/IJFxDwBAP6B/TxAQ0E7AkE+/sF6vf+6AT5A/8FCvsFAgkOCQgLDwsEAgcAAfsSB/4A+vML+vr28/v6C/wA9QgI9/b2AgcL4dIDBvcA7wcOAPYBEO0M/gIA/fz1CA3/BQHs8P0QF/b27vgNDAH3/fkQ9/f9BxT8+gn3AQHwFvX18QT3//4ADgr7Af8F/voJ+gju+v0D+AgB8vgH//8I9QoJHAH+9vsEBAoIC+YDCgwT+QL2CAoE7wAH+PAKAPQOCPcNC/7/"
+  "vectors": "/BLV4v8D8QTr+fbq7vsa9goICPkC9fnsA/v8A+zu/gEf8QPk/gcCBf3w9Qz4+v4SAQMCEPsK9vwg+QbrDAoM9AoFCvX/9/T6//4B/u7v9Aj4Afb7/fwH/ff3CQsC/gT5+wMLAQT88f4GCgv9AQUB/QT2+v32+Pn79gcG/P/+/ggFBvvq+gf1DfMW/eH7EBr/AQcDCQED+P8ODgQO/P37Bxvz/PD6+goe2gHv/O8P//8G/QwU/PAO+/nn+OX/Avz8/woF/PgBAQD+CA3+//jwBe4DAvn/AATz9/D7CPwFAwgA/AMKBQPi+AgGAQP4Ag4CCPb7A+n5CwPzAgH9+wr4ABbt6O/16xIU9Ob7CAEBAfH9BAn7Avv08/cIDPn47wUQIgcA8PUI/AUT+vUe+gLsDQ8L+v4BCvn2CfsFAg0ADPsF8hPr6P0NAfcC+v4FBvwKAAUF9f7+B/j7BP7/Eg31/O4HB/EJAP0SAggJ/fT/+P388BP9BfgAAgIH+fELBgcBGP8I5QQE6vv9B/zx6QQMBQj4BgL4CfHu9fjwDPz6+f0W9ujpFvwGBPr+AQAO/gwI/vsJBPoJ9vMR6wv6FBcD//MOCwn9DQQDEwUPAefs+gLxAvr/9/n0CfrpBwb/9gUM+/cFBwAB5fQAAAL27gcQBPgE+wT8CQDy/ggLA/0FBwIJCvjg+P3uA+wF+OnoCBfsB/sCBff/9fcGEgcE4vv/+hPq8+r+BQ4I7/r8AggBC/wC/fQH9vsA5w3vBO/+AvwABwQF9wkHAwUVDP0R/vX3Cfjz/wP5AQkAAe0DCBEHEP0CCPwQCwHyBvj7EwEE9wf6BvX2CfoAAg33BwjnEQX89wIE4tYD5A7t/+cTA/ACD/cGBwb78/Ts9/gLAP/39xICCwL66f8LCwb2Af4CFO/9/wvx8w73DAP/DvT3+Q0JEOsG/vwG/PoEBgT1DgDz6QLp//3vAusLCv4I9Pz//QULBQcLBPgFAfkABwwBA/777gL/+PDz/fwEAP36CQP7Avv+"
  },
  {
   "id": "04-UX-UI#10-ton-des-textes",

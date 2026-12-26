@@ -16,7 +16,18 @@ export const useCompte = () => useState<Compte | null>('compte', () => null)
 export function useApi() {
   const compte = useCompte(), router = useRouter()
 
-  async function appeler<T>(chemin: string, options: { method?: 'GET' | 'POST' | 'DELETE', body?: object, query?: Record<string, string | undefined> } = {}): Promise<T> {
+  /** `au` : la réponse arrive par morceaux, chacun est remis dès son arrivée. */
+  async function suivre<T>(chemin: string, body: object, au: (etape: T) => void) {
+    const flux = await appeler<ReadableStream<Uint8Array>>(chemin, { method: 'POST', body, responseType: 'stream' })
+    try {
+      await lireEtapes(flux, au)
+    }
+    catch {
+      throw new ErreurApi('offline', 'La réponse a été coupée. Vérifiez votre réseau, puis réessayez.', 0)
+    }
+  }
+
+  async function appeler<T>(chemin: string, options: { method?: 'GET' | 'POST' | 'DELETE', body?: object, query?: Record<string, string | undefined>, responseType?: 'stream' } = {}): Promise<T> {
     try {
       return await $fetch<T>(`/api/v1/${chemin}`, { retry: 0, timeout: 30_000, ...options } as object) as T
     }
@@ -54,7 +65,7 @@ export function useApi() {
       }
     }
   }
-  return { appeler, patienter }
+  return { appeler, suivre, patienter }
 }
 
 export const texteErreur = (e: unknown) => {
