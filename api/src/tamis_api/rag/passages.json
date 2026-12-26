@@ -405,15 +405,15 @@
   "title": "Formats et taille des fichiers acceptés",
   "url": "/documentation",
   "page": "/documentation",
-  "text": "Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image, de photo ni de Google Sheets, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.",
+  "text": "Fichier CSV, TSV, Excel .xlsx, LibreOffice .ods ou JSON de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image ou de photo, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.",
   "questions": [
-   "Quel type de document puis-je importer ?",
-   "Je peux charger un tableau Excel ?",
+   "Quels types de fichiers puis-je charger ?",
    "Quelle est la taille maximale autorisée ?",
-   "Si mon document dépasse la limite, comment le réduire ?",
-   "Est-ce que les images ou les feuilles Google sont acceptées ?"
+   "Combien de colonnes puis-je inclure ?",
+   "Que faire si mon fichier dépasse les limites ?",
+   "Est-ce que les PDF sont acceptés ?"
   ],
-  "vectors": "LPn19P/rBvvz9ejy7PIU9Af1AfoG8vf1AA30/fIBCPUG//wI7wrq9QwL3hMB7PUIAAAA/O8D8PUP/QUABxMEBv8HBf77APMKCPcE+/z39AYD8fD4+fMH/v3rDv36CAPwAQMEAv389gIHAAj49QcMAgL/7ur+BfH99/oAC/zy/AwUCQHnDvQF/fz05/QB7/v8FeX/AwMABeoEAOcH7Qb/AQD58Pz9CPAMEAfsCvj8BQr3/wD+/wTu+g/0BPoEDOb19AD/Aw7y9AQL8/v6AAv1DQvv8wkP4Q4DDvYL9Bb+/Pb89P/q/AH/Awf+B/UEDQUG+/oC/fYFBvP37/b7B/P5/AT5+ub58BUHDRfo6PENAwYDAA/5Bgze7AAX5v7yEwUAC/QMBf8A6/L9CO0H/PP/CA4LAQj5BvX+Cw8O8BEE8/LxDAULCv8I9wb1APcF8QT//+r8D/0FDPsKAQH++wkB/v35Dv8ZBv0DCv8C/f8CCu8C/gH+BATy/fgCBQcD/wYPAxHoCvsD+ADqAgT5BwcP/PTy//8R5/T5A+0J/OntBRIL8gsL7Pjy6wkG+fMZCggQAf8BCP4EAPsK/vj9BfwD/PcTAwT3+gT++AYH+977APb/A/jx+P7+9AoGCfMN/QXl+A/38QP8+gYT+f/oBfwJC/L8/vnv8fUD7wMDEAgA9g35DevuDQD0BvD46v0F7gHt+gH4+g/nC/QD6vL67fX0DwIG9wH5Dv37CQrvDPf/8yH/AvcI/gf6CAb0+u4L+QDu/AoI9/cN//j6+fL37f78+QL56wD97wP8DAcC+xzr/vYLCAMDEALr+BADCOj8/gEFBPwEAQP9BfLuBPP+Dfz3DCcb8gkK+f399gD4BfILEfr+A/oB+AXh7vT5BvsCAxX//fvv8O329/H/9u4U8/vwD/34BP3+Cfr7Evj9B/IYBQsIBw8PCPUEBAzr/Ab3BPYIEezn+fXpAu/+7vwCAQ0N+PEBBvsJ/v739AP7/ff+/AD9Bvj7AQH1//35/An7//0L"
+  "vectors": "KPfy+AHrBPn1+eXw8vcV9Az1A/4G8Pb0BQ31+u3+DPIIAf8G8BDr9w0H3hP+7/UNAv4A+u8D7/YL+gUBBBMF/wIDBvj6APQKBfcE+f34+QUB8PH8+vYI/PzuEP38CQXuAwUGBPz+9wEIAgr29AUPAQL/6+v5A/X/+foBCf3y/A0XBA3jBPQCDAgA/PH3+Af0B/AP+QID7fX3GPr/4Q0SBCAD8g0CAegCDxHyEgPzAgMUAQsG8gHm7wX99wH6FvP8/P0LCfnwAQQU/PoHAv7+EAzx/v/4/wH7CvkTBQYS8vgIAgcEAAUDAgD4APcC+w4BD/v89Az8+v768wMGDPv4AAMR6Ar7A/gA6gIE+QcHD/z08v//Eef0+QPtCfzp7QUSC/ILC+z48usJBvnzGQoIEAH/AQj+BAD7Cv74/QX8A/z3EwME9/oE/vgGB/ve+wD2/wP48fj+/vQKBgnzDf0F5fgP9/ED/PoGE/n/6AX8CQvy/P757/H1A+8DAxAIAPYNJwX9CwfyFAHZ6uz///wG9vvt/wP28O4J9vj29gT/Bfj//vfv9Bfv8v4A7gAEBPEZA/74CAoJAwAED/kKDA/9/fsA6vkEAPT88QkG/gvz+gMM8/sC+AsGCAcECfgEF/b6CxAA+gn8+/0AFfz2+OwGBvb06/78C//6+v76BwP0AgTrBvrrBgPyCPkCBw/48wvx/P0F7wn3BvQH8fv58/QGEhQI9wj5D/P8DwPxDwDz7hII+Az7/Qj78wnv9AT2AgL8/gMI+ukM/QoA8uz46PX78f4C9O31+/76EQIWBwrzAvIC/goG/QntBBP6De0A9g0WDf8G8wf89fr4AvQMDPH7Exca8fgbDA357g75/vv0CPf7EP0OAwb0/QcH+wAIABT07gkK/O8IC/oU8v4GD/L0B/L6BPz9A/AAFPYCCfkWBgz8+wcWDPbyBgn29P/7Avj0E/r06QP0//D7AQcCFA8K5/MFBfz5//zw+gH0+P8QCQj2A/r9B/T29vH59QT9BBEJ"
  },
  {
   "id": "fiche#nombre-danalyses-par-jour",
@@ -640,6 +640,38 @@
   "vectors": "ACPe4xDwAPTtAvrt7AUb8RAJBe8I9PP38fcF8wv/BQz//vb4/ATwBe/06BLz7PwJAwUF+PQM/u4aAQAD/wIQ8RT/D/L48u4E/AD2+gD+//j78fz++P4H9wL3CPULCP/7Bf4K9wL4/wwCCAb5+foF/Pj7//0BBfv4AwH7+/v8Cg4GIufoEfsC8eMC9Ov3DxnwE/8FCgME3wD27gED/v0F8vwN/fD7/v72+vUB///9+AYBBPTuAvLx7Rn+/QMA9PkEHhUN8f7u7g4B//ED+Q4M+/0HAvsB9QL9AvUJ/AUGBQv7/wD7A/kGAgIBDQjv+gz6AAUKAQoCA/gDBAQC8gUE/Pn/9P7zBwsD9/UE+vMDBPkJDgAE/QQP5+0BEev8Bfz87gbr/vsO7gLt7wj/EPwEBgYQ6/sE+Pz7FAv3+vD9H/sB9QUH/ezs9vMI7foBDPgM9RD9AOwD/gHpCw8F9Qnu9fwICvIN7/4SAAP59wj/9f/u9v37CfYHBgEIBPgS7AoC7wv41wH9Bv/kCPzx7vwX8v/zDfsB+/n28wjx/vEBB/8WBAEYAQT2Awn+8BT+8f0MEAQUAAIN7/AG6wP9BBMBBQP9Cwv3/PsOAwX7A/0D/QYE8f0J7wAG7g4ACwf+D/kAEfYRAwf8/QMVAvv09f4H/wsB8u8JBPL+BQD/DfLo/AUZKuLpIQME8u/09gHx8wT8AAHw/QkB7vb9Cwro+/QACgYA+fT+9vcM9u7yBwIJBPf9CwT68AQA9xD4CPD/Aw8DD+kM+/L6/AX/BQT5/QIJ/fb6/ffu/w/6/vb89gX4BvADAw8EEAL7CgL+CPAC7fj2/f3w+f/y8gP2AgUDB/T9BQ4Q+gj95hcL9xP1//oCBwAG9Pf5BOjz+Ob9+/oAF/QN+fH7FvUKAgrxA/787PP9AQf3EPX0A/T7CBX9BwkJ/vgS+PwHEPn89uoC9PAJAgLu7PQFCu8IBgEQAvrp/BkCBgsN8/v6DfoE+gsKBP37EwX8+gEF/AT5ABT8/fL29gcK"
  },
  {
+  "id": "fiche#commencer-sans-fichier--exemples-modèles-et-tableau-collé",
+  "place": "Tamis en bref",
+  "title": "Commencer sans fichier : exemples, modèles et tableau collé",
+  "url": "/connexion",
+  "page": "/connexion",
+  "text": "Avec un compte, la page « Nouvelle analyse » propose quatre exemples fictifs à essayer en un clic : ventes, stock, dépenses et notes d'élèves. Les mêmes tableaux existent en modèles Excel vides, à télécharger et à remplir. On peut aussi copier des cellules dans Excel et les coller sur la page. Essayer un exemple compte comme une analyse.",
+  "questions": [
+   "Puis-je tester Tamis sans avoir de données ?",
+   "Quels exemples sont proposés à l’ouverture d’une nouvelle analyse ?",
+   "Où télécharger les modèles vierges ?",
+   "Est-ce que je peux coller directement des cellules depuis Excel ?",
+   "Une démo compte-t-elle comme une vraie analyse ?"
+  ],
+  "vectors": "BA7y5wLf/PL18u3t7Psa+ArsFPAA7uP1+Az49PwSBAIM7vUC9fvt9gMG5wEH+OwO/QoMAP4EAvMUBQn5DAgS9gQBAwL/APn+Au4D9wP2+wD74OkE+QEEAQr5B/wDC/b9/fsN+QQBAf/7B//69v4D+AD4APX+B/zx9/4GC/r5Cgb0+uLe+QD19OwB6vHp8QoEFPYM7gnt8+77DfT19woI7gP47gr8BgoFEgMHDwsL8wMABP4AAvX/7QgAHQv5BQj9/QgR/+4JAhEKAfj4GQD5CvMF/AMF/wz+AQQTAf4KBwYQ8wb6BgD9CQb+Bv72+fQA5/z9/f/t+AMD/wQIAP8K+xYe9PkM5QPo2vjy5/wACfn/8w398vjs9/D1/uz9AAEBAvz/CAP0BPMA7/T8EPHxCfP6/voDAw3+BwgB+RMODe8F8vcH9//y/vcB+wn9DPkB/vT8Au4HCAYB+gcGAxXxB/kCBAYKAwAB9gP57/ft/ez/9f758fz8+PX4CAjs9wgJC/P27foO9AIO7BHrBfcU9wjuHAIQ/+/m+xIB+wMACPv/AvH89fL68hwDARIK9AQD/BEDEQ0D8e4SBQMEBwwY/Ar8BAP29AsDD/b89/Pv9gQM8P39Bwn7AgrtEfoIAPr78AwP//oDD/8JA/0GBf/0AQD7D/kKEPD9/vgDBgQCCgoQ+vwI9ukIBAbu3f7u8iH48fIC/fr76/ECEvb8BwQC6wv1Cw7aDe3y9QPw/A0I+Pr9A/n9+wP39vwBFPsTAwoN/QP48AED9gEC+AnwCvYGAP/v/QwBABIF9PEJ9vwOA/jv+Qr+CgP4EQX8APr8DAv0BPr//QYD8/X6AAQD+/j7CPMR5w8Q/QDx4/D06PD5DPoI/gzyDtjy/fb2BAX/9gsBAvMD+P3+/Q0S6fwP/AX0CPsR+QoCDff1AwcQ8/ADFwMI/QL9A/fyAfoE/vcHDPcCBun2Be74CvQLAfb//gT2BwD0Bv0I9/X8BxcH9+77A/L1AAAB9gcB8vQCCP7vAfwH"
+ },
+ {
+  "id": "fiche#analyser-une-feuille-google-sheets",
+  "place": "Tamis en bref",
+  "title": "Analyser une feuille Google Sheets",
+  "url": "/connexion",
+  "page": "/connexion",
+  "text": "Oui, avec le lien de partage. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien » : dans Google Sheets, bouton Partager. Tamis en lit une copie, une seule fois ; il ne modifie rien dans le compte Google et ne garde pas le lien. Une feuille privée est refusée.",
+  "questions": [
+   "Est-il possible d’analyser une feuille Google ?",
+   "Quel réglage de partage faut-il appliquer ?",
+   "Tamis modifie-t-il le document original ?",
+   "Le lien reste-t-il stocké après l’analyse ?",
+   "Que se passe-t-il si la feuille est privée ?"
+  ],
+  "vectors": "8AfV9v/u/fzo8Pf28voT8Qr8Aun4CPHq7P0S8P0ICP/7Cuz+BAD9/wX34B3x/e8T/Az79/oGAPUh9gD/9gQSAgQEDgH9A/b9BPzy/f729woF9vX7/+wM+fv0CP31CAL1/vsE8BIAAv0EAfgF/QUC//r/Avf+BPr8/fr7DAH+/Av3BPDt9fEB+uX+AvbyEB/7/vD/+PMC3+Xq9/33AgEBDPz86A0A/Pz99fnkEPP69AQCCQjzBA4D/wnuBvn+AwsBBgUaEQIE/P8ABPv7Awz8EAv06gT86gXv//P5+/QL/wIF8gb1FAD++/8F8gjxBfgBAgL59AIL9v8G+/UJ9fX+/iEW4eMaARX+7f3w9ffzFwH1A/r7Bfzt+u8BEPjp/gL/BgL0/AD4/vcA/u8U/BT3C/4P+QoH/PUEGQEI+AD0BwD+Dfj+Bgf1EPcB+f0E9AH4/v339AgHDuz3+gPwEewD/fwDDPYM8wL6AQIS8QL7BfcA/QD4AQT5AfcACQENAQMP+xn39v8C/QDt8u/xBuf98R30+vUD8QzrA/jvBvPyAQv1DOkHBfT9Cwfx7BXwAg0S/QoLC/UJ/foQ7Pv9DADt8f0H+vkEDPUDEfTzA/716w0DAvMMBv38/wQAAPgMBgT1Cf/++Qv+BvoF/vv8Ahz9CfsQAhD/Cv7o8vgB9wAJ9gTuBuzxAfD67N0H8e7rCh0A+v4E7Prt6f8EBAbv9/3/B/sB/fcLBAoKAuT38/oA9BUFBvsIAQMJ+A4HEfgDBBXx/P4A9vX59Az0/vwHDg788wH2/gH9BAT6+/r/9/AL9Pj+8QL6Gv0AAgMEBP7sAP338fcDAfQG8P0DAvcC5vEFDPMH6PP56wz49vkRBv0EBfYNAAr58wbn8u38GPbz/xQPCf8EBwf+9/cTBPMh/gbsFAAK/egMCgj1CQAJDfEMEwMI6xH0+/wI+QMA8PT7AvwT/PLx8/nxEPkF+gz99wr5Cv0FAe4QB/sGBQb3Cf0B/g4EAQn19/0GBAPxAv7++/EH"
+ },
+ {
   "id": "confidentialite#quand-vous-visitez-le-site",
   "place": "Politique de confidentialité",
   "title": "Quand vous visitez le site",
@@ -782,6 +814,22 @@
    "Quelle donnée identifie le navigateur dans la base ?"
   ],
   "vectors": "BgjW6Q/s//np6ejq9/0XARAEBAL4/wX17P0N9/gCAPX8///3BvfzAP7w6hkAAf8JAgT29ewA+wAcAvcA8foSCwLyDQL5+vEA/gIC+wj6/wb++u327fMO+fjzEAUBCP4GAfwA7Q8I+gz7AA3qAPkG/Pn29/v/9P/4+vkEAQAG/P0HBfX1D/kI/vH88vP3EAMNAg4JAwIC/ffwEQILBwMSBfcO8AP9C+sR9vrZDffw+Ar9+PMJ4vL9ExT4//cCAPoJEgcOE/gH/fQEAvcD9v0ICgr19Pr18//3C/309P35EfsF7vX8CQMGBQ8CD+wF8Pvw7/YT9v72/Pr17/v/AQf+Cur869v22v7w//vp6wT1EAcd9w8EAwb5BfACA/n0+v3uCAYQ8AARA/oI6/wEDgAEBQgHAvTq9PQFEPoE/+wABfv7+Pn9/Pn0AAL1APgLA/wK9gP4+/L4BAEEABQI+w7+/v73+OsFFQUDBwIQ7gL3DgP8Cf32AQgHDgD5BAn3+QH53gf0/BPuC/n05uDj+QISCAMJDgMB9A77+fsC6wP9CPDp/+//Eg8FCv338wEB6wYN8gvzBvQB9hUY+//59fQOCwH4Fwf7BuwFAQUB/gD6AQL88PH69fQL8gz1Bvf9CvwGA/sB/QkL9f8EC/70+v3+9/v1BQ71AP71+/v+B/4B/AAC+Obs8OwM9fv79/ED7gEJJAYKAwf5Afny/Qv65v0J/wIEAPj4Cer5D+/zE/j8AQAIAPUG8vz9Agb3DwbrAgz3A/v/+vjy+ggE/voMCwr/A+gA8QX+8Qn7AQIbCPsTCvMMC//2AxH6DwYMG+0F/w/5+P8G+gj8BxH+/QwV+//+AAoCAe0Z/Qvz6v0H5u3t+QoU8/D1//0CDPHw9Ar3APYAAwDz8vP49vME/O0Z/gP1+Rb6AA/kBvz7HQAXB/n9D/76ABn0//8QCf0A/AcMCBAEAwPv+Pb5Cv39+RQJ/AYIAv/7BQAABv4NFAQX9fr+DPn69wwF//kC8/r3Afz7+vf/"
+ },
+ {
+  "id": "confidentialite#quand-vous-donnez-un-lien-google-sheets",
+  "place": "Politique de confidentialité",
+  "title": "Quand vous donnez un lien Google Sheets",
+  "url": "/confidentialite",
+  "page": "/confidentialite",
+  "text": "Notre serveur lit la feuille chez Google, qui voit l'adresse de notre serveur et non la vôtre. Le lien n'est pas gardé. La feuille devient un fichier comme un autre : elle est effacée au bout de 7 jours. Le regard sur votre fichier avant l'envoi, lui, se fait dans votre navigateur.",
+  "questions": [
+   "Qui voit mon adresse de serveur quand Tamis lit la feuille ?",
+   "Le lien que je fournis est-il conservé ?",
+   "Combien de temps la feuille reste-t-elle sur les serveurs ?",
+   "Où le fichier est-il supprimé ?",
+   "Le prévisualisation du fichier se fait-elle dans mon navigateur ?"
+  ],
+  "vectors": "7/nh7/33A/v78/D28fgT/xv9BfP7Fvr09P4Q+/cDC/4KC/4FDgftAwX94hny7fULBAIH9/MB+f0W6QwG+AIQAgf9DPv48foCCvzwA/v8+A4B/O349OoI+wPyDQXyEQf2AvMJ9wwF/AAF/An7AQUPAwQCAekLBP//+fj9F/30BAHu/OLt+ucG+AH1+/AG/hD+FvwP9f8X9gLkBRz49AIK/AIKDPYLB/IFDP/yDgHt/AQIBgDu+wT8BQbmEgTw+w73CPUB+/7t9/4I+vT+/fz6DQAC6Pvy8Qj7/PEMBvIUBPYCAgf0Cwz6BgcFBvkD/wz/Awv87AgOCQX59QkT+/0B+yUH6f8ZAAkA7vPvBP3zBA8M+wMF+gn06/LyF+TzCwYEBiD9+/cO//8M7AAG4/r9Bf0BC/74AvH8BQMRBgj7EgH6/ff49Oz1/gb+9/0AAgP86vkM/wb1C/7u+AwD8hAM9wAKAQAIBQAJCP8L+wENBPIA+QAT9/cGAAr78gz4Cf8JBQLo+f/0Ce8C8+//AvwdDw8CDQEF/ugC5AIZ8+wBFwAH+Af7/hny9hTz9gEJBO8PCAHy8gQG+/UT9QT88g8J+g/0+/v38+0D/vj8BAn59QL/8vb19u0HAfz6CQv3GP7+BgYG9hIL+gP/Fgnz/PwFBv4G/vcNDgAI9/8FEQH59/wPAQPvEP74+fME/Qj76gb6BO4F9w//Efrz/PwM8+UGAxEC+RkN/ewBFwDmHefs+xURBhP29PD26wnv/wn2DwgDAQAN9QAJ/wgM8/gB8PQBBfj7+fL19vr99/gMAAsKBfsDAQMH+gb9/wf2/AL1BRH6E/gE8AUA+foE/fgPA/f7BQjs+eYOAgbz8/oV+v/++wQJ8/sN/gAHBQH59Prn6v8TBwAFDQUG6/4FAuoc/O3z9QH1EwXxBAX5EeUD8wEMDgYL7Bn78v0KDgb5/w34Bwv8CwD2+u/y//v8+RoH/QMM+gcEAQcEAvsMDP0L8f37DgwQ+gP4Avz+8frx8wX79vgK"
  },
  {
   "id": "confidentialite#quand-vous-demandez-une-clé",
@@ -933,15 +981,15 @@
   "title": "Ce qui est gardé sur votre appareil",
   "url": "/confidentialite",
   "page": "/confidentialite",
-  "text": "Un cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
+  "text": "Un cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nLe fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
   "questions": [
-   "Quel petit fichier est mis sur mon appareil pendant le test ?",
-   "Combien de temps il reste actif ?",
-   "Est-ce qu’on me montre de la pub à cause de ce fichier ?",
-   "Mes données sont-elles vendues à des tiers ?",
-   "Dois-je accepter ce fichier pour que le test fonctionne ?"
+   "Quel cookie est créé quand je lance un essai ?",
+   "Combien de temps ce cookie reste-t-il actif ?",
+   "Mes données de visite guidée sont-elles envoyées au serveur ?",
+   "Y a-t-il de la publicité ou de la revente de mes infos ?",
+   "Le stockage du navigateur garde-t-il la trace de la visite guidée ?"
   ],
-  "vectors": "DAbd6hEA/QHl8eH15v4KABoUC/oM9/kBBxMK/fMIA/8I9fME/QQGBBP19BT8/fkPCwkP+/YR/foZ+foBB/EOBgUGDfMG9vfyBvwD/wMHBf/77f72AQAE9/v6Cw7/Av/3BPQR+BIA+AQHABDs+vv69OzyBAf39fn9+v0ABfj//PoABPfeA/v1CPP6+Qno/xDvDvUS7vj8/vQEFgQW5PUKAxMD7wIH//YGAAIAEfjuCgUEDAz7AQzv6hDrGPkABPwFBwIGA+/yABQJ9egM8fYCAPj/CfT0+w8GB+8MBgD+DPoO9Qz8DwL7B/n4AwP97wUDAAHz9f/28/oBAvwHBPT9+gMZ8QcN/fz56wP+8f0XIgH9/wIFBevzDAoDD/7vBREAC+0U/wkU/wT87QD3FxfkCv8F8P8R+v8ADv/+8AET+f8I9QL/8v37AfMNDgEV8PX2+/QC//n7FPMBCAcIAhH0BAEVCfoHAP0IBBP9/vv7/f399A0M9gT5BfcLAgMJ9v/67vb06On1B/z18foPCQLt4gL5GOf+BwX8BQf0DO72+QgBBe0JDwPpCPrx6BHv/O8RCQwJ/gQA+Pf48vf1A/8DAwcDDfsI+dkA//z8CvbwAwAI+AL+8v8M/wb8/gkBEQXx/QUA+AD/BP4K/vn3BwkN+/IIAgULBvYD/un8EPP6AP/87+j1BhMD9PL+9uf+9QnvDfQk//Xu5/znBgH4/RsJ/vr9+/bqBwPvEfr2/Q/67gkD+/4M9/kG/Q0QAQz8BCAL9/UI+wQFBw//8g7zDw77BgD49gkKAvz9/PISCwP8DwsCAQED+wX7A/4EDP4C//j7+fgPCQP4BA8C8wv68Pv5CwAN5ucQBgMC8Pfq/vf6EfQP6/n6Av/67gQO+AAA8Rv3IQf+C+z8AgkL+fAR9f8B/QoHB/f5A+zyD+4GAPgK+gEE+hYG+fnzFQX98gnz/vz0CQD19vb4BvEB+woIBg0D8P/0EPAH9PoD/wUF/P7z/f30BPDv+/L0/fAK+wkE9wwK"
+  "vectors": "DQba5w3+//rr6uLq7wUEAx0TDv4K/vwCBwsF+u//AgAC9PT7AgD/Ag349Bb79vwKCQsM/u8V/wIb+/4DBvkQBgT+E/H99ffzBAMBAggNBwgD8fnyAPoF+P34Cw78Bv36BPUT+hEA/QgJABLr+v7+9fHxBAP28/r69vn9Cfz++QD8A/UFBN39HPTz6v3kBvv4EBMN+AH//wcZ8/vrAAL/Df4G9/UC9/4LA/b4C/oABgUMCBUC8ggFCRHpAAv1/A/8//YG9wsCBvIE9Q8FAwkJ9/r1B+4CCvsECP7+EfYE+vsT/Bb8CAH2EQXyAfkHAfT17/cQF/UH8vUE+fQJ7gr2AwAI+QkJ5v0U6/r29vcVE/ILAhEGDfH5FhUDEP31/RX8B/MEAQcIBgD77An7Cw/lDgkGA/4NCfUPDvn9+fgJBAcM+wMAA/v++/gDEwMSAP/w+/IBAPsIAu4HBwcT/QvwAgcMFAANBv8NCQX79wD+8fb27hUc8gjw+/sD9Qn+/Pb8Bgji6Pj6A+0I+u/yBPYEACYQGv/8FPsC6AIG9Qz6CPH3BAbw8wT09gT78QUP9QAFC/v5/vIE+PgI8wkP8wITAwr+CvXx+/0IAgAB+QQU/hr4CPcGAfcB/gP6DREFEQkF+PAK+/4DCAwMBBf1AAEI+fz/AfQNAwsM+PcQDvfw/QIQA+rrDfUB/+/0/+0B+QUD+gEa9Q359g39+QIF9QQD/e768AUKAhAAH/L1Dvr87P78B/z68wkW/AH/4v0R8AINCxkL/A32A/gL/QACAQkI9gP09AcABPL18vESBfz9AQT99wcG9AD77RAN/Of2+Qrw/vYNCgUDCvf8BAUP8A3y/yH/0ez8Bgr/B/kA8vwN/AYN+gcK8wwLAAH3BPHx8/j+/vr05wP17/X58PkI//YEAwIL+gDtEP8MEQz8/fgJG/sG+BgB6u7+BQIE9AUQGggRBgLz9/T7BgH9BAYD8g71AQABD/8J/AERDQEH+AEBAQD5/QP5AvX/+fr0+AEK8vYF"
  },
  {
   "id": "confidentialite#pays-de-traitement",
@@ -1093,15 +1141,15 @@
   "title": "Les étapes, avec curl",
   "url": "/documentation",
   "page": "",
-  "text": "1. Envoyer le fichier\n\ncurl https://tamis-api-production.up.railway.app/v1/jobs \\\n  -H \"Authorization: Bearer $TAMIS_CLE\" \\\n  -H \"Idempotency-Key: ventes-janvier\" \\\n  -F file=@ventes.csv \\\n  -F objective=\"Quels produits dois-je arrêter ?\" \\\n  -F mode=auto\n\nChamp : Rôle\nfile : Obligatoire. CSV ou .xlsx, 10 Mo au maximum\nobjective : Ce que vous cherchez à savoir, 500 caractères au maximum\nmode : review (par défaut) : vous validez les corrections. auto : seules les corrections sans risque sont appliquées.\nsheet : Feuille Excel à lire. Sans elle, auto prend la première feuille remplie et review vous demande.\nai : true (par défaut) : une IA peut rédiger les explications. false : textes standards. Voir « Ce que l'IA reçoit ».\n\nLa réponse contient un id.\n\n2. Suivre l'analyse, toutes les 2 à 5 secondes\n\ncurl https://tamis-api-production.up.railway.app/v1/jobs/ID -H \"Authorization: Bearer $TAMIS_CLE\"",
+  "text": "1. Envoyer le fichier\n\ncurl https://tamis-api-production.up.railway.app/v1/jobs \\\n  -H \"Authorization: Bearer $TAMIS_CLE\" \\\n  -H \"Idempotency-Key: ventes-janvier\" \\\n  -F file=@ventes.csv \\\n  -F objective=\"Quels produits dois-je arrêter ?\" \\\n  -F mode=auto\n\nChamp : Rôle\nfile : Obligatoire. CSV, .xlsx, .ods ou .json, 10 Mo au maximum\nobjective : Ce que vous cherchez à savoir, 500 caractères au maximum\nmode : review (par défaut) : vous validez les corrections. auto : seules les corrections sans risque sont appliquées.\nsheet : Feuille du classeur à lire. Sans elle, auto prend la première feuille remplie et review vous demande.\nai : true (par défaut) : une IA peut rédiger les explications. false : textes standards. Voir « Ce que l'IA reçoit ».\n\nLa réponse contient un id.\n\n2. Suivre l'analyse, toutes les 2 à 5 secondes\n\ncurl https://tamis-api-production.up.railway.app/v1/jobs/ID -H \"Authorization: Bearer $TAMIS_CLE\"",
   "questions": [
-   "Comment transmettre mon tableau à l’API ?",
-   "Quel paramètre indique la question à résoudre ?",
-   "Comment choisir le mode d’exécution ?",
-   "Comment spécifier la feuille à analyser ?",
-   "Comment récupérer l’identifiant du traitement ?"
+   "Comment transmettre mon fichier via curl ?",
+   "Quel token dois-je placer dans l’en-tête ?",
+   "Quelle taille maximale est autorisée pour le fichier ?",
+   "Comment choisir entre le mode auto et le mode review ?",
+   "Comment vérifier l’avancement de l’analyse toutes les quelques secondes ?"
   ],
-  "vectors": "Efvg5Qjl/gL99Ojl7vMbAPnzBgAC7+Ts+RcB/uvxBQYU/fIH6wfxDAb78BgD9wAR+wcU+vcC/QAQ+f3x/woB+P//Cfv6BPT4/wD89PX8/wYA+/H+AvkN9f/8AvoJ/gD19/YD9QP3BAIC+w/6/AIHAvwDAPYJ+/n49/kDAfz0BBP+CfXh/AEf9AQa/P36EA4JEQAUAQgR4/YDDgYBAf30+AT5APb7Cvf49e31DfL8+ggM+//++Pbn8Q4JD/4V9/Ll/QQA9vIPA/L2Efr99u/79fLy/QcM/wP5Cfr/+Q4CE/31+gH3/gL1BhQEEf8CBPn7/P8NAAQA+gbwBAoV/QUAC+sS5PkK8fXz6vX5+gH1F+76BfrzEtj7+eMG8/wE9wH49wPt+fsMAAP77gIFDf8ABQH6+QX6Bfr8EhEF8w3qDvIH/AP5BOn6A/AD/Qjy+wgC/vn77fz9EPb2APAECfjw+QUGCPcR+AkK8/EJ9/j5BAT29PcCBgL9D/IM/gEFAAIBCQPt8BICAwT37uz7Cv0K/Qjx9gEB/AL3ABH8Fvr5+gcY9RH7+wf4CP4E9PsCBwoN/wMbDvz7FvIG/PQD/wASDRgA/vL6/AP56hUH9fr6DAj2+uT99wIB5gT6EvUCDfsC/vwR9AzsAgvz8/oJBO0DDPb2A+sC/PcB8/kE8BQAB/re/fTu/vX+7+v+B/jtAB71/u4F/QD44Onr9Qr49AILGREB9AcC+QEAA/vtEAf86A0IDhbrCg748v35CAIG/QPzC/gJ+gb88QAJ/v0BAxUECAXw8/sC9AP3AP3//PoCAQL/+gLuFv8CAgYB9Qz0C/8FBwgA8gEIAv0F9wMB+ekB/RYT2uoP+AsC7Qf9/QUDCf4HDAz0+AcI8/sK9gEE8A3y8AnmAOwL7goT//YQDw73DQT+EAT56/ryDwYJB/QABhUK9goA/gj7/gT6/vb9AR/3BPb38fcDA/QH8wD28wf/CQP/8AQF//gLA/oI8+317/IABfgOAfoJA/z2Bf4E9fwD"
+  "vectors": "E/rg5gjk/QL99Obl7/QbAPv0BAEA8OXs+RgC/eryBAUV/PEG6wnvDwb88BcC+gIT+gYT+/cE+wAP+/zx/wkB9gH9C/v5BPb3/wH89Pf9AAcA+/AAA/oM9f77A/sJ/QH1+fYD9QL3BAIE/Q75/QAIAvwC/vYH+/n5+PkDAf32BBIL//3qCe0OERP18QL+8gbyBvUL9gUD9+/zCv0HAukM+hYGCAL2D/D+APz4H/T09gcJABQA9fr39AHk/QQMAv8DAPgG8dz/CQ8DBfIE8PcFBPP6DPn3AwftCPINCgcBBP/58//w9AT3Agb3C/ACBv8ICAsI7A319AL6+AsV/P32A/f12e0D9P8GCwH4F/sZCwgIAx7x/vDo/yIIFQr8CPrq/PgHB/0F+hD1CvgL/AEOCRAEBPz9+woMAgwCBub4/QzwBf4C/QEE+QYHC/cA8gwH/QD3AQPzEfz8/gb8CAEAC/v07v4DDfMLGwr8/fvz8v7/DfgFAgAR/Qf3AQz49gP++Avx+gH9+v/uAAT///4Q9/7uAvUQ7vf8AvAEAeXoDhIS+gYV9f3p7goH7wINAQMSB/4OA/0D/PEN9PkBAQL///kPDAL0+QEL//7//9v0+vn9Afju9fgA9g7/EfkKAwbm/Qb99Pz8+QUX9/7qAP8PDv4C/u758fIA9P//FgT49gwCAO/r+PX2+ADn+d8A/A79BPAABAvx9ewNDgr/+/79+BwM8/IYBQID+wD8/hcB/gfxCxD/CAQX/hMN+/0ABAAO//ED/Of9/PQF/wQA/gkZBhcI8QH0AAL9+ggB9gwG8QP4Aw/5B/EPEvbuDAEM7gEQ+/kM9gUC8v32AwP3CQMN/gYc5fD4+Pbt7f/0Ae4CE/cA9ggDEPL36gL/9gQD7QANBwX5+/wHBv8B8QUAEPT6Dgb3Cg4FBuXyE/8C6gMFGvkG9g73+QLzCfv96vEFD/z/9wADAfcC9vv6DgP7Cgj+DQfzC/gA7gMR/wUEBPbsAQT98PgC9vbr9fwB+P7m8PoA"
  },
  {
   "id": "API#les-étapes-avec-curl~2",
@@ -1253,15 +1301,31 @@
   "title": "Erreurs",
   "url": "/documentation",
   "page": "",
-  "text": "Toutes les erreurs ont la même forme :\n\n{\"error\": {\"code\": \"quota_reached\", \"message\": \"Vous avez utilisé…\", \"request_id\": \"9f2c…\"}}\n\nCode HTTP : Que faire\n401 : Vérifiez la clé\n404 : Vérifiez l'identifiant : il est faux, ou l'analyse appartient à une autre clé\n409 : Relisez l'état de l'analyse\n410 : Renvoyez le fichier : il a expiré\n413, 415 : Fichier trop lourd, ou format non accepté\n422 : Corrigez ce que cite fields\n429 : Attendez la durée, en secondes, de l'en-tête Retry-After\n502, 503 : Le serveur se réveille : réessayez après 5 secondes\n\nRéveil : le serveur s'endort quand personne ne l'utilise. Le premier appel peut prendre quelques secondes.\n\nCoupure pendant l'envoi : renvoyez la même demande avec la même Idempotency-Key. Si la première était arrivée, vous recevez l'analyse existante au lieu d'en créer une seconde.\n\nEn cas de problème, transmettez le request_id, jamais votre clé ni votre fichier.",
+  "text": "Toutes les erreurs ont la même forme :\n\n{\"error\": {\"code\": \"quota_reached\", \"message\": \"Vous avez utilisé…\", \"request_id\": \"9f2c…\"}}\n\nCode HTTP : Que faire\n401 : Vérifiez la clé\n404 : Vérifiez l'identifiant : il est faux, ou l'analyse appartient à une autre clé\n409 : Relisez l'état de l'analyse\n410 : Renvoyez le fichier : il a expiré\n413, 415 : Fichier trop lourd, ou format non accepté\n422 : Corrigez ce que cite fields\n429 : Attendez la durée, en secondes, de l'en-tête Retry-After\n502, 503 : Le serveur se réveille : réessayez après 5 secondes\n\nRéveil : le serveur s'endort quand personne ne l'utilise. Le premier appel peut prendre quelques secondes.\n\nCoupure pendant l'envoi : renvoyez la même demande avec la même Idempotency-Key. Si la première était arrivée, vous recevez l'analyse existante au lieu d'en créer une seconde.",
   "questions": [
-   "Que indique le statut HTTP 401 ?",
-   "Que dois-je vérifier si je reçois un 404 ?",
-   "Que faire quand le service renvoie 502 ou 503 ?",
-   "Dois-je renvoyer le même document avec la même Idempotency-Key après une coupure ?",
-   "Quel identifiant faut-il transmettre pour signaler un souci ?"
+   "Que signifie le code 401 ?",
+   "Que faire si je reçois un 404 ?",
+   "Comment gérer un 429 ?",
+   "Quel en-tête indique le temps d’attente avant de réessayer ?",
+   "Que dois-je renvoyer après une coupure pendant l’envoi ?"
   ],
-  "vectors": "8QrW8AXz+v7y9+Hq9fUW9gUTFPL/+f7u+w/9AvPoDQADBQIG/BPzDAT57hcN8PYJCwUA+/P67/Ye+/z8AfsL+gPzCPz3/OwC+fn//P73+wb9+Pny9voH+f/wDQEHA/38Bv8K+Qf8ABIE/w3yA/f6/Pn79fgB/AX8+vUCDu38A/75BO78Fd8F1+oU9Pr49gAJ/AH48AX/BBLw9ert//oZ/f33Bfr4EgId9fwGAff86v33CQEF9wHsAwsIBQkF9+n48wARAP3wBPv5AgQFAvAA+QID9P379wL3BP8BBPv3+vwDCBr6A/wLDAjwAfMBBvYF8wkC/P0ACAf4C/wG+AL5GvwB+wcc8PrrBfn17/r2EAL1EQz7CfL37/sQ9vPw7gfy9xLuDQYOCQ4AFfYRBO4O+v0JAAn0++IDCwP87wXyAAD58wIH+vYBAOoI7/Eg9QLzBwkI+gD45O/zAQAO+/33/wn7+/j8+wsEC/v6CPv69f3z/P4H/wUEA/cD+w//Dgr9GP76/QT2AAQD9PHoDPEHD/ATBAP+FwoFAhsP9/IBHvUBDP0BCR8DDAH38QQB8wwEAAfi6gEA9Q4QB/8GEf339BDwC+39BPT/Av75/wr1BAwT/vb97fj9AgP4AAT2BvYJBwoL/Q/+EQoB+AP6Awf09v0D/AQIBgAG/QIWEv4J//HeD/EDIPIWC+jv4P0A/fL7GAwG/wH5+P79CAgL+foICAT69PYFAu8ECQTtDPL3+AoTAu4G8fL2BBcAAfAL+AUG/AcB7fgO6Pr4APX9/QH0GPnr9AD/9gr//fUK+QMC/fb99Qr5CO8I9v8CBgADBfL9//z38wb89QP6+QcD/Pv7/hoc3fQQ+Qb+7AMGCwD9DQ8HBPz6/gQA8vcC8vz9+g3+AwD19+MM/QsX8wMHCQrgBRYDAP/7//XyGAgO9gr8BgQK/fz17AIC9PoNAgnx/hsAAvb+9gMRAgIB6wIIAgEPBP4A+vsA//kMAvgT8gH08vMFAQoE/vIDCfgBDwsC+u/5"
+  "vectors": "9AnU8AX0+/zz+OHn9vYU9QQVEvP//P7v/Q79A/fpDwMCBQIE/RP0DQX57hcO8vYKDAYA/fT78Pgg/fz5A/sL+QL2CPz3/OsD+PcA+gD6+wX79/fx9vsG+f3wDAEFA/r+Bv8L/An7/xQFAAzzA/X6+vf79fkD/Qb7+vUBDuv7BP4V9/4EA+H69wH47vX88gUBCfr6/Av1+/YC//IE9vwG/wz97xL5E/UX8g4G/e78CA0U//ADAgYJAwMN6P8F7/jp/QkUCfz+8Azw9QkBBukH/hQF9O0BBvgE9/oFBQH67wn3EAT/+/MNCAr+BQMFAffx8vj+CQP5FP/uFgQc/wgBCwXtEwsZ8/biBAjy6f37EQr0Gwn2+/bz9gQJBvfx9ATy8wzwAQUOBBH4Fu0PCOsM9v4O+vz4/OwJCf338AX9+/796PYF/PoCBewBAgMX9vj1DAUE/AX96/H0APsL9f3z+woF8vr2BQj7CwD4/voH9AH6Af0MBA0SA/kB/g39EQP5Ag315g4F8w388PMDAO4ODAL07g8AGxP48f4L4/4E/wH+9wT+8Bn7CvoE9gQVAgUB/vzxCwX8/foL+QX58/oBBfT7BvzrBfsH8g4I+xMV/fX58vUG+/D+7u4GAu335/4IDwIH+AkH8Q36EAz4Afn1+gAA//0GCQj/7QEYCQwIBgbfEdkFFgv4+fX98vX3BhMLERsV6/v6+QUF+gAC+vX6CRn7BwDvDPz6+AD3DA3//w8MCPX8+g33AxYJ+fAJCgoF/vQP8wTu7QD/+AP4/hH8/un8/P0G5w778Pj7EQ0C/gb8AAr4Cwj8DgD+/fX9+QAB/gD4/Qb8//oHBQQG+/b99fkN8/0PAhML9vLn7Qf/9vcQGgsGBwcB8/gIBQP9+BD7CwMH/AIL+foPBfgG7/AKExQPAwXt+e0IFfgL9h0BCwcFBQLl5/r69/UI7wHzA/sW9fQO/wD8C/r46wb/AwT7/OvvAwUD/wf+9/0I/xEH9fYC//fwBPX1CvMKCwED/Pr6"
+ },
+ {
+  "id": "API#lire-une-feuille-google-sheets",
+  "place": "Guide de l'API",
+  "title": "Lire une feuille Google Sheets",
+  "url": "/documentation",
+  "page": "",
+  "text": "POST /v1/sheets avec {\"url\": \"https://docs.google.com/spreadsheets/d/…\"} rend la feuille en CSV, à envoyer ensuite avec POST /v1/jobs. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : 422, code sheet_private. 30 lectures par heure.\n\nEn cas de problème, transmettez le request_id, jamais votre clé ni votre fichier.",
+  "questions": [
+   "Comment transformer une feuille Google en CSV ?",
+   "Quel niveau de partage doit avoir le document pour être lu ?",
+   "Combien de lectures sont permises chaque heure ?",
+   "Après la conversion, où envoyer le fichier obtenu ?",
+   "Quelles informations fournir en cas d’erreur ?"
+  ],
+  "vectors": "+vne7wPh9/n+8+bv7OgS9Q37Cez5/uft9QoG9fIACf/8BfMH+gf3BgUD5hz37/gO8wP68fgF8PcP9fP+/AwH+AL/FQn4//H+BgTt/O/3+BAE9PX5/PYM/vz0BQL+CAny/PkL9QUEAvsC/v/+Agn+BAQG/O7+BPv2/Pf6CwH//gQg4/P3/eYCBhL89fTqBQ8NDeYC+v788OH7CPL39QcNCP8L9v/0APr6CADmFPHoAP/+B/H+8f0AAv3vBvD6EAL6Bw0IAvwB/P4A8Pr5/P32EQb17/MH/An5AvX1Av0QCQT99v73Ggz9//0I+QLzBgcNEgYD+wME+f379/4K/wz8CewQ6uYB9w3z7vHo6/Po+ewU/wDtDfL36//mAAD3BgUG+QL+BwIL9wDxEe8T9Pj3C/z+/A3++PEHGfkL9f0AAPH6BAQPAg36Af/29gD99+wDC//+CfjoCwAL/v/4Be72+AEA/O38+f/1/P0J/QQTDAX7BgD+8wT8/QX4+AYM9wEQAhD8//f5/f3y6+YGAwQQ9gsPEvgHAu0I9/YY7foB/REH7RAD+SAB8gsDAwQW6vgd/PMBABQHAAcBBOv9AQkN7xL5A/0D/uns8xIB+ff+AvwA9gj69hcX/v4N/AkSDP/5/QcA/QUGAgUAD/r8AvkADPb9CwMJEQj/+AT2Awv8AQL0G/TpEfgHAPH98/r/9gD8CwED+Av/C+wFCPQI9/cf+wkQBgr/B/f7BvruD/7mBhIF+xoD7O/w6w3tCAMJBQALAv0L+PD8+xb/+Pj87gPv+fr0/ucC9gj2EO4I/AP9Bfj19f389Pv9AQr5APn9DwQCCwX88wz26gbz+wIJ8/j+AAkK7vQX+BL/3PXj6QL4DfsACgf6CvwM9OYK5uXy+fr8+fz1B+8K//UPAf8A+vPwBA8EBwD2/vb/FPMF+wX1BQgCDQD3+PH8Af/9+PH5AAf+///8/wD6Ffr15AYG/f8C9AgAAf0DAAkAAAIR/wjz7AT0/PD+/AEMCfntDwb5Af4U"
  },
  {
   "id": "01-PRD#1-résumé",
@@ -1349,15 +1413,15 @@
   "title": "Import",
   "url": "",
   "page": "",
-  "text": "- Formats acceptés : CSV et Excel (.xlsx).\n- Détection automatique de l'encodage, du séparateur et du type de chaque colonne.\n- Aperçu des premières lignes ; les types détectés sont modifiables.\n- Si un classeur contient plusieurs feuilles, l'utilisateur en choisit une.\n- Taille maximale : 10 Mo en ligne. En local, la limite dépend du PC et sera fixée après des tests.\n- Un fichier vide, illisible, trop lourd ou de type non autorisé est refusé avec un message clair.",
+  "text": "- Formats acceptés : CSV, TSV, Excel (.xlsx), LibreOffice (.ods) et JSON.\n- Détection automatique de l'encodage, du séparateur et du type de chaque colonne.\n- Aperçu des premières lignes ; les types détectés sont modifiables.\n- Si un classeur contient plusieurs feuilles, l'utilisateur en choisit une.\n- Taille maximale : 10 Mo en ligne. En local, la limite dépend du PC et sera fixée après des tests.\n- Un fichier vide, illisible, trop lourd ou de type non autorisé est refusé avec un message clair.",
   "questions": [
-   "Which file types can I upload?",
-   "Will the system guess the encoding and delimiter?",
-   "Can I see the first rows before importing?",
-   "If my workbook has many tabs, can I pick one?",
-   "What happens if the file is too big or unsupported?"
+   "Quels formats de fichier sont acceptés ?",
+   "Quelle est la taille limite en ligne ?",
+   "Que se passe-t-il si le fichier est vide ou illisible ?",
+   "Puis-je modifier le type détecté d’une colonne avant l’import ?",
+   "Quel aperçu montre les premières lignes avant d’importer ?"
   ],
-  "vectors": "EAnb9wDs/wDq7fH2/Pcc9P3sB/QG6vDvAwEB+ej5AgkN+gIF7QjyBhIC5woL+u8W+wEHAPMB9fQb/wb6CA4EAAAGBAL+9QD4C/UD/f0BCwEF9/Py+vEJ+ADzEvsMDf/o+QUB+Qb7/Q8HBAf3+fgTCvv89/cCAfT+7wT/BAr4BAj3Cfr4CfAFAvn2/+T69v36AeIE8/X67gH8EgD+5/0ICwn37QYRCdQF/AX0AAHz7w4KEhLz9vYB9hH87f/2FvUE+vr8DwL3/gYHA/4C9P/8AggF+vvu6wIHAPQYBQcT+PMAB/IA+wHuDf4D/AX6AQYNDgAE8Aj9+PT49wMGBfcAC+//4AcP+/3+7/T4CPEBGPEB8/f9/fYL/A78+OXuFvb3D+T2AQEFCREKAQLlA+38/gvp9gUC+gf4CwT69g4ECfsF//gFCAL/+xANBQn4FAzw+fPzEQb4CwcKAPsIBQYO++/5AxAHAPES/AD+/P36/AT26Pj2CAMDBAQMA+8MBwkCCwXmBBn0CAL99O7tB/YCD/gE/gr7CPv8DBL4C+wF//8L/vfhCgf9CAb98gQL4/wJ8wABCA79D/P0+QHz9Qr69P308wUW9fv+8+0D8ggDBgH7/PgAHvXuDAwL/fj4/Q4P4fX+8/z+ABwK/gj4/f4GA/j4/P4FBvX+APH3+wP0BAj+DeMKAe73Dfb1/vQUBPwC+/cVCA0F7g8W/QQGzSAMDwb2/QgBDQ8F9ATrAAH1/ff1Gfn4/f7v/QEHBgL1DQL4HP0D/wcK/gAABgP+DP4S/gID8ggD9gHwBgUHAgQH9v/uBPr8Ef/9A/kE/wT1/voJBgT/8vkD+PcB/gv6C/MID+YH5uwE+vvz8f/n/fYCAAL+/xkH+g7m9w72DBPY9A319gTjFf4OBhn5Bf//AfX1DwAFCe0A/fz1/vH4+egLBQD4A/n3/hT0Bw3++QT88gj7BBTyAwT2/xAD/AoB+Q759f0C9wL4+Pz5+/kEAPYGCxIAAQDyCP78AwIBAgYCAAL8"
+  "vectors": "Dwba+wLr/P3u8uz1/v0d9QPsCPgE6u/sBgIB9eX5BQQM/AIC7wzyBxL/5Q0I++8a/P8F/vID9PYX/QX7AwwG+gMEBv/99gH4CfYC/P0BDAEE9vP3+/MK9v/1EvsLDQPn/AYE+wb9/AwHBgf1+PgUCPz89Pb+APcA8wL+Awr5AwkSFv7vE/8E+vMC/v/89hL/BfwABAj/9v8D+QIG9vwaAAQMAgT+CPAADPj3EATu8Q0G+Br19gH18xHt+xDyEf8NCAcSCPn29xAN8PkG6vn2/AP5/+z38f/z+vcXBw0KB+P8AwkG7QLyAQD8/PL4CgwWCAn87Q309f35AfYRAvgGAOj78PP08eQF8wMK8BADDuv18hDiAfP67vzqDPX2/vIBEP4FAv4KAvsCC/r8CQL3Fw4D/gT8CP8HGvIG/wHkBfT7EvkD6fsAAfX4Avjx9wLr/gv69vwA8AMIDQv/B/X05fL+//j+CfABDAIB/v37EAr8/gT9CQD7+vQPBvwO/wUE4gPv/v3p/Pnz8wj4/AAG+g38Cd4BCu/8/wD8BO3w/A4J/wYA/AroDQ8I8BX07PESCAIT+voAA+0Q+AEX9hUKBwoCEwHwAvcH+f7q/u7+8AEE+/3p+PUL+wT3FAgHBQP7Bf8G+/r7AgoQCwH39vYTBwj/BfYDAfYI/fj5DPz2+wcB8tn8DP8FDef36Pb9/xMAEdcFBADqEPUMD/gF6gQA9w/6++oE+/oI/ezpBwkC+wn4Bv4ACgID/QQG/vgIEvn7Afzo9gr5/wEI7/vzDv0CDQH/8AUG7woJAf8H8AoH+/j//f0BDPoEFwz4BvEI+w8J+/H2/PoM/AL49v36AfUC+iwF8vgFAQL47Oz8/QkEEwgE9gv8BBH22gbxBwj39/EBFQP95v4NAQ0D/fQKCPX8I/j8CQEOFvntCgQE/hQEEP769/H8AOvtCfv3/ukHCf4C9PgCAggD/An4/vj9AQ3/BuwDA/b3AQQSCQ4F/gL7AQL///kG/AP0+v//APn/9gT9"
  },
  {
   "id": "01-PRD#f3-diagnostic",
@@ -1728,6 +1792,22 @@
   "vectors": "8g7R5P7vAf/l5eXn+f4a9hIOD/n4B/8A9f8N9/kGDfUCBALzCP/5+gH47hcF9wQQBQfy+vf7AAcdAgD/BPwRCwb1C/j9+PD7+QEA9Qf6BAv2+fT58/oO+PbzCQAEAgD++wUA9AYG/g0GAQb3+AD6+fXz9P/3/AP99wIBAfkAAAIJGdn/BATuAPT47PD+ARUU/xYR8gHw+/sJ/xf+8PoO9wcH9v8OJQPwA/oABg0E/wcKBt0E+gQA+RYBCf38EP0CDvYA9/EH9v/wBQUQEfEE/PnvDfv1CwwF+gAQ//wB+foC/wEGEQ0ABvwDDP3+CAD8+fL8BPf29/38BAUGBQf8Af0Jzvj29gYD8frz9d7vDPwQIwfs+fTzCwb6Be7lBwr7DQoF7gv/BQAL8/AVAP0N//wU9gAAB/0GDQ4S/wAMFgkL9wT5Bfj6DAX+BAgK9QEQ8vz99fj/AfwHAAz0CfoB+Pf8CfYBCAIGCf0KA/0L/wH89PsA9vv8APwCAgT/BggJDQfv+wXqB//v6N7hB/wBAwn4AQP3DAHx8/kG5/kP//L5A/37BPgF8/v+9B8B/QwU8wb+7PT5/xQI/P0E9/sODgXyEhb2COMA+BICA/j5AAUG/f///+79BAz4DQn1FvoIBQD/AA8E//z4AgnuA/EE9fn++/rx/wT/8fwDC/b69gbvD+H5+ucEDvD18u8A/A33Ff4KBPn4B/n5+AL59QIACAgHE/EB/gQJ+AXqJP78DQ3/Bw7x7fII/A758QPwEREL9+gJ+vgR9fL2AAoC//r2EwH6AOr5/Q75AvkS+gn++AP4+v309f3zDAX/Dfn98wwB+O4E//v4AQIJ/P/47gj8/Q0I4vMM9e///f746/n6GfsH9wcGEv33Cej9//4F7uf3AAT6Df4CAwMJA/YT9+b5E/UGBfnr5Pv7AAXyBO4QCQf9+Qb9Axns8QwNAvkC9xQOAPP69/Pz9/fq9AcIHQH+CAAF8vz+/v0F+/YFAP37BPP27//78v0D///3/AEDBQH5"
  },
  {
+  "id": "01-PRD#f26-commencer-sans-effort",
+  "place": "Exigences produit",
+  "title": "Commencer sans effort",
+  "url": "",
+  "page": "",
+  "text": "Ajouté le 26 décembre 2026 : une page vide et un fichier à préparer arrêtaient les débutants.\n\n- Exemples : quatre jeux fictifs (ventes, stock, dépenses, notes d'élèves), à analyser en un clic, avec leur question. Un essai compte comme une analyse.\n- Modèles : les mêmes colonnes, vides, dans un classeur Excel. Chaque titre explique ce qu'il faut écrire.\n- Coller un tableau : copier dans un tableur, coller sur la page.\n- Lien Google Sheets : seulement une feuille ouverte à tous ceux qui ont le lien. Tamis en lit une copie, une fois.\n- Regard avant l'envoi : le navigateur lit le début du fichier et signale les colonnes sans titre, vides ou en double, les titres absents, une ligne de total, les informations personnelles. Il prévient sans jamais bloquer.\n- Questions selon l'activité : trois pour le commerce, trois pour les études, trois pour une association. Un fichier choisi les remplace par des questions sur ses colonnes.\n- Visite guidée : quatre repères à la première connexion, à revoir depuis « Mon compte ».",
+  "questions": [
+   "Y a-t-il des jeux de données d’exemple à analyser ?",
+   "Comment puis-je coller un tableau depuis Excel sur la page ?",
+   "Quel réglage de partage faut-il appliquer à un Google Sheet pour qu’il soit lu ?",
+   "Le service signale-t-il les colonnes contenant des données personnelles ?",
+   "Combien de questions types sont proposées selon l’activité ?"
+  ],
+  "vectors": "Bg7d5PvbAPbt6/Tm8P8j8xH4E+779fT3+AD+8vQIAgQN+/r8/QfvBPr+5w8F8PIT+QcIC/8BAPkZ/wD+CQQY/An9D/j8Aff//PkD/wT6/woE5/P+APcB/Pv2CgQDBf32/vwI9w7//wP9BQD99v8AAPr2/PX7CAH7+fsCCf36BQbmCffj9v786eP/++nt/RPwF/sH9fzk6e/oAwP6+w3z/xD17v8ECwn7A/3zAA4B/QIG8g0E/voM7QkBDQL5BhD9BwgG//sM+hH2Bwv8DhEB/Pfp8wv8BwX0/vsMBgILAfoP+wQBAAn9BgECCffw9PX/+f4B/P7+Cwn7/A4D7e8BAf788fn04Rf6DATf8vUAEP/89Qzz/w3m9Af98PYDBff0/vQMCf8C4PDtA+oG/gLwCwYOAAL+Bvb4EAwT9RX97/jsBAH6DQcB+AHxBu0K8gP5+fL6EPr7BQMK9Qf9A/sG9Pb8DfcRCfv+EQICAf0PDfv8AQAA/wr49PsAAhL+/g8JEAve6QzuC/L2/eD48fkW/Pr/8/D/AO3t6wAS9vIF+v/7A+gBB/X4BP/+5R/9A/sO/Av2CAMD9Qoc/gHx+vUGAwEVAxELBPUI/gH3AwD2+/wB+O/3BgQO8P75//AG8wb+AfkH+A/8+vQCAwr4AAMF+PwDA/UCB/MB+f/+CQcCABAW/fbd/OUO8t/59/b67AD/Ee0E+vDx/f/7+AX1+gcH7QoK8//rD/nzBPXyFAYN7w4K/fcC+wAD+Q8LDgUHCBYPAwkJ9gEF/g4EAwz2BgX8CPD/8gEECvoABfUaDPoRBwwD/fj0DQoHCQT7BPgA9/r+/v34/Pb3/wEH7xX8+AL0+AIs9QAF5gzy4PX6+w0BCvMB7hEI9fb0CfEFDfj3DAv8APf6AvsU//r78f71FQbi+fj9/f0M+wT7Avv49gkI/PkH+wD7B/n89+kLCwUHBfH+CAAADOj2BgT/BBIRBRXp9wQSAfwHAfwK9gX7/O379vv3+PcE+f8NBu8GBAAL+QUH"
+ },
+ {
   "id": "01-PRD#6-place-de-lia",
   "place": "Exigences produit",
   "title": "Place de l'IA",
@@ -2085,15 +2165,15 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "text": "POST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
   "questions": [
-   "Quels sont les différents statuts d’une tâche ?",
-   "Quand une tâche attend une révision, que indique le champ ?",
+   "Comment lancer la lecture d’une feuille Google publique ?",
+   "Quels statuts ma tâche peut-elle avoir ?",
    "Comment éviter d’envoyer deux fois la même requête ?",
-   "Quelle structure ont les messages d’erreur renvoyés ?",
-   "Quelles limitations s’appliquent aux filtres de recherche ?"
+   "Qu’est-ce qui est renvoyé quand il y a une erreur ?",
+   "Puis-je filtrer les colonnes avec n’importe quel opérateur ?"
   ],
-  "vectors": "Khrh8Q/6B/bx/fb4+v8K/wUNFP34+/b99AUEBfb3CgAKAgcA7w/vCQ366gsV+PMUDgX9A+oEAfktAf4BCQcA+QMDDv4GBPD89/79/AP9/wn99PT5AOsA+vfrCfsGCgf4/QEKAwT//BIIBw75CvH88/r8/vkA9P0F9/74AwL5BgYKGuj5BPYK7wYT/BQG/gMHBfAD8v7t/xzq9Qju6Q4NERHyDP3r+/IS//vyCwMH8w75DxAC9/j1ABf/8wX6CfH0/gUI+gb2Awb3AvYA/fT1/foA7Aby5gP2Cfj/9P0OBAAGBwsG+/r6DwYGBfAO+vT2+Ab/9gEBBf36+gMIDPUEFP8g4e8S9QkE+QcFAwn9AQoFCg32BPr5Eez++vLz+w4ACwQHCfsB8g35+tcJDvgHHPwM/Qv3/fgGHAP88xAD+fgM+Pv4DgHz/vME7PwEAgTy9/nv/vXqA/QD+fb5DAsABgX8B/0O8QcQAwYO+f/1C/Xt7gT9AQL++AP7+wIE+QkJAiHnCAYD/fn58/X/DfoH+gciDAEU8wgG6Qb6APf9AvwLB/0BAggGAggF3QT1/AAQBwUBAvX57wMZ9QDzF/ASCQf8BvjxBPjw/Av97QX0+wH09vTrDusC9gDyCfz99ArvAvwEAgX9BP/78hL1CAT09f0F++v49P8S9vr4BwL7/v3t/PTi/QfxBQzu5fIN/xMIDCIM8AX5AAX7EeruB/cFBAkA8BEEEfwO/gDvCQPmCQIHAvz28P/8+CD9Bfv9/AQI+QYD7PcDA/v/EAIJ+gbyFQD37vkA//wB/+wA/QcE/Pn1AfwD+PkEB/UBAAAQ9ATpCfn09gkGAQT39v8H8/8CEiT+AN4P/foD7gANCfUAGfLz9f/6+vvg8vD+BwEE+fsMChLsAfUACvsNB/AL+/7wAQEG+PvxDQP0D/sL+vTxEQEHBhUL/QX46gUA8REH8gXl/P7//AX2BgX29/70APz9/P4LAwAD9QUE+P4R9PL8Af0D+Q3+Be4F+fcE8vUWBAoG"
+  "vectors": "KhPe8BD1BvP2+fb29fwM/wQIFPv4+vL98gcEAPf3CwEHAwMA8AvsCRH75BAO9PMWCAf7AesH/fopAPr8BgoB9wQGEgIDBfH9/P34+v78/A3+8/L6AusC+fntB/oCCwj3/f4KAQX++gwGBgr5CfP/9/wA//YB9/oD9/z4BAX5BQj1Aenh+OgCBvD2+//0CQkGAvr94+0W5Ov68wzkCv/5EvcE/gIB+fYDAQPmD+f3Agv9Avf4/Q3/BQH47v/sAQXwDfwTBvv+A/MMB/YB9gL8EgDt8v8D8xL4AgT7APELAf8F9fv2DAH78//+7foDCP8GAgAE7gAL9AH3+fj8CQH8CAYT5vUF9gjxBRj6DwwD/wkG8wPzAfX/Ger2Ce7lDwoLDvQQ/+f/9hcC/fAN/gj4DP0UEQH4+fEIFv3zCPgG8vT5BQ79BPoGBfQH9fz68PX9+f/pA/PnAvgJ9/rx/w4C/QMHCwL59/oRBwIJ8Q379/f2BgL6Av8BAP75BggI9QUTAiHnCAYD/fn58/X/DfoH+gciDAEU8wgG6Qb6APf9AvwLB/0BAggGAggF3QT1/AAQBwUBAvX57wMZ9QDzF/ASCQf8BvjxBPjw/Av97QX0+wH09vTrDusC9gDyCfz99ArvAvwEAgX9BP/78hL1CAT09f0F++v49P8S9vr4BwL7/v3v+PURDRYG/gjp6N8E/BIM+CYM8QH9DAH+EPHyAekKBgX4AQkJEgACCfnoBgHnAgYCC/z9+vIBAB0HAwL99gYI+gH97vYH9AAEDPf8/vkEAAb+//kA9BABAOn+/wT5+fMOAv35BPgICfoADwED7/f09Pf1/gn9+QH07P4A+P8HEzzzAO8G/RgC6PX7/Ar7E/sH4gAG9AoI9gcE+Pfu9gbzFvoK/ur8CQEEBPEMCwny/BD+/Pr3/Pz9EQAI+xj6Bf3+/AEFB/wGD/wPCwkD9AAJCf0CBQsGAwP08A0AAAUB/AX9Av0T/fUSBwkKBAL6AgIM8u76+P/3/f3uCfYEAwQB"
  },
  {
   "id": "02-TRD#exécution-des-tâches",
@@ -2430,6 +2510,22 @@
    "Combien d’analyses sont permises par clé d’accès ?"
   ],
   "vectors": "GBb09gzvAA/z++P+9wD+9AgGCf396vX87gAQ+/0NDvX7CRb98xj69wL77QUR9P0Y9wD7A/kP7gAbBPYEBQgLAQ4GDhAIBOEC6/wM9wv77vn/8PT39vEE8QYDDfsCAPgBCQb87wMD8gEEGPvyAvgAAgD7Bv/8AAX+AAYHDP70AAPyDPnz9fL/+twJ8ujz+gIE8AgJ7PgD5Or/+Qfr+QT4AwMPCgYEF/76Cu8N+RoE9g4P8AkMDBL/+Af1Bf38EQD5AOz1+AEE+gH7GQkMDw78/Pzw+gru/w0GCv8AAPoP8wQU/AP1A/j8//sB+/bt9P0D+fz9/vsL9fr1A/0D/uoDAgwY7fL2/AEM4wX2/fjw8//8/Af//+7x/fT/Df/19Qn67goP9vcS8O3+BgL7D/f7GAcA/PH3EPH4CPr48Qb8EA0MAAoBFgXn7+8AC/r74vjyAAz2+OUC/wEJBQf+/vkK+/0E/PjqAvn8CQP98Pr69wUM+fns8QAHCf4BCgYC9QkBCQjq4P8M8P32/vX1BQT+5wf9CP74/v4I9u8H9fv9/QYWAxD3/AQKDwn17wILBv3/BhD+9e4MAf8n7e75BgX8BQb+FggCA/sQ8/gN9vb7+uX3EP/wBPUA9vkCCgQF/gP4/QIF9BQR/QgBARL5+PkICwDx+f7/6/n5/BQDAhLwDQf4FOzqA/EQ+dr15vsJ+wf5D/z//vb5BRD5+Qv3/AILBxL1EATx/AT8/fnrDRMD8xsA+Qz/7//2+QwD+Q0D8RAL9gUDBQcB8hHyDAXuDfT17fLwBP4D8vz+BQsM+AYGBQkFAv3vCwX4A/kVCPr++fr58v3+BfoACwLy+AoTAfX/CAQG+PUN7vr44f/1+/j8H+4EAA4ABOblAvEBDvv0+Pn8AAASBvAZD/QJ7P0FFej1HAX3A/MD+Ab5Cwr0A/gMBwT86A4EBAn1/e0TAvj+AP/8DfkA+fUDDPwFCwv7DBHzAff+AO8HAfoH+g8H9O31CwX3AP0D+AAA+gH99wX6+AH6"
+ },
+ {
+  "id": "02-TRD#lien-google-sheets-et-formats",
+  "place": "Choix techniques",
+  "title": "Lien Google Sheets et formats",
+  "url": "",
+  "page": "",
+  "text": "- Le lien n'est jamais suivi tel quel : links.py en tire l'identifiant et l'onglet, puis reconstruit l'adresse d'export chez Google. Seules les redirections vers docs.google.com et *.googleusercontent.com sont suivies, en HTTPS, quatre au plus. 10 Mo, 25 secondes, 30 lectures par heure et par client. Le lien et la feuille ne sont pas gardés.\n- .ods : même contrôle que .xlsx avant l'ouverture. Les cellules et les lignes « répétées » comptent toutes, et une archive qui contient deux classeurs est refusée.\n- .json : une liste d'objets ou de lignes, seule ou sous une clé, ou un objet par ligne. Le nombre de valeurs est compté avant la lecture. Les nombres restent tels qu'ils sont écrits.",
+  "questions": [
+   "Comment le service traite-t-il un lien Google Sheets ?",
+   "Combien de redirections puis-je suivre ?",
+   "Quelles limites de taille et de temps s’appliquent aux fichiers ?",
+   "Pourquoi un fichier .ods contenant deux classeurs est-il rejeté ?",
+   "Comment les nombres sont-ils conservés dans un fichier JSON ?"
+  ],
+  "vectors": "EPzm7gXj8fzz9N7u+fse+RD5C+j0/+ry9f8T7AAO+f//APID9RH+BgL75Rv/8vkY+Pf89e8H9PgVAf4CBQQRAwj8Cf74+PD2AAT+8QD9+wj98vX+AfsD/PbuCQH9DgD2+fgH+wgJ/wcHDf//AAEJ+fz4AfX5Af/8+///BfcA/wkS9+nzCfb+BAYQ4Pv3BhgFB/UM4/UI+vLsAxLp9xvz9/8F7Pn/DAAE++3kF/jw+wjsA+/97/jzBgsB7wP89gr/BgwVDQMD+wMNCe0GAfv2DRMG9QEB/QEACvcCB+wHB/wG9AcFCwH6AgP9/QT9A/78+vwB9gIG9Pr9/v4Q/gMDAd0X+xMX+fz59vro+AjwCf33BxP4BPn1CAcNCvn+ARAE/wHwDQMa+vQB9f30CfLxGgD3AhMKC/0DAQj8/wII/QAA5v7z9f4C/+EZBAUJ//fy+Pb/AwAJDQMAAfr79xX0AgEA/e///Qn0+RD68PEBDAbu//r7/BUD/O8E9wMN/AMGAhP96w0D6wf5DgwD+wcZ9AHsCvAC7O76+/EV++8CAwcb9voI8Qj18Q8S9QcEAe0SAfgA/vsN8PQe+AD/9gQCBAX7+wbvBu/+//j5/+vx/urwA/bt+/n+/wf9D/4H9/3v/AIGBv0G9PwK/wP1AP8JDwL1C/MM+On6/AL8CQ73Bwb++wLu/v39Bf/58vMJ+BD2AQ4M5vnvBQL9CPkPAO4K+hf2+Rv9DusGDAHuDPL2/hcKAQ36+Pnw8gX+AP0NDAEECPAUDQH9/fQI8PQR+wLwA/335/kP7/z6COYTCfn6A+oG/AHu8gILCfoOAfr4AQ0AAv747v8K7PoD//4IBA0M+yQCCfEI7gHs+/72APz1CQgjBQIG/P779/T8AfrwAgvtDg35DwkH6BMD9O0T6Ar6GP/0D//4DfP0/vz7DPoBBgL+9Qnx9fYHFAv4//IK/fkA6fD5AP///fv49hn9BhUO/gkB/wcBCPoJEgr98v0BDwQBBQD5/PL+AwX1/A4A+/3/"
  },
  {
   "id": "02-TRD#10-données-et-conservation",
@@ -2773,15 +2869,15 @@
   "title": "Demandes du 26 décembre 2026",
   "url": "",
   "page": "",
-  "text": "7. Tableau de bord du propriétaire : une barre latérale indigo, puis une grille de cartes, d'après un modèle choisi par le propriétaire. Ce qui attend une réponse passe avant tout le reste. Une seule carte est pleine, celle de la courbe : indigo, la période en citron, celle d'avant en pointillés. L'anneau des origines va du plus foncé au plus clair selon leur poids. Sur sept barres, seule la plus haute est en pleine couleur. Chaque carte porte un vrai chiffre ou une vraie action.\n8. Revenir en un geste : sur un appareil connu, la page de connexion n'a qu'un grand bouton avec l'initiale, l'adresse et la façon d'entrer. Le bouton Google garde son fond blanc et son logo officiel.\n9. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.",
+  "text": "7. Tableau de bord du propriétaire : une barre latérale indigo, puis une grille de cartes, d'après un modèle choisi par le propriétaire. Ce qui attend une réponse passe avant tout le reste. Une seule carte est pleine, celle de la courbe : indigo, la période en citron, celle d'avant en pointillés. L'anneau des origines va du plus foncé au plus clair selon leur poids. Sur sept barres, seule la plus haute est en pleine couleur. Chaque carte porte un vrai chiffre ou une vraie action.\n8. Revenir en un geste : sur un appareil connu, la page de connexion n'a qu'un grand bouton avec l'initiale, l'adresse et la façon d'entrer. Le bouton Google garde son fond blanc et son logo officiel.\n9. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique. Seule exception, la visite guidée, une fois, à la première connexion : la page s'assombrit sauf l'élément montré, et « Passer » la ferme pour de bon.",
   "questions": [
    "À quoi ressemble la barre latérale du tableau de bord ?",
-   "Quel texte apparaît sur le gros bouton de connexion ?",
-   "Comment le logo Google est-il affiché ?",
-   "Quand une explication s’ouvre-t-elle automatiquement ?",
-   "Quel style a la courbe principale sur la carte ?"
+   "Quelle couleur voit-je sur la carte de la courbe ?",
+   "Comment revenir à la page de connexion sur mon appareil ?",
+   "Quel bouton apparaît pour se connecter avec Google ?",
+   "Quand la visite guidée s’affiche-t-elle ?"
   ],
-  "vectors": "/QHV/PXsCvLh5/H08gsS+wECDvf/9Pno8/UE+PoJCPoIAPjr+Abu//ry9xoEB/0fCQn29/j5/PgZAwL7DwETCQn+BvkR8vf7/QAG/Qf9/wYD9u/69v0G8v72BwIACfv1+ggD+hH//QQPBAjx9v8BBfX5/AYG/voC5wUFBgL+BgroBd8G7AEN7gb/6vsBCAIM+AYM+BIG8AwD9P/r7xD0AQ//+uYC7+b8+/3zCP/89hUOE/n++RP9+hMIB/oK+Avx+wsOABIEBfb6+vj//wQE9wP08A/08gXx//sI/QMJBPb5BQb9Fwr+EBIMAfH+AAcA+AL4+/4M+vz///YT//MJD/oV5vED+wDy/vTqBO8WC/cL+vr0BewI+/bwA/wC/wPyAwTu//sVCwH5++4Q8PwDDv4G/AfzAez9Mff+CgUDCPb1AAMEAQUBBPj+Egby+gYMAPv/B//9CPnz+xP0/f0H6/jrAfoNA/8NBu8MCvn7EO/29///AQ7+6u7zAgH+AgYC+gLo5wPt/wjx9vnr9AgRBAP87fr3F/bkBu7w8wUI8P7s+eX5Cv78Bf/27QXy8hD6/QD3++4E/gMQBvsF+voICfwdDxQL8v36/f0MEvj6CwH/8/L28PP5CATzAgn2/foKA/r+9QUEA/IM/fT6+AQL7Pf8BwcQ/vcB+vz8EPgJAwkWFu4IAvj++PIA6PIU/AT8BvfyAAL1Bu3/6vz/5/QBEgEA+hD7BgAD9+36FQj69xcE8v3/+O8DAhn4FAcLCQMGAvMLAg4E7/8DDAII7/4KBwsG+f0DAAv88uv79fsTAvb/+QkFCv//AP4JEvr49xT0+OwFAwwI9QX09wv96/P8GQ739vj15BUV8+Po8P4BAfj+/RD7DPX18uv3BQD2BfwQDwD75v0E6wMI8gQXBgbwFfoK9foL+Qr5AP38AAv7BvIG+Aju/fYBDgYABAACCAATCPv2//b2/ev+BAUABg72+eYHDPQSBvMOA/4E+fkK6v/1APzzAgf++/EA/fUECvEI"
+  "vectors": "+gPT+fPtB/Dj5fH18gwU+gEDD/X/+Pvq9fUE+voFCPoIAfjq+wXx//nx9xwFBfsfCAf1+fb5+/oZ///9DQATBAn/B/oR8vb4/f4E+wv+AQkD9vD59v4H9P/3CQIBB/z0+AcE+hD//gYOBAnz9gABBPP3+wUE/fr+6QIGBQH+BgroBd8G7AEN7gb/6vsBCAIM+AYM+BIG8AwD9P/r7xD0AQ//+uYC7+b8+/3zCP/89hUOE/n++RP9+hMIB/oK+Avx+wsOABIEBfb6+vj//wQE9wP08A/08gXx//sI/QMJBPb5BQb9Fwr+EBIMAfH+AAcA+AL4+/4M+vz///YT//MJDxHr8Pru5hUT/tjt7P0CAfn2/gT9E/Du9fACBP0BBgALFgr28/sA+wL/7woRBgzsFwQF+gMH+wf4AP35/BPw/PsHAQP9BP79Dvn0C/78/wEPCgT1//wAA/H88QQGDQX0/O0CBf8HCPUFCgYI/AYR+wLxBATwFQX99+YJ9wASAf78DBnm3Qb0/Pb1/Pbr9AsPA/0LDvX5Dvv5/QITBvH1Au8LDfb4CwkJ/u3x9wcNAAcCBA31BPz+8v0p9Rn8/voCBvn++QD7A/QH//3++xIJCgYG6/777gUHBAD4DP388wX79wYC9gkOBw38+hkH+AT+9//x9gb6BPkEAfIN7AENBfQgEeb3//j///zr6vnsFv79BvL7+QMGCu4CCAEEBQQD7P4Q3/EACgX/+P3tDu0FDQMFB/AN5wz2/CH6BAv7/P8I/QIJBQMGBPgBBA4O/fgQEgH4+gT4+hD+9fEGA/38Cvj/7gH4GQz9DgX5AwX/+Av1/vzyBf8A+PTx+gEH+A0AAQwO4PYKAP79B/wK6/IYCvwOFhgKBxz8A/33CPoD2vz0+wAH6A359vH0/PAKBd3/CP8F/PUGEQX7+fb1DQz7Awf/CB3+Bfbx+goM9f0EAgcFBAj7A/r7BAP+/wIOCQwAB/r8EQHz8gP9Cf8BAfIKCfjt9wcCEQf49AYH/v7+/P8D"
  },
  {
   "id": "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où",
@@ -2789,15 +2885,15 @@
   "title": "Ce qui est stocké, et où",
   "url": "",
   "page": "",
-  "text": "Règle principale : aucune valeur issue des fichiers n'est copiée dans PostgreSQL. Les données restent dans le bucket, ce qui permet de les effacer vraiment au bout de 7 jours. Copiées en base, elles survivraient dans les sauvegardes.\n\nUne seule exception, demandée par l'utilisateur : quand il suit une décision, followups garde sa note, le nom du groupe visé et quelques moyennes. Sans eux, il n'y aurait rien à comparer le mois suivant, car le premier fichier est effacé. Aucune ligne du fichier n'y entre, et cette table est absente des sauvegardes.\n\nLieu : Contenu\nPostgreSQL : Clients, sessions, état des tâches, réponses aux validations, compteurs\nBucket (dossier local sur le PC) : Fichier d'origine, données nettoyées, exemples avant/après, résultats, exports\n\nPostgreSQL contient tout de même le nom du fichier, l'objectif et les noms de colonnes cités dans les réponses. L'interface conseille de ne pas y écrire d'information personnelle.",
+  "text": "Règle principale : aucune valeur issue des fichiers n'est copiée dans PostgreSQL. Les données restent dans le bucket, ce qui permet de les effacer vraiment au bout de 7 jours. Copiées en base, elles survivraient dans les sauvegardes.\n\nUne seule exception, demandée par l'utilisateur : quand il suit une décision, followups garde sa note, le nom du groupe visé et quelques moyennes. Sans eux, il n'y aurait rien à comparer le mois suivant, car le premier fichier est effacé. Aucune ligne du fichier n'y entre, et cette table est absente des sauvegardes.\n\nLieu : Contenu\nPostgreSQL : Clients, sessions, état des tâches, réponses aux validations, compteurs\nBucket (dossier local sur le PC) : Fichier d'origine, données nettoyées, exemples avant/après, résultats, exports\n\nPostgreSQL contient tout de même le nom du fichier, l'objectif et les noms de colonnes cités dans les réponses. L'interface conseille de ne pas y écrire d'information personnelle.\n\njobs.file_format vaut csv, xlsx, ods ou json (migration 0010).",
   "questions": [
-   "Where are the source documents kept?",
-   "Do I need to worry about personal data in the SQL store?",
-   "How long are files automatically removed?",
-   "Can I see the name of a file in the system?",
-   "What is stored in the bucket versus the database?"
+   "Où sont conservées les données brutes des fichiers ?",
+   "Pourquoi les valeurs ne sont-elles pas copiées dans la base ?",
+   "Quelle exception permet de stocker des informations dans PostgreSQL ?",
+   "Quel type de format de fichier est accepté par le champ jobs.file_format ?",
+   "Combien de temps les fichiers restent-ils dans le bucket avant suppression ?"
   ],
-  "vectors": "/Ajm4w3oBOjm6u347/4M+Qz5Cfj+7vgA9gMC+u7/DvwF9PMA+wXs/wP85RMI8eoZB/QF+vEB9PUaAwgC9AYO9gQFCfH8APYMA/AE9QcA9wHz7fr68vQL/P7/FwEACwH6/wAI9QECBA4CBQj7/PQI/f34+fcA+wL+A/kLAwP1BAn4+vjuDeUTFO7y3gnu5wsLC/QH/fr7/gv8AAcD/AEHHer27wn/Aun7/gjzEfEA9A8A/f37/APq+A/uD/7uDPPy/gAE+fr48wQR/vv78/76Cfr88AH54wkDAP8DBgMI/vT5AQAG9hD0AfoHAQD2AfEJ+Q8E+vkE+/UB9f/0//v6D/0H7/D82/34+Ajh6w308O0A/fP9/O7y99v+BQXnEf7oAPcFC/0T9+oFBgYHDgP3Bf4I6wv69AYEAQgVBOb8BQoBAQ7+//vvAPYBDvMRAfz87QP//gn2BwoMDAUC//YEEP/39Ab5Bf0I+QEHDPb+BP77AQMDBQb/Dgr5CQP9//wI5fHr7/cC+gvp/fnOEv0d/v78+/f+9PQCEAUdCuXzEwsG//j7CwX2Cgz25AAI+woJCgEC+/31/fII9hD99//2C/UBA+78CfzxD/wHBfb9Avf27gb7/vj4/Qj/BvoJEQAFCPoC/fn9Bwj5EP/9//4IDwcB+Pr7BPv7+wH7/wLz/gwAA+7tDef88fj09u718w0CCfIA9PIE+QjwAv755P4G+BLq8v0K++4NCAL2BP/s7wQK6f719fcN5gEB9QXx//oBAfv/A/z7CgEMBAAH/vEF8//+6gT9/QMFBfUICxEcHQr6BekG/AX2GP30CAD++v0IBgTx8QUC9gD4/v/0DPAAAQfr7Anv/wn69+Xf6ukP8QIC9QPoDe8JDPcDBRvqGwP4Bf/+8PgE/e4NGQT5//wCCe/49QEECA30+wUSDuwOCPUFAPr2A/n5BQf1+gUUD+8G9QP2AQ71Cf8D/wkO8gIA/gH7+QkCBAL1+v/3Bfj7BwAAEgoBBAD7CQH/Bf4IAPoI"
+  "vectors": "AAPn4wrlAujp6+rz8P0M+w/4Bvj/7vr+9gkA+ez/DvsE9vUB+wnqAAX+5BMF8OsZBfEE+PAD9PgZAAYB8woK9QYFCvH6AfYNBPIF8wgA+QP17vn78/UJ/P39Fv8BCwL4AP4H+f8CAw4CCAj7+vUL/v75+PX++wP/A/gJBQP0BQko/PzxCwMH8/n49/vx9vr6CvX/7QnpAfvs8/wK7P8IAQ0K9wT1CPz9DPP1H/f4+REGAAr+8QLs7AL9Awn4EhEH9P8U9/wF/hgI+fr6Bwvw/t/4+P/6+P73/P4aAPwRCwECBAP/9Ar2BxEEAPv7DgX7/wgBBAXxBgUL7v0N9wL6BOjzBQj++Rr0Ad8B9f//FQgA7/sMCuTo/fgN/QQLHAX5AfH3/+4D+wMF/wL3CP30Cwf5AAAA+AT5BgcNDO4ODfrw/vz4/Qfy+ffwBfgN7v4L/wT1BQT1AQj57wUJCQzr+eb7BQv98goDDQMLDgLsBvj+9/H9AhDw9P0A/vH5+QESG/Pq4xDsBuLx9esB/gIN+vvwCAP+AQD8/ATx+Ob38+zv8/j2+wj5AwcEAvQKBfUJ+wT9++wF9xUSCQoL8/bu8fsKCvv3BPsNDvUK/xIP/Pvn8fwFBgcK+wIBCQHsDP73+/35+wUL/w0DCQgAAun2//n9/vr1/QIB+/ADBgf19Q32C/vf/OsF/+/7//P38QUBC/cA/AT+9fUCAfcK7v4bAQoH/hAFA+QMC/zrEgbw8gwE/RX59Prz9BDx9gn3DvYHBgINAPj4/QoJ9fsG6P35/AL99Pn37gEB/fEZAg4LA+P7AwH/8Qn2AgP6Avr4BgsNBgIA5Q39+P/6APcWAfAEARD8/O3+/O8C+PXmAvwJ+/73+hP3EvMJC/sJDBbp9wMCDgL3DAob8voVDf8UAfP0GPftCPwOCPbt/u/3C/ASCAgK+wHq+wPy7Qz4/P4Q/vn98v38+vn3BPf8/wUNBRT/AwsG+f///wTvBQD59/f1CwkIARH+CAME/AEC9Qse8Pz+"
  },
  {
   "id": "05-SCHEMA-BACKEND#2-vue-densemble",

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* Mon compte, rangé comme des réglages de téléphone : le profil en haut, les rubriques à gauche, une ligne par réglage.
    Ce qui ne se rattrape pas est seul, tout en bas. */
-import { BookOpen, ChartNoAxesColumn, ChevronRight, CircleHelp, CirclePlay, Cookie, FileClock, KeyRound, Mail, Palette, ShieldCheck, Target, Timer, TriangleAlert } from '@lucide/vue'
+import { BookOpen, ChartNoAxesColumn, ChevronRight, CircleHelp, CirclePlay, Compass, Cookie, FileClock, KeyRound, Mail, Palette, ShieldCheck, Target, Timer, TriangleAlert } from '@lucide/vue'
 
 definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Mon compte', robots: 'noindex' })
@@ -91,6 +91,7 @@ async function supprimer() {
       <section id="aide" aria-labelledby="titre-aide">
         <h2 id="titre-aide">Aide</h2>
         <div class="reglages">
+          <NuxtLink class="reglage" to="/analyses?visite=1"><Compass :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Visite guidée</strong><span>Revoir où se trouvent les commandes principales</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
           <NuxtLink class="reglage" to="/demo"><CirclePlay :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Démo</strong><span>Une analyse complète, expliquée étape par étape</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
           <NuxtLink class="reglage" to="/documentation"><BookOpen :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Documentation</strong><span>Se servir de <b>Tamis</b> depuis un programme, et ses limites</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
           <NuxtLink class="reglage" to="/contact"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Écrire à l'auteur</strong><span>Un problème, une idée</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>

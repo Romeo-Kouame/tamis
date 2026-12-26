@@ -12,6 +12,7 @@ before(async () => {
   navigateur = await chromium.launch({ channel: 'chrome', args: ['--disable-3d-apis'] })
   contexte = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: 'light', reducedMotion: 'reduce' })
   await contexte.addInitScript(() => localStorage.setItem('tamis-cookies', JSON.stringify({ choix: 'non', le: Date.now() })))
+  await contexte.addInitScript(() => localStorage.setItem('tamis-visite', '1'))
   page = await contexte.newPage()
   page.on('pageerror', e => erreurs.push(e.message))
 })

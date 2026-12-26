@@ -34,6 +34,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>Si vous choisissez « Continuer avec Google », Google nous confirme votre adresse et sait que vous utilisez Tamis. <mark>Nous ne demandons que l'adresse</mark> : ni votre nom, ni votre photo, ni vos contacts ne nous servent, et rien d'autre n'est gardé. Vous pouvez retirer cet accès dans les réglages de votre compte Google.</li>
       <li>Si vous créez une clé d'accès, votre empreinte ou votre visage <mark>ne quittent jamais votre appareil</mark>. Le serveur garde une clé publique, qui ne permet pas de les retrouver, le nom du navigateur et la date du dernier usage. La clé s'efface depuis « Mon compte ».</li>
     </ul>
+    <h2 id="feuille-google">Quand vous donnez un lien Google Sheets</h2>
+    <p>Notre serveur lit la feuille chez Google, qui voit l'adresse de notre serveur et non la vôtre. <mark>Le lien n'est pas gardé.</mark> La feuille devient un fichier comme un autre : elle est effacée au bout de 7 jours. Le regard sur votre fichier avant l'envoi, lui, se fait dans votre navigateur.</p>
     <h2 id="demande-cle">Quand vous demandez une clé</h2>
     <p>Le formulaire enregistre votre nom, votre e-mail, votre message et la date, <mark>avec votre accord</mark>, pour vous répondre. Seul l'auteur y a accès. La demande est effacée une fois traitée, au plus tard au bout de 60 jours, et n'est pas copiée dans les sauvegardes. La clé créée garde le nom que vous avez donné.</p>
     <h2 id="contact">Quand vous écrivez à l'auteur</h2>
@@ -67,6 +69,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>Votre adresse e-mail et votre façon d'entrer, dans le stockage du navigateur, seulement si vous restez connecté sur cet appareil. Elles servent au bouton « Continuer » et restent après la déconnexion ; « Utiliser une autre adresse » les efface. Le navigateur note aussi qu'une session est ouverte, et si vous avez refusé la clé d'accès.</li>
       <li>Un cookie nommé <code>tamis-google</code>, seulement si vous passez par Google. Il est chiffré et expire au bout de 10 minutes.</li>
       <li>Un cookie nommé <code>tamis-essai</code>, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.</li>
+      <li>Le fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.</li>
     </ul>
     <p>Ces éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.</p>
     <h2>Pays de traitement</h2>

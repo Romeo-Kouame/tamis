@@ -199,6 +199,10 @@ Chacun ne voit que ses propres analyses. Le propriétaire ne voit ni celles des 
 | « Lancer l'analyse » | Bouton désactivé, barre de progression de l'envoi, puis ouverture de `/analyses/{id}` |
 | Coupure pendant l'envoi | « L'envoi a échoué. » et bouton « Réessayer ». Aucun doublon n'est créé. |
 | Déjà 5 tâches en attente | « Le serveur est occupé. Réessayez dans quelques minutes. » |
+| « Coller un tableau », ou Ctrl+V sur la page | Le tableau devient le fichier. Un texte sans colonnes est refusé avec la marche à suivre. |
+| « Lien Google Sheets » | Fenêtre avec un champ. Feuille privée : le message dit comment l'ouvrir. |
+| « Modèles et exemples » | Quatre lignes : « Essayer l'exemple » remplit le fichier et la question, « Modèle vide » se télécharge. |
+| Fichier choisi | Trois premières lignes, points à regarder, questions tirées des colonnes. Le bouton de lancement reste actif. |
 
 ### 4.3 Page d'une analyse
 
@@ -404,7 +408,7 @@ En mode automatique, l'étape 3 disparaît. Pour un classeur à plusieurs feuill
 | Action impossible dans l'état actuel | `409` | Relire l'état de la tâche |
 | Fichiers expirés | `410` | Renvoyer le fichier |
 | Fichier trop lourd | `413` | Réduire le fichier |
-| Format non accepté | `415` | Envoyer un CSV ou un `.xlsx` |
+| Format non accepté | `415` | Envoyer un CSV, un `.xlsx`, un `.ods` ou un `.json` |
 | Données de requête invalides | `422` | Corriger le champ indiqué |
 | Quota ou limite atteint | `429` | Attendre la durée de l'en-tête `Retry-After` |
 | Serveur en réveil | `502` | Réessayer après quelques secondes, avec la même `Idempotency-Key` |

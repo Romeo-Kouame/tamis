@@ -11,6 +11,7 @@ const erreurs: string[] = [], analyses: string[] = []
 const ouvrir = async () => {
   const c = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: 'light', reducedMotion: 'reduce' })
   await c.addInitScript(() => location.origin !== 'null' && localStorage.setItem('tamis-cookies', JSON.stringify({ choix: 'non', le: Date.now() })))
+  await c.addInitScript(() => location.origin !== 'null' && localStorage.setItem('tamis-visite', '1'))
   c.on('page', page => page.on('pageerror', e => erreurs.push(e.message)))
   return c
 }

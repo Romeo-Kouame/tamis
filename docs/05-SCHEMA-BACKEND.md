@@ -25,6 +25,8 @@ Ce document explique l'organisation des données et les règles d'accès. En cas
 
 PostgreSQL contient tout de même le nom du fichier, l'objectif et les noms de colonnes cités dans les réponses. L'interface conseille de ne pas y écrire d'information personnelle.
 
+`jobs.file_format` vaut `csv`, `xlsx`, `ods` ou `json` (migration `0010`).
+
 ## 2. Vue d'ensemble
 
 ```mermaid

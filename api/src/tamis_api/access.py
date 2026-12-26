@@ -49,6 +49,7 @@ class Services:
         self.codes = RateLimiter(10, 3600)
         self.code_checks = RateLimiter(30, 3600)
         self.passkeys = RateLimiter(60, 3600)
+        self.sheets = RateLimiter(30, 3600)
 
 
 def services(request: Request) -> Services:

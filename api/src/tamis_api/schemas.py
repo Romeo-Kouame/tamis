@@ -46,12 +46,14 @@ class JobOptions(Input):
     ai: Annotated[
         bool, Field(description="Autorise l'explication des résultats par une IA externe.")
     ] = True
-    sheet: Annotated[Text | None, Field(max_length=100, description="Feuille Excel à lire.")] = None
+    sheet: Annotated[
+        Text | None, Field(max_length=100, description="Feuille du classeur à lire.")
+    ] = None
 
 
 class SourceFile(BaseModel):
     name: str
-    format: Literal["csv", "xlsx"]
+    format: Literal["csv", "xlsx", "ods", "json"]
     bytes: int
 
 

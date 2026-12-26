@@ -1,0 +1,366 @@
+﻿Date;Catégorie;Bénéficiaire;Moyen de paiement;Montant;Justificatif
+06/01/2025;Achats;Grossiste;Mobile money;54400;Oui
+06/01/2025;Transport;Transporteur;Mobile money;7400;Oui
+09/01/2025;Achats;Grossiste;Mobile money;43200;Oui
+08/01/2025;Entretien;Prestataire;Mobile money;19300;Oui
+09/01/2025;Électricité;CIE;Espèces;29300;Oui
+14/01/2025;Achats;Grossiste;Virement;33200;Oui
+15/01/2025;Électricité;CIE;Virement;35900;Oui
+15/01/2025;Électricité;CIE;Espèces;35600;Oui
+17/01/2025;Achats;Grossiste;Mobile money;44200;Oui
+15/01/2025;Transport;Transporteur;Mobile money;8100;Oui
+18/01/2025;Entretien;Prestataire;Virement;14000;Oui
+20/01/2025;Transport;Transporteur;Mobile money;8500;Oui
+20/01/2025;Achats;Grossiste;Espèces;50800;Oui
+22/01/2025;Transport;Transporteur;Espèces;10600;Oui
+23/01/2025;Loyer;Propriétaire du local;Virement;64100;Oui
+24/01/2025;Électricité;CIE;Espèces;36200;Oui
+24/01/2025;Transport;Transporteur;Mobile money;7400;Non
+26/01/2025;Loyer;Propriétaire du local;Mobile money;115700;Oui
+26/01/2025;Électricité;CIE;Espèces;39200;Oui
+24/01/2025;Achats;Grossiste;Espèces;41300;Oui
+26/01/2025;Entretien;Prestataire;Espèces;15000;Non
+29/01/2025;Communication;Opérateur;Mobile money;13000;Oui
+31/01/2025;Transport;Transporteur;Espèces;7900;Oui
+01/02/2025;Électricité;CIE;Espèces;35800;Non
+31/01/2025;Loyer;Propriétaire du local;Mobile money;110400;Oui
+01/02/2025;Achats;Grossiste;Espèces;53900;Non
+03/02/2025;Communication;Opérateur;Mobile money;14100;Oui
+05/02/2025;Entretien;Prestataire;Espèces;19500;Non
+04/02/2025;Achats;grossiste;Espèces;50000;Non
+05/02/2025;Électricité;CIE;Virement;37200;Oui
+06/02/2025;Entretien;Prestataire;Espèces;14500;Non
+07/02/2025;Transport;Transporteur;Mobile money;8000;Oui
+09/02/2025;Transport;Transporteur;Virement;10400;Non
+08/02/2025;Électricité;CIE;Espèces;32400;Oui
+11/02/2025;Communication;Opérateur;Espèces;14800;Non
+09/02/2025;Loyer;Propriétaire du local;Virement;120800;Oui
+11/02/2025;Transport;Transporteur;Mobile money;8700;Oui
+13/02/2025;Transport;Transporteur;Virement;9900;Oui
+13/02/2025;Transport;Transporteur;Mobile money;6900;Oui
+16/02/2025;Achats;Grossiste;Espèces;54800;Non
+14/02/2025;Communication;Opérateur;Espèces;8800;Non
+17/02/2025;Achats;Grossiste;Virement;53900;Oui
+16/02/2025;Achats;Grossiste;Espèces;51700;Oui
+20/02/2025;Transport;Transporteur;Mobile money;9500;Oui
+18/02/2025;Transport;Transporteur;Mobile money;8300;Oui
+22/02/2025;Transport;Transporteur;Espèces;11200;Oui
+24/02/2025;Communication;Opérateur;Espèces;14200;Oui
+22/02/2025;Achats;Grossiste;Espèces;38900;Oui
+22/02/2025;Achats;Grossiste;Mobile money;42300;Oui
+26/02/2025;Achats;Grossiste;Espèces;54800;Oui
+27/02/2025;Achats;Grossiste;Espèces;30400;Oui
+01/03/2025;Transport;Transporteur;Espèces;9200;Oui
+02/03/2025;Achats;grossiste;Mobile money;44000;Non
+03/03/2025;Entretien;Prestataire;Espèces;19000;Oui
+28/02/2025;Communication;Opérateur;Espèces;11500;Oui
+02/03/2025;Loyer;Propriétaire du local;Virement;80100;Oui
+06/03/2025;Achats;Grossiste;Espèces;32800;Oui
+06/03/2025;Achats;Grossiste;Virement;51500;Oui
+08/03/2025;Achats;Grossiste;Mobile money;32200;Oui
+05/03/2025;Électricité;CIE;Espèces;34600;Non
+10/03/2025;Communication;Opérateur;Virement;15900;Non
+08/03/2025;Transport;Transporteur;Virement;12000;Oui
+09/03/2025;Transport;Transporteur;Virement;7900;Oui
+12/03/2025;Transport;Transporteur;Mobile money;8700;Oui
+14/03/2025;Communication;Opérateur;Espèces;15100;Oui
+11/03/2025;Communication;Opérateur;Virement;10600;Oui
+12/03/2025;Entretien;Prestataire;Mobile money;18800;Oui
+16/03/2025;Transport;Transporteur;Virement;7300;Oui
+15/03/2025;Électricité;CIE;Espèces;32400;Non
+19/03/2025;Transport;Transporteur;Espèces;9900;Oui
+16/03/2025;Transport;Transporteur;Espèces;10000;Oui
+17/03/2025;Transport;Transporteur;Espèces;9400;Oui
+18/03/2025;Transport;Transporteur;Mobile money;11000;Oui
+18/03/2025;Entretien;Prestataire;Virement;12000;Oui
+21/03/2025;Achats;Grossiste;Espèces;30600;Non
+23/03/2025;Transport;Transporteur;Espèces;10900;Oui
+24/03/2025;Achats;Grossiste;Espèces;51800;Non
+24/03/2025;Transport;Transporteur;Espèces;9700;Oui
+23/03/2025;Communication;Opérateur;Virement;9000;Oui
+26/03/2025;Transport;Transporteur;Mobile money;8200;Oui
+27/03/2025;Entretien;Prestataire;Mobile money;17100;Oui
+28/03/2025;Transport;Transporteur;Virement;10700;Oui
+29/03/2025;Transport;Transporteur;Virement;9200;Oui
+29/03/2025;Achats;Grossiste;Espèces;41000;Non
+29/03/2025;Achats;Grossiste;Mobile money;53600;Oui
+01/04/2025;Électricité;CIE;Espèces;23700;Non
+02/04/2025;Communication;Opérateur;Espèces;14400;Oui
+05/04/2025;Loyer;Propriétaire du local;Espèces;74500;Non
+03/04/2025;Transport;Transporteur;Mobile money;9900;Oui
+04/04/2025;Loyer;Propriétaire du local;Espèces;97900;Non
+06/04/2025;Transport;Transporteur;Virement;11100;Oui
+06/04/2025;Loyer; Propriétaire du local;Virement;64700;Oui
+07/04/2025;Transport;Transporteur;Mobile money;10900;Oui
+10/04/2025;Transport;Transporteur;Espèces;10800;Non
+09/04/2025;Transport;Transporteur;Mobile money;8200;Oui
+12/04/2025;Transport;Transporteur;Mobile money;11800;Oui
+10/04/2025;Transport;Transporteur;Virement;11600;Oui
+15/04/2025;Transport;Transporteur;Espèces;9400;Oui
+12/04/2025;Achats;grossiste;Mobile money;33100;Oui
+17/04/2025;Transport;Transporteur;Virement;9400;Oui
+17/04/2025;Achats;Grossiste;Espèces;52000;Non
+19/04/2025;Transport;Transporteur;Espèces;10200;Non
+19/04/2025;Électricité;CIE;Espèces;40200;Oui
+17/04/2025;Achats;Grossiste;Mobile money;52500;Oui
+21/04/2025;Achats;Grossiste;Mobile money;39800;Oui
+19/04/2025;Achats;Grossiste;Virement;39600;Oui
+24/04/2025;Transport;Transporteur;Mobile money;11900;Non
+25/04/2025;Achats;Grossiste;Virement;30400;Oui
+26/04/2025;Transport;Transporteur;Mobile money;9100;Oui
+24/04/2025;Achats;Grossiste;Espèces;32900;Oui
+25/04/2025;Transport;Transporteur;Espèces;6900;Non
+27/04/2025;Transport;Transporteur;Espèces;7600;Non
+30/04/2025;Transport;Transporteur;Espèces;9300;Oui
+01/05/2025;Achats;Grossiste;Mobile money;54400;Oui
+28/04/2025;Transport;transporteur;Virement;8000;Oui
+29/04/2025;Loyer;Propriétaire du local;Virement;95300;Oui
+04/05/2025;Transport;Transporteur;Espèces;10000;Non
+01/05/2025;Achats;Grossiste;Espèces;42200;Oui
+06/05/2025;Achats;Grossiste;Mobile money;39300;Non
+05/05/2025;Transport;Transporteur;Espèces;10300;Oui
+06/05/2025;Achats;Grossiste;Mobile money;29500;Oui
+09/05/2025;Achats;Grossiste;Espèces;52400;Oui
+08/05/2025;Achats;Grossiste;Mobile money;38000;Oui
+07/05/2025;Communication;Opérateur;Virement;9500;Oui
+11/05/2025;Achats;Grossiste;Espèces;35500;Non
+12/05/2025;Achats;Grossiste;Espèces;51400;Non
+14/05/2025;Transport;Transporteur;Espèces;9000;Oui
+15/05/2025;Transport;Transporteur;Mobile money;6500;Oui
+15/05/2025;Transport;Transporteur;Espèces;11800;Oui
+17/05/2025;Loyer;Propriétaire du local;Espèces;91600;Oui
+16/05/2025;Achats;Grossiste;Espèces;40600;Oui
+15/05/2025;Transport;Transporteur;Espèces;6700;Oui
+19/05/2025;Communication;opérateur;Mobile money;10900;Oui
+21/05/2025;Entretien;Prestataire;Virement;20100;Oui
+20/05/2025;Entretien;Prestataire;Espèces;10600;Oui
+19/05/2025;Achats;Grossiste;Espèces;54600;Oui
+24/05/2025;Transport;Transporteur;Virement;11300;Non
+21/05/2025;Achats;Grossiste;Virement;48800;Oui
+22/05/2025;Transport;Transporteur;Mobile money;8900;Oui
+26/05/2025;Achats;Grossiste;Virement;53500;Oui
+25/05/2025;Achats;Grossiste;Mobile money;43000;Oui
+29/05/2025;Transport;Transporteur;Espèces;7700;Oui
+29/05/2025;Achats;Grossiste;Mobile money;45600;Oui
+27/05/2025;Achats;Grossiste;Virement;;Oui
+01/06/2025;Communication;Opérateur;Espèces;14200;Non
+28/05/2025;Achats;Grossiste;Espèces;32700;Non
+31/05/2025;Entretien;Prestataire;Mobile money;19600;Oui
+31/05/2025;Entretien;Prestataire;Espèces;15200;Oui
+02/06/2025;Entretien;Prestataire;Espèces;18800;Non
+01/06/2025;Électricité;CIE;Mobile money;38400;Oui
+04/06/2025;Loyer;Propriétaire du local;Mobile money;85600;Oui
+06/06/2025;Achats;Grossiste;Espèces;38500;Oui
+05/06/2025;Transport;Transporteur;Mobile money;8900;Oui
+08/06/2025;Achats;Grossiste;Espèces;47700;Oui
+08/06/2025;Achats;Grossiste;Espèces;47700;Oui
+11/06/2025;Achats;Grossiste;Virement;48200;Oui
+11/06/2025;Électricité;CIE;Espèces;26700;Non
+13/06/2025;Communication;Opérateur;Espèces;12200;Non
+11/06/2025;Achats;Grossiste;Espèces;39000;Non
+14/06/2025;Transport;Transporteur;Virement;6800;Oui
+14/06/2025;Achats;Grossiste;Mobile money;46300;Oui
+13/06/2025;Électricité;CIE;Espèces;35900;Oui
+17/06/2025;Transport;Transporteur;Virement;8700;Oui
+15/06/2025;Transport;Transporteur;Mobile money;8900;Oui
+16/06/2025;Transport;Transporteur;Espèces;11100;Non
+17/06/2025;Achats;Grossiste;Espèces;55300;Oui
+20/06/2025;Transport;Transporteur;Mobile money;7100;Oui
+23/06/2025;Communication;Opérateur;Mobile money;12500;Oui
+23/06/2025;Achats;grossiste;Mobile money;37600;Oui
+24/06/2025;Achats;Grossiste;Mobile money;37800;Oui
+25/06/2025;Achats;Grossiste;Mobile money;;Oui
+27/06/2025;Achats;Grossiste;Espèces;29600;Oui
+25/06/2025;Transport;Transporteur;Espèces;7500;Oui
+28/06/2025;Électricité;CIE;Virement;34400;Oui
+28/06/2025;Achats;Grossiste;Virement;56700;Oui
+28/06/2025;Transport;Transporteur;Mobile money;6700;Oui
+29/06/2025;Achats;Grossiste;Mobile money;50800;Oui
+01/07/2025;Transport;Transporteur;Virement;8500;Non
+04/07/2025;Entretien;Prestataire;Espèces;16900;Oui
+01/07/2025;Électricité;CIE;Virement;38400;Oui
+04/07/2025;Achats;Grossiste;Espèces;53000;Non
+06/07/2025;Achats;Grossiste;Mobile money;53100;Oui
+04/07/2025;Achats;Grossiste;Mobile money;30500;Oui
+08/07/2025;Transport;Transporteur;Mobile money;10600;Oui
+06/07/2025;Achats;Grossiste;Espèces;52900;Oui
+08/07/2025;Transport;Transporteur;Virement;11800;Non
+09/07/2025;Transport;Transporteur;Espèces;9400;Oui
+12/07/2025;Électricité;CIE;Espèces;34100;Non
+12/07/2025;Communication;Opérateur;Virement;14200;Oui
+12/07/2025;Achats;Grossiste;Espèces;50300;Non
+16/07/2025;Transport;Transporteur;Virement;9600;Oui
+13/07/2025;Achats; Grossiste;Mobile money;54700;Non
+15/07/2025;Achats;Grossiste;Mobile money;51200;Oui
+19/07/2025;Achats;Grossiste;Espèces;29400;Oui
+18/07/2025;Achats;Grossiste;Mobile money;39300;Oui
+20/07/2025;Achats;Grossiste;Virement;42400;Oui
+20/07/2025;Achats;Grossiste;Espèces;30700;Non
+20/07/2025;Transport;Transporteur;Espèces;9600;Non
+23/07/2025;Loyer;Propriétaire du local;Mobile money;101500;Oui
+24/07/2025;Communication;Opérateur;Espèces;9600;Oui
+22/07/2025;Entretien;Prestataire;Mobile money;19300;Oui
+24/07/2025;Transport;Transporteur;Espèces;8700;Non
+27/07/2025;Transport;Transporteur;Mobile money;6400;Oui
+26/07/2025;Loyer;Propriétaire du local;Mobile money;107900;Oui
+30/07/2025;Achats;Grossiste;Espèces;50500;Non
+31/07/2025;Transport;Transporteur;Mobile money;7200;Oui
+29/07/2025;Communication;Opérateur;Mobile money;13900;Oui
+30/07/2025;Transport;Transporteur;Espèces;11800;Oui
+01/08/2025;Achats;Grossiste;Mobile money;48600;Oui
+03/08/2025;Électricité;CIE;Virement;30600;Oui
+01/08/2025;Loyer;Propriétaire du local;Mobile money;94100;Oui
+03/08/2025;Communication;Opérateur;Virement;12100;Oui
+04/08/2025;Transport;Transporteur;Espèces;12100;Oui
+07/08/2025;Transport;Transporteur;Mobile money;11500;Oui
+06/08/2025;Transport;transporteur;Mobile money;7200;Oui
+10/08/2025;Entretien;Prestataire;Mobile money;19700;Oui
+11/08/2025;Transport;Transporteur;Virement;10500;Non
+08/08/2025;Achats;Grossiste;Espèces;51200;Non
+11/08/2025;Transport;transporteur;Espèces;8000;Non
+12/08/2025;Achats;Grossiste;Mobile money;46600;Oui
+17/02/2025;Achats;Grossiste;Virement;53900;Oui
+12/08/2025;Transport;Transporteur;Mobile money;12100;Oui
+12/08/2025;Transport;Transporteur;Espèces;9200;Non
+13/08/2025;Transport;Transporteur;Espèces;10500;Non
+17/01/2025;Achats;Grossiste;Mobile money;44200;Oui
+15/08/2025;Entretien;Prestataire;Mobile money;11100;Oui
+16/08/2025;Transport;Transporteur;Mobile money;10000;Oui
+18/08/2025;Transport;Transporteur;Espèces;;Non
+17/08/2025;Transport;Transporteur;Virement;8600;Oui
+17/08/2025;Transport;Transporteur;Mobile money;10000;Oui
+20/08/2025;Transport;Transporteur;Virement;9500;Oui
+19/08/2025;Achats;Grossiste;Mobile money;36800;Oui
+22/08/2025;Achats;Grossiste;Mobile money;36400;Oui
+24/08/2025;Entretien;Prestataire;Virement;18700;Oui
+24/08/2025;Achats;Grossiste;Espèces;30800;Non
+29/03/2025;Achats;Grossiste;Mobile money;53600;Oui
+23/08/2025;Transport;Transporteur;Espèces;9200;Non
+28/08/2025;Transport;Transporteur;Espèces;6800;Non
+26/08/2025;Communication;Opérateur;Mobile money;12900;Oui
+26/08/2025;Achats;Grossiste;Espèces;55900;Non
+28/08/2025;Entretien;Prestataire;Virement;16400;Oui
+31/08/2025;Électricité;CIE;Mobile money;35600;Oui
+29/08/2025;Entretien;Prestataire;Espèces;15800;Oui
+31/08/2025;Transport;Transporteur;Mobile money;10900;Oui
+31/08/2025;Communication;Opérateur;Mobile money;13400;Oui
+04/09/2025;Entretien;Prestataire;Mobile money;15500;Oui
+05/09/2025;Communication;Opérateur;Mobile money;12500;Oui
+05/09/2025;Achats;Grossiste;Espèces;37000;Oui
+06/09/2025;Loyer;Propriétaire du local;Mobile money;64500;Oui
+05/09/2025;Achats;Grossiste;Mobile money;50800;Oui
+10/09/2025;Transport;Transporteur;Espèces;7000;Non
+11/09/2025;Communication;Opérateur;Espèces;15700;Oui
+10/09/2025;Achats;Grossiste;Mobile money;34100;Oui
+12/09/2025;Achats; Grossiste;Virement;32900;Oui
+10/09/2025;Entretien;Prestataire;Espèces;19600;Non
+15/09/2025;Électricité;CIE;Mobile money;41800;Oui
+13/06/2025;Communication;Opérateur;Espèces;12200;Non
+12/09/2025;Transport;Transporteur;Espèces;9300;Non
+15/09/2025;Communication;Opérateur;Espèces;9100;Non
+16/09/2025;Électricité;CIE;Virement;32500;Oui
+16/09/2025;Communication;Opérateur;Virement;12400;Oui
+17/09/2025;Entretien;Prestataire;Espèces;14400;Non
+20/09/2025;Achats;Grossiste;Espèces;33600;Oui
+19/09/2025;Électricité;CIE;Espèces;26200;Oui
+21/09/2025;Communication;Opérateur;Espèces;13400;Non
+22/09/2025;Électricité;CIE;Virement;29900;Oui
+21/09/2025;Achats;Grossiste;Espèces;39700;Non
+24/09/2025;Achats;Grossiste;Mobile money;43800;Oui
+26/09/2025;Achats;Grossiste;Espèces;53400;Non
+24/09/2025;Transport;Transporteur;Espèces;7100;Non
+25/09/2025;Achats;Grossiste;Mobile money;56500;Oui
+29/09/2025;Achats;Grossiste;Espèces;30100;Oui
+01/10/2025;Communication;Opérateur;Virement;14000;Oui
+02/10/2025;Achats;Grossiste;Mobile money;56000;Oui
+29/09/2025;Communication;opérateur;Espèces;9200;Non
+03/10/2025;Transport; Transporteur;Espèces;10500;Non
+05/10/2025;Entretien;Prestataire;Espèces;16700;Oui
+06/10/2025;Entretien;Prestataire;Espèces;;Oui
+03/10/2025;Achats;Grossiste;Virement;47300;Oui
+04/10/2025;Électricité;CIE;Espèces;23400;Oui
+07/10/2025;Achats;Grossiste;Espèces;42400;Oui
+10/10/2025;Communication;Opérateur;Mobile money;13900;Oui
+09/10/2025;Entretien;Prestataire;Espèces;11600;Non
+10/10/2025;Loyer; Propriétaire du local;Espèces;77400;Non
+09/10/2025;Transport;Transporteur;Mobile money;11700;Oui
+13/10/2025;Communication;Opérateur;Espèces;15100;Non
+14/10/2025;Achats;Grossiste;Espèces;52400;Oui
+13/10/2025;Transport;Transporteur;Espèces;9500;Non
+14/10/2025;Entretien;Prestataire;Espèces;16400;Non
+16/10/2025;Transport;Transporteur;Mobile money;7700;Oui
+16/10/2025;Transport;Transporteur;Mobile money;7800;Oui
+20/10/2025;Achats;Grossiste;Espèces;31300;Non
+17/10/2025;Achats;Grossiste;Espèces;54400;Non
+20/10/2025;Communication;Opérateur;Espèces;11200;Oui
+22/10/2025;Achats;Grossiste;Espèces;48700;Non
+19/10/2025;Communication;Opérateur;Mobile money;11600;Oui
+22/10/2025;Achats;Grossiste;Virement;34000;Oui
+23/10/2025;Communication;Opérateur;Espèces;12600;Oui
+25/10/2025;Transport;Transporteur;Virement;9500;Oui
+25/10/2025;Transport;Transporteur;Virement;12100;Non
+26/10/2025;Transport;Transporteur;Espèces;9400;Oui
+26/10/2025;Communication;Opérateur;Espèces;12800;Oui
+28/10/2025;Achats;Grossiste;Virement;55900;Oui
+29/10/2025;Achats;Grossiste;Espèces;30500;Oui
+29/10/2025;Achats;Grossiste;Espèces;45100;Oui
+31/10/2025;Achats;Grossiste;Virement;40900;Oui
+01/11/2025;Transport;Transporteur;Mobile money;10600;Oui
+02/11/2025;Achats;Grossiste;Mobile money;;Non
+03/11/2025;Électricité;CIE;Virement;22500;Oui
+02/11/2025;Achats;Grossiste;Virement;53500;Oui
+03/11/2025;Transport;Transporteur;Espèces;9000;Oui
+08/11/2025;Transport;Transporteur;Mobile money;7400;Oui
+08/11/2025;Achats;Grossiste;Espèces;31700;Oui
+09/11/2025;Électricité;CIE;Espèces;27000;Non
+07/11/2025;Transport;Transporteur;Mobile money;10900;Oui
+08/11/2025;Transport;Transporteur;Virement;11700;Oui
+10/11/2025;Transport;Transporteur;Espèces;11100;Non
+10/11/2025;Entretien;Prestataire;Espèces;16400;Oui
+14/11/2025;Transport;Transporteur;Espèces;8200;Non
+15/11/2025;Transport;Transporteur;Virement;11300;Oui
+13/11/2025;Loyer;Propriétaire du local;Espèces;104100;Non
+17/11/2025;Achats;Grossiste;Virement;38100;Oui
+17/11/2025;Transport;Transporteur;Espèces;7000;Non
+17/11/2025;Transport;Transporteur;Espèces;11600;Oui
+20/11/2025;Loyer;Propriétaire du local;Espèces;118800;Non
+19/11/2025;Entretien;Prestataire;Virement;11200;Oui
+20/11/2025;Transport;Transporteur;Virement;9100;Oui
+21/11/2025;Électricité;CIE;Espèces;25200;Non
+23/11/2025;Achats;Grossiste;Espèces;33000;Non
+25/11/2025;Transport;Transporteur;Mobile money;;Oui
+01/02/2025;Électricité;CIE;Espèces;35800;Non
+23/11/2025;Achats;Grossiste;Mobile money;30900;Oui
+28/11/2025;Électricité;CIE;Espèces;32300;Non
+26/11/2025;Transport;Transporteur;Mobile money;10700;Oui
+28/11/2025;Communication;Opérateur;Espèces;9200;Oui
+01/12/2025;Communication;Opérateur;Virement;13600;Oui
+28/11/2025;Communication;Opérateur;Espèces;13300;Non
+03/12/2025;Transport;Transporteur;Mobile money;10300;Non
+30/11/2025;Transport;Transporteur;Espèces;6400;Non
+03/12/2025;Achats;Grossiste;Espèces;55200;Non
+03/12/2025;Entretien;Prestataire;Mobile money;11300;Oui
+04/12/2025;Communication;Opérateur;Espèces;10900;Oui
+07/12/2025;Achats;Grossiste;Virement;38400;Oui
+09/12/2025;Électricité;CIE;Espèces;33100;Non
+06/12/2025;Transport;Transporteur;Espèces;10400;Non
+11/12/2025;Électricité;CIE;Mobile money;33700;Oui
+10/12/2025;Transport;Transporteur;Mobile money;11800;Oui
+11/12/2025;Achats;Grossiste;Espèces;35600;Oui
+10/12/2025;Achats;Grossiste;Espèces;53500;Oui
+15/12/2025;Transport;Transporteur;Mobile money;6900;Oui
+14/12/2025;Transport;Transporteur;Espèces;8200;Oui
+13/12/2025;Communication;Opérateur;Virement;15200;Oui
+17/12/2025;Transport;Transporteur;Espèces;11900;Oui
+19/12/2025;Transport;Transporteur;Virement;8600;Oui
+18/12/2025;Transport;Transporteur;Espèces;11100;Oui
+19/12/2025;Achats;Grossiste;Espèces;34800;Oui
+22/12/2025;Transport;Transporteur;Mobile money;10800;Oui
+19/12/2025;Transport;Transporteur;Espèces;8300;Non
+21/12/2025;Électricité;CIE;Espèces;41400;Oui
+21/12/2025;Communication;Opérateur;Mobile money;15200;Oui
+26/12/2025;Achats;Grossiste;Espèces;55000;Non
+24/12/2025;Électricité;CIE;Mobile money;32200;Oui
+24/12/2025;Transport;Transporteur;Mobile money;10200;Oui
+28/12/2025;Communication;Opérateur;Mobile money;15400;Oui
+30/12/2025;Transport;Transporteur;Espèces;6400;Non

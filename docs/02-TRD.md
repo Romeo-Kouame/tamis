@@ -299,6 +299,7 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `POST /v1/jobs/{id}/followups` | Mesurer les décisions suivies avec cette analyse |
 | `POST /v1/google` | Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur |
 | `/v1/passkeys`, `/v1/entry`, `DELETE /v1/sessions` | Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions |
+| `POST /v1/sheets` | Lire une feuille Google Sheets publique, rendue en CSV |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
 - **Attente** : avec `awaiting_review`, le champ `waiting_for` précise ce qui est attendu : `sheet`, `types` ou `corrections`.
@@ -399,15 +400,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 190 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 196 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 88 % | 94 % |
-| Par sens seulement | 75 % | 59 % |
+| Par mots seulement | 90 % | 94 % |
+| Par sens seulement | 73 % | 62 % |
 | Les deux | 92 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : deux fois, des textes neufs mêlés à d'anciennes sections l'ont fait descendre, et ils ont été rangés dans leurs propres sections. La seconde fois, avec 190 passages, il restait à 84 % : la fusion a été réglée de nouveau. Les valeurs retenues sont les meilleures sur le premier jeu, qui seul a servi à choisir ; le contrôle est ensuite remonté à 91 %. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : deux questions de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : deux fois, des textes neufs mêlés à d'anciennes sections l'ont fait descendre, et ils ont été rangés dans leurs propres sections. La seconde fois, avec 190 passages, il restait à 84 % : la fusion a été réglée de nouveau. Les valeurs retenues sont les meilleures sur le premier jeu, qui seul a servi à choisir ; le contrôle est ensuite remonté à 91 %. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 
@@ -486,6 +487,12 @@ OpenID Connect par le serveur du site, avec `state`, `nonce` et PKCE. Seules les
 - **Le propriétaire** n'entre jamais par Google : mot de passe ou clé d'accès seulement.
 
 **Quotas** : 20 analyses par jour et par clé, 5 par compte et 30 pour tous les comptes réunis, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.
+
+### Lien Google Sheets et formats
+
+- Le lien n'est jamais suivi tel quel : `links.py` en tire l'identifiant et l'onglet, puis reconstruit l'adresse d'export chez Google. Seules les redirections vers `docs.google.com` et `*.googleusercontent.com` sont suivies, en HTTPS, quatre au plus. 10 Mo, 25 secondes, 30 lectures par heure et par client. Le lien et la feuille ne sont pas gardés.
+- `.ods` : même contrôle que `.xlsx` avant l'ouverture. Les cellules et les lignes « répétées » comptent toutes, et une archive qui contient deux classeurs est refusée.
+- `.json` : une liste d'objets ou de lignes, seule ou sous une clé, ou un objet par ligne. Le nombre de valeurs est compté avant la lecture. Les nombres restent tels qu'ils sont écrits.
 
 ## 10. Données et conservation
 

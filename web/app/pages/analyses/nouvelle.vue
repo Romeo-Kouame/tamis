@@ -15,12 +15,16 @@ onMounted(async () => {
 })
 
 const fichier = shallowRef<File>(), refus = ref(''), survol = ref(false)
-/* Des questions tirées du fichier choisi, lu dans le navigateur : rien ne part avant l'envoi. */
-const idees = ref<string[]>([])
+/* Le début du fichier choisi, lu dans le navigateur, donne un contrôle et des questions : rien ne part avant l'envoi. */
+const idees = ref<string[]>([]), controle = shallowRef<Controle>()
 watch(fichier, async (f) => {
   idees.value = []
-  const trouvees = f ? await questionsPour(f) : []
-  if (fichier.value === f) idees.value = trouvees
+  controle.value = undefined
+  // Un fichier qui se lit mal ici n'est pas refusé : le serveur, lui, le lira en entier.
+  const debut = f && await lireDebut(f).catch(() => undefined)
+  if (!debut || fichier.value !== f) return
+  idees.value = proposer(observer(debut.lignes))
+  controle.value = controler(debut)
 })
 const objectif = ref(''), mode = ref<'review' | 'auto'>('review'), ia = ref(true)
 const suite = computed(() => [
@@ -45,10 +49,28 @@ function choisir(f: File | undefined | null) {
   refus.value = refusFichier(f)
   fichier.value = refus.value ? undefined : f
 }
+/* Un exemple arrive avec sa question. Celle que la personne a déjà écrite reste. */
+function recevoir(f: File, question?: string) {
+  choisir(f)
+  if (question) objectif.value ||= question
+}
+/* Copier dans un tableur, coller ici : le tableau devient le fichier. Dans un champ, le collage reste un collage. */
+function coller(e: ClipboardEvent) {
+  if ((e.target as Element).closest?.('input:not([type=file]), textarea, dialog')) return
+  const f = e.clipboardData?.files[0] ?? fichierColle(e.clipboardData?.getData('text/plain') ?? '')
+  if (!f) return
+  e.preventDefault()
+  choisir(f)
+}
+const sources = useTemplateRef('sources'), route = useRoute()
 onMounted(() => {
+  document.addEventListener('paste', coller)
   choisir(depose.fichier)
   depose.fichier = undefined
+  const exemple = MODELES.find(m => m.id === route.query.exemple)
+  if (exemple && !fichier.value) void sources.value?.essayer(exemple.id)
 })
+onBeforeUnmount(() => document.removeEventListener('paste', coller))
 let xhr: XMLHttpRequest | undefined
 /* XMLHttpRequest plutôt que fetch : lui seul donne la progression réelle d'un envoi. */
 const envoyer = (jeton: string) => new Promise<Tache>((ok, non) => {
@@ -131,20 +153,17 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
           <label class="depot" :class="{ survol, rempli: fichier, faux: refus }" @dragover.prevent="survol = !actif" @dragleave="survol = false" @drop.prevent="choisir($event.dataTransfer?.files[0])">
             <component :is="fichier ? FileSpreadsheet : FileUp" :size="40" :stroke-width="1.5" aria-hidden="true" />
             <span v-if="fichier"><strong>{{ fichier.name }}</strong>{{ poids(fichier.size) }}. Cliquez pour en choisir un autre.</span>
-            <span v-else><strong>Déposez votre fichier ici</strong>ou cliquez pour le choisir. CSV ou Excel (.xlsx), 10 Mo au maximum.</span>
-            <input ref="saisie" class="cache" type="file" accept=".csv,.xlsx" :aria-invalid="!!refus" aria-describedby="refus" @change="choisir(($event.target as HTMLInputElement).files?.[0])">
+            <span v-else><strong>Déposez votre fichier ici</strong>ou cliquez pour le choisir. Excel, CSV, ODS ou JSON, 10 Mo au maximum.</span>
+            <input ref="saisie" class="cache" type="file" :accept="ACCEPTES" :aria-invalid="!!refus" aria-describedby="refus" @change="choisir(($event.target as HTMLInputElement).files?.[0])">
           </label>
           <div id="refus"><AvisErreur v-model="refus" /></div>
+          <AutresSources ref="sources" @fichier="recevoir" />
+          <ControleFichier v-if="controle" :controle="controle" />
         </div>
 
         <div class="question">
           <label class="champ">Votre question<textarea v-model="objectif" rows="2" maxlength="500" :placeholder="idees[0] ?? 'Quels produits dois-je arrêter ?'" aria-describedby="aide-question" /><span id="aide-question" class="aide">Facultatif. <b>Tamis</b> place en premier les réponses liées à votre question.</span></label>
-          <Transition name="idees">
-            <div v-if="idees.length" class="idees">
-              <p id="titre-idees"><strong>D'après votre fichier, vous pourriez demander</strong></p>
-              <ul aria-labelledby="titre-idees"><li v-for="i in idees" :key="i"><button class="lien" type="button" :aria-pressed="objectif === i" @click="objectif = i">{{ lier(i) }}</button></li></ul>
-            </div>
-          </Transition>
+          <IdeesQuestions v-model="objectif" :idees="idees" />
         </div>
 
         <fieldset class="choix">
@@ -179,7 +198,7 @@ aside { display: none; }
   .une { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; padding-block: 12px 16px; }
   .une .dessin { height: clamp(190px, 17vw, 300px); }
   .une h1 { font-size: clamp(32px, 3.6vw, 62px); }
-  @media (max-height: 700px) { .une { padding-block: 4px 8px; } .une .dessin { height: 164px; } .depot { padding-block: 26px; } }
+  @media (max-height: 700px) { .une { padding-block: 4px 8px; } .une .dessin { height: 164px; } .saisie .depot { grid-template-columns: auto auto; justify-content: center; justify-items: start; align-items: center; gap: 18px; padding-block: 20px; text-align: left; } }
   aside { display: grid; gap: 24px; position: sticky; top: calc(var(--nav) + 32px); }
   aside h2 { font-size: clamp(24px, 2vw, 32px); }
   aside ol { position: relative; display: grid; counter-reset: rang; }
@@ -219,12 +238,6 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .faux { border-color: var(--err); }
 .depot:focus-within { outline: 3px solid var(--action); outline-offset: 3px; }
 #refus > * { margin-top: 10px; }
-.idees { display: grid; gap: 10px; margin-top: 16px; }
-.idees ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.idees .lien { padding-block: 8px; text-align: left; }
-.idees [aria-pressed="true"] { background: var(--action); color: var(--sur-action); }
-.idees-enter-active { transition: opacity .35s, transform .5s var(--sortie); }
-.idees-enter-from { opacity: 0; transform: translateY(12px); }
 legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
 .choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .choix label, .ia { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; cursor: pointer; }

@@ -29,7 +29,7 @@ watch(() => route.fullPath, () => ouvert.value = false)
 
 <template>
   <div ref="boite" class="compte" @keydown.esc.stop="fermer">
-    <button ref="bouton" class="ouvrir" type="button" :aria-expanded="ouvert" aria-controls="menu-compte" aria-label="Votre compte" title="Votre compte" @click="ouvert = !ouvert">
+    <button ref="bouton" class="ouvrir" type="button" data-visite="compte" :aria-expanded="ouvert" aria-controls="menu-compte" aria-label="Votre compte" title="Votre compte" @click="ouvert = !ouvert">
       <span class="avatar" aria-hidden="true">{{ initiale(compte) }}</span><ChevronDown class="fleche" :size="18" :stroke-width="2" aria-hidden="true" />
     </button>
     <div v-show="ouvert" id="menu-compte" class="panneau">

@@ -1,8 +1,9 @@
-"""Lecture d'un CSV ou d'un Excel, ligne par ligne et tout en texte."""
+"""Lecture d'un CSV, d'un classeur (Excel, LibreOffice) ou d'un JSON : tout en texte."""
 
 import codecs
 import csv
 import datetime as dt
+import json
 import re
 import struct
 import zipfile
@@ -12,7 +13,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
-from typing import BinaryIO
+from typing import Any, BinaryIO
 from xml.parsers import expat
 
 from python_calamine import CalamineError, CalamineSheet, CalamineWorkbook, SheetVisibleEnum
@@ -34,13 +35,14 @@ class Limits:
 
 @dataclass(frozen=True)
 class Source:
-    file_format: str  # "csv" ou "xlsx"
+    file_format: str  # "csv", "xlsx", "ods" ou "json"
     rows: Iterator[Row]
     encoding: str | None = None
     delimiter: str | None = None
     sheet: str | None = None
 
 
+ACCEPTED = "Envoyez un CSV, un .xlsx, un .ods ou un .json."
 NOT_A_TABLE = {
     b"%PDF": "un PDF",
     b"\x89PNG": "une image",
@@ -55,18 +57,17 @@ NOT_A_TABLE = {
 
 
 def check_file(path: Path, limits: Limits | None = None) -> str:
-    """Contrôle à la réception, sans lire le tableau : « csv », « xlsx » ou FileRejected."""
+    """Contrôle à la réception, sans lire le tableau : le format, ou FileRejected."""
     limits = limits or Limits()
     if _is_archive(path, limits):
-        _check_archive(path, limits)
-        return "xlsx"
-    return _open_csv(path).file_format
+        return _check_archive(path, limits)
+    return "json" if _is_json(path) else _open_csv(path).file_format
 
 
 def open_source(path: Path, limits: Limits, sheet: str | None = None) -> Source:
     if _is_archive(path, limits):
-        return _open_excel(path, limits, sheet)
-    return _open_csv(path)
+        return _open_workbook(path, limits, sheet)
+    return _open_json(path, limits) if _is_json(path) else _open_csv(path)
 
 
 def _is_archive(path: Path, limits: Limits) -> bool:
@@ -89,7 +90,7 @@ def _is_archive(path: Path, limits: Limits) -> bool:
         )
     for signature, what in NOT_A_TABLE.items():
         if head.startswith(signature):
-            raise FileRejected("unsupported", f"Ce fichier est {what}. Envoyez un CSV ou un .xlsx.")
+            raise FileRejected("unsupported", f"Ce fichier est {what}. {ACCEPTED}")
     return False
 
 
@@ -102,10 +103,8 @@ def _open_csv(path: Path) -> Source:
     start = content[:400_000].decode(encoding, errors="ignore")
     if not start.strip():
         raise FileRejected("empty_file", "Ce fichier est vide. Vérifiez votre export.")
-    if start.lstrip()[:1] in "<{" or start.lstrip()[:2] in ("[{", "[["):
-        raise FileRejected(
-            "unsupported", "Ce fichier est une page web ou du JSON. Envoyez un CSV ou un .xlsx."
-        )
+    if start.lstrip()[:1] == "<":
+        raise FileRejected("unsupported", f"Ce fichier est une page web. {ACCEPTED}")
     del content
     declared = re.match(r"sep=(.)\r?\n", start, re.IGNORECASE)  # ligne ajoutée par Excel
     delimiter = declared[1] if declared else _delimiter(start)
@@ -167,13 +166,108 @@ def _csv_rows(path: Path, encoding: str, delimiter: str, skip_first: bool) -> It
             ) from None
 
 
-# --- Excel ---
+# --- JSON ---
+
+
+def _is_json(path: Path) -> bool:
+    with path.open("rb") as file:
+        start = file.read(4096)
+    if b"\0" in start:
+        return False
+    return bool(re.match(rb"(?:\xef\xbb\xbf)?\s*(?:\{|\[\s*[\[{])", start))
+
+
+def _open_json(path: Path, limits: Limits) -> Source:
+    """Une liste d'objets ou de lignes, seule, rangée sous une clé, ou un objet par ligne."""
+    content = path.read_bytes()
+    encoding = _encoding(content)
+    # Avant de lire : des millions de petites valeurs rempliraient la mémoire.
+    if content.count(b",") > limits.cells or content.count(b"[") + content.count(b"{") > 1_000_000:
+        raise FileRejected("too_many_cells", "Ce fichier a trop de valeurs. Réduisez-le.")
+    text = content.decode(encoding)
+    del content
+    try:
+        try:
+            data = _json(text)
+        except json.JSONDecodeError:
+            data = [_json(line) for line in text.splitlines() if line.strip()]
+    except ValueError, RecursionError:
+        raise FileRejected(
+            "malformed", "Ce JSON est incomplet ou mal écrit. Exportez-le à nouveau."
+        ) from None
+    return Source("json", _json_rows(data, limits), encoding)
+
+
+def _json(text: str) -> Any:
+    # Les nombres restent tels qu'ils sont écrits : « 1.50 » ne devient pas « 1.5 ».
+    return json.loads(text, parse_int=str, parse_float=str, parse_constant=lambda _: "")
+
+
+def _json_rows(data: Any, limits: Limits) -> Iterator[Row]:
+    if isinstance(data, dict):
+        lists = [v for v in data.values() if isinstance(v, list) and v and _is_row(v[0])]
+        data = lists[0] if len(lists) == 1 else [data] if not lists else None
+    if not isinstance(data, list) or not all(_is_row(row) for row in data):
+        raise FileRejected(
+            "not_a_table",
+            "Ce JSON ne contient pas un tableau. Tamis lit une liste d'objets, par exemple"
+            ' [{"ville": "Abidjan", "ventes": 12}].',
+        )
+    if data and isinstance(data[0], list):
+        for number, row in enumerate(data, start=1):
+            yield number, [_json_text(v) for v in (row if isinstance(row, list) else row.values())]
+        return
+    names: dict[str, int] = {}
+    flat = [_flat(row) if isinstance(row, dict) else {} for row in data]
+    for row in flat:
+        for name in row:
+            names.setdefault(name, len(names))
+        if len(names) > limits.columns:
+            raise FileRejected(
+                "too_many_columns",
+                f"Ce fichier a plus de {limits.columns} colonnes. Gardez seulement les utiles.",
+            )
+    yield 1, list(names)
+    for number, row in enumerate(flat, start=2):
+        yield number, [_json_text(row.get(name)) for name in names]
+
+
+def _is_row(value: Any) -> bool:
+    return isinstance(value, dict | list)
+
+
+def _flat(row: dict[str, Any], prefix: str = "", depth: int = 0) -> dict[str, Any]:
+    """« client: {nom: Awa} » devient la colonne « client.nom »."""
+    found: dict[str, Any] = {}
+    for name, value in row.items():
+        if isinstance(value, dict) and value and depth < 3:
+            found |= _flat(value, f"{prefix}{name}.", depth + 1)
+        else:
+            found[prefix + name] = value
+    return found
+
+
+def _json_text(value: Any) -> str:
+    match value:
+        case None:
+            return ""
+        case bool():
+            return "true" if value else "false"
+        case str():
+            return value
+        case list() if all(isinstance(v, str) for v in value):
+            return ", ".join(value)
+        case _:
+            return json.dumps(value, ensure_ascii=False)
+
+
+# --- Classeurs ---
 
 REFERENCE = re.compile(r"([A-Za-z]{1,3})([1-9]\d{0,6})")
 
 
-def _open_excel(path: Path, limits: Limits, sheet: str | None) -> Source:
-    _check_archive(path, limits)
+def _open_workbook(path: Path, limits: Limits, sheet: str | None) -> Source:
+    kind = _check_archive(path, limits)
     try:
         book = CalamineWorkbook.from_path(str(path))
         visible = [
@@ -182,7 +276,7 @@ def _open_excel(path: Path, limits: Limits, sheet: str | None) -> Source:
         if sheet is not None:
             if sheet not in book.sheet_names:
                 raise FileRejected("unknown_sheet", "Cette feuille n'existe pas dans le classeur.")
-            return Source("xlsx", _excel_rows(book.get_sheet_by_name(sheet)), sheet=sheet)
+            return Source(kind, _excel_rows(book.get_sheet_by_name(sheet)), sheet=sheet)
         filled: dict[str, CalamineSheet] = {}
         for name in visible:
             candidate = book.get_sheet_by_name(name)
@@ -193,7 +287,7 @@ def _open_excel(path: Path, limits: Limits, sheet: str | None) -> Source:
         if len(filled) > 1:
             raise SheetRequired(list(filled))
         name, only = filled.popitem()
-        return Source("xlsx", _excel_rows(only), sheet=name)
+        return Source(kind, _excel_rows(only), sheet=name)
     except CalamineError:
         raise _damaged() from None
 
@@ -201,7 +295,7 @@ def _open_excel(path: Path, limits: Limits, sheet: str | None) -> Source:
 def _damaged() -> FileRejected:
     return FileRejected(
         "damaged",
-        "Ce fichier Excel est abîmé. Ouvrez-le dans Excel, puis enregistrez-le à nouveau.",
+        "Ce classeur est abîmé. Ouvrez-le dans votre tableur, puis enregistrez-le à nouveau.",
     )
 
 
@@ -211,8 +305,11 @@ UNREADABLE = (
 )  # fmt: skip
 
 
-def _check_archive(path: Path, limits: Limits) -> None:
-    """Un .xlsx est une archive : on mesure son contenu réel avant de l'ouvrir."""
+ODS = b"application/vnd.oasis.opendocument.spreadsheet"
+
+
+def _check_archive(path: Path, limits: Limits) -> str:
+    """Un classeur est une archive : on mesure son contenu réel avant de l'ouvrir."""
     too_big = FileRejected(
         "too_large_unzipped",
         "Ce classeur est trop volumineux une fois ouvert. Gardez seulement la feuille utile.",
@@ -220,10 +317,16 @@ def _check_archive(path: Path, limits: Limits) -> None:
     try:
         with zipfile.ZipFile(path) as archive:
             files = {_plain(i.filename): i for i in archive.infolist()}
-            if "xl/workbook.xml" not in files:
+            excel, calc = "xl/workbook.xml" in files, "content.xml" in files
+            if excel and calc:
+                raise _damaged()  # le lecteur pourrait ouvrir l'autre classeur que celui mesuré
+            if calc and "mimetype" in files and files["mimetype"].file_size < 100:
+                calc = archive.read(files["mimetype"]).strip() == ODS
+            else:
+                calc = False
+            if not (excel or calc):
                 raise FileRejected(
-                    "unsupported",
-                    "Cette archive n'est pas un classeur .xlsx. Envoyez un CSV ou un .xlsx.",
+                    "unsupported", f"Cette archive n'est pas un classeur. {ACCEPTED}"
                 )
             if sum(i.file_size for i in archive.infolist()) > limits.unzipped_bytes:
                 raise too_big
@@ -235,10 +338,15 @@ def _check_archive(path: Path, limits: Limits) -> None:
                 for info in files.values():
                     _verify(raw, info)
             room = limits.cells  # pour tout le classeur : ses feuilles sont ouvertes ensemble
+            if calc:
+                if _calc_extent(archive, files["content.xml"], room) > room:
+                    raise too_big
+                return "ods"
             for name in _sheets(archive, files):
                 room -= _extent(archive, files[name], room)
                 if room < 0:
                     raise too_big
+            return "xlsx"
     except UNREADABLE:
         raise _damaged() from None
 
@@ -342,6 +450,49 @@ def _extent(archive: zipfile.ZipFile, name: zipfile.ZipInfo, room: int) -> int:
                 return room + 1
     parser.Parse(b"", True)
     return max(height * width, met)
+
+
+def _calc_extent(archive: zipfile.ZipFile, name: zipfile.ZipInfo, room: int) -> int:
+    """La même mesure pour LibreOffice, où une cellule ou une ligne peut se dire répétée."""
+    total = height = width = row = column = met = 0
+
+    def count(attributes: dict[str, str], what: str) -> int:
+        given = {k.rpartition(":")[2]: v for k, v in attributes.items()}
+        return max(1, int(given.get(what, "1")))
+
+    def start(tag: str, attributes: dict[str, str]) -> None:
+        nonlocal height, width, row, column, met
+        match tag.rpartition(":")[2]:
+            case "table":
+                height = width = row = column = 0
+            case "table-row":
+                met += 1
+                row, column = row + count(attributes, "number-rows-repeated"), 0
+            case "table-cell" | "covered-table-cell":
+                met += 1
+                column += count(attributes, "number-columns-repeated")
+                if any(k.endswith(("value-type", "formula")) for k in attributes):
+                    height, width = max(height, row), max(width, column)
+            case "p":
+                height, width = max(height, row), max(width, column)
+
+    def end(tag: str) -> None:
+        nonlocal total, height, width
+        if tag.rpartition(":")[2] == "table":
+            total += height * width
+            height = width = 0
+
+    parser = expat.ParserCreate()
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    parser.StartDoctypeDeclHandler = _refuse
+    with archive.open(name) as file:
+        while chunk := file.read(1 << 20):
+            parser.Parse(chunk)
+            if max(total + height * width, met) > room:
+                return room + 1
+    parser.Parse(b"", True)
+    return max(total, met)
 
 
 @cache

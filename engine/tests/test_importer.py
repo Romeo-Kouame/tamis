@@ -155,7 +155,6 @@ def test_same_file_gives_the_same_result(tmp_path: Path) -> None:
         (b"%PDF-1.7 ...", "unsupported"),
         (b"\x89PNG\r\n\x1a\n....", "unsupported"),
         (b"<html><table><tr><td>1</td></tr></table></html>", "unsupported"),
-        (b'[{"a": 1}]', "unsupported"),
         (b"a,b\n\x00\x01\x02\x03,4\n", "unreadable"),
         (b"\x81\x8d\x8f,\x90\n1,2\n", "unreadable"),
         (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\0" * 600, "old_or_protected"),
@@ -332,3 +331,111 @@ def test_document_type_is_refused(tmp_path: Path) -> None:
     trap = b'<!DOCTYPE x [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;">]><worksheet>&b;</worksheet>'
     path = _replace_sheet(workbook(tmp_path, {"A": [["a"], [1]]}), trap)
     assert rejected(tmp_path, path) == "damaged"
+
+
+# --- LibreOffice ---
+
+
+def _ods(folder: Path, rows: str, kind: str = "spreadsheet", **more: str) -> Path:
+    path = folder / "classeur.ods"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("mimetype", f"application/vnd.oasis.opendocument.{kind}")
+        archive.writestr(
+            "content.xml",
+            '<?xml version="1.0"?><office:document-content xmlns:office="o" xmlns:table="t"'
+            ' xmlns:text="x"><office:body><office:spreadsheet><table:table table:name="F">'
+            f"{rows}</table:table></office:spreadsheet></office:body></office:document-content>",
+        )
+        archive.writestr("META-INF/manifest.xml", '<m:manifest xmlns:m="m"/>')
+        for name, content in more.items():
+            archive.writestr(name.replace("_", "/") + ".xml", content)
+    return path
+
+
+def _calc(*cells: object, times: int = 1) -> str:
+    def one(value: object) -> str:
+        kind = f'float" office:value="{value}' if isinstance(value, int | float) else "string"
+        return (
+            f'<table:table-cell office:value-type="{kind}"><text:p>{value}</text:p>'
+            "</table:table-cell>"
+        )
+
+    row = f'<table:table-row table:number-rows-repeated="{times}">'
+    return row + "".join(map(one, cells)) + "</table:table-row>"
+
+
+EMPTY = (
+    '<table:table-row table:number-rows-repeated="1048000">'
+    '<table:table-cell table:number-columns-repeated="16384"/></table:table-row>'
+)
+
+
+def test_calc_workbook(tmp_path: Path) -> None:
+    """LibreOffice termine chaque feuille par un million de lignes vides."""
+    rows = _calc("ville", "prix") + _calc("Gôh", 12.5) + _calc("Man", 3, times=2) + EMPTY
+    imported, found = load_path(tmp_path, _ods(tmp_path, rows))
+    assert (imported.file_format, imported.columns) == ("ods", ("ville", "prix"))
+    assert found == [(2, "Gôh", "12.5"), (3, "Man", "3"), (4, "Man", "3")]
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        _calc("a") + EMPTY * 3 + _calc("loin"),
+        _calc("a", times=900_000_000),
+        "<table:table-row/>" * 3_000_001,
+    ],
+)
+def test_calc_bombs(tmp_path: Path, rows: str) -> None:
+    assert rejected(tmp_path, _ods(tmp_path, rows)) == "too_large_unzipped"
+
+
+def test_calc_disguises(tmp_path: Path) -> None:
+    rows = _calc("a") + _calc(1)
+    assert rejected(tmp_path, _ods(tmp_path, rows, kind="text")) == "unsupported"
+    # Deux classeurs dans la même archive : celui qui est ouvert pourrait ne pas être mesuré.
+    assert rejected(tmp_path, _ods(tmp_path, rows, xl_workbook="<x/>")) == "damaged"
+    assert rejected(tmp_path, _ods(tmp_path, '<a table:number-rows-repeated="x"')) == "damaged"
+
+
+# --- JSON ---
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[{"ville": "Gôh", "prix": 1.50}, {"ville": "Man", "stock": null, "prix": 3}]',
+        '{"total": 2, "lignes": [{"ville": "Gôh", "prix": 1.50}, {"ville": "Man", "prix": 3}]}',
+        '{"ville": "Gôh", "prix": 1.50}\n{"ville": "Man", "prix": 3}\n',
+        '[["ville", "prix"], ["Gôh", 1.50], ["Man", 3]]',
+    ],
+)
+def test_json_shapes(tmp_path: Path, text: str) -> None:
+    """Les nombres restent tels qu'ils sont écrits."""
+    imported, rows = load(tmp_path, text)
+    assert imported.file_format == "json"
+    assert imported.columns[:2] == ("ville", "prix")
+    assert [row[:3] for row in rows] == [(2, "Gôh", "1.50"), (3, "Man", "3")]
+
+
+def test_json_values(tmp_path: Path) -> None:
+    text = '[{"client": {"nom": "Awa"}, "ok": true, "tags": ["a", "b"], "x": [1, {"y": 2}]}]'
+    imported, rows = load(tmp_path, text)
+    assert imported.columns == ("client.nom", "ok", "tags", "x")
+    assert rows == [(2, "Awa", "true", "a, b", '["1", {"y": "2"}]')]
+
+
+@pytest.mark.parametrize(
+    ("text", "code"),
+    [
+        ('[{"a": 1}, ', "malformed"),
+        ("[" * 100_000, "malformed"),
+        ('[{"a": 1}, 5]', "not_a_table"),
+        ('{"a": [{"b": 1}], "c": [{"d": 1}]}', "not_a_table"),
+        ("[" + "{}," * 1_000_001 + "{}]", "too_many_cells"),
+        ("[{" + ",".join(f'"c{i}": 1' for i in range(201)) + "}]", "too_many_columns"),
+        ("[{}]", "empty_file"),
+    ],
+)
+def test_bad_json(tmp_path: Path, text: str, code: str) -> None:
+    assert rejected(tmp_path, text) == code

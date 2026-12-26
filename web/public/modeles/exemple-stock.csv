@@ -1,0 +1,438 @@
+﻿Date;Rayon;Article;Stock restant;Vendus dans la semaine;Valeur du stock;Jours de rupture
+06/01/2025;Boissons;Eau 1,5 L;19;68;5700;4
+06/01/2025;Boissons;Jus d'ananas;88;73;66000;0
+06/01/2025;Boissons;Bissap;12;47;14400;0
+06/01/2025;Épicerie;Riz 5 kg;7;21;10500;4
+06/01/2025;Épicerie;Attiéké;51;18;68850;0
+06/01/2025;Épicerie;Sucre 1 kg;5;27;2250;2
+06/01/2025;Épicerie;Huile 1 L;30;29;9000;0
+06/01/2025;Hygiène;Savon;84;6;88200;0
+06/01/2025;Hygiène;Dentifrice;17;23;7650;3
+06/01/2025;Hygiène;Lessive;24;10;32400;3
+06/01/2025;Papeterie;Cahier;76;25;91200;0
+06/01/2025;Papeterie;Stylo;9;32;9450;0
+13/01/2025;Boissons;Eau 1,5 L;13;57;3900;0
+13/01/2025;Boissons;Jus d'ananas;22;78;16500;3
+13/01/2025;Boissons;Bissap;14;78;16800;3
+13/01/2025;Épicerie;Riz 5 kg;30;39;45000;0
+13/01/2025;Épicerie;Attiéké;16;43;21600;4
+13/01/2025;Épicerie;Sucre 1 kg;76;16;34200;0
+13/01/2025;Épicerie;Huile 1 L;14;36;4200;3
+13/01/2025;Hygiène;Savon;20;26;21000;0
+13/01/2025;Hygiène;Dentifrice;87;28;39150;0
+13/01/2025;Hygiène;Lessive;4;16;5400;2
+13/01/2025;Papeterie;Cahier;66;30;79200;0
+13/01/2025;Papeterie;Stylo;19;29;19950;4
+20/01/2025;Boissons;Eau 1,5 L;6;61;1800;5
+20/01/2025;Boissons;Jus d'ananas;15;26;11250;3
+20/01/2025;Boissons;Bissap;19;64;22800;3
+20/01/2025;Épicerie;Riz 5 kg;63;35;94500;0
+20/01/2025;Épicerie;Attiéké;24;9;32400;1
+20/01/2025;Épicerie;Sucre 1 kg;41;43;18450;0
+20/01/2025;Épicerie;Huile 1 L;87;39;26100;0
+20/01/2025;Hygiène;Savon;73;31;76650;0
+20/01/2025;Hygiène;Dentifrice;24;35;10800;1
+20/01/2025;Hygiène;Lessive;73;25;98550;0
+20/01/2025;Papeterie;Cahier;64;27;76800;0
+20/01/2025;Papeterie;Stylo;9;11;9450;2
+27/01/2025;Boissons;Eau 1,5 L;20;71;6000;0
+27/01/2025;Boissons;Jus d'ananas;12;39;9000;4
+27/01/2025;Boissons;Bissap;64;47;76800;0
+27/01/2025;Épicerie;Riz 5 kg;80;12;120000;0
+27/01/2025;Épicerie;Attiéké;39;22;52650;0
+27/01/2025;Épicerie;Sucre 1 kg;25;6;11250;0
+27/01/2025;Épicerie;Huile 1 L;46;18;13800;0
+27/01/2025;Hygiène;Savon;33;;34650;0
+27/01/2025;Hygiène;Dentifrice;33;44;14850;0
+27/01/2025;Hygiène;Lessive;71;20;95850;0
+27/01/2025;Papeterie;Cahier;33;15;39600;0
+27/01/2025;Papeterie;Stylo;74;12;77700;0
+03/02/2025;Boissons;Eau 1,5 L;59;52;17700;0
+03/02/2025;Boissons;Jus d'ananas;57;38;42750;0
+03/02/2025;Boissons;Bissap;18;31;21600;5
+03/02/2025;Épicerie;Riz 5 kg;44;33;66000;0
+03/02/2025;Épicerie;Attiéké;34;10;45900;0
+03/02/2025;Épicerie;Sucre 1 kg;57;11;25650;0
+03/02/2025;Épicerie;Huile 1 L;16;40;4800;2
+03/02/2025;Hygiène;Savon;63;35;66150;0
+03/02/2025;Hygiène;Dentifrice;16;21;7200;3
+03/02/2025;Hygiène;Lessive;85;30;114750;0
+03/02/2025;Papeterie;Cahier;84;16;100800;0
+03/02/2025;Papeterie;Stylo;5;7;5250;5
+10/02/2025;Boissons;Eau 1,5 L;12;50;3600;0
+10/02/2025;Boissons;Jus d'ananas;8;67;6000;2
+10/02/2025;Boissons;Bissap;66;56;79200;0
+10/02/2025;Épicerie;Riz 5 kg;4;14;6000;1
+10/02/2025;Épicerie;Attiéké;85;13;114750;0
+10/02/2025;Épicerie;Sucre 1 kg;89;23;40050;0
+10/02/2025;Épicerie;Huile 1 L;89;15;26700;0
+10/02/2025;Hygiène;Savon;49;12;51450;0
+10/02/2025;Hygiène;Dentifrice;36;38;16200;0
+10/02/2025;Hygiène;Lessive;21;14;28350;5
+10/02/2025;Papeterie;Cahier;37;19;44400;0
+10/02/2025;Papeterie;Stylo;26;10;27300;0
+17/02/2025;Boissons;Eau 1,5 L;18;66;5400;1
+17/02/2025;Boissons;Jus d'ananas;74;41;55500;0
+17/02/2025;Boissons;Bissap;20;56;24000;5
+17/02/2025;Épicerie;Riz 5 kg;84;43;126000;0
+17/02/2025;Épicerie;Attiéké;26;18;35100;0
+17/02/2025;Épicerie;Sucre 1 kg;18;34;8100;5
+17/02/2025;Épicerie;Huile 1 L;16;37;4800;0
+17/02/2025;Hygiène;Savon;18;23;18900;1
+17/02/2025;Hygiène;Dentifrice;16;29;7200;0
+17/02/2025;Hygiène;Lessive;23;44;31050;0
+17/02/2025;Papeterie;Cahier;44;27;52800;0
+17/02/2025;Papeterie;Stylo;82;15;86100;0
+24/02/2025;Boissons;eau 1,5 l;19;20;5700;3
+24/02/2025;Boissons;Jus d'ananas;18;53;13500;4
+24/02/2025;Boissons;bissap;13;40;15600;2
+24/02/2025;Épicerie; Riz 5 kg;21;29;31500;0
+24/02/2025;Épicerie;Attiéké;35;36;47250;0
+24/02/2025;Épicerie;Sucre 1 kg;56;40;25200;0
+24/02/2025;Épicerie;Huile 1 L;75;32;22500;0
+24/02/2025;Hygiène;Savon;22;26;23100;2
+24/02/2025;Hygiène;Dentifrice;86;33;38700;0
+24/02/2025;Hygiène;Lessive;7;21;9450;4
+24/02/2025;Papeterie;Cahier;24;30;28800;0
+24/02/2025;Papeterie;Stylo;64;43;67200;0
+03/03/2025;Boissons;Eau 1,5 L;9;;2700;5
+03/03/2025;Boissons;Jus d'ananas;12;38;9000;3
+03/03/2025;Boissons;Bissap;5;51;6000;2
+03/03/2025;Épicerie;Riz 5 kg;29;27;43500;0
+03/03/2025;Épicerie;Attiéké;13;24;17550;5
+03/03/2025;Épicerie;Sucre 1 kg;62;12;27900;0
+03/03/2025;Épicerie;Huile 1 L;13;12;3900;0
+03/03/2025;Hygiène;Savon;1;24;1050;2
+03/03/2025;Hygiène;Dentifrice;17;9;7650;0
+03/03/2025;Hygiène;Lessive;11;27;14850;3
+03/03/2025;Papeterie;Cahier;80;19;96000;0
+03/03/2025;Papeterie;Stylo;49;35;51450;0
+10/03/2025;Boissons;Eau 1,5 L;9;58;2700;1
+10/03/2025;Boissons;Jus d'ananas;4;76;3000;1
+10/03/2025;Boissons;Bissap;14;43;16800;1
+10/03/2025;Épicerie;Riz 5 kg;85;28;127500;0
+10/03/2025;Épicerie;Attiéké;82;25;110700;0
+10/03/2025;Épicerie;Sucre 1 kg;86;23;38700;0
+10/03/2025;Épicerie;Huile 1 L;18;10;5400;3
+10/03/2025;Hygiène;Savon;30;41;31500;0
+10/03/2025;Hygiène;Dentifrice;43;36;19350;0
+10/03/2025;Hygiène;Lessive;61;22;82350;0
+10/03/2025;Papeterie;Cahier;68;18;81600;0
+10/03/2025;Papeterie;Stylo;80;34;84000;0
+17/03/2025;Boissons;Eau 1,5 L;22;47;6600;0
+17/03/2025;Boissons;Jus d'ananas;9;30;6750;5
+17/03/2025;Boissons;Bissap;44;45;52800;0
+17/03/2025;Épicerie;Riz 5 kg;55;24;82500;0
+17/03/2025;Épicerie;Attiéké;61;12;82350;0
+17/03/2025;Épicerie;Sucre 1 kg;65;43;29250;0
+17/03/2025;Épicerie;Huile 1 L;88;36;26400;0
+17/03/2025;Hygiène;Savon;81;11;85050;0
+17/03/2025;Hygiène;Dentifrice;68;40;30600;0
+17/03/2025;Hygiène;Lessive;55;26;74250;0
+17/03/2025;Papeterie;Cahier;40;5;48000;0
+17/03/2025;Papeterie;Stylo;58;36;60900;0
+24/03/2025;Boissons;Eau 1,5 L;20;69;6000;1
+24/03/2025;Boissons;Jus d'ananas;61;70;45750;0
+24/03/2025;Boissons;Bissap;19;40;22800;5
+24/03/2025;Épicerie;Riz 5 kg;22;20;33000;0
+24/03/2025;Épicerie;Attiéké;64;45;86400;0
+24/03/2025;Épicerie;Sucre 1 kg;59;41;26550;0
+24/03/2025;Épicerie;Huile 1 L;8;31;2400;5
+24/03/2025;Hygiène;Savon;20;39;21000;0
+24/03/2025;Hygiène;Dentifrice;23;13;10350;2
+24/03/2025;Hygiène; Lessive;46;;62100;0
+24/03/2025;Papeterie;Cahier;45;31;54000;0
+24/03/2025;Papeterie;Stylo;43;6;45150;0
+31/03/2025;Boissons;Eau 1,5 L;65;44;19500;0
+31/03/2025;Boissons;Jus d'ananas;3;68;2250;2
+31/03/2025;Boissons;Bissap;17;35;20400;5
+31/03/2025;Épicerie;Riz 5 kg;73;13;109500;0
+31/03/2025;Épicerie;Attiéké;17;41;22950;1
+31/03/2025;Épicerie; Sucre 1 kg;82;22;36900;0
+31/03/2025;Épicerie;Huile 1 L;69;25;20700;0
+31/03/2025;Hygiène;Savon;10;5;10500;0
+31/03/2025;Hygiène;Dentifrice;10;25;4500;3
+31/03/2025;Hygiène;Lessive;15;8;20250;4
+31/03/2025;Papeterie;Cahier;75;12;90000;0
+31/03/2025;Papeterie;Stylo;21;40;22050;0
+07/04/2025;Boissons;Eau 1,5 L;18;45;5400;3
+07/04/2025;Boissons;Jus d'ananas;22;48;16500;5
+07/04/2025;Boissons;Bissap;15;33;18000;5
+07/04/2025;Épicerie;Riz 5 kg;83;26;124500;0
+07/04/2025;Épicerie;Attiéké;21;8;28350;0
+07/04/2025;Épicerie;Sucre 1 kg;63;23;28350;0
+07/04/2025;Épicerie;Huile 1 L;60;37;18000;0
+07/04/2025;Hygiène;Savon;37;17;38850;0
+07/04/2025;Hygiène;Dentifrice;22;23;9900;0
+07/04/2025;Hygiène;Lessive;3;7;4050;1
+07/04/2025;Papeterie;Cahier;19;33;22800;0
+07/04/2025;Papeterie;Stylo;21;39;22050;5
+14/04/2025;Boissons;Eau 1,5 L;24;70;7200;5
+14/04/2025;Boissons;Jus d'ananas;24;51;18000;3
+14/04/2025;Boissons;Bissap;10;36;12000;0
+14/04/2025;Épicerie;Riz 5 kg;4;36;6000;2
+14/04/2025;Épicerie;Attiéké;8;33;10800;4
+14/04/2025;Épicerie;Sucre 1 kg;80;11;36000;0
+14/04/2025;Épicerie;Huile 1 L;72;38;21600;0
+14/04/2025;Hygiène;Savon;34;23;35700;0
+14/04/2025;Hygiène;Dentifrice;57;43;25650;0
+14/04/2025;Hygiène;Lessive;61;25;82350;0
+14/04/2025;Papeterie;Cahier;34;35;40800;0
+14/04/2025;Papeterie;Stylo;31;10;32550;0
+21/04/2025;Boissons;Eau 1,5 L;27;22;8100;0
+21/04/2025;Boissons;Jus d'ananas;11;56;8250;2
+21/04/2025;Boissons;Bissap;6;39;7200;3
+21/04/2025;Épicerie;Riz 5 kg;12;15;18000;2
+21/04/2025;Épicerie;Attiéké;44;34;59400;0
+21/04/2025;Épicerie;Sucre 1 kg;13;24;5850;2
+21/04/2025;Épicerie;huile 1 l;23;25;6900;1
+21/04/2025;Hygiène;Savon;64;13;67200;0
+21/04/2025;Hygiène;Dentifrice;80;15;36000;0
+21/04/2025;Hygiène;Lessive;30;9;40500;0
+21/04/2025;Papeterie;Cahier;26;37;31200;0
+21/04/2025;Papeterie;Stylo;62;33;65100;0
+28/04/2025;Boissons;Eau 1,5 L;21;51;6300;1
+28/04/2025;Boissons;Jus d'ananas;7;24;5250;3
+28/04/2025;Boissons;Bissap;23;50;27600;2
+28/04/2025;Épicerie;Riz 5 kg;11;40;16500;0
+28/04/2025;Épicerie;Attiéké;13;18;17550;0
+28/04/2025;Épicerie;Sucre 1 kg;12;34;5400;0
+28/04/2025;Épicerie;Huile 1 L;24;37;7200;0
+28/04/2025;Hygiène;Savon;72;30;75600;0
+28/04/2025;Hygiène;Dentifrice;22;26;9900;0
+28/04/2025;Hygiène;Lessive;79;10;106650;0
+28/04/2025;Papeterie;cahier;15;21;18000;0
+28/04/2025;Papeterie;Stylo;8;40;8400;0
+05/05/2025;Boissons;Eau 1,5 L;9;21;2700;5
+05/05/2025;Boissons;Jus d'ananas;25;61;18750;1
+05/05/2025;Boissons;Bissap;10;31;12000;1
+05/05/2025;Épicerie;Riz 5 kg;49;19;73500;0
+05/05/2025;Épicerie;Attiéké;16;35;21600;5
+05/05/2025;Épicerie;Sucre 1 kg;8;29;3600;3
+05/05/2025;Épicerie;Huile 1 L;14;34;4200;1
+05/05/2025;Hygiène;Savon;38;10;39900;0
+05/05/2025;Hygiène;Dentifrice;51;44;22950;0
+05/05/2025;Hygiène;Lessive;24;37;32400;3
+05/05/2025;Papeterie;Cahier;50;11;60000;0
+05/05/2025;Papeterie;Stylo;89;24;93450;0
+12/05/2025;Boissons;Eau 1,5 L;76;61;22800;0
+12/05/2025;Boissons;Jus d'ananas;90;61;67500;0
+12/05/2025;Boissons;Bissap;18;69;21600;1
+12/05/2025;Épicerie;Riz 5 kg;84;10;126000;0
+12/05/2025;Épicerie;Attiéké;73;42;98550;0
+12/05/2025;Épicerie;Sucre 1 kg;55;9;24750;0
+12/05/2025;Épicerie;Huile 1 L;60;8;18000;0
+12/05/2025;Hygiène;Savon;50;7;52500;0
+12/05/2025;Hygiène;Dentifrice;68;39;30600;0
+12/05/2025;Hygiène;Lessive;21;36;28350;2
+14/04/2025;Épicerie;Huile 1 L;72;38;21600;0
+12/05/2025;Papeterie;Cahier;55;28;66000;0
+12/05/2025;Papeterie;Stylo;59;18;61950;0
+19/05/2025;Boissons;Eau 1,5 L;18;20;5400;4
+19/05/2025;Boissons;Jus d'ananas;5;51;3750;2
+19/05/2025;Boissons;Bissap;68;30;81600;0
+19/05/2025;Épicerie;Riz 5 kg;69;44;103500;0
+19/05/2025;Épicerie;Attiéké;17;38;22950;0
+19/05/2025;Épicerie;Sucre 1 kg;34;25;15300;0
+19/05/2025;Épicerie;Huile 1 L;5;39;1500;4
+19/05/2025;Hygiène;Savon;41;26;43050;0
+19/05/2025;Hygiène;Dentifrice;29;26;13050;0
+19/05/2025;Hygiène;Lessive;44;36;59400;0
+19/05/2025;Papeterie;Cahier;39;39;46800;0
+06/01/2025;Papeterie;Cahier;76;25;91200;0
+19/05/2025;Papeterie;Stylo;48;19;50400;0
+26/05/2025;Boissons;Eau 1,5 L;88;57;26400;0
+26/05/2025;Boissons;Jus d'ananas;21;68;15750;4
+26/05/2025;Boissons;Bissap;3;80;3600;3
+26/05/2025;Épicerie;Riz 5 kg;58;8;87000;0
+26/05/2025;Épicerie;Attiéké;37;22;49950;0
+26/05/2025;Épicerie;Sucre 1 kg;21;35;9450;5
+26/05/2025;Épicerie;Huile 1 L;19;29;5700;0
+26/05/2025;Hygiène;Savon;35;23;36750;0
+26/05/2025;Hygiène;Dentifrice;82;22;36900;0
+26/05/2025;Hygiène;Lessive;36;40;48600;0
+26/05/2025;Papeterie;Cahier;19;17;22800;0
+26/05/2025;Papeterie;Stylo;74;12;77700;0
+02/06/2025;Boissons;Eau 1,5 L;16;38;4800;4
+02/06/2025;Boissons;Jus d'ananas;17;58;12750;2
+02/06/2025;Boissons;bissap;19;73;22800;3
+02/06/2025;Épicerie;Riz 5 kg;87;27;130500;0
+02/06/2025;Épicerie;Attiéké;18;37;24300;2
+02/06/2025;Épicerie;Sucre 1 kg;39;15;17550;0
+02/06/2025;Épicerie;Huile 1 L;1;45;300;2
+02/06/2025;Hygiène;Savon;3;7;3150;4
+02/06/2025;Hygiène;Dentifrice;88;30;39600;0
+02/06/2025;Hygiène;Lessive;50;22;67500;0
+02/06/2025;Papeterie;Cahier;12;7;14400;0
+02/06/2025;Papeterie;Stylo;43;29;45150;0
+09/06/2025;Boissons;Eau 1,5 L;2;66;600;1
+09/06/2025;Boissons;Jus d'ananas;84;76;63000;0
+09/06/2025;Boissons;Bissap;14;69;16800;5
+09/06/2025;Épicerie;Riz 5 kg;49;17;73500;0
+05/05/2025;Papeterie;Stylo;89;24;93450;0
+09/06/2025;Épicerie;Attiéké;80;23;108000;0
+09/06/2025;Épicerie;Sucre 1 kg;38;37;17100;0
+09/06/2025;Épicerie;Huile 1 L;19;41;5700;0
+09/06/2025;Hygiène;Savon;84;19;88200;0
+09/06/2025;Hygiène;Dentifrice;66;30;29700;0
+09/06/2025;Hygiène;Lessive;80;14;108000;0
+09/06/2025;Papeterie;Cahier;47;17;56400;0
+09/06/2025;Papeterie;Stylo;46;41;48300;0
+16/06/2025;Boissons;Eau 1,5 L;16;71;4800;4
+16/06/2025;Boissons;Jus d'ananas;21;25;15750;1
+16/06/2025;Boissons;Bissap;16;47;19200;3
+16/06/2025;Épicerie;Riz 5 kg;24;32;36000;0
+16/06/2025;Épicerie;Attiéké;2;26;2700;5
+16/06/2025;Épicerie;Sucre 1 kg;29;6;13050;0
+16/06/2025;Épicerie;Huile 1 L;70;37;21000;0
+16/06/2025;Hygiène;Savon;82;37;86100;0
+16/06/2025;Hygiène;Dentifrice;22;11;9900;2
+16/06/2025;Hygiène;Lessive;55;45;74250;0
+31/03/2025;Épicerie;Riz 5 kg;73;13;109500;0
+16/06/2025;Papeterie;Cahier;39;41;46800;0
+16/06/2025;Papeterie;Stylo;23;32;24150;0
+23/06/2025;Boissons;Eau 1,5 L;12;52;3600;2
+23/06/2025;Boissons;Jus d'ananas;11;79;8250;4
+23/06/2025;Boissons;Bissap;15;38;18000;4
+23/06/2025;Épicerie;Riz 5 kg;36;34;54000;0
+23/06/2025;Épicerie;Attiéké;70;24;94500;0
+23/06/2025;Épicerie;Sucre 1 kg;22;43;9900;2
+23/06/2025;Épicerie;Huile 1 L;37;38;11100;0
+23/06/2025;Hygiène;Savon;86;18;90300;0
+23/06/2025;Hygiène;Dentifrice;78;14;35100;0
+23/06/2025;Hygiène;Lessive;29;22;39150;0
+23/06/2025;Papeterie;Cahier;30;39;36000;0
+23/06/2025;Papeterie;Stylo;62;20;65100;0
+30/06/2025;Boissons;Eau 1,5 L;8;72;2400;5
+30/06/2025;Boissons;Jus d'ananas;3;51;2250;4
+30/06/2025;Boissons;Bissap;47;28;56400;0
+30/06/2025;Épicerie;Riz 5 kg;31;44;46500;0
+30/06/2025;Épicerie;Attiéké;69;28;93150;0
+30/06/2025;Épicerie;Sucre 1 kg;17;17;7650;0
+30/06/2025;Épicerie;Huile 1 L;80;37;24000;0
+30/06/2025;Hygiène;Savon;68;35;71400;0
+30/06/2025;Hygiène;Dentifrice;41;34;18450;0
+30/06/2025;Hygiène;Lessive;15;27;20250;1
+30/06/2025;Papeterie;Cahier;63;25;75600;0
+30/06/2025;Papeterie;Stylo;47;37;49350;0
+07/07/2025;Boissons;Eau 1,5 L;19;63;5700;1
+07/07/2025;Boissons;Jus d'ananas;20;62;15000;4
+07/07/2025;Boissons;Bissap;9;76;10800;5
+07/07/2025;Épicerie;Riz 5 kg;31;5;46500;0
+07/07/2025;Épicerie;Attiéké;19;40;25650;4
+07/07/2025;Épicerie;Sucre 1 kg;40;23;18000;0
+07/07/2025;Épicerie;Huile 1 L;39;8;11700;0
+07/07/2025;Hygiène;Savon;24;;25200;0
+07/07/2025;Hygiène;Dentifrice;9;29;4050;0
+07/07/2025;Hygiène; Lessive;83;41;112050;0
+07/07/2025;Papeterie;Cahier;2;37;2400;1
+07/07/2025;Papeterie;Stylo;38;17;39900;0
+14/07/2025;Boissons;Eau 1,5 L;4;51;1200;3
+14/07/2025;Boissons;Jus d'ananas;2;42;1500;1
+14/07/2025;Boissons;Bissap;79;29;94800;0
+14/07/2025;Épicerie;Riz 5 kg;58;13;87000;0
+14/07/2025;Épicerie;Attiéké;25;18;33750;0
+14/07/2025;Épicerie;Sucre 1 kg;54;14;24300;0
+14/07/2025;Épicerie;Huile 1 L;20;34;6000;1
+14/07/2025;Hygiène; Savon;52;24;54600;0
+14/07/2025;Hygiène;Dentifrice;49;11;22050;0
+14/07/2025;Hygiène;Lessive;13;12;17550;0
+14/07/2025;Papeterie;Cahier;52;44;62400;0
+14/07/2025;Papeterie;Stylo;19;26;19950;0
+21/07/2025;Boissons;Eau 1,5 L;56;76;16800;0
+21/07/2025;Boissons; Jus d'ananas;67;63;50250;0
+21/07/2025;Boissons;Bissap;4;70;4800;4
+21/07/2025;Épicerie;Riz 5 kg;51;25;76500;0
+21/07/2025;Épicerie;Attiéké;71;21;95850;0
+21/07/2025;Épicerie;Sucre 1 kg;39;37;17550;0
+21/07/2025;Épicerie;Huile 1 L;69;19;20700;0
+21/07/2025;Hygiène;Savon;11;26;11550;0
+21/07/2025;Hygiène;Dentifrice;16;11;7200;3
+21/07/2025;Hygiène;Lessive;85;16;114750;0
+21/07/2025;Papeterie;Cahier;33;12;39600;0
+21/07/2025;Papeterie;Stylo;13;16;13650;5
+28/07/2025;Boissons;Eau 1,5 L;5;55;1500;5
+28/07/2025;Boissons;Jus d'ananas;37;23;27750;0
+28/07/2025;Boissons;Bissap;79;71;94800;0
+28/07/2025;Épicerie;Riz 5 kg;15;11;22500;2
+28/07/2025;Épicerie;Attiéké;88;41;118800;0
+28/07/2025;Épicerie;Sucre 1 kg;8;;3600;4
+28/07/2025;Épicerie;Huile 1 L;48;29;14400;0
+28/07/2025;Hygiène;Savon;55;44;57750;0
+28/07/2025;Hygiène;Dentifrice;8;8;3600;0
+28/07/2025;Hygiène;Lessive;79;26;106650;0
+28/07/2025;Papeterie;Cahier;57;14;68400;0
+28/07/2025;Papeterie;Stylo;17;15;17850;0
+04/08/2025;Boissons;Eau 1,5 L;34;29;10200;0
+04/08/2025;Boissons;Jus d'ananas;53;42;39750;0
+05/05/2025;Épicerie;Sucre 1 kg;8;29;3600;3
+04/08/2025;Boissons;Bissap;15;71;18000;1
+04/08/2025;Épicerie;Riz 5 kg;12;31;18000;0
+04/08/2025;Épicerie;Attiéké;76;9;102600;0
+04/08/2025;Épicerie;Sucre 1 kg;87;39;39150;0
+04/08/2025;Épicerie;Huile 1 L;61;41;18300;0
+04/08/2025;Hygiène;Savon;5;20;5250;1
+04/08/2025;Hygiène;Dentifrice;15;14;6750;0
+04/08/2025;Hygiène;Lessive;18;44;24300;3
+04/08/2025;Papeterie;Cahier;52;19;62400;0
+04/08/2025;Papeterie;Stylo;10;22;10500;0
+11/08/2025;Boissons;Eau 1,5 L;63;20;18900;0
+11/08/2025;Boissons;Jus d'ananas;9;42;6750;3
+11/08/2025;Boissons;Bissap;34;42;40800;0
+11/08/2025;Épicerie;Riz 5 kg;35;42;52500;0
+11/08/2025;Épicerie;Attiéké;23;8;31050;0
+11/08/2025;Épicerie;Sucre 1 kg;84;15;37800;0
+11/08/2025;Épicerie;Huile 1 L;41;43;12300;0
+11/08/2025;Hygiène;Savon;64;41;67200;0
+11/08/2025;Hygiène; Dentifrice;88;31;39600;0
+11/08/2025;Hygiène;Lessive;66;32;89100;0
+11/08/2025;Papeterie;Cahier;85;30;102000;0
+11/08/2025;Papeterie;Stylo;25;32;26250;3
+18/08/2025;Boissons;Eau 1,5 L;6;29;1800;2
+18/08/2025;Boissons;Jus d'ananas;19;35;14250;2
+18/08/2025;Boissons;Bissap;34;51;40800;0
+18/08/2025;Épicerie;Riz 5 kg;73;36;109500;0
+18/08/2025;Épicerie;Attiéké;19;43;25650;0
+18/08/2025;Épicerie;Sucre 1 kg;22;44;9900;0
+18/08/2025;Épicerie;Huile 1 L;23;43;6900;0
+18/08/2025;Hygiène;Savon;64;14;67200;0
+18/08/2025;Hygiène;Dentifrice;63;9;28350;0
+18/08/2025;Hygiène;Lessive;55;6;74250;0
+18/08/2025;Papeterie;Cahier;83;19;99600;0
+18/08/2025;Papeterie;Stylo;51;34;53550;0
+25/08/2025;Boissons;Eau 1,5 L;2;50;600;3
+25/08/2025;Boissons;Jus d'ananas;0;63;0;5
+25/08/2025;Boissons;Bissap;2;68;2400;2
+25/08/2025;Épicerie;Riz 5 kg;24;45;36000;3
+25/08/2025;Épicerie;Attiéké;18;32;24300;2
+25/08/2025;Épicerie;Sucre 1 kg;13;18;5850;0
+25/08/2025;Épicerie;Huile 1 L;45;17;13500;0
+25/08/2025;Hygiène;Savon;86;34;90300;0
+25/08/2025;Hygiène;Dentifrice;10;9;4500;0
+25/08/2025;Hygiène;Lessive;19;11;25650;2
+25/08/2025;Papeterie;Cahier;49;21;58800;0
+25/08/2025;Papeterie;Stylo;70;43;73500;0
+01/09/2025;Boissons;Eau 1,5 L;69;;20700;0
+01/09/2025;Boissons;Jus d'ananas;0;71;0;2
+01/09/2025;Boissons;Bissap;10;21;12000;0
+01/09/2025;Épicerie;Riz 5 kg;11;24;16500;3
+01/09/2025;Épicerie;Attiéké;43;16;58050;0
+01/09/2025;Épicerie;sucre 1 kg;14;25;6300;5
+01/09/2025;Épicerie;Huile 1 L;10;38;3000;0
+01/09/2025;Hygiène;Savon;51;28;53550;0
+01/09/2025;Hygiène;Dentifrice;70;34;31500;0
+01/09/2025;Hygiène;Lessive;34;16;45900;0
+01/09/2025;Papeterie;Cahier;21;33;25200;0
+01/09/2025;Papeterie;Stylo;58;28;60900;0
+08/09/2025;Boissons;Eau 1,5 L;9;34;2700;1
+08/09/2025;Boissons;Jus d'ananas;8;74;6000;5
+08/09/2025;Boissons;Bissap;64;66;76800;0
+08/09/2025;Épicerie;riz 5 kg;39;38;58500;0
+08/09/2025;Épicerie;Attiéké;1;44;1350;5
+08/09/2025;Épicerie;Sucre 1 kg;80;10;36000;0
+08/09/2025;Épicerie;Huile 1 L;8;33;2400;0
+08/09/2025;Hygiène;Savon;15;37;15750;0
+08/09/2025;Hygiène;Dentifrice;51;16;22950;0
+08/09/2025;Hygiène;Lessive;0;25;0;1
+08/09/2025;Papeterie;Cahier;15;37;18000;0
+08/09/2025;Papeterie;Stylo;66;7;69300;0

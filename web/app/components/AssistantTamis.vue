@@ -82,7 +82,7 @@ async function envoyer() {
 
 <template>
   <div class="assistant">
-    <button ref="bouton" class="bulle" :class="{ ouvert }" type="button" :aria-expanded="ouvert" :aria-controls="id" :aria-label="ouvert ? 'Fermer l\'aide' : 'Aide'" title="Une question ?" @click="ouvrir">
+    <button ref="bouton" class="bulle" data-visite="aide" :class="{ ouvert }" type="button" :aria-expanded="ouvert" :aria-controls="id" :aria-label="ouvert ? 'Fermer l\'aide' : 'Aide'" title="Une question ?" @click="ouvrir">
       <X v-if="ouvert" :size="24" :stroke-width="2" aria-hidden="true" />
       <span v-else class="points" aria-hidden="true"><i /><i /><b>?</b><i /><i /></span>
     </button>

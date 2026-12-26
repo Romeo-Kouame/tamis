@@ -55,7 +55,7 @@ L'utilisateur indique la décision à prendre ou la question à résoudre.
 
 ### F2. Import
 
-- Formats acceptés : CSV et Excel (`.xlsx`).
+- Formats acceptés : CSV, TSV, Excel (`.xlsx`), LibreOffice (`.ods`) et JSON.
 - Détection automatique de l'encodage, du séparateur et du type de chaque colonne.
 - Aperçu des premières lignes ; les types détectés sont modifiables.
 - Si un classeur contient plusieurs feuilles, l'utilisateur en choisit une.
@@ -283,6 +283,18 @@ Ajouté le 26 décembre 2026 : se reconnecter demandait un nouvel e-mail et un c
 - **Google** : « Continuer avec Google ». Même adresse, même compte. Tamis ne demande à Google que l'adresse.
 - **Clé d'accès** : empreinte, visage ou code de l'appareil, proposée après un code. Le propriétaire peut aussi en créer une, dans le quart d'heure qui suit son mot de passe.
 - **Garder la main** : « Mon compte » liste les clés, les retire, et ferme les autres sessions.
+
+### F26. Commencer sans effort
+
+Ajouté le 26 décembre 2026 : une page vide et un fichier à préparer arrêtaient les débutants.
+
+- **Exemples** : quatre jeux fictifs (ventes, stock, dépenses, notes d'élèves), à analyser en un clic, avec leur question. Un essai compte comme une analyse.
+- **Modèles** : les mêmes colonnes, vides, dans un classeur Excel. Chaque titre explique ce qu'il faut écrire.
+- **Coller un tableau** : copier dans un tableur, coller sur la page.
+- **Lien Google Sheets** : seulement une feuille ouverte à tous ceux qui ont le lien. Tamis en lit une copie, une fois.
+- **Regard avant l'envoi** : le navigateur lit le début du fichier et signale les colonnes sans titre, vides ou en double, les titres absents, une ligne de total, les informations personnelles. Il prévient sans jamais bloquer.
+- **Questions selon l'activité** : trois pour le commerce, trois pour les études, trois pour une association. Un fichier choisi les remplace par des questions sur ses colonnes.
+- **Visite guidée** : quatre repères à la première connexion, à revoir depuis « Mon compte ».
 
 ## 6. Place de l'IA
 

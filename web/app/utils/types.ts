@@ -55,7 +55,7 @@ export type EtatTache = 'queued' | 'running' | 'awaiting_review' | 'completed' |
 export type EtapeTache = 'import' | 'diagnose' | 'propose' | 'clean' | 'analyze' | 'decide' | 'export'
 export interface Tache {
   id: string, status: EtatTache, step: EtapeTache, waiting_for: 'sheet' | 'types' | 'corrections' | null, position: number | null
-  mode: 'review' | 'auto', objective: string, ai: boolean, file: { name: string, format: string, bytes: number }
+  mode: 'review' | 'auto', objective: string, ai: boolean, file: { name: string, format: 'csv' | 'xlsx' | 'ods' | 'json', bytes: number }
   rows: number | null, quality: { before: number | null, after: number | null }, error: { code: string, message: string } | null
   created_at: string, finished_at: string | null, expires_at: string | null
 }

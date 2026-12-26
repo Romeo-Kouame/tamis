@@ -71,6 +71,7 @@ async function dernierCode(rang: number) {
 async function onglet() {
   const contexte = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce', locale: 'fr-FR' })
   await contexte.addInitScript(() => localStorage.setItem('tamis-cookies', JSON.stringify({ choix: 'non', le: Date.now() })))
+  await contexte.addInitScript(() => localStorage.setItem('tamis-visite', '1'))
   const p = await contexte.newPage()
   p.on('pageerror', e => erreurs.push(e.message))
   return p
@@ -144,6 +145,34 @@ test('un compte analyse son fichier et suit ce qui lui reste', async () => {
   await panneau.getByRole('link', { name: 'Mon compte' }).click()
   await page.locator('main').getByText('Il vous reste 4\u00a0analyses aujourd\'hui').waitFor()
   await page.locator('main').getByText(AWA).waitFor()
+})
+
+test('la visite guidée se relance depuis Mon compte et se passe au clavier', async () => {
+  await page.locator('main').getByRole('link', { name: /^Visite guidée/ }).click()
+  const visite = page.locator('dialog.visite')
+  await visite.getByRole('heading', { name: 'Lancez une analyse ici' }).waitFor()
+  await page.keyboard.press('Enter')
+  await visite.getByRole('heading', { name: 'Votre compte est ici' }).waitFor()
+  await page.keyboard.press('Escape')
+  await visite.waitFor({ state: 'hidden' })
+  assert.equal(new URL(page.url()).search, '')
+})
+
+test('un exemple, puis un tableau collé, remplissent le formulaire', async () => {
+  await page.goto(`${SITE}/analyses/nouvelle?exemple=notes`)
+  await page.getByText('exemple-notes.csv').waitFor()
+  assert.match(await page.getByRole('textbox', { name: 'Votre question' }).inputValue(), /^Dans quelle matière/)
+  await page.getByRole('heading', { name: 'Votre fichier a l\'air prêt' }).waitFor()
+  await page.getByRole('button', { name: 'Coller un tableau' }).click()
+  await page.getByLabel('Vos cellules').fill('Ville\t\tVente\nMan\t3\t1200\nGôh\t4\t900')
+  await page.getByRole('button', { name: 'Utiliser ce tableau' }).click()
+  await page.getByText('tableau-colle.csv').waitFor()
+  await page.getByText('Une colonne sans titre').waitFor()
+  await page.getByRole('button', { name: 'Lien Google Sheets' }).click()
+  await page.getByLabel('Lien de partage').fill('https://exemple.org/feuille')
+  await page.getByRole('button', { name: 'Lire la feuille' }).click()
+  await page.getByText('Collez le lien de partage').waitFor()
+  await page.getByRole('button', { name: 'Annuler' }).click()
 })
 
 test('les pages du propriétaire restent fermées à un compte', async () => {

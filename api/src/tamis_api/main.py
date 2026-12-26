@@ -23,6 +23,7 @@ from tamis_api import (
     followups,
     helpdesk,
     jobs,
+    links,
     members,
     overview,
     passkeys,
@@ -53,8 +54,8 @@ JSON_SECONDS = 10
 # Une réponse ouverte dans un navigateur ne charge ni n'exécute rien.
 NOTHING = b"default-src 'none'; frame-ancestors 'none'"
 DESCRIPTION = """
-Envoyez un fichier CSV ou Excel et une question. Tamis nettoie, analyse, puis recommande en montrant
-ses preuves.
+Envoyez un fichier CSV, Excel, LibreOffice ou JSON et une question. Tamis nettoie, analyse,
+puis recommande en montrant ses preuves.
 
 1. `POST /v1/jobs` : envoyez le fichier avec votre clé. Vous recevez un numéro.
 2. `GET /v1/jobs/{id}` : suivez l'état toutes les 2 à 5 secondes.
@@ -186,6 +187,7 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
         responses={code: {"model": ErrorBody, "description": d} for code, d in ERRORS.items()},
     )
     v1.include_router(jobs.router)
+    v1.include_router(links.router)
     v1.include_router(recipes.router)
     v1.include_router(results.router)
     v1.include_router(followups.router)
@@ -215,6 +217,6 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
         allow_origins=[settings.web_origin],
         allow_methods=["GET", "POST"],
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
-        expose_headers=["X-Request-ID", "Retry-After", "X-File-Size"],
+        expose_headers=["X-Request-ID", "Retry-After", "X-File-Size", "Content-Disposition"],
     )
     return app

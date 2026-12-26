@@ -16,6 +16,7 @@ before(async () => {
   contexte = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: 'light', reducedMotion: 'reduce', acceptDownloads: true })
   // La question sur les cookies a son propre test, dans un contexte neuf.
   await contexte.addInitScript(() => localStorage.setItem('tamis-cookies', JSON.stringify({ choix: 'non', le: Date.now() })))
+  await contexte.addInitScript(() => localStorage.setItem('tamis-visite', '1'))
   p = await contexte.newPage()
   p.on('pageerror', e => erreurs.push(e.message))
 })
