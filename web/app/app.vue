@@ -16,7 +16,8 @@ watch(useCompte(), (compte) => {
 /* Une visite par personne et par jour, comptée par le serveur sans rien garder sur l'appareil. Les pages privées et les robots n'en font pas partie.
    Avec elle part la famille de sites d'où l'on vient, sauf si les cookies ont été refusés. */
 onMounted(() => {
-  const source = origineDe(location.href, document.referrer)
+  // Au démarrage, Nuxt retire un instant les paramètres de la barre d'adresse : la route, elle, les garde.
+  const source = origineDe(location.origin + route.fullPath, document.referrer)
   // La marque du lien a servi : sans elle, l'adresse recopiée ailleurs ne ment pas.
   if ('de' in route.query) void router.replace({ query: { ...route.query, de: undefined }, hash: route.hash })
   setTimeout(async () => {
