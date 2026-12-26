@@ -46,6 +46,8 @@
   --large: clamp(1160px, 82vw, 1520px);
   /* Hauteur de l'en-tête, qui reste en haut de l'écran. */
   --nav: 64px;
+  /* Hauteur de la frise des étapes, quand la page en a une. */
+  --repere: 0px;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -54,17 +56,29 @@
 @media (min-width: 1000px) { :root { --nav: 80px; } }
 /* Écran très bas ou page très agrandie : l'en-tête défile avec le reste, pour laisser la place au texte. */
 @media (max-height: 430px) { :root { --nav: 0px; } }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + 20px); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + var(--repere) + 20px); }
+html:has(.frise) { --repere: 56px; }
+@media (max-height: 430px) { html:has(.frise) { --repere: 0px; } }
 /* Une barre qui reste à l'écran ne cache jamais l'élément choisi au clavier. */
 html:has(.fin) { scroll-padding-bottom: 150px; }
-html:has(.barre-action) { scroll-padding-block: calc(var(--nav) + 130px) 150px; }
-@media (min-width: 1100px) and (min-height: 760px) { html:has(.tdb) { scroll-padding-top: calc(var(--nav) + 134px); } }
+html:has(.barre-action) { scroll-padding-block: calc(var(--nav) + var(--repere) + 130px) 150px; }
+@media (min-width: 1100px) and (min-height: 760px) { html:has(.tdb) { scroll-padding-top: calc(var(--nav) + var(--repere) + 134px); } }
 body {
   margin: 0;
   background: var(--fond);
   color: var(--encre);
   font: clamp(16px, 14px + .2vw, 18px)/1.55 "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
 }
+/* Le fond de toutes les pages : la toile du tamis vue de près, avec quelques grains retenus, et deux lueurs.
+   Il ne bouge pas avec la page, et s'efface au centre pour laisser lire le texte. */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background: radial-gradient(52vw 60vh at 100% 0, var(--lueur), transparent 72%), radial-gradient(46vw 56vh at 0 100%, light-dark(#6fd3ff, #2a6bd6), transparent 72%); opacity: light-dark(.17, .3); }
+body::after {
+  background: var(--action); opacity: .2;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cpath d='M0 0L144 144M72 0L144 72M0 72L72 144M144 0L0 144M72 0L0 72M144 72L72 144' stroke='%23000' stroke-opacity='.55' fill='none'/%3E%3Cg%3E%3Ccircle cx='72' cy='72' r='6'/%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3Ccircle cx='108' cy='108' r='4.5'/%3E%3Ccircle cx='108' cy='36' r='2.5'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 144px 144px, linear-gradient(90deg, #000, #0000001f 14% 86%, #000);
+  mask-composite: intersect;
+}
+@media print { body::before, body::after { display: none; } }
 h1, h2, h3, p, dl, dd, ol { margin: 0; }
 i { font-style: normal; }
 ol { padding: 0; list-style: none; }
@@ -136,6 +150,15 @@ main { overflow-x: clip; }
 .champ :is(input, textarea, select) { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--champ); border-radius: 10px; background: var(--surface); color: var(--encre); font: inherit; font-weight: 400; }
 .champ :is(input, textarea)::placeholder { color: var(--gris); }
 .champ .aide { font-weight: 400; font-size: 14px; color: var(--gris); }
+/* La case d'accord d'un formulaire, et le piège à robots : invisible, hors du parcours au clavier. */
+.accord { display: flex; align-items: flex-start; gap: 14px; text-align: left; cursor: pointer; }
+.accord input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--action); }
+.accord a { font-weight: 600; }
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* L'avion décolle quand le message part vraiment, et revient s'il échoue. */
+.envoi svg { transition: transform .45s var(--sortie); }
+.envoi:hover:enabled svg { transform: translate(3px, -3px) rotate(6deg); }
+.envoi.parti svg { transform: translate(90px, -60px) rotate(14deg) scale(.6); opacity: 0; transition: transform .7s cubic-bezier(.5, -.3, .7, .4), opacity .25s .4s; }
 .erreur { color: var(--err); }
 .avis { padding: 14px 18px; border-radius: 10px; background: var(--brume); }
 .avis.erreur { background: var(--err-f); }

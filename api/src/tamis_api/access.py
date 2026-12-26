@@ -43,6 +43,8 @@ class Services:
         self.questions = RateLimiter(30, 3600)
         self.ai_choices = RateLimiter(20, 3600)
         self.key_requests = RateLimiter(3, 3600)
+        self.messages = RateLimiter(3, 3600)
+        self.subscriptions = RateLimiter(6, 3600)
 
 
 def services(request: Request) -> Services:

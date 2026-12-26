@@ -283,7 +283,8 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `POST /v1/file-tokens` | Jeton à usage unique pour un envoi ou un téléchargement (propriétaire) |
 | `POST /v1/session`, `DELETE /v1/session` | Connexion et déconnexion (propriétaire) |
 | `GET /v1/key-requests`, `DELETE /v1/key-requests/{id}` | Lire et effacer les demandes de clé (propriétaire) |
-| `POST /v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/visits` ; `GET /v1/visits` | Pages publiques : seul le relais du site peut les appeler |
+| `GET /v1/messages`, `DELETE /v1/messages/{id}`, `GET /v1/subscribers` | Lire et effacer les messages, lire les inscrits aux nouvelles (propriétaire) |
+| `POST /v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits` | Pages publiques : seul le relais du site peut les appeler |
 | `GET /health` | État du service |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
@@ -385,15 +386,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 145 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 155 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 94 % | 94 % |
-| Par sens seulement | 71 % | 78 % |
+| Par mots seulement | 92 % | 94 % |
+| Par sens seulement | 69 % | 69 % |
 | Les deux | 94 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : égalité sur le premier jeu, une question de moins sur le second. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 
@@ -418,6 +419,7 @@ Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et
 | Page `/docs` de l'API | Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé |
 | Lien partagé | Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après `#`, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections |
 | Demande de clé | Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus |
+| Contact et nouvelles | Mêmes protections : 3 messages et 6 inscriptions par heure et par adresse, 200 messages et 5 000 inscrits au plus. L'inscription et la désinscription répondent toujours la même chose : elles ne disent à personne qui est inscrit |
 | Journaux | Identifiants et durées seulement, jamais de données ni de clés |
 | Dépendances | Alertes et mises à jour automatiques par Dependabot |
 

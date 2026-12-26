@@ -29,7 +29,7 @@ defineExpose({
 <template>
   <FenetreModale ref="fenetre" :titre="titre" :verrou="occupe">
     <p>{{ texte }}</p>
-    <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
+    <AvisErreur v-model="souci" />
     <div class="rang fin">
       <button class="btn" type="button" autofocus :disabled="occupe" @click="fenetre?.fermer()">Annuler</button>
       <button class="btn danger" type="button" :disabled="occupe" @click="confirmer">{{ occupe ? 'Un instant…' : action }}</button>

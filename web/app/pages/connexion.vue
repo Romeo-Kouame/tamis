@@ -1,4 +1,6 @@
 <script setup lang="ts">
+/* Une page nue : ni pied de page, ni bouton flottant. Rien ne recouvre le formulaire. */
+definePageMeta({ nu: true })
 useSeoMeta({ title: 'Connexion', description: 'Accès du propriétaire de Tamis.', robots: 'noindex' })
 const compte = useCompte(), route = useRoute(), { appeler, patienter } = useApi()
 const email = ref(''), motDePasse = ref('')
@@ -36,39 +38,62 @@ async function envoyer() {
 </script>
 
 <template>
-  <div class="w page">
-    <div class="texte">
-      <div class="tamis"><SculptureGrains forme="cadenas" /></div>
-      <h1>Votre espace d'analyse</h1>
-      <p>Cet accès est <mark>réservé au propriétaire</mark> de Tamis. Pour voir une analyse complète sans compte, ouvrez la <NuxtLink to="/demo">démo</NuxtLink>. Pour utiliser l'API, <NuxtLink to="/demander-une-cle">demandez une clé</NuxtLink>. La <NuxtLink to="/documentation">documentation</NuxtLink> explique comment faire.</p>
-    </div>
-    <form @submit.prevent="envoyer">
+  <div class="page">
+    <div class="tamis"><SculptureGrains forme="cadenas" /></div>
+    <form class="verre" @submit.prevent="envoyer">
+      <div>
+        <h1>Votre espace d'analyse</h1>
+        <p>Accès réservé au propriétaire de Tamis.</p>
+      </div>
       <label class="champ">Email<input v-model="email" type="email" name="email" autocomplete="username" required maxlength="254" :aria-invalid="!!souci"></label>
       <label class="champ">Mot de passe<input ref="champ" v-model="motDePasse" type="password" name="password" autocomplete="current-password" required maxlength="200" :aria-invalid="!!souci"></label>
-      <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
-      <button class="btn principal" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? 'Connexion…' : 'Se connecter' }}</button>
-      <p v-if="dort" class="petit muet" role="status">Le serveur s'endort quand personne ne l'utilise. Il répond en général en moins d'une minute.</p>
+      <button class="btn citron" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? 'Connexion…' : 'Se connecter' }}</button>
+      <!-- Une seule ligne à la fois sous le bouton : le panneau garde sa taille, et la page ne défile pas. -->
+      <AvisErreur v-if="souci" v-model="souci" />
+      <p v-else-if="dort" class="note" role="status">Le serveur s'endort quand personne ne l'utilise. Il répond en général en moins d'une minute.</p>
+      <p v-else class="note">Pas de compte ? <NuxtLink to="/demo">Voyez la démo</NuxtLink> ou <NuxtLink to="/demander-une-cle">demandez une clé</NuxtLink>.</p>
     </form>
   </div>
 </template>
 
 <style scoped>
-.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px 96px; align-items: center; padding-block: clamp(48px, 9vw, 120px); }
-.texte { display: grid; gap: 18px; }
-.texte p { max-width: 52ch; font-size: 18px; }
-form { display: grid; gap: 20px; }
-.tamis { display: none; }
-/* Sur ordinateur, deux moitiés : le tamis à gauche, le formulaire à droite. */
-@media (min-width: 1000px) {
-  .page { grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr); gap: 0; max-width: none; padding: 0; min-height: calc(100svh - var(--nav)); align-items: stretch; }
-  .texte { --action: #fff; position: relative; align-content: start; padding: clamp(56px, 6vw, 112px) 40px 56px max(3vw, (100vw - var(--large)) / 2); --marque: #ffffff2b; background: radial-gradient(75% 60% at 55% 72%, var(--lueur), transparent 75%), var(--indigo); color: #fff; }
-  /* Cette moitié s'étend et devient le haut de la page des analyses. */
-  :root:not(.change-theme) .texte { view-transition-name: scene; }
-  .texte > :not(.tamis) { position: relative; max-width: 460px; }
-  .texte h1 { font-size: clamp(40px, 3.3vw, 60px); }
-  .tamis { display: block; min-height: 300px; }
-  .texte { grid-template-rows: auto auto minmax(300px, 1fr); }
-  form { width: min(440px, 100%); padding: 40px 32px; place-self: center; }
+/* Tout tient dans l'écran : le cadenas de grains remplit la scène et passe derrière une plaque de verre. */
+.page {
+  position: relative; isolation: isolate; display: grid; align-items: center; overflow: clip;
+  min-height: calc(100svh - var(--nav)); padding: 20px max(16px, 3vw, (100vw - var(--large)) / 2);
+  background: radial-gradient(58vw 74% at 44% 46%, var(--lueur), transparent 78%), var(--indigo); color: #fff;
 }
-@media (max-width: 820px) { .page { grid-template-columns: minmax(0, 1fr); } }
+:root:not(.change-theme) .page { view-transition-name: scene; }
+.page::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 0L18 18M18 0L0 18M0 .5H18M0 17.5H18' stroke='%23aab1ff' stroke-opacity='.55' fill='none'/%3E%3C/svg%3E") 0 0 / 18px 18px; }
+/* Le cadenas glisse sous le bord du verre ; deux lueurs, derrière, montrent que la plaque est translucide. */
+.tamis { position: absolute; z-index: -1; inset: 0 -5% 0 0; }
+.page::before { content: ""; position: absolute; z-index: -1; right: max(-60px, (100vw - var(--large)) / 2 - 140px); width: 560px; height: 100%; background: radial-gradient(circle 190px at 78% 24%, #6fd3ffb3, transparent), radial-gradient(circle 210px at 40% 84%, #d8f24a8c, transparent); }
+.verre {
+  --action: #fff; --marque: #ffffff2b;
+  display: grid; gap: 18px; justify-self: end; width: min(440px, 100%); padding: 32px;
+  border: 1px solid #ffffff40; border-radius: 24px;
+  background: linear-gradient(150deg, #ffffff24, #ffffff08 46%), #11153e8c;
+  box-shadow: inset 0 1px 0 #ffffff5c, 0 40px 80px -32px #05071acc;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+}
+h1 { margin-bottom: 8px; font-size: clamp(28px, 2.4vw, 36px); }
+p { text-align: left; hyphens: manual; }
+.champ input { border-color: #c5caf0a6; background: #ffffff1a; color: #fff; }
+.champ input:focus-visible { background: #ffffff2b; }
+/* Un champ rempli par le navigateur garde la couleur du verre. */
+.champ input:is(:autofill, :-webkit-autofill) { -webkit-text-fill-color: #fff; caret-color: #fff; box-shadow: inset 0 0 0 40px #2b3270; }
+.btn { width: 100%; min-height: 52px; }
+.verre :focus-visible { outline-color: #fff; }
+.note { min-height: 44px; font-size: 15px; }
+@media (max-width: 999px) {
+  .tamis { inset: 0 -20% 0 -20%; }
+  .verre { justify-self: center; padding: 28px 24px; }
+}
+@media (max-height: 640px) {
+  .page { padding-block: 10px; }
+  .verre { gap: 12px; padding-block: 20px 14px; }
+  h1 { margin-bottom: 2px; font-size: 26px; }
+  .btn { min-height: 48px; }
+}
+@media (prefers-reduced-transparency: reduce) { .verre { background: #171b48; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 </style>

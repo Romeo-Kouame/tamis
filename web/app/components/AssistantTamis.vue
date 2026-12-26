@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* L'assistant : questions fréquentes sans IA, questions libres par l'API. La conversation reste dans cette page. */
-import { ArrowUp, MessageCircleQuestion, X } from '@lucide/vue'
+import { ArrowUp, CircleHelp, X } from '@lucide/vue'
 
 interface Source { title: string, place: string, url: string, text: string }
 /** Un passage trouvé par la recherche. Il garde son numéro : ceux que l'IA n'utilise pas tombent, les autres deviennent des sources. */
@@ -82,8 +82,8 @@ async function envoyer() {
 <template>
   <div class="assistant">
     <button ref="bouton" class="bulle" :class="{ ouvert }" type="button" :aria-expanded="ouvert" :aria-controls="id" @click="ouvrir">
-      <component :is="ouvert ? X : MessageCircleQuestion" :size="24" :stroke-width="1.75" aria-hidden="true" />
-      <span>{{ ouvert ? 'Fermer' : 'Une question ?' }}</span>
+      <component :is="ouvert ? X : CircleHelp" :size="24" :stroke-width="1.75" aria-hidden="true" />
+      <span>{{ ouvert ? 'Fermer' : 'Aide' }}</span>
     </button>
     <dialog :id="id" ref="boite" :aria-labelledby="`${id}-titre`" @close="fermee" @keydown.esc.stop="fermer">
       <div class="tete">

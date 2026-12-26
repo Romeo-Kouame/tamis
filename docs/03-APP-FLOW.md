@@ -20,6 +20,8 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | `/etude-de-cas` | Étude de cas | Public |
 | `/documentation` | Guide de l'API | Public |
 | `/demander-une-cle`, `/demander-une-cle/merci` | Demande de clé, puis remerciement | Public |
+| `/contact`, `/contact/merci` | Écrire à l'auteur, puis remerciement | Public |
+| `/desinscription` | Ne plus recevoir les nouvelles | Public |
 | `/partage` | Résultat ouvert par un lien, en lecture seule | Qui a le lien |
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales | Public |
 | `/connexion` | Connexion | Public |
@@ -28,11 +30,14 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | `/analyses/{id}` | Une analyse, de l'import au résultat | Propriétaire |
 | `/comparer` | Comparer deux analyses | Propriétaire |
 | `/cles` | Clés API | Propriétaire |
+| `/messages` | Messages reçus et inscrits aux nouvelles | Propriétaire |
 | Toute autre adresse | Page 404 | Public |
 
-**Menu public** : Démo, Étude de cas, Documentation, Connexion.
-**Menu connecté** : Analyses, Comparer, Clés API, Documentation, Déconnexion. Le bouton principal est « Nouvelle analyse ».
-**Pied de page** : pages légales et lien vers le code source.
+**Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
+**Menu connecté** : Analyses, Comparer, Clés API, Messages, Documentation, Déconnexion. Le bouton principal est « Nouvelle analyse ».
+**Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
+
+**Messages d'erreur** : un message passager s'efface au bout de cinq secondes, avec une barre qui montre le temps restant. Il attend tant que la souris ou le clavier est dessus. Une page qui n'a pas pu se charger garde son message et son bouton « Réessayer ».
 
 ## 2. Vue d'ensemble des parcours
 
@@ -59,11 +64,11 @@ Présente Tamis en une phrase, puis en quatre temps par une scène 3D qui suit l
 
 ### 3.2 Démo
 
-Un bandeau permanent indique : « Données fictives, résultats calculés à l'avance ». Le visiteur suit les mêmes étapes que le propriétaire.
+Un bandeau permanent indique : « Données fictives, résultats calculés à l'avance ». Le visiteur suit les mêmes étapes que le propriétaire. Une frise les montre toutes, reste sous le menu et indique où l'on est : Envoyer, Vérifier, Corriger, Analyser, Décider, Explorer, Exporter.
 
 | Action | Résultat |
 |---|---|
-| « Étape suivante », « Étape précédente » | Change d'étape sans appel au serveur |
+| Une étape de la frise, ou le bouton de suite en bas du résultat | Change d'étape sans appel au serveur. « Envoyer » et « Analyser », déjà faites, s'expliquent seulement |
 | Accepter ou refuser une correction | Le choix s'affiche. Un message précise que le résultat de la démo n'est pas recalculé. |
 | Utiliser le tableau de bord | Toutes les interactions fonctionnent, sans appel au serveur |
 | Télécharger le rapport d'exemple | Télécharge un PDF déjà prêt |
@@ -81,15 +86,17 @@ Contient un exemple complet en `curl` et en Python, les états d'une tâche, les
 | 5 échecs en 15 minutes | « Trop de tentatives. Réessayez plus tard. » |
 | Serveur en veille | « Démarrage du serveur… », avec nouvelles tentatives automatiques pendant 1 minute |
 
+La page tient dans l'écran, sans défilement, pied de page ni bouton flottant.
+
 Il n'y a ni inscription ni lien « Mot de passe oublié » : le mot de passe se change en ligne de commande.
 
 ### 3.5 Assistant
 
-Présent sur toutes les pages, y compris privées.
+Présent sur toutes les pages, sauf la connexion.
 
 | Action | Résultat |
 |---|---|
-| Clic sur « Une question ? » | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
+| Clic sur « Aide », ou « ? » sur téléphone | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
 | Clic sur une question fréquente | Réponse immédiate, avec un lien vers la page utile |
 | Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis les titres des passages trouvés, puis la réponse au fur et à mesure, signalée comme rédigée par une IA, avec ses sources |
 | Clic sur une source | Le passage utilisé s'ouvre, avec un lien vers le document complet |
@@ -107,7 +114,15 @@ Présent sur toutes les pages, y compris privées.
 | Demande valide | Page de remerciement. Un second clic n'envoie rien de plus. |
 | Plus de 3 demandes en une heure | Message clair, avec le délai |
 
-### 3.7 Résultat partagé
+### 3.7 Contact et nouvelles
+
+| Action | Résultat |
+|---|---|
+| « Envoyer le message » | Page de remerciement. Sans accord, rien ne part. |
+| « M'inscrire », en bas de page | Le formulaire laisse la place à une confirmation, avec le lien de désinscription |
+| « Me désinscrire » | L'adresse est effacée. La réponse est la même si elle n'était pas inscrite. |
+
+### 3.8 Résultat partagé
 
 | Situation | Résultat |
 |---|---|
@@ -197,7 +212,7 @@ Il n'y a pas de bouton « Tout accepter » : une correction à risque mérite d'
 
 #### D. Résultat
 
-Cinq onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
+En haut, « Vos données en bref » raconte le fichier et la boîte de questions attend à côté. Ensuite, cinq onglets, chacun avec son ancre (`#tableau-de-bord`) : la page glisse jusqu'à lui et ses filtres restent en vue. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
 
 | Onglet | Contenu |
 |---|---|
@@ -212,7 +227,7 @@ Cinq onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
 | « Voir la preuve » | Ouvre le tableau de bord déjà filtré sur le constat, avec la bonne mesure |
 | « Faire un essai », sous la décision principale | Ouvre « Et si ? » avec la bonne valeur déjà choisie |
 | Déplacer un curseur | Le total, l'écart et les barres suivent aussitôt ; l'essai est gardé dans l'adresse |
-| « Présenter » | Plein écran, une décision par écran. Flèches, espace ou glissement du doigt pour avancer ; Échap, « Quitter » ou le retour du navigateur pour fermer, sans perdre l'onglet |
+| « Présenter », sous le résumé et à côté des onglets | Plein écran, une décision par écran. Flèches, espace ou glissement du doigt pour avancer ; Échap, « Quitter » ou le retour du navigateur pour fermer, sans perdre l'onglet |
 | Cliquer sur une barre | Filtre tout le tableau de bord sur cette valeur. Plusieurs choix possibles ; un second clic la retire. |
 | Glisser sur la courbe | Sélectionne une période. Deux listes « De » et « à » font la même chose au clavier. |
 | Changer de mesure (ventes, marge…) | Les graphiques se transforment et les barres se reclassent |
@@ -263,6 +278,14 @@ Liste : nom, début de la clé, date de création, dernière utilisation, analys
 | « Effacer », sur une demande | Confirmation, puis suppression définitive |
 
 Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une autre.
+
+### 4.5 Messages
+
+| Action | Résultat |
+|---|---|
+| « Répondre » | Ouvre la messagerie du propriétaire, avec le message d'origine |
+| « Effacer » | Confirmation, puis suppression définitive |
+| « Copier les adresses », « Copier le modèle de message » | Prêts à coller dans la messagerie, adresses en copie cachée ; le modèle contient le lien de désinscription |
 
 ## 5. Parcours par API
 

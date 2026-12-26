@@ -28,16 +28,16 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
   <div>
     <CarteFichier class="carte" :corrections="toutes" :colonnes="colonnes" :reponses="reponses" />
     <h2>{{ risquees.length ? 'À valider' : 'Rien à valider' }}</h2>
-    <p v-if="risquees.length" class="muet">Ces corrections changent le sens des données. Tamis ne les applique jamais sans votre accord.</p>
+    <p v-if="risquees.length" class="muet">Ces corrections changent le sens des données. Tamis ne les applique jamais sans votre accord. Un mot souligné de points s'explique : survolez-le ou touchez-le.</p>
     <p v-else class="muet">Aucune correction ne change le sens de vos données. Vous pouvez lancer l'analyse.</p>
     <ol v-if="risquees.length" class="liste">
       <li v-for="c in risquees" :key="c.id" :class="{ oui: reponses[c.id] === true, non: reponses[c.id] === false }">
         <div class="quoi">
-          <h3>{{ c.title }}</h3>
+          <h3><MotAide :mot="c.kind">{{ c.title }}</MotAide></h3>
           <p class="muet">{{ c.reason }}</p>
           <fieldset v-if="c.options.length > 1">
             <legend class="cache">Méthode</legend>
-            <label v-for="(o, i) in c.options" :key="o.method"><input type="radio" :name="c.id" :checked="(methodes[c.id] ?? 0) === i" @change="methodes[c.id] = i"> {{ o.label }}</label>
+            <label v-for="(o, i) in c.options" :key="o.method" :data-aide="estMot(o.method) ? o.method : undefined"><input type="radio" :name="c.id" :checked="(methodes[c.id] ?? 0) === i" @change="methodes[c.id] = i"> {{ o.label }}</label>
           </fieldset>
         </div>
         <ul class="exemples num">
@@ -56,7 +56,7 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
 
     <details v-if="sures.length">
       <summary>{{ sures.length > 1 ? `${sures.length} corrections sans risque, appliquées automatiquement` : 'Une correction sans risque, appliquée automatiquement' }}</summary>
-      <dl><div v-for="c in sures" :key="c.id"><dt>{{ c.title }}</dt><dd class="muet">{{ c.reason }}</dd></div></dl>
+      <dl><div v-for="c in sures" :key="c.id"><dt><MotAide :mot="c.kind">{{ c.title }}</MotAide></dt><dd class="muet">{{ c.reason }}</dd></div></dl>
     </details>
 
     <div class="barre-action">
@@ -72,7 +72,7 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
 
 <style scoped>
 /* La carte reste visible pendant les réponses : on voit les grains tomber. */
-.carte { position: sticky; top: var(--nav); z-index: 3; margin-bottom: 36px; padding-block: 16px 12px; background: var(--fond); border-bottom: 1px solid var(--trait); }
+.carte { position: sticky; top: calc(var(--nav) + var(--repere)); z-index: 3; margin-bottom: 36px; padding-block: 16px 12px; background: var(--fond); border-bottom: 1px solid var(--trait); }
 h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
 .liste { margin-block: 20px; }
 .liste > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding-block: 26px; border-top: 1px solid var(--trait); scroll-margin-top: 40px; }

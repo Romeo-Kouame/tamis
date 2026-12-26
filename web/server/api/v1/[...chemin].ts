@@ -5,10 +5,10 @@ import { FetchError } from 'ofetch'
 const ID = '[0-9a-f-]{36}'
 const PERMIS: [string, RegExp][] = [
   ['GET', /^me$/],
-  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|visits)$/],
+  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits)$/],
   ['DELETE', /^session$/],
-  ['GET', /^(jobs|keys|key-requests)$/],
-  ['DELETE', new RegExp(`^((jobs|keys|key-requests)/${ID}|jobs/${ID}/share)$`)],
+  ['GET', /^(jobs|keys|key-requests|messages|subscribers)$/],
+  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages)/${ID}|jobs/${ID}/share)$`)],
   ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|result|dashboard|share))?$`)],
   ['POST', new RegExp(`^jobs/${ID}/(decisions|questions|compare|share)$`)],
 ]

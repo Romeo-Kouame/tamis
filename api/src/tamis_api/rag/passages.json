@@ -112,6 +112,38 @@
   "vectors": "7Bvg9vvrA+fw5fjq8ggU9Aj8BO4B6fbs+/8BBPj/BQEBAfMCCv/zCPj59v/1A/8EAvsB8vr/+/0c/Qv1AAAJAAYIC/wJ7/UE8Pj+APoG+QH56Pbv+f0G9P7w/voFAvDtCAUB+goABv0EDAQA+AEH6P7v9QELBvkH8g8F+Pr3GwDyC+rqAPMO2/Lp+gzxBQrs/hD///r08+kGDAP29f339e4M7gED+/oQ+PsM9QIE8fcB6QkKBgT36AYKB/X/AAEHDQEM/grzAwf1+QcBCP/6BALzA/8A/AP8+fj8Awf89Of8A/j7EPwJ+PII8vLvAv3s9e36AAYI9Av4Cw38CfUX//wAAvD7+gn46PMH/wD4EfkD9Pn/AOv17eP1+vD9+hwQ/A4ABfsA9v3+/PUO/RD0CgjxGPACBfv9Gvn3/Q/qIgIGCRP5EPD45er5BPf+9vr79fvtCQn5F///A/vz/fv5Af0JBfgEAQEF9v0N//AH+gAE9gj3/wT6A/8PBQAIAw/+9RPk5O/zBfvp/O/7Fv4LCQ4I+vUP+gntDhkO/Ov6BQ0NB/zwBAoLAPn96g8BBfv7Bv0C+AoKAPgXAAnzAAMKCvnuE+v4+fUGBPj//QoH+BQHAvH7AQYG7/8ACAn7EPEI+wsG+Az2AQkHBhbwBf8M8QDsAP3+BAEG9AEL/gIGBwXzAuTuBewB3gUC+fHyBQP8DgsA9/379+75+Qjw9PMG/wMN9O0D+vv0/u/jAQYLABQN+wcJ/fwC8BsAAvz/8w3t/gIbAAv++gH49QH1AwcC9P789ufzAAL4/ucHAAr/APH5CP/zBgfyCA4A/A31AgPt/P/uCwsS+vT/AwH68gEP9ef1++j99Qnu6AT52+kKDfQJ8gXvCfIB+PALAg8EJPz7+BP8+wMEDAH8+PQNF/nz+hL/APr+DQf5FfgW+PIKEf76/wMH/AwJAgQICfsDF/r49/r3D/kA/gQD9BMODgMG/gX1Cv8IDvwI/vsJ/e/+DPr9AQL///4F/gYC/f/s+f77"
  },
  {
+  "id": "fiche#comprendre-un-résultat-sans-être-spécialiste",
+  "place": "Tamis en bref",
+  "title": "Comprendre un résultat sans être spécialiste",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#comprendre-un-résultat-sans-être-spécialiste",
+  "page": "/demo",
+  "text": "En haut d'un résultat, « Vos données en bref » raconte le fichier en quelques phrases simples : de quoi il parle, les chiffres à retenir, ce qui pèse le plus, l'évolution et la confiance à lui accorder. Dans la page, un mot souligné de points s'explique au survol ou au toucher : doublon, médiane, valeur inhabituelle, score de qualité. Dans « Ligne par ligne », chaque point est une ligne du fichier, avec une phrase qui dit comment lire le graphique et ce que l'on y voit.",
+  "questions": [
+   "Que résume le petit texte en haut de l'analyse ?",
+   "Comment savoir quels nombres sont les plus marquants ?",
+   "Est-ce que je peux voir la tendance du jeu de données ?",
+   "Que signifie le soulignement quand je le survole ?",
+   "Comment chaque ligne du document est-elle décrite dans le tableau ?"
+  ],
+  "vectors": "8w3l3v/kA+rx7f/36wAU9Av5AO0I5vXp8+oDAfME/wcH//oF/A/1AgD37Q8GAO4bD/oOAQT7/gAXCQj8AQAN7gMHDfYAAPwJAAAA/gAC9/377/jy8/8N/AP2EQICA/X2AvgC7/0D+foJAwj68vcZ/QD9//sFAvb0/gMKBPL6BQT7DPryGO357/cC+Pb2Dxr6CQQJ8vrf+P7x5AwEBvz5FPX3/QIBBvsOBPz0B/jr9wcB/wb/CAb5ARQDEugUFQ7lAQcC+gAOAgr/+P8A6gv4/Pv29QAG/gXxAwAI6v/98vgA7wf+EPL8/v8G/wD1+wL4+/r/8wIC+eAFAP0C8/0OAx8JA/v49v765PMS/Qr4CBcS+wj+Cers+OXs/PsIIvsD9fX/AAryBhL1Avb/BALhFg3sBwP1Bfr7CxLuCAD+/gMG6f8ABfUA/wUFEP4O/Qb49vP0/fkH+AUA/gcNAA4EFQUNAPYGDP8C/wT89Aj++gL6BQz+BfQF/u8CDwYA+gsA3w/k6QIE9fQL8v7s7QAD+xYFCOb36/rv9QMKAPUB/vUe+PXvBAcEAf7+9PAECAIS/PQLFAT2Cu8KAQz87Q8G/fj/AwMCBv8L9gUCCQkDAfb19PYF8PwS9/r8DwT8Awf9Ae8EDO4FAQcC+wTy9QT7//wKEff5/wQP9/QS/PDu+gL5I/ARDOwB5PDg/AH9/AAGDfT5ChXjDvP55/z4+gEHCfz3//32AvYE9fbs9/n99xEE9v0NAAoODAoVAwQO9AHtDgD+9AP9/gf6/QQA8P0N9/jy9vbx+QkC9fj6BwQB+v4DBQfzEPsRA/f8B/gJ9wzx+/4ECP7nAPEFAwr79P/zAv0O/ewJ5gv4/A7w6fH3B/cW+gzp+vr39Pjo+fr8CfUR+ff2BQgF5QPx/Oga7/X2EvoDBAT/DPP0HgEU+g/6/eb2CQwBCQMBAQv5APv6+fv7/vfxDfz1AQQW+wX0BgcD7wD3C/EHCfb9Cf8GA/kCB/v7BwX+AggG7/gB/wgL+wcG"
+ },
+ {
+  "id": "fiche#trouver-quoi-demander-à-son-fichier",
+  "place": "Tamis en bref",
+  "title": "Trouver quoi demander à son fichier",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#trouver-quoi-demander-à-son-fichier",
+  "page": "/demo",
+  "text": "Dès qu'un fichier est choisi, Tamis propose des questions faites avec ses propres colonnes. Il les prépare dans le navigateur, avant l'envoi. Sur un résultat, d'autres questions sont proposées à côté du résumé.",
+  "questions": [
+   "Quelles interrogations le système crée-t-il dès que je charge mon tableau ?",
+   "Est-ce que les suggestions sont générées avant l’envoi du fichier ?",
+   "Comment les colonnes de mon document influencent les questions affichées ?",
+   "Puis-je voir d’autres propositions près du sommaire du résultat ?",
+   "Le navigateur fait-il tout le travail de création des questions ?"
+  ],
+  "vectors": "BR3h6xDuEvXn4vcB+fUK/BkADQP6/Pj8+O8K/vT8CAQMBP0DABLo+QD36RL59PMH/fsL//kF9+8Y8gP1EPwUBAH4AvL+7fwD/Pv7B/oJAAP/9fn37u0D/vz0EQICDQDvDP0M/QD5/g3/BQDz9QAB+Ab49O8B/fkI9gH7B/7zBv30DuLcA/AJ//oK8vD7DQb8A/8G8vz0+eXqBOvo+RcABAv1/vcBB/j//Pr/Gv38CwUFC/797Qf57Rn9+vsMCQrvAQH/BA0HB+EKBQcDCOn2/wHx9wj5BgD9BQQG9wcOBP0B/gIGBwH6EgUBB/cM+gT4BPf7CAoZ+gj/DQX/AfACCwYV+vIQ+gP39u339Pr2CP0VAgr4/Qr77P/y+wD3BxH0CQT5CAYK+fkFAeoU8esGFQkFHPD99/bvFeP4ARgID//7+wn08/v4Bgb9+/X2AfMP//oN9QDqCAMD8AL8Bw0G8v/zBQTw+P0JAPH5AQUJC/wVDgLrDvz8C/sI/gn19f/5EBD26hDxBwDr+fAB7/QB/Qz58gDw7Pf6+Pvc+wQH+gD0BOz27xH4CvMF5An5+uIE9AHv/f0MAO8O/QEFDfoAAPsG//cX++z0//4HCwf96wgI+u4P+/r3Aff8Bf4CBvf09wMJ+Qv7BfUIAvrm+QQKAO33/QQEE/3xA/wD/fr8CPwNFuIGCfEW5AHuCg0I9wgFDf37BAYL/P8G6wkEDvr8AxL6+fIB/fsA/vX1A+jt3Ar98AEJBAsE9wgC9/kGAg3s/BP8+Qj59PsB7fb9AQb79P7e9f328AX2/gIQCAAHAPIM+gIEBff6CAIF+/r0Af7lCfnt9fgA+f4BCv/49vcJAwz38Ob/8gcO9/b08fn1+gcY8/8O9v4E+vzo/Pn9GP4TCPgG+/3++QYCCfIh/AAG3fEQAgfs//b8GO0A+P0QBfcL9QztCAn9AvD5CAn3CgMFEQv68PD7Af7q+AQE+vzr//r9CQ0H//8B/w0N9/kE/Ab08gD89AMC8AIB/f3/8AwF"
+ },
+ {
   "id": "fiche#simuler-un-changement-de-prix-de-coût-ou-de-quantités",
   "place": "Tamis en bref",
   "title": "Simuler un changement de prix, de coût ou de quantités",
@@ -421,15 +453,47 @@
   "title": "Qui a créé Tamis",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#qui-a-créé-tamis",
   "page": "/mentions-legales",
-  "text": "Romeo Kouame. Tamis est un projet personnel. Pour le contacter, son adresse est sur la page des mentions légales.",
+  "text": "Romeo Kouame. Tamis est un projet personnel.",
   "questions": [
-   "Qui a imaginé cet outil ?",
-   "Est-ce un projet individuel ?",
-   "Comment le joindre ?",
-   "Son nom apparaît-il dans les mentions légales ?",
-   "Y a-t-il un contact officiel ?"
+   "Qui a développé cet outil ?",
+   "Quel est le nom du concepteur ?",
+   "Est-ce un projet individuel ou d’une équipe ?",
+   "D’où vient l’idée de ce logiciel ?",
+   "Le créateur travaille-t-il seul ?"
   ],
-  "vectors": "BBX05hLiDgHm8O/6B/QW9w4JDPv6AfUG8+cJ6gMODfoCBP/1E/r5Gvnz8QwO+APx/v0NCOT4DAQd9vAJBvgGAP79AvMD7P/2BPsP9/r7//30///28Q8CC/r3DQH4/ff8AwkGAPgP//oMAQb4DgH3+//6AQT1AQH9/fIEAfb/AQoV/uYNE/LxAfX8//kWDfIHFvj07/YW8v7u/eYJ+//vAQPo8OX3Cf35+/zzIhcI+AgLFfv/AAwJ7wbsBAAGAgP++gbq9AP8BgH87/z2/fz1+vf2Cvv+9/kB9/P/+/gH//37AQD7+wP0/wnzDwXvAAAJDAD//wYE/PQNCwf1BQXzBfwL4+YO6gj69vYKAAH8BwQX9/z57gEEA/7/+/wK+/4FFO4I5gEJ8/r9/AISIAP+9e769QD/+wwFDO7z/wkHCPUZ+P0B/fQJ+wHrBQsG/fvy8/z1Avb8BAAeDAL8CPn1Aw4P8/r8/PwHDQv+GfH/6xMA/vn17gQO+v/5/wYB9vUGERbs+g3//v/17wP6+wEBChgO+fP7Ff749gT59BgDCecMJQrxBg/45wHy/f3rFgwNCxQCAf397BAKAuPxCPsB9Qj9DfwCAeoA9vv0/xb+DwP9+AT5DAkDAvYAEfYD+PsH//r5BPgA6/gB+/79AAv+/v0A9fP2AP3/AQENAv79CgciIgYAGfcC9ez8A/sD+Ab+B/X9AQL5+gD16wrsABAI/P7z9QoI9/sT9/v1/Pn85/377xYJ5QMDAw0K8Qz47PoDAwQB/AjrBP4F8xL59/gJA/X4+/34C/wB9fYSD/79/P79AwUBCRoF//7+DO0H9P/+7/8HE/f3Cfj+5wcD+/gAC/IL9fMK6AUD6f/x6AkEB/0BAAjy+gkJ9QP6+QkB+BLy+BQFEgr9AQ754QILEf4OAPv+Afr3Beb3CPvw/wfw/AkO/wny+/YN+g4Q9fYJBfv5GfsY/goLBwTz5gIO9vcA9eP1+AD3EAHt//AF/P4Q+/f2DwIH/AH99v4BCPz3AAcD"
+  "vectors": "8QHy9AvpCgvz6ev7CvYQ+wsTBwjx/v0BBPIA9gYHDAEO/QXiEPHyJfv1/RoK/Anw/wEDE+zzF/oZ7e8NAQcM9fn2+/cG+//6BvkOBfj49/fyAAT5+f8GFQ8NAfz9AQAGEAIAAu7+9wQNBwUKBgf5/Q/9Afv+CfsA/gECAPYC+QQA+Nz4E/z8+/X37vACBO78/OTs+/UK//P9DPL4/Ab8Efbt9fH19Pz99vX8CxkJ+AQACP0C/wIQ5vj2AgIHBgfv9enq+vj2BxEEC/X88wP+CfnyDvj+9AQH9vEM9ucC//IH/wT6+/j2CA/5CwXo+wEQDAD1Agf7+fT/Bv77/PzvChP89/UN8Qf26vsE9f7y+Qka9QAL8wb8+vzjAv8LCvjtF+/79wjw9xf7Cf4UBP3s+fv5AQfrBwsCDgfpGwv9Bfj8/uz8Bu4MAwXzGAwK+Pv/+Pby8QMDC/4D+gID/QbsBRMG9f73CPQQBv4PCAbx/QP++v79CfEJ//j7FAQBBfYA+Anm4wbnCP/68AUC+gEHCiIB//f0BAQCB/r/AgHy/Q4R7RTk+g73+vf69AgjCQD6/P/6AALzAQIT7u79Bf//+Bb/9vcA7QP8/Ov5DwcI/e/5B/MD+voLChX/CPj98/MEFQv4/vf//wgGDQYV9QL4A/kHAfjxBAcAAPsFA/7x/ALwBN/qCPT9+Pz6GfH+8AAED+EB9wEM6/36Ev/+BQgA/CDw6vYFDA0BAfbzDQLw/wUE/QP5CQkM7RT3/Pf8EhD+9QAF8gMA/QQJ+AT/8QP69P72+f3z6g8MCfb/CvkWEv8WAgMK+vLzC/v8CgMACQQJCAb9+Qj0APUHAvr//wL+EQ/76/j4+gYP+e7z//vxA/8F9vsIBgYF6gXdAvsFEgkLEvUV8e/79gUKAPQUCBcL5vIm//7w/gn9E/77Dw4TCeYF//zxCQQB9vX2EgP0//z0AAAH8gEKDP/v9f4A+gL4Egj8AwD+9wH/BAgWDfr6/QgB+f3/AfwC/AsBBv/8+wQG"
+ },
+ {
+  "id": "fiche#contacter-lauteur",
+  "place": "Tamis en bref",
+  "title": "Contacter l'auteur",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#contacter-lauteur",
+  "page": "/contact",
+  "text": "On écrit à l'auteur avec le formulaire de la page Contact, pour une question, une idée ou un problème. Il lit chaque message et répond par e-mail. Le message est effacé après la réponse, au plus tard au bout de 60 jours. Son adresse e-mail est aussi sur cette page.",
+  "questions": [
+   "Comment puis-je envoyer un message à l’auteur ?",
+   "Quel type de demande est-il prêt à recevoir ?",
+   "Est-ce que je recevrai une réponse par courrier électronique ?",
+   "Le message reste-t-il stocké longtemps ?",
+   "Où trouver son adresse électronique ?"
+  ],
+  "vectors": "6ST76ffm9gLv9vLuCAQM7xUREeYGAPH07/77/gwRBvn+BfkOEgn9Fvr9/AsI9Af/CQn99fgE8wge8wv6CwUO+AP3COr5Bfv19wT/+vsF8wwJ9vn3+wYC9fD3Av0B/vTk9vr7/QUDBfz89AH/CAn8+QL29vgBAQoF8wcC+Q7+CvsPGw7m/fXvBvr3/vMN/wICHg4R+RQF9fH49fYBDg3/8Ab8AgQOC/oXAQz3Cfr2F/0OEgXx9fv3CBn1DvoRDwDy+vkE8ukMBvj+DAX87gj1CgD0+/0RBAnz/Pn+9Ab6/vL78P8AB/wJ+f3wBAYMEALsCwL58gMCBgXz/vz7EAAB+vkY2ecV9xIE7uoA/gvl+vgDBw0LDP/88fQNDwPxDhH29AcH8wAB+P0L7Qf+Cvj6DvX7//Lp8QX9Eff6+P37AfEG/wYL/e7x9Pf9Dvz3/gL3DQ30/ff3DvwE/gwHBP0I9vcM/fLt9f3/9fcH7gAE7wX++vz68vYHBPgG/w/++QL6/wbt4Qz7FQj18vryCvEZ/QoQAvT5/u4DBhXuCxIMGAEB/f4WEg4F/gvx+f7+7BEHBwPz/+0C8gIM8RHwCgMOBPwQDOzt9AT9+Pn2BPEG+Rb+8/rqBQP+9/j6CgbzCAP68wX1BgH8/P3wAvf6EAD7/v8B8f0CAAQC/QEM+BH9BvjzGO315vH19+zu6/cCBAoFBhL98gb07gMD+QX07foM+fz4BPcUCAIKDu/+8ggFDRcPC/b9BAwBCRkNA/wCAgnp+vwI9Or07wX4/QgJAwHz9QDq+fEF/wAB8ucHBfUPAvD4/PcBEwkB//79CfgBCvru/gAI+QL+8Q/3CAABB/b3BPwI7+QC+QsG7/jl9v78G/IS9Ab38BHsBQEI5An8EhUD/Pz6/hwFAfMG+Pj6A+4OBQsD8QXsAQX1B/YW+gL2CQn5FQ755O0B/vH+/gT6AAgEAv/79PcCAfP38hEO9woJ//sK/AkGAPcJ+Pv5+Qn99P4G9vD7AfsCA/z8C/MEDgD8"
+ },
+ {
+  "id": "fiche#recevoir-les-nouvelles-ou-newsletter",
+  "place": "Tamis en bref",
+  "title": "Recevoir les nouvelles, ou newsletter",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/api/src/tamis_api/rag/connaissances.md#recevoir-les-nouvelles-ou-newsletter",
+  "page": "/contact",
+  "text": "On s'inscrit aux nouvelles de Tamis en bas de chaque page, avec son e-mail. L'auteur écrit quand il y a une nouveauté importante, sans rythme fixe. On se désinscrit à tout moment avec le lien présent dans chaque envoi ou la page « Ne plus recevoir les nouvelles ».",
+  "questions": [
+   "Comment m’abonner aux mises à jour de l’outil ?",
+   "À quelle fréquence le créateur envoie-il des infos ?",
+   "Puis-je me désabonner quand je veux ?",
+   "Quel lien dois-je cliquer pour arrêter les courriels ?",
+   "Où se situe le formulaire d’abonnement sur le site ?"
+  ],
+  "vectors": "7R/n7xHn7Pzs7erh+wEKBQsGDv3/APfqAOgJBPgZCQEEA/sEDAfnA/n5+gkK8fsJBwkGA/3/9f0d+ATvBgsD8/30/Oj2CAX2AwH5/f789gUC/vsD/wcM8/T/FgACAP3/9ucC+vv4C/72/wAFDQD6AQP0+f/49QL4+AICBATzBv3//OYJDwHi89Xt8fUICvz4Cvj+BgUMBAj4DAPx5gn+APr0+PjtCfT08vr0EQoH+h3/BQsH9wL38wb7Bfz9BPb1Awjy9wII8wQBBPv4+P3+//L2EQn1/AP45vUXA/4IBvAI7/j0/AD8B/vwBfz0EQULBfr2Bfj8//H4+Ar+B/f8BCII/+4J+wsA8uv6/Pz3DAITBPYD9gH16fnf/Pj9BxP9CQoK9/oH+Qn/AgAHDQ0CBBARBP3z+/IDFuYDEBv2EO/79ADpAgEB7vwNCgPz9vj+/PkM6/4WFPfz7PoA+wQDBwD6AwP5BP0CEP8R/wT5AvsI+AL7DPf9CvsJDvz3Cfn3x/UADAIM8/b26Pfl5O8CCgEMGA0E8v7/EPoF8tv7+Or/+f8H8BP+FAb88RL8++7/+AL8DPsE9QIN+wT++fIECBT6APsHCPcHBwcIAgP3CwDy/v3/AQQCAgj/+QQDAP36AhH9AP4D9wEB+/78AwYNAgv2Afb5CP8E9/8B/Av7APkJEvXw/+zrEfr8+v8R8yH6/QcD6g0O9/34EPL/+ADy/AYJ/REIEA0GAf/yDfLx/wMABwQG+PX6DRv8CwP99wkL8woP5eP5CPIHAwj7APYJBf7zGQAW+vX+6/MQCQII/fj9+foADQTw+/73/QgHDwfwAvYF+gP3/vX4D/36AQX5BAkJ4+YN9gTg5wLu9fwLCPQK9AYFDAIDDOvuC/UA8hb9BQUC9QMG9vkEAwIH6gPzARP8B/z0B/0HJu4Q/wQCBP76BgwO8vAE7vb8A/sA8gQA+w3+AO8O+/z88A/6BBH46QH3Cv/8EgAE9vwFAPMODQD2/f0F/QMG9/UB/fQBAvwI"
  },
  {
   "id": "fiche#ce-que-tamis-ne-fait-pas-encore",
@@ -574,6 +638,38 @@
    "Le nom que je donne à la clé reste-il inchangé ?"
   ],
   "vectors": "5Azm8wLxBgPk+OnnA/cL9B8CCgEI/QDz7u8E9v4QCvz/BAoCCgTvDfPu8RP//f8aCgAH++799gIfB/gD/AEX/QXrC/n8A/f29P0H7gPz8wf89Pzu/AEKA/n9Ff8CDATu9vj77AIHAQ7//AoEBwICAQL6/gED8ggE/gQH/wD9AADiBe/z5fgP9erx5/oD7hj2A/v+/OoK8Av0+Ab18QUJ/fgNAf79/gH0B+4A9RAD/Q8E//wFAAr8CBQY9gsF9w0S9/v97e7sAwD67gT5B/j49/T+A/n9DAj+69sCAfsX+fj2+PH8AA0CAgb7BgL4+wEDCPsH/Qb99gbz//75A/n8A+wH3QME5wAKAOMB6PfrEP0H9BP7B/L2BeD+Avz8//35BAQW/PX1Afnw8fMPA/7/FvcEAez38gr3Dwr79vX/EAH8/xAJA/3k8fgLB/UL8gEICgr38/35Cgb//A4JEwYICfj7Aev6+wH9AvwN7wEHAP/7AfL29/QBAggD/wL8/f/6JBXvGhEG//Xt/QH7/ev6APL5BwQR7xX55P4DBPHlAvv99wIMCvvtChbt9w/y9gMcAwj8+PTw/vsR/AAG8/oWAAz+E/QSFvPxDfkC+P/1CQUFBfX6/gAC/PP7/QIFBwr5Awz8AQEMBvv5+AAC+gv99QXuA/v+//v9BwcGAgT/AP0JBurlBd4B8fX4+f8D9wz2Cgv8Bg7pAQHpDw308vkEAwYF7woDC/r2BfTrEgT1DQ/+/v3z5fb78xz6+gfyABX6FPX/8f4D8AUM+gb8DPLqBO3z+wAH9fkAA/wN8gYMB/H1/PsE+P4BCfr+C/EIAAf2A/j6AwEDBg8KA/71CvMCBOj68g8C9PsD8Pb47/TxDPgHAwIE8ejzDfHvBvgCDgrtDv0Y/Pvm/wP96fANAAvzDhT66vf//gL2CBnlBvcHEAn6A/wD+Pv9BPj+EPr89wIAAPr6B/3/CvYF9xYCDgz3A/fz++wOBQsQBAsH/QL5B/718gb8/+wCAe79DQL2/fUI"
+ },
+ {
+  "id": "confidentialite#quand-vous-écrivez-à-lauteur",
+  "place": "Politique de confidentialité",
+  "title": "Quand vous écrivez à l'auteur",
+  "url": "/confidentialite",
+  "page": "/confidentialite",
+  "text": "La page Contact enregistre votre nom, votre e-mail, votre message et la date, avec votre accord, pour vous répondre. Seul l'auteur y a accès. Le message est effacé une fois traité, au plus tard au bout de 60 jours, et n'est pas copié dans les sauvegardes. La réponse, elle, part de la messagerie de l'auteur.",
+  "questions": [
+   "Combien de temps mon texte reste-t-il enregistré ?",
+   "Qui peut voir les infos que je soumets ?",
+   "Est-ce que mes données sont sauvegardées quelque part ?",
+   "Je veux supprimer mon envoi, comment faire ?",
+   "La réponse vient-elle d’une adresse différente ?"
+  ],
+  "vectors": "9Bb95fzr9wTs/fDuDwQI/CMTDvMT//j1+fIC/gwSBfcEAwEJEw33Fvn6+BAE8wkKCQsG+vQD8QwhAgYACg4K8QjuB/D1Dv7/+wAE9fsB8gYC6vv3AgYG9fQADPYBAf3n9fH5+wsJCwH49wUIBwUC/AT5+fkH/QoE+gMA/QwACP7nF/LyCfn29Pv47vgFAhcKEBEP8ADg9Q376wbv8/4HBwXvBwINFvMHD/cDBgX8+hkB+/n7EgTxASL9APcNDv/3AfoLAPX69g7y/wr99/Tt7vTw/PYECwn3/ggS/AIM+vQGAAH/E/4B/AUOBgD6//8A8f0H+gkB+fb7B/P9B/sEBf0O8AsO6vjp8fjm7wn7FBsXAQjwDQP3Be/q+gYC/PT28P/9+AT+CgPuDQgJDePk8PnqCgsH++rhC/4ABAr8/wMHAAQBCPfsAwIH8/3+/QoA9P72//b57wH58QcEEQAICvAC+f/3CPv0Cf0F/AEACgEACQb7/P4A//4NAvv4CvoH1Pr79/EEEPz4+fjl7PkCCRH2//rzBP/19fUTAu4Q/An7BOb1BA0A8PfyAwYI8vEeDAb2EPv4AAQQBP4L8BEaCv8CD/z8DAEG+vn99REI+f3oCPL/+wAPAwD2BgL8CgcFAfj/8wYRCAIBBQX4AgH+//f6/P0C9gsEA/AYAPL5AgkJCOEAChH98vnq8ekD+AICGA4KDhP9/vz5Dfv//fL48AP7BRIABfgCGwL3EOvsABEDChT49OzxCxPpAwgOBRANC/8A8vcL+vEHCQL/9wQNEP73/f0D9f379e7yBAv6A/34/P4F+/////L0/wEMDAHsCPoB6/sDBQfwCAILD/gA/P4i6fEHAAHzAvgJ5vcBFgMQChvtAPv1/esPCQUL/BP4BxL5A//4Cv0F8wME+en8BgQD9vP2BfcIFvkAAQYIFQYH9fzrAuT4APMFAf4ACfsVCAr0+Pr9APDz8f0F+QsI/vn5AgMKDfoOAAkA7QgI9/f58/z0+v0EEvMDCu8CBw4C"
+ },
+ {
+  "id": "confidentialite#quand-vous-suivez-les-nouvelles",
+  "place": "Politique de confidentialité",
+  "title": "Quand vous suivez les nouvelles",
+  "url": "/confidentialite",
+  "page": "/confidentialite",
+  "text": "L'inscription garde votre e-mail et la date, rien d'autre, jusqu'à votre désinscription, qui les efface aussitôt. Chaque envoi contient ce lien. L'auteur écrit depuis sa messagerie, sans montrer votre adresse aux autres inscrits et sans mesurer si vous ouvrez le message. Si vous recevez ces nouvelles sans les avoir demandées, quelqu'un a donné votre adresse à votre place : la désinscription suffit.",
+  "questions": [
+   "Comment puis-je arrêter de recevoir les courriels ?",
+   "Mes coordonnées sont-elles partagées avec d’autres personnes ?",
+   "Est-ce que l’on sait si j’ai ouvert le bulletin ?",
+   "Qu’est-ce qui est conservé quand je m’inscris ?",
+   "Si je n’ai jamais demandé, pourquoi je reçois des messages ?"
+  ],
+  "vectors": "+xrh+Aby+Pnb7ervAPIUACEVD/wIAwD68PEI7/YLCvv3AP4CBgzuDQT88BL+7/gRAwX+/P0E9AMe+wv7CQULAQD2/fLu9v358gX++fj7/Ar59/vy/AEG8O72FQP6Bgn3+Pf+/wMAAgj4+wD5CwME8/71+/X9+QEC9AQGAAj3/QEGHvfn+/j2C/f88AId9w4DAxcC+xIJ//j9E+kH/AMJ7/kE+xIGDgYDCfH+BQLqAgYBDwkC9fL5CxD2DwD7/Q0G/AgL6+T0Bu8G9w/59gT5AwHvC/wV+fP28fcOCv8G+ADy//MCCgLx+vX4/QIKEPPzAvv+9AHxAfvxFAD6CP/1+wMZ7/L0/g/z8vP1BwD0HPEIEwcA7A/3DO/yBPIFCxP77xEK++z2/O4A8/EEDAfbCwv78gf0/P3zGA/1EfwCDRYDAgL17vMGB/j0CPkC+v37+v0G+AIFDvv36g76CQD2AgIE+/kD//sC+gT/9/z3EwAM/AAA/vQFAPUBBfkC/QIP/Qzn6wXj8/Dn8OnjAQYD/wD8//T7EQgDAu4C+P8JAfr/DwUECwcC6/j68g4HAvkH+vr75gMDBQL+CADx/wQG/fXxBBL1BfXyBg349O78+BTwAxb+8/4HBe7+HhL2EgD87wAFAAEJAfz+8vv5BwoH8wUHBfr3AP/9AfEEAAHsCQg1DPoKEOgD+f71/fUJ/fUWDQ4ACQL9Afnw6Pj08f76/AILBPkA/+8NBvYGCfvxCQ7/EAT0CQjzCvoFBwAHBwkM+OsA+wT2/gsI9wb+DAP4+Nrz//cI+AD38/4a9/4LB/X9DAAFAwX9EfoLCfkEDAcF8wQNEwT9BfsL9/ACBwr4AN4f//708+39/PH9AhX7BgERKBz5Eezs9vsDA/n2+f3u+v/sFAsPBRP//fgICvALAQf8/PL5CPkGFvML/AT6Cwj+7Qr6Agf59vYMDAUB+vQRBP3x9wj/+v/7+wkN+wkO/vf/9f72/wT88gED9gYGCO4O/Qj8AQD6BPkCCgYECf8D"
  },
  {
   "id": "confidentialite#quand-vous-lancez-lessai-en-direct",
@@ -1232,6 +1328,38 @@
   "vectors": "FxDe4hbo+/n58vvz7fUR+wz9/fr99e7tAf0BCgD0/gQQ9gTv/Q8ABf347v0S+AoI/wUCAwADAu4k9xTqCQAPAPEJBAAE/v4GDgEB9fX7BP4A9fP98PEBAOn2AQj/+P/8CgAB8BH+9wT8AAD17PwIAO7/7/8BBfwG9QMF+AMCCQQ+IO0DGwEKAPL5/gEFAhAK/QMHDBb76QIE9gsAAPIJDAT1APwBAPDo+QLn/P388wH4BAj++g8DAv4H/PYSB/fvCQIB+/UA9fj3DwQJBfsY+fwC+wL3+Qr4CQkD+/oGAwYCDAkB/fECBgX8Ae/29gP1+fcI9e78/P35A/sG/wn0COLl5gAjDQf0Af8I3/ERHgPxBw8CDwD8CgASEw0C7xgGBf4G8Qbm+hHwBe//A/L1EfUHBPsADvsL+Q0H+wcP/wcM/Qf5BvX4FQX6+Pb9Agr2/P/8AwECA/f1+AL+9g74AQIL9gEE9wL7AgcC/gH8AgEA8/L4BfMF9AX7/P0M/wAACwDX9f/p9foTFO3xFQMGAA7+AgkL//frC/oG9wUD8vYSBuLl7/MPBwT/8AQI/wn8EgoEAu8MAwEYAAfx+wL/BPX0D/T7AAkI/v8H9gMDGAAPAen8/e4I+vEACwsH6wP99f/7+ALy/Af29fz9BvkDAvb7BwoC/Qbx+gEA9gEH/APn/OvvAfsSAvzl8QUS+hoCDO39AQT3BOgIAfj8AgcFBgIDA/fs9vTt7AIDDQwGBSAD+/YLBQb4Dx0EBegPCA/wCPvtAADx4wD0+QQDCf4IAP37/Ab5AA74Cf79AvsPBQD/CfkFAw0M/wsMBgsJ9gMK6ff8/wQKAQn4+ADwCQP8/Or14vEGCRH7+uj95vT1FhEKDv3tABMF8vf6Hub+AfgF9Av18P4R9/vw8fME+vP2FPsF9Qf/9gT+Ggj9/v8EGfH4CwkF/u/wAvn58foA/P0ABAoB+/4A/v/0/wr6AgX9//X/AugJ9/4DCvcBBwQCA+/99wD7BvsKAQf4/QIL9QMT"
  },
  {
+  "id": "01-PRD#f17-comprendre-sans-être-du-métier",
+  "place": "Exigences produit",
+  "title": "Comprendre sans être du métier",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/01-PRD.md#f17-comprendre-sans-être-du-métier",
+  "page": "",
+  "text": "Ajouté le 26 décembre 2026, à la demande du propriétaire.\n\n- Vos données en bref : après chaque analyse, le fichier est raconté en cinq ou six phrases : de quoi il parle, les chiffres à retenir, ce qui pèse le plus, l'évolution, la confiance à lui accorder. Le code calcule tout, sans IA. Le résumé se copie.\n- Explications au survol : les corrections, les méthodes, les critères de qualité et le niveau de confiance s'expliquent en deux phrases, au survol, au clavier ou au toucher.\n- Questions proposées : le fichier choisi est lu dans le navigateur, avant l'envoi, et donne jusqu'à quatre questions faites avec ses propres colonnes. Une colonne qui semble personnelle n'est jamais citée.\n- Ligne par ligne : des axes nommés, une phrase « Comment lire », une conclusion calculée, le milieu de chaque groupe, et la place de chaque ligne parmi les autres.\n- Frise de la démo : les sept étapes du parcours, avec celle où l'on se trouve.",
+  "questions": [
+   "Le résumé est-il créé automatiquement ou besoin d’un modèle ?",
+   "Puis-je voir les critères de qualité sans cliquer ?",
+   "Combien de questions le système propose-t-il avant l’envoi ?",
+   "Les colonnes contenant des données sensibles sont-elles masquées ?",
+   "Quelles sont les étapes visibles dans la démo ?"
+  ],
+  "vectors": "CRHh7P7jCvbl6v378v0e8hT/Cvr/5Pbx8fIJ+PoHBw0G/QQB8gvq/v316BEE+O0QCfsBBQAB/PsfBwr8CQcX9wcABu8E//oB8wj6+QgC/wb89O768QEQ+//4B/kCC/v1AgQG9ggA/QL8Cgz59fcL/fzz/PkD/fr//gAFA/f5BQj8HufxAvLz/+3s8f3/AQn/CvX5BAbu//QF7ATs9/8HEgcB9/ECBeYHA/XuEwUACgHxBgUO7/8G8yLzBwMLAwn46un77QH0BvQL8xD98gcACPvr/vL+/AwEBPgN9f4N/vMRAQz5+vv7DAYHEP77+gHwB/gH+QQF/gL9Bf3+9fsHDv4L5/z+5fwI+uER9Pz0JQ388xMBEPf3+Ob9Cfr7BgIEBPUC+fcF8/YHEwQIAPvzFPn5EgMBBxL+FggH8fv9AfXt/ggEAf798wEMAv4M+Rj8Cv79+vD+C/r69hUJC//58gMFEAX88Pr/B/wJ+v3vAvL2+Pfw9u7vB/0C+PUIAAL09hfs8wbzBene7uzsCP4L9hYLCf8C+fHq+AwF/PEHDPII9gICBiID+gT9Df0J7gIRA/L57//3/fkQ+P4BEQUG/AXy+/L49/zx9g78BwYB9wMH/P0G9vkHAf7+//0JDvvy9vv7AP/5/QruAALwA/v5/Pz6+PkHCv8P6xYEABTqAf4H9wD++/QC9+L18AHs9Q38EP/++enf9QH79vX4AhD39fcJ9wHYDf/0AgHlBwQB6g0IBfgLAwQB7QkWDg8DEBQG+f8G/ggC/QoD/RL8DwYBFPf+/AQP+fkB+PQZAwAYCQL9/P/8BwT7AwsJ+vsF8f31+vL2AAAA+gIN8wj9+gD//iYK1f8JBfvy/PYA+fD/DQUNAPD8+Pv+CQoN+gv9+BMK+/MG8+/s7gj1/gP7/u/5APP8AxHr/Pz7DgQGDAoIBg788wUG9AX1/xEHCwEG9QQDCwH7CvXt+f0E/foIDvj/EwAL+ALy9O4PCfwF+ffzD/r08PoG/f/jCgEC+QAJ8u8H"
+ },
+ {
+  "id": "01-PRD#f18-contact-et-nouvelles",
+  "place": "Exigences produit",
+  "title": "Contact et nouvelles",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/01-PRD.md#f18-contact-et-nouvelles",
+  "page": "",
+  "text": "Ajouté le 26 décembre 2026.\n\n- Contact : un formulaire, une page de remerciement, et une page Messages chez le propriétaire, prévenu par e-mail.\n- Nouvelles : une inscription en bas de chaque page et une page pour se désinscrire. Tamis n'envoie pas d'e-mail : le propriétaire écrit depuis sa messagerie, avec le lien de désinscription. Conséquence à connaître : l'adresse n'est pas confirmée à l'inscription.",
+  "questions": [
+   "Après avoir rempli le formulaire, où suis-je redirigé ?",
+   "Le propriétaire reçoit-il une alerte quand je laisse un message ?",
+   "Dois-je confirmer mon adresse pour m’abonner aux nouveautés ?",
+   "Qui envoie les newsletters, le site ou le propriétaire ?",
+   "Comment se passe la désinscription, y a-t-il un bouton ?"
+  ],
+  "vectors": "/SLw4ATl8/bp7vntB/cK+RUNEPsGCfoB7/MB8f8MDvP3CgUPBwH4EgX28A8D8/4HAgP4/PMH/AYf9Av7EfL/CPr4Ee3/+An9+AT47wcF8gL8+vXx/w768fXuEwP/BgTw9Pj7+PoIDvsA9QT9CQkH+wD59QAE+QcB9QMGAgD7/P3LDewABAX/9vTzAvAI8An1+gsTBwENA/f66wnvBfkOA/b69wTv/wHxDv37Ewr+AfEQAwsF+QX3/xXrDP4O7xgLA/wHBf8KBe32/uv2Bvr1EP329u8JAwL+//sF7f37+vnrB/zw+QAG+vvuAwL4/AoD9P8KCgEKBfIACgD5DAH+/hYo9O/89vr9/O7/6BEJBvoJFQUBBBAB+gH3Ev//BhXu/QsM/gICAAcP+vP/Cvf3AQcH6/v0/wsRJAQV/f/5Bv388x4MBO8B+AEPAfz4Avn6Bfrs9wIA/+T99gcMAwUD8QgD+QQL+gAICPwJ9QgD+P3///MF+ewBB/P1DgEB9/3+FQ7p+CX4Bvre8ez++f4IAfz1BhsQCPn0A/4F9/UBDe8BEPkM8gP0AwT5BwYHBf8GCvj+CvkJ6+0LCw73A/zzC/n/AfYC8/0BCBbzAQT9BAIF/gMA+BAG4+T1DAX4Dwj8Au8AAf0DBBX5BPn3Cvz7+Pzs9vj38AP48wME9fwBAgcKD/jyBP0H6Pvm8u8JAgz5FQAJA/YVCvv/+BH+/BcI9vEODv3+9P8CFPzvB/4E7+8DBPfx8foKBSAAFgYF+/oI8foTAAbrB+8FDfjyAgD6+gH48fYFAffn//QGAg4D+ukR+Av8AgkIAAr9BfoBAAkD//7zBPHm/v32+Q0J9vn/+/AB2+749QH47/33Auz1+vIP/Qf2/+0JEP0ACPzvCQfsCAr59/wUDhH/Au0o5AL+GQMAAAEEBvTxDQH6AwT7CRsE+PjwAwgM8voBA//z8AoW+/v/+vwAEPv+AxDzBgEG+P3+APj/BgUMAvf9BPzwE/72//oK/BABA/cG/vcFBfj/"
+ },
+ {
   "id": "01-PRD#6-place-de-lia",
   "place": "Exigences produit",
   "title": "Place de l'IA",
@@ -1541,15 +1669,31 @@
   "title": "API",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#7-api",
   "page": "",
-  "text": "POST /v1/keys, GET /v1/keys, PATCH /v1/keys/{id}, DELETE /v1/keys/{id} : Gérer les clés (propriétaire)\nPOST /v1/file-tokens : Jeton à usage unique pour un envoi ou un téléchargement (propriétaire)\nPOST /v1/session, DELETE /v1/session : Connexion et déconnexion (propriétaire)\nGET /v1/key-requests, DELETE /v1/key-requests/{id} : Lire et effacer les demandes de clé (propriétaire)\nPOST /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/visits ; GET /v1/visits : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "text": "POST /v1/keys, GET /v1/keys, PATCH /v1/keys/{id}, DELETE /v1/keys/{id} : Gérer les clés (propriétaire)\nPOST /v1/file-tokens : Jeton à usage unique pour un envoi ou un téléchargement (propriétaire)\nPOST /v1/session, DELETE /v1/session : Connexion et déconnexion (propriétaire)\nGET /v1/key-requests, DELETE /v1/key-requests/{id} : Lire et effacer les demandes de clé (propriétaire)\nGET /v1/messages, DELETE /v1/messages/{id}, GET /v1/subscribers : Lire et effacer les messages, lire les inscrits aux nouvelles (propriétaire)\nPOST /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/messages, /v1/subscribers, /v1/unsubscribe, /v1/visits ; GET /v1/visits : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service",
   "questions": [
-   "Comment créer un nouveau jeton d’accès ?",
-   "Comment vérifier l’état du service ?",
-   "Quel indicateur montre qu’une tâche attend une validation ?",
-   "Si je renvoie la même requête, que se passe-t-il ?",
-   "Quelles restrictions s’appliquent aux filtres que je peux utiliser ?"
+   "Quelle méthode HTTP utilise-t-on pour créer un nouveau jeton de fichier ?",
+   "Comment supprimer une clé existante via l’API ?",
+   "Y a-t-il un endpoint pour vérifier la disponibilité du service ?",
+   "Qui est autorisé à appeler les routes publiques comme /v1/shared ?",
+   "Quel appel permet de récupérer la liste des abonnés aux nouvelles ?"
   ],
-  "vectors": "Hg/b5A3y+PsF7/Xe9/UP+gn+Ggn7B/L5+RQF+fT1DfAEAfz7/wj+CBP78hAO8wAP+wT6+uv9+vMl9v37+/8C+wD5EQb/D/ICBgf39QXy/Q8C9/L89v39/QD2B/gO/QH0AgMJ/wAC+wgE/A34BvcA9AIA+f739P768/X7AQD2AgX2B9XwDvvwAu/16O/4AQoDD/sIDvIKB/UB6/719RMF/vcMBfEUBPQC/wHzHQAKDPr5BQ4I6AYI+RXq7fj6BQP17u3z8wMHA+8D9gcA9fb6AP74/fv4+/wC+/UN7wUBAg7++PwD6//6Dv3/Afn+8wgFAfX6AfsA/PkA9QAE6v/7CvEU7PQD8//1+vXj7vv8BvoE+A4FAwIN+vUa8ensAwj6BAL3BwAVCgYE+BMP//oH/foFBfvu+uYJ+Qr//vnn/QIJAgsACfn2//sI3eoL9Qr+ABQE8vTx6fsJAgsJ/Q3/DfzxAvgY+AcJ/PcDEAv3APn9AwD3/fX3A/4GBQUD+gv4FhzQ8A0EBgQB9fcMEwMDDw/oA/oN/vf+9QPx/vkGB/0I+g365gD3CPQE8gMDBgocCAcCA/MM+wsaCQLwCQMB/AQBA/4E+e788Qb2+/0KBvb7+QAG8/oG9ADw7AULBAkGAgELAArzCAoODQgDBvMG7+L3AgcE9wP8/f7/BP/5AQAgGuwBHgYK9gXtAv0H8goMAyIM+QbtBA7xDRT6APAQ+wED/vwNDQAEBvfdDff6/xD+//3x9Qf/Ah7/CAIE+BIAEPwJ/QD/9vT4/wH6APMBD/r96vIB9gn1CAEM/AD2APn3/Qr//voJBwYGCesF//zyCP4H+PTx+An++wr5A/wCBCsM+toQCPf48vv/AvsEFezx8vv69/zs8/AJBgX09gIGCwj1/Pf9CgEOCfEG/AnzBPoJ/Pr0B/33CfQABP70DAkDBQoH/gX79AwG/Q8A9QTo+fUC+QD1BQD67f31CfcB+PURBgAY+AgI+PMS8PX2/Pz79RABA+39+vf39vwYDAcO"
+  "vectors": "DQXh4Aby7v0P6PrV+/IP+wf3Fw4DD/L4/hYB9fn1Ce0CAfP+CAEFDRT/+w4H8QgL9AD79vP+8/QZ8f32+/0A+f71EQf3E/oHCwv29gHy/BEF+PP99gj6/wP+BfgS+gD0AQEFAPwA+wL+9Qf6Bv4F9goD+QD29gH18vP/AP/4AAP/Et/rDfXz+fPw8QL89wj8EvL+9/399Pr5/QDz7gMLDgEE9wAM9egH8ffnH/YHAff6Dg//7wEE7BPt9Pj8AwMB/fEE++4DBfsHAvwC+/wC9fjy9ffp+A74COoG8wYCBvwM+w8E//r4CQ7//Pj78QYIBgLz8gX88Pj0APgF8/T5Ff8L6v8O7fr84f/77PT4GfP78woJCQL6Be0Q/AkF8OYAA/v5A+/49wIL7fAV9Aj+CQYG/fXt6P//BAD9A/IN//8HAwr3/Brf7gQMBf0B+QkQBPr9+Abu+/n0BPf/HQwAB/4F/PkBBvn9CvgIAggBAvPz7gD8+vcP+Pr4+QgCD/gABh/X5g/q//n19PP0/PwE+wH3Cg4DAfbz9xMD+/AMEe/8BfYFARYG+QX2DA4H9wsL+fsJ++vy9gIPC/n/+PT7ABAH/v3//+bxBPrs9g35BQIBDAL88fAA+PP9FQz2CPcAAPgE8xIDCxH/+AwG9vEA+gL4+fX7//0G/QQL/QkADPomHObvEAEW7vb1++kEARj29vsICwIE8vn8/gfz+O8HAQP7+/8DAPL7BvHt/vsI7//x+u/86Qry/hL57/0H8AYDAvgHC+j9/gsPCgD28PYBCAX6//8DBA39Awf9+Aj+/vzxCvv3Bfz0AfMJDfQG/QX7AwEFBu/79P3w6//8AwIDGPoT6db//Pn63vXy4v0IDvn7AxwHBQrp8/UEAf8E+QPm+gv5EwkO9O8C/uYD//X3CgD4CPjw+fH+DgP28QH2+g8B+wID9gcIBgf+8vgB9gUH+e8H6v4GAQH6+g7/Ag//Bvn27gP3BgQF/wL2//UC9wENAf8H9vv29wgABf4I9g4B"
+ },
+ {
+  "id": "02-TRD#7-api~3",
+  "place": "Choix techniques",
+  "title": "API",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#7-api",
+  "page": "",
+  "text": "- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "questions": [
+   "Which phases can a job go through?",
+   "How can I check the current status of my job?",
+   "What information tells me what's pending?",
+   "Can I resend a request without creating a duplicate?",
+   "Are custom queries allowed in the filter criteria?"
+  ],
+  "vectors": "Khrh8Q/6B/bx/fb4+v8K/wUNFP34+/b99AUEBfb3CgAKAgcA7w/vCQ366gsV+PMUDgX9A+oEAfktAf4BCQcA+QMDDv4GBPD89/79/AP9/wn99PT5AOsA+vfrCfsGCgf4/QEKAwT//BIIBw75CvH88/r8/vkA9P0F9/74AwL5BgYMC+nyAfkXBfn66wP3GPgIHQHq/e/8+gQBCxX+3gYJAhLj8gD9Du4EAP0DAQHuAur4D/gJ/f4FAwgF8/f9GvACEfgI+wwF9w/7/foA9Aj+7wUO9Qv8+QMA+fv8AwMH+Afw/vHz/vDmDfEGAwL8AgEG9PH6AAL/9vgD+AYPAfwGAvkd7uoH7uwH9vzq7vQQ+wUG/foE8PD7/wAFEfzdCQ8IF/kFCAAP6Ar//Az/DfkC7uwK9A3sBvIGAAgM9vQS7PsGAxMCBQvtAfUCA//7+Qb5AgwDGAX1A+4A9wwG+AT/A/n88u//9gMA/gr4AfoM9wD1Afz/+AYH9AP2EAAG+QkD8hTz9hT6+PPt/P4C+fULAP3wIPvwAPH69wAKCgMK9vX1De8b/Bb9EOb7GAYS+eb8BQT1+vj6CPAHBAX2Dgv5AA3tDfkQ/AXqCP0A+A8D/gMHBfQNFwH3AAL3ARPuDgYK8gABBvIBCvz1Av/++v0CD/wIB/31CQL8AAkQ//3++wQBB+f9D/X7FPv87Obw6xH35RAV+f3q+/3oAQEDBAT8BO4J9QIF/PEMCQPsF/gABQr4Be/y7/v/EAjp9fAC/g37DPwL/gUJ8/cM/QPyAusABwD88/4O/PUNDP8EAf0DEPbsA/8Q7gj9Af7+Dgbu/AoA8/8A+Pf9DggAAQQG+QMJBtbjARIT9wAaFfXw+Q31HOrz+gv46Pz5/P0FDf79EPUAFv4KBPPv6xMB+gz69vD1AAIGBAEBAfr0+g75CQH+/wXkA/INCQgBAv79BBP+BAII//wP6wb+BA/9/wv9+vgB8P739/YD9/f8BfwB/wn7CAcC/vDsCP3//gf6/wACAf33"
  },
  {
   "id": "02-TRD#exécution-des-tâches",
@@ -1733,15 +1877,15 @@
   "title": "Sécurité",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
   "page": "",
-  "text": "Lien partagé : Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après #, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections\nDemande de clé : Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus\nJournaux : Identifiants et durées seulement, jamais de données ni de clés\nDépendances : Alertes et mises à jour automatiques par Dependabot\n\nRevue du 25 décembre 2026 : droits, fichiers piégés, secrets, en-têtes, CORS et dépendances. Trois défauts corrigés : un classeur de 1 Ko pouvait bloquer l'API pendant des heures, un autre remplir sa mémoire, et certaines formules passaient dans l'export CSV. Reste une alerte sur Pillow (CVE-2026-137940), sans correctif publié : elle concerne ImageMath, que Tamis n'utilise pas.",
+  "text": "Lien partagé : Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après #, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections\nDemande de clé : Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus\nContact et nouvelles : Mêmes protections : 3 messages et 6 inscriptions par heure et par adresse, 200 messages et 5 000 inscrits au plus. L'inscription et la désinscription répondent toujours la même chose : elles ne disent à personne qui est inscrit\nJournaux : Identifiants et durées seulement, jamais de données ni de clés\nDépendances : Alertes et mises à jour automatiques par Dependabot",
   "questions": [
-   "Comment créer un code partagé qui n’apparaît pas dans les logs ?",
-   "Combien de demandes de code sont permises par adresse réseau chaque heure ?",
-   "Quelles informations les logs conservent-ils sur les opérations ?",
-   "Le système retire-t-il automatiquement les modules obsolètes ?",
-   "Quelles failles ont été corrigées lors du dernier examen ?"
+   "How is the public URL protected?",
+   "Can I request a new token for my address?",
+   "Do the contact forms reveal who signed up?",
+   "What kind of data is stored in the logs?",
+   "Which tool handles automatic updates?"
   ],
-  "vectors": "HQrg7grvB/Po8e/s8vwb8w0EB/kD8f359QMH/u0CAgAHAQD+8Q3z/Azu7g4K/fcRCf0ECvEF//YhC/n99wsVAAb9CPf5/Ovw/P4H8QX8/Any9Pr9+vEK+fTvEQkFCQf5AwYI7wYG/QkNBg3yAfcFAPz59PoGAgMA+/wKBPr7/w0SGebuAN4DCPfm7+v78gj2B/wE/PgRA/MH7/nu9xD8C/EL9fgK/vUK8xL2EfwE+QcHBgIC6P4F+xHs9hL0/Qbx9QAICAQH+gPx7Rn99u/4Cgn2CfkI9/oE+vkH+w37BggFAvn68AD5CQ8CCAH7ABHs+vn9/wcFCf//B/oD/AQCDf0L8O//8QP15+zs7vzyEfQPDh76Bf3sCur9CuzrAwH3/v0I/fwdA+wK/PX+F/r6CwX18/D4+v4DEvro/wnvEvUK+BP7/PTx/+0MCP3+9AABBgz69vUQDvz8+gkL/w4K+vIHBf33BfgOBwYF/gD89wAEBP7++gsIBPgGBQUH/wUFAPzg5f7kDgXl//LuFfgFAxf29f3gBAwG/Az++u8B8gMFC/wM8PwD//Pv8RIN/vgJCvgA+e/8Avf9/AIGAgQJ/AQFBAAQAPUX+gr8+hoPAfHr+PkDB/XyAvMDEPf6Cgz/BAoE8/wFAQYEBgUABQIC8+z4+Qr89QgG8v4HEgX8+gEBB+zpCP748+j+2gYaBBrvBvPu+PvqBvYDGQb9/vwBBPzu+wH6BP3w9PT6Ggv8BQAN9vAAAwIT+RMI/gQIBw/9D/0E7f0A+/sPBv/9AQQDAfvtAQ379wHz9/cD+A4MCfkCDPYAAgQJGfn9CgYC9Pf7BPECCQkQ+gf9/gT2G/r7Awwa+wEG9An/8/3wBOYCEQj6Af/w++4L8/cH6Pv35QwBFe38Dvz89Q8KBfL+/+z2FQgCCwYIAvz0BfcR8g4DDgAE//77/P8C/vkD5PX6+/4B9/T7+uz09/nw8xEEB+wD8R7vBfcH+wkE9RQHAwH19v749PL9Awr/+ADt/vz6CgUK"
+  "vectors": "HRfd6QjyAPLm9O7u+PgW9w8NC/z//AD68/0G+PANBfv+Awj58Q/3AgXu8QsLAfQTC/r9APID/fclBwH99QkQAgb9Cfj3+vDv9gAN+AT/+Qvz8Pn59vz/9vHwGQsDCgr6AAEE+AUHAQIHAgr2CPcH+v/59/8DBAQC/P8KBv/4+QoA9/LoDfQJ/fTu8vMMBPrrAQIO/v3+Bev6/BED+AIBBf0F/xT/Be0S7OsA8+wH8QT6/ej98PX/+PICAQbmBBIS9+oBBOP9B+oDBP75/P328/kL+hH7B//78/4O/vX++P75APDpAv328Ar+/v4K+wH9+/oC9fP6CwL/6vn7GgX4Av4L4vAICeoSAP7o8v/6BP0BASsZEPnt+g/3Ev3yAvrq/QsAAQcP+f4EAv/+/P0PA/QA/Oj1C/8HB/r9Afrk/gP69PQMAREF7ggACff65RIM9wX6CQkKAgIOBQr4+vwKDOv47gDxAQEFCvz1BAD9/QH+BgUK8gUM+wf9AgUB+gAGB//m+xb5+wj68PnbAgIOD/QUA/kC+/0GA/4E+wv8GPrzBP4JAQj4EPfu9QwBAPINFBHw+u3++AYAA+r3AfkHBREBBv/97Qru/AAG+ADz8fYIBfoBBg30C+/rDPj7+/r54f/0CPYQCf3y6vEA/BH+A/QB/hD++vfzD/cF/wQE+Qf6BPD58O75B/T67+H18v7uEOn/5uX0AP0C9hME5iHz+AL78gsKFPn6+BQN9g0A/xUE//n/+vsH+QQDDhXsDwgCAvwLBwYB/g79/BMCAQb2BQD79v4U+vQQCQEGBQD5CQkB+fn36gcCAv0B9Qz4AAnw8gMGBgb9/QkD+wQB+AX7AvkJ9O4B+fYA5g7n4wgMCPf86PQY+v7u+vz5DAfZ9wD/+gT9+fkM+wT3Af35EgIHDAT3BP0B/AX6E/4Q5QkG+w4K/gT3AgQCA/4D+QD2CPr0AfcOCRT3/vnt8g3wAAANDAPl8/kA/PYPBfz+CAYBAAsMDv4PBQf57v7+BPEEBPUU"
  },
  {
   "id": "02-TRD#9-sécurité~4",
@@ -1749,15 +1893,15 @@
   "title": "Sécurité",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#9-sécurité",
   "page": "",
-  "text": "Deuxième revue, le même jour, avec la méthode de l'outil security-audit-skill de Cloudflare, sans ses relecteurs indépendants. Trois points renforcés : le serveur de l'essai gardait des accès inutiles à la base et aux fichiers, une colonne de noms non reconnue pouvait être partagée sans avertissement, et le programme qui lit les fichiers aurait pu lire les secrets de l'API.\n\nAudit complet, le même jour, avec cet outil : une cinquantaine de relecteurs automatiques indépendants, chaque constat contrôlé par un second relecteur. Il a trouvé ce que les deux premières revues avaient manqué. Corrigé, avec un test pour chaque défaut du serveur :",
+  "text": "Revue du 25 décembre 2026 : droits, fichiers piégés, secrets, en-têtes, CORS et dépendances. Trois défauts corrigés : un classeur de 1 Ko pouvait bloquer l'API pendant des heures, un autre remplir sa mémoire, et certaines formules passaient dans l'export CSV. Reste une alerte sur Pillow (CVE-2026-137940), sans correctif publié : elle concerne ImageMath, que Tamis n'utilise pas.\n\nDeuxième revue, le même jour, avec la méthode de l'outil security-audit-skill de Cloudflare, sans ses relecteurs indépendants. Trois points renforcés : le serveur de l'essai gardait des accès inutiles à la base et aux fichiers, une colonne de noms non reconnue pouvait être partagée sans avertissement, et le programme qui lit les fichiers aurait pu lire les secrets de l'API.\n\nAudit complet, le même jour, avec cet outil : une cinquantaine de relecteurs automatiques indépendants, chaque constat contrôlé par un second relecteur. Il a trouvé ce que les deux premières revues avaient manqué. Corrigé, avec un test pour chaque défaut du serveur :",
   "questions": [
-   "Quel audit a-t-il découvert les points améliorés du serveur ?",
-   "Quelles permissions superflues ont été retirées ?",
-   "Comment le champ de noms non reconnu était-il partagé auparavant ?",
-   "Le lecteur de documents pouvait-il accéder aux données sensibles de l’API ?",
-   "Combien de vérificateurs automatiques ont validé chaque constat ?"
+   "Which vulnerabilities were fixed in the December audit?",
+   "Is there an unresolved issue with Pillow?",
+   "How many independent reviewers checked the final report?",
+   "What should I look for to verify the server fixes?",
+   "Did the audit detect any hidden API secrets?"
   ],
-  "vectors": "BwbV6P3x9/Tr++319f8PAAr5C/4G8vr8+wQH/QT6/QQL9uz3BQf8Cgbr8RAW9PIUAgUBAPH79+sRCAL18gkV9wn/++71//L2Afzw8gT+/wjy7wL+7+UB9/b8DP0CBQb6FvgK8gb9/hEFAw/7A/UICvQA/fsDAAMD+fgCCgDyCA4RCd7pCPX78/T+7fryDw35DQQOCBz+/f7uCgX/EAADAvwK8ukEA/0LCej/DhHt/QgF/f4J7PkCBvgAE/fk9AXx/gAA9wX7/AAQ//UBBf7+APnwAAHv7fwJ+gYLA/oM+P4Q9wHyA//2EgcSBvr88hgC+Qb3AA4L/wAA/wEN7vAI9yAG++MHCPjuCQTu//7xFvvxGwf6BPz79QAGGhL+7wQA+PgDDPAEAAT9/On9AwD0BQ38AvQA7PTzBvv4F/v//wIA+vv4DAH4/Aj2/fX3+/j7/QH69f/77ekADP4GDeQI/goa8v0GDQUL8QkS+/L+BwAGAwUU+v4IAQLtEf4GBfIHEB3wCgX6Eu3q9wH89gD3EAgIDhr8CP8C/Ov+/fMUEgD+9Qb+Ae7uE/b08gQD+dMHA+36Cuj1/fcPEfoK/PMHCAPs+Pj++/8FAvcKBAYBBfsH8AD39P8H+v8GCgIDDQwECAr//gsN/gUFBg3wBe8P/vn8Av/68gf59/0KCQT8Ag78F+zYAvcB+eYHCffu7g7yFfn49Qr38fz8CQ3/AAj2AvYF8wruFP4HCgToEgL//wn++PsA7Pvw9xf7Ggr0Ev//AAYUBfkE5/0JCwH5Af3/DAH69/EM8QT9AQ0P/w4HCQID9fYB+Qf/Cg3v9wT7A/kI7gX8AQH4/fb+7gf+BAME/u789wX3FBj18+z/5v0JGw0F6gsLDt/7/fARDAHwAv0FDvYBAPQPBAYG+w30EwPtEQcBDwsG9ucABgUG+AAGCwX9Cg/wDgL4APQN//IB9vz8AfkF7wD4Cf0V/wTxChgJ/Q/1/fcH8fkF/QH8///zCwDsBPkFCw8E/vcC////9QMG"
+  "vectors": "DAPb6QDp+/fq9fDz8/8W9wn7CvkI7fb7+gcGAP/5AAMN+ez//Aj3CAvv7xQR8vUTBAIECPUB+PAUC/r2+QkX+wv9/+73APD1Af317wX7AAju8f/98+YJ+fb2Cv8EAwX7DgAK7gcB/BIKBRD3//gGC/UB+vkGAAQB+fgFBv/3Bw/d7+MCBwf66fzs8ePvDgL26ucX/gXxCw3mFAb5CfcH/Qf77wP/+foQBvnwBf72+AAMAP0I9AH+Bf4HC/LtBQQCAwQCAfr59/n/Cvfz/ffv+f/2/wbuBQH/+wMC/v/97/sQDPf5/f30EgwKAgQM+QoC7vXz/Ar5+vED9AX39/cOAvEE3QIT6f7x9/r89wfx+uDv/AP4/AX3/vYVCgf47vHwA/DvBvgN9Ab6+Pz6//IIEwUT8gH5BBECCgoFAePxAvkJAP0DDQsC/gQB//v19wMSEwYB8PruAwP0+vH+C/r8+Rf8APAEEQDt/Pn8/f8L/Q0ABej6ARAG+wb5DvkECQf94xH1+Qzw9gL69vTo+PwH9vcHHgT39PT9AAj/EgcDA/YHC+wEC/zsIwLqCfcW8O0TA/sCB/kOCeT+BRoA+wj0CQP7CvkXBvb8Avjq/QUL9/wNAfIC/fb6BQT8+fzyCPD6B/4H/QALEQb+DwL9+v4ED/v8/vfzBQYBAQ76Af76CgLvBdkKDggB7BTeDdzy9hQI8/MOAgb7++/7FPwC//IF+gMM7Qr59QELCvoKAQTuA+0IAQ7/BQLxB/UHC/nd+v4C+gH4AwIDAuoJBfz8Bfb6A/wK8gjwAQEE+/rz/fv0/gn5Af0O/vX0BPjz/wj1+Qf5AwED7ggAAAcE8ggC+fwH/Pfw7/QK9ev9+RXz/ekIE+wK+w0GDQUCCf8OHyIFBfUK+QnaBwcJARP68wUDCfv3AQMA8Pbl/P338wUH9/f2AgwA/gP9AAr88QAN+PD/8+0F/P/6Cvry9Aj3Af38+wECAAn+9f/7//YNDBr6CgMEAwTs9gT/BQP8/fX9+gby7QYD"
  },
  {
   "id": "02-TRD#9-sécurité~5",
@@ -2112,6 +2256,22 @@
   "vectors": "F//d7gPi+fX57vbn8AYXAQbzCgcD8eXt8/75A/L8+AoN/gD89Q/7Avz89RAK9wkZ/wb6DfEK8PInAgvuCA0AA/YGAQMABQD3Bf7+//rzEAP99PgB+/YE8u33FAP/+QT3Af4C/RP79gIHBQX4/PMNA/n8/QEHBvz+/AP9/P0F/wAbA+gGFvsLBvb/DvX0BRoGEADjB/vfCPMGAAP/C/IUCvz3/ALj//P9AQEGDAjzDRMJCfQdAAn5DAkHBwP0BxX4AwIJAwcD/grw8fv8+QH++hkJ6/sEAP/1B/0OBwHxBfYADP0MAwECAfsTBv0MCQX99PT6/fLu/wL7+wALCwT3BBoE2/4BAwAH+/gCAPcC8gf+9wYY+QAI/QXzCPTxCPwEEPz38Pfn8/cFA+4LCAb2//79BxHtB/T7IgYZ+P0AC/wH/AXk9/j4+/0GAhwPBQ7zCfDl9Pv6Afrx9A77BQIB+/gICf8IA/oDBggQ9fz1+gL7+P749uoA+vPz+wIA+fT/ABTy+SMJ8OnjC+Xk4wME5xMDCv4SCf3//QoF8P0H8wP8COrx8A8A/vXxA/cE9vANAQf48u3yAgQL++0A/P79CQsDA/8A/ffsAvf0Awb39/v+/AAN/wP9Avn/+f8PA/wG/f8C7wrwDfoFBwkCAgUTBAf8BQgK+APyBgfxAvb+APj9Ddz0Auzp/u0GEPcFDxIADvH++Pr57gH1BPDn7gb99AcC++YLAwXs/RHyARUO/hEM/PURAfgL/A35AgUB/fTwEAsFAvsMAevy/gQB+PX//QUQBAIEBfrsBwgOAgjv+ff3BP8GAgHpBRH3+P/9+BAC9AEDDvkHAvf7DfsLAAj19Of88RAD/Pvw+fn6/PoaEfMCBPzwC9UG+v7lEe3vAgIBBN38AvMD9f0NB/EA9/D+Ef8L/Qv/AO37IP72/Q8NC/L+/f4K7gL3DPkE9gT4+PT5AP329gv/AvP8AQ3w/QH+7wMEAgAN8f76/AQH//wACADu///zBwH69/v79w/78gMD"
  },
  {
+  "id": "04-UX-UI#14-demandes-du-26-décembre-2026",
+  "place": "Charte graphique",
+  "title": "Demandes du 26 décembre 2026",
+  "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/04-UX-UI.md#14-demandes-du-26-décembre-2026",
+  "page": "",
+  "text": "1. Fond de page : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.\n2. Verre dépoli : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.\n3. Pied de page : aplat indigo, inscription aux nouvelles, trois groupes de liens.\n4. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.",
+  "questions": [
+   "What background pattern should appear on every page?",
+   "Where is the frosted glass effect used?",
+   "How is the footer colored and organized?",
+   "Do explanations ever open automatically?",
+   "Do I need to add a translucent panel on the login screen?"
+  ],
+  "vectors": "+ADQ9u7t8/bp8vz19/ga/wsMAO749eru6e8M5v0B9Qv4/fv5+ALt/P709hIG+fgYBQf5Bvj79QUgAv8ABgEO/AkACAUOA/z0+/0BAAH8/AkAAvb4//8E/vH4Cgf8+ADx/A4H8gcABPb/+w/18wEPA/bzCAQIC/789fgBDPgHAgbrBv71BQIE+v796PTxAAv28PQaCP8N+O7uAA4L7wH2AxP14PwDDO0Y8ADyBAMEBgYBEvLzBwr9ABb8FwD3/QX3//0IFQUIAQwE/QMBE/sEFQIC9AjzAQcWEugC9wQD/u71CAz/9fP+7vsI/gn8Agjx+gX1/PoKB/H6/wgACQAQB//o5vvu//AM+vHi/OcPDOwEAPL62/3v7/kF8QLxDRP+Afn59gTpAw4E/wv89/Xw/BkQ/usCDvb/9ff0B///Avv88vz8+f8C+fL0D/4EBfz3Awrx/AEBDg3zAfIK9gEO8vsL+BAQ9wUJ/v4GBP73+f/z+QIDA/wFBfP1/vT5A/3//fYB8Oz/BAEB6en+9gYZ8xr29P7q9/7+CQAP+PoFAQoT/u0F9vv4/uEBEQMPFfgXFfAGDAEB9u7xBQ4BBwL2DPcF+wUbBA3/6fT9DAL5+wUNFPH5/AUFCfzvCgwK9vH8+wT1BAL39f/28Qf4BQ8DDvYB/Pz5B/cE+gQA/QD5AfPnBvL38e31A+kH9NQJDQru/ff///f/6+IO/v0L7/z+EP/9AwwBAA0JBfD6ChACDgL+8/npAf0G+/73FQf/9/EG8/0Q/Q4Q9u0ICAgK9PQBGgH3CQIVBfj/A/0C/AQTAgL9/PgCBfcCAO8GCAH19xH4+AAB/QAHAPcD/QX88/oCFP4H4Oj99f8L7wfl9fzw/gft+xbx9Pvp4f8C//MNA/rtAg363f0O/hT4//wC/voQEvcBBPTs/gMGBvwKAg8TBvgC/fAE/g7//AEB/wL8/RD4+AD9Au4B7/oGDQb1DPAL/vsI+PwBAf8ZBPv7+QoACRQBBQsB8Ab6BPXzCQD69wIC"
+ },
+ {
   "id": "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où",
   "place": "Schéma de la base",
   "title": "Ce qui est stocké, et où",
@@ -2133,15 +2293,15 @@
   "title": "Vue d'ensemble",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/05-SCHEMA-BACKEND.md#2-vue-densemble",
   "page": "",
-  "text": "login_failures, llm_usage_daily, key_requests, visitors et visits_daily sont indépendantes.",
+  "text": "login_failures, llm_usage_daily, key_requests, messages, subscribers, visitors et visits_daily sont indépendantes.",
   "questions": [
-   "Est-ce que ces tables partagent des données entre elles ?",
-   "Peux-tu me dire si les enregistrements de chaque tableau sont liés ?",
-   "Quel est le lien entre les échecs de connexion et les visites quotidiennes ?",
-   "Doivent-elles être synchronisées pour le reporting ?",
-   "Y a-t-il une relation de dépendance entre les requêtes de clé et les usages IA ?"
+   "Which tables are completely separate from each other?",
+   "Where can I find the record of failed sign-ins?",
+   "Is there a table that tracks daily visits?",
+   "Which collection holds daily usage of the language model?",
+   "How are subscriber details kept?"
   ],
-  "vectors": "GBjo5vH47AAB+/rg9gIG5gwJCu34EvYE+QL56A3vBvYABf/yBQwC/Qz3/AwW+fYF/PT2DAELBvcI9gsG6A4R9/39Df4ICfD2CgIJ/BMJ9gr8+Pzw9vUC9wgHEQYK9fkQ+vkD+/YDBvoC8gUJ9wX98vH8Cv/5+vv0Bu8AB/z2BwAEBfniAgAH7fIA8vfx6Af+CQAK5PUB6vnv+gD7+iMH8fb+/f72BwDg/f/oBQsK5QwL++8I+/347QkRCQ3w/goCAAkEAP8aBhAC9Qn8DAz+AvP7AxAH+Ar++gEMCAwHCwj49/78/w/5B/8EBvn9+QP9AfsM/gEBBAQJ8AoK9vYEFQ8Y9vgJ+wv3/wv0+fUBFwwPBgnr+Q7rCfvyCff+CPoP//P/9AkN8Ab39PII+/b+EgT8Dw3+BvzjFP0M/wsGDPQHARPzBwIBCgMDFgIF4gHt8uUJA/cWAfT++wr3/AUX+QgLCPAMD/4IBQ8O9w0C/wf4+/wAB/r+CP4C//7y9/4KCgn07AL49QYOAgsC7AUWABoKEPIAFfoUAP0H+gQG+P8GHgYIEBwP8fn38fsD+fcT/fL2Bvv5/foV/wcH+v4QCAH+CfP6CvsF/wn5/xUG9Q0B7AsEAAr/8/v9FwX/BQj17uH76/UH/P306gIN8QQK//3xBgYECfz5/fT9/fb1BAfX8fHnEeXu7QEM5P0N8gz+/v7x9vj9/P0L+fsS/ggHAQ8R8P3xAe358//s8AwH9BAGA/UR/Av57wwMCvrzCggECAT4+P4ECAH8AAT69vn+DQ74BRQC+fcQAQAJCgQHFQUA9gMB//8JEPwFDgAEBPT4BPYECvz7AgsGBP768/4IFhMU/PYQ7/f5BQT3/+33CPQGCfvyAu79CuYSDfMFBfP0BgTxFP0HBf/44fcJCAjw/vMG+PHnAgD1F//4Cu3vDAAN7AEHAQb0/fgMCvwb8voA+Pr39v0JHAMTBg7+//n7/PH0BfcFCAUK/fcL7ggHBv37/PoH/PQC+AL3CAH4+wsH"
+  "vectors": "ERbs3O3y4/8F9/jj/fwL6Q8NEfACFPQC9wH36A30BPUBBfv8AwwCCgr7+gwU9vgK/vL3BQAM/vcO9AsD7QwL9/34EfsCDff3CAUP/wsL9BD99fnw+vf99gUEEwIK9/wN8vgB+/UAA/z79P8H/gcE8Pn/DP7++wH3BO8EBv33BPv9De0O+/MZ9/IM7/r+Bw0C/PcN7P8E7vTr7w776QoJCv3vBPIF+OLn/un++/4K+wkF+vEE/f8D6v0NCf7y+Aj4CAj7ABMI8fH79/sH/A0GD//58AMA+QgABQMGCAIF/QH1BPgZAwz5E+sH9/v87/oB/vf99fwV+QMB/PYc/AUJCf8L7+wH7+oL/gXu7fb9DAP6Agju9P4OCw/3+/7t7/f0APvr/wfw9hcDDfcJAeEDAwf9+u7yCQYL/Qf2+u3v8QsNCA0ECgID/P37CAT67u76COz9+gQF9AMF6RkIBfgK/Qr/+gHwFP4IBvz4BgQL/QbxDv4KAvgDD/vx9PP5EgIDBhTw4/X8+P4XDP3o+wII6AUPFfj+CPMEA/r6/PkDCPYACP/qDgj28e70+AIa8P8L/O4EFgYIAPQE8g4H7QsN9P4CF/8CB//+Df4I9hYT+/wC7/YB+wf/+/0IAgcCAfcb+gb/BPsJ/vf8+AP/+gwI/+kDFPb4D/fxCvr5DPzyAvj8DP7e5+n2BPUC4+n5/wbrC/L17ez87vIRAwPv9QsD/gX66QD/BvkFBPP+AgUE/fzq/gIVCBgM8g8BBfUFEgf3CvD8CPP2/gAPBAj9AAT4BP7w+vL+/hb3DPkEAvbs9vn0Af7yD/z/A/n4CwcA/gH19wAG+Q8IAvgB8wIBCvMMBPDr9/QM3ggL8+TrCPXjGQX18xYOBQoKB/f/Awn6AQQX7Pb1FgL+8g/yCPoIAQTwGfn8CgQE9Oj7BvYOAgQA8gAF7//4+gL/AQEABA34AgX58gX5BP/0AAEA/AcEAwL48uwF/AH3CPQE8w37BP70/w/yAAPy7QYL/fj9CfQDAvME"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables",
@@ -2165,15 +2325,15 @@
   "title": "Tables",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/05-SCHEMA-BACKEND.md#3-tables",
   "page": "",
-  "text": "visitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire ou une clé. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
+  "text": "messages : Un message de la page Contact : Nom, e-mail et texte ; absent des sauvegardes\nsubscribers : Un inscrit aux nouvelles : Seulement l'e-mail et la date ; absent des sauvegardes\nvisitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire ou une clé. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
   "questions": [
-   "Comment le site identifie-t-il un visiteur sans stocker son adresse exacte ?",
-   "Quel total est enregistré chaque jour pour le suivi du trafic ?",
-   "Est-ce que deux comptes avec des clés différentes sont traités comme des entités distinctes ?",
-   "Quel type de donnée est conservé pour l’indicateur d’accueil ?",
-   "Comment le système empêche-t-il de voir les adresses réelles des visiteurs ?"
+   "Où sont stockées les informations du formulaire de contact ?",
+   "Est-ce que les adresses des passants sont conservées longtemps ?",
+   "Comment le site compte-t-il les visites chaque jour ?",
+   "Comment les personnes inscrites à la newsletter sont-elles enregistrées ?",
+   "Si un utilisateur possède deux clés, comment le système le traite-t-il ?"
   ],
-  "vectors": "ARLc6/Ll+PD88/bnA/sU8RMFGf0BCPsF6O8L+v4LDvEIBQ70AAn5/w3v9hAQ/PUM+gX4APD9+AMU/wb7/QkMBwXyCwEN+O4AAAMC8xD6/v71+erz+///7v8CFQUOCAAIBvz9/AgO/wQFBQbu+/0B/vP6AwACAP79/PAIEvPyBAMVANn3FO8K4/P+8fP5Bxn5E+0KAAwTBArr9fv59/8E+fsA/+b58vn9CAH8/QUJAwsREPf77Af9/xcNFAX8BAT9+wIYAPHs/P4QAwj+Dgr8Af/78PH6Cgny8fAHB/cW/PoA/f3/BwkDCwkEBv0C/wH68Pf79vr+A/b49wb99vz+/OsS6Oz77wYGCQzz6QMCC/YB/xLz9gAEARHw7vPs/AcCHP8D9A0K+O7/7fT8Fv38AOrpDgv2/PH+/fAKAg8TCgID7RkBAQIBEgILEvgICv4DAwD+APcO9f8MExAFCv8SDvf5AfUFDwL0BQMCAPoH9gME+wgA/wQB+v8J/Qr/9QAJ/wv9+w30CPvs/+4P7vob+hHxGOcA4P0D5/cEAQ0YBgoBAgQC9gn+9v/z9wsL+OwYAQEKBeX69PEMD/QO+AsZBv//AQEJ+e0A+AMB8g7z/Qn/6gQB/vUC/ggCBfsCAv8I/gP/9wcR8/7wEAz/Cfr2AP8CAv/8+Qn+/PACEPbzAgo2EPPzEvoK/fEA+u338AELGv3+/QAC9/vy8fb++QcKAwIJ/ff2/fTxCesCDfj49goK/wEA9wfxBwkVFP0PDAcG+/8G+//r/Az/AgYIAhEF9+P/9QAC9Avz9vQTDA0LAPf3D/37CwX8DxAAD/D6AAr2+fwGCQPwAf8DAf8K/AD8+xAQ5+T+/v7rAPoE5wX/JfEGERMABQP5EPb/APAD8gXu+f0A+QQBAfkL/gIID+r5APn47gLpBAblCAv9BAYDDwoHBA72CfL3/AsT+QAHBvsBAQL3+PoD7/Hz4w8MHAoGAfb6+gv2BfkKAfYG+v7+Avf69v/9/gb7+PEG9/UDBQb6"
+  "vectors": "+hbf4O/k8e/29fDmBvsS9hkIFwEECf0F6fEE+f4KDfEHBAsBBgb0Bwr09hIL+fcTAAX4/PT+9AMa/AX2/QcJAgXxDfoA//L//v4F8woA9gb19fHy/f778vr9HAMJCf0D/ff+/AUN/wYBAQbz/gMD9/j4AwEG/AX9//UKDPvzAALqBf3P++EG9/D99+sJBAUACvkG9v0N8/zt/vD1AgMM9fsT+wADCAr0AfgJAwQJ/AAKBQr97wjvBQ70+v4L7AQD+AUM9QX8Cer/+/brDwHzAQD/+vQCEAMI7vAC/PIF+/jl+e748BQF9gLu/Qn2Af8E+QsNB/sJAf0ECvj3Bvz+ACMb7Pzv9xr29Pv2/vv9CAYWEwgF7QX0A/DsB+Tu/wMFABAA9QAH+v0S7wUE/Oz3AwAB/PPxC/gCBQ4JBg0JEhP+8ALx8uv4B/wLAPz+Cv/+8vn/8/wF/e/s9g4F/xADAPoLAggDEvAOBwMK9gkCBvr/+wUCAPP+A/z+9P78DQD/7RPk9P7qAvH78Prj+gAJ+BUHGPABAQcF8vIE9woJEPQCBgP1FQT67f7+ABALAPsI/v0HBv8N+AoL9AT79g0P+wL8DwgCBOv8BgUG7hsC+fwA9/YA9QLw/hD4GgESCvYI/vMH+vMHBvX/AgIC+wMK/ur1Bw/7Cwnq/f0ED/nv/fwRH/jyEfvx8P319fQHAA399wsRAuwU/Qzw7/v9Bw3/++MGC/rg7+8FBP77BQ8J9QYO/PwGCwz38vwH9wvyCgQQ+wgS/Af5CAP78Av7Bfb/COzwEf8GDfoA/fcZBRUAFPz8+/z++Q0HB/0K/gEIAQQI+f4JDQHsDfwBCgH2BgT8EAQF4ugQ8vLy+gD3//8IFugQ9Ab0BOsB+fADBu/wBwMBD+8D9O8EBAYI9PIQBwX6AfgG+ffh9gPoEAf7BgARFvv18AkB/AgECP0I//0F/wUG/vXz/Pj3FfgB+w74EwAK9vn8APcHA/oR7vUb8wbzBAL79PUEAfP7/PUG/v4L+QT5"
  },
  {
   "id": "05-SCHEMA-BACKEND#4-fichiers-dune-tâche",
@@ -2293,15 +2453,15 @@
   "title": "Conservation",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/05-SCHEMA-BACKEND.md#8-conservation",
   "page": "",
-  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé : Jusqu'à la réponse, 60 jours au plus\nEmpreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour : Conservé, sans donnée personnelle\nSauvegardes chiffrées de la base : 14 jours",
+  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé et messages : Jusqu'à la réponse, 60 jours au plus\nInscrits aux nouvelles : Jusqu'à la désinscription\nEmpreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour : Conservé, sans donnée personnelle\nSauvegardes chiffrées de la base : 14 jours",
   "questions": [
-   "Combien de temps les fichiers restent-ils dans le bucket ?",
-   "Quand les réponses aux validations sont-elles supprimées ?",
-   "Quelle est la durée de conservation des fiches d’analyse ?",
-   "Les sessions expirées sont-elles gardées plus d’un jour ?",
-   "Les sauvegardes chiffrées sont-elles conservées combien de temps ?"
+   "Combien de jours mes fichiers restent-ils accessibles ?",
+   "Quand les réponses aux contrôles sont-elles supprimées ?",
+   "Quelle est la durée de conservation des rapports d’analyse ?",
+   "Après combien de temps les jetons expirés sont-ils effacés ?",
+   "Les copies de sécurité chiffrées sont-elles gardées plus de deux semaines ?"
   ],
-  "vectors": "AAXn6QH6+P7y/Oz15fIK8Q0NC/L29Oz58wgB+vYJEgQLCAcJ/hX59wf09gwK8/QhAekICfUL8fEKAwYCAA4UCBj3De4DC/MDAf0E6xEB8f/s7vv4+QAH+gj7FAEKBf3+AP4H+fkFBfj6/wUA7/8J/fvvCgII+wD+AwIDDATuBPwE/wP4/Pn2AQLn5wT1Dv8C/PsU6wzz9RL2ChIT5AsQAAwB+gIPFu/zDw7/DQn69hH65Qr1ERD08wzyAwnxDgAFBfYF9vj49PoL+voHEfzx+vn7Bfn8+Q/+DAEMDP4Z+v8KA/r6/QEF+AIG+fv09QkODAkE+Qv9/AAA//gMFuz8+SkS/AoQ//3v9vz0+gHyCgr5/QMJD/Pw9+4F/AQF+wD69vX6FvYK9wwJ/wH89e76DggB+/j07vn0FQADBuUNJQMH9gzyChb9AgH7/PYBAQ0WCff+/wEG8vLl9Pb/EQEH9PsEBwAA/vr/9Qb/BAP6Der46AcFAwAKA/79Av8FBAcFFADz7gz6/wDxBQb+4v0N8wLx/v3y7PEI8vsI7/MAGBsEAgP/9vvt9vvv/gX26egZEAQBC/4JA/cNAAb4+A0X9RrwEfYBBPv8BP32Cf4Q/vPy+fUG+hEO8f3wAv34C/j++f8MBAP7/wQLEwzy8wf9+vT1CAP6/Ar9/gPxDP7+AAXk9+Pz+AT/+gL93wHy8wr6DBQGCfMe+vwCCProCBf9DQbu/AD5Cu7s+/j+/w3v/RAHBv8U/Q/57v0H9xT+DQ8TCPoF+P0X5voB/wfuAfn9AfIDAgXvCP0D+gEKBw3yAfr8/Afu/ggAAfX3/wX/9wMB+PUI9gT9Afv/AAMKBuv9/fcF+wj4+Qj0+u/sAwP9BwUSCgsNAP3w/ur0A/flDxAMDQsAE/8G6/QS7fwIB/f8GwoG/wQQBvn9CAkA/fcTFA8B6fL19gDxAfz9AvsRBPX52/AK/QL2/vz2+gX8ByL/8/kJAPQHA/0MAg0K+fgDBPj9+AUPCfkJAhL8+P8K/wAD"
+  "vectors": "/wnn5QL39f7x++7z5/AK8Q8ODfL29u369AUB+vYLEQEKCAcK/Rb4/Af19QwK8vQgAukGB/cN8PELAwX/AQ0SCBb2DO4CDPYEAP0F7Q8A8QLt6/v3+gEG+gf7FgIKBv8A//sF+/gFBvn4/gQA8gAK/P3wCgII+wH+AgMDDAbvAvsKDfzwAgP3+vAC9//39BDyDQMK9AD46Qn4Ag4E7f0Y/wUB9gj+JfnpGP3/Cwzt9Bz86wMB/gb49w37/gzwG/0MCfYLB/X88gAGBwMEAvTw/QP5APT5/Av/DvcV/QMJ9QMDBgDz7gsJ9wEGBPvt+RIK/PT8+woG9wMB+PEND+/+/SgZBQML+/n7+gDwAQPsDfz3AQH+AvH7+vEG9/wC8fv8BAD2E/X/AwUL+vgBBO76DgD//vf38/LtDAQCAPMJKA3/+AjwBg36/AAC9vP/CAwLAvbxAAUC5e3c+foAEQkAAPEMAAYCA/oH9QYEBAH8B+784w4MBAQLAQEBAf4N+QcIFgX74QMBEf7yBfjw8wMG9fsC+wD15f0F9/gD8gIDBxL9/fUF+AXt/gDjCPj/7ukPAwL6FfoRBPMCBg7u/xYS8hfvBvL8Av31A/z9AP8W9PD48/YD9wwK8wH1AP35Cvb3AAELAAYA/wQIEhDw8xID+vf2BQDy9wf9AwrxC/D0AAbSAwYMFhAD9/nu2hD6BhINCBsN9/Xu9/gIBvv77g4S/QIACAoNFQH/GPT4+Qz/8xDz9gkC/wsA7QcC9woMBQIGCOj96QT56fPwAwT4BfwJ8fjv/QP6/AMA/QEBAAIM//oABgYAAgT99v0L//n2+QEF9/cA9wP8AQH8/PkABPf5/e3x9vfv8fr7Bur5/fcDHuwJCBEOBAX98fQJBvz4Ew4MCvvxDfD7//oE9/TxE/L/ERgH/gP89PfwFQ/zCe4NHBEN9Pv8+P30/PkM+eT7AfsP8AICAwH09vz2CQkCCwgC8/v++vMA+QD88AACDAv6/QH78fP+BvYQ/gUC9AoG9P8K"
  },
  {
   "id": "05-SCHEMA-BACKEND#8-conservation~2",

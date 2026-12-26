@@ -33,7 +33,7 @@ const ventes = (mois: string, riz: number) => Buffer.from(`Date;Produit;Ville;Mo
 
 test('deux mois de ventes sont analysés sans pause', async () => {
   await p.goto(`${SITE}/connexion?suite=/analyses/nouvelle`)
-  await p.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__)
+  await p.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { polling: 50 })
   await p.getByLabel('Email').fill(EMAIL)
   await p.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
   await p.keyboard.press('Enter')
@@ -71,7 +71,7 @@ test('la démo répond aussi, sans compte', async () => {
   const page = await contexte.newPage()
   await page.goto(`${SITE}/demo?vue=decisions`)
   const boite = page.getByRole('region', { name: 'Poser une question sur ce résultat' })
-  await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__)
+  await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { polling: 50 })
   await boite.getByRole('textbox').fill('Quel produit a la plus faible marge ?')
   await boite.getByRole('button', { name: 'Demander' }).click()
   await boite.locator('.dite', { hasText: /Savon parfumé/ }).waitFor({ timeout: 30_000 })
@@ -107,7 +107,7 @@ test('« Et si ? » : arrêter le savon retire sa perte, et l\'adresse garde l\'
 test('la présentation se pilote au clavier et au doigt, et se quitte sans perdre sa place', async () => {
   const page = await contexte.newPage()
   await page.goto(`${SITE}/demo?vue=tableau&si=d2~m6.m7.~2.0.0.-100`)
-  await page.getByRole('button', { name: 'Présenter' }).click()
+  await page.getByRole('button', { name: 'Présenter' }).first().click()
   const boite = page.getByRole('dialog', { name: 'Mode présentation' }), titre = boite.getByRole('heading')
   await titre.getByText(/Quels produits/).waitFor()
   assert.ok(await boite.getByRole('button', { name: 'Écran précédent' }).isDisabled())
@@ -127,7 +127,7 @@ test('la présentation se pilote au clavier et au doigt, et se quitte sans perdr
   await page.waitForURL(u => u.searchParams.get('vue') === 'tableau' && !u.searchParams.has('diapo'))
   assert.equal(await page.evaluate(() => document.fullscreenElement), null)
   // Le bouton « retour » du navigateur la ferme aussi.
-  await page.getByRole('button', { name: 'Présenter' }).click()
+  await page.getByRole('button', { name: 'Présenter' }).first().click()
   await boite.waitFor()
   await page.goBack()
   await boite.waitFor({ state: 'detached' })
@@ -214,9 +214,9 @@ test('les comparaisons changent de forme, se lisent et se filtrent dans chacune'
 test('une demande de clé arrive au propriétaire, qui l\'efface', async () => {
   const autre = await ouvrir(), page = await autre.newPage()
   await page.goto(`${SITE}/demander-une-cle`)
-  await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__)
+  await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { polling: 50 })
   await page.getByLabel('Votre nom').fill('Aïcha Traoré')
-  await page.getByLabel('Votre e-mail').fill('aicha@exemple.test')
+  await page.locator('main').getByLabel('Votre e-mail').fill('aicha@exemple.test')
   await page.getByLabel('Que voulez-vous analyser ?').fill('Les ventes de ma boutique, mois par mois.')
   const envoyer = page.getByRole('button', { name: 'Envoyer ma demande' })
   // Sans accord, rien ne part.

@@ -3,6 +3,7 @@
     python scripts/alerte.py surveillance --pannes pannes.txt
     python scripts/alerte.py surveillance --reussi
     python scripts/alerte.py demandes --attente 2 --nouvelles 1
+    python scripts/alerte.py messages --attente 1 --nouvelles 1
 
 Chaque ligne de « pannes.txt » nomme un contrôle raté et ce qu'il a reçu : « api 503 ».
 Une panne ouvre un ticket, la suivante s'y ajoute, le retour à la normale le ferme.
@@ -194,18 +195,36 @@ def demandes(attente: int) -> tuple[str, str]:
     return titre, f"Quelqu'un aimerait utiliser Tamis avec ses propres fichiers.\n\n{liste}"
 
 
-def signaler(attente: int, nouvelles: int) -> None:
+def messages(attente: int) -> tuple[str, str]:
+    """La page Contact a reçu des messages. Leur texte reste sur le site : ce ticket est public."""
+    titre = f"{attente} messages à lire" if attente > 1 else "Un message à lire"
+    gestes = [
+        "Connectez-vous à Tamis, puis ouvrez [Messages](https://tamis-mocha.vercel.app/messages).",
+        "Cliquez sur « Répondre » : votre messagerie s'ouvre avec la bonne adresse.",
+        "Effacez ensuite le message.",
+    ]
+    liste = "\n".join(f"{i}. {geste}" for i, geste in enumerate(gestes, 1))
+    return titre, f"Quelqu'un vous a écrit par la page Contact de Tamis.\n\n{liste}"
+
+
+COURRIER = {
+    "demandes": (demandes, "demande-cle", "Un visiteur demande une clé"),
+    "messages": (messages, "message", "Un visiteur a écrit par la page Contact"),
+}
+
+
+def signaler(quoi: str, attente: int, nouvelles: int) -> None:
     """Un e-mail par arrivée, pas un par nuit. Le ticket se ferme quand tout est traité."""
-    etiquette = "demande-cle"
+    rediger, etiquette, sens = COURRIER[quoi]
     recherche = ("issue", "list", "--label", etiquette, "--state", "open", "--limit", "1")
     ouvert = gh(*recherche, "--json", "number", "--jq", ".[].number")
     if not attente:
         if ouvert:
-            gh("issue", "close", ouvert, "--comment", "Toutes les demandes sont traitées.")
+            gh("issue", "close", ouvert, "--comment", "Tout est traité.")
         return
-    titre, texte = demandes(attente)
+    titre, texte = rediger(attente)
     if not ouvert:
-        couleur = ("--color", "2B339E", "--description", "Un visiteur demande une clé")
+        couleur = ("--color", "2B339E", "--description", sens)
         gh("label", "create", etiquette, *couleur, "--force")
         options = ("--title", titre, "--label", etiquette, "--assignee", DEPOT.split("/")[0])
         gh("issue", "create", *options, "--body-file", "-", entree=texte)
@@ -228,19 +247,19 @@ def gh(*arguments: str, entree: str | None = None) -> str:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     lecteur = argparse.ArgumentParser(description=__doc__)
-    lecteur.add_argument("verification", choices=[*NOMS, "demandes"])
+    lecteur.add_argument("verification", choices=[*NOMS, *COURRIER])
     lecteur.add_argument("--pannes", type=Path)
     lecteur.add_argument("--reussi", action="store_true")
     lecteur.add_argument("--essai", action="store_true", help="annonce une panne simulée")
     lecteur.add_argument("--montrer", action="store_true", help="affiche le message sans l'envoyer")
-    lecteur.add_argument("--attente", type=int, default=0, help="demandes de clé à lire")
+    lecteur.add_argument("--attente", type=int, default=0, help="demandes ou messages à lire")
     lecteur.add_argument("--nouvelles", type=int, default=0, help="dont celles de la veille")
     choix = lecteur.parse_args()
-    if choix.verification == "demandes":
+    if choix.verification in COURRIER:
         if choix.montrer:
-            print(*demandes(choix.attente), sep="\n\n")
+            print(*COURRIER[choix.verification][0](choix.attente), sep="\n\n")
         else:
-            signaler(choix.attente, choix.nouvelles)
+            signaler(choix.verification, choix.attente, choix.nouvelles)
         return
 
     # Seul le dépôt peut poser une étiquette : un inconnu ne détourne pas le suivi.

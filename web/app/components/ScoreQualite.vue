@@ -7,11 +7,11 @@ const CRITERES = [['completeness', 'Complétude'], ['validity', 'Validité'], ['
   <div class="score" :class="{ bilan: avant }">
     <div>
       <p class="note num"><strong>{{ qualite.score }}</strong> sur 100</p>
-      <p class="muet">{{ avant ? `Score après nettoyage, ${avant.score} avant` : 'Score de qualité du fichier' }}</p>
+      <p class="muet"><MotAide mot="score">{{ avant ? 'Score après nettoyage' : 'Score de qualité du fichier' }}</MotAide>{{ avant ? `, ${avant.score} avant` : '' }}</p>
     </div>
     <dl>
       <div v-for="([cle, nom], i) in CRITERES" :key="cle">
-        <dt>{{ nom }}</dt>
+        <dt><MotAide :mot="cle">{{ nom }}</MotAide></dt>
         <dd>
           <span class="barre" aria-hidden="true">
             <i :style="{ width: `${qualite[cle]}%`, '--n': i }" />

@@ -169,8 +169,12 @@ Un état associe toujours couleur, signe et mot.
 | **Score de qualité** | Grand nombre et quatre barres. Pas de cadran. |
 | **Tableau de données** | Police Mono, en-tête fixe. Une valeur manquante s'affiche « vide », en gris. |
 | **Fenêtre de dialogue** | Titre en question, conséquence, deux boutons. Départ sur « Annuler ». |
-| **Assistant** | Bouton à contour en bas à droite, icône seule sur téléphone ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. Les passages trouvés se posent un par un ; ceux qui ne servent pas tombent. |
-| **Message temporaire** | Pour les réussites simples. Une erreur reste affichée jusqu'à sa résolution. |
+| **Assistant** | Bouton « Aide » en bas à droite, « ? » seul sur téléphone, absent de la connexion ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. Les passages trouvés se posent un par un ; ceux qui ne servent pas tombent. |
+| **Message temporaire** | Pour les réussites simples. |
+| **Message d'erreur** | Il s'efface au bout de 5 secondes, avec une barre qui se vide. Le survol ou le clavier l'arrête. Une page qui n'a pas pu se charger garde le sien, avec « Réessayer ». |
+| **Mot expliqué** | Souligné de points, sans icône. Deux phrases dans une bulle, au survol, au clavier ou au toucher. Échap la ferme. |
+| **Frise** | Sept étapes sur une ligne, collée sous le menu. Étape faite, en cours et à venir se distinguent par la forme, pas seulement par la couleur. |
+| **Présenter** | Bouton citron, sous le résumé et à côté des onglets : c'est la meilleure entrée pour comprendre ses données. |
 
 **Icônes** : Lucide, trait de 1,75 px, taille 20 px, avec un texte. Seuls le bouton de thème et ceux dont le dessin suffit (supprimer, tourner) s'affichent sans ; leur nom reste lu par les lecteurs d'écran. Pas d'émoji.
 
@@ -217,7 +221,8 @@ Un état associe toujours couleur, signe et mot.
 | **Accueil** | Grains et tamis sur aplat indigo | « Voir la démo » en citron ; un fil de quatre étapes cliquables sur ordinateur |
 | **Démo** | Le résultat lui-même | Bandeau « Données fictives » permanent |
 | **Documentation** | Exemple de code copiable | Sommaire à gauche, en haut sur mobile |
-| **Connexion** | Formulaire | Seul sur téléphone ; à côté du tamis sur ordinateur |
+| **Connexion** | Formulaire | Panneau de verre dépoli sur l'aplat indigo, cadenas en grains derrière. Tout tient dans l'écran : ni défilement, ni pied de page, ni bouton flottant |
+| **Contact** | Formulaire | Ce qui se passe après l'envoi est écrit à côté |
 | **Analyses** | Les lignes de la dernière analyse, versées sur la maille puis rangées | Sa décision à gauche, sa liste dessous : état, étapes faites ou qualité avant et après. Sans analyse terminée, la scène montre la démo, annoncée comme exemple. Un fichier se lâche n'importe où sur la page |
 | **Nouvelle analyse** | Zone d'import | Options ensuite ; sur ordinateur, les étapes à venir selon le mode choisi |
 | **Vérification** | Tableau des données | Type modifiable dans l'en-tête de colonne |
@@ -320,3 +325,10 @@ Objectif : WCAG 2.2, niveau AA.
 9. Effets de graphiques inspirés de Bklit UI (licence MIT) : révélation, barres décalées, fond en points, hachures et viseur. Recréés en Vue, car la bibliothèque est faite pour React ; aucune dépendance ajoutée.
 
 Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissements, réalisables avec les animations du navigateur.
+
+## 14. Demandes du 26 décembre 2026
+
+1. **Fond de page** : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.
+2. **Verre dépoli** : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.
+3. **Pied de page** : aplat indigo, inscription aux nouvelles, trois groupes de liens.
+4. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.

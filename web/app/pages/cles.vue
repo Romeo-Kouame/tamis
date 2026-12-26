@@ -115,7 +115,7 @@ async function revoquer() {
       <form v-if="!neuve" class="forme" @submit.prevent="creer">
         <label class="champ">Nom<input v-model="nom" type="text" required maxlength="60" autocomplete="off" placeholder="Awa, ou Mon application"><span class="aide">Pour la reconnaître dans la liste.</span></label>
         <label class="champ">Analyses par jour<input v-model.number="quota" type="number" required min="1" max="1000" inputmode="numeric"></label>
-        <p v-if="refus" class="avis erreur" role="alert">{{ refus }}</p>
+        <AvisErreur v-model="refus" />
         <div class="rang fin">
           <button class="btn" type="button" :disabled="occupe" @click="fenetre?.fermer()">Annuler</button>
           <button class="btn principal" type="submit" :disabled="occupe || !nom.trim()">{{ occupe ? 'Création…' : 'Créer la clé' }}</button>

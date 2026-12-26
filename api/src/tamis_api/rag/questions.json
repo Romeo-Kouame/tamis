@@ -69,6 +69,26 @@
    "Le chatbot du site voit-il les données analysées ?"
   ]
  },
+ "fiche#comprendre-un-résultat-sans-être-spécialiste": {
+  "mark": "1c60b28e68a5",
+  "questions": [
+   "Que résume le petit texte en haut de l'analyse ?",
+   "Comment savoir quels nombres sont les plus marquants ?",
+   "Est-ce que je peux voir la tendance du jeu de données ?",
+   "Que signifie le soulignement quand je le survole ?",
+   "Comment chaque ligne du document est-elle décrite dans le tableau ?"
+  ]
+ },
+ "fiche#trouver-quoi-demander-à-son-fichier": {
+  "mark": "7d51ed5afe85",
+  "questions": [
+   "Quelles interrogations le système crée-t-il dès que je charge mon tableau ?",
+   "Est-ce que les suggestions sont générées avant l’envoi du fichier ?",
+   "Comment les colonnes de mon document influencent les questions affichées ?",
+   "Puis-je voir d’autres propositions près du sommaire du résultat ?",
+   "Le navigateur fait-il tout le travail de création des questions ?"
+  ]
+ },
  "fiche#simuler-un-changement-de-prix-de-coût-ou-de-quantités": {
   "mark": "9d19bfffc3e7",
   "questions": [
@@ -260,13 +280,33 @@
   ]
  },
  "fiche#qui-a-créé-tamis": {
-  "mark": "b477e381cd6b",
+  "mark": "f3aa5ee13b78",
   "questions": [
-   "Qui a imaginé cet outil ?",
-   "Est-ce un projet individuel ?",
-   "Comment le joindre ?",
-   "Son nom apparaît-il dans les mentions légales ?",
-   "Y a-t-il un contact officiel ?"
+   "Qui a développé cet outil ?",
+   "Quel est le nom du concepteur ?",
+   "Est-ce un projet individuel ou d’une équipe ?",
+   "D’où vient l’idée de ce logiciel ?",
+   "Le créateur travaille-t-il seul ?"
+  ]
+ },
+ "fiche#contacter-lauteur": {
+  "mark": "8364035f3f5e",
+  "questions": [
+   "Comment puis-je envoyer un message à l’auteur ?",
+   "Quel type de demande est-il prêt à recevoir ?",
+   "Est-ce que je recevrai une réponse par courrier électronique ?",
+   "Le message reste-t-il stocké longtemps ?",
+   "Où trouver son adresse électronique ?"
+  ]
+ },
+ "fiche#recevoir-les-nouvelles-ou-newsletter": {
+  "mark": "7376d2fccdb2",
+  "questions": [
+   "Comment m’abonner aux mises à jour de l’outil ?",
+   "À quelle fréquence le créateur envoie-il des infos ?",
+   "Puis-je me désabonner quand je veux ?",
+   "Quel lien dois-je cliquer pour arrêter les courriels ?",
+   "Où se situe le formulaire d’abonnement sur le site ?"
   ]
  },
  "fiche#ce-que-tamis-ne-fait-pas-encore": {
@@ -357,6 +397,26 @@
    "Quand la demande est-elle définitivement supprimée ?",
    "Le système copie-t-il les requêtes dans les sauvegardes ?",
    "Le nom que je donne à la clé reste-il inchangé ?"
+  ]
+ },
+ "confidentialite#quand-vous-écrivez-à-lauteur": {
+  "mark": "f7139e505548",
+  "questions": [
+   "Combien de temps mon texte reste-t-il enregistré ?",
+   "Qui peut voir les infos que je soumets ?",
+   "Est-ce que mes données sont sauvegardées quelque part ?",
+   "Je veux supprimer mon envoi, comment faire ?",
+   "La réponse vient-elle d’une adresse différente ?"
+  ]
+ },
+ "confidentialite#quand-vous-suivez-les-nouvelles": {
+  "mark": "eded92daf5c4",
+  "questions": [
+   "Comment puis-je arrêter de recevoir les courriels ?",
+   "Mes coordonnées sont-elles partagées avec d’autres personnes ?",
+   "Est-ce que l’on sait si j’ai ouvert le bulletin ?",
+   "Qu’est-ce qui est conservé quand je m’inscris ?",
+   "Si je n’ai jamais demandé, pourquoi je reçois des messages ?"
   ]
  },
  "confidentialite#quand-vous-lancez-lessai-en-direct": {
@@ -769,6 +829,26 @@
    "Est-ce que le lien partage garde les reglages de la vue presentee ?"
   ]
  },
+ "01-PRD#f17-comprendre-sans-être-du-métier": {
+  "mark": "1fd930efabb2",
+  "questions": [
+   "Le résumé est-il créé automatiquement ou besoin d’un modèle ?",
+   "Puis-je voir les critères de qualité sans cliquer ?",
+   "Combien de questions le système propose-t-il avant l’envoi ?",
+   "Les colonnes contenant des données sensibles sont-elles masquées ?",
+   "Quelles sont les étapes visibles dans la démo ?"
+  ]
+ },
+ "01-PRD#f18-contact-et-nouvelles": {
+  "mark": "11cdd7b8a28c",
+  "questions": [
+   "Après avoir rempli le formulaire, où suis-je redirigé ?",
+   "Le propriétaire reçoit-il une alerte quand je laisse un message ?",
+   "Dois-je confirmer mon adresse pour m’abonner aux nouveautés ?",
+   "Qui envoie les newsletters, le site ou le propriétaire ?",
+   "Comment se passe la désinscription, y a-t-il un bouton ?"
+  ]
+ },
  "01-PRD#6-place-de-lia": {
   "mark": "d73dde6c42f4",
   "questions": [
@@ -960,13 +1040,23 @@
   ]
  },
  "02-TRD#7-api~2": {
-  "mark": "d456992e3442",
+  "mark": "23cd046bc52f",
   "questions": [
-   "Comment créer un nouveau jeton d’accès ?",
-   "Comment vérifier l’état du service ?",
-   "Quel indicateur montre qu’une tâche attend une validation ?",
-   "Si je renvoie la même requête, que se passe-t-il ?",
-   "Quelles restrictions s’appliquent aux filtres que je peux utiliser ?"
+   "Quelle méthode HTTP utilise-t-on pour créer un nouveau jeton de fichier ?",
+   "Comment supprimer une clé existante via l’API ?",
+   "Y a-t-il un endpoint pour vérifier la disponibilité du service ?",
+   "Qui est autorisé à appeler les routes publiques comme /v1/shared ?",
+   "Quel appel permet de récupérer la liste des abonnés aux nouvelles ?"
+  ]
+ },
+ "02-TRD#7-api~3": {
+  "mark": "c8d72986b37e",
+  "questions": [
+   "Which phases can a job go through?",
+   "How can I check the current status of my job?",
+   "What information tells me what's pending?",
+   "Can I resend a request without creating a duplicate?",
+   "Are custom queries allowed in the filter criteria?"
   ]
  },
  "02-TRD#exécution-des-tâches": {
@@ -1080,23 +1170,23 @@
   ]
  },
  "02-TRD#9-sécurité~3": {
-  "mark": "cbe98fa87b38",
+  "mark": "3917d794b04a",
   "questions": [
-   "Comment créer un code partagé qui n’apparaît pas dans les logs ?",
-   "Combien de demandes de code sont permises par adresse réseau chaque heure ?",
-   "Quelles informations les logs conservent-ils sur les opérations ?",
-   "Le système retire-t-il automatiquement les modules obsolètes ?",
-   "Quelles failles ont été corrigées lors du dernier examen ?"
+   "How is the public URL protected?",
+   "Can I request a new token for my address?",
+   "Do the contact forms reveal who signed up?",
+   "What kind of data is stored in the logs?",
+   "Which tool handles automatic updates?"
   ]
  },
  "02-TRD#9-sécurité~4": {
-  "mark": "227a65041945",
+  "mark": "a8d1159673c8",
   "questions": [
-   "Quel audit a-t-il découvert les points améliorés du serveur ?",
-   "Quelles permissions superflues ont été retirées ?",
-   "Comment le champ de noms non reconnu était-il partagé auparavant ?",
-   "Le lecteur de documents pouvait-il accéder aux données sensibles de l’API ?",
-   "Combien de vérificateurs automatiques ont validé chaque constat ?"
+   "Which vulnerabilities were fixed in the December audit?",
+   "Is there an unresolved issue with Pillow?",
+   "How many independent reviewers checked the final report?",
+   "What should I look for to verify the server fixes?",
+   "Did the audit detect any hidden API secrets?"
   ]
  },
  "02-TRD#9-sécurité~5": {
@@ -1319,6 +1409,16 @@
    "Le texte reste-t-il lisible quand je le grossis à deux fois sa taille ?"
   ]
  },
+ "04-UX-UI#14-demandes-du-26-décembre-2026": {
+  "mark": "5af8e69b95dc",
+  "questions": [
+   "What background pattern should appear on every page?",
+   "Where is the frosted glass effect used?",
+   "How is the footer colored and organized?",
+   "Do explanations ever open automatically?",
+   "Do I need to add a translucent panel on the login screen?"
+  ]
+ },
  "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {
   "mark": "21ec51247665",
   "questions": [
@@ -1330,13 +1430,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#2-vue-densemble": {
-  "mark": "2325ceb2fbbe",
+  "mark": "56f2c32812b0",
   "questions": [
-   "Est-ce que ces tables partagent des données entre elles ?",
-   "Peux-tu me dire si les enregistrements de chaque tableau sont liés ?",
-   "Quel est le lien entre les échecs de connexion et les visites quotidiennes ?",
-   "Doivent-elles être synchronisées pour le reporting ?",
-   "Y a-t-il une relation de dépendance entre les requêtes de clé et les usages IA ?"
+   "Which tables are completely separate from each other?",
+   "Where can I find the record of failed sign-ins?",
+   "Is there a table that tracks daily visits?",
+   "Which collection holds daily usage of the language model?",
+   "How are subscriber details kept?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables": {
@@ -1350,13 +1450,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~2": {
-  "mark": "e0e62a8a8183",
+  "mark": "3b3d07d57dd6",
   "questions": [
-   "Comment le site identifie-t-il un visiteur sans stocker son adresse exacte ?",
-   "Quel total est enregistré chaque jour pour le suivi du trafic ?",
-   "Est-ce que deux comptes avec des clés différentes sont traités comme des entités distinctes ?",
-   "Quel type de donnée est conservé pour l’indicateur d’accueil ?",
-   "Comment le système empêche-t-il de voir les adresses réelles des visiteurs ?"
+   "Où sont stockées les informations du formulaire de contact ?",
+   "Est-ce que les adresses des passants sont conservées longtemps ?",
+   "Comment le site compte-t-il les visites chaque jour ?",
+   "Comment les personnes inscrites à la newsletter sont-elles enregistrées ?",
+   "Si un utilisateur possède deux clés, comment le système le traite-t-il ?"
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
@@ -1430,13 +1530,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation": {
-  "mark": "1edca4556385",
+  "mark": "d9251d1481ec",
   "questions": [
-   "Combien de temps les fichiers restent-ils dans le bucket ?",
-   "Quand les réponses aux validations sont-elles supprimées ?",
-   "Quelle est la durée de conservation des fiches d’analyse ?",
-   "Les sessions expirées sont-elles gardées plus d’un jour ?",
-   "Les sauvegardes chiffrées sont-elles conservées combien de temps ?"
+   "Combien de jours mes fichiers restent-ils accessibles ?",
+   "Quand les réponses aux contrôles sont-elles supprimées ?",
+   "Quelle est la durée de conservation des rapports d’analyse ?",
+   "Après combien de temps les jetons expirés sont-ils effacés ?",
+   "Les copies de sécurité chiffrées sont-elles gardées plus de deux semaines ?"
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation~2": {

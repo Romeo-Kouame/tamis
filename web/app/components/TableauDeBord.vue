@@ -257,7 +257,7 @@ select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); bord
   .mesures button { padding: 22px 26px; }
 }
 @media (min-width: 1100px) and (min-height: 760px) {
-  .mesures { position: sticky; top: calc(var(--nav) + 10px); z-index: 5; box-shadow: 0 14px 34px -22px #0b0f3a99; }
+  .mesures { position: sticky; top: calc(var(--nav) + var(--repere) + 10px); z-index: 5; box-shadow: 0 14px 34px -22px #0b0f3a99; }
 }
 .rien { display: grid; justify-items: center; gap: 16px; padding: 56px 16px; border-radius: 18px; background: var(--brume); font-size: 18px; }
 @media (max-width: 480px) { .mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mesures button { padding: 14px 16px; } .mesures button:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }

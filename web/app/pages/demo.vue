@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Etape } from '~/components/FriseEtapes.vue'
+
 const VUES = {
   fichier: { titre: 'Tamis a reconnu neuf colonnes', page: 'Démo : 1 234 ventes, du fichier aux décisions' },
   corrections: { titre: 'Que faut-il corriger ?', page: 'Démo : les corrections à valider' },
@@ -10,7 +12,18 @@ const VUES = {
 } as const
 type Vue = keyof typeof VUES
 const FORMES_VUES: Record<Vue, Forme> = { fichier: 'fichier', corrections: 'entonnoir', decisions: 'coche', tableau: 'barres', simulation: 'balance', qualite: 'bouclier', exports: 'depot' }
-const ETAPES = [{ nom: 'Vérifier le fichier', vue: 'fichier' }, { nom: 'Valider les corrections', vue: 'corrections' }, { nom: 'Lire le résultat', vue: 'decisions' }] as const
+/* Le parcours complet. Dans la démo, l'envoi et le calcul sont déjà faits : ces deux étapes se lisent, sans se cliquer. */
+const FRISE: Etape[] = [
+  { id: 'envoyer', nom: 'Envoyer' }, { id: 'verifier', nom: 'Vérifier', vue: 'fichier' }, { id: 'corriger', nom: 'Corriger', vue: 'corrections' }, { id: 'analyser', nom: 'Analyser' },
+  { id: 'decider', nom: 'Décider', vue: 'decisions' }, { id: 'explorer', nom: 'Explorer', vue: 'tableau' }, { id: 'exporter', nom: 'Exporter', vue: 'exports' },
+]
+const RANGS: Record<Vue, number> = { fichier: 1, corrections: 2, decisions: 4, tableau: 5, simulation: 5, qualite: 5, exports: 6 }
+const SUITE: Partial<Record<Vue, { vue: Vue, texte: string }>> = {
+  decisions: { vue: 'tableau', texte: 'Explorer le tableau de bord' },
+  tableau: { vue: 'simulation', texte: 'Tester un changement de prix' },
+  simulation: { vue: 'exports', texte: 'Récupérer les fichiers' },
+  qualite: { vue: 'exports', texte: 'Récupérer les fichiers' },
+}
 const FICHIERS = [
   { id: 'rapport.pdf', titre: 'Rapport', quoi: 'Décisions, graphiques, qualité et corrections, prêts à partager.', format: 'PDF' },
   { id: 'donnees-propres.csv', titre: 'Données propres', quoi: 'Le fichier nettoyé, à ouvrir dans Excel.', format: 'CSV' },
@@ -35,9 +48,13 @@ const faits = computed<Fait[]>(() => [
   faitsDe(resultatDemo),
 ][etape.value]!)
 
-const haut = useTemplateRef('haut')
-async function aller(v: Vue) {
-  await router.push({ query: { ...route.query, vue: v } })
+const haut = useTemplateRef('haut'), resultat = useTemplateRef('resultat')
+async function aller(v: string) {
+  // Le résultat est déjà ouvert : la page glisse jusqu'à la partie demandée.
+  if (resultat.value && partieDe(`#${ANCRES[v as Partie]}`)) return resultat.value.aller(v)
+  const direct = etape.value < 2 && v !== 'decisions' ? ANCRES[v as Partie] : undefined
+  await router.push({ query: { ...route.query, vue: v }, hash: direct && `#${direct}` })
+  if (direct) return
   await nextTick()
   haut.value?.focus({ preventScroll: true })
   if (haut.value && haut.value.getBoundingClientRect().top < 0) haut.value.scrollIntoView({ block: 'start' })
@@ -46,17 +63,10 @@ async function aller(v: Vue) {
 
 <template>
   <div>
+    <FriseEtapes :etapes="FRISE" :ici="RANGS[vue]" @aller="aller" />
     <p class="bandeau"><span class="w">Données fictives, résultats calculés à l'avance par le vrai moteur.</span></p>
     <div class="w">
       <div class="une">
-      <nav class="etapes" aria-label="Étapes de l'analyse">
-        <ol>
-          <li v-for="(e, i) in ETAPES" :key="e.vue">
-            <button type="button" :aria-current="etape === i ? 'step' : undefined" :class="{ faite: i < etape }" @click="aller(e.vue)"><b class="num">{{ i + 1 }}</b> <span>{{ e.nom }}</span></button>
-          </li>
-        </ol>
-      </nav>
-
       <div ref="haut" class="haut" tabindex="-1">
         <TitreLie :texte="VUES[vue].titre || resultatDemo.objective" />
         <div class="cote"><div class="dessin"><SculptureGrains :forme="FORMES_VUES[vue]" /></div><FaitsPage :key="etape" :faits="faits" /></div>
@@ -77,7 +87,14 @@ async function aller(v: Vue) {
         <button class="lien passer" type="button" @click="aller('decisions')">Passer directement au résultat</button>
       </section>
 
-      <ResultatAnalyse v-else :resultat="resultatDemo" :cube="cubeDemo" :fichiers="FICHIERS" :prete="prete" questions="demo/questions" />
+      <template v-else>
+        <ResultatAnalyse ref="resultat" :resultat="resultatDemo" :cube="cubeDemo" :fichiers="FICHIERS" :prete="prete" questions="demo/questions" />
+        <div class="suite">
+          <p><strong>Étape {{ RANGS[vue] + 1 }} sur {{ FRISE.length }}</strong>{{ SUITE[vue] ? 'La suite du parcours vous attend.' : 'Vous avez vu tout le parcours. À votre tour, avec vos données ?' }}</p>
+          <button v-if="SUITE[vue]" class="btn principal" type="button" @click="aller(SUITE[vue]!.vue)">{{ SUITE[vue]!.texte }}</button>
+          <NuxtLink v-else class="btn principal" to="/demander-une-cle">Demander une clé gratuite</NuxtLink>
+        </div>
+      </template>
     </div>
   </div>
 </template>
@@ -86,13 +103,6 @@ async function aller(v: Vue) {
 .bandeau { background: var(--att-f); color: var(--att); }
 .bandeau { text-align: left; }
 .bandeau span { display: block; padding-block: 8px; font-size: 14px; font-weight: 600; }
-.etapes ol { display: flex; flex-wrap: wrap; gap: 4px 32px; padding-top: 20px; }
-.etapes button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--gris); cursor: pointer; border-radius: 8px; }
-.etapes button:hover { color: var(--encre); }
-.etapes b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--champ); font-size: 14px; transition: background .3s, color .3s, border-color .3s; }
-.faite b { border-color: var(--action); color: var(--action); }
-.etapes [aria-current] { color: var(--encre); font-weight: 600; }
-.etapes [aria-current] b { background: var(--action); border-color: var(--action); color: var(--sur-action); }
 .haut { display: grid; gap: 12px; padding-block: 32px 24px; outline: none; }
 .haut h1 { max-width: 20ch; }
 .contenu { display: grid; gap: 32px; padding-block: 12px clamp(56px, 8vw, 104px); }
@@ -102,17 +112,13 @@ async function aller(v: Vue) {
 @media (min-width: 1000px) {
   .bandeau { margin-bottom: -1px; --att-f: var(--indigo); --att: #f6cf7a; }
   .bandeau span { font-size: 15px; }
-  .etapes ol { padding-top: 12px; }
   .haut { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 64px; align-items: center; align-content: center; padding-block: 8px 48px; }
   .cote { grid-area: 1 / 2 / span 2; display: grid; justify-items: center; gap: 12px; }
   .cote .dessin { width: min(38vw, 520px); height: clamp(230px, 19vw, 300px); }
   .haut h1 { max-width: 16ch; }
   .contenu { padding-top: 48px; }
 }
-@media (max-width: 600px) {
-  .etapes ol { gap: 0 12px; }
-  .etapes button { min-width: 44px; }
-  /* Seule l'étape en cours garde son nom visible ; les autres restent lues par les lecteurs d'écran. */
-  .etapes button:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
+.suite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: clamp(48px, 6vw, 88px); padding: clamp(20px, 2.4vw, 32px); border-radius: 18px; background: var(--brume); }
+.suite p { text-align: left; }
+.suite strong { display: block; }
 </style>

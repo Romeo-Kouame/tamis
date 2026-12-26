@@ -91,5 +91,12 @@ def test_une_demande_de_cle_est_annoncee_une_fois(
         return ouvert if arguments[1] == "list" else ""
 
     monkeypatch.setattr(alerte, "gh", gh)
-    alerte.signaler(attente, nouvelles)
+    alerte.signaler("demandes", attente, nouvelles)
     assert [f[1] for f in faits if f[0] == "issue" and f[1] != "list"] == gestes
+
+
+def test_un_message_recu_est_annonce_sans_son_texte() -> None:
+    titre, texte = alerte.messages(1)
+    assert titre == "Un message à lire"
+    assert "/messages" in texte
+    assert alerte.messages(3)[0] == "3 messages à lire"

@@ -213,7 +213,7 @@ async function supprimer() {
           <button class="retirer" type="button" :aria-label="`Supprimer l'analyse « ${t.objective || t.file.name} »`" @click="demander(t)"><Trash2 :size="20" :stroke-width="1.75" aria-hidden="true" /></button>
         </li>
       </TransitionGroup>
-      <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
+      <AvisErreur v-model="souci" />
       <button v-if="suite" class="btn suite" type="button" :disabled="plus" @click="suivantes">{{ plus ? 'Chargement…' : 'Voir les analyses plus anciennes' }}</button>
     </div>
     <ConfirmerAction ref="confirmation" titre="Supprimer cette analyse ?" :texte="`« ${visee?.objective || visee?.file.name} » et tous ses fichiers seront effacés. Cette action est définitive.`" action="Supprimer" :faire="supprimer" />

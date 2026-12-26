@@ -187,6 +187,23 @@ Ajouté le 26 décembre 2026.
 - L'essai réglé dans « Et si ? » a son propre écran.
 - Se pilote au clavier, à la souris ou au doigt. Disponible dans la démo, pour vos analyses et dans un lien partagé.
 
+### F17. Comprendre sans être du métier
+
+Ajouté le 26 décembre 2026, à la demande du propriétaire.
+
+- **Vos données en bref** : après chaque analyse, le fichier est raconté en cinq ou six phrases : de quoi il parle, les chiffres à retenir, ce qui pèse le plus, l'évolution, la confiance à lui accorder. Le code calcule tout, sans IA. Le résumé se copie.
+- **Explications au survol** : les corrections, les méthodes, les critères de qualité et le niveau de confiance s'expliquent en deux phrases, au survol, au clavier ou au toucher.
+- **Questions proposées** : le fichier choisi est lu dans le navigateur, avant l'envoi, et donne jusqu'à quatre questions faites avec ses propres colonnes. Une colonne qui semble personnelle n'est jamais citée.
+- **Ligne par ligne** : des axes nommés, une phrase « Comment lire », une conclusion calculée, le milieu de chaque groupe, et la place de chaque ligne parmi les autres.
+- **Frise de la démo** : les sept étapes du parcours, avec celle où l'on se trouve.
+
+### F18. Contact et nouvelles
+
+Ajouté le 26 décembre 2026.
+
+- **Contact** : un formulaire, une page de remerciement, et une page Messages chez le propriétaire, prévenu par e-mail.
+- **Nouvelles** : une inscription en bas de chaque page et une page pour se désinscrire. Tamis n'envoie pas d'e-mail : le propriétaire écrit depuis sa messagerie, avec le lien de désinscription. Conséquence à connaître : l'adresse n'est pas confirmée à l'inscription.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |

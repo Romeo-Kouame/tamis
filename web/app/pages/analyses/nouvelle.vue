@@ -8,6 +8,13 @@ const { appeler, patienter } = useApi()
 const { public: { analyseUrl } } = useRuntimeConfig()
 
 const fichier = shallowRef<File>(), refus = ref(''), survol = ref(false)
+/* Des questions tirées du fichier choisi, lu dans le navigateur : rien ne part avant l'envoi. */
+const idees = ref<string[]>([])
+watch(fichier, async (f) => {
+  idees.value = []
+  const trouvees = f ? await questionsPour(f) : []
+  if (fichier.value === f) idees.value = trouvees
+})
 const objectif = ref(''), mode = ref<'review' | 'auto'>('review'), ia = ref(true)
 const suite = computed(() => [
   ['Tamis lit le fichier', 'Il reconnaît les colonnes et mesure la qualité des données.'],
@@ -16,7 +23,7 @@ const suite = computed(() => [
     : [['Tamis corrige sans risque', 'Les corrections qui demandent un avis ne sont pas appliquées. Elles sont signalées dans le résultat.']]),
   ['Vous lisez les décisions', 'Chacune montre sa preuve et son niveau de confiance. Vos fichiers restent accessibles 7 jours.'],
 ])
-const etat = ref<EtatEnvoi>('repos'), envoye = ref(0), message = ref('')
+const etat = ref<EtatEnvoi>('repos'), envoye = ref(0), message = ref(''), souci = ref('')
 const actif = computed(() => etat.value === 'envoi')
 /* Même clé pour chaque nouvel essai de la même demande : une coupure ne crée pas deux analyses. */
 const cle = ref('')
@@ -73,6 +80,7 @@ async function lancer() {
   }
   etat.value = 'envoi'
   envoye.value = 0
+  souci.value = ''
   message.value = 'Préparation de l\'envoi'
   cle.value ||= crypto.randomUUID()
   try {
@@ -90,7 +98,8 @@ async function lancer() {
       etat.value = 'repos'
       return
     }
-    message.value = texteErreur(e)
+    message.value = ''
+    souci.value = texteErreur(e)
     etat.value = 'echec'
   }
 }
@@ -111,8 +120,6 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
     <form @submit.prevent="lancer">
       <fieldset class="saisie" :disabled="actif">
         <legend class="cache">Votre analyse</legend>
-        <label class="champ question">Votre question<textarea v-model="objectif" rows="2" maxlength="500" placeholder="Quels produits dois-je arrêter ?" aria-describedby="aide-question" /><span id="aide-question" class="aide">Facultatif. <b>Tamis</b> place en premier les réponses liées à votre question.</span></label>
-
         <div>
           <label class="depot" :class="{ survol, rempli: fichier, faux: refus }" @dragover.prevent="survol = !actif" @dragleave="survol = false" @drop.prevent="choisir($event.dataTransfer?.files[0])">
             <component :is="fichier ? FileSpreadsheet : FileUp" :size="40" :stroke-width="1.5" aria-hidden="true" />
@@ -120,7 +127,17 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
             <span v-else><strong>Déposez votre fichier ici</strong>ou cliquez pour le choisir. CSV ou Excel (.xlsx), 10 Mo au maximum.</span>
             <input ref="saisie" class="cache" type="file" accept=".csv,.xlsx" :aria-invalid="!!refus" aria-describedby="refus" @change="choisir(($event.target as HTMLInputElement).files?.[0])">
           </label>
-          <p id="refus" class="erreur" role="alert">{{ refus }}</p>
+          <div id="refus"><AvisErreur v-model="refus" /></div>
+        </div>
+
+        <div class="question">
+          <label class="champ">Votre question<textarea v-model="objectif" rows="2" maxlength="500" :placeholder="idees[0] ?? 'Quels produits dois-je arrêter ?'" aria-describedby="aide-question" /><span id="aide-question" class="aide">Facultatif. <b>Tamis</b> place en premier les réponses liées à votre question.</span></label>
+          <Transition name="idees">
+            <div v-if="idees.length" class="idees">
+              <p id="titre-idees"><strong>D'après votre fichier, vous pourriez demander</strong></p>
+              <ul aria-labelledby="titre-idees"><li v-for="i in idees" :key="i"><button class="lien" type="button" :aria-pressed="objectif === i" @click="objectif = i">{{ lier(i) }}</button></li></ul>
+            </div>
+          </Transition>
         </div>
 
         <fieldset class="choix">
@@ -131,6 +148,7 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
 
         <label class="ia"><input v-model="ia" type="checkbox"><span><strong>Explications par IA</strong>Votre question et les noms de colonnes sont envoyés à Groq, un service externe. <mark>Vos lignes de données ne le sont pas.</mark></span></label>
       </fieldset>
+      <AvisErreur v-model="souci" />
       <BoutonProgression :etat="etat" :fait="envoye" :etape="message" echec="Réessayer l'envoi" @lancer="lancer" />
     </form>
     <aside>
@@ -179,7 +197,13 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .rempli { border-style: solid; border-color: var(--action); background: var(--surface); }
 .faux { border-color: var(--err); }
 .depot:focus-within { outline: 3px solid var(--action); outline-offset: 3px; }
-#refus:not(:empty) { margin-top: 10px; font-weight: 600; }
+#refus > * { margin-top: 10px; }
+.idees { display: grid; gap: 10px; margin-top: 16px; }
+.idees ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.idees .lien { padding-block: 8px; text-align: left; }
+.idees [aria-pressed="true"] { background: var(--action); color: var(--sur-action); }
+.idees-enter-active { transition: opacity .35s, transform .5s var(--sortie); }
+.idees-enter-from { opacity: 0; transform: translateY(12px); }
 legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
 .choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .choix label, .ia { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; cursor: pointer; }

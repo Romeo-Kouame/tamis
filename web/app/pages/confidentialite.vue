@@ -3,8 +3,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
 </script>
 
 <template>
-  <PageTexte titre="Politique de confidentialité" maj="25 décembre 2026" forme="bouclier">
-    <p>En bref : pas d'inscription, pas de publicité, et <mark>aucune mesure de votre navigation sans votre accord</mark>. L'envoi de vrais fichiers est réservé à l'auteur et aux personnes à qui il a donné une clé.</p>
+  <PageTexte titre="Politique de confidentialité" maj="26 décembre 2026" forme="bouclier">
+    <p>En bref : pas de compte à créer, pas de publicité, et <mark>aucune mesure de votre navigation sans votre accord</mark>. L'envoi de vrais fichiers est réservé à l'auteur et aux personnes à qui il a donné une clé.</p>
     <h2>Quand vous visitez le site</h2>
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
     <p>L'accueil affiche un nombre de visites. Pour ne pas compter deux fois la même personne le même jour, notre serveur garde une empreinte de l'adresse IP, qui change chaque jour et est effacée dans la nuit qui suit. <mark>Seul le total reste</mark>. Rien n'est écrit sur votre appareil.</p>
@@ -18,6 +18,10 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <p>La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas. Rien n'est téléchargeable.</p>
     <h2 id="demande-cle">Quand vous demandez une clé</h2>
     <p>Le formulaire enregistre votre nom, votre e-mail, votre message et la date, <mark>avec votre accord</mark>, pour vous répondre. Seul l'auteur y a accès. La demande est effacée une fois traitée, au plus tard au bout de 60 jours, et n'est pas copiée dans les sauvegardes. La clé créée garde le nom que vous avez donné.</p>
+    <h2 id="contact">Quand vous écrivez à l'auteur</h2>
+    <p>La page Contact enregistre votre nom, votre e-mail, votre message et la date, <mark>avec votre accord</mark>, pour vous répondre. Seul l'auteur y a accès. Le message est effacé une fois traité, au plus tard au bout de 60 jours, et n'est pas copié dans les sauvegardes. La réponse, elle, part de la messagerie de l'auteur.</p>
+    <h2 id="nouvelles">Quand vous suivez les nouvelles</h2>
+    <p>L'inscription garde votre e-mail et la date, rien d'autre, jusqu'à votre <NuxtLink to="/desinscription">désinscription</NuxtLink>, qui les efface aussitôt. Chaque envoi contient ce lien. L'auteur écrit depuis sa messagerie, sans montrer votre adresse aux autres inscrits et <mark>sans mesurer si vous ouvrez le message</mark>. Si vous recevez ces nouvelles sans les avoir demandées, quelqu'un a donné votre adresse à votre place : la désinscription suffit.</p>
     <h2>Quand vous lancez l'essai en direct</h2>
     <p>Votre navigateur crée des ventes fictives et les envoie à un serveur hébergé par Railway. Ce serveur reçoit aussi votre adresse IP. Aucune donnée personnelle n'est demandée, et seul le fichier fictif prévu est accepté.</p>
     <h2>Quand vous envoyez un fichier avec une clé</h2>

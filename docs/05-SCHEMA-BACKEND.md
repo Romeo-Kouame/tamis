@@ -36,7 +36,7 @@ erDiagram
   jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures`, `llm_usage_daily`, `key_requests`, `visitors` et `visits_daily` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors` et `visits_daily` sont indépendantes.
 
 ## 3. Tables
 
@@ -52,6 +52,8 @@ erDiagram
 | `llm_usage_daily` | Les appels d'IA d'un jour | Sert à s'arrêter avant le quota de Groq |
 | `shares` | Le lien de lecture d'une analyse | Un seul par analyse ; seule l'empreinte du jeton est gardée |
 | `key_requests` | Une demande de clé | Nom, e-mail et usage prévu ; une seule par e-mail |
+| `messages` | Un message de la page Contact | Nom, e-mail et texte ; absent des sauvegardes |
+| `subscribers` | Un inscrit aux nouvelles | Seulement l'e-mail et la date ; absent des sauvegardes |
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 
@@ -159,7 +161,8 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Compteurs d'utilisation | 90 jours |
 | Sessions et jetons expirés, échecs de connexion | 24 heures au plus après expiration |
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
-| Demandes de clé | Jusqu'à la réponse, 60 jours au plus |
+| Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
+| Inscrits aux nouvelles | Jusqu'à la désinscription |
 | Empreintes des visiteurs | Le jour même, effacées à la purge suivante |
 | Total des visites par jour | Conservé, sans donnée personnelle |
 | Sauvegardes chiffrées de la base | 14 jours |

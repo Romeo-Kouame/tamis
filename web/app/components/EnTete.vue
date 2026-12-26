@@ -51,6 +51,7 @@ async function quitter() {
           <NuxtLink to="/analyses" :class="{ ici: route.path.startsWith('/analyses') }">Analyses</NuxtLink>
           <NuxtLink to="/comparer">Comparer</NuxtLink>
           <NuxtLink to="/cles">Clés API</NuxtLink>
+          <NuxtLink to="/messages">Messages</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
           <button type="button" :disabled="sortie" @click="quitter">{{ sortie ? 'Déconnexion…' : 'Déconnexion' }}</button>
         </template>
@@ -58,6 +59,7 @@ async function quitter() {
           <NuxtLink to="/demo">Démo</NuxtLink>
           <NuxtLink to="/etude-de-cas">Étude de cas</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
+          <NuxtLink to="/contact" :class="{ ici: route.path.startsWith('/contact') }">Contact</NuxtLink>
           <NuxtLink class="entrer" to="/connexion">Connexion</NuxtLink>
         </template>
       </nav>
@@ -66,7 +68,7 @@ async function quitter() {
         <component :is="ouvert ? X : Menu" :size="24" :stroke-width="1.75" aria-hidden="true" />
       </button>
     </div>
-    <p v-if="souci" class="w erreur" role="alert">{{ souci }}</p>
+    <div v-if="souci" class="w alerte"><AvisErreur v-model="souci" /></div>
   </header>
 </template>
 
@@ -86,7 +88,7 @@ nav > .router-link-exact-active, nav > .ici { font-weight: 650; }
 nav > .entrer { margin-left: 8px; background: #fff; color: #1d2580; font-weight: 650; }
 nav > .entrer:hover { background: #dfe3ff; }
 .menu { display: none; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
-.erreur { color: #ffc9c9; }
+.alerte { --err: #ffc9c9; --err-f: #5a1d2b; min-height: 0; padding-block: 0 12px; }
 header :focus-visible { outline-color: #fff; }
 /* L'accueil commence sous l'en-tête : la scène occupe tout l'écran. */
 .accueil { margin-bottom: calc(var(--nav) * -1); }

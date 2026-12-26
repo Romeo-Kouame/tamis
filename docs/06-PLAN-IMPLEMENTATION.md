@@ -173,6 +173,8 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Étude de cas, demande de clé, compteur de visites
 - [x] Effets de graphiques inspirés de Bklit UI
 - [x] Assistant du site fondé sur une vraie recherche dans la documentation (RAG), avec ses sources et une mesure de sa qualité
+- [x] Simulateur, mode présentation, comparaisons qui changent de forme
+- [x] Résumé du fichier, explications au survol, frise de la démo, contact et nouvelles
 
 **Terminé quand** : chaque nouveauté a son parcours automatique dans un vrai navigateur.
 

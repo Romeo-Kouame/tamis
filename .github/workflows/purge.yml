@@ -44,13 +44,15 @@ jobs:
             exit 1
           fi
       # Seulement des nombres : ni nom, ni adresse. Le ticket est public.
-      - name: Signaler les demandes de clé
+      - name: Signaler les demandes de clé et les messages
         if: steps.purge.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/alerte.py demandes \
             --attente "$(jq '.requests // 0' reponse.json)" --nouvelles "$(jq '.new_requests // 0' reponse.json)"
+          python3 scripts/alerte.py messages \
+            --attente "$(jq '.messages // 0' reponse.json)" --nouvelles "$(jq '.new_messages // 0' reponse.json)"
       # Le ticket part par e-mail, avec les gestes à faire. Son texte : scripts/alerte.py.
       # S'il est créé, la tâche finit en vert : GitHub n'ajoute pas son message standard, en anglais.
       # S'il ne peut pas l'être, elle finit en rouge et ce message sert de secours.

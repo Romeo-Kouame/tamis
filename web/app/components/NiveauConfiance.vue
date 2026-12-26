@@ -4,7 +4,7 @@ const pleins = computed(() => ({ high: 3, medium: 2, low: 1 })[niveau])
 </script>
 
 <template>
-  <span class="niveau"><i v-for="i in 3" :key="i" :class="{ plein: i <= pleins }" />Confiance {{ NIVEAUX[niveau] }}</span>
+  <span class="niveau"><i v-for="i in 3" :key="i" :class="{ plein: i <= pleins }" /><MotAide mot="confiance">Confiance {{ NIVEAUX[niveau] }}</MotAide></span>
 </template>
 
 <style scoped>

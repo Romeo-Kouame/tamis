@@ -3,11 +3,12 @@
 import { Download, Presentation } from '@lucide/vue'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
-const { resultat: res, cube, fichiers, prete = true, enCours = '', souci = '', questions = '', ia = true } = defineProps<{
-  resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean, enCours?: string, souci?: string
+const { resultat: res, cube, fichiers, prete = true, enCours = '', questions = '', ia = true } = defineProps<{
+  resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean, enCours?: string
   /* L'adresse qui répond aux questions. Absente d'un résultat partagé. */
   questions?: string, ia?: boolean
 }>()
+const souci = defineModel<string>('souci', { default: '' })
 const emit = defineEmits<{ telecharger: [FichierProduit] }>()
 
 const TOUS = { decisions: 'Décisions', tableau: 'Tableau de bord', simulation: 'Et si ?', qualite: 'Qualité', exports: 'Exports' } as const
@@ -18,9 +19,11 @@ const STATUTS = { applied: 'Appliquée', refused: 'Refusée', not_answered: 'Non
 
 const route = useRoute(), router = useRouter()
 /* L'adresse d'un résultat partagé porte sa clé après « # » : elle y reste. */
-const avec = (query: Record<string, unknown>) => ({ query: { ...route.query, ...query } as typeof route.query, hash: route.hash })
+const partage = route.path.startsWith('/partage')
+const avec = (query: Record<string, unknown>, partie?: Onglet) => ({ query: { ...route.query, ...query } as typeof route.query, hash: partie && !partage ? `#${ANCRES[partie]}` : route.hash })
+const vers = (vue: Onglet, query: Record<string, unknown> = {}) => router.push(avec({ ...query, vue }, vue))
 const q = computed(() => prete ? route.query : {})
-const onglet = computed<Onglet>(() => typeof q.value.vue === 'string' && q.value.vue in ONGLETS ? q.value.vue as Onglet : 'decisions')
+const onglet = computed<Onglet>(() => typeof q.value.vue === 'string' && q.value.vue in ONGLETS ? q.value.vue as Onglet : (partage ? undefined : partieDe(prete ? route.hash : '')) ?? 'decisions')
 const mesure = computed({
   get: () => typeof q.value.m === 'string' ? q.value.m : cube.measures[0]?.id ?? 'rows',
   set: m => void router.replace(avec({ m })),
@@ -55,7 +58,7 @@ const scenario = computed({
 const depart = ref<{ dimension: string, valeur: string } | null>(null)
 async function essayer(d: Decision) {
   depart.value = { dimension: d.filter.dimension!, valeur: d.filter.value! }
-  await router.push(avec({ vue: 'simulation', si: undefined }))
+  await vers('simulation', { si: undefined })
   await montrer()
 }
 const requete = (s: Choix) => ({
@@ -63,20 +66,23 @@ const requete = (s: Choix) => ({
   p: s.periode?.join('.'),
 })
 
-const contenu = useTemplateRef('contenu'), barre = useTemplateRef('barre')
+const zone = useTemplateRef('zone'), contenu = useTemplateRef('contenu'), barre = useTemplateRef('barre')
 const pastille = usePastille(barre, '[aria-current]', () => onglet.value)
-const aller = (vue: Onglet) => router.push(avec({ vue }))
+async function aller(vue: Onglet) {
+  await vers(vue)
+  await montrer()
+}
 async function prouver(d: Decision) {
   const dim = cube.dimensions.find(x => x.id === d.filter.dimension)
   const i = dim ? dim.values.findIndex(v => v.label === d.filter.value) : -1
   const bornes = d.filter.period?.map(p => cube.periods.indexOf(p)) as [number, number] | undefined
   const entiere = !bornes || bornes.includes(-1) || (bornes[0] === 0 && bornes[1] === cube.periods.length - 1)
   const paire = lienProuve(res, d)
-  await router.push(avec({ vue: 'tableau', m: d.filter.measure, l: paire?.join('.'), ...requete({ valeurs: dim && i >= 0 ? { [dim.id]: [i] } : {}, periode: entiere ? null : bornes }) }))
+  await vers('tableau', { m: d.filter.measure, l: paire?.join('.'), ...requete({ valeurs: dim && i >= 0 ? { [dim.id]: [i] } : {}, periode: entiere ? null : bornes }) })
   await montrer(!!paire)
 }
 async function voir(r: { mesure: string, choix: Choix }) {
-  await router.push(avec({ vue: 'tableau', m: r.mesure, ...requete(r.choix) }))
+  await vers('tableau', { m: r.mesure, ...requete(r.choix) })
   await montrer()
 }
 async function montrer(paire = false) {
@@ -84,19 +90,25 @@ async function montrer(paire = false) {
   // Le changement d'onglet dure un court instant : la preuve n'existe qu'ensuite.
   setTimeout(() => {
     contenu.value?.focus({ preventScroll: true })
-    const grains = paire && document.getElementById('grains')
-    if (grains) grains.scrollIntoView({ block: 'start' })
-    else contenu.value?.scrollIntoView({ block: 'start' })
+    const cible = (paire && document.getElementById('grains')) || zone.value
+    // La partie se pose juste sous le menu et la frise, avec ses onglets et ses filtres en vue.
+    if (cible) scrollTo({ top: cible.getBoundingClientRect().top + scrollY - (document.querySelector('.frise') ?? document.querySelector('header'))!.getBoundingClientRect().bottom - 16, behavior: calme() ? 'auto' : 'smooth' })
   }, 160)
 }
+/* Une adresse qui porte l'ancre d'une partie y mène dès l'ouverture. */
+onMounted(() => {
+  if (!partage && partieDe(route.hash)) void montrer()
+})
+defineExpose({ aller: (vue: string) => vue in ONGLETS ? aller(vue as Onglet) : undefined })
 /* La présentation vit dans l'adresse : le bouton « retour » du téléphone la ferme. */
 const diapo = computed({
   get: () => Math.max(0, Math.floor(Number(q.value.diapo)) || 0),
   set: n => void router.replace(avec({ diapo: n })),
 })
-const boutonPresenter = useTemplateRef('boutonPresenter')
+let appelant: HTMLElement | null = null
 let ouverteIci = false
 function presenter() {
+  appelant = document.activeElement as HTMLElement | null
   // Le plein écran n'est permis qu'au moment du clic.
   void document.documentElement.requestFullscreen?.().catch(() => {})
   ouverteIci = true
@@ -107,7 +119,7 @@ async function finPresentation() {
   if (ouverteIci) router.back()
   else await router.replace(avec({ diapo: undefined }))
   ouverteIci = false
-  setTimeout(() => boutonPresenter.value?.focus({ preventScroll: true }), 60)
+  setTimeout(() => appelant?.focus({ preventScroll: true }), 60)
 }
 const refus = computed(() => res.corrections.journal.filter(j => j.status === 'refused').length)
 const attente = computed(() => res.corrections.journal.filter(j => j.status === 'not_answered').length)
@@ -115,21 +127,24 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 </script>
 
 <template>
-  <div>
+  <div class="resultat">
+    <div class="ouverture" :class="{ seule: !questions }">
+      <ResumeDonnees :cube="cube" :resultat="res" @presenter="presenter" />
+      <QuestionResultat v-if="questions" :adresse="questions" :cube="cube" :ia="ia" @voir="voir" />
+    </div>
+    <div :id="ANCRES[onglet]" ref="zone" class="zone">
     <div class="tete">
     <nav ref="barre" class="onglets" aria-label="Parties du résultat">
       <i class="pastille" :class="{ vue: pastille }" :style="pastille" aria-hidden="true" />
       <button v-for="(nom, id) in ONGLETS" :key="id" type="button" :aria-current="onglet === id ? 'true' : undefined" @click="aller(id)">{{ id === 'tableau' ? 'Tableau' : nom }}<span v-if="id === 'tableau'" class="long">&nbsp;de bord</span></button>
     </nav>
-    <button ref="boutonPresenter" class="btn presenter" type="button" @click="presenter"><Presentation :size="20" :stroke-width="1.75" aria-hidden="true" />Présenter</button>
+    <button class="btn citron presenter" type="button" @click="presenter"><Presentation :size="22" :stroke-width="2" aria-hidden="true" />Présenter</button>
     </div>
     <LazyModePresentation v-if="diapo" v-model="diapo" :resultat="res" :cube="cube" :scenario="scenario" @fermer="finPresentation" />
     <p v-if="attente && onglet !== 'qualite'" class="avis attente bas">
       {{ attente > 1 ? `${attente} corrections attendaient votre accord et n'ont pas été appliquées.` : 'Une correction attendait votre accord et n\'a pas été appliquée.' }}
       <button class="lien" type="button" @click="aller('qualite')">Voir lesquelles</button>
     </p>
-
-    <QuestionResultat v-if="questions" v-show="onglet === 'decisions' || onglet === 'tableau'" :adresse="questions" :cube="cube" :ia="ia" @voir="voir" />
 
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">
@@ -147,14 +162,14 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
             <table>
               <thead><tr><th scope="col">Correction</th><th scope="col">Décision</th><th scope="col">Changements</th></tr></thead>
               <tbody>
-                <tr v-for="j in tri" :key="j.id"><td>{{ j.title }}<span class="raison petit muet">{{ j.reason }}</span></td><td><strong :class="j.status">{{ STATUTS[j.status] }}</strong></td><td class="num">{{ nombre(j.count) }}</td></tr>
+                <tr v-for="j in tri" :key="j.id"><td><MotAide :mot="j.id.split('-')[0]!">{{ j.title }}</MotAide><span class="raison petit muet">{{ j.reason }}</span></td><td><strong :class="j.status">{{ STATUTS[j.status] }}</strong></td><td class="num">{{ nombre(j.count) }}</td></tr>
               </tbody>
             </table>
           </div>
           <p v-else class="avis">Aucune correction n'était nécessaire.</p>
         </section>
         <section v-else key="exports" class="pile">
-          <p v-if="souci" class="avis erreur" role="alert">{{ souci }}</p>
+          <AvisErreur v-model="souci" />
           <ul class="exports">
             <li v-for="f in fichiers" :key="f.id">
               <div><h2>{{ f.titre }}</h2><p class="muet">{{ f.quoi }}</p></div>
@@ -166,11 +181,15 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
         </section>
       </Transition>
     </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+.ouverture { display: grid; gap: 36px clamp(32px, 4vw, 72px); padding-top: 28px; }
+@media (min-width: 1100px) { .ouverture:not(.seule) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; } }
+.zone { margin-top: clamp(32px, 4vw, 56px); }
+.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .onglets { position: relative; display: flex; gap: 4px; width: fit-content; max-width: 100%; padding: 5px; overflow-x: auto; border-radius: 16px; background: var(--brume); scrollbar-width: none; }
 .onglets button { position: relative; flex: none; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: none; color: var(--gris); font-size: 17px; font-weight: 600; cursor: pointer; transition: color .2s; }
 .pastille { position: absolute; inset: 5px auto 5px 0; border-radius: 12px; background: var(--action); opacity: 0; transition: transform .5s var(--sortie), width .5s var(--sortie), opacity .2s; }
@@ -180,7 +199,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 .onglets .vue ~ [aria-current] { color: var(--sur-action); }
 .bas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 20px; }
 .bas .lien { color: inherit; }
-.contenu { outline: none; min-height: 60svh; padding-block: 32px clamp(56px, 8vw, 104px); scroll-margin-top: calc(var(--nav) + 12px); }
+.contenu { outline: none; min-height: 60svh; padding-block: 28px clamp(56px, 8vw, 104px); }
 .pile { display: grid; gap: 32px; }
 .etroit { max-width: 68ch; }
 .defile { overflow-x: auto; }
