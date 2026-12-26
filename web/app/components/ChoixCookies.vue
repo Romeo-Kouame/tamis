@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/* Deux réponses de même poids. La page reste utilisable sans répondre. */
+/* « Accepter » est mis en avant ; « Refuser », plus petit, reste lisible, à côté et en un seul clic. La page reste utilisable sans répondre. */
 import { Cookie } from '@lucide/vue'
 
 const { ouvert, choix, demarrer, choisir } = useCookies()
@@ -33,8 +33,8 @@ watch(ouvert, async (o) => {
         <p v-if="choix" class="petit muet">Votre choix actuel : {{ choix === 'oui' ? 'accepté' : 'refusé' }}.</p>
       </div>
       <div class="reponses">
-        <button class="btn" type="button" @click="repondre('non')">Refuser</button>
-        <button class="btn" type="button" @click="repondre('oui')">Accepter</button>
+        <button class="btn non" type="button" @click="repondre('non')">Refuser</button>
+        <button class="btn oui" type="button" @click="repondre('oui')">Accepter</button>
       </div>
     </section>
   </Transition>
@@ -47,9 +47,11 @@ watch(ouvert, async (o) => {
 h2 { font-size: 21px; line-height: 1.2; outline: none; }
 p { text-align: left; font-size: 16px; line-height: 1.5; }
 a { white-space: nowrap; }
-.reponses { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.reponses .btn { --plein: var(--action); background: var(--action); color: var(--sur-action); }
-.reponses .btn:hover { background: color-mix(in oklab, var(--action) 86%, var(--encre)); }
+.reponses { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.reponses .btn { width: auto; background: var(--plein); color: #fff; }
+.reponses .btn:hover { background: color-mix(in oklab, var(--plein) 88%, #000); }
+.reponses .non { --plein: #c02634; min-height: 44px; padding: 0 16px; font-size: 15px; }
+.reponses .oui { --plein: #13753f; min-height: 56px; padding: 0 34px; font-size: 19px; }
 .cookies-enter-active { transition: transform .5s var(--sortie), opacity .3s; }
 .cookies-leave-active { transition: transform .25s, opacity .2s; }
 .cookies-enter-from, .cookies-leave-to { opacity: 0; transform: translateY(40px); }

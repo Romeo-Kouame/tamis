@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* La barre latérale du propriétaire, sur ordinateur. Elle remplace l'en-tête dans ses pages privées ; ailleurs, le menu du site reste. */
-import { BookOpen, FileSearch, GitCompare, Globe, KeyRound, LayoutGrid, LogOut, Mail, PanelLeftClose, PanelLeftOpen, Plus, Target, Users } from '@lucide/vue'
+import { BookOpen, FileSearch, Globe, KeyRound, LayoutGrid, LogOut, Mail, PanelLeftClose, PanelLeftOpen, Plus, Target, Users } from '@lucide/vue'
 
 const route = useRoute(), { appeler } = useApi(), { sortie, souci, quitter } = useSortie()
 const { reduite, forcee, etroit, basculer, lire } = useBarre()
@@ -11,7 +11,6 @@ const GROUPES = computed(() => [
     { nom: 'Tableau de bord', vers: '/tableau-de-bord', icone: LayoutGrid },
     { nom: 'Analyses', vers: '/analyses', icone: FileSearch },
     { nom: 'Suivi', vers: '/suivi', icone: Target },
-    { nom: 'Comparer', vers: '/comparer', icone: GitCompare },
   ] },
   { nom: 'Vos visiteurs', liens: [
     { nom: 'Comptes', vers: '/comptes', icone: Users },
@@ -23,7 +22,8 @@ const GROUPES = computed(() => [
     { nom: 'Documentation', vers: '/documentation', icone: BookOpen },
   ] },
 ])
-const ici = (vers: string) => vers !== '/' && (route.path === vers || route.path.startsWith(`${vers}/`))
+/* On compare depuis ses analyses : la page n'a pas sa propre entrée. */
+const ici = (vers: string) => vers !== '/' && ((vers === '/analyses' && route.path === '/comparer') || route.path === vers || route.path.startsWith(`${vers}/`))
 
 /* Les pastilles se remettent à jour en changeant de page. Le tableau de bord, lui, les remplit avec ses propres chiffres. */
 async function compter() {

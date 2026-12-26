@@ -1733,15 +1733,15 @@
   "title": "Légal et accessibilité",
   "url": "",
   "page": "",
-  "text": "- Mentions légales, politique de confidentialité et conditions d'utilisation publiées avec la V1.\n- Mesure des visites par Vercel Web Analytics, sans cookie publicitaire, seulement après « Accepter ». « Refuser » a le même poids ; le choix dure six mois et se change en pied de page. Pages privées, filtres et liens partagés ne sont jamais mesurés.\n- Contrastes suffisants, navigation au clavier, textes alternatifs.\n- Interface en français.\n\nLes règles de CLAUDE.md sur les paiements, les remboursements, les avis clients et le référencement local ne s'appliquent pas à ce projet.",
+  "text": "- Mentions légales, politique de confidentialité et conditions d'utilisation publiées avec la V1.\n- Mesure des visites par Vercel Web Analytics, sans cookie publicitaire, seulement après « Accepter ». « Accepter » est mis en avant, « Refuser » reste à côté, en un clic ; le choix dure six mois et se change en pied de page. Pages privées, filtres et liens partagés ne sont jamais mesurés.\n- Contrastes suffisants, navigation au clavier, textes alternatifs.\n- Interface en français.\n\nLes règles de CLAUDE.md sur les paiements, les remboursements, les avis clients et le référencement local ne s'appliquent pas à ce projet.",
   "questions": [
-   "Où trouve-t-on les mentions légales du site ?",
-   "Si je refuse les cookies, mon choix a-t-il le même impact ?",
-   "Le site fonctionne-il avec le clavier uniquement ?",
-   "Quelle langue est disponible pour l’interface ?",
-   "Les règles de CLAUDE.md s’appliquent-elles à ce projet ?"
+   "Où puis-je consulter les informations légales du service ?",
+   "Dois-je donner mon accord pour le suivi avant de naviguer ?",
+   "Est-il possible d’utiliser le site uniquement au clavier ?",
+   "Le site fonctionne-t-il uniquement en français ?",
+   "Les modalités de règlement et les retours d’utilisateurs s’appliquent-ils ici ?"
   ],
-  "vectors": "Igzs3AzyA/7c8wH1+vYS8gr6Fv0F5uz09QAP8PsGAQL6AvAF/w7//xD3/Qz/9+0K+f4G/OQO/QIeAP74/A4SCQoEAgAE+v73/f4C/QYABfkG9PUC+QoA8fwBFQT39Pf1+wQF+AgFBvcG+gfx+/sBAfTzBgj7/wL5+fH0/vsDAggYGvf6GfcJ8O34/wH+9w7+Cu3/+Af19//y4Q3pAg8OAPsE8wIFAP0E/PTp/fr88vf8+RYE6f8JAxMH/QL79P7/Bg0N/f/pAfoD8hH3+AQJ/vf49/v1Df4A8vMZCvz+9u//Bw/8DBMK+vsBDfEI9AH88P8FEvn4BvcE6QEC+fcEDPr37QQE5/0g7PT2BvsLBfIQCAkJB+kDEggI+wb5/wP3DPwCAfkEFAAI+P8I/vXtFBAEEQX7CAcQA+/8/fEJAQcJAfYAFv8D7QjoCQ0KG/j4CPH3/PoH9PoC/RAX7fn89fz8BwgM/g4DCvwH9AT57wD09BUL9gzv+vgB9wH4D/39Cwbe+/zgAwX76O7tAgAYAQ/cAf75+fLs7wL8+/QAA/0WAwH+9v0GAQID9An9AxDyBB/0+/sB7/Ub+gnu+wQCBPUCEPkED/n6Agv9/f/3EfsD+fn++QcL++7/DhAH+wTw/gAL6xUAAAYDCgsF//P++/kB9AD9+QkH+AX8+vEFCP/3DODk8+7z/uj7/Pv7AAINCwL04PUQ6fsD7QjqEfTv+wEE8fn3DQQHFPT3BAUJAgIKAv7w+Qz6+yDuCPkDEwH3FP3/AAD7+wX5BfsI+fgU/w79Af359xHxAAX4APDs/Pf5/QT7/AHyDvr3Bfj4BxD/A/X3+g0E/gL8//sKC/0I+xD09fACAPYV5vnp9fffDu8E9QXu8t7z/ugEBvsO+fUD+PQD9eoL5wvs9vcBEAL0BO8MAAHoAwcLCQHt/vwBDgf6BwkMCP8O/PjrBvX18Pv19A30/gwGBQUIDgL7CwQI9QMDD/r++f8B+vwKBgYA9AoG+Qb6Awb9/AP+Bfz/9vsJ"
+  "vectors": "JA7o3g3yAv7b9ADy+vUV9Qr8Ff8F6PD29v0O8P0FAwD5A/QA/wz//g70/A0A+OwM+P8G++IM/gIf/v/4+w4QCgoEBP8F+vv6//wC/QQABvcF9/QA/AoC8foAFQX39fny/AQF+AkDBPkE/Anv/fr/AfPzBQf8/gP39/H2/fsDAQkNBvjqD+UA9ev/8/QH9AP7DfEG9wD89Ant8gbhAwgF8/0D8RQDDwAB++sB/QYD+/P5AhL47/jxCQf67Pn+5vUYBwoP/Qvs/AAE+frp9fUGBAUM9fn3Dfv/+PYZD/n/8f/6/P0AAQwL8gf3BfAJ+PEC7wEBBvj7BAUI9AoD//QIDg0B1vcHCw8J4P397fn49/4L8wIeAQkU+ArpDf/3BwAHEgb69fX79Pb3+fMEDAftCQLrCxDvA/P9HAgY8fwEBwcG+AL4+vz4AvcCCA8FBg3yBvfy+/0CCvzz/QgHBgMJ8PEKCv4M/gD99woG9gQB/AH98wX87/b9B/v8ARH6/PoRDg/o8/Pc/Qb/7PHvAwAQBg3kEPr9AOzy7wH0+/YJ8gMEAf3/Bfz/BAYG9gsABAv8+Rv5/vP69vgc7grr+gEFDe4FCQH1Ef7xCwsC+wDyE/j+8fj79QYJ+PT8FAME9Afo+wQI7hMEAgMABQr+APEBAfoB9wII+wf++/v7+uwCB/7zC+v6/PQD7evv7vf8ARj2Fez39/Ds+en59/nx9vcg/hQN9v4C+hL9AQHzDfgPAecOEwT9+wr09xj4/P8K/gwFAAYPAgsB/PfzAP0BBP8E9QP4+AX5+wL6+vYMDAv19vr+9wrtCwATAwD8DQbs//v39/v2/vv7AQnsEwP+AgIOAQEV8t8VAAL65P/7+BD6DOr//f8B+fb1CfEGCeoL9RLx+QDz9PT09ggO7eb9BgvyDPPyFAH0Efb5JfIB7QD0BRf9+QYADP37/vr/+/vx9BP1/QL68//9DPv+9AP2CPv57voFBgABBAj3+gIR8f78/P76/QYDAPz4/vr9CAMJCAYF"
  },
  {
   "id": "02-TRD#1-vue-densemble",

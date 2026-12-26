@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* L'assistant : questions fréquentes sans IA, questions libres par l'API. La conversation reste dans cette page. */
-import { ArrowUp, CircleHelp, X } from '@lucide/vue'
+import { ArrowUp, X } from '@lucide/vue'
 
 interface Source { title: string, place: string, url: string, text: string }
 /** Un passage trouvé par la recherche. Il garde son numéro : ceux que l'IA n'utilise pas tombent, les autres deviennent des sources. */
@@ -82,9 +82,9 @@ async function envoyer() {
 
 <template>
   <div class="assistant">
-    <button ref="bouton" class="bulle" :class="{ ouvert }" type="button" :aria-expanded="ouvert" :aria-controls="id" @click="ouvrir">
-      <component :is="ouvert ? X : CircleHelp" :size="24" :stroke-width="1.75" aria-hidden="true" />
-      <span>{{ ouvert ? 'Fermer' : 'Aide' }}</span>
+    <button ref="bouton" class="bulle" :class="{ ouvert }" type="button" :aria-expanded="ouvert" :aria-controls="id" :aria-label="ouvert ? 'Fermer l\'aide' : 'Aide'" title="Une question ?" @click="ouvrir">
+      <X v-if="ouvert" :size="24" :stroke-width="2" aria-hidden="true" />
+      <span v-else class="points" aria-hidden="true"><i /><i /><b>?</b><i /><i /></span>
     </button>
     <dialog :id="id" ref="boite" :aria-labelledby="`${id}-titre`" @close="fermee" @keydown.esc.stop="fermer">
       <div class="tete">
@@ -131,8 +131,14 @@ async function envoyer() {
 </template>
 
 <style scoped>
-.bulle { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(var(--libre, 0px) + max(16px, env(safe-area-inset-bottom))); z-index: 8; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 16px; border: 1px solid var(--champ); border-radius: 14px 14px 4px; background: var(--surface); color: var(--encre); font-weight: 600; cursor: pointer; transition: background .15s, transform .15s; }
-.bulle:hover { background: var(--brume); }
+.bulle { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(var(--libre, 0px) + max(16px, env(safe-area-inset-bottom))); z-index: 8; display: grid; place-items: center; width: 68px; height: 52px; padding: 0; border: 0; border-radius: 26px 26px 6px; background: var(--action); color: var(--sur-action); box-shadow: 0 0 0 2px var(--fond), 0 12px 26px -12px #05071acc; cursor: pointer; transition: background .15s, transform .15s; }
+.bulle:hover { background: color-mix(in oklab, var(--action) 88%, var(--encre)); }
+/* Une bulle de discussion : deux points, la question, deux points. Ils se lèvent l'un après l'autre sous la souris. */
+.points { display: flex; align-items: center; gap: 4px; }
+.points i { width: 5px; height: 5px; margin-top: 11px; border-radius: 50%; background: currentColor; }
+.points b { font: 800 27px/1 var(--titres); }
+@media (hover: hover) { .bulle:hover .points > * { animation: saute .5s var(--sortie); } .points :nth-child(2) { animation-delay: .05s !important; } .points :nth-child(3) { animation-delay: .1s !important; } .points :nth-child(4) { animation-delay: .15s !important; } .points :nth-child(5) { animation-delay: .2s !important; } }
+@keyframes saute { 40% { transform: translateY(-5px); } }
 .bulle:active { transform: scale(.97); }
 /* Le panneau sort du bouton et y retourne. */
 dialog { position: fixed; inset: auto max(16px, env(safe-area-inset-right)) calc(var(--libre, 0px) + 80px) auto; z-index: 9; width: 410px; height: min(620px, calc(100svh - 96px - var(--nav) - var(--libre, 0px))); max-width: none; max-height: none; margin: 0; padding: 0; overflow: clip; border: 1px solid var(--champ); border-radius: 18px 18px 4px; background: var(--surface); color: var(--encre); opacity: 0; clip-path: inset(88% 0 0 62% round 14px); transition: clip-path .38s var(--sortie), opacity .2s, display .38s allow-discrete, overlay .38s allow-discrete; }
@@ -190,8 +196,6 @@ form button:disabled { background: var(--brume); color: var(--gris); cursor: def
 @keyframes revele { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0 0 0); } }
 @keyframes passe { 0% { opacity: 0; transform: translateY(-9px); } 40%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(9px); } }
 @media (max-width: 720px) {
-  .bulle { width: 52px; padding: 0; justify-content: center; }
-  .bulle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   dialog { inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; clip-path: inset(88% 0 0 80% round 14px); }
   dialog[open] { clip-path: inset(0); }
   form { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
@@ -201,6 +205,8 @@ form button:disabled { background: var(--brume); color: var(--gris); cursor: def
 </style>
 <style>
 /* Une barre reste en bas de l'écran (action, étapes de l'accueil) : le bouton passe au-dessus d'elle. */
-html:has(.fin, .barre-action) { --libre: 84px; }
+html:has(.barre-fixe, .barre-action) { --libre: 84px; }
+@media (max-width: 999px) { html:has(.barre-lancer) { --libre: 86px; } }
+@media (max-width: 600px) { html:has(.barre-lancer) { --libre: 124px; } }
 @media (min-width: 1000px) and (min-height: 620px) { html:has(.fil) { --libre: 84px; } }
 </style>

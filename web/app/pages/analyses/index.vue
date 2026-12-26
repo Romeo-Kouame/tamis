@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Trash2 } from '@lucide/vue'
+import { Plus, Trash2 } from '@lucide/vue'
 
 definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Vos analyses', robots: 'noindex' })
@@ -162,14 +162,15 @@ async function supprimer() {
       <div class="texte">
         <template v-if="taches && !taches.length">
           <h1>Tout commence par un fichier</h1>
-          <p>Donnez un CSV ou un classeur Excel et la question qui vous préoccupe. Tamis lit chaque ligne, retient les erreurs sur la maille, vous montre ce qu'il corrige, puis range le reste pour en tirer une décision.</p>
+          <p>Donnez un CSV ou un classeur Excel. Tamis le nettoie avec vous, puis en tire une décision et sa preuve.</p>
           <div class="rang">
-            <NuxtLink class="btn plein depot" to="/analyses/nouvelle">Lancer ma première analyse</NuxtLink>
+            <NuxtLink class="btn citron lancer depot" to="/analyses/nouvelle"><Plus :size="24" :stroke-width="2.5" aria-hidden="true" />Lancer ma première analyse</NuxtLink>
             <NuxtLink class="btn" to="/demo">Voir la démo</NuxtLink>
           </div>
         </template>
         <template v-else>
           <h1>Vos analyses</h1>
+          <NuxtLink v-if="taches" class="btn citron lancer depot" to="/analyses/nouvelle"><Plus :size="24" :stroke-width="2.5" aria-hidden="true" />Nouvelle analyse</NuxtLink>
           <Transition name="reponse">
             <div v-if="lue && derniere" class="reponse">
               <TitreLie balise="h2" :texte="derniere.objective || derniere.file.name" :style="{ viewTransitionName: haut && ouverte?.id === derniere.id ? 'analyse' : undefined }" />
@@ -179,11 +180,10 @@ async function supprimer() {
             </div>
             <p v-else-if="exemple && taches">Aucune analyse terminée pour l'instant. En attendant, la scène montre l'exemple de la démo ; vos propres lignes prendront sa place dès qu'un résultat sera prêt.</p>
           </Transition>
-          <div v-if="taches" class="rang">
-            <NuxtLink class="btn plein depot" to="/analyses/nouvelle">Nouvelle analyse</NuxtLink>
+          <div v-if="taches?.some(t => t.status === 'completed')" class="rang">
             <NuxtLink v-if="lue && derniere" class="btn" :to="`/analyses/${derniere.id}`" @click="ouvrir(derniere, true)">Lire cette analyse</NuxtLink>
             <NuxtLink v-if="taches.filter(t => t.status === 'completed').length > 1" class="btn" to="/comparer">Comparer deux analyses</NuxtLink>
-            <NuxtLink v-if="taches.some(t => t.status === 'completed')" class="btn" to="/suivi">Décisions suivies</NuxtLink>
+            <NuxtLink class="btn" to="/suivi">Décisions suivies</NuxtLink>
           </div>
         </template>
         <div v-if="souci && !taches" class="refus" role="alert"><p>{{ souci }}</p><button class="lien" type="button" @click="charger">Réessayer</button></div>
@@ -240,8 +240,9 @@ async function supprimer() {
 .reponse h2 { font-size: clamp(21px, 1.7vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
 .reponse .titre { font-size: clamp(18px, 1.2vw, 21px); line-height: 1.4; text-align: left; color: #fff; }
 .rang { margin-top: 6px; }
-.plein { background: #fff; border-color: #fff; color: #14173a; }
-.plein:hover { background: #e2e5ff; }
+h1 { font-size: clamp(32px, 3.5vw, 60px); }
+/* L'action de la page se voit d'abord : juste sous le titre, jamais sous la ligne de flottaison. */
+.lancer { min-height: 60px; padding: 0 28px 0 22px; border-radius: 15px; font-size: 20px; font-weight: 700; }
 :root:not(.change-theme) .depot { view-transition-name: depot; }
 .texte .glisser { font-size: 15px; text-align: left; transition: color .2s; }
 .survol .glisser { color: #fff; font-weight: 600; }
@@ -259,6 +260,7 @@ async function supprimer() {
   .etoffe { -webkit-mask: linear-gradient(90deg, #0002, #000 62%); mask: linear-gradient(90deg, #0002, #000 62%); }
   .illustration { min-height: 560px; }
 }
+@media (min-width: 1000px) and (max-height: 700px) { .texte { align-content: start; padding-block: 36px; gap: 16px; } }
 .glisser { display: none; }
 @media (hover: hover) and (pointer: fine) { .glisser { display: block; } }
 

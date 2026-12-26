@@ -375,9 +375,10 @@ test('le choix des cookies est demandé une fois, respecté, et peut changer', a
   const question = page.getByRole('region', { name: 'Acceptez-vous les cookies ?' })
   await question.waitFor()
   assert.equal(await page.evaluate(() => localStorage.getItem('tamis-cookies')), null)
-  // Les deux réponses ont la même taille.
+  // « Accepter » est mis en avant ; « Refuser » reste sur la même ligne, facile à toucher, en un clic.
   const [non, oui] = await Promise.all(['Refuser', 'Accepter'].map(name => question.getByRole('button', { name }).boundingBox()))
-  assert.ok(Math.abs(non!.width - oui!.width) < 2 && non!.height === oui!.height)
+  assert.ok(non!.height >= 44 && non!.width >= 70 && oui!.width > non!.width)
+  assert.ok(Math.abs(non!.y + non!.height / 2 - oui!.y - oui!.height / 2) < 4)
   await question.getByRole('button', { name: 'Refuser' }).click()
   await question.waitFor({ state: 'detached' })
   await page.reload()

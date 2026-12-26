@@ -1080,13 +1080,13 @@
   ]
  },
  "01-PRD#légal-et-accessibilité": {
-  "mark": "11b8893373da",
+  "mark": "6e9bc8d33268",
   "questions": [
-   "Où trouve-t-on les mentions légales du site ?",
-   "Si je refuse les cookies, mon choix a-t-il le même impact ?",
-   "Le site fonctionne-il avec le clavier uniquement ?",
-   "Quelle langue est disponible pour l’interface ?",
-   "Les règles de CLAUDE.md s’appliquent-elles à ce projet ?"
+   "Où puis-je consulter les informations légales du service ?",
+   "Dois-je donner mon accord pour le suivi avant de naviguer ?",
+   "Est-il possible d’utiliser le site uniquement au clavier ?",
+   "Le site fonctionne-t-il uniquement en français ?",
+   "Les modalités de règlement et les retours d’utilisateurs s’appliquent-ils ici ?"
   ]
  },
  "02-TRD#1-vue-densemble": {

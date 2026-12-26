@@ -38,8 +38,8 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | Toute autre adresse | Page 404 | Public |
 
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
-**Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages, Déconnexion. « Comparer » et « Décisions suivies » s'ouvrent depuis Analyses. Sur ordinateur, dans ses pages privées, ce menu passe dans une barre sur le côté, avec Suivi, Comparer, « Voir le site » et « Nouvelle analyse ».
-**Menu d'un compte** : Analyses, Comparer, Démo, Mon compte, Déconnexion. Dans les deux cas, le bouton principal est « Nouvelle analyse ».
+**Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages. « Comparer » et « Décisions suivies » s'ouvrent depuis Analyses. Sur ordinateur, dans ses pages privées, ce menu passe dans une barre sur le côté, avec Suivi, « Voir le site » et « Nouvelle analyse ».
+**Menu d'un compte** : Analyses, Suivi, Démo. À droite, dans cet ordre : « Nouvelle analyse », le thème et, tout au bout, la pastille du compte. Elle ouvre l'adresse, le nombre d'analyses restantes, « Mon compte » et « Déconnexion ». « Comparer » n'a pas d'onglet : il s'ouvre depuis la page Analyses dès que deux analyses sont terminées, et depuis chaque résultat.
 **Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
 
 **Annonce** : un bandeau sous le menu de toutes les pages, quand le propriétaire en a publié une. « Fermer » la fait disparaître sur cet appareil ; la suivante s'affichera.
@@ -96,7 +96,7 @@ Par e-mail, si les comptes sont ouverts :
 | Code juste, compte existant | Ouvre la page demandée au départ, sinon `/analyses` |
 | Code juste, première fois | Demande d'accepter les conditions et de confirmer l'âge, puis « Créer mon compte » |
 | Code faux ou expiré | « Code faux ou expiré », sans quitter l'écran ; 5 essais par code |
-| « Renvoyer le code » | Possible après une minute |
+| « Renvoyer le code » | Le bouton est visible tout de suite et s'active au bout de 45 secondes |
 | Plus de 5 codes en une heure | « Trop de codes demandés. Réessayez plus tard. » |
 | Compte bloqué | Le dit et renvoie vers la page Contact |
 | « J'ai un mot de passe » | Montre la connexion du propriétaire |
@@ -120,7 +120,7 @@ Présent sur toutes les pages, sauf la connexion.
 
 | Action | Résultat |
 |---|---|
-| Clic sur « Aide », ou « ? » sur téléphone | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
+| Clic sur la bulle « ..?.. », dans le coin en bas à droite | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
 | Clic sur une question fréquente | Réponse immédiate, avec un lien vers la page utile |
 | Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis les titres des passages trouvés, puis la réponse au fur et à mesure, signalée comme rédigée par une IA, avec ses sources |
 | Clic sur une source | Le passage utilisé s'ouvre, avec un lien vers la page du site quand elle existe |
@@ -360,8 +360,8 @@ Première page du propriétaire après sa connexion.
 
 | Action | Résultat |
 |---|---|
-| Ouverture de la page | Analyses restantes aujourd'hui, et ce que Tamis garde |
-| « Supprimer mon compte » | Confirmation, puis effacement immédiat et retour à l'accueil |
+| Ouverture de la page | Le profil, puis une ligne par réglage : utilisation du jour, préférences, données gardées, aide. La liste des rubriques reste à gauche sur ordinateur |
+| « Supprimer mon compte », dans la « Zone dangereuse », tout en bas | Il faut recopier « supprimer » pour confirmer. Effacement immédiat et retour à l'accueil |
 
 ### 4.9 Décisions suivies
 

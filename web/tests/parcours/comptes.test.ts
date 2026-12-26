@@ -98,9 +98,17 @@ test('un compte analyse son fichier et suit ce qui lui reste', async () => {
   await page.getByRole('checkbox', { name: /^Explications par IA/ }).uncheck()
   await page.getByRole('button', { name: 'Lancer l\'analyse' }).click()
   await page.getByRole('navigation', { name: 'Parties du résultat' }).waitFor({ timeout: 90_000 })
-  await menu(page).getByRole('link', { name: 'Mon compte' }).click()
-  await page.getByRole('heading', { name: 'Il vous reste 4\u00a0analyses aujourd\'hui' }).waitFor()
-  await page.getByText(AWA).waitFor()
+  // Le menu du compte est tout à droite ; Échap le ferme et rend la main à son bouton.
+  const mien = page.getByRole('button', { name: 'Votre compte' }), panneau = page.locator('#menu-compte')
+  await mien.click()
+  await panneau.getByText(AWA).waitFor()
+  await page.keyboard.press('Escape')
+  await panneau.waitFor({ state: 'hidden' })
+  assert.equal(await mien.evaluate(b => b === document.activeElement), true)
+  await mien.click()
+  await panneau.getByRole('link', { name: 'Mon compte' }).click()
+  await page.locator('main').getByText('Il vous reste 4\u00a0analyses aujourd\'hui').waitFor()
+  await page.locator('main').getByText(AWA).waitFor()
 })
 
 test('les pages du propriétaire restent fermées à un compte', async () => {
@@ -133,13 +141,18 @@ test('le propriétaire voit le compte, le bloque, puis le débloque', async () =
 test('on revient avec un nouveau code, puis on supprime son compte', async () => {
   await page.getByLabel('Email').fill(AWA)
   await page.getByRole('button', { name: 'Recevoir mon code' }).click()
-  await page.getByRole('button', { name: /^Renvoyer dans/ }).waitFor()
+  assert.equal(await page.getByRole('button', { name: /^Renvoyer le code dans \d+/ }).isDisabled(), true)
   await page.getByLabel('Code').fill(await dernierCode(2))
   await page.keyboard.press('Enter')
   // Le compte existe déjà : les règles ne sont pas redemandées.
   await page.waitForURL(u => u.pathname === '/compte')
+  // La zone dangereuse est la dernière de la page, et demande de recopier un mot.
+  assert.equal(await page.locator('main section').last().getByRole('heading').textContent(), 'Zone dangereuse')
   await page.getByRole('button', { name: 'Supprimer mon compte' }).click()
-  await page.getByRole('button', { name: 'Supprimer', exact: true }).click()
+  const oui = page.getByRole('button', { name: 'Supprimer', exact: true })
+  assert.equal(await oui.isDisabled(), true)
+  await page.getByLabel(/^Pour confirmer/).fill('supprimer')
+  await oui.click()
   await page.waitForURL(u => u.pathname === '/')
   assert.equal(await page.evaluate(() => fetch('/api/v1/me').then(r => r.status)), 401)
   assert.deepEqual(erreurs, [])

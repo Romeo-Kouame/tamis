@@ -53,7 +53,7 @@ const continuer = () => emit('continuer', {
         <p v-if="c.sensitive && sensibles.includes(c.name)" class="petit muet">Signalée automatiquement. Elle n'est ni analysée ni transmise à l'IA.</p>
       </li>
     </ul>
-    <div class="fin">
+    <div class="fin barre-fixe">
       <p class="muet">Une colonne sensible n'est jamais transmise à l'IA, nom compris.</p>
       <label class="retenir"><input v-model="retenir" type="checkbox">Retenir ces choix pour mon prochain fichier du même modèle</label>
       <button class="btn principal" type="submit" :disabled="occupe">{{ occupe ? 'Envoi…' : 'Continuer' }}</button>

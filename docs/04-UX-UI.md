@@ -132,7 +132,7 @@ Un état associe toujours couleur, signe et mot.
 - **Une scène dominante par écran**, en pleine largeur ; les détails en retrait. Pas de cadre systématique autour de chaque bloc.
 - **Largeur** : 82 % de l'écran, entre 1160 et 1520 px (`--large`) ; marges de 16 px au moins.
 - **Menu** : il reste en haut de l'écran, sur toutes les pages. Transparent en haut de l'accueil. Sur un écran très bas (430 px ou moins), il défile avec la page.
-- **Haut de page** : à partir de 1000 px, un aplat indigo de bord à bord porte le titre, une sculpture de grains et les vrais chiffres de la page. La maille en marque le bas. En dessous, la sculpture tient dans un cadre arrondi.
+- **Haut de page** : à partir de 1000 px, un aplat indigo de bord à bord porte le titre, une sculpture de grains et les vrais chiffres de la page. Aucune bande décorative ne le borde. En dessous, la sculpture tient dans un cadre arrondi.
 - **Espacements** : 4, 8, 12, 16, 24, 32, 48, 64 px.
 - **Arrondis** : boutons et champs 10 px, cartes 14 px, grandes zones 18 px.
 - **Relief** : bordures fines et aplats, pas d'ombre, sauf sous une fenêtre de dialogue.
@@ -157,7 +157,7 @@ Un état associe toujours couleur, signe et mot.
 | **Lien dans un texte** | Gras, couleur `action`, souligné en permanence pour ne pas dépendre de la couleur. Au survol, le fond se teinte ; aucun trait n'apparaît. |
 | **Onglets** | Une pastille pleine glisse sous l'onglet actif. |
 | **Retour en haut** | Bouton rond en bas à droite, après un écran de défilement. Un anneau montre la progression dans la page. |
-| **Cookies** | Carte au bas de l'écran à la première visite. « Refuser » et « Accepter » de même taille et de même couleur. La page reste utilisable sans répondre ; « Cookies », en pied de page, rouvre la question. |
+| **Cookies** | Carte au bas de l'écran à la première visite. « Accepter », vert et grand, est mis en avant ; « Refuser », rouge et plus petit, reste sur la même ligne, lisible et en un clic. Choix du propriétaire, qui s'écarte de la règle « aussi visible » du projet. La page reste utilisable sans répondre ; « Cookies », en pied de page, rouvre la question. |
 | **Bouton destructeur** | Contour et texte rouges, plein seulement dans la confirmation. |
 | **Relief** | Les boutons sont épais : ils se soulèvent au survol et s'enfoncent au clic. Une lumière suit la souris, une onde part du point touché. Le bouton citron laisse échapper quatre grains au survol. Effets inspirés de [Evil Buttons](https://evilbuttons.com) (Apache 2.0), refaits en CSS sans dépendance. Ses boutons qui fuient ou culpabilisent sont exclus. |
 | **Tous les boutons** | 44 px de haut minimum. Verbe précis : « Appliquer et analyser », jamais « OK ». Pendant l'action : désactivé, avec texte d'avancement. |
@@ -169,7 +169,7 @@ Un état associe toujours couleur, signe et mot.
 | **Score de qualité** | Grand nombre et quatre barres. Pas de cadran. |
 | **Tableau de données** | Police Mono, cases aérées, en-tête et première colonne fixes. « Agrandir le tableau » l'ouvre à la taille de l'écran. Une valeur manquante s'affiche « vide », en gris. |
 | **Fenêtre de dialogue** | Titre en question, conséquence, deux boutons. Départ sur « Annuler ». |
-| **Assistant** | Bouton « Aide » en bas à droite, « ? » seul sur téléphone, absent de la connexion ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. Les passages trouvés se posent un par un ; ceux qui ne servent pas tombent. |
+| **Assistant** | Bulle « ..?.. » dans le coin en bas à droite, nommée « Aide » pour les lecteurs d'écran, absente de la connexion ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. Les passages trouvés se posent un par un ; ceux qui ne servent pas tombent. |
 | **Message temporaire** | Pour les réussites simples. |
 | **Message d'erreur** | Il flotte juste sous le menu, visible depuis n'importe quel endroit de la page. Il s'efface au bout de 5 secondes, avec une barre qui se vide. Le survol ou le clavier l'arrête. Une page qui n'a pas pu se charger garde le sien, avec « Réessayer ». |
 | **Barre de téléchargement** | Elle se remplit dans la ligne du fichier, avec le poids reçu. Taille inconnue : la barre va et vient, sans faux pourcentage. |
@@ -223,9 +223,9 @@ Un état associe toujours couleur, signe et mot.
 | **Accueil** | Grains et tamis sur aplat indigo | « Voir la démo » en citron ; un fil de quatre étapes cliquables sur ordinateur |
 | **Démo** | Le résultat lui-même | Bandeau « Données fictives » permanent |
 | **Documentation** | Exemple de code copiable | Sommaire à gauche, en haut sur mobile |
-| **Connexion** | Formulaire | Panneau de verre dépoli sur l'aplat indigo, cadenas en grains derrière. Tout tient dans l'écran : ni défilement, ni pied de page, ni bouton flottant |
+| **Connexion** | Formulaire | Panneau de verre dépoli sur l'aplat indigo, cadenas en grains dans l'espace libre à gauche. Tout tient dans l'écran : ni défilement, ni pied de page, ni bouton flottant |
 | **Contact** | Formulaire | Ce qui se passe après l'envoi est écrit à côté |
-| **Analyses** | Les lignes de la dernière analyse, versées sur la maille puis rangées | Sa décision à gauche, sa liste dessous : état, étapes faites ou qualité avant et après. Sans analyse terminée, la scène montre la démo, annoncée comme exemple. Un fichier se lâche n'importe où sur la page |
+| **Analyses** | Les lignes de la dernière analyse, versées sur un trait de lumière puis rangées | Sa décision à gauche, sa liste dessous : état, étapes faites ou qualité avant et après. Sans analyse terminée, la scène montre la démo, annoncée comme exemple. Un fichier se lâche n'importe où sur la page |
 | **Nouvelle analyse** | Zone d'import | Options ensuite ; sur ordinateur, les étapes à venir selon le mode choisi |
 | **Vérification** | Tableau des données | Type modifiable dans l'en-tête de colonne |
 | **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant. Les réponses reprises d'un fichier semblable sont annoncées par un bandeau `brume` et une mention sous chacune |
