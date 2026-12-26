@@ -189,6 +189,28 @@ test('un lien partagé s\'ouvre sans compte, en lecture seule, puis se coupe', a
   await p.getByRole('button', { name: 'Fermer' }).click()
 })
 
+test('les comparaisons changent de forme, se lisent et se filtrent dans chacune', async () => {
+  const page = await contexte.newPage()
+  await page.goto(`${SITE}/demo?vue=tableau`)
+  const formes = page.getByRole('group', { name: 'Forme des comparaisons' })
+  await formes.getByRole('button', { name: 'Évolution' }).click()
+  await page.waitForURL(u => u.searchParams.get('f') === 'courbes')
+  // Au clavier : la flèche recule d'un mois, et toutes les courbes donnent leur valeur de ce mois.
+  const riz = page.getByRole('button', { name: /^Riz 25 kg : 2\s968\s648$/ })
+  await riz.focus()
+  await page.keyboard.press('ArrowLeft')
+  await page.getByText(/^décembre 2025 : [\d\s]+$/).waitFor({ state: 'attached' })
+  assert.equal(await page.locator('.planche .date').innerText(), 'décembre 2025')
+  await formes.getByRole('button', { name: 'Nuage' }).click()
+  // Le nuage oppose le nombre de lignes à la marge moyenne : le savon perd de l'argent à chaque vente.
+  await page.getByRole('button', { name: /^Savon parfumé : 215\slignes, −4\s\d{3}\sFCFA$/ }).click()
+  await page.getByText('215 lignes sélectionnées').waitFor()
+  await formes.getByRole('button', { name: 'Barres' }).click()
+  await page.waitForURL(u => !u.searchParams.has('f'))
+  assert.equal(await page.getByRole('button', { name: /^Savon parfumé/ }).getAttribute('aria-pressed'), 'true')
+  await page.close()
+})
+
 test('une demande de clé arrive au propriétaire, qui l\'efface', async () => {
   const autre = await ouvrir(), page = await autre.newPage()
   await page.goto(`${SITE}/demander-une-cle`)

@@ -1,9 +1,12 @@
 <script setup lang="ts">
 /* Tous les graphiques partagent une sélection, gardée dans l'adresse de la page. */
+import { ChartNoAxesColumn, ChartScatter, ChartSpline } from '@lucide/vue'
+
 const { cube, resultat: res } = defineProps<{ cube: Cube, resultat: Resultat }>()
 const mesureId = defineModel<string>('mesure', { required: true })
 const selection = defineModel<Choix>('selection', { required: true })
 const lien = defineModel<[string, string] | null>('lien', { default: null })
+const formeVoulue = defineModel<string>('forme', { default: 'barres' })
 
 const mesures = computed(() => [EFFECTIF, ...cube.measures])
 const mesure = computed(() => mesures.value.find(m => m.id === mesureId.value) ?? cube.measures[0] ?? EFFECTIF)
@@ -44,6 +47,21 @@ const courbe = computed(() => {
   return cube.periods.map((_, i) => valeurDe(mesure.value.role, g.get(i)) ?? (mesure.value.role === 'sum' ? 0 : null))
 })
 const nomValeur = (d: Dimension, i: number) => i === d.empty ? 'Case vide' : d.values[i]!.label
+/* Un seul choix de forme pour toutes les comparaisons : les mêmes valeurs deviennent barres, courbes ou points. */
+const FORMES = [
+  { id: 'barres' as const, nom: 'Barres', icone: ChartNoAxesColumn },
+  ...(cube.periods.length > 1 ? [{ id: 'courbes' as const, nom: 'Évolution', icone: ChartSpline }] : []),
+  ...(cube.measures.length ? [{ id: 'nuage' as const, nom: 'Nuage', icone: ChartScatter }] : []),
+]
+const LECTURE: Record<FormeBarres, string> = {
+  barres: 'Une barre plus longue vaut plus.',
+  courbes: 'Chaque courbe part de zéro et a sa propre échelle : comparez les formes, pas les hauteurs.',
+  nuage: 'À droite, plus de lignes. En haut, une valeur plus élevée pour chaque ligne.',
+}
+const forme = computed<FormeBarres>({
+  get: () => FORMES.find(f => f.id === formeVoulue.value)?.id ?? 'barres',
+  set: f => formeVoulue.value = f,
+})
 const cartes = computed(() => cube.dimensions.map((d) => {
   // La part de « En retard » selon la livraison serait toujours 0 ou 100 % : on montre les effectifs.
   const m = mesure.value.role === 'rate' && mesure.value.label === d.label ? EFFECTIF : mesure.value
@@ -52,8 +70,34 @@ const cartes = computed(() => cube.dimensions.map((d) => {
     const v = valeurDe(m.role, x)
     return v === null ? [] : [{ i: i!, nom: nomValeur(d, i!), valeur: v }]
   })
-  return { d, m, barres, choix: selection.value.valeurs[d.id] ?? [] }
+  return { d, m, barres, choix: selection.value.valeurs[d.id] ?? [], ...raconter(d, m, barres) }
 }))
+type Valeur = { i: number, nom: string, valeur: number }
+/* Ce que montre une carte dans la forme choisie. Son titre ne change pas : seules les barres bougent. */
+function raconter(d: Dimension, m: Mesure, barres: Valeur[]) {
+  const nom = nomMesure(m), titre = `${nom} par ${d.label.toLowerCase()}`, triees = [...barres].sort((a, b) => b.valeur - a.valeur)
+  if (forme.value === 'courbes') {
+    const table = croiser(cube, m, d.id, 't', selection.value)
+    const suites = new Map(barres.map(b => [b.i, cube.periods.map((_, t) => table.get(b.i)?.get(t) ?? (m.role === 'sum' ? 0 : null))]))
+    return {
+      titre, detail: detailMesure(m), suites,
+      entetes: [d.label, ...cube.periods.map((_, t) => nomPeriode(t))], lignes: () => triees.map(b => [b.nom, ...suites.get(b.i)!.map(v => v === null ? 'vide' : ecrire(m, v, false))]),
+    }
+  }
+  if (forme.value === 'nuage') {
+    // Le total dépend du nombre de lignes : contre lui, seule une valeur par ligne apprend quelque chose.
+    const y = m.id === EFFECTIF.id ? cube.measures[0]! : m, valeur = y.role === 'rate' ? nomMesure(y) : `${y.label} par ligne`
+    const g = regrouper(cube, y.id, d.id, { ...selection.value, valeurs: { ...selection.value.valeurs, [d.id]: [] } })
+    const points = new Map([...g].map(([i, x]) => [i!, { x: x.lignes, y: valeurDe('mean', x) }]))
+    const dire = (v: number | null) => v === null ? 'vide' : ecrire(y, v)
+    return {
+      titre, detail: y.role === 'rate' ? 'Part et nombre de lignes' : 'Moyenne et nombre de lignes',
+      points, axes: ['Nombre de lignes', valeur] as [string, string], role: y.role, dire,
+      entetes: [d.label, 'Nombre de lignes', valeur], lignes: () => triees.map(b => [b.nom, nombre(points.get(b.i)!.x), dire(points.get(b.i)!.y)]),
+    }
+  }
+  return { titre, detail: detailMesure(m), entetes: [d.label, nom], lignes: () => triees.map(b => [b.nom, ecrire(m, b.valeur)]) }
+}
 const histogramme = computed(() => res.dashboard.charts.find((c): c is Histogramme => c.type === 'histogram' && (c as Histogramme).measure === mesure.value.id))
 /* Les grands graphiques du bas suivent deux images plus tard : le clic répond d'abord là où l'on regarde. */
 const suite = shallowRef({ mesure: mesure.value, selection: selection.value })
@@ -130,6 +174,11 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <button class="btn" type="button" @click="choisir(VIDE)">Effacer les filtres</button>
     </div>
     <template v-else>
+      <div v-if="FORMES.length > 1 && cartes.length" class="allure">
+        <span>Comparer en</span>
+        <ChoixForme v-model="forme" :options="FORMES" nom="Forme des comparaisons" />
+        <p class="muet petit" role="status">{{ LECTURE[forme] }}</p>
+      </div>
       <div class="planche" :class="`n${cube.period ? cartes.length : 0}`">
       <CadreGraphique
         v-if="cube.period" :titre="`${nomMesure(mesure)} par ${parPeriode}`" :detail="detailMesure(mesure)" :entetes="[cube.time_label ?? 'Période', nomMesure(mesure)]"
@@ -141,10 +190,12 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
         />
       </CadreGraphique>
         <CadreGraphique
-          v-for="c in cartes" :key="c.d.id" :titre="`${nomMesure(c.m)} par ${c.d.label.toLowerCase()}`" :detail="detailMesure(c.m)" :entetes="[c.d.label, nomMesure(c.m)]"
-          :lignes="() => [...c.barres].sort((a, b) => b.valeur - a.valeur).map(b => [b.nom, ecrire(c.m, b.valeur)])"
+          v-for="c in cartes" :key="c.d.id" :titre="c.titre" :detail="c.detail" :entetes="c.entetes" :lignes="c.lignes"
         >
-          <GrapheBarres :barres="c.barres" :choix="c.choix" :ecrire="v => ecrire(c.m, v, false)" @basculer="i => basculer(c.d.id, i)" />
+          <GrapheFormes
+            :forme="forme" :barres="c.barres" :choix="c.choix" :ecrire="v => ecrire(c.m, v, false)" :suites="c.suites" :periodes="cube.periods" :unite="cube.period" :bande="selection.periode"
+            :points="c.points" :axes="c.axes" :role="c.role" :dire="c.dire" @basculer="i => basculer(c.d.id, i)"
+          />
         </CadreGraphique>
       </div>
       <GrapheCroise v-if="cube.dimensions.length > 1 || (cube.dimensions.length && cube.periods.length > 1 && cube.periods.length <= 24)" :cube="cube" :mesure="suite.mesure" :selection="suite.selection" :nom="nomMesure" :detail="detailMesure" :ecrire="ecrire" @choisir="choisir" />
@@ -185,6 +236,7 @@ select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); bord
 .puce span { margin-left: 4px; font-weight: 700; }
 @keyframes entre { from { opacity: 0; transform: scale(.9); } }
 .etat { margin-top: -8px; }
+.allure { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; align-items: start; }
 .sous-titre { font-size: clamp(24px, 3vw, 32px); margin-top: 40px; }
 .grille { margin-top: 24px; }

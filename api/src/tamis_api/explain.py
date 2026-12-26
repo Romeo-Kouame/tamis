@@ -9,7 +9,7 @@ standard reste en place.
 import json
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from tamis_engine.analysis import Analysis, Finding, FindingKind, Measure, Role
@@ -88,7 +88,7 @@ DOWN = re.compile(
 class Question:
     system: str
     content: str
-    schema: dict[str, Any]
+    schema: dict[str, Any] = field(default_factory=dict)  # vide : texte libre
 
 
 @dataclass(frozen=True)

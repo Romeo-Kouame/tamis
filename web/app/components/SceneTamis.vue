@@ -141,7 +141,8 @@ onBeforeUnmount(() => {
 .bulle-enter-active, .bulle-leave-active { transition: opacity .12s; }
 .bulle-enter-from, .bulle-leave-to { opacity: 0; }
 .textes { position: relative; margin-top: -100svh; }
-.textes :deep(> *) { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+/* Le texte se centre entre le menu et le bas de l'écran ; trop haut, il pousse vers le bas, jamais sous le menu. */
+.textes :deep(> *) { --pied: 0px; min-height: calc(100svh - var(--nav) - 12px - var(--pied)); padding-block: calc(var(--nav) + 12px) var(--pied); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 @media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
   /* Plus de chemin entre deux textes : la scène a le temps de se transformer. */
   .textes :deep(> * + *) { margin-top: 55svh; }
@@ -157,7 +158,7 @@ onBeforeUnmount(() => {
   .fil ol::before, .fil ol::after { content: ""; position: absolute; top: 10px; left: max(16px, 3vw); }
   .fil ol::before { right: max(16px, 3vw); height: 2px; background: #ffffff40; }
   .fil ol::after { width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: #fff; left: calc(max(16px, 3vw) + (100% - 2 * max(16px, 3vw) - 14px) * var(--p)); }
-  .textes :deep(> *) { padding-bottom: 84px; }
+  .textes :deep(> *) { --pied: 84px; }
   .fil li { white-space: nowrap; position: absolute; top: 18px; left: calc(max(16px, 3vw) + (100% - 2 * max(16px, 3vw)) * var(--i)); transform: translateX(calc(var(--i) * -100%)); }
   .fil button { min-height: 48px; padding: 0 4px; border: 0; border-radius: 6px; background: none; color: #dfe2ff; cursor: pointer; }
   .fil button:hover { color: #fff; background: #ffffff1f; }
@@ -165,7 +166,7 @@ onBeforeUnmount(() => {
   .fil :focus-visible { outline-color: #fff; }
 }
 @media (max-width: 899px) and (orientation: portrait), (max-width: 599px) {
-  .textes :deep(> *) { justify-content: flex-start; padding-top: calc(var(--nav) + clamp(16px, 4svh, 36px)); }
+  .textes :deep(> *) { min-height: 100svh; justify-content: flex-start; padding-top: calc(var(--nav) + clamp(16px, 4svh, 36px)); }
 }
 @media (max-width: 899px) {
   .etiquettes :deep(span) { font-size: 13px; }

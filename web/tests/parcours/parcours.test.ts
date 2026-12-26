@@ -279,6 +279,19 @@ test('l\'en-tête reste visible, et un bouton ramène en haut', async () => {
   await page.close()
 })
 
+test('à l\'accueil, le titre reste sous le menu et le bouton reste visible, même dans une fenêtre basse', async () => {
+  const page = await contexte.newPage()
+  for (const [width, height] of [[1265, 551], [1024, 500], [1366, 640], [1920, 950], [390, 780]] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    const place = async (nom: string) => (await page.locator(nom).first().boundingBox())!
+    const menu = await place('header'), titre = await place('h1'), bouton = await place('.scene .btn')
+    assert.ok(titre.y >= menu.y + menu.height, `${width} × ${height} : titre sous le menu`)
+    assert.ok(bouton.y + bouton.height <= height, `${width} × ${height} : bouton visible`)
+  }
+  await page.close()
+})
+
 test('l\'assistant répond aux questions fréquentes, et reste utile sans IA', async () => {
   const page = await contexte.newPage()
   await page.goto(`${SITE}/confidentialite`)

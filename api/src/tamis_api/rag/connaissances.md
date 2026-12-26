@@ -30,7 +30,7 @@ Une analyse automatique peut se tromper : relisez toujours les preuves et le niv
 ## Ce qu'on obtient à la fin
 page: /demo
 
-Un tableau de bord interactif avec des filtres, les décisions, un rapport PDF, les données propres en CSV ou Parquet, et le journal de chaque correction.
+Un tableau de bord interactif avec des filtres et des graphiques en barres, en courbes ou en nuage de points, les décisions, un rapport PDF, les données propres en CSV ou Parquet, et le journal de chaque correction.
 
 ## Poser une question sur un résultat
 page: /demo
@@ -150,4 +150,4 @@ Le site s'utilise entièrement au clavier et avec un lecteur d'écran, pour les 
 ## Comment fonctionne l'assistant du site
 page: /confidentialite
 
-L'assistant cherche les passages utiles dans la documentation du projet, puis une IA rédige la réponse à partir de ces seuls passages et cite ses sources. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche. Il ne peut ni lire un fichier, ni faire un calcul, ni voir un compte ou une analyse. Les questions ne sont pas enregistrées.
+L'assistant cherche les passages utiles dans la documentation du projet, puis une IA rédige la réponse à partir de ces seuls passages et cite ses sources. Les titres des passages trouvés s'affichent pendant que l'IA écrit. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche. Il ne peut ni lire un fichier, ni faire un calcul, ni voir un compte ou une analyse. Les questions ne sont pas enregistrées.

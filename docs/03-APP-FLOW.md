@@ -91,7 +91,7 @@ Présent sur toutes les pages, y compris privées.
 |---|---|
 | Clic sur « Une question ? » | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
 | Clic sur une question fréquente | Réponse immédiate, avec un lien vers la page utile |
-| Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis la réponse, signalée comme rédigée par une IA, avec ses sources |
+| Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis les titres des passages trouvés, puis la réponse au fur et à mesure, signalée comme rédigée par une IA, avec ses sources |
 | Clic sur une source | Le passage utilisé s'ouvre, avec un lien vers le document complet |
 | IA indisponible | Les trois passages les plus proches s'affichent à la place de la réponse |
 | Question hors sujet ou sans réponse connue | L'assistant le dit et donne l'adresse de l'auteur |
@@ -216,7 +216,8 @@ Cinq onglets. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
 | Cliquer sur une barre | Filtre tout le tableau de bord sur cette valeur. Plusieurs choix possibles ; un second clic la retire. |
 | Glisser sur la courbe | Sélectionne une période. Deux listes « De » et « à » font la même chose au clavier. |
 | Changer de mesure (ventes, marge…) | Les graphiques se transforment et les barres se reclassent |
-| Survoler un point | Affiche la valeur exacte |
+| « Comparer en » barres, évolution ou nuage | Toutes les comparaisons se transforment ensemble ; la forme est gardée dans l'adresse. Cliquer sur une courbe ou un point filtre, comme sur une barre |
+| Survoler un point | Affiche la valeur exacte. Sur l'évolution, un même mois se lit sur toutes les courbes ; au clavier, avec les flèches |
 | « Voir la preuve » d'un lien entre deux mesures | Ouvre le tableau de bord sur les lignes de ces deux mesures |
 | Cliquer sur une case du croisement | Filtre sur les deux valeurs de la case. Les flèches et Entrée font la même chose au clavier. |
 | « Chaleur » ou « Surfaces » | Les cases du croisement changent de taille et de place, sans changer de valeur |

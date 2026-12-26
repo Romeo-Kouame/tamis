@@ -12,6 +12,8 @@ const PERMIS: [string, RegExp][] = [
   ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|result|dashboard|share))?$`)],
   ['POST', new RegExp(`^jobs/${ID}/(decisions|questions|compare|share)$`)],
 ]
+/* La réponse de l'assistant arrive par morceaux : elle est transmise de même. */
+const AU_FIL = 'questions'
 const MAX = 256 * 1024
 const refus = (status: number, code: string, message: string) => ({ status, corps: { error: { code, message } } })
 
@@ -43,9 +45,9 @@ export default defineEventHandler(async (event) => {
   }
   const session = getCookie(event, 'tamis_session')
   try {
-    const r = await $fetch.raw<ArrayBuffer>(`/v1/${chemin}`, {
+    const r = await $fetch.raw<ArrayBuffer | ReadableStream>(`/v1/${chemin}`, {
       baseURL: analyseUrl, method: methode as 'GET', query: methode === 'GET' ? getQuery(event) : undefined, body,
-      responseType: 'arrayBuffer', timeout: 25_000, retry: 0, ignoreResponseError: true, redirect: 'manual',
+      responseType: chemin === AU_FIL ? 'stream' : 'arrayBuffer', timeout: 25_000, retry: 0, ignoreResponseError: true, redirect: 'manual',
       headers: {
         'X-Relay-Secret': analyseSecret,
         'X-Visitor-IP': getHeader(event, 'x-real-ip') ?? getRequestIP(event) ?? 'inconnue',
@@ -56,11 +58,12 @@ export default defineEventHandler(async (event) => {
     })
     if (r.status === 502 || r.status === 503) return repondre(refus(503, 'waking', 'Le serveur démarre.'))
     setResponseStatus(event, r.status)
-    for (const nom of ['content-type', 'retry-after', 'x-request-id']) {
+    for (const nom of ['content-type', 'retry-after', 'x-request-id', 'x-accel-buffering']) {
       const valeur = r.headers.get(nom)
       if (valeur) setHeader(event, nom, valeur)
     }
     for (const cookie of r.headers.getSetCookie()) appendResponseHeader(event, 'set-cookie', cookie)
+    if (r._data instanceof ReadableStream) return sendStream(event, r._data)
     return r.status === 204 ? null : Buffer.from(r._data ?? new ArrayBuffer(0))
   }
   catch (e) {

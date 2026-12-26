@@ -252,6 +252,22 @@ def test_groq_answers(groq: dict[str, Any]) -> None:
     assert groq["sent"]["response_format"]["json_schema"]["strict"] is True
 
 
+def test_groq_streams(groq: dict[str, Any]) -> None:
+    def part(text: str) -> bytes:
+        return b"data: " + json.dumps({"choices": [{"delta": {"content": text}}]}).encode()
+
+    end = b'data: {"choices": [], "usage": {"total_tokens": 12}}'
+    first = b'data: {"choices": [{"delta": {"role": "assistant"}}]}'
+    groq["body"] = b"\n\n".join([first, part("é"), part("té"), end, b"data: [DONE]", b""])
+    assert list(Groq("modele", "cle-secrete").stream(QUESTION)) == ["é", "té", 12]
+    assert groq["sent"]["stream"] is True
+    assert groq["sent"]["include_reasoning"] is False  # la réflexion de l'IA ne sort jamais
+    assert "response_format" not in groq["sent"]
+    groq["body"] = part("é") + b"\n\ndata: {abc\n\n"
+    with pytest.raises(Unavailable, match="bad_reply"):
+        list(Groq("modele", "cle-secrete").stream(QUESTION))
+
+
 @pytest.mark.parametrize(
     ("status", "headers", "body", "reason", "wait"),
     [

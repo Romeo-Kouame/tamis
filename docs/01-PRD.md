@@ -99,6 +99,7 @@ Chaque correction proposée affiche sa raison, le nombre de lignes touchées et 
 - Indicateurs clés en tête, puis graphiques choisis selon le type de données et l'objectif.
 - Filtres par période et par catégorie, appliqués à tout le tableau de bord.
 - Graphiques liés : cliquer sur une barre ou glisser sur une courbe filtre tous les autres éléments, avec retour en arrière.
+- Les comparaisons changent de forme ensemble : des barres pour comparer, des courbes pour voir l'évolution de chaque valeur, un nuage pour croiser le nombre de lignes et la valeur moyenne.
 - Chaque graphique a un titre explicite et une version en tableau.
 - Lisible sur mobile et utilisable au clavier.
 
@@ -148,6 +149,7 @@ Ajouté le 25 décembre 2026, à la demande du propriétaire.
 - Un bouton « Une question ? » sur toutes les pages. Quatre questions fréquentes ont une réponse écrite d'avance, sans IA.
 - Une question libre lance une recherche dans la documentation du projet. L'IA rédige ensuite une réponse à partir des seuls passages trouvés. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche.
 - Chaque réponse montre ses sources : le passage exact et un lien vers le document. Une réponse sans source n'est pas affichée.
+- L'attente est lisible : les passages trouvés apparaissent d'abord, puis le texte au fur et à mesure. Les passages que l'IA n'utilise pas disparaissent, les autres deviennent les sources.
 - Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur. IA en panne : il montre les passages trouvés.
 - Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.
 

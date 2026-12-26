@@ -125,6 +125,13 @@ const APPEL = `curl ${API}/v1/jobs \\
   .scene p, .scene .note { max-width: 40%; margin-top: 12px; font-size: 16px; }
   .scene .rang { margin-top: 16px; }
 }
+/* Ordinateur à fenêtre basse, ou agrandie à 150 % : le titre tient sous le menu et le bouton reste visible. */
+@media (min-width: 900px) and (max-height: 700px) {
+  .scene h1 { font-size: clamp(32px, min(3.9vw, 9svh), 64px); max-width: 46%; }
+  .scene h2 { font-size: clamp(30px, min(3.6vw, 8.4svh), 58px); max-width: 46%; }
+  .scene p { margin-top: 14px; }
+  .scene .rang { margin-top: 18px; }
+}
 .scene { --marque: #ffffff2b; --bouton: #ffffff24; --sur-bouton: #fff; }
 .scene :focus-visible, .appel :focus-visible { outline-color: #fff; }
 .bloc { display: grid; gap: 32px; padding-block: clamp(64px, 9vw, 120px); }

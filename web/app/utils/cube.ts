@@ -15,18 +15,26 @@ export interface Groupe { lignes: number, somme: number, remplies: number }
 
 export const EFFECTIF: Mesure = { id: 'rows', label: 'Nombre de lignes', role: 'sum', unit: null, value: null }
 
+/** Les cases gardées par la sélection. */
+function filtrer(cube: Cube, sel: Choix): (i: number) => boolean {
+  const { t, d } = cube.cells
+  const filtres = Object.entries(sel.valeurs).filter(([, v]) => v.length)
+    .map(([id, v]) => [d[cube.dimensions.findIndex(x => x.id === id)]!, new Set(v)] as const)
+  return (i) => {
+    const quand = t[i]!
+    if (sel.periode && (quand === null || quand < sel.periode[0] || quand > sel.periode[1])) return false
+    return filtres.every(([col, garde]) => garde.has(col[i]!))
+  }
+}
+
 /** Regroupe les cases gardées par la sélection : par période (« t »), par catégorie, ou tout ensemble. */
 export function regrouper(cube: Cube, mesure: string, par: string | null, sel: Choix): Map<number | null, Groupe> {
-  const { t, d, n, m } = cube.cells
-  const place = (id: string) => cube.dimensions.findIndex(x => x.id === id)
+  const { n, m } = cube.cells
   const valeurs = m[cube.measures.findIndex(x => x.id === mesure)]
-  const cles = par === 't' ? t : par ? d[place(par)]! : null
-  const filtres = Object.entries(sel.valeurs).filter(([, v]) => v.length).map(([id, v]) => [d[place(id)]!, new Set(v)] as const)
+  const cles = par ? colonneDe(cube, par) : null, garde = filtrer(cube, sel)
   const groupes = new Map<number | null, Groupe>()
   for (let i = 0; i < n.length; i++) {
-    const quand = t[i]!
-    if (sel.periode && (quand === null || quand < sel.periode[0] || quand > sel.periode[1])) continue
-    if (filtres.some(([col, garde]) => !garde.has(col[i]!))) continue
+    if (!garde(i)) continue
     const cle = cles ? cles[i]! : null
     let g = groupes.get(cle)
     if (!g) groupes.set(cle, g = { lignes: 0, somme: 0, remplies: 0 })
@@ -36,6 +44,8 @@ export function regrouper(cube: Cube, mesure: string, par: string | null, sel: C
   }
   return groupes
 }
+
+const colonneDe = (cube: Cube, id: string): (number | null)[] => id === 't' ? cube.cells.t : cube.cells.d[cube.dimensions.findIndex(x => x.id === id)]!
 
 /** Total pour ce qui s'additionne, moyenne ou part sinon. */
 export const valeurDe = (role: Role, g: Groupe | undefined): number | null =>
@@ -51,16 +61,28 @@ export function periodeAvant(p: [number, number] | null): [number, number] | nul
 /** Une valeur par ligne (« a ») et par colonne (« b » : une catégorie ou « t »). Les filtres posés sur ces deux axes sont ignorés. */
 export function croiser(cube: Cube, mesure: Mesure, a: string, b: string, sel: Choix): Map<number, Map<number, number>> {
   const sans = { valeurs: { ...sel.valeurs, [a]: [], ...(b === 't' ? {} : { [b]: [] }) }, periode: b === 't' ? null : sel.periode }
-  const lignes = new Map<number, Map<number, number>>()
-  for (const i of [...regrouper(cube, mesure.id, a, sans).keys()] as number[]) {
-    const g = regrouper(cube, mesure.id, b, { ...sans, valeurs: { ...sans.valeurs, [a]: [i] } })
-    const valeurs = [...g].flatMap(([j, x]): [number, number][] => {
-      const v = valeurDe(mesure.role, x)
-      return j === null || v === null ? [] : [[j, v]]
-    })
-    if (valeurs.length) lignes.set(i, new Map(valeurs))
+  const { n, m } = cube.cells, valeurs = m[cube.measures.findIndex(x => x.id === mesure.id)]
+  const ca = colonneDe(cube, a), cb = colonneDe(cube, b), garde = filtrer(cube, sans)
+  const groupes = new Map<number, Map<number, Groupe>>()
+  // Une seule lecture du cube, quel que soit le nombre de lignes et de colonnes.
+  for (let i = 0; i < n.length; i++) {
+    const ligne = ca[i]!, colonne = cb[i]!
+    if (ligne === null || colonne === null || !garde(i)) continue
+    let l = groupes.get(ligne)
+    if (!l) groupes.set(ligne, l = new Map())
+    let g = l.get(colonne)
+    if (!g) l.set(colonne, g = { lignes: 0, somme: 0, remplies: 0 })
+    g.lignes += n[i]!
+    g.somme += valeurs ? valeurs.sum[i]! : n[i]!
+    g.remplies += valeurs ? valeurs.count[i]! : n[i]!
   }
-  return lignes
+  return new Map([...groupes].flatMap(([i, l]): [number, Map<number, number>][] => {
+    const pleines = [...l].flatMap(([j, g]): [number, number][] => {
+      const v = valeurDe(mesure.role, g)
+      return v === null ? [] : [[j, v]]
+    })
+    return pleines.length ? [[i, new Map(pleines)]] : []
+  }))
 }
 
 /** Graduations rondes qui couvrent les valeurs. */
@@ -71,3 +93,5 @@ export function graduer(bas: number, haut: number, pas = 4): number[] {
   const debut = Math.floor(bas / saut), fin = Math.ceil(haut / saut)
   return Array.from({ length: fin - debut + 1 }, (_, i) => +((debut + i) * saut).toPrecision(12))
 }
+/** Les formes d'une comparaison : les mêmes valeurs, comparées, suivies dans le temps, ou placées selon deux mesures. */
+export type FormeBarres = 'barres' | 'courbes' | 'nuage'

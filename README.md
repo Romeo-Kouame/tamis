@@ -6,11 +6,20 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 
 **[Voir la démo en ligne](https://tamis-mocha.vercel.app/demo)** : une analyse complète sur des ventes fictives, sans compte.
 
-![Écran des décisions : la première, « Savon parfumé », montre une marge négative avec son graphique et son niveau de confiance](docs/captures/decisions.png)
+![Écran des décisions : la première, « Savon parfumé », montre une marge négative, avec sa preuve, sous la zone où poser une question](docs/captures/decisions.png)
 
-![Tableau de bord en thème sombre, filtré sur une ville : chaque chiffre et chaque graphique suit le filtre](docs/captures/tableau-de-bord.png)
+![Tableau de bord en thème sombre, filtré sur Bouaké : chaque chiffre et chaque courbe suit le filtre](docs/captures/tableau-de-bord.png)
 
-> Projet en cours de construction. La démo, l'API, l'espace privé et les explications par IA sont en ligne. Avancement : [plan d'implémentation](docs/06-PLAN-IMPLEMENTATION.md).
+![La même comparaison en barres, en évolution puis en nuage de points : l'écran de la démo se transforme sans se recharger](docs/captures/formes.webp)
+
+> En ligne et testé de bout en bout : démo, API, espace privé, explications par IA et assistant. Les améliorations continuent.
+
+| Essayer | Lien |
+|---|---|
+| Changer un prix et voir l'effet sur la marge | [Simulateur « Et si ? »](https://tamis-mocha.vercel.app/demo?vue=simulation) |
+| Voir les décisions en plein écran, une par une | [Mode présentation](https://tamis-mocha.vercel.app/demo?vue=decisions&diapo=1) |
+| Envoyer un petit fichier sans compte | [Essai en direct](https://tamis-mocha.vercel.app/essai) |
+| Comprendre comment le projet a été construit | [Étude de cas](https://tamis-mocha.vercel.app/etude-de-cas) |
 
 ## Ce que le projet montre
 
@@ -18,7 +27,7 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 - **Statistiques prudentes** : chaque écart est testé, corrigé pour les comparaisons multiples et vérifié par une seconde méthode. Sur 264 tableaux tirés au hasard, aucune décision n'a reçu une confiance élevée.
 - **Tableau de bord instantané** : les filtres se calculent dans le navigateur à partir de sommes préparées par DuckDB ; un test vérifie que les deux donnent les mêmes totaux.
 - **Isolation vérifiée** : chaque clé ne voit que ses analyses, grâce aux règles de PostgreSQL (RLS). Les tests tournent sur une vraie base, avec demandes simultanées et pannes provoquées.
-- **Assistant fondé sur un RAG** : recherche par mots (BM25) et par sens (vecteurs) dans la documentation, puis réponse rédigée par une IA qui cite ses passages. Sur 32 questions jamais utilisées pour le régler, la bonne source est trouvée plus de 9 fois sur 10. [Fonctionnement et mesures](docs/02-TRD.md#recherche-dans-la-documentation-rag)
+- **Assistant fondé sur un RAG** : recherche par mots (BM25) et par sens (vecteurs) dans la documentation, puis réponse rédigée par une IA, affichée au fur et à mesure une fois ses sources vérifiées. Sur 32 questions jamais utilisées pour le régler, la bonne source est trouvée 29 fois. [Fonctionnement et mesures](docs/02-TRD.md#recherche-dans-la-documentation-rag)
 - **Accessibilité** : utilisable au clavier, thèmes clair et sombre, mouvement réduit, chaque graphique disponible en tableau.
 
 ## Technologies
