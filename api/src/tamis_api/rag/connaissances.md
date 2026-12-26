@@ -130,7 +130,7 @@ Tamis est gratuit. Rien n'est vendu : ni abonnement, ni paiement, ni carte banca
 ## Formats et taille des fichiers acceptés
 page: /documentation
 
-Fichier CSV ou Excel .xlsx de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image, de photo ni de Google Sheets, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.
+Fichier CSV, TSV, Excel .xlsx, LibreOffice .ods ou JSON de 10 Mo, 200 colonnes et 3 millions de cellules au maximum. Un fichier plus gros est refusé : on peut le découper, ou retirer les colonnes inutiles. On ne peut pas envoyer de PDF, d'image ou de photo, ni se connecter directement à une base de données : il faut d'abord exporter en CSV ou en Excel.
 
 ## Nombre d'analyses par jour
 page: /conditions
@@ -201,3 +201,13 @@ Le site s'utilise entièrement au clavier et avec un lecteur d'écran, pour les 
 page: /confidentialite
 
 L'assistant cherche les passages utiles dans la documentation du projet, puis une IA rédige la réponse à partir de ces seuls passages et cite ses sources. Les titres des passages trouvés s'affichent pendant que l'IA écrit. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche. Il ne peut ni lire un fichier, ni faire un calcul, ni voir un compte ou une analyse. Les questions ne sont pas enregistrées.
+
+## Commencer sans fichier : exemples, modèles et tableau collé
+page: /connexion
+
+Avec un compte, la page « Nouvelle analyse » propose quatre exemples fictifs à essayer en un clic : ventes, stock, dépenses et notes d'élèves. Les mêmes tableaux existent en modèles Excel vides, à télécharger et à remplir. On peut aussi copier des cellules dans Excel et les coller sur la page. Essayer un exemple compte comme une analyse.
+
+## Analyser une feuille Google Sheets
+page: /connexion
+
+Oui, avec le lien de partage. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien » : dans Google Sheets, bouton Partager. Tamis en lit une copie, une seule fois ; il ne modifie rien dans le compte Google et ne garde pas le lien. Une feuille privée est refusée.

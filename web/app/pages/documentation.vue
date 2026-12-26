@@ -51,10 +51,10 @@ const ERREUR = `{"error": {
 }}`
 
 const CHAMPS = [
-  ['file', 'Obligatoire. CSV ou .xlsx, 10 Mo au maximum.'],
+  ['file', 'Obligatoire. CSV, .xlsx, .ods ou .json, 10 Mo au maximum.'],
   ['objective', 'Ce que vous cherchez à savoir, en 500 caractères au maximum.'],
   ['mode', 'review (par défaut) : vous validez les corrections. auto : seules les corrections sans risque sont appliquées.'],
-  ['sheet', 'Feuille Excel à lire. Sans elle, auto prend la première feuille remplie et review vous demande.'],
+  ['sheet', 'Feuille du classeur à lire. Sans elle, auto prend la première feuille remplie et review vous demande.'],
   ['ai', 'true (par défaut) : une IA peut rédiger les explications. false : textes standards.'],
 ] as const
 const ETATS = [

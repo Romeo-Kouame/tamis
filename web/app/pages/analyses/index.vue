@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Plus, Trash2 } from '@lucide/vue'
+import { Plus, Table2, Trash2 } from '@lucide/vue'
 
 definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Vos analyses', robots: 'noindex' })
 interface Page { items: Tache[], next: string | null }
-const { appeler } = useApi()
+const { appeler } = useApi(), revisite = 'visite' in useRoute().query
+const FORMATS = { csv: 'CSV', xlsx: 'Excel', ods: 'ODS', json: 'JSON' }
 /* La ligne choisie devient le titre de la page suivante. « haut » : elle a été ouverte depuis la scène, pas depuis la liste. */
 const haut = ref(false)
 function ouvrir(t: Tache, scene: boolean) {
@@ -162,15 +163,15 @@ async function supprimer() {
       <div class="texte">
         <template v-if="taches && !taches.length">
           <h1>Tout commence par un fichier</h1>
-          <p>Donnez un CSV ou un classeur Excel. Tamis le nettoie avec vous, puis en tire une décision et sa preuve.</p>
+          <p>Donnez un CSV ou un classeur Excel. Tamis le nettoie avec vous, puis en tire une décision et sa preuve. Pas de fichier ? Essayez avec des ventes fictives.</p>
           <div class="rang">
-            <NuxtLink class="btn citron lancer depot" to="/analyses/nouvelle"><Plus :size="24" :stroke-width="2.5" aria-hidden="true" />Lancer ma première analyse</NuxtLink>
-            <NuxtLink class="btn" to="/demo">Voir la démo</NuxtLink>
+            <NuxtLink class="btn citron lancer depot" to="/analyses/nouvelle" data-visite="lancer"><Plus :size="24" :stroke-width="2.5" aria-hidden="true" />Lancer ma première analyse</NuxtLink>
+            <NuxtLink class="btn exemple" to="/analyses/nouvelle?exemple=ventes" data-visite="exemple"><Table2 :size="20" :stroke-width="1.75" aria-hidden="true" />Essayer avec un exemple</NuxtLink>
           </div>
         </template>
         <template v-else>
           <h1>Vos analyses</h1>
-          <NuxtLink v-if="taches" class="btn citron lancer depot" to="/analyses/nouvelle"><Plus :size="24" :stroke-width="2.5" aria-hidden="true" />Nouvelle analyse</NuxtLink>
+          <NuxtLink v-if="taches" class="btn citron lancer depot" to="/analyses/nouvelle" data-visite="lancer"><Plus :size="24" :stroke-width="2.5" aria-hidden="true" />Nouvelle analyse</NuxtLink>
           <Transition name="reponse">
             <div v-if="lue && derniere" class="reponse">
               <TitreLie balise="h2" :texte="derniere.objective || derniere.file.name" :style="{ viewTransitionName: haut && ouverte?.id === derniere.id ? 'analyse' : undefined }" />
@@ -195,12 +196,14 @@ async function supprimer() {
       </div>
     </section>
 
+    <!-- Première venue, ou visite redemandée depuis Mon compte. -->
+    <LazyVisiteGuidee v-if="taches && (revisite || !taches.length)" />
     <div v-if="!taches && !souci" class="w suivies" role="status"><span class="cache">Chargement des analyses</span><div v-for="i in 3" :key="i" class="squelette ligne" /></div>
     <LazyTroisTemps v-else-if="taches && !taches.length" />
     <div v-else-if="taches" class="w suivies">
       <TransitionGroup name="ligne" tag="ul" class="liste">
         <li v-for="(t, i) in taches" :key="t.id" :class="{ attend: t.status === 'awaiting_review' }" :style="{ '--n': Math.min(i, 8) }">
-          <span class="feuille" aria-hidden="true">{{ t.file.format === 'xlsx' ? 'Excel' : 'CSV' }}</span>
+          <span class="feuille" aria-hidden="true">{{ FORMATS[t.file.format] }}</span>
           <div class="nom">
             <h2 :style="{ viewTransitionName: !haut && ouverte?.id === t.id ? 'analyse' : undefined }">
               <NuxtLink v-if="t.status !== 'expired'" :to="`/analyses/${t.id}`" @click="ouvrir(t, false)"><TitreLie balise="span" :texte="t.objective || t.file.name" /></NuxtLink>

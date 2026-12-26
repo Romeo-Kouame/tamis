@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import type { Cube } from '../app/utils/cube.ts'
-import { MAX_OCTETS, refusFichier } from '../app/utils/envoi.ts'
+import { estFeuille, fichierColle, MAX_OCTETS, refusFichier } from '../app/utils/envoi.ts'
 import { preuveDe } from '../app/utils/preuve.ts'
 import type { Decision } from '../app/utils/types.ts'
 
@@ -33,4 +33,20 @@ test('une part ne s\'invente pas quand une période est vide', () => {
 })
 test('pas de preuve dessinée sans catégorie', () => {
   assert.equal(preuveDe(cube, decisions.find(d => !d.filter.dimension)!), null)
+})
+
+test('tous les formats lus par le serveur sont acceptés', () => {
+  for (const name of ['v.tsv', 'v.txt', 'v.ods', 'v.JSON']) assert.equal(refusFichier({ name, size: 10 }), '')
+})
+test('un tableau copié devient un fichier, une phrase non', async () => {
+  const f = fichierColle('ville\tprix\r\nMan\t3\r\n')!
+  assert.equal(await f.text(), 'ville\tprix\r\nMan\t3\n')
+  assert.ok(fichierColle('ville;prix\nMan;3'))
+  assert.equal(fichierColle('Bonjour, voici mes ventes'), undefined)
+  assert.equal(fichierColle('Une liste\nsans colonne\ndu tout'), undefined)
+})
+test('seul un lien de feuille Google est accepté', () => {
+  const id = '1AbCdEfGhIjKlMnOpQrStUvWxYz'
+  for (const l of [`https://docs.google.com/spreadsheets/d/${id}/edit#gid=0`, ` https://docs.google.com/spreadsheets/u/0/d/${id} `, `https://docs.google.com/spreadsheets/d/e/${id}/pubhtml`]) assert.ok(estFeuille(l))
+  for (const l of [`https://docs.google.com/document/d/${id}`, `https://docs.google.com.exemple.org/spreadsheets/d/${id}`, 'https://exemple.org']) assert.ok(!estFeuille(l))
 })

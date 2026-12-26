@@ -85,7 +85,7 @@ router = APIRouter(prefix="/jobs", tags=["Analyses"])
 # --- Envoi ---
 
 
-async def _sender(request: Request, shared: Shared) -> Client:
+async def sender(request: Request, shared: Shared) -> Client:
     """Une clé, une session, ou un jeton d'envoi obtenu par le propriétaire."""
     credentials = await bearer(request)
     token = credentials.credentials if credentials else None
@@ -108,7 +108,7 @@ UPLOAD_DOC = {
                         "file": {
                             "type": "string",
                             "format": "binary",
-                            "description": "CSV ou .xlsx, 10 Mo au maximum.",
+                            "description": "CSV, .xlsx, .ods ou .json, 10 Mo au maximum.",
                         },
                         **JobOptions.model_json_schema()["properties"],
                     },
@@ -130,7 +130,7 @@ async def create_job(
     request: Request,
     response: Response,
     shared: Shared,
-    client: Annotated[Client, Depends(_sender)],
+    client: Annotated[Client, Depends(sender)],
     idempotency_key: Annotated[
         str | None,
         Header(
@@ -155,7 +155,7 @@ async def create_job(
                 ):
                     file = form.get("file")
                     if not isinstance(file, UploadFile):
-                        raise invalid("file", "Joignez un fichier CSV ou .xlsx.")
+                        raise invalid("file", "Joignez un fichier CSV, .xlsx, .ods ou .json.")
                     options = _options({k: v for k, v in form.multi_items() if k != "file"})
                     name = _file_name(file.filename or "")
                     await run_in_threadpool(_copy, file, path)

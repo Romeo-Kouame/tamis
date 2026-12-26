@@ -250,13 +250,13 @@
   ]
  },
  "fiche#formats-et-taille-des-fichiers-acceptés": {
-  "mark": "98e43900b2a8",
+  "mark": "530d7a98a100",
   "questions": [
-   "Quel type de document puis-je importer ?",
-   "Je peux charger un tableau Excel ?",
+   "Quels types de fichiers puis-je charger ?",
    "Quelle est la taille maximale autorisée ?",
-   "Si mon document dépasse la limite, comment le réduire ?",
-   "Est-ce que les images ou les feuilles Google sont acceptées ?"
+   "Combien de colonnes puis-je inclure ?",
+   "Que faire si mon fichier dépasse les limites ?",
+   "Est-ce que les PDF sont acceptés ?"
   ]
  },
  "fiche#nombre-danalyses-par-jour": {
@@ -399,6 +399,26 @@
    "L’IA peut-elle faire des calculs ?"
   ]
  },
+ "fiche#commencer-sans-fichier--exemples-modèles-et-tableau-collé": {
+  "mark": "562fde821804",
+  "questions": [
+   "Puis-je tester Tamis sans avoir de données ?",
+   "Quels exemples sont proposés à l’ouverture d’une nouvelle analyse ?",
+   "Où télécharger les modèles vierges ?",
+   "Est-ce que je peux coller directement des cellules depuis Excel ?",
+   "Une démo compte-t-elle comme une vraie analyse ?"
+  ]
+ },
+ "fiche#analyser-une-feuille-google-sheets": {
+  "mark": "a976eb6dd742",
+  "questions": [
+   "Est-il possible d’analyser une feuille Google ?",
+   "Quel réglage de partage faut-il appliquer ?",
+   "Tamis modifie-t-il le document original ?",
+   "Le lien reste-t-il stocké après l’analyse ?",
+   "Que se passe-t-il si la feuille est privée ?"
+  ]
+ },
  "confidentialite#quand-vous-visitez-le-site": {
   "mark": "1c46a6fa7bca",
   "questions": [
@@ -487,6 +507,16 @@
    "Comment révoquer l’accès Google depuis mon compte ?",
    "Quel type de donnée le serveur ne conserve-t-il jamais ?",
    "Quelle donnée identifie le navigateur dans la base ?"
+  ]
+ },
+ "confidentialite#quand-vous-donnez-un-lien-google-sheets": {
+  "mark": "8de87a05e587",
+  "questions": [
+   "Qui voit mon adresse de serveur quand Tamis lit la feuille ?",
+   "Le lien que je fournis est-il conservé ?",
+   "Combien de temps la feuille reste-t-elle sur les serveurs ?",
+   "Où le fichier est-il supprimé ?",
+   "Le prévisualisation du fichier se fait-elle dans mon navigateur ?"
   ]
  },
  "confidentialite#quand-vous-demandez-une-clé": {
@@ -580,13 +610,13 @@
   ]
  },
  "confidentialite#ce-qui-est-gardé-sur-votre-appareil~2": {
-  "mark": "1de39eff0549",
+  "mark": "65bc25078542",
   "questions": [
-   "Quel petit fichier est mis sur mon appareil pendant le test ?",
-   "Combien de temps il reste actif ?",
-   "Est-ce qu’on me montre de la pub à cause de ce fichier ?",
-   "Mes données sont-elles vendues à des tiers ?",
-   "Dois-je accepter ce fichier pour que le test fonctionne ?"
+   "Quel cookie est créé quand je lance un essai ?",
+   "Combien de temps ce cookie reste-t-il actif ?",
+   "Mes données de visite guidée sont-elles envoyées au serveur ?",
+   "Y a-t-il de la publicité ou de la revente de mes infos ?",
+   "Le stockage du navigateur garde-t-il la trace de la visite guidée ?"
   ]
  },
  "confidentialite#pays-de-traitement": {
@@ -680,13 +710,13 @@
   ]
  },
  "API#les-étapes-avec-curl": {
-  "mark": "31bea1da7c05",
+  "mark": "3ce968959fbf",
   "questions": [
-   "Comment transmettre mon tableau à l’API ?",
-   "Quel paramètre indique la question à résoudre ?",
-   "Comment choisir le mode d’exécution ?",
-   "Comment spécifier la feuille à analyser ?",
-   "Comment récupérer l’identifiant du traitement ?"
+   "Comment transmettre mon fichier via curl ?",
+   "Quel token dois-je placer dans l’en-tête ?",
+   "Quelle taille maximale est autorisée pour le fichier ?",
+   "Comment choisir entre le mode auto et le mode review ?",
+   "Comment vérifier l’avancement de l’analyse toutes les quelques secondes ?"
   ]
  },
  "API#les-étapes-avec-curl~2": {
@@ -780,13 +810,23 @@
   ]
  },
  "API#erreurs": {
-  "mark": "8924d3417406",
+  "mark": "3fb110161dad",
   "questions": [
-   "Que indique le statut HTTP 401 ?",
-   "Que dois-je vérifier si je reçois un 404 ?",
-   "Que faire quand le service renvoie 502 ou 503 ?",
-   "Dois-je renvoyer le même document avec la même Idempotency-Key après une coupure ?",
-   "Quel identifiant faut-il transmettre pour signaler un souci ?"
+   "Que signifie le code 401 ?",
+   "Que faire si je reçois un 404 ?",
+   "Comment gérer un 429 ?",
+   "Quel en-tête indique le temps d’attente avant de réessayer ?",
+   "Que dois-je renvoyer après une coupure pendant l’envoi ?"
+  ]
+ },
+ "API#lire-une-feuille-google-sheets": {
+  "mark": "ada0f845760b",
+  "questions": [
+   "Comment transformer une feuille Google en CSV ?",
+   "Quel niveau de partage doit avoir le document pour être lu ?",
+   "Combien de lectures sont permises chaque heure ?",
+   "Après la conversion, où envoyer le fichier obtenu ?",
+   "Quelles informations fournir en cas d’erreur ?"
   ]
  },
  "01-PRD#1-résumé": {
@@ -840,13 +880,13 @@
   ]
  },
  "01-PRD#f2-import": {
-  "mark": "6e7c0b8d1bc1",
+  "mark": "174c19886f94",
   "questions": [
-   "Which file types can I upload?",
-   "Will the system guess the encoding and delimiter?",
-   "Can I see the first rows before importing?",
-   "If my workbook has many tabs, can I pick one?",
-   "What happens if the file is too big or unsupported?"
+   "Quels formats de fichier sont acceptés ?",
+   "Quelle est la taille limite en ligne ?",
+   "Que se passe-t-il si le fichier est vide ou illisible ?",
+   "Puis-je modifier le type détecté d’une colonne avant l’import ?",
+   "Quel aperçu montre les premières lignes avant d’importer ?"
   ]
  },
  "01-PRD#f3-diagnostic": {
@@ -1079,6 +1119,16 @@
    "Où puis-je voir et supprimer mes clés d’accès ?"
   ]
  },
+ "01-PRD#f26-commencer-sans-effort": {
+  "mark": "d24872a82e77",
+  "questions": [
+   "Y a-t-il des jeux de données d’exemple à analyser ?",
+   "Comment puis-je coller un tableau depuis Excel sur la page ?",
+   "Quel réglage de partage faut-il appliquer à un Google Sheet pour qu’il soit lu ?",
+   "Le service signale-t-il les colonnes contenant des données personnelles ?",
+   "Combien de questions types sont proposées selon l’activité ?"
+  ]
+ },
  "01-PRD#6-place-de-lia": {
   "mark": "d73dde6c42f4",
   "questions": [
@@ -1300,13 +1350,13 @@
   ]
  },
  "02-TRD#7-api~4": {
-  "mark": "c8d72986b37e",
+  "mark": "abb7ffa5bd39",
   "questions": [
-   "Quels sont les différents statuts d’une tâche ?",
-   "Quand une tâche attend une révision, que indique le champ ?",
+   "Comment lancer la lecture d’une feuille Google publique ?",
+   "Quels statuts ma tâche peut-elle avoir ?",
    "Comment éviter d’envoyer deux fois la même requête ?",
-   "Quelle structure ont les messages d’erreur renvoyés ?",
-   "Quelles limitations s’appliquent aux filtres de recherche ?"
+   "Qu’est-ce qui est renvoyé quand il y a une erreur ?",
+   "Puis-je filtrer les colonnes avec n’importe quel opérateur ?"
   ]
  },
  "02-TRD#exécution-des-tâches": {
@@ -1517,6 +1567,16 @@
    "Y a-t-il une limite de travaux en attente par utilisateur ?",
    "Quel nombre d’opérations est autorisé pour tous les comptes ensemble ?",
    "Combien d’analyses sont permises par clé d’accès ?"
+  ]
+ },
+ "02-TRD#lien-google-sheets-et-formats": {
+  "mark": "547b17311b1d",
+  "questions": [
+   "Comment le service traite-t-il un lien Google Sheets ?",
+   "Combien de redirections puis-je suivre ?",
+   "Quelles limites de taille et de temps s’appliquent aux fichiers ?",
+   "Pourquoi un fichier .ods contenant deux classeurs est-il rejeté ?",
+   "Comment les nombres sont-ils conservés dans un fichier JSON ?"
   ]
  },
  "02-TRD#10-données-et-conservation": {
@@ -1730,23 +1790,23 @@
   ]
  },
  "04-UX-UI#14-demandes-du-26-décembre-2026~2": {
-  "mark": "8bba72128621",
+  "mark": "8315eb7b7de4",
   "questions": [
    "À quoi ressemble la barre latérale du tableau de bord ?",
-   "Quel texte apparaît sur le gros bouton de connexion ?",
-   "Comment le logo Google est-il affiché ?",
-   "Quand une explication s’ouvre-t-elle automatiquement ?",
-   "Quel style a la courbe principale sur la carte ?"
+   "Quelle couleur voit-je sur la carte de la courbe ?",
+   "Comment revenir à la page de connexion sur mon appareil ?",
+   "Quel bouton apparaît pour se connecter avec Google ?",
+   "Quand la visite guidée s’affiche-t-elle ?"
   ]
  },
  "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {
-  "mark": "7f65041edc5e",
+  "mark": "4dddb69ab724",
   "questions": [
-   "Where are the source documents kept?",
-   "Do I need to worry about personal data in the SQL store?",
-   "How long are files automatically removed?",
-   "Can I see the name of a file in the system?",
-   "What is stored in the bucket versus the database?"
+   "Où sont conservées les données brutes des fichiers ?",
+   "Pourquoi les valeurs ne sont-elles pas copiées dans la base ?",
+   "Quelle exception permet de stocker des informations dans PostgreSQL ?",
+   "Quel type de format de fichier est accepté par le champ jobs.file_format ?",
+   "Combien de temps les fichiers restent-ils dans le bucket avant suppression ?"
   ]
  },
  "05-SCHEMA-BACKEND#2-vue-densemble": {

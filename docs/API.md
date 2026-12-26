@@ -32,10 +32,10 @@ curl https://tamis-api-production.up.railway.app/v1/jobs \
 
 | Champ | Rôle |
 |---|---|
-| `file` | Obligatoire. CSV ou `.xlsx`, 10 Mo au maximum |
+| `file` | Obligatoire. CSV, `.xlsx`, `.ods` ou `.json`, 10 Mo au maximum |
 | `objective` | Ce que vous cherchez à savoir, 500 caractères au maximum |
 | `mode` | `review` (par défaut) : vous validez les corrections. `auto` : seules les corrections sans risque sont appliquées. |
-| `sheet` | Feuille Excel à lire. Sans elle, `auto` prend la première feuille remplie et `review` vous demande. |
+| `sheet` | Feuille du classeur à lire. Sans elle, `auto` prend la première feuille remplie et `review` vous demande. |
 | `ai` | `true` (par défaut) : une IA peut rédiger les explications. `false` : textes standards. Voir « Ce que l'IA reçoit ». |
 
 La réponse contient un `id`.
@@ -195,5 +195,9 @@ Toutes les erreurs ont la même forme :
 **Réveil** : le serveur s'endort quand personne ne l'utilise. Le premier appel peut prendre quelques secondes.
 
 **Coupure pendant l'envoi** : renvoyez la même demande avec la même `Idempotency-Key`. Si la première était arrivée, vous recevez l'analyse existante au lieu d'en créer une seconde.
+
+## Lire une feuille Google Sheets
+
+`POST /v1/sheets` avec `{"url": "https://docs.google.com/spreadsheets/d/…"}` rend la feuille en CSV, à envoyer ensuite avec `POST /v1/jobs`. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : `422`, code `sheet_private`. 30 lectures par heure.
 
 En cas de problème, transmettez le `request_id`, jamais votre clé ni votre fichier.

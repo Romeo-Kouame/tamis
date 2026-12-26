@@ -2,9 +2,11 @@
    Un fichier qui se lit mal ne donne simplement aucune proposition ; le serveur, lui, le lira en entier. */
 
 const DEBUT = 256 * 1024 // de quoi lire quelques centaines de lignes
-const RANGS = 300
+export const RANGS = 300
 
-type Ligne = string[]
+export type Ligne = string[]
+/** Ce qu'on a pu lire du fichier. « tout » : aucune ligne n'a été laissée de côté. */
+export interface Debut { lignes: Ligne[], feuilles: number, tout: boolean }
 
 export function lireCsv(texte: string): Ligne[] {
   const tete = texte.slice(0, texte.search(/[\r\n]/) + 1 || undefined)
@@ -61,24 +63,32 @@ async function sortir(f: Blob, position: number, taille: number, compresse: bool
   return sortie
 }
 const ENTITES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: '\'' }
-const texteDe = (xml: string) => [...xml.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map(m => m[1]).join('')
+const clair = (texte: string) => texte
   .replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (tout, d, h, nom) => d ? String.fromCodePoint(+d) : h ? String.fromCodePoint(parseInt(h, 16)) : ENTITES[nom] ?? tout)
+const texteDe = (xml: string) => clair([...xml.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map(m => m[1]).join(''))
 
-export async function lireXlsx(f: Blob): Promise<Ligne[]> {
+/** Les fichiers rangés dans l'archive, à lire à la demande. */
+async function ouvrirArchive(f: Blob): Promise<Map<string, () => Promise<string>>> {
+  const fichiers = new Map<string, () => Promise<string>>()
   const fin = new DataView(await f.slice(-66_000).arrayBuffer())
   let p = fin.byteLength - 22
   while (p >= 0 && fin.getUint32(p, true) !== 0x06054B50) p--
-  if (p < 0) return []
+  if (p < 0) return fichiers
   const table = new DataView(await f.slice(fin.getUint32(p + 16, true), fin.getUint32(p + 16, true) + fin.getUint32(p + 12, true)).arrayBuffer())
-  const fichiers = new Map<string, () => Promise<string>>()
   for (let i = 0; i + 46 <= table.byteLength && table.getUint32(i, true) === 0x02014B50;) {
     const l = table.getUint16(i + 28, true), position = table.getUint32(i + 42, true), taille = table.getUint32(i + 20, true), methode = table.getUint16(i + 10, true)
     fichiers.set(new TextDecoder().decode(new Uint8Array(table.buffer, i + 46, l)), () => sortir(f, position, taille, methode === 8))
     i += 46 + l + table.getUint16(i + 30, true) + table.getUint16(i + 32, true)
   }
+  return fichiers
+}
+
+export const lireXlsx = async (f: Blob) => (await lireClasseur(f)).lignes
+async function lireClasseur(f: Blob): Promise<Debut> {
+  const fichiers = await ouvrirArchive(f)
   const feuilles = [...fichiers.keys()].filter(n => /^xl\/worksheets\/[^/]+\.xml$/.test(n))
   // Plusieurs feuilles : on ne sait pas encore laquelle sera choisie.
-  if (feuilles.length !== 1) return []
+  if (feuilles.length !== 1) return { lignes: [], feuilles: feuilles.length, tout: false }
   const [feuille, mots] = await Promise.all([fichiers.get(feuilles[0]!)!(), fichiers.get('xl/sharedStrings.xml')?.() ?? ''])
   const partages = [...mots.matchAll(/<si>(.*?)<\/si>/gs)].map(m => texteDe(m[1]!))
   const lignes: Ligne[] = []
@@ -94,13 +104,55 @@ export async function lireXlsx(f: Blob): Promise<Ligne[]> {
     if (ligne.some(Boolean)) lignes.push(ligne)
     if (lignes.length > RANGS) break
   }
-  return lignes
+  return { lignes, feuilles: 1, tout: lignes.length <= RANGS && feuille.includes('</sheetData>') }
 }
 
-const simple = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-const NOMBRE = /^[-+]?\d[\d\s\u00a0\u202f]*([.,]\d+)?\s*(%|\p{Sc}|fcfa|f|cfa|kg|g|l|km|m|h)?$/iu
-const DATE = /^(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{4}[/.-]\d{1,2}([/.-]\d{1,2})?)([ T].*)?$/
-const PERSONNEL = /\b(nom|prenoms?|e-?mail|mail|courriel|tel|telephone|phone|mobile|contact|adresse|naissance|name|address)\b/
+/** Un classeur LibreOffice : une ligne ou une cellule peut s'y dire répétée. */
+async function lireOds(f: Blob): Promise<Debut> {
+  const contenu = await (await ouvrirArchive(f)).get('content.xml')?.() ?? ''
+  const feuilles = contenu.match(/<table:table[ >]/g)?.length ?? 0
+  if (feuilles !== 1) return { lignes: [], feuilles, tout: false }
+  const fois = (attributs: string, quoi: string) => Math.min(RANGS, +(new RegExp(`number-${quoi}-repeated="(\\d+)"`).exec(attributs)?.[1] ?? 1))
+  const lignes: Ligne[] = []
+  for (const [, attributs, dedans = ''] of contenu.matchAll(/<table:table-row\b([^>]*?)(?:\/>|>(.*?)<\/table:table-row>)/gs)) {
+    const ligne: Ligne = []
+    for (const [, a, texte = ''] of dedans.matchAll(/<table:(?:covered-)?table-cell\b([^>]*?)(?:\/>|>(.*?)<\/table:(?:covered-)?table-cell>)/gs)) {
+      const v = /office:(?:date-)?value="([^"]*)"/.exec(a!)?.[1] ?? clair([...texte.matchAll(/<text:p[^>]*>(.*?)<\/text:p>/gs)].map(m => m[1]!.replace(/<[^>]+>/g, '')).join(' '))
+      if (v || ligne.length < 200) ligne.push(...Array<string>(fois(a!, 'columns')).fill(v.trim()))
+    }
+    if (ligne.some(Boolean)) lignes.push(...Array.from({ length: fois(attributs!, 'rows') }, () => ligne))
+    if (lignes.length > RANGS) break
+  }
+  return { lignes: lignes.slice(0, RANGS + 1), feuilles, tout: lignes.length <= RANGS && contenu.includes('</table:table>') }
+}
+
+/** Une liste d'objets ou de lignes, seule ou rangée sous une clé. */
+export function lireJson(texte: string): Ligne[] {
+  const lu = JSON.parse(texte) as unknown
+  const liste = Array.isArray(lu) ? lu : Object.values(lu as object).find(v => Array.isArray(v) && v[0] && typeof v[0] === 'object') as unknown[] | undefined ?? []
+  const dire = (v: unknown) => v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v)
+  const debut = liste.slice(0, RANGS)
+  if (Array.isArray(debut[0])) return (debut as unknown[][]).map(l => l.map(dire))
+  const objets = debut as Record<string, unknown>[], noms = [...new Set(objets.flatMap(o => Object.keys(o)))]
+  return [noms, ...objets.map(o => noms.map(n => dire(o[n])))]
+}
+
+/** Le début du fichier choisi, quel que soit son format. */
+export async function lireDebut(f: File): Promise<Debut> {
+  if (/\.xlsx$/i.test(f.name)) return lireClasseur(f)
+  if (/\.ods$/i.test(f.name)) return lireOds(f)
+  if (/\.json$/i.test(f.name)) {
+    const lignes = lireJson(await f.text())
+    return { lignes, feuilles: 1, tout: lignes.length <= RANGS }
+  }
+  const lignes = lireCsv(decoder(await f.slice(0, DEBUT).arrayBuffer()).replace(/^\uFEFF/, ''))
+  return { lignes, feuilles: 1, tout: f.size <= DEBUT && lignes.length <= RANGS }
+}
+
+export const simple = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+export const NOMBRE = /^[-+]?\d[\d\s\u00a0\u202f]*([.,]\d+)?\s*(%|\p{Sc}|fcfa|f|cfa|kg|g|l|km|m|h)?$/iu
+export const DATE = /^(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{4}[/.-]\d{1,2}([/.-]\d{1,2})?)([ T].*)?$/
+export const PERSONNEL = /\b(nom|prenoms?|e-?mail|mail|courriel|tel|telephone|phone|mobile|contact|adresse|naissance|name|address)\b/
 const NUMERO = /\b(id|n|no|num|numero|code|ref|reference|matricule|annee|year|mois|jour|siret|cp)\b/
 const TEMPS = /\b(date|jour|mois|annee|periode|semaine)\b/
 /* Ce qu'une personne regarde d'abord : l'argent, puis le reste. */
@@ -143,7 +195,7 @@ export function proposer({ nombres: [n, autre], categories: [c, seconde], date }
 
 export async function questionsPour(f: File): Promise<string[]> {
   try {
-    return proposer(observer(/\.xlsx$/i.test(f.name) ? await lireXlsx(f) : lireCsv(decoder(await f.slice(0, DEBUT).arrayBuffer()).replace(/^\uFEFF/, ''))))
+    return proposer(observer((await lireDebut(f)).lignes))
   }
   catch {
     return []
