@@ -22,14 +22,16 @@ from tamis_api.security import hash_password
 
 ROOT = Path(__file__).parent.parent
 SITE, API = "http://127.0.0.1:3111", "http://127.0.0.1:8000"
-# Un robot clique plus vite qu'une personne : il dépasserait 60 requêtes par minute. Cette limite
-# reste celle du vrai serveur, et les tests de l'API la vérifient.
+# Un robot clique plus vite qu'une personne : il dépasserait 60 requêtes par minute et
+# par client, 120 par adresse. Ces limites restent celles du vrai serveur ; les tests de l'API les
+# vérifient.
 SERVER = """
 import uvicorn
 from tamis_api.main import create_app
 from tamis_api.security import RateLimiter
 app = create_app()
 app.state.services.per_client = RateLimiter(600)
+app.state.services.per_address = RateLimiter(1200)
 uvicorn.run(app, port=8000, access_log=False)
 """
 EMAIL, PASSWORD, SECRET = "moi@exemple.test", "mot-de-passe-test", "secret-du-relais-de-test"
