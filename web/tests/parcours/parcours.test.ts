@@ -1,6 +1,7 @@
 /* Le parcours complet dans un vrai navigateur, avec la vraie API et une vraie base.
    Variables : SITE, EMAIL, MOT_DE_PASSE, et CAPTURES pour garder des images. */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { type Browser, type BrowserContext, chromium, type Page } from 'playwright-core'
@@ -113,6 +114,7 @@ test('du fichier au résultat, avec validation', async () => {
   await p.getByRole('button', { name: 'Accepter' }).first().click()
   await garder('corrections')
   await p.getByRole('button', { name: 'Tout refuser' }).click()
+  await p.getByLabel(/^Retenir ces choix/).check()
   await lancer.click()
   await p.getByRole('button', { name: 'Tableau de bord' }).waitFor({ timeout: 120_000 })
   await garder('decisions')
@@ -120,13 +122,57 @@ test('du fichier au résultat, avec validation', async () => {
   await p.getByRole('button', { name: 'Exports' }).click()
   const [recu] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Télécharger : Rapport' }).click()])
   assert.match(recu.suggestedFilename(), /rapport\.pdf$/)
+  const [diapos] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Télécharger : Présentation' }).click()])
+  assert.match(diapos.suggestedFilename(), /presentation\.pptx$/)
   await garder('exports')
   await p.getByRole('button', { name: 'Tableau de bord' }).click()
   await p.getByRole('heading', { name: 'Ligne par ligne' }).waitFor()
+  const [image] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: /^Image/ }).first().click()])
+  assert.match(image.suggestedFilename(), /^tamis-.+\.png$/)
+  assert.equal(readFileSync(await image.path()).subarray(1, 4).toString(), 'PNG')
   await garder('tableau')
   await p.getByRole('button', { name: 'Qualité' }).click()
   await p.getByRole('heading', { name: 'Ce que chaque ligne est devenue' }).waitFor()
   await garder('qualite')
+})
+
+test('le fichier suivant reprend les choix retenus, sans les appliquer seul', async () => {
+  await p.goto(`${SITE}/analyses/nouvelle`)
+  const lignes = readFileSync(FICHIER, 'utf8').trim().split('\n')
+  await p.locator('input[type=file]').setInputFiles({ name: 'mois-suivant.csv', mimeType: 'text/csv', buffer: Buffer.from(lignes.slice(0, -40).join('\n')) })
+  await p.getByRole('button', { name: 'Lancer l\'analyse' }).click()
+  await lire('Vérifiez la lecture des colonnes')
+  assert.ok(await p.getByLabel(/^Retenir ces choix/).isChecked())
+  await p.getByRole('button', { name: 'Continuer' }).click()
+  await lire('Que faut-il corriger ?')
+  await p.getByText(/reprises? de «\sventes\.csv\s»/).waitFor()
+  await p.getByText('Comme la dernière fois : refusée.').first().waitFor()
+  await garder('reprises')
+  await p.getByRole('button', { name: 'Oublier ces choix' }).click()
+  await p.getByRole('button', { name: 'Oublier', exact: true }).click()
+  await p.getByText(/réponses attendues/).waitFor()
+  assert.ok(await p.getByRole('button', { name: 'Appliquer et analyser' }).isDisabled())
+  // L'analyse n'a pas eu besoin de finir : elle s'efface.
+  await p.getByRole('button', { name: 'Supprimer cette analyse' }).click()
+  await p.getByRole('button', { name: 'Supprimer', exact: true }).click()
+  await p.waitForURL('**/analyses')
+})
+
+test('une erreur du site arrive au propriétaire, sans ce que le visiteur a écrit', async () => {
+  const visiteur = await navigateur.newPage()
+  await visiteur.goto(`${SITE}/demo`)
+  await visiteur.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { polling: 50 })
+  await Promise.all([
+    visiteur.waitForResponse(r => r.url().endsWith('/browser-errors') && r.status() === 202),
+    visiteur.evaluate(() => { setTimeout(() => { throw new TypeError('Panne sur « Awa Koné »') }) }),
+  ])
+  await visiteur.close()
+  await p.goto(`${SITE}/messages`)
+  await p.getByText('TypeError: Panne sur «…»').first().waitFor()
+  await p.getByText(/1.fois sur \/demo/).waitFor()
+  await p.getByRole('button', { name: /^Effacer l'erreur/ }).click()
+  await p.getByText('Aucune erreur signalée.').waitFor()
+  await p.goto(`${SITE}/analyses`)
 })
 
 test('les graphiques se manipulent au clavier, et l\'adresse garde la sélection', async () => {

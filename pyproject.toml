@@ -42,5 +42,9 @@ strict = true
 files = ["engine/src", "api/src"]
 
 [[tool.mypy.overrides]]
-module = "pyrage"  # livré sans types
+module = ["pyrage", "xlsxwriter"]  # livrés sans types
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "pptx.*"  # types partiels
+follow_imports = "skip"

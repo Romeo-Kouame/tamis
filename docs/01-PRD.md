@@ -119,6 +119,7 @@ Si les données ne permettent pas de conclure, Tamis le dit au lieu de forcer un
 
 - Données nettoyées en CSV et Parquet.
 - Rapport PDF : objectif, qualité, corrections, graphiques et décisions.
+- Présentation PowerPoint et images des graphiques : F20.
 - Journal des modifications en JSON.
 
 ### F9. API
@@ -215,6 +216,30 @@ Ajouté le 26 décembre 2026, à la demande du propriétaire.
 - **Suivre** : le propriétaire voit les comptes et leur nombre d'analyses, jamais leurs fichiers. Il peut bloquer ou supprimer un compte.
 - **Fermé par défaut** : sans boîte d'envoi réglée, le site ne propose pas de compte.
 - **SMS écarté** : chaque message est payant, ce que le budget de zéro franc ne permet pas.
+
+### F20. Présentation PowerPoint et images
+
+Ajouté le 26 décembre 2026.
+
+- **Présentation** : une couverture, l'essentiel, une diapo par décision avec sa preuve et l'action conseillée, une vue d'ensemble, puis la qualité et ses limites. Ce sont de vrais graphiques PowerPoint : textes, couleurs et chiffres se modifient.
+- **Images** : la courbe, les barres et la répartition du tableau de bord s'enregistrent en PNG, avec le nom du fichier, les filtres et le nombre de lignes. Le croisement, les grains et la matrice des liens n'ont pas ce bouton.
+- **Même analyse, mêmes chiffres** : la présentation est écrite par le moteur, comme le rapport.
+
+### F21. Réutiliser un nettoyage
+
+Ajouté le 26 décembre 2026.
+
+- **Retenir** : une case, vide la première fois, garde les types et les réponses aux corrections pour le prochain fichier du même modèle.
+- **Reprendre** : un fichier qui partage au moins 70 % des colonnes retrouve ces réponses déjà placées, signalées « Comme la dernière fois ». L'utilisateur valide toujours lui-même : aucune correction à risque n'est appliquée toute seule.
+- **Redemander en cas de doute** : une fusion d'écritures n'est reprise que si ce sont exactement les mêmes. Toute correction nouvelle attend une réponse.
+- **Oublier** : un bouton efface le modèle. Sinon, il disparaît après un an sans servir. 20 modèles au plus par personne.
+
+### F22. Erreurs chez les visiteurs
+
+Ajouté le 26 décembre 2026.
+
+- Quand une page plante dans un navigateur, le site le signale au propriétaire : le message, la partie de la page, le navigateur. Ni adresse, ni compte, ni contenu de fichier.
+- La page Messages les liste, une ligne par erreur différente. Un e-mail prévient la nuit suivante s'il y en a une nouvelle.
 
 ## 6. Place de l'IA
 

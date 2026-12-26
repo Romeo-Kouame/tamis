@@ -226,15 +226,17 @@ Un état associe toujours couleur, signe et mot.
 | **Analyses** | Les lignes de la dernière analyse, versées sur la maille puis rangées | Sa décision à gauche, sa liste dessous : état, étapes faites ou qualité avant et après. Sans analyse terminée, la scène montre la démo, annoncée comme exemple. Un fichier se lâche n'importe où sur la page |
 | **Nouvelle analyse** | Zone d'import | Options ensuite ; sur ordinateur, les étapes à venir selon le mode choisi |
 | **Vérification** | Tableau des données | Type modifiable dans l'en-tête de colonne |
-| **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant |
+| **Corrections** | Score, puis liste | Barre d'action fixe en bas, avec le nombre restant. Les réponses reprises d'un fichier semblable sont annoncées par un bandeau `brume` et une mention sous chacune |
 | **Décisions** | Carte citron avec la preuve intégrée | Les autres en dessous, plus discrètes, avec un aperçu réel de leur graphique sur ordinateur |
 | **Tableau de bord** | Indicateurs, puis courbe | Graphiques liés et cliquables, filtres actifs toujours visibles |
 | **Et si ?** | Le total après changement | Curseurs à gauche, barres avant et après à droite ; citron si le total monte, rouge s'il baisse. Sur téléphone, le total reste en vue |
 | **Présentation** | Une phrase et son graphique | Plein écran indigo dans les deux thèmes ; les mêmes 400 grains passent d'un graphique au suivant ; hauteur des colonnes proportionnelle aux valeurs |
 | **Qualité** | Score avant et après | Carte du nettoyage traversée par la maille, trajet des lignes, journal en tableau |
-| **Exports** | Trois lignes de téléchargement | Contenu, format et taille de chaque fichier |
+| **Exports** | Une ligne par fichier | Contenu, format et taille de chaque fichier |
 | **Clés API** | Tableau | Clé nouvelle dans une fenêtre, bouton « Copier » |
 | **404** | Un grain resté sur le tamis | Lien de retour |
+
+**Présentation PowerPoint** : couverture indigo avec les neuf grains, pages blanches, un filet citron devant l'action conseillée, la valeur visée en indigo et les autres en lavande. Police Calibri : celles du site manquent sur la plupart des ordinateurs. **Images** : toujours en clair, 1600 × 900, avec les polices du site.
 
 Si aucune décision n'a une confiance élevée, la zone principale devient `brume` au lieu de citron. **Le citron n'est pas donné à une conclusion fragile.**
 

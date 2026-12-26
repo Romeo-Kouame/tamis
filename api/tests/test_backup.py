@@ -70,6 +70,10 @@ def test_back_up_then_restore(
         job, '{"Téléphone": "text", "vide": "", "a,b": "\\"\\n"}',
     )  # fmt: skip
     tamis.sql("INSERT INTO llm_usage_daily (provider, calls, tokens) VALUES ('groq', 3, 900)")
+    tamis.sql(
+        "INSERT INTO recipes (client_id, file_name, columns, corrections)"
+        " SELECT id, 'été.csv', '{montant,\"a,b\"}', '[{\"key\": 1}]' FROM clients"
+    )
     tamis.sql("INSERT INTO visits_daily (day, visits) VALUES ('2026-12-25', 7)")
 
     answer = tamis.http.post(PATH, headers=HEADERS)
@@ -88,7 +92,7 @@ def test_back_up_then_restore(
             ]
 
     before = everything(tamis.url)
-    assert [len(rows) for rows in before] == [2, 2, 1, 1, 1, 1]
+    assert [len(rows) for rows in before] == [2, 2, 1, 2, 1, 1, 1]
     with psycopg.connect(empty) as db:
         assert admin._restore(db, key[0], file) == 0
     assert everything(empty) == before

@@ -62,7 +62,7 @@ curl https://tamis-api-production.up.railway.app/v1/jobs/ID -H "Authorization: B
 | `GET /v1/jobs/ID/result` | Décisions, preuves, niveau de confiance, qualité avant et après |
 | `GET /v1/jobs/ID/dashboard` | Sommes et effectifs par période et par catégorie, à filtrer vous-même |
 | `POST /v1/jobs/ID/query` | Les mêmes chiffres, filtrés par le serveur |
-| `GET /v1/jobs/ID/files/csv` | Données propres pour Excel. Aussi : `parquet`, `pdf`, `journal` |
+| `GET /v1/jobs/ID/files/csv` | Données propres pour Excel. Aussi : `parquet`, `pdf`, `pptx` pour PowerPoint, `journal` |
 
 Dans `result`, chaque élément de `decisions` contient :
 
@@ -123,6 +123,8 @@ Types possibles : `number`, `date`, `boolean`, `category`, `identifier`, `text`.
 ```
 
 Les `method` possibles sont dans `options`. Sans `method`, la première est utilisée.
+
+**Le même fichier chaque mois** : ajoutez `"remember": true` à ces deux réponses. Au fichier suivant qui a presque les mêmes colonnes, `GET /v1/jobs/ID/recipe` rend vos réponses, prêtes à renvoyer : `columns` et `sensitive` pour les types, `corrections` pour les corrections. Relisez-les : une correction nouvelle n'y figure pas et attend votre réponse. `null` veut dire qu'aucun fichier ne ressemble. Pour tout oublier : `DELETE /v1/recipes/ID`.
 
 ## Aller plus loin avec un résultat
 

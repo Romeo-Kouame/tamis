@@ -106,6 +106,10 @@ export interface Comparaison {
 export interface Partage { created_at: string, expires_at: string }
 export interface CompteVisiteur { id: string, email: string, daily_quota: number, used_today: number, created_at: string, last_used_at: string | null, blocked: boolean }
 export interface Comptes { used_today: number, daily_limit: number, accounts: CompteVisiteur[] }
+/** Les choix retenus d'un fichier semblable, à proposer pour la validation en cours. */
+export interface Modele { id: string, file_name: string, updated_at: string, columns: Record<string, TypeColonne>, sensitive: string[], corrections: Record<string, { accept: boolean, method: string | null }> }
+/** Une erreur survenue chez un visiteur, sans rien qui dise chez qui. */
+export interface ErreurSite { id: string, message: string, place: string, page: string, browser: string, times: number, first_seen: string, last_seen: string }
 export interface MessageRecu { id: string, name: string, email: string, body: string, created_at: string }
 export interface Inscrit { email: string, created_at: string }
 export interface DemandeCle { id: string, name: string, email: string, reason: string, created_at: string }

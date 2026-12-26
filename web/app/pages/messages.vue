@@ -36,7 +36,7 @@ const modele = `Bonjour,\n\n[votre nouvelle ici]\n\nRomeo Kouame\n${SITE}\n\nVou
     <div class="tete une">
       <div>
         <h1>Messages</h1>
-        <p class="muet">Ce que les visiteurs écrivent depuis la page Contact, et ceux qui suivent les nouvelles. Un message est <mark>effacé au bout de 60 jours</mark>.</p>
+        <p class="muet">Ce que les visiteurs écrivent depuis la page Contact, ceux qui suivent les nouvelles, et les erreurs du site. Un message est <mark>effacé au bout de 60 jours</mark>.</p>
       </div>
       <div class="dessin"><SculptureGrains forme="lettre" accent="#ffffff" /></div>
     </div>
@@ -67,6 +67,7 @@ const modele = `Bonjour,\n\n[votre nouvelle ici]\n\nRomeo Kouame\n${SITE}\n\nVou
         </template>
         <p v-else>Les visiteurs s'inscrivent en bas de chaque page. Leurs adresses apparaîtront ici.</p>
       </section>
+      <ErreursSite />
     </template>
     <ConfirmerAction ref="confirmation" :titre="`Effacer le message de ${vise?.name} ?`" texte="Son nom, son e-mail et son message disparaissent. Cette action est définitive." action="Effacer" :faire="effacer" />
   </div>

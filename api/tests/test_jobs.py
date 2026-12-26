@@ -315,7 +315,10 @@ def test_downloads(tamis: Tamis, sales: bytes) -> None:
     awa = tamis.key()
     job = tamis.send(awa, sales, mode="auto", name='été "2025".csv').json()["id"]
     tamis.work()
-    starts = {"csv": b"\xef\xbb\xbfDate;Ville", "parquet": b"PAR1", "pdf": b"%PDF", "journal": b"["}
+    starts = {
+        "csv": b"\xef\xbb\xbfDate;Ville", "parquet": b"PAR1", "pdf": b"%PDF", "pptx": b"PK",
+        "journal": b"[",
+    }  # fmt: skip
     for kind, start in starts.items():
         answer = tamis.http.get(f"/v1/jobs/{job}/files/{kind}", headers=awa)
         assert answer.content.startswith(start), kind

@@ -26,6 +26,7 @@ const SUITE: Partial<Record<Vue, { vue: Vue, texte: string }>> = {
 }
 const FICHIERS = [
   { id: 'rapport.pdf', titre: 'Rapport', quoi: 'Décisions, graphiques, qualité et corrections, prêts à partager.', format: 'PDF' },
+  { id: 'presentation.pptx', titre: 'Présentation', quoi: 'Une diapo par décision, avec sa preuve. Textes et graphiques se modifient dans PowerPoint.', format: 'PowerPoint' },
   { id: 'donnees-propres.csv', titre: 'Données propres', quoi: 'Le fichier nettoyé, à ouvrir dans Excel.', format: 'CSV' },
   { id: 'journal.json', titre: 'Journal des corrections', quoi: 'Chaque correction proposée, appliquée ou refusée, avec sa raison.', format: 'JSON' },
 ].map(f => ({ ...f, octets: fichiersDemo[f.id], href: `/demo/${f.id}`, nom: `tamis-demo-${f.id}` }))

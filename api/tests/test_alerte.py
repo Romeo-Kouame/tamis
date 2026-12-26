@@ -100,3 +100,10 @@ def test_un_message_recu_est_annonce_sans_son_texte() -> None:
     assert titre == "Un message à lire"
     assert "/messages" in texte
     assert alerte.messages(3)[0] == "3 messages à lire"
+
+
+def test_une_erreur_du_site_dit_que_faire() -> None:
+    titre, texte = alerte.erreurs(1)
+    assert titre == "Une erreur sur le site"
+    assert "Tamis fonctionne toujours" in texte and "/messages" in texte
+    assert alerte.erreurs(4)[0] == "4 erreurs sur le site"

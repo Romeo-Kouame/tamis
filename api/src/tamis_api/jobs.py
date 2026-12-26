@@ -4,6 +4,7 @@ import asyncio
 import base64
 import hashlib
 import json
+import logging
 import re
 import tempfile
 from collections.abc import Iterator
@@ -38,6 +39,8 @@ from tamis_api.access import (
 from tamis_api.database import Connection
 from tamis_api.dispatcher import MESSAGES
 from tamis_api.errors import ApiError, invalid, not_found
+from tamis_api.logs import log_failure
+from tamis_api.recipes import remember
 from tamis_api.schemas import (
     Answer,
     CorrectionsAnswer,
@@ -53,6 +56,7 @@ from tamis_api.schemas import (
 from tamis_api.schemas import Query as DashboardQuery
 from tamis_api.storage import Missing, read
 
+log = logging.getLogger("tamis")
 MAX_QUEUED = 5
 MAX_WAITING = 3  # par client, pour laisser de la place aux autres
 UPLOAD_SECONDS = 240
@@ -60,6 +64,10 @@ FILES: dict[FileType, tuple[str, str]] = {
     "csv": ("clean.csv", "text/csv; charset=utf-8"),
     "parquet": ("export.parquet", "application/vnd.apache.parquet"),
     "pdf": ("report.pdf", "application/pdf"),
+    "pptx": (
+        "slides.pptx",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ),
     "journal": ("journal.json", "application/json"),
 }
 REFUSED = {"too_large": 413, "too_large_unzipped": 413, "empty_file": 422}
@@ -471,12 +479,17 @@ def answer_job(
         ).rowcount
         if not changed:  # une autre réponse est arrivée juste avant
             _check_state(_find(db, job_id), False)
-        content = answer.model_dump(exclude={"kind"})
+        content = answer.model_dump(exclude={"kind", "remember"})
         if isinstance(answer, CorrectionsAnswer):
             content = content["corrections"]
         _add_review(db, job_id, answer.kind, content)
         row = _find(db, job_id)
     shared.dispatcher.wake()
+    if not isinstance(answer, SheetAnswer) and answer.remember:
+        try:  # l'analyse a déjà repris : ne pas retenir ces choix n'est pas une panne
+            remember(shared, client.id, job_id, row["file_name"], answer)
+        except Exception as error:
+            log_failure(log, error, during="modele", job_id=str(job_id))
     return _view(shared, row)
 
 
@@ -620,10 +633,16 @@ def download(
     shared: Shared,
     client: Annotated[Client, Depends(_downloader)],
 ) -> StreamingResponse:
-    """`csv` pour Excel en français, `parquet` pour les programmes, `pdf` et `journal`."""
+    """`csv` pour Excel en français, `parquet` pour les programmes, `pdf`,
+    `pptx` pour PowerPoint et `journal`."""
     row = completed(shared, client, job_id)
     name, media_type = FILES[file_type]
-    size, chunks = shared.storage.open(job_id, name)
+    try:
+        size, chunks = shared.storage.open(job_id, name)
+    except Missing:
+        # Une analyse faite avant l'arrivée de cet export n'a pas ce fichier.
+        message = "Cette analyse n'a pas ce fichier. Relancez-la pour l'obtenir."
+        raise ApiError(404, "not_found", message) from None
     base = re.sub(r"[^A-Za-z0-9_-]+", "-", Path(row["file_name"]).stem).strip("-")[:60]
     label = "-".join(filter(None, ("tamis", base, EXPORTS[name])))
     return StreamingResponse(
