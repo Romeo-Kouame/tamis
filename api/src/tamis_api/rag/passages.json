@@ -1637,15 +1637,15 @@
   "title": "Tableau de bord du propriétaire et annonces",
   "url": "",
   "page": "",
-  "text": "- Ce qu'il ne montre pas : ni le contenu des fichiers, ni les questions posées, ni ce que fait une personne en particulier.",
+  "text": "- Ses propres analyses : le propriétaire retrouve les siennes dans un tableau, avec leur qualité et leur état, et les cherche par leur nom.\n- Quand partager : la moyenne des visites selon le jour de la semaine. Un meilleur jour n'est annoncé que s'il devance les autres d'au moins 15 %, sur plus d'une semaine.\n- Ce qu'il ne montre pas : ni le contenu des fichiers des autres, ni les questions posées, ni ce que fait une personne en particulier.",
   "questions": [
-   "Le tableau de bord révèle-t-il le contenu des fichiers ?",
-   "Puis-je accéder aux questions posées par un utilisateur ?",
-   "Est-ce que les actions d’une personne sont suivies ?",
-   "Quels éléments restent cachés pour protéger la confidentialité ?",
-   "Y a-t-il une façon de voir les réponses individuelles dans le tableau de bord ?"
+   "Comment voir mes propres rapports dans le panneau ?",
+   "Je veux retrouver un rapport en cherchant son titre, comment faire ?",
+   "Quelle journée attire le plus de visiteurs ?",
+   "Est-ce que je peux accéder aux données des documents d’autres utilisateurs ?",
+   "Quand une journée est-elle mise en avant par le système ?"
   ],
-  "vectors": "/hfy5v/2EObr5vT6/gAG9Bj4FgL/BvgH/vQY9PcGBfUDCPrwA/jr/QoA+xAA9+wB/wr+8vcCAO8eChD7Af8PB/79EwoQ7QHpAwQB8P/79vT/9e4K/QYB7/0ADQUFAPr3EAcH9xYIAgUMAwvx/QMEAvf9+QL49vwF9/kCB/zzBgvy9u3jCPcN8f778vvw+vYKE/kQ7wr/6QsE8AX69gP++Q4K8fYGBuL79wX4EPPw8g4KDxP4/gLu6Q3+A/oLAwgA8QUUDQ4RD/IS+PP0+vf+9v/29An58Pj1//YMAwEL/vgF+Qj8DQr/ChAHAff5Ag0IBQf9+AcI9//4AfoTAPEGChgk8ukO/f/o9Pz2BPIEAuUIBf0IAQX4Au0KCO8C/gfx7Qf+8QAEAxIH+f0MDggE8/0G/ff0//D2IfQJAvQCDQwE+AUB/gH6/vT7EAME9wMEAP78/e38DP3q/hABCv728fT3BO0JBQQQ8fkJ5/X+CP3x6/oO/frzAPsEB/kN9woABCf0/Qb0Cfz0DwQO/AYG4BUMEAb4/gALBf8U+Q3y/Qb7BgP74/sCB/b/7v4DC+gCBAIHFOv4BP//+/fw/gwcBgMHFfwA+vzw8woP9AkJ6gv4AvIRBQYE/wr8BQME9fwJ+AEE/RP29v35+/cJ7/YI+wEAAA7y+AcF6gH48wn7AQkjBvXjBfUIDPH4/A35/QwHAwwIBAPv+fX+Aw0DAQYGAQMY+A/8/fb8CvMGEwYG6AEFB/AC8OsB7AkNEAL5DxoLBOzyA/z7Be4HDffzAfX8DvMHBQf7/fz+8O8XAvMBAAADC+/zBAEBABAF9vQA+fUD8P4H+/7zC/709PYIFfjv/gca6QH99BTo/v4B8/oABw0RAgzsCAXhCQP4BfEDA/gCAf7r8AQE5fXnAwcCCfnqEQMSBPYD/PPvHQQM/AkHEP4EBg4BFgf76fsBAQECBQr1AevvB/f5AfEA+gQADAb0+v0EAAIZAv0GDAQJ+//+/QLxBQH3+QECBPMH/QoF8gYQ"
+  "vectors": "6xro7wHrBd3t4/bu/AYJ+w0DHQD4AvQBAOkT8vQDDf0D//v3Bgzu9QH09AUB9+cI+/72AvoPBP4YDQ76AQEK/wj6EAIR8/32/AYE9AcD+e/+8vH+8fsG7f39EQP/BP0BE/8G9g4EAQEDBgP5+wEJ/v31+gX7+PwA/f0DDP7xCAcdCN/oCfsl6/LyBgn6/vkQ+wgOAe/96Aj0+xX5Af4OE//77voBBu8B9PX6D/Ly9QT7EPgK6RH58hMMEf0KDwP2BAYB9ALuBfsJ/Qb8/An5AwTw8P339/T88fn8DAD/BgIDBQr0AfgDBQMABfb+Bf/4AQX2+vH+/f36CgEK/u8ECPYD2/gN/REAC/EA/vr2Gg0BBwz9/ugBFPL8AfUMAgX/+Ab7+//54Af+7OMIDO7xDf8HAg3yDQsIFAIU9QEDEf0K7gP0Ce8C+/cCAQX1Bv33APL5/fz1GAEB/QMA9QwGBQgA/fMLAwQI+wEG+vYJAPoKBvbu7Q0G+gEK/hLz/xMIAgjk7O0KAAEL/wvtAQoE5xMVEP78CQsAAvgBBQUECPIEBhLpAA717gP4+gULAPkC8/j+EA8QBfz0Bv3/AxX//Aj2CgQM9+v/DQkE/gUU8Qz2B/7u+QADBAQPEgwZ7PQA/uwNCvMDCPQK7/QH+fkA+OwDFQQN/fn+CvsIBQXvB/4AE/nXCv7/7OoE8Oj46QHvGvgD8wP9+wfv+/zyBAgQ+/IE+AL4B/wEDf/rEAIK9w0A9/z47QPx7RrwBgTsDv8M+/0U/PUQ/A8F/Ab6B//9Dvn/+Pv27Ab+Av8UAw/+BgYD8v72+w78CP38APftAv4A9wUAAwD38vQF7wj+APoBA+sN6PDy+/L45Pjx8AIECfcOCfX28vMI9AQBB/bi9QoDEvAH9AAb+u39//4EFPMMCfTt9wgFAwT4Bvz+/gMTA+8R8v/4Awf2+RUCAPwOD+0D+ATzA/r0EQP7BA4DEP8N+AH49/78+gAD+ez/BQfx//73+QkJCwfyCPkFCQIP6wYF"
  },
  {
   "id": "01-PRD#f24-suivi-des-décisions",
@@ -2645,15 +2645,31 @@
   "title": "Demandes du 26 décembre 2026",
   "url": "",
   "page": "",
-  "text": "1. Fond de page : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.\n2. Verre dépoli : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.\n3. Pied de page : aplat indigo, inscription aux nouvelles, trois groupes de liens.\n4. Connexion en étapes : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.\n5. Analyses restantes : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.\n6. Ne pas répéter : la présentation dit chaque chose une fois. La confiance n'y apparaît que si elle est moyenne ou faible.\n7. Tableau de bord du propriétaire : ce qui attend une réponse d'abord, les chiffres ensuite, un seul graphique à la fois.\n8. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.",
+  "text": "1. Fond de page : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.\n2. Verre dépoli : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.\n3. Pied de page : aplat indigo, inscription aux nouvelles, trois groupes de liens.\n4. Connexion en étapes : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.\n5. Analyses restantes : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.\n6. Ne pas répéter : la présentation dit chaque chose une fois. La confiance n'y apparaît que si elle est moyenne ou faible.",
   "questions": [
-   "Quel arrière-plan doit être utilisé sur les pages ?",
-   "Comment le champ code d’accès s’affiche-t-il sur le mobile ?",
-   "Combien de cercles apparaissent quand on utilise toutes les analyses ?",
-   "Est-il possible de voir deux diagrammes en même temps sur le tableau du propriétaire ?",
-   "Quel style de verre est appliqué au formulaire de connexion ?"
+   "Quel arrière-plan doit apparaître sur chaque écran ?",
+   "Comment la zone de connexion doit-elle être affichée avec un effet flou ?",
+   "Quel style de bas de page est prévu, couleur et liens ?",
+   "Combien de phases comporte la connexion et que montre chaque écran ?",
+   "Comment les indicateurs restants sont-ils représentés, forme et couleur ?"
   ],
-  "vectors": "AhLe6/Pn/e3s7vP48vgb+QcKCvL78+/z8vQG7foDBQr7Afz+/gXsAvr38wkR+PAdAQP5Af339f4nAwP9EAQWAAb7DPgL//v77gAD+QH3/AID8fH09wH/9/X2DQX//f72/w0H9w8C/QIDAg/v9vsGA/L2/wMKAv37+AABBvz+BQcIHO3m//kB7e//6uvz9wLsAvcI9/v6/vfyCv774goDEQ709/sJ9/4N9fbhBwsOAwXrA/8A/f396R/0A/EHBAUM+fz+Cv35AwcS7gjtDwnzAAD97Pzy//8RCv8B+wH8+PH3FAP4DvoGAv8KBf3+B/cF9P72AvwJ/fX+BPwFCPwL/QH79Nzv9gAO7wT85/MOC/sWCQ4BDA3s+QQG+ATt4wPzDQoF9gUB9gEA+OIAA+r7DAUJ9/z4/P0BCvn3BRH49QH9BBcC++/6AvwCAwfp8gUF/fjy/fUDBQD/9RX//hAB++4DDv38+/r5FgETBf8B/ef2+Af7Awzx8gMDAQEJCgUKJSj4/gv3/fz76+/78gAU9/MBBwT87Ob06/0C8PwA+gj6Bvz5+vz0APf39fcPCecQ8/nvAfH/A+sUAA35/AALAQDr//f8/vUD+BEKBgr+BvT69QYH8gQN+vz0/P//EPYF8AMO+g0A+Qr+Dwr48+33/vEB+/4DDP7x/f74/v78/AQBGuzw8/sM+w77COsA/wUEGfcO+AUI8wsG8g3w6Q0OBwft/e4I/AH8BvnxAvf34/r6APEN/wIH8igBE/AJAAT19P4KEAr2/Pz6Cvv2/Pb99f325P4DAfrpAf0HAwwFBvcFCQwBEAr2CgIJC/z5BfwC+f72BfXz9//+8AUN9vgDDPkU0Nz8/wHvA/MB6/cHFAEB9gkE/wvv9uP5Auj9+QMF/Qv88fECAvz79e4P/AwEAfIK9wTvBf39FfoBBgPy/Qn+8wv+Bvv/+fEFAQQHAP8DA/v48vv+EvoA/w338Pn+6esF/v4AAwD+AfED/fL7B/z18hj7CwT99/3x+PcI/P8O"
+  "vectors": "AA/g5+/m+fHr6vb39fUc9wgLCuv37urz8fcH7/0DBwv5Bv3+AQjvAvv59AQP9vMZAwP7Bf358f8nBP76DgQW/gX7C/cK//wA6/0D9wT3+QQB9fb09QAB+vP5EAQA+vz4+g4G8wsB/wUC/wnz+v4DBPP4AQMLBgD++//+Bf7/BAEaGfL0Cgj/9fP3+/jw+g8DBQcCBfoH8wHx/PAT9/gCFRPvD/EGB/r8+Af6BwwOEBjwB/8L/v379SQCEvgOCgkA+QT2Ef78+/wE8Qf3A+4DCfkN+Avy8PIH9/0F+wT//gAB/vYLDfHzDfELCO/zCPcB5fn1BvgRAgoACQD8Df0F+voKzOoE+v/1+Pv29OYAC/QIB/bw+gD38uwH8fnt5xr3DQ7++woJDPrx+uUD/wn8BQgH8gj7+wzzE/wCDv34CvD5Aw0HAPv//Pn8BAYP9gH6AAL9+fED+PL3/g8K/vAK+PcA/f4HEPYPBfYF/f0ABfP78g4DBQAACwDyBgPvCgX88wrn6+zp8/D+6e/u+AIGB/kIAvD69eP7APAF8vIT8wUNC/YAAQn/DfDw9wMDAfcO/O0BDPsS/vYG+/r/DPL3BPD9/P8V9P0F9PkY+Qz6CQgBEAMI9fsGAvPxDQP/7fvu8QgHAPkGBfcLAgkIBxoIAgD1A/wQBgL0+APzDgH9BvcDFOnn+voN9+/q7Af8BwsHEwIJ8wH67/X2AvwF+OgK+RMI/fUEFwD89/b+AR8BAx8ABvIWARD/9x7+DP8MCAX3/u/4/fv38gLrBAj+C/IH9f/4Av7nBgL7//oIAfsH/Pv8AP76Cwn8CvEH//v79wYB4/D7DgEG9wT4+QH5CgX9/ywL+/YM8gjx+u0A9Aj9Dwj6Be8H/vDr/QH69vEJDBAH/AD0/fD+/Q728gj1AAnsEwX6AQT6Df71/wkF9h0C/fz8+/T2Du8C+PjsCRL19gYG+vz2+AX5Av/25gwACvTxBPYUBgb6DP4DDvwE+/0ND/8AABT8DfwB8gAN+wwO/gTp"
+ },
+ {
+  "id": "04-UX-UI#14-demandes-du-26-décembre-2026~2",
+  "place": "Charte graphique",
+  "title": "Demandes du 26 décembre 2026",
+  "url": "",
+  "page": "",
+  "text": "7. Tableau de bord du propriétaire : une barre latérale indigo, puis une grille de cartes, d'après un modèle choisi par le propriétaire. Ce qui attend une réponse passe avant tout le reste. Une seule carte est pleine, celle de la courbe : indigo, la période en citron, celle d'avant en pointillés. L'anneau des origines va du plus foncé au plus clair selon leur poids. Sur sept barres, seule la plus haute est en pleine couleur. Chaque carte porte un vrai chiffre ou une vraie action.\n8. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.",
+  "questions": [
+   "Comment le menu latéral doit-il être coloré ?",
+   "Quel agencement de vignettes doit être affiché selon le modèle choisi ?",
+   "Quelle vignette doit ressortir avec le graphique, et quelles couleurs utiliser ?",
+   "Comment les colonnes de poids sont-elles graduées du plus sombre au plus clair ?",
+   "Quel type d’information chaque vignette doit-elle contenir, chiffre ou action ?"
+  ],
+  "vectors": "AP/cBPbrDPTn6fH3+AcU+f8DEvkA7/Tn8vYB9/cKCAQM/Prs8gXr/AT1+BkHCfYgAwf1+vr7A/gQBQP7EQARAw7+BfgT8vT9/P4F/gT7/QYF9Ov8+P0G7f/5CAQDDPr3+gkD/hH+/gMMCgfs8wEDCff7AQUG/fkC5woICAL9BA8E8fII+wMDC/zq5wMC3wL9BgMM/Ajn6//x/gP08/v46Q/09v0F+PUI8f/0Ew0PAgcMBBcLCP8Q/f37/vT/AgkL9woCBxMDBgoE8AH9Bv4GEPoOCw757/XtBvMbCAz1/fP1C/gMCAD0/v3+EP4SFAb99/X47gAE/fL+CvIMAPYBA/vu2PkIDP3s7+EO4vX9GQYM5xUI8/sB//YCBP36EgcAAQ749+oD/vMB7fEK9vwAAfQL9P4IAgsCDQsO9hb1DwAGBfn5F/IK8wT3BAcLAQoBAfLxAPgFAgUA+gwHBAz4+foECu788woGAP4O//wHAQX6/AT8FQL2+gT/+QcG/P8FAO/a8AMEBe4K2xHh9v8N/QHxB/37+fv27gEF9vwVBf8H/Ob3+/IF8/vm8wvx+wANBAT6/hEAAwEE/vv2F/gR+v8E9/ATDAYM/PgI+QP5DAYEAfX79fYK+wHwBfwM+vb/+AMF8vH3BAAKAgr7AQz8/vEIBPsX+vH3+wL5Cw35BgQM7e8G7v0MBvPp+hDpAQ7k8vH0D/Pr/e37+fkDAAn3CBbq/P7uCPT9BwP9CPjy+xAH/eIK/QX47f8Z+voLHAv9BAPxCvkHAQD/AgYH/f8ECw718Q3i/vcG/g0I9wMNCPr6BwIGC/AN/QgM+vsK/P79DP74+/oJ+v7+AQUHAPgE+PP32vgH8Pny8ecV3foCEAUP4hP9+PIF/O77+//yEg4IDg/1/+8B+fX18+0J+wX5DQcK+QEH8fUNAAQA8RX7EO/+AwTuDgACC/j8CPAOBPcGA/j6Bf/6CP4H+g7/Dg32/wAC9fz2Bvf+CAz8+QQB+fjy/wUKC/z7+QAF+QMD+P0M"
  },
  {
   "id": "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où",

@@ -86,7 +86,7 @@ test('une clé est montrée une fois, puis révoquée', async () => {
 })
 
 test('un fichier refusé ne part pas', async () => {
-  await p.getByRole('link', { name: 'Analyses' }).click()
+  await p.getByRole('link', { name: 'Analyses', exact: true }).click()
   await p.getByRole('link', { name: 'Lancer ma première analyse' }).waitFor()
   await garder('vide')
   await p.getByRole('link', { name: 'Lancer ma première analyse' }).click()
@@ -126,13 +126,13 @@ test('du fichier au résultat, avec validation', async () => {
   assert.match(diapos.suggestedFilename(), /presentation\.pptx$/)
   assert.equal(readFileSync(await diapos.path()).subarray(0, 2).toString(), 'PK')
   await p.getByText('Enregistré dans vos téléchargements').first().waitFor()
-  // Un échec se dit sous le menu, avec le message du serveur, même quand on lit le bas de la page.
+  // Un échec se dit en haut de l'écran, à côté du menu, avec le message du serveur, même quand on lit le bas de la page.
   await p.route('**/files/csv?*', r => r.fulfill({ status: 503, json: { error: { message: 'Le serveur est occupé.' } }, headers: { 'access-control-allow-origin': '*' } }))
   await p.getByRole('button', { name: /^Télécharger : Données propres$/ }).click()
   await p.getByRole('alert').getByText('Données propres : Le serveur est occupé.').waitFor()
   await p.evaluate(() => scrollTo(0, document.body.scrollHeight))
-  const avis = (await p.getByRole('alert').boundingBox())!, menu = (await p.locator('header').boundingBox())!
-  assert.ok(avis.y >= menu.y + menu.height && avis.y < menu.y + menu.height + 40, `${avis.y}`)
+  const avis = (await p.getByRole('alert').boundingBox())!, menu = (await p.getByRole('navigation', { name: 'Menu principal' }).boundingBox())!
+  assert.ok(avis.y >= 0 && avis.y < 40 && avis.x > menu.x + menu.width, `${avis.x}, ${avis.y}`)
   await p.getByRole('button', { name: 'Fermer ce message' }).click()
   await p.unroute('**/files/csv?*')
   await garder('exports')
@@ -188,11 +188,24 @@ test('le propriétaire arrive sur son tableau de bord et fait passer une annonce
   assert.equal(await p.getByRole('region', { name: 'Fichiers analysés, jour par jour' }).getByRole('row').count(), 31)
   await p.getByRole('button', { name: '7 jours' }).click()
   await p.getByText('Des totaux sur 7 jours.').waitFor()
+  // La liste ne montre que ses propres analyses, et la recherche y mène.
+  assert.ok(await p.getByRole('region', { name: 'Vos analyses', exact: true }).getByRole('row').count() > 1)
+  await p.keyboard.press('Control+k')
+  await p.keyboard.type('cles api')
+  await p.keyboard.press('ArrowDown')
+  assert.match(await p.evaluate(() => document.activeElement!.textContent!), /^Clés API/)
+  await p.keyboard.press('Escape')
+  // La barre latérale se réduit à ses icônes, et s'en souvient.
+  await p.getByRole('button', { name: 'Réduire le menu' }).click()
+  await p.reload()
+  await p.getByRole('button', { name: 'Ouvrir le menu en entier' }).click()
+  assert.equal((await p.getByRole('complementary').boundingBox())!.width, 252)
+  await p.getByRole('button', { name: 'Faire une annonce' }).click()
   await p.getByLabel('Votre annonce').fill('Nouveau : les présentations en PowerPoint.')
   await p.getByLabel(/^Page à ouvrir/).fill('/etude-de-cas')
-  await garder('tableau-de-bord')
   await p.getByRole('button', { name: 'Publier l\'annonce' }).click()
   await p.getByText('Publiée.').waitFor()
+  await garder('tableau-de-bord')
   const visiteur = await (await navigateur.newContext({ reducedMotion: 'reduce' })).newPage(), bande = visiteur.getByRole('region', { name: 'Annonce', exact: true })
   await visiteur.goto(`${SITE}/demo`)
   await bande.getByText('Nouveau : les présentations en PowerPoint.', { exact: true }).waitFor()
@@ -221,7 +234,8 @@ test('un lien marqué compte la visite au bon endroit, puis perd sa marque', asy
   await p.goto(`${SITE}/tableau-de-bord`)
   const origines = p.getByRole('region', { name: 'D\'où viennent vos visiteurs' })
   await origines.locator('ol').getByText('LinkedIn').waitFor()
-  await origines.getByText('/?de=whatsapp').waitFor()
+  await origines.getByRole('button', { name: 'Liens à partager' }).click()
+  await p.getByRole('dialog', { name: /^Des liens/ }).getByText('/?de=whatsapp').waitFor()
 })
 
 test('une erreur du site arrive au propriétaire, sans ce que le visiteur a écrit', async () => {
@@ -323,7 +337,7 @@ test('coupure, double-clic et session expirée : une seule analyse, rien de perd
 test('un fichier lâché sur la page ouvre le formulaire, déjà rempli', async () => {
   await p.getByRole('link', { name: 'Analyses', exact: true }).first().click()
   await p.getByRole('heading', { name: 'Vos analyses' }).waitFor()
-  await p.getByRole('link', { name: 'Nouvelle analyse' }).waitFor()
+  await p.locator('main').getByRole('link', { name: 'Nouvelle analyse' }).waitFor()
   const lacher = (nom: string) => p.locator('.page').evaluate((page, nom) => {
     const dataTransfer = new DataTransfer()
     dataTransfer.items.add(new File(['a,b\n1,2\n'], nom))

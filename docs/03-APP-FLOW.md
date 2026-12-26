@@ -38,7 +38,7 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | Toute autre adresse | Page 404 | Public |
 
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
-**Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages, Déconnexion. « Comparer » et « Décisions suivies » s'ouvrent depuis Analyses.
+**Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages, Déconnexion. « Comparer » et « Décisions suivies » s'ouvrent depuis Analyses. Sur ordinateur, dans ses pages privées, ce menu passe dans une barre sur le côté, avec Suivi, Comparer, « Voir le site » et « Nouvelle analyse ».
 **Menu d'un compte** : Analyses, Comparer, Démo, Mon compte, Déconnexion. Dans les deux cas, le bouton principal est « Nouvelle analyse ».
 **Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
 
@@ -342,7 +342,13 @@ Première page du propriétaire après sa connexion.
 | Rien n'attend | « Rien ne vous attend. » |
 | « Répondre », « Lire », « Voir » | Ouvre Clés API, Messages ou les erreurs du site |
 | « 7 jours », « 30 jours », « 90 jours » | Tous les chiffres suivent |
-| Clic sur un chiffre clé | Le graphique montre ce chiffre, jour par jour |
+| Clic sur un chiffre clé | La courbe montre ce chiffre, jour par jour, et la période d'avant en pointillés |
+| Clic sur la cloche | Liste ce qui attend une réponse |
+| Ctrl et K | Place le curseur dans la recherche, qui mène à une page ou à une analyse |
+| « Réduire le menu » | La barre ne garde que ses icônes ; le choix est gardé sur l'appareil. Devant une analyse ou sur un écran étroit, elle est toujours réduite |
+| Clic sur une analyse | Ouvre cette analyse |
+| « Liens à partager » | Ouvre la liste des liens marqués |
+| « Faire une annonce » | Ouvre le formulaire, avec un aperçu |
 | « Copier », à côté d'un lien | Copie l'adresse marquée pour WhatsApp, LinkedIn, Facebook, un e-mail ou un CV |
 | Ouverture d'un lien marqué, par un visiteur | La page s'ouvre normalement, et la marque disparaît de l'adresse |
 | Pas assez de recul | « Pas encore de comparaison » |

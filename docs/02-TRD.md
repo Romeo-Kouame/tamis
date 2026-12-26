@@ -397,7 +397,7 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 181 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 182 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|

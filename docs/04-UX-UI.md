@@ -339,5 +339,5 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 4. **Connexion en étapes** : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.
 5. **Analyses restantes** : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.
 6. **Ne pas répéter** : la présentation dit chaque chose une fois. La confiance n'y apparaît que si elle est moyenne ou faible.
-7. **Tableau de bord du propriétaire** : ce qui attend une réponse d'abord, les chiffres ensuite, un seul graphique à la fois.
+7. **Tableau de bord du propriétaire** : une barre latérale indigo, puis une grille de cartes, d'après un modèle choisi par le propriétaire. Ce qui attend une réponse passe avant tout le reste. Une seule carte est pleine, celle de la courbe : indigo, la période en citron, celle d'avant en pointillés. L'anneau des origines va du plus foncé au plus clair selon leur poids. Sur sept barres, seule la plus haute est en pleine couleur. Chaque carte porte un vrai chiffre ou une vraie action.
 8. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.

@@ -9,9 +9,11 @@ onMounted(() => {
 const route = useRoute(), router = useRouter(), { choix } = useCookies()
 /* La connexion n'a ni pied de page ni bouton flottant : elle tient dans l'écran. */
 const nue = computed(() => !!route.meta.nu)
+/* Les pages privées du propriétaire ont leur menu sur le côté, et pas le pied de page des visiteurs. */
+const espace = useEspace(), { reduite } = useBarre()
 /* Après une déconnexion, aucun résultat ne reste dans la mémoire de la page. */
 watch(useCompte(), (compte) => {
-  if (!compte) useState<unknown>('derniere-analyse').value = null
+  if (!compte) useState<unknown>('derniere-analyse').value = useAttente().value = null
 })
 /* Une visite par personne et par jour, comptée par le serveur sans rien garder sur l'appareil. Les pages privées et les robots n'en font pas partie.
    Avec elle part la famille de sites d'où l'on vient, sauf si les cookies ont été refusés. */
@@ -37,17 +39,18 @@ useSeoMeta({
 </script>
 
 <template>
-  <div>
+  <div :class="{ espace, reduit: espace && reduite }">
     <a class="btn passer-au-contenu" href="#contenu">Aller au contenu</a>
     <BandeauSite v-if="!nue" />
     <EnTete />
+    <BarreProprio v-if="espace" />
     <main id="contenu" tabindex="-1">
       <NuxtLayout>
         <NuxtPage />
       </NuxtLayout>
     </main>
     <template v-if="!nue">
-      <PiedDePage />
+      <PiedDePage v-if="!espace" />
       <RetourHaut />
       <AssistantTamis />
       <ChoixCookies />
