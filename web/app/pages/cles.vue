@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { KeyRound, Mail } from '@lucide/vue'
 
-definePageMeta({ layout: 'prive' })
+definePageMeta({ layout: 'prive', proprietaire: true })
 useSeoMeta({ title: 'Clés API', robots: 'noindex' })
 const { appeler } = useApi()
 const cles = ref<Cle[]>(), demandes = ref<DemandeCle[]>([]), souci = ref('')

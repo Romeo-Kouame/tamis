@@ -10,8 +10,17 @@ export class ErreurApi extends Error {
   get passagere() { return this.status === 0 || this.status === 503 }
 }
 
-export interface Compte { name: string, used_today: number }
+export interface Compte { kind: 'owner' | 'account', name: string, email: string | null, daily_quota: number | null, used_today: number }
 export const useCompte = () => useState<Compte | null>('compte', () => null)
+
+/** Vrai quand un visiteur peut créer un compte, faux sinon ; indéfini tant que le site n'a pas répondu. */
+export function useOuverts() {
+  const ouverts = useState<boolean | undefined>('comptes-ouverts', () => undefined)
+  onMounted(async () => {
+    ouverts.value ??= await $fetch<{ ouverts: boolean }>('/api/comptes', { retry: 1 }).then(r => r.ouverts, () => false)
+  })
+  return ouverts
+}
 
 export function useApi() {
   const compte = useCompte(), router = useRouter()

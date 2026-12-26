@@ -1,5 +1,6 @@
 <script setup lang="ts">
-/* Pages du propriétaire : rien ne s'affiche avant que le serveur ait reconnu la session. */
+/* Pages privées : rien ne s'affiche avant que le serveur ait reconnu la session. Celles du propriétaire
+   renvoient un compte à ses analyses ; de toute façon, le serveur lui refuserait leurs données. */
 const compte = useCompte(), { appeler, patienter } = useApi()
 const dort = ref(false), souci = ref('')
 async function verifier() {
@@ -12,11 +13,16 @@ async function verifier() {
   }
 }
 onMounted(() => compte.value || verifier())
+const route = useRoute()
+const permis = computed(() => !!compte.value && (!route.meta.proprietaire || compte.value.kind === 'owner'))
+watch(() => compte.value && !permis.value, (refuse) => {
+  if (refuse) void navigateTo('/analyses', { replace: true })
+}, { immediate: true })
 </script>
 
 <template>
   <div>
-    <slot v-if="compte" />
+    <slot v-if="permis" />
     <div v-else class="w porte">
       <div v-if="souci" class="panne" role="alert">
         <h1>Tamis ne répond pas</h1>

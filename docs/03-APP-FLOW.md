@@ -25,16 +25,19 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | `/partage` | Résultat ouvert par un lien, en lecture seule | Qui a le lien |
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales | Public |
 | `/connexion` | Connexion | Public |
-| `/analyses` | Liste des analyses | Propriétaire |
-| `/analyses/nouvelle` | Nouvelle analyse | Propriétaire |
-| `/analyses/{id}` | Une analyse, de l'import au résultat | Propriétaire |
-| `/comparer` | Comparer deux analyses | Propriétaire |
+| `/analyses` | Liste des analyses | Propriétaire, compte |
+| `/analyses/nouvelle` | Nouvelle analyse | Propriétaire, compte |
+| `/analyses/{id}` | Une analyse, de l'import au résultat | Propriétaire, compte |
+| `/comparer` | Comparer deux analyses | Propriétaire, compte |
+| `/compte` | Analyses restantes, données gardées, suppression | Compte |
+| `/comptes` | Comptes ouverts et leur consommation | Propriétaire |
 | `/cles` | Clés API | Propriétaire |
 | `/messages` | Messages reçus et inscrits aux nouvelles | Propriétaire |
 | Toute autre adresse | Page 404 | Public |
 
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
-**Menu connecté** : Analyses, Comparer, Clés API, Messages, Documentation, Déconnexion. Le bouton principal est « Nouvelle analyse ».
+**Menu du propriétaire** : Analyses, Comparer, Comptes, Clés API, Messages, Déconnexion.
+**Menu d'un compte** : Analyses, Comparer, Démo, Mon compte, Déconnexion. Dans les deux cas, le bouton principal est « Nouvelle analyse ».
 **Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
 
 **Messages d'erreur** : un message passager s'efface au bout de cinq secondes, avec une barre qui montre le temps restant. Il attend tant que la souris ou le clavier est dessus. Une page qui n'a pas pu se charger garde son message et son bouton « Réessayer ».
@@ -42,9 +45,10 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 ## 2. Vue d'ensemble des parcours
 
 ```
-Recruteur     : Accueil -> Démo -> Documentation ou code source
+Recruteur     : Accueil -> Démo -> Étude de cas -> Contact
 Propriétaire  : Connexion -> Analyses -> Nouvelle -> Vérification
                 -> Corrections -> Résultat -> Export
+Compte        : Connexion -> code reçu par e-mail -> Nouvelle -> Résultat
 Ami ou projet : reçoit une clé -> Documentation -> appels API
 ```
 
@@ -57,7 +61,8 @@ Présente Tamis en une phrase, puis en quatre temps par une scène 3D qui suit l
 | Action | Résultat |
 |---|---|
 | « Voir la démo » (bouton principal) | Ouvre `/demo` |
-| « Documentation de l'API » | Ouvre `/documentation` |
+| « Analyser mon fichier », si les comptes sont ouverts | Ouvre la connexion, puis la nouvelle analyse |
+| « Documentation de l'API », sinon | Ouvre `/documentation` |
 | Étape du fil, sur ordinateur (« Le tri », « Par mois »…) | La page défile jusqu'à cette étape de la scène |
 | « Voir la preuve » | La carte de décision devient un graphique : carte de chaleur, barres par période ou total |
 | « Connexion » | Ouvre `/connexion`, ou `/analyses` si la session est active |
@@ -79,6 +84,21 @@ Contient un exemple complet en `curl` et en Python, les états d'une tâche, les
 
 ### 3.4 Connexion
 
+Par e-mail, si les comptes sont ouverts :
+
+| Action ou situation | Résultat |
+|---|---|
+| « Recevoir mon code » | Un code à 6 chiffres part à cette adresse ; la page demande de le saisir |
+| Code juste, compte existant | Ouvre la page demandée au départ, sinon `/analyses` |
+| Code juste, première fois | Demande d'accepter les conditions et de confirmer l'âge, puis « Créer mon compte » |
+| Code faux ou expiré | « Code faux ou expiré », sans quitter l'écran ; 5 essais par code |
+| « Renvoyer le code » | Possible après une minute |
+| Plus de 5 codes en une heure | « Trop de codes demandés. Réessayez plus tard. » |
+| Compte bloqué | Le dit et renvoie vers la page Contact |
+| « J'ai un mot de passe » | Montre la connexion du propriétaire |
+
+Par mot de passe :
+
 | Action ou situation | Résultat |
 |---|---|
 | Identifiants corrects | Ouvre la page demandée au départ, sinon `/analyses` |
@@ -88,7 +108,7 @@ Contient un exemple complet en `curl` et en Python, les états d'une tâche, les
 
 La page tient dans l'écran, sans défilement, pied de page ni bouton flottant.
 
-Il n'y a ni inscription ni lien « Mot de passe oublié » : le mot de passe se change en ligne de commande.
+Il n'y a pas de lien « Mot de passe oublié » : seul le propriétaire a un mot de passe, et il le change en ligne de commande.
 
 ### 3.5 Assistant
 
@@ -99,7 +119,7 @@ Présent sur toutes les pages, sauf la connexion.
 | Clic sur « Aide », ou « ? » sur téléphone | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
 | Clic sur une question fréquente | Réponse immédiate, avec un lien vers la page utile |
 | Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis les titres des passages trouvés, puis la réponse au fur et à mesure, signalée comme rédigée par une IA, avec ses sources |
-| Clic sur une source | Le passage utilisé s'ouvre, avec un lien vers le document complet |
+| Clic sur une source | Le passage utilisé s'ouvre, avec un lien vers la page du site quand elle existe |
 | IA indisponible | Les trois passages les plus proches s'affichent à la place de la réponse |
 | Question hors sujet ou sans réponse connue | L'assistant le dit et donne l'adresse de l'auteur |
 | Serveur en panne, ou plus de 30 questions en une heure | Message clair ; les questions fréquentes restent utilisables |
@@ -129,13 +149,15 @@ Présent sur toutes les pages, sauf la connexion.
 | Lien valable | Décisions, tableau de bord et qualité, sans export ni question |
 | Lien expiré, coupé ou incomplet | « Ce lien ne fonctionne plus », avec quoi faire |
 
-## 4. Écrans du propriétaire
+## 4. Écrans privés
+
+Les écrans 4.1 à 4.3 servent au propriétaire et aux comptes. Les écrans 4.4 à 4.6 sont réservés au propriétaire.
 
 ### 4.1 Liste des analyses
 
 Chaque ligne affiche le nom du fichier, l'objectif, la date, l'état et le score de qualité. La liste est paginée par 20, les plus récentes en premier.
 
-Le propriétaire ne voit que ses propres analyses, pas celles lancées avec les clés de ses amis.
+Chacun ne voit que ses propres analyses. Le propriétaire ne voit ni celles des comptes, ni celles lancées avec les clés de ses amis. Pour un compte, l'écran « Nouvelle analyse » indique combien il en reste aujourd'hui.
 
 | Action ou situation | Résultat |
 |---|---|
@@ -287,6 +309,22 @@ Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une 
 | « Effacer » | Confirmation, puis suppression définitive |
 | « Copier les adresses », « Copier le modèle de message » | Prêts à coller dans la messagerie, adresses en copie cachée ; le modèle contient le lien de désinscription |
 
+### 4.6 Comptes
+
+| Action ou situation | Résultat |
+|---|---|
+| Ouverture de la page | Nombre de comptes, analyses du jour sur 30, puis la liste : adresse, dates, analyses du jour |
+| Comptes fermés | La page explique le réglage qui manque |
+| « Bloquer » | La personne est déconnectée aussitôt et ne peut plus entrer ; « Débloquer » annule |
+| « Supprimer » | Confirmation, puis effacement du compte, de ses analyses et de ses fichiers |
+
+### 4.7 Mon compte
+
+| Action | Résultat |
+|---|---|
+| Ouverture de la page | Analyses restantes aujourd'hui, et ce que Tamis garde |
+| « Supprimer mon compte » | Confirmation, puis effacement immédiat et retour à l'accueil |
+
 ## 5. Parcours par API
 
 1. L'ami envoie son fichier avec `POST /v1/jobs`. Il reçoit `202` et un numéro.
@@ -325,4 +363,4 @@ Une analyse compte dans le quota dès la création de sa tâche. Un fichier refu
 
 1. L'onglet **Décisions** s'ouvre avant le tableau de bord.
 2. Il n'y a **pas de bouton « Tout accepter »** pour les corrections à risque.
-3. Le propriétaire **ne voit pas les analyses de ses amis**, seulement leur consommation.
+3. Le propriétaire **ne voit pas les analyses de ses amis**, seulement leur consommation. La même règle vaut pour les comptes.

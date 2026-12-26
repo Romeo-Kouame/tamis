@@ -104,6 +104,8 @@ export interface Comparaison {
   only_before: string[], only_after: string[], warnings: string[], summary: string[]
 }
 export interface Partage { created_at: string, expires_at: string }
+export interface CompteVisiteur { id: string, email: string, daily_quota: number, used_today: number, created_at: string, last_used_at: string | null, blocked: boolean }
+export interface Comptes { used_today: number, daily_limit: number, accounts: CompteVisiteur[] }
 export interface MessageRecu { id: string, name: string, email: string, body: string, created_at: string }
 export interface Inscrit { email: string, created_at: string }
 export interface DemandeCle { id: string, name: string, email: string, reason: string, created_at: string }

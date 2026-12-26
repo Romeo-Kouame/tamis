@@ -28,7 +28,6 @@ const { ouvert: cookies } = useCookies(), compte = useCompte()
           <h2 id="pied-utiliser">Utiliser</h2>
           <NuxtLink to="/demander-une-cle">Demander une clé</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
-          <a :href="CODE">Code source</a>
         </nav>
         <nav aria-labelledby="pied-informations">
           <h2 id="pied-informations">Informations</h2>
@@ -39,7 +38,7 @@ const { ouvert: cookies } = useCookies(), compte = useCompte()
           <button type="button" @click="cookies = true">Cookies</button>
         </nav>
       </div>
-      <p class="fin">© 2026 Romeo Kouame. Code sous licence MIT.</p>
+      <p class="fin">© 2026 Romeo Kouame.</p>
     </div>
     <div class="grains" aria-hidden="true">Tamis</div>
   </footer>

@@ -36,14 +36,16 @@ erDiagram
   jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors` et `visits_daily` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes` et `accounts_daily` sont indépendantes.
 
 ## 3. Tables
 
 | Table | Une ligne représente | Points importants |
 |---|---|---|
-| `clients` | Le propriétaire **ou** une clé API | Un seul propriétaire possible. Une clé a un nom, un quota et une date de révocation. |
-| `sessions` | Une connexion à l'interface | Expire après 12 heures. La supprimer déconnecte. |
+| `clients` | Le propriétaire, une clé API **ou** un compte (`owner`, `key`, `account`) | Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse et un quota, sans mot de passe. |
+| `sessions` | Une connexion à l'interface | Expire après 12 heures, 7 jours pour un compte. La supprimer déconnecte. |
+| `login_codes` | Un code de connexion envoyé | Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes |
+| `accounts_daily` | Les analyses de tous les comptes pour un jour | Un total, sans adresse. Il ne baisse pas quand un compte est supprimé |
 | `login_failures` | Un échec de connexion | Adresse IP hachée avec une clé secrète, effacée après 24 heures |
 | `jobs` | Une analyse | État, étape, options, empreinte du fichier, scores, dates |
 | `job_reviews` | Une réponse de validation | Une seule par type : feuille, types, corrections |
@@ -57,7 +59,7 @@ erDiagram
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 
-**Une seule table `clients`** : une tâche appartient toujours à un client, que ce soit le propriétaire ou une clé. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.
+**Une seule table `clients`** : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.
 
 ### Contenu de `job_reviews.answer`
 
@@ -102,7 +104,7 @@ Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origi
 ### Création, dans une seule transaction
 
 1. Vérifier l'`Idempotency-Key`. Même demande : renvoyer la tâche existante. Demande différente (`request_hash`) : refuser avec `409`.
-2. Augmenter le compteur du jour, seulement s'il est sous le quota. Sinon : `429`.
+2. Augmenter le compteur du jour, seulement s'il est sous le quota. Sinon : `429`. Pour un compte, le total de tous les comptes est compté aussi.
 3. Créer la tâche.
 
 Si une étape échoue, tout est annulé, y compris le compteur. Le fichier déjà reçu est alors effacé.
@@ -118,6 +120,13 @@ Si une étape échoue, tout est annulé, y compris le compteur. Le fichier déj�
 
 L'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le relais transmet donc l'adresse du visiteur avec un secret partagé (`RELAY_SECRET`). Sans ce secret, l'adresse transmise est ignorée.
 
+### Comptes
+
+1. L'API crée un code à 6 chiffres et n'en garde que l'empreinte, calculée avec un secret du serveur : la base seule ne permet pas de le deviner.
+2. Chaque essai est compté **avant** la comparaison. Au cinquième, le code ne sert plus.
+3. Un code juste ouvre une session. S'il n'y a pas encore de compte, il est créé dans la même transaction, avec l'accord de la personne. 500 comptes au plus.
+4. Bloquer un compte remplit `revoked_at` et supprime ses sessions. Le supprimer efface aussi ses analyses et ses fichiers.
+
 ### Clés API
 
 - Format : `tamis_` suivi de 43 caractères aléatoires. Affichée une seule fois.
@@ -132,19 +141,20 @@ L'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le rel
 |---|---|---|
 | **Migration** | Créer et modifier les tables | Jamais utilisé par l'application |
 | `tamis_api` | Requêtes faites au nom d'un client | Soumis à la RLS ; ne peut lire aucune empreinte ni mot de passe |
-| `tamis_system` | Authentification, file de tâches, purge | Voit toutes les lignes, mais ne peut pas modifier les clés |
+| `tamis_system` | Authentification, file de tâches, purge | Voit toutes les lignes, mais ne peut pas modifier les clés. Ne crée et ne supprime que des comptes |
 
 Au début de chaque transaction, l'API indique le client avec `set_config('app.client_id', …, true)`. **Si elle l'oublie, aucune ligne n'est visible** : l'erreur bloque l'accès au lieu de l'ouvrir.
 
 ### Qui peut faire quoi
 
-| Donnée | Propriétaire | Clé API |
+| Donnée | Propriétaire | Clé API ou compte |
 |---|---|---|
 | Ses propres analyses | Voir, créer, répondre, supprimer | Voir, créer, répondre, supprimer |
 | Analyses des autres | **Rien** | **Rien** |
 | Clés | Voir, créer, renommer, changer le quota, révoquer | Voir la sienne |
 | Consommation | Voir celle de tous | Voir la sienne |
 | Lien de partage de ses analyses | Créer, voir, couper | Créer, voir, couper |
+| Comptes | Voir l'adresse et la consommation, bloquer, supprimer | Un compte : voir et supprimer le sien |
 | Demandes de clé | Voir, effacer | **Rien** |
 
 **Limite à connaître** : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.
@@ -160,6 +170,8 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Fiche de l'analyse (nom, objectif, état, scores) | 90 jours |
 | Compteurs d'utilisation | 90 jours |
 | Sessions et jetons expirés, échecs de connexion | 24 heures au plus après expiration |
+| Comptes | Jusqu'à leur suppression, ou un an sans connexion |
+| Codes de connexion | 10 minutes utiles, effacés par la purge après un jour |
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
 | Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
 | Inscrits aux nouvelles | Jusqu'à la désinscription |

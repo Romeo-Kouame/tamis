@@ -39,9 +39,10 @@ Tamis s'utilise depuis une interface web ou une API, ce qui permet de l'intégre
 | **Propriétaire** | Analyser ses données, gérer les accès | Interface web et API |
 | **Ami** | Utiliser Tamis dans son propre travail | API, avec une clé personnelle |
 | **Projet tiers** | Envoyer des données et récupérer un résultat | API, avec une clé dédiée |
+| **Personne avec un compte** | Analyser ses fichiers sans programmer | Interface web, 5 analyses par jour (F19) |
 | **Recruteur** | Comprendre le projet en quelques minutes | Démo publique, sans compte |
 
-Il n'y a pas d'inscription publique. Le propriétaire crée lui-même chaque accès.
+Le propriétaire crée lui-même chaque clé d'API. Depuis le 26 décembre 2026, chacun peut aussi ouvrir un compte avec son e-mail (F19).
 
 ## 5. Fonctionnalités de la V1
 
@@ -148,7 +149,7 @@ Ajouté le 25 décembre 2026, à la demande du propriétaire.
 
 - Un bouton « Une question ? » sur toutes les pages. Quatre questions fréquentes ont une réponse écrite d'avance, sans IA.
 - Une question libre lance une recherche dans la documentation du projet. L'IA rédige ensuite une réponse à partir des seuls passages trouvés. Cette méthode s'appelle le RAG, pour génération augmentée par la recherche.
-- Chaque réponse montre ses sources : le passage exact et un lien vers le document. Une réponse sans source n'est pas affichée.
+- Chaque réponse montre ses sources : le passage exact, et un lien quand il vient d'une page du site. Une réponse sans source n'est pas affichée.
 - L'attente est lisible : les passages trouvés apparaissent d'abord, puis le texte au fur et à mesure. Les passages que l'IA n'utilise pas disparaissent, les autres deviennent les sources.
 - Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur. IA en panne : il montre les passages trouvés.
 - Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.
@@ -204,6 +205,17 @@ Ajouté le 26 décembre 2026.
 - **Contact** : un formulaire, une page de remerciement, et une page Messages chez le propriétaire, prévenu par e-mail.
 - **Nouvelles** : une inscription en bas de chaque page et une page pour se désinscrire. Tamis n'envoie pas d'e-mail : le propriétaire écrit depuis sa messagerie, avec le lien de désinscription. Conséquence à connaître : l'adresse n'est pas confirmée à l'inscription.
 
+### F19. Comptes par e-mail
+
+Ajouté le 26 décembre 2026, à la demande du propriétaire.
+
+- **Entrer** : une adresse e-mail, puis un code à 6 chiffres reçu à cette adresse. Ni mot de passe, ni numéro de téléphone. À la première connexion, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents.
+- **Analyser** : 5 analyses par jour et par compte, 30 par jour pour tous les comptes réunis, afin de rester dans les offres gratuites. Mêmes écrans que le propriétaire ; chacun ne voit que ses analyses.
+- **Partir** : un bouton supprime le compte, ses analyses et ses fichiers. Un compte inutilisé pendant un an est supprimé.
+- **Suivre** : le propriétaire voit les comptes et leur nombre d'analyses, jamais leurs fichiers. Il peut bloquer ou supprimer un compte.
+- **Fermé par défaut** : sans boîte d'envoi réglée, le site ne propose pas de compte.
+- **SMS écarté** : chaque message est payant, ce que le budget de zéro franc ne permet pas.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |
@@ -227,7 +239,7 @@ Ajouté le 26 décembre 2026.
 | **V3** | Prédictions, toujours affichées avec leur marge d'erreur et comparées à une méthode simple |
 | **V4** | Analyses planifiées, alertes par email ou Telegram |
 
-**Hors périmètre** : MongoDB et autres bases, inscription publique, paiement, travail collaboratif, données en temps réel, images, sons et textes longs, application mobile.
+**Hors périmètre** : MongoDB et autres bases, connexion par SMS, paiement, travail collaboratif, données en temps réel, images, sons et textes longs, application mobile.
 
 ## 8. Exigences générales
 
@@ -236,6 +248,7 @@ Ajouté le 26 décembre 2026.
 - Droits vérifiés côté serveur, RLS activée sur PostgreSQL, HTTPS et CORS configurés.
 - Secrets uniquement dans les variables d'environnement.
 - Connexion du propriétaire : mot de passe haché, session qui expire, nombre de tentatives limité, message d'erreur générique.
+- Connexion d'un compte : code à usage unique, valable 10 minutes, 5 essais ; seule son empreinte est gardée.
 - Type réel et taille des fichiers vérifiés, y compris la taille une fois décompressés.
 - Exports CSV protégés contre l'injection de formules dans les tableurs.
 - Fichiers en ligne supprimés après 7 jours, ou à tout moment sur demande de leur propriétaire.

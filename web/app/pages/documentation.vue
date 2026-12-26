@@ -21,7 +21,7 @@ onMounted(() => {
 onBeforeUnmount(() => removeEventListener('scroll', suivre))
 const AUTORISATION = '-H "Authorization: Bearer $TAMIS_CLE"'
 
-const PYTHON = `curl -O https://raw.githubusercontent.com/Romeo-Kouame/tamis/main/scripts/exemple_api.py
+const PYTHON = `curl -O ${SITE}/exemple_api.py
 export TAMIS_CLE="tamis_…"
 python exemple_api.py ventes.csv "Quels produits dois-je arrêter ?"`
 const ENVOI = `curl ${API}/v1/jobs \\

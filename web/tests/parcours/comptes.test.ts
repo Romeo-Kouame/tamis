@@ -1,0 +1,146 @@
+/* Un compte, de l'adresse e-mail à sa suppression. Le test tient la boîte d'envoi : aucun message ne sort.
+   Mêmes variables que parcours.test.ts, qui doit être passé avant. Sans 3D, comme visiteur.test.ts. */
+import assert from 'node:assert/strict'
+import { createServer, type Server } from 'node:net'
+import { after, before, test } from 'node:test'
+import { type Browser, chromium, type Page } from 'playwright-core'
+
+const { SITE = 'http://127.0.0.1:3111', EMAIL = 'moi@exemple.test', MOT_DE_PASSE = 'mot-de-passe-test' } = process.env
+const AWA = 'awa@exemple.test'
+let navigateur: Browser, page: Page, boite: Server
+const erreurs: string[] = [], messages: string[] = []
+
+/* Le strict nécessaire du protocole SMTP. */
+const tenirBoite = () => createServer((prise) => {
+  let texte = '', corps = false
+  prise.write('220 essai\r\n')
+  prise.on('error', () => {})
+  prise.on('data', (d) => {
+    texte += d.toString()
+    if (corps) {
+      if (!texte.endsWith('\r\n.\r\n')) return
+      messages.push(texte)
+      corps = false
+      texte = ''
+      return void prise.write('250 recu\r\n')
+    }
+    for (let fin = texte.indexOf('\r\n'); fin >= 0 && !corps; fin = texte.indexOf('\r\n')) {
+      const ordre = texte.slice(0, fin).toUpperCase()
+      texte = texte.slice(fin + 2)
+      if (ordre.startsWith('EHLO')) prise.write('250-essai\r\n250 AUTH PLAIN\r\n')
+      else if (ordre.startsWith('AUTH')) prise.write('235 ok\r\n')
+      else if (ordre === 'DATA') {
+        corps = true
+        prise.write('354 ok\r\n')
+      }
+      else if (ordre === 'QUIT') prise.end('221 fin\r\n')
+      else prise.write('250 ok\r\n')
+    }
+  })
+})
+/** Le code du dernier message, une fois arrivé. */
+async function dernierCode(rang: number) {
+  for (let i = 0; i < 100 && messages.length < rang; i++) await new Promise(r => setTimeout(r, 100))
+  assert.equal(messages.length, rang)
+  return /^Subject: (\d{6}) est votre code Tamis/m.exec(messages.at(-1)!)![1]!
+}
+async function onglet() {
+  const contexte = await navigateur.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce', locale: 'fr-FR' })
+  await contexte.addInitScript(() => localStorage.setItem('tamis-cookies', JSON.stringify({ choix: 'non', le: Date.now() })))
+  const p = await contexte.newPage()
+  p.on('pageerror', e => erreurs.push(e.message))
+  return p
+}
+before(async () => {
+  boite = tenirBoite().listen(2525, '127.0.0.1')
+  navigateur = await chromium.launch({ channel: 'chrome', args: ['--disable-3d-apis'] })
+  page = await onglet()
+})
+after(async () => {
+  await navigateur?.close()
+  boite?.close()
+})
+const tient = () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+const menu = (p: Page) => p.getByRole('navigation', { name: 'Menu principal' })
+
+test('un code reçu par e-mail ouvre un compte, une fois les règles acceptées', async () => {
+  await page.goto(`${SITE}/connexion?suite=/analyses/nouvelle`)
+  await page.getByLabel('Email').fill(AWA)
+  await page.getByRole('button', { name: 'Recevoir mon code' }).click()
+  await page.getByRole('heading', { name: 'Regardez vos e-mails' }).waitFor()
+  assert.equal(await tient(), 0)
+  const code = await dernierCode(1)
+  assert.match(messages[0]!, /^To: .*awa@exemple\.test/m)
+  // Le navigateur ne connaît pas le code : il n'est que dans l'e-mail.
+  assert.ok(!(await page.content()).includes(code))
+  await page.getByLabel('Code').fill(code === '000000' ? '000001' : '000000')
+  await page.getByRole('button', { name: 'Ouvrir mon espace' }).click()
+  await page.getByText('Code faux ou expiré.').waitFor()
+  await page.getByLabel('Code').fill(`${code.slice(0, 3)} ${code.slice(3)}`)
+  await page.keyboard.press('Enter')
+  await page.getByRole('heading', { name: 'Une dernière chose' }).waitFor()
+  assert.equal(await tient(), 0)
+  // Sans accord, rien ne se crée.
+  await page.getByRole('button', { name: 'Créer mon compte' }).click()
+  assert.equal(new URL(page.url()).pathname, '/connexion')
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Créer mon compte' }).click()
+  await page.waitForURL('**/analyses/nouvelle')
+  await page.getByText('Il vous reste 5\u00a0analyses aujourd\'hui.').waitFor()
+  const cookie = (await page.context().cookies()).find(c => c.name === 'tamis_session')!
+  assert.ok(cookie.httpOnly && cookie.sameSite === 'Strict')
+})
+
+test('un compte analyse son fichier et suit ce qui lui reste', async () => {
+  const lignes = Array.from({ length: 60 }, (_, i) => `2025-01-${String(i % 28 + 1).padStart(2, '0')};${['Riz', 'Café'][i % 2]};${100 + i * 7}`)
+  await page.locator('input[type=file]').setInputFiles({ name: 'awa.csv', mimeType: 'text/csv', buffer: Buffer.from(`Date;Produit;Montant\n${lignes.join('\n')}\n`) })
+  await page.getByRole('radio', { name: /^Automatique/ }).check()
+  await page.getByRole('checkbox', { name: /^Explications par IA/ }).uncheck()
+  await page.getByRole('button', { name: 'Lancer l\'analyse' }).click()
+  await page.getByRole('navigation', { name: 'Parties du résultat' }).waitFor({ timeout: 90_000 })
+  await menu(page).getByRole('link', { name: 'Mon compte' }).click()
+  await page.getByRole('heading', { name: 'Il vous reste 4\u00a0analyses aujourd\'hui' }).waitFor()
+  await page.getByText(AWA).waitFor()
+})
+
+test('les pages du propriétaire restent fermées à un compte', async () => {
+  for (const nom of ['Comptes', 'Clés API', 'Messages']) assert.equal(await menu(page).getByRole('link', { name: nom }).count(), 0)
+  for (const chemin of ['/comptes', '/cles', '/messages']) {
+    await page.goto(SITE + chemin)
+    await page.waitForURL('**/analyses')
+  }
+  assert.equal(await page.evaluate(() => fetch('/api/v1/accounts').then(r => r.status)), 403)
+})
+
+test('le propriétaire voit le compte, le bloque, puis le débloque', async () => {
+  const chef = await onglet()
+  await chef.goto(`${SITE}/connexion?suite=/comptes`)
+  await chef.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
+  await chef.getByLabel('Email').fill(EMAIL)
+  await chef.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
+  await chef.keyboard.press('Enter')
+  await chef.getByRole('heading', { name: AWA }).waitFor()
+  await chef.getByText('1 sur 5 aujourd\'hui').waitFor()
+  await chef.getByRole('button', { name: `Bloquer ${AWA}` }).click()
+  await chef.getByText('Bloqué', { exact: true }).waitFor()
+  await page.goto(`${SITE}/compte`)
+  await page.waitForURL('**/connexion?suite=/compte')
+  await chef.getByRole('button', { name: `Débloquer ${AWA}` }).click()
+  await chef.getByText('Bloqué', { exact: true }).waitFor({ state: 'detached' })
+  await chef.context().close()
+})
+
+test('on revient avec un nouveau code, puis on supprime son compte', async () => {
+  await page.getByLabel('Email').fill(AWA)
+  await page.getByRole('button', { name: 'Recevoir mon code' }).click()
+  await page.getByRole('button', { name: /^Renvoyer dans/ }).waitFor()
+  await page.getByLabel('Code').fill(await dernierCode(2))
+  await page.keyboard.press('Enter')
+  // Le compte existe déjà : les règles ne sont pas redemandées.
+  await page.waitForURL(u => u.pathname === '/compte')
+  await page.getByRole('button', { name: 'Supprimer mon compte' }).click()
+  await page.getByRole('button', { name: 'Supprimer', exact: true }).click()
+  await page.waitForURL(u => u.pathname === '/')
+  assert.equal(await page.evaluate(() => fetch('/api/v1/me').then(r => r.status)), 401)
+  assert.deepEqual(erreurs, [])
+})

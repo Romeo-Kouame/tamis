@@ -3,6 +3,7 @@ import { Send } from '@lucide/vue'
 
 useSeoMeta({ title: 'Demander une clé gratuite', description: 'Demandez une clé d\'API gratuite pour faire analyser vos propres fichiers par Tamis.' })
 const { occupe, dort, souci, envoyer } = useEnvoi('key-requests', 'Vérifiez votre e-mail, et décrivez votre usage en dix caractères au moins.')
+const ouverts = useOuverts()
 const nom = ref(''), email = ref(''), raison = ref(''), accord = ref(false), piege = ref('')
 async function demander() {
   if (await envoyer({ name: nom.value.trim(), email: email.value.trim(), reason: raison.value.trim(), consent: accord.value, website: piege.value }))
@@ -16,6 +17,7 @@ async function demander() {
       <div class="mots">
         <h1>Demander une clé gratuite</h1>
         <p>Avec une clé, votre programme envoie <mark>vos propres fichiers</mark> à Tamis et reçoit les décisions, 20 fois par jour. L'auteur lit chaque demande et répond par e-mail.</p>
+        <p v-if="ouverts">Pour analyser un fichier depuis ce site, une clé est inutile : <NuxtLink to="/connexion?suite=/analyses/nouvelle">ouvrez un compte</NuxtLink> avec votre e-mail.</p>
       </div>
       <div class="dessin"><SculptureGrains forme="cle" /></div>
     </div>

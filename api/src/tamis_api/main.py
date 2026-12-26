@@ -15,7 +15,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from tamis_engine.readers import Limits
 
-from tamis_api import accounts, backup, contact, helpdesk, jobs, purge, results, visits
+from tamis_api import accounts, backup, contact, helpdesk, jobs, members, purge, results, visits
 from tamis_api.access import Services, check_address
 from tamis_api.assistant import open_assistant
 from tamis_api.config import Settings
@@ -48,7 +48,7 @@ ses preuves.
 
 Le serveur s'endort quand personne ne l'utilise : la première réponse peut alors prendre quelques
 secondes.
-[Guide complet avec exemples](https://github.com/Romeo-Kouame/tamis/blob/main/docs/API.md)
+[Guide complet avec exemples](https://tamis-mocha.vercel.app/documentation)
 """
 ERRORS = {
     401: "Clé absente, fausse ou révoquée.",
@@ -172,6 +172,7 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     v1.include_router(jobs.router)
     v1.include_router(results.router)
     v1.include_router(accounts.router)
+    v1.include_router(members.router)
     v1.include_router(contact.router)
     v1.include_router(purge.router)
     v1.include_router(helpdesk.router)

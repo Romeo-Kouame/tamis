@@ -284,10 +284,46 @@ class CreatedKey(Key):
 
 
 class Me(BaseModel):
-    kind: Literal["owner", "key"]
+    kind: str = Field(description="`key`, `account` ou `owner`.")
     name: str
+    email: str | None = Field(description="Vide pour une clé.")
     daily_quota: int | None = Field(description="`null` : sans limite.")
     used_today: int
+
+
+class CodeRequest(Input):
+    email: Email
+
+
+class IssuedCode(BaseModel):
+    email: str
+    code: str | None
+
+
+class CodeAnswer(Input):
+    email: Email
+    code: Annotated[Text, Field(pattern=r"^[0-9]{6}$")]
+    consent: bool = False
+
+
+class Account(BaseModel):
+    id: UUID
+    email: str
+    daily_quota: int
+    used_today: int
+    created_at: datetime
+    last_used_at: datetime | None
+    blocked: bool
+
+
+class Accounts(BaseModel):
+    used_today: int = Field(description="Analyses du jour, tous comptes réunis.")
+    daily_limit: int
+    accounts: list[Account]
+
+
+class Block(Input):
+    blocked: bool
 
 
 class Login(Input):

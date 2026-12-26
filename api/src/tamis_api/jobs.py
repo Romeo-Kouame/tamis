@@ -218,7 +218,7 @@ def _register(
             if queued >= MAX_QUEUED:
                 message = "Le serveur est occupé. Réessayez dans quelques minutes."
                 raise ApiError(429, "server_busy", message, {"Retry-After": "30"})
-            _count_usage(db, client)
+            _count_usage(shared, db, client)
             days = shared.settings.retention_days
             db.execute(
                 "INSERT INTO jobs (id, client_id, mode, objective, ai_enabled, file_name,"
@@ -266,7 +266,7 @@ def _check_share(db: Connection, client: Client) -> None:
         raise ApiError(429, "server_busy", message, {"Retry-After": "30"})
 
 
-def _count_usage(db: Connection, client: Client) -> None:
+def _count_usage(shared: Services, db: Connection, client: Client) -> None:
     counted = db.execute(
         "INSERT INTO usage_daily AS u (client_id, jobs) VALUES (%(id)s, 1)"
         " ON CONFLICT (client_id, day) DO UPDATE SET jobs = u.jobs + 1"
@@ -274,15 +274,31 @@ def _count_usage(db: Connection, client: Client) -> None:
         {"id": client.id, "quota": client.daily_quota},
     ).fetchone()
     if counted is None:
-        now = datetime.now(UTC)
-        midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-        raise ApiError(
-            429,
-            "quota_reached",
-            f"Vous avez utilisé vos {client.daily_quota} analyses du jour."
-            " Le compteur repart à minuit (UTC).",
-            {"Retry-After": str(int((midnight - now).total_seconds()) + 1)},
+        raise _until_midnight(
+            "quota_reached", f"Vous avez utilisé vos {client.daily_quota} analyses du jour."
         )
+    if client.kind != "account":
+        return
+    with shared.database.system() as system:
+        open_ = system.execute(
+            "INSERT INTO accounts_daily AS a (jobs) VALUES (1)"
+            " ON CONFLICT (day) DO UPDATE SET jobs = a.jobs + 1 WHERE a.jobs < %s RETURNING jobs",
+            [shared.settings.accounts_daily_jobs],
+        ).fetchone()
+    if open_ is None:
+        message = (
+            "Tamis a fait toutes les analyses gratuites du jour. Votre compteur n'a pas bougé."
+        )
+        raise _until_midnight("site_quota_reached", message)
+
+
+def _until_midnight(code: str, message: str) -> ApiError:
+    now = datetime.now(UTC)
+    midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    wait = str(int((midnight - now).total_seconds()) + 1)
+    return ApiError(
+        429, code, f"{message} Le compteur repart à minuit (UTC).", {"Retry-After": wait}
+    )
 
 
 def _add_review(db: Connection, job: UUID, kind: str, answer: dict[str, Any]) -> None:

@@ -1,11 +1,11 @@
-"""Session du propriétaire, clés API et jetons de fichier."""
+"""Session, clés API et jetons de fichier."""
 
 from typing import Any
 from uuid import UUID
 
 from fastapi import APIRouter, Request, Response
 
-from tamis_api.access import COOKIE, Anyone, Owner, RelayOnly, Shared, address, limit
+from tamis_api.access import COOKIE, Anyone, Member, Owner, RelayOnly, Shared, address, limit
 from tamis_api.errors import ApiError, invalid, not_found
 from tamis_api.schemas import (
     CreatedKey,
@@ -48,8 +48,9 @@ def me(client: Anyone, shared: Shared) -> Me:
             [client.id],
         ).fetchone()
     return Me(
-        kind="owner" if client.owner else "key",
+        kind=client.kind,
         name=client.name,
+        email=client.email,
         daily_quota=client.daily_quota,
         used_today=row["jobs"] if row else 0,
     )
@@ -104,7 +105,7 @@ def log_in(login: Login, request: Request, response: Response, shared: Shared) -
 
 
 @router.delete("/session", status_code=204, tags=["Propriétaire"], summary="Se déconnecter")
-def log_out(request: Request, response: Response, shared: Shared, _: Owner) -> None:
+def log_out(request: Request, response: Response, shared: Shared, _: Member) -> None:
     with shared.database.system() as db:
         db.execute(
             "DELETE FROM sessions WHERE token_hash = %s", [digest(request.cookies.get(COOKIE, ""))]
@@ -212,12 +213,12 @@ def delete_request(request_id: UUID, owner: Owner, shared: Shared) -> None:
 @router.post(
     "/file-tokens", status_code=201, tags=["Propriétaire"], summary="Obtenir un jeton de fichier"
 )
-def create_file_token(asked: FileTokenRequest, owner: Owner, shared: Shared) -> FileToken:
+def create_file_token(asked: FileTokenRequest, member: Member, shared: Shared) -> FileToken:
     """Un envoi ou un téléchargement, sans passer par le site. Valable 5 minutes, une seule fois."""
     if (asked.job_id is None) != (asked.type is None):
         raise invalid("type", "Indiquez job_id et type ensemble, ou aucun des deux.")
     if asked.job_id is not None:
-        with shared.database.client(owner.id) as db:
+        with shared.database.client(member.id) as db:
             if not db.execute("SELECT 1 FROM jobs WHERE id = %s", [asked.job_id]).fetchone():
                 raise not_found()
     token = new_secret(FILE_PREFIX)
@@ -226,6 +227,6 @@ def create_file_token(asked: FileTokenRequest, owner: Owner, shared: Shared) -> 
         expires = db.execute(
             "INSERT INTO file_tokens (token_hash, client_id, job_id, file_type)"
             " VALUES (%s, %s, %s, %s) RETURNING expires_at",
-            [digest(token), owner.id, asked.job_id, asked.type],
+            [digest(token), member.id, asked.job_id, asked.type],
         ).fetchall()[0]["expires_at"]
     return FileToken(token=token, expires_at=expires)

@@ -35,7 +35,7 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
-per-file-ignores = { "scripts/exemple_api.py" = ["S310"], "**/tests/*" = ["S101", "S311", "S608"], "**/sql.py" = ["E501"], "datasets/*" = ["E501"] }
+per-file-ignores = { "web/public/exemple_api.py" = ["S310"], "**/tests/*" = ["S101", "S311", "S608"], "**/sql.py" = ["E501"], "datasets/*" = ["E501"] }
 
 [tool.mypy]
 strict = true

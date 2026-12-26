@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Inbox, Mail } from '@lucide/vue'
 
-definePageMeta({ layout: 'prive' })
+definePageMeta({ layout: 'prive', proprietaire: true })
 useSeoMeta({ title: 'Messages', robots: 'noindex' })
 const { appeler } = useApi()
 const messages = ref<MessageRecu[]>(), inscrits = ref<Inscrit[]>([]), souci = ref('')

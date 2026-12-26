@@ -5,12 +5,12 @@ import { FetchError } from 'ofetch'
 const ID = '[0-9a-f-]{36}'
 const PERMIS: [string, RegExp][] = [
   ['GET', /^me$/],
-  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits)$/],
-  ['DELETE', /^session$/],
-  ['GET', /^(jobs|keys|key-requests|messages|subscribers)$/],
-  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages)/${ID}|jobs/${ID}/share)$`)],
+  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits|codes\/check)$/],
+  ['DELETE', /^(session|me)$/],
+  ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts)$/],
+  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts)/${ID}|jobs/${ID}/share)$`)],
   ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|result|dashboard|share))?$`)],
-  ['POST', new RegExp(`^jobs/${ID}/(decisions|questions|compare|share)$`)],
+  ['POST', new RegExp(`^(jobs/${ID}/(decisions|questions|compare|share)|accounts/${ID}/block)$`)],
 ]
 /* La réponse de l'assistant arrive par morceaux : elle est transmise de même. */
 const AU_FIL = 'questions'
@@ -27,12 +27,7 @@ export default defineEventHandler(async (event) => {
   const chemin = getRouterParam(event, 'chemin') ?? '', methode = event.method
   if (!PERMIS.some(([m, forme]) => m === methode && forme.test(chemin)))
     return repondre(refus(404, 'not_found', 'Adresse inconnue.'))
-  // Un autre site ne peut pas agir à la place du propriétaire. S'ajoute au cookie SameSite=Strict.
-  if (methode !== 'GET') {
-    const origine = getHeader(event, 'origin')
-    if (!origine || URL.parse(origine)?.host !== getRequestHost(event))
-      return repondre(refus(403, 'wrong_origin', 'Cette demande ne vient pas du site.'))
-  }
+  if (methode !== 'GET' && !vientDuSite(event)) return repondre(refus(403, 'wrong_origin', 'Cette demande ne vient pas du site.'))
   if (!analyseUrl || !analyseSecret)
     return repondre(refus(503, 'unavailable', 'Le serveur d\'analyse n\'est pas relié à ce site.'))
 
@@ -49,8 +44,7 @@ export default defineEventHandler(async (event) => {
       baseURL: analyseUrl, method: methode as 'GET', query: methode === 'GET' ? getQuery(event) : undefined, body,
       responseType: chemin === AU_FIL ? 'stream' : 'arrayBuffer', timeout: 25_000, retry: 0, ignoreResponseError: true, redirect: 'manual',
       headers: {
-        'X-Relay-Secret': analyseSecret,
-        'X-Visitor-IP': getHeader(event, 'x-real-ip') ?? getRequestIP(event) ?? 'inconnue',
+        ...entetesRelais(event, analyseSecret),
         ...(body !== undefined && { 'Content-Type': 'application/json' }),
         // Une valeur inattendue pourrait glisser un autre cookie : elle n'est pas transmise.
         ...(session && /^[\w-]{20,200}$/.test(session) && { Cookie: `tamis_session=${session}` }),

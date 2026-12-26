@@ -51,6 +51,8 @@ export default defineNuxtConfig({
     // Relais vers l'API d'analyse : le secret ne quitte jamais le serveur.
     analyseUrl: analyse,
     analyseSecret: '',
+    // La boîte qui envoie les codes de connexion. Réglée chez Vercel : NUXT_COURRIER_ADRESSE et NUXT_COURRIER_MOT_DE_PASSE.
+    courrier: { hote: 'smtp.gmail.com', port: 465, adresse: '', motDePasse: '' },
     public: { filesUrl: api, analyseUrl: analyse },
   },
   routeRules: {
@@ -62,6 +64,8 @@ export default defineNuxtConfig({
     '/analyses/**': prive,
     '/cles': prive,
     '/messages': prive,
+    '/comptes': prive,
+    '/compte': prive,
     '/comparer': prive,
     '/partage': prive,
     '/etude-de-cas': { prerender: true },
