@@ -1557,15 +1557,15 @@
   "title": "Assistant du site",
   "url": "https://github.com/Romeo-Kouame/tamis/blob/main/docs/02-TRD.md#assistant-du-site",
   "page": "",
-  "text": "POST /v1/questions, réservé au relais du site (absent de la documentation publique).\n\n- Modèle openai/gpt-oss-20b : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (groq-assistant), avec les mêmes plafonds.\n- La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, numéros des passages utilisés. Un texte avec une adresse web, ou sans source valable, est rejeté.\n- 12 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.\n- IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.",
+  "text": "POST /v1/questions, réservé au relais du site (absent de la documentation publique).\n\n- Modèle openai/gpt-oss-20b : Groq compte chaque modèle à part (vérifié sur le compte le 25 décembre), l'assistant ne prend donc rien au quota des analyses. Son compteur est séparé (groq-assistant), avec les mêmes plafonds.\n- La réponse suit un schéma strict : réponse connue ou non, texte de 900 caractères au plus, numéros des passages utilisés. Un texte avec une adresse web, ou sans source valable, est rejeté.\n- 30 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.\n- IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.",
   "questions": [
-   "Quelle URL doit-on appeler pour poser une question ?",
-   "Quel modèle d'IA alimente le service ?",
-   "Est-ce que mon quota personnel est affecté par les réponses ?",
-   "Combien de requêtes puis-je envoyer chaque heure ?",
-   "Que se passe-t-il si le moteur d'IA est indisponible ?"
+   "Comment accéder à l'API ?",
+   "Est-ce que je peux poser plus de 30 questions par heure ?",
+   "Quel modèle est utilisé et ça compte-t-il dans mon quota ?",
+   "Quelle taille maximale a la réponse ?",
+   "Que se passe-t-il si le service est hors ligne ?"
   ],
-  "vectors": "DRvr4PzkBfXsAe3v9woY8w0ICQAB9Pf36vkD9vgDCPr++v/7Cg78AAvt9wgK7+8R+f718f0I7P0qAv0BBP0Q8AoACfj48O78+v0C/P78/wj79PPy+QQH9P71D/j+CPXy+QkH+QUB/P8GDQv5/fwB+fT3AP0ABfz79wIAAP74EAYODuH4AwAV7Orz8AD4+wra/A8MAQn/+PDxCwL88/j+8fP++gz2AvkM8gXxB/EM8ff7/fr7/ATy/R4HDe/+9gMGDvH5BfLp8/r7Bgv4A+4ECAX//gcCAwX+9voABQP28/XyDf74EPQEAPoG/+4IAPbv9PD5+fUD9g8E+Qn5CfYKCe319fTuB+wB3gHw7gUEB/QYAQT1AAXw8+0VB//4DvzoAPvy+e8I8/YA7A8B/QwG9/8WAfP4BfYY+wL/Cg/5EO4DBvoFDfUA+xj49/oJF/4G+vT/8gUKBAcADRAOCAf4+vj9A/4F+PQM/PIT+vT2CwL79gMC+QLx+P0OAgsIBgcBBRIH7Q/sEALr+vcNCBP+7RMPBQEH8AIF8QoNBAf3FPACGxAV/xcOCfwH/fAg+OoTEf4EBRTx8wQU/gIF9QEE9P7/Cvb+//H89gEEAAYC/ffs//X1/gED/fX4BPn69/P6/Aj9/wD7AwEMD/j6AgAO/PTyBfYF/P4V+wQO/wX3FAD/HAIHBfkE/vrq6foM9wb6CBcb/xD57gLjAwz5/AIO9AX9CgwNHvn1CPfyARgDBhr6+AD3AQbvBxr49v0N9xT9FPIB+wD16+7uDwv5BPP1+/IA/e8DBhX/Bv0FAgAK/P79+wb/+v4C/AUFAPgLBfj8/AEE/PkLAgr3BP4ECu8C9Nv+9ADw9gLy8fT2BBMO8xAMAPzvAQL/4BYN+Qzp5vMFD//x3/z/ABH9//gJ+AD6BQEDAvn+BhQIDv0ABgUJ/wME6w3u+wTyAf7x/gIEA/gPDvn6+QkAE+wOAQcF/Af4D/sK//oR9wUNBQUVAQH5EwX3/wcH+QcBBPsBAAQGBP4A"
+  "vectors": "DRzs3/3kBPbsAuzv9wkY8w0ICAEB8/b26/gD9/cFCPr++v/6Cw/9AAzs9wgK7u4R+f728f0J7P0qAv0CBf4Q8QoBCvr58O78+f4B/f77/wj89PPy+QQH8/72EPj/B/Xy+QoG+QUA+wAHDgv5/vsD+fX4APwBBf369QQBAP/4Dwb7EvrqBgEP8uYRAfDxCRr1AQMJGgwZ6wf2DxAE/PH18PoE9vX7CP4D+evrAwQGEQAF9Pz68fLuBhD8Dgjz/ekFAv8A/fAQ5/D0CgAAAPEBAf79/PwF6Pz2AAYD/QkLAwHv+vn68f/zCw/9CQj7/v4C8/kDAPX99/X28QX+/gcAAvsX6/b68wTy8+vpAvoD/usLEgINAwvt7gMDAursDvoD+PwE8v8UBwQGBRIHDwH4APzw+vUHDOryDgnu/AoHCAAUAwIFBO7r9f39BfsFAv4DAP7+/vAIDALlAwkKDfj57fwO//4V9gUGAQny8Qf0+gP09QQADQr6A/4MEQEP8Avw9RPw6gfp///n6uLuAQ326wbuAvYI6gr08hgL9/cMEfgGAvr6AvsFBAoD8/kdCvwJ8Qv+AAcIAPwZ+/75BfAH/Pf2+wT58f4AA/QU+AD7APL65Ozw9gMTAQ34BfwBBvv1+g8A8gUDAQQMCgL3APf/AfL3/wH9/f71/wIFAAXxAQrrDeX/9fjzBvEDCvYEBg/7+fkH9BXc9O0G/QP68/ELDATxCRj0/PHwAwkB/g3+CwwIAfkJBAr69BP7A+8EBAzz/gf49/f3+wPvBgMI5wL6Afz+8O34Bvz1AgME7wH79uoDCff1BgD4+w78++QD+xAC7vj48vL69wfwDgoFDQAA/PkB4urq6v/59QTr7gr+C/YKCRf66BT+9Pf9COHsCfr9BQ387wAYEQUEBPwV/Pz+BQcCBuoB//kFDfv9Avr2DAcL+wnx9gT5AAj++/gCAf0GDQj7/AL/9wQNEBoOAgbx+vX5BewACPUQ+wELCvj0DvoA/Qb/AgEDAwIIGvAG/Qf9"
  },
  {
   "id": "02-TRD#recherche-dans-la-documentation-rag",
