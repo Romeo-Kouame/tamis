@@ -123,6 +123,7 @@ export interface VueEnsemble {
   daily: { day: string, visits: number, jobs: number, keys: number, accounts: number }[]
   todo: { key_requests: number, messages: number, errors: number }
   funnel: { visits: number, asked: number, granted: number, active: number }
+  sources: { source: string, visits: number }[], sources_since: string | null
   health: { completed: number, failed: number, waiting: number, seconds: number | null }
   ai: { calls: number, max_calls: number, tokens: number, max_tokens: number } | null
 }

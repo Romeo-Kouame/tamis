@@ -208,6 +208,22 @@ test('le propriétaire arrive sur son tableau de bord et fait passer une annonce
   await p.getByRole('button', { name: /^Retirer/ }).waitFor({ state: 'detached' })
 })
 
+test('un lien marqué compte la visite au bon endroit, puis perd sa marque', async () => {
+  const contexte = await navigateur.newContext({ reducedMotion: 'reduce' }), visiteur = await contexte.newPage()
+  // Le site ne compte pas les robots : celui-ci se fait passer pour une personne.
+  await contexte.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }))
+  const envoi = visiteur.waitForResponse(r => r.url().endsWith('/api/v1/visits') && r.request().method() === 'POST')
+  await visiteur.goto(`${SITE}/demo?de=linkedin&vue=decisions`)
+  await visiteur.waitForURL(u => !u.searchParams.has('de') && u.searchParams.get('vue') === 'decisions')
+  const reponse = await envoi
+  assert.deepEqual([reponse.status(), reponse.request().postDataJSON()], [204, { source: 'linkedin' }])
+  await contexte.close()
+  await p.goto(`${SITE}/tableau-de-bord`)
+  const origines = p.getByRole('region', { name: 'D\'où viennent vos visiteurs' })
+  await origines.locator('ol').getByText('LinkedIn').waitFor()
+  await origines.getByText('/?de=whatsapp').waitFor()
+})
+
 test('une erreur du site arrive au propriétaire, sans ce que le visiteur a écrit', async () => {
   const visiteur = await navigateur.newPage()
   await visiteur.goto(`${SITE}/demo`)

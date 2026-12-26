@@ -280,13 +280,13 @@
   ]
  },
  "fiche#compteur-de-visites-et-cookies": {
-  "mark": "fb7c2969d862",
+  "mark": "2e661cf46fb4",
   "questions": [
-   "Est-ce que mon passage est enregistré ?",
-   "Je veux désactiver le traçage, comment faire ?",
-   "Le total s’affiche sans traceurs ?",
-   "Puis-je changer d’avis plus tard ?",
-   "Quel lien me permet de gérer les traceurs ?"
+   "Le site compte-t-il les consultations sans recourir aux petits fichiers ?",
+   "Puis-je refuser l’analyse précise et la réactiver plus tard ?",
+   "Quels groupes de plateformes sont affichés pour indiquer la provenance des visiteurs ?",
+   "De quelle façon le créateur obtient-il les totaux de provenance sans identifier les utilisateurs ?",
+   "Quel lien permet de modifier mon consentement à la collecte détaillée ?"
   ]
  },
  "fiche#le-site-est-lent-ou-ne-répond-pas": {
@@ -380,13 +380,13 @@
   ]
  },
  "confidentialite#quand-vous-visitez-le-site": {
-  "mark": "745432aaef6c",
+  "mark": "1c46a6fa7bca",
   "questions": [
-   "Quel type de données mon ordinateur envoie-t-il au serveur ?",
-   "Est-ce que mon adresse IP est conservée longtemps ?",
-   "Comment le site évite-t-il de compter deux fois ma visite le même jour ?",
-   "Les informations collectées sont-elles partagées avec d’autres services ?",
-   "Y a-t-il des traces stockées sur mon téléphone ?"
+   "L’hébergeur enregistre-t-il mon adresse réseau et le navigateur utilisé ?",
+   "Est-ce que mon appareil garde des traces de ma consultation ?",
+   "Comment le serveur évite-t-il de compter deux fois la même personne en une journée ?",
+   "Quels agrégats de provenance sont conservés quotidiennement sans lier à mon identité ?",
+   "Que se passe-t-il si je refuse les petits fichiers concernant la provenance ?"
   ]
  },
  "confidentialite#quand-une-page-plante": {
@@ -980,13 +980,23 @@
   ]
  },
  "01-PRD#f23-tableau-de-bord-du-propriétaire-et-annonces": {
-  "mark": "751ee822812e",
+  "mark": "28a7b2d84084",
   "questions": [
-   "Peux-tu voir le nombre de consultations des 30 derniers jours ?",
-   "Comment fermer la notification d’annonce ?",
-   "Où sont affichées les demandes d’accès en attente ?",
-   "Quel pourcentage de la part du quota IA est déjà consommé ?",
-   "Est-ce que le tableau montre les documents analysés ?"
+   "Quels indicateurs clés sont affichés pour les 7, 30 ou 90 derniers jours ?",
+   "Puis-je voir les demandes de clé en attente et leurs liens ?",
+   "Où apparaît la bannière de notification et comment la fermer ?",
+   "Comment les consultations provenant d’applications non signalées sont-elles comptabilisées via les paramètres d’URL ?",
+   "Quels chiffres de performance du moteur IA sont présentés dans la section santé ?"
+  ]
+ },
+ "01-PRD#f23-tableau-de-bord-du-propriétaire-et-annonces~2": {
+  "mark": "845226243464",
+  "questions": [
+   "Le tableau de bord révèle-t-il le contenu des fichiers ?",
+   "Puis-je accéder aux questions posées par un utilisateur ?",
+   "Est-ce que les actions d’une personne sont suivies ?",
+   "Quels éléments restent cachés pour protéger la confidentialité ?",
+   "Y a-t-il une façon de voir les réponses individuelles dans le tableau de bord ?"
   ]
  },
  "01-PRD#6-place-de-lia": {
@@ -1610,13 +1620,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#2-vue-densemble": {
-  "mark": "98f954817d17",
+  "mark": "5f0ceae483f9",
   "questions": [
-   "Quelle table stocke les échecs de connexion ?",
-   "Où sont enregistrées les utilisations quotidiennes du modèle IA ?",
-   "Quel tableau contient les demandes de clé ?",
-   "Les usagers sont-ils liés aux visites quotidiennes ?",
-   "Les notifications sont-elles reliées aux autres tables ?"
+   "Les tables listées sont-elles toutes autonomes ?",
+   "Puis-je supposer qu’il n’y a pas de relations entre login_failures et events_daily ?",
+   "Quels noms de collections stockent les informations sur les annonces ?",
+   "Dans le modèle de données, comment les enregistrements de visites quotidiennes sont-ils séparés des sources ?",
+   "Est-ce que le tableau « browser_errors » dépend d’une autre entité ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables": {
@@ -1640,13 +1650,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~3": {
-  "mark": "508b5b47eedf",
+  "mark": "ea4b7490ed77",
   "questions": [
-   "Qu’est-ce qui est enregistré chaque jour pour les requêtes de clé ?",
-   "Comment voir les messages affichés sur le site ?",
-   "Où sont stockées les identifiants temporaires des usagers ?",
-   "Quel compteur montre le trafic à l’accueil ?",
-   "Comment le système différencie deux profils d’un même ami ?"
+   "Quelles données sont conservées quotidiennement ?",
+   "Comment publier une annonce sur le site ?",
+   "Quel type d’identifiant est enregistré pour chaque visiteur ?",
+   "Où sont stockées les visites provenant d’autres plateformes ?",
+   "Comment le système différencie-t-il deux clés appartenant au même ami ?"
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
@@ -1730,13 +1740,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation": {
-  "mark": "d5cf2ac9e71b",
+  "mark": "dcd1ba3d1eec",
   "questions": [
    "Combien de temps les fichiers restent-ils accessibles ?",
-   "Quand les réponses aux contrôles sont-elles supprimées ?",
-   "Quelle est la durée de conservation des rapports d’analyse ?",
-   "Après combien d’heures les jetons expirés disparaissent-ils ?",
-   "Si je me désabonne, que devient mon inscription à la newsletter ?"
+   "Que se passe-t-il si ma session expire après 24 h ?",
+   "Quelle est la durée de vie d’un code de connexion ?",
+   "Comment les statistiques d’utilisation sont-elles archivées ?",
+   "Quel délai s’applique aux liens partagés ?"
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation~2": {

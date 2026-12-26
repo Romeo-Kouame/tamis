@@ -68,6 +68,13 @@ const parcours = computed(() => {
   })
 })
 
+/* --- D'où ils viennent --- */
+const origines = computed(() => {
+  const s = vue.value?.sources ?? [], total = s.reduce((t, o) => t + o.visits, 0)
+  return s.map(o => ({ id: o.source, nom: ORIGINES[o.source as Origine] ?? o.source, n: o.visits, part: o.visits / total }))
+})
+const LIENS = (['whatsapp', 'linkedin', 'facebook', 'email', 'cv'] as const).map(id => ({ id, nom: ORIGINES[id], adresse: `${SITE}/?de=${id}` }))
+
 /* --- La santé du service --- */
 const tempsDe = (s: number) => s < 60 ? `${nombre(Math.max(1, Math.round(s)))}\u00a0s` : `${nombre(Math.round(s / 60))}\u00a0min`
 const quotas = computed(() => {
@@ -165,6 +172,24 @@ const etatDe = (a: Annonce) => a.id === affichee.value ? 'Affichée' : Date.pars
         </div>
       </section>
 
+      <section aria-labelledby="t-origines">
+        <h2 id="t-origines">D'où viennent vos visiteurs</h2>
+        <div class="duo">
+          <div>
+            <ol v-if="origines.length" class="parcours">
+              <li v-for="o in origines" :key="o.id"><p><strong>{{ o.nom }}</strong><span class="num"><b>{{ nombre(o.n) }}</b><small>{{ nombre(Math.round(o.part * 100)) }}&nbsp;%</small></span></p><i aria-hidden="true"><i :style="{ width: `max(6px, ${o.part * 100}%)` }" /></i></li>
+            </ol>
+            <p v-else class="calme vide">Aucune visite à montrer pour l'instant. La prochaine s'affichera ici.</p>
+            <p class="muet petit">{{ vue.sources_since ? `Compté depuis le ${dateLongue(`${vue.sources_since}T12:00:00Z`)}. ` : '' }}« Origine inconnue » : l'adresse a été tapée, ou l'application n'a rien dit.</p>
+          </div>
+          <div class="liens">
+            <h3>Des liens qui disent d'où l'on vient</h3>
+            <p>WhatsApp et les e-mails cachent souvent l'origine d'une visite. Partagez ces liens : chacun est compté au bon endroit.</p>
+            <ul><li v-for="l in LIENS" :key="l.id" class="secret"><div><strong>{{ l.nom }}</strong><code>{{ l.adresse.replace('https://', '') }}</code></div><BoutonCopier :texte="l.adresse" :aria-label="`Copier le lien pour ${l.nom}`" /></li></ul>
+          </div>
+        </div>
+      </section>
+
       <div class="duo">
         <section aria-labelledby="t-parcours">
           <h2 id="t-parcours">Du visiteur à l'utilisateur</h2>
@@ -256,6 +281,11 @@ h3 { font-size: 19px; line-height: 1.35; }
 :is(.parcours li, .quota) > i { display: block; height: 14px; border-radius: 7px; background: var(--brume); overflow: hidden; }
 :is(.parcours li, .quota) > i > i { display: block; height: 100%; border-radius: 7px; background: var(--s1); transition: width .6s var(--sortie); }
 .quota > i > .plein { background: var(--s2); }
+.duo > div { display: grid; align-content: start; gap: 20px; }
+.vide { background: var(--brume); }
+.liens li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; border-top: 1px solid var(--trait); }
+.liens li > div { display: grid; gap: 2px; min-width: 0; }
+.liens code { color: var(--gris); font-size: 15px; overflow-wrap: anywhere; }
 .sante > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--trait); }
 .sante dd { font-size: 22px; font-weight: 700; }
 .mal dd { color: var(--err); }

@@ -63,6 +63,29 @@ def test_the_period_before(tamis: Tamis) -> None:
     assert tamis.http.get("/v1/overview?days=8", headers=owner).status_code == 422
 
 
+def test_where_visits_come_from(tamis: Tamis) -> None:
+    owner = tamis.owner()
+
+    def visit(address: str, body: dict[str, str] | None = None) -> int:
+        headers = {**RELAY, "X-Visitor-IP": address}
+        return int(tamis.http.post("/v1/visits", headers=headers, json=body).status_code)
+
+    assert (see(tamis, owner)["sources"], see(tamis, owner)["sources_since"]) == ([], None)
+    for n, source in enumerate(("whatsapp", "whatsapp", "linkedin")):
+        assert visit(f"1.1.1.{n}", {"source": source}) == 204
+    assert visit("1.1.1.1", {"source": "search"}) == 204  # déjà venu : la première origine reste
+    assert visit("2.2.2.2") == 204  # une page ouverte avant la mise à jour n'envoie rien
+    # Une adresse ne peut pas passer pour une origine.
+    assert visit("3.3.3.3", {"source": "https://exemple.org/page"}) == 422
+    seen = see(tamis, owner)
+    assert seen["sources"] == [
+        {"source": "whatsapp", "visits": 2}, {"source": "direct", "visits": 1},
+        {"source": "linkedin", "visits": 1},
+    ]  # fmt: skip
+    assert seen["sources_since"] == seen["daily"][-1]["day"]
+    assert seen["visits"]["now"] == 4
+
+
 def test_only_for_the_owner(tamis: Tamis) -> None:
     awa = tamis.key()
     for path in ("/v1/overview", "/v1/announcements"):

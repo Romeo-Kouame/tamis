@@ -37,7 +37,7 @@ erDiagram
   jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily`, `browser_errors`, `events_daily` et `announcements` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily`, `browser_errors`, `events_daily`, `visits_sources` et `announcements` sont indépendantes.
 
 ## 3. Tables
 
@@ -63,6 +63,7 @@ erDiagram
 | `announcements` | Une annonce affichée sur le site | Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes |
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
+| `visits_sources` | Les visites d'un jour venues d'une famille de sites | Un mot d'une liste fermée (`whatsapp`, `search`…), jamais une adresse |
 
 **Une seule table `clients`** : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.
 
@@ -185,7 +186,7 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Totaux des demandes et des comptes par jour | Conservés, sans donnée personnelle |
 | Inscrits aux nouvelles | Jusqu'à la désinscription |
 | Empreintes des visiteurs | Le jour même, effacées à la purge suivante |
-| Total des visites par jour | Conservé, sans donnée personnelle |
+| Total des visites par jour, et par origine | Conservé, sans donnée personnelle |
 | Sauvegardes chiffrées de la base | 14 jours |
 
 - **Purge quotidienne** : effacer les fichiers, puis passer la tâche en `expired`. Si l'effacement échoue, la tâche reste à purger le lendemain.
