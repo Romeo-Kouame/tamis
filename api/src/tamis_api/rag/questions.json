@@ -50,13 +50,33 @@
   ]
  },
  "fiche#ce-quon-obtient-à-la-fin": {
-  "mark": "a737e4dad4c7",
+  "mark": "050e70034c1d",
   "questions": [
-   "Quel résultat obtient-on à la fin ?",
-   "Puis-je télécharger les données nettoyées ?",
-   "Puis-je obtenir un document PDF ?",
-   "Comment voir les graphiques sur mobile ?",
-   "Où se trouve le journal des modifications ?"
+   "Qu'est-ce qui est produit à la fin?",
+   "Puis-je obtenir un tableau de bord que je peux manipuler?",
+   "Est-ce qu'un rapport PDF est créé automatiquement?",
+   "Comment récupérer les données nettoyées?",
+   "Y a-t-il un historique des modifications appliquées?"
+  ]
+ },
+ "fiche#exporter-vers-powerpoint-ou-en-image": {
+  "mark": "04b06fc9a67d",
+  "questions": [
+   "Comment exporter les résultats en diapos?",
+   "Est-ce que je peux modifier les graphiques dans PowerPoint?",
+   "Quel format d'image est disponible pour les graphiques?",
+   "Y a-t-il un bouton pour sauvegarder un graphique?",
+   "Chaque décision apparaît-t-elle sur une slide séparée?"
+  ]
+ },
+ "fiche#réutiliser-le-même-nettoyage-chaque-mois": {
+  "mark": "33bf223fde19",
+  "questions": [
+   "Peut-on garder les réglages d'un nettoyage précédent?",
+   "Si je coche 'Retenir ces choix', que se passe-t-il pour le fichier suivant?",
+   "Dois-je valider à nouveau les corrections proposées?",
+   "Existe-t-il un moyen d'effacer les paramètres mémorisés?",
+   "Les colonnes sont-elles reconnues automatiquement chaque mois?"
   ]
  },
  "fiche#poser-une-question-sur-un-résultat": {
@@ -369,6 +389,16 @@
    "Y a-t-il des traces stockées sur mon téléphone ?"
   ]
  },
+ "confidentialite#quand-une-page-plante": {
+  "mark": "8118694fed94",
+  "questions": [
+   "Que se passe-t-il quand une page plante?",
+   "Est-ce que mon adresse IP est stockée avec le rapport d’erreur?",
+   "Quelles données sont masquées dans le signalement?",
+   "Combien de temps l’erreur reste-t-elle dans le système?",
+   "Pourquoi l’adresse IP est-elle utilisée uniquement pour limiter les signalements?"
+  ]
+ },
  "confidentialite#quand-vous-utilisez-la-démo": {
   "mark": "ea402bdfb397",
   "questions": [
@@ -470,23 +500,23 @@
   ]
  },
  "confidentialite#quand-vous-envoyez-un-fichier": {
-  "mark": "f889f2757df6",
+  "mark": "2341147e3fd7",
   "questions": [
-   "Où sont-ils stockés les fichiers que j’envoie ?",
-   "Combien de temps mes résultats restent-ils accessibles ?",
-   "Puis-je supprimer mon analyse avant les 7 jours ?",
-   "Quelles informations sont-elles transmises à Groq quand j’utilise l’IA ?",
-   "L’administrateur peut-il lire le contenu de mon fichier ?"
+   "Combien de temps mes fichiers restent-ils accessibles?",
+   "Puis-je supprimer mes données avant les 7 jours?",
+   "Quelles informations sont conservées dans la base de données?",
+   "Les sauvegardes contiennent-elles les fichiers eux-mêmes?",
+   "L'administrateur peut-il voir le contenu de mes fichiers?"
   ]
  },
  "confidentialite#quand-vous-envoyez-un-fichier~2": {
-  "mark": "93d79c7e5657",
+  "mark": "7baa96c5a6f3",
   "questions": [
-   "Que fait le serveur quand je n’arrive pas à me connecter ?",
-   "Est-ce que mon adresse IP est enregistrée ?",
-   "Pourquoi garde-t-il une trace de mon IP ?",
-   "Cette donnée sert-elle à quoi exactement ?",
-   "La trace d’IP reste-t-elle longtemps ?"
+   "Quelles informations sont réellement envoyées à Groq ?",
+   "Est-ce que mes lignes de données sont conservées quelque part ?",
+   "Puis-je transmettre des données personnelles sans problème ?",
+   "Que se passe-t-il si je me trompe de mot de passe à plusieurs reprises ?",
+   "Comment limitent-ils le nombre d’essais de connexion ?"
   ]
  },
  "confidentialite#cookies-et-mesure-des-visites": {
@@ -610,13 +640,13 @@
   ]
  },
  "API#les-étapes-avec-curl~2": {
-  "mark": "74bd8113d7a3",
+  "mark": "ed7c2ac262fa",
   "questions": [
-   "Que signifie chaque état du traitement ?",
-   "Comment obtenir les conclusions détaillées ?",
-   "Quel niveau de certitude est indiqué ?",
-   "Où télécharger les données nettoyées ?",
-   "Comment accéder aux résumés chiffrés ?"
+   "Quel statut indique qu’une tâche attend dans la file ?",
+   "Comment récupérer les décisions et leurs preuves ?",
+   "Est-il possible d’obtenir le résultat au format CSV pour Excel ?",
+   "Que signifie le niveau de confiance affiché ?",
+   "Comment connaître la cause d’un échec de traitement ?"
   ]
  },
  "API#les-étapes-avec-curl~3": {
@@ -647,6 +677,16 @@
    "Comment obtenir la liste des onglets d'un classeur ?",
    "Quel format utiliser pour corriger les doublons ?",
    "Quelles options permettent de choisir une méthode de remplissage ?"
+  ]
+ },
+ "API#valider-les-corrections~2": {
+  "mark": "386e3485b3f5",
+  "questions": [
+   "Comment garder les réponses d’un même fichier chaque mois ?",
+   "Que renvoie l’appel GET /v1/jobs/ID/recipe ?",
+   "Comment repérer les nouvelles corrections qui n’apparaissent pas encore ?",
+   "Que veut dire la valeur null dans la réponse du serveur ?",
+   "Quelle requête permet d’effacer toutes les recettes enregistrées ?"
   ]
  },
  "API#aller-plus-loin-avec-un-résultat": {
@@ -800,13 +840,13 @@
   ]
  },
  "01-PRD#f8-export": {
-  "mark": "7d044d700388",
+  "mark": "247a209eea29",
   "questions": [
-   "Sous quels formats puis-je télécharger les données nettoyées ?",
-   "Le rapport PDF inclut-il les graphiques et les décisions ?",
-   "Où trouver le suivi des changements ?",
-   "Le fichier de log est-il en texte lisible ?",
-   "Puis-je obtenir les résultats en JSON ?"
+   "Which formats can I download the cleaned data in, such as comma-separated values or a columnar file?",
+   "Do I receive a summary document that shows goals, standards, fixes, charts and choices?",
+   "Is there a slide deck with pictures of the charts included?",
+   "Will a change log be provided in a JavaScript Object Notation file?",
+   "Can I download the report in a portable document format?"
   ]
  },
  "01-PRD#f9-api": {
@@ -899,6 +939,36 @@
    "Que devient un profil inactif pendant douze mois ?"
   ]
  },
+ "01-PRD#f20-présentation-powerpoint-et-images": {
+  "mark": "2841bbc94ee4",
+  "questions": [
+   "What sections does the slide deck contain?",
+   "How are the charts in the deck made editable?",
+   "In which image format are the curve and bar visuals saved, and what naming details are included?",
+   "Does the system automatically generate the slide deck from the analysis?",
+   "Can I change the words, hues, and figures directly in the slides?"
+  ]
+ },
+ "01-PRD#f21-réutiliser-un-nettoyage": {
+  "mark": "3a373fda6c87",
+  "questions": [
+   "Will the tool remember the previous settings for a similar file?",
+   "If a new file shares most columns with an old one, does it auto-fill the previous answers?",
+   "Do I have to approve every fix, or can the system apply them on its own?",
+   "What happens if the system is unsure about merging data entries?",
+   "Can I delete a saved template, and does it disappear after a year if unused?"
+  ]
+ },
+ "01-PRD#f22-erreurs-chez-les-visiteurs": {
+  "mark": "cdefa89929df",
+  "questions": [
+   "What information is sent to the site owner when a page crashes?",
+   "Are user details like email or account included in the crash report?",
+   "Where can I see a list of different errors that occurred?",
+   "Will I get an email notification if a new error appears after midnight?",
+   "Does the system record which browser and page section caused the problem?"
+  ]
+ },
  "01-PRD#6-place-de-lia": {
   "mark": "d73dde6c42f4",
   "questions": [
@@ -970,33 +1040,33 @@
   ]
  },
  "02-TRD#3-stack": {
-  "mark": "c08eee83d5f6",
+  "mark": "a5b6d00dacf3",
   "questions": [
-   "Quel langage est retenu pour le moteur principal ?",
-   "Quel système de base de données gère la mémoire et le débordement ?",
-   "Quel format de fichier intermédiaire est choisi pour la compacité ?",
-   "Quel module lit rapidement les fichiers Excel ?",
-   "Quelle bibliothèque crée les PDF sans dépendances natives ?"
+   "Which programming language powers the core engine?",
+   "What database system handles temporary tables without extra services?",
+   "Which library is used for creating slide decks with editable charts?",
+   "How are large data sets managed to avoid running out of memory?",
+   "What tool converts analysis results into portable document files without extra system dependencies?"
   ]
  },
  "02-TRD#3-stack~2": {
-  "mark": "db8f8a589a81",
+  "mark": "69e171620590",
   "questions": [
-   "Quel format utilise-t-on pour les diagrammes ?",
-   "Je développe avec Vue, quelles animations sont disponibles ?",
-   "Est-ce que la bibliothèque Three.js se charge uniquement si le navigateur le supporte ?",
-   "Comment les icônes sont-elles importées dans le projet ?",
-   "Quel outil de test est employé pour les scripts côté serveur ?"
+   "Quel outil front-end est employé pour l’affichage ?",
+   "Est-ce que les pages sont générées à l’avance pour le SEO ?",
+   "Quel format graphique est préféré, le vecteur ou le raster ?",
+   "Quel moteur 3D est utilisé, lourd ou léger ?",
+   "Les animations sont-elles chargées via une bibliothèque externe ?"
   ]
  },
  "02-TRD#3-stack~3": {
-  "mark": "cf6e8149d59c",
+  "mark": "8483e31cdc9d",
   "questions": [
-   "Quels linters sont activés ?",
-   "Je veux savoir si le typage statique est utilisé, comment vérifier ?",
-   "Comment les dépendances sont-elles figées ?",
-   "Quel fichier assure la cohérence des versions ?",
-   "Y a-t-il des contrôles automatiques du code ?"
+   "Comment les e-mails de connexion sont-ils envoyés ?",
+   "Quel jeu d’icônes est intégré dans l’interface ?",
+   "Quel outil sert à vérifier la qualité du code ?",
+   "Quelles suites de tests automatisés sont utilisées ?",
+   "Comment les versions exactes des dépendances sont-elles figées ?"
   ]
  },
  "02-TRD#61-étapes": {
@@ -1090,33 +1160,33 @@
   ]
  },
  "02-TRD#7-api": {
-  "mark": "78aaf00b916b",
+  "mark": "b45244a573f3",
   "questions": [
-   "Comment transmettre un fichier pour analyse ?",
-   "Quel statut obtient-on après avoir soumis la demande ?",
-   "Je veux obtenir le rapport, quelle requête dois-je faire ?",
-   "Comment récupérer le fichier final produit ?",
-   "De quelle manière partager une analyse avec d’autres ?"
+   "Quelle route permet d’ajouter un nouveau fichier à analyser ?",
+   "Comment récupérer la liste de mes analyses en cours ?",
+   "Quel appel donne un aperçu des types détectés dans mon fichier ?",
+   "Comment soumettre les corrections que je veux garder ?",
+   "Y a-t-il une façon de télécharger le résultat final au format JSON ?"
   ]
  },
  "02-TRD#7-api~2": {
-  "mark": "43102ebd3419",
+  "mark": "0d78527478ec",
   "questions": [
-   "Comment créer une nouvelle clé d’accès ?",
-   "Je veux obtenir un token temporaire pour télécharger un fichier, comment faire ?",
-   "Quelle route permet de se déconnecter de toutes les sessions ?",
-   "Quel endpoint utilise-t-on pour bloquer un profil utilisateur ?",
-   "Comment accéder aux pages publiques sans authentification ?"
+   "Comment supprimer définitivement mon compte et toutes mes données ?",
+   "Quelle requête crée un nouveau jeton d’accès unique ?",
+   "Comment voir les clés d’API que je possède ?",
+   "Quelle opération déconnecte tous les appareils en même temps ?",
+   "Comment bloquer un utilisateur depuis l’interface d’administration ?"
   ]
  },
  "02-TRD#7-api~3": {
-  "mark": "c5a7586af00a",
+  "mark": "1a52f6cd3128",
   "questions": [
-   "Comment savoir si le service tourne ?",
-   "Quels statuts ma tâche peut-elle avoir ?",
-   "Que se passe-t-il si j’envoie deux fois la même requête ?",
-   "Comment les erreurs sont-elles présentées ?",
-   "Puis-je filtrer les colonnes avec n’importe quel opérateur ?"
+   "Comment savoir si le service est opérationnel ?",
+   "Quelles sont les différents statuts possibles d’une analyse ?",
+   "Comment éviter d’envoyer deux fois la même tâche ?",
+   "Quel format d’erreur renvoie l’API en cas de problème ?",
+   "Est-ce que je peux filtrer les résultats avec des expressions SQL libres ?"
   ]
  },
  "02-TRD#exécution-des-tâches": {
@@ -1230,43 +1300,53 @@
   ]
  },
  "02-TRD#9-sécurité~3": {
-  "mark": "2d2841b38cd6",
+  "mark": "3e73f963c360",
   "questions": [
-   "Quels scripts sont autorisés sur le site ?",
-   "Comment les liens partagés sont-ils protégés ?",
-   "Combien de fois puis-je demander une clé chaque heure ?",
-   "Qu’obtient-on après s’inscrire ou se désinscrire ?",
-   "Quelles informations sont enregistrées dans les journaux ?"
+   "Comment les programmes sont-ils autorisés sur le site ?",
+   "Quel type de jeton est utilisé pour les liens partagés ?",
+   "Puis-je demander un code d’accès plus souvent que trois fois par heure ?",
+   "Je veux m’enregistrer, quelles limites s’appliquent ?",
+   "Est-ce que la machine enlève les données invisibles avant de les renvoyer ?"
   ]
  },
  "02-TRD#9-sécurité~4": {
-  "mark": "754b4e47077b",
+  "mark": "f6551b36dc9f",
   "questions": [
-   "Comment les dépendances sont-elles tenues à jour ?",
-   "Quel problème connu reste non corrigé ?",
-   "Combien de revues de sécurité ont été faites le 25-12-2026 ?",
-   "Quelles failles ont été corrigées après les premières revues ?",
-   "Quel outil a détecté les défauts manquants ?"
+   "Les graphiques contiennent-ils des calculs cachés ?",
+   "Combien d’anomalies un visiteur peut-il signaler chaque heure ?",
+   "Qu’est-ce qui est enregistré dans les logs ?",
+   "Les schémas du code sont-ils publiés ?",
+   "Comment les modules sont-ils mis à jour automatiquement ?"
   ]
  },
  "02-TRD#9-sécurité~5": {
-  "mark": "5bd425f9d21b",
+  "mark": "a8d1159673c8",
   "questions": [
-   "Est-ce que l'URL partagée révèle des données personnelles ?",
-   "Puis-je dépasser la taille maximale d’un cahier ?",
-   "Un seul code peut-il bloquer toute la file d’attente ?",
-   "Les copies de secours sont-elles signées pour garantir l’intégrité ?",
-   "Comment la feuille de calcul gère-t-elle les séparateurs décimaux différents ?"
+   "Quels défauts ont été corrigés lors de la revue du 25 /12 2026 ?",
+   "Y a-t-il encore une faille liée à Pillow ?",
+   "Combien d’examinateurs automatiques ont participé à l’audit complet ?",
+   "Le hôte d’essai exposait-il des accès inutiles ?",
+   "Quel type de vérification a été ajouté pour chaque problème du serveur ?"
   ]
  },
  "02-TRD#9-sécurité~6": {
+  "mark": "5bd425f9d21b",
+  "questions": [
+   "Une sortie partagée peut-elle contenir des données privées ?",
+   "Combien de tableurs piégés ont contourné les limites de taille ?",
+   "Un code unique peut-il bloquer toute la file d’attente ?",
+   "Les copies sont-elles chiffrées mais non signées ?",
+   "Est-ce que les limites IPv6 sont trop souples ?"
+  ]
+ },
+ "02-TRD#9-sécurité~7": {
   "mark": "9f05f3c7ec3d",
   "questions": [
-   "Pourquoi le site utilise-t-il deux hébergeurs différents ?",
-   "Est-ce que je peux télécharger un gros fichier depuis l’interface ?",
-   "Comment le navigateur garde-t-il mon identité entre les pages ?",
-   "Quel délai de validité a le code temporaire pour les transferts ?",
-   "Quels sites sont autorisés à parler au serveur ?"
+   "Pourquoi les biscuits restent-ils sur le domaine de l’interface ?",
+   "Quel est le délai de validité du code à usage unique ?",
+   "Quel volume maximal les fonctions Vercel acceptent-elles ?",
+   "Le CORS autorise-il uniquement le domaine de l’interface ?",
+   "Comment les requêtes sont-elles redirigées vers l’API ?"
   ]
  },
  "02-TRD#envoi-des-codes": {
@@ -1510,43 +1590,53 @@
   ]
  },
  "05-SCHEMA-BACKEND#2-vue-densemble": {
-  "mark": "787fd6779256",
+  "mark": "5aff60cec35a",
   "questions": [
-   "Les tables sont-elles reliées entre elles ?",
-   "Je me demande si chaque table fonctionne seule.",
-   "Puis-je croiser les infos de login_failures avec visitors ?",
-   "Y a-t-il des relations cachées entre les tables ?",
-   "Chaque tableau agit-il de façon autonome ?"
+   "Quelles tables fonctionnent totalement indépendamment les unes des autres ?",
+   "Les logs de navigation sont-ils liés aux comptes utilisateurs ?",
+   "Peut-on croiser les données de login_failures avec celles des visiteurs ?",
+   "Y a-t-il des dépendances entre les différentes tables ?",
+   "Les statistiques quotidiennes sont-elles isolées des autres jeux de données ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables": {
-  "mark": "5c0ea70c7140",
+  "mark": "c83a1201fb4b",
   "questions": [
-   "Quel champ indique le propriétaire d’un client ?",
-   "Comment la durée de vie d’une session est-elle définie ?",
-   "Où sont conservés les codes de connexion temporaires ?",
-   "Quel statut obtient un job après suppression ?",
-   "Quelle est la validité d’un token d’envoi ou de téléchargement ?"
+   "Quel champ identifie le propriétaire d’un client dans la base ?",
+   "Combien de temps une session reste-elle active avant d’expirer ?",
+   "Comment fonctionne le code de connexion envoyé aux utilisateurs ?",
+   "Que se passe-t-il avec les totaux journaliers lorsqu’un compte est supprimé ?",
+   "Quel type d’information stocke la table job_reviews ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~2": {
-  "mark": "3f3337048608",
+  "mark": "0f16c20170f3",
   "questions": [
-   "Comment le système calcule-il le quota quotidien d’un client ?",
-   "Quel tableau stocke les requêtes de clé ?",
-   "Quelles données sont enregistrées pour chaque visiteur ?",
-   "Que contient le lien de partage d’une analyse ?",
-   "Quel chiffre est conservé dans la table des visites quotidiennes ?"
+   "Quel est le nombre maximal d'entrées qu'un client peut avoir ?",
+   "Combien de temps un jeton d'envoi reste-t-il valable ?",
+   "Est-ce que supprimer une analyse me rend des crédits ?",
+   "Comment sont limitées les requêtes d'IA chaque jour ?",
+   "Combien de liens de partage peut-on créer pour une même analyse ?"
+  ]
+ },
+ "05-SCHEMA-BACKEND#3-tables~3": {
+  "mark": "d9b425cb7303",
+  "questions": [
+   "Comment l'identifiant d'un visiteur change-t-il chaque jour ?",
+   "Quel chiffre est conservé pour le compteur d'accueil ?",
+   "Un même utilisateur avec deux clés est-il considéré comme un seul client ?",
+   "Quel type de donnée est stocké dans la table des visiteurs ?",
+   "Est-ce que les visites quotidiennes sont gardées longtemps ?"
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
-  "mark": "2f3c1b8dc480",
+  "mark": "4cc2df756afb",
   "questions": [
-   "Où sont placés les fichiers d’une tâche ?",
-   "Est-ce que le nom original du fichier est conservé ?",
-   "Quels formats sont produits pour l’export ?",
-   "Comment le CSV gère-t-il les formules ?",
-   "Quelle taille maximale a l’échantillon dans le résultat ?"
+   "Où sont rangés les fichiers d'une tâche ?",
+   "Quel format est utilisé pour le CSV exporté afin d'être compatible Excel français ?",
+   "Comment sont nommés les fichiers d'origine ?",
+   "Quel fichier indique la raison d'un échec ?",
+   "Quel document contient les modifications apportées aux cellules ?"
   ]
  },
  "05-SCHEMA-BACKEND#5-vie-dune-tâche": {
@@ -1620,13 +1710,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation": {
-  "mark": "6491e405e19c",
+  "mark": "de1cafcabe1b",
   "questions": [
-   "Combien de temps les fichiers restent-ils dans le bucket ?",
-   "Quand les réponses aux validations sont-elles supprimées ?",
-   "Quelle est la durée de conservation des comptes inactifs ?",
-   "Les liens de partage expirent-ils après 7 jours maximum ?",
-   "Pendant combien de jours les sauvegardes chiffrées sont-elles gardées ?"
+   "Combien de jours les fichiers et résultats restent-ils dans le stockage ?",
+   "Après combien de temps les jetons expirés sont-ils supprimés ?",
+   "Quelle est la durée maximale de conservation d'un compte inactif ?",
+   "Pendant combien de jours les sauvegardes chiffrées de la base sont-elles conservées ?",
+   "Quel est le délai de suppression des liens de partage ?"
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation~2": {

@@ -30,13 +30,14 @@ erDiagram
   clients  ||--o{ jobs : "lance"
   clients  ||--o{ sessions : "ouvre"
   clients  ||--o{ usage_daily : "consomme"
+  clients  ||--o{ recipes : "retient"
   clients  ||--o{ file_tokens : "obtient"
   jobs     ||--o{ job_reviews : "reçoit"
   jobs     ||--o{ file_tokens : "concerne"
   jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes` et `accounts_daily` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily` et `browser_errors` sont indépendantes.
 
 ## 3. Tables
 
@@ -49,6 +50,7 @@ erDiagram
 | `login_failures` | Un échec de connexion | Adresse IP hachée avec une clé secrète, effacée après 24 heures |
 | `jobs` | Une analyse | État, étape, options, empreinte du fichier, scores, dates |
 | `job_reviews` | Une réponse de validation | Une seule par type : feuille, types, corrections |
+| `recipes` | Les choix retenus pour une famille de fichiers | Noms de colonnes, types et réponses ; une fusion n'est gardée que par son empreinte. 20 au plus par client |
 | `file_tokens` | Un droit d'envoi ou de téléchargement | Valable 5 minutes, supprimé dès son utilisation |
 | `usage_daily` | Les analyses d'un client pour un jour | Sert au quota. Supprimer une analyse ne rend pas de crédit. |
 | `llm_usage_daily` | Les appels d'IA d'un jour | Sert à s'arrêter avant le quota de Groq |
@@ -56,6 +58,7 @@ erDiagram
 | `key_requests` | Une demande de clé | Nom, e-mail et usage prévu ; une seule par e-mail |
 | `messages` | Un message de la page Contact | Nom, e-mail et texte ; absent des sauvegardes |
 | `subscribers` | Un inscrit aux nouvelles | Seulement l'e-mail et la date ; absent des sauvegardes |
+| `browser_errors` | Une erreur différente vue sur le site | Message masqué, partie de la page, navigateur, nombre de fois ; ni adresse ni compte ; absente des sauvegardes |
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 
@@ -83,7 +86,7 @@ Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origi
 | `result.json`, `cube.json` | Analyses, décisions, bilan du nettoyage, matrice des liens et échantillon de 400 lignes au plus ; puis cube du tableau de bord |
 | `changes.parquet` | Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant |
 | `error.json` | Cause d'un échec, telle qu'affichée |
-| `clean.csv`, `export.parquet`, `report.pdf`, `journal.json` | Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes. |
+| `clean.csv`, `export.parquet`, `report.pdf`, `slides.pptx`, `journal.json` | Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes. |
 
 ## 5. Vie d'une tâche
 
@@ -174,6 +177,8 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Codes de connexion | 10 minutes utiles, effacés par la purge après un jour |
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
 | Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
+| Choix de nettoyage retenus | Jusqu'à leur oubli, ou un an sans servir |
+| Erreurs du site | Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition |
 | Inscrits aux nouvelles | Jusqu'à la désinscription |
 | Empreintes des visiteurs | Le jour même, effacées à la purge suivante |
 | Total des visites par jour | Conservé, sans donnée personnelle |

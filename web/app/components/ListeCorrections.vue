@@ -1,18 +1,31 @@
 <script setup lang="ts">
-const { corrections: toutes, colonnes, action = 'Appliquer et analyser', occupe = false } = defineProps<{ corrections: Correction[], colonnes: string[], action?: string, occupe?: boolean }>()
-const emit = defineEmits<{ appliquer: [Reponses] }>()
+const { corrections: toutes, colonnes, action = 'Appliquer et analyser', occupe = false, modele = null, oublier = undefined } = defineProps<{
+  corrections: Correction[], colonnes: string[], action?: string, occupe?: boolean
+  /** Réponses d'un fichier semblable, et de quoi les oublier. Sans elles, la case « Retenir » disparaît : c'est la démo. */
+  modele?: Modele | null, oublier?: () => Promise<void>
+}>()
+const emit = defineEmits<{ appliquer: [Reponses, boolean] }>()
 const sures = computed(() => toutes.filter(c => c.safe))
 const risquees = computed(() => toutes.filter(c => !c.safe))
-/* Aucun choix n'est coché d'avance. */
-const reponses = ref<Record<string, boolean>>({})
-const methodes = ref<Record<string, number>>({})
+/* Aucun choix n'est coché d'avance, sauf ceux que le visiteur a retenus d'un fichier semblable. */
+const repris = computed(() => risquees.value.filter(c => modele?.corrections[c.id]))
+const reponses = ref<Record<string, boolean>>(Object.fromEntries(repris.value.map(c => [c.id, modele!.corrections[c.id]!.accept])))
+const methodes = ref<Record<string, number>>(Object.fromEntries(repris.value.map(c => [c.id, Math.max(0, c.options.findIndex(o => o.method === modele!.corrections[c.id]!.method))])))
+const rappel = ref(repris.value.length > 0), retenir = ref(!!modele)
+function effacer() {
+  reponses.value = {}
+  methodes.value = {}
+  rappel.value = false
+}
 const reste = computed(() => risquees.value.filter(c => !(c.id in reponses.value)).length)
 const appliquer = () => emit('appliquer', Object.fromEntries(risquees.value.map((c) => {
   const accept = reponses.value[c.id] === true, method = c.options[methodes.value[c.id] ?? 0]?.method
   return [c.id, { accept, ...(accept && method && { method }) }]
-})))
+})), retenir.value)
 /* La page prévient avant de perdre des réponses non envoyées. */
-defineExpose({ commence: computed(() => Object.keys(reponses.value).length > 0) })
+const etat = () => JSON.stringify([reponses.value, methodes.value])
+const depart = etat()
+defineExpose({ commence: computed(() => etat() !== depart) })
 function toutRefuser() {
   for (const c of risquees.value) reponses.value[c.id] ??= false
 }
@@ -30,11 +43,13 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
     <h2>{{ risquees.length ? 'À valider' : 'Rien à valider' }}</h2>
     <p v-if="risquees.length" class="muet">Ces corrections changent le sens des données. Tamis ne les applique jamais sans votre accord. Un mot souligné de points s'explique : survolez-le ou touchez-le.</p>
     <p v-else class="muet">Aucune correction ne change le sens de vos données. Vous pouvez lancer l'analyse.</p>
+    <RappelChoix v-if="modele && oublier && rappel" class="repris" :modele="modele" :nombre="repris.length" :oublier="async () => { await oublier!(); retenir = false; effacer() }" @effacer="effacer" />
     <ol v-if="risquees.length" class="liste">
       <li v-for="c in risquees" :key="c.id" :class="{ oui: reponses[c.id] === true, non: reponses[c.id] === false }">
         <div class="quoi">
           <h3><MotAide :mot="c.kind">{{ c.title }}</MotAide></h3>
           <p class="muet">{{ c.reason }}</p>
+          <p v-if="rappel && modele?.corrections[c.id]" class="petit muet">Comme la dernière fois : {{ modele.corrections[c.id]!.accept ? 'acceptée' : 'refusée' }}.</p>
           <fieldset v-if="c.options.length > 1">
             <legend class="cache">Méthode</legend>
             <label v-for="(o, i) in c.options" :key="o.method" :data-aide="estMot(o.method) ? o.method : undefined"><input type="radio" :name="c.id" :checked="(methodes[c.id] ?? 0) === i" @change="methodes[c.id] = i"> {{ o.label }}</label>
@@ -59,6 +74,7 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
       <dl><div v-for="c in sures" :key="c.id"><dt><MotAide :mot="c.kind">{{ c.title }}</MotAide></dt><dd class="muet">{{ c.reason }}</dd></div></dl>
     </details>
 
+    <label v-if="oublier && risquees.length" class="retenir"><input v-model="retenir" type="checkbox">Retenir ces choix pour mon prochain fichier du même modèle</label>
     <div class="barre-action">
       <p v-if="risquees.length" role="status">
         <span class="progres" aria-hidden="true"><i :style="{ transform: `scaleX(${1 - reste / risquees.length})` }" /></span>
@@ -87,12 +103,13 @@ input { width: 18px; height: 18px; margin: 0; accent-color: var(--action); }
 s, .exemples strong { transition: color .3s, opacity .3s; overflow-wrap: anywhere; }
 s { color: var(--gris); }
 .oui strong { color: var(--ok); }
-.oui s { opacity: .55; }
-.non strong { opacity: .4; font-weight: 400; }
+.oui s { font-weight: 400; }
+.non strong { color: var(--gris); font-weight: 400; }
 .non s { color: var(--encre); font-weight: 700; text-decoration: none; }
 .choix { display: flex; gap: 8px; }
 .choix .btn { width: 104px; padding: 0; }
 .choix .btn[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: var(--fond); }
+.repris { margin-top: 20px; }
 summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 summary::before { content: "+"; width: 20px; }
 [open] > summary::before { content: "−"; }

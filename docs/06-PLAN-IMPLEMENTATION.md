@@ -176,6 +176,7 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Simulateur, mode présentation, comparaisons qui changent de forme
 - [x] Résumé du fichier, explications au survol, frise de la démo, contact et nouvelles
 - [x] Comptes par e-mail : code à 6 chiffres, 5 analyses par jour, page « Comptes » du propriétaire
+- [x] Présentation PowerPoint, images des graphiques, choix de nettoyage retenus, erreurs du site signalées
 - [ ] Régler la boîte d'envoi dans Vercel (propriétaire), puis essayer un vrai code
 
 **Terminé quand** : chaque nouveauté a son parcours automatique dans un vrai navigateur.

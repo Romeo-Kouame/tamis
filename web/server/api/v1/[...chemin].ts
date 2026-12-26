@@ -5,11 +5,11 @@ import { FetchError } from 'ofetch'
 const ID = '[0-9a-f-]{36}'
 const PERMIS: [string, RegExp][] = [
   ['GET', /^me$/],
-  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits|codes\/check)$/],
+  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits|browser-errors|codes\/check)$/],
   ['DELETE', /^(session|me)$/],
-  ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts)$/],
-  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts)/${ID}|jobs/${ID}/share)$`)],
-  ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|result|dashboard|share))?$`)],
+  ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts|browser-errors)$/],
+  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts|browser-errors|recipes)/${ID}|jobs/${ID}/share)$`)],
+  ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|recipe|result|dashboard|share))?$`)],
   ['POST', new RegExp(`^(jobs/${ID}/(decisions|questions|compare|share)|accounts/${ID}/block)$`)],
 ]
 /* La réponse de l'assistant arrive par morceaux : elle est transmise de même. */

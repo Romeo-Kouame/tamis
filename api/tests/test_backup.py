@@ -71,8 +71,8 @@ def test_back_up_then_restore(
     )  # fmt: skip
     tamis.sql("INSERT INTO llm_usage_daily (provider, calls, tokens) VALUES ('groq', 3, 900)")
     tamis.sql(
-        "INSERT INTO recipes (client_id, signature, file_name, columns, corrections)"
-        " SELECT id, sha256('a'), 'été.csv', '{montant,\"a,b\"}', '[{\"key\": 1}]' FROM clients"
+        "INSERT INTO recipes (client_id, file_name, columns, corrections)"
+        " SELECT id, 'été.csv', '{montant,\"a,b\"}', '[{\"key\": 1}]' FROM clients"
     )
     tamis.sql("INSERT INTO visits_daily (day, visits) VALUES ('2026-12-25', 7)")
 

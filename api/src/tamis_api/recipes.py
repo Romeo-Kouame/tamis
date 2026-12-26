@@ -5,7 +5,6 @@ noms de colonnes et des réponses vont en base. Une fusion cite des valeurs : el
 empreinte.
 """
 
-import hashlib
 import json
 from typing import Any
 from uuid import UUID
@@ -53,7 +52,7 @@ def remember(
     shared: Services, client: UUID, job: UUID, file: str, answer: TypesAnswer | CorrectionsAnswer
 ) -> None:
     columns = _columns(shared, job)
-    plain = sorted({plain_name(c["name"]) for c in columns})
+    plain = {plain_name(c["name"]) for c in columns}
     if isinstance(answer, TypesAnswer):
         part, content = "types", json.dumps(answer.model_dump(exclude={"kind", "remember"}))
     else:
@@ -64,13 +63,21 @@ def remember(
             if (key := _key(shared, question, names))
         ]
         part, content = "corrections", json.dumps(kept)
-    signature = hashlib.sha256(json.dumps(plain).encode()).digest()
     with shared.database.client(client) as db:
+        # Un seul modèle par famille de fichiers, même si une colonne s'ajoute en route. Il garde le
+        # nom du fichier dont viennent ses corrections.
+        if known := _closest(db, plain):
+            name = file if part == "corrections" else known["file_name"]
+            db.execute(
+                f"UPDATE recipes SET file_name = %s, columns = %s, {part} = %s,"  # noqa: S608
+                " updated_at = now() WHERE id = %s",
+                [name, sorted(plain), content, known["id"]],
+            )
+            return
         db.execute(
-            f"INSERT INTO recipes (client_id, signature, file_name, columns, {part})"  # noqa: S608
-            " VALUES (%s, %s, %s, %s, %s) ON CONFLICT (client_id, signature) DO UPDATE SET"
-            f" file_name = excluded.file_name, updated_at = now(), {part} = excluded.{part}",
-            [client, signature, file, plain, content],
+            f"INSERT INTO recipes (client_id, file_name, columns, {part})"  # noqa: S608
+            " VALUES (%s, %s, %s, %s)",
+            [client, file, sorted(plain), content],
         )
         db.execute(
             "DELETE FROM recipes WHERE id IN"

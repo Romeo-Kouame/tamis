@@ -30,15 +30,14 @@ CREATE INDEX browser_errors_age ON browser_errors (last_seen);
 CREATE TABLE recipes (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   client_id   uuid NOT NULL REFERENCES clients ON DELETE CASCADE,
-  signature   bytea NOT NULL CHECK (octet_length(signature) = 32),
   file_name   text NOT NULL,
   columns     text[] NOT NULL,
   types       jsonb NOT NULL DEFAULT '{}',
   corrections jsonb NOT NULL DEFAULT '[]',
-  updated_at  timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (client_id, signature)
+  updated_at  timestamptz NOT NULL DEFAULT now()
 );
-CREATE INDEX recipes_age ON recipes (updated_at);
+CREATE INDEX recipes_client ON recipes (client_id, updated_at DESC);
+CREATE INDEX recipes_age    ON recipes (updated_at);
 
 ALTER TABLE browser_errors ENABLE ROW LEVEL SECURITY;
 ALTER TABLE recipes        ENABLE ROW LEVEL SECURITY;

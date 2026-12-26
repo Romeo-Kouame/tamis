@@ -52,6 +52,7 @@ En local, le même code utilise PostgreSQL dans Docker, un dossier du disque et 
 | API | FastAPI, Pydantic | Validation et documentation automatiques | Django : trop large |
 | Accès à la base | psycopg 3 ; Alembic pour les migrations | Requêtes SQL directes, visibles et peu nombreuses | SQLAlchemy sur le serveur : mémoire en plus, sans besoin réel |
 | File de tâches | Table PostgreSQL | Pas de service en plus | Redis et Celery |
+| PowerPoint | python-pptx | Vrais graphiques, modifiables ; licence MIT | Images collées : figées et illisibles pour un lecteur d'écran |
 | PDF | fpdf2, graphiques dessinés en vectoriel | Pas de dépendance système sous Windows ; léger en mémoire | WeasyPrint : bibliothèques natives |
 | Interface | Vue 3 avec Nuxt 4, TypeScript | Choix du propriétaire ; pages publiques générées à l'avance, bon pour la démo et le référencement | Vue seul : ni pages prégénérées ni relais serveur intégrés |
 | Graphiques | SVG et moteur Canvas maison (`toile.ts`), `d3-hierarchy` pour les surfaces | Chaque forme garde son identité et glisse d'une disposition à l'autre | Apache ECharts : plus lourd et transitions moins libres |
@@ -270,7 +271,8 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/jobs/{id}` | État et étape en cours |
 | `GET /v1/jobs/{id}/preview` | Aperçu et types détectés |
 | `GET /v1/jobs/{id}/corrections` | Corrections proposées |
-| `POST /v1/jobs/{id}/decisions` | Feuille choisie, types corrigés, corrections acceptées ou refusées |
+| `POST /v1/jobs/{id}/decisions` | Feuille choisie, types corrigés, corrections acceptées ou refusées, et choix à retenir (`remember`) |
+| `GET /v1/jobs/{id}/recipe`, `DELETE /v1/recipes/{id}` | Réponses retenues d'un fichier semblable, ou `null` ; les oublier |
 | `GET /v1/jobs/{id}/result` | Résultat JSON |
 | `GET /v1/jobs/{id}/dashboard` | Cube du tableau de bord (section 6.6) |
 | `POST /v1/jobs/{id}/query` | Chiffres du cube, filtrés par le serveur |
@@ -288,7 +290,8 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/accounts`, `POST /v1/accounts/{id}/block`, `DELETE /v1/accounts/{id}` | Voir, bloquer ou supprimer un compte (propriétaire) |
 | `GET /v1/key-requests`, `DELETE /v1/key-requests/{id}` | Lire et effacer les demandes de clé (propriétaire) |
 | `GET /v1/messages`, `DELETE /v1/messages/{id}`, `GET /v1/subscribers` | Lire et effacer les messages, lire les inscrits aux nouvelles (propriétaire) |
-| `POST /v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits` | Pages publiques : seul le relais du site peut les appeler |
+| `GET /v1/browser-errors`, `DELETE /v1/browser-errors/{id}` | Lire et effacer les erreurs vues par les visiteurs (propriétaire) |
+| `POST /v1/browser-errors`, `/v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits` | Pages publiques : seul le relais du site peut les appeler |
 | `GET /health` | État du service |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
@@ -390,15 +393,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 164 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 173 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 90 % | 91 % |
-| Par sens seulement | 71 % | 69 % |
+| Par mots seulement | 90 % | 94 % |
+| Par sens seulement | 75 % | 66 % |
 | Les deux | 92 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies font à peine mieux que les mots seuls : une question de plus sur le premier jeu, autant sur le second. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 
@@ -426,6 +429,9 @@ Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et
 | Lien partagé | Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après `#`, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections |
 | Demande de clé | Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus |
 | Contact et nouvelles | Mêmes protections : 3 messages et 6 inscriptions par heure et par adresse, 200 messages et 5 000 inscrits au plus. L'inscription et la désinscription répondent toujours la même chose : elles ne disent à personne qui est inscrit |
+| Présentation PowerPoint | Chaque graphique contient un petit classeur : une valeur qui commence par « = » y reste un texte, jamais une formule ni un lien |
+| Erreurs des visiteurs | 20 signalements par heure et par adresse, 200 erreurs différentes au plus. Le serveur masque les textes cités, les adresses et les longs nombres. L'e-mail d'alerte ne contient qu'un nombre, car son ticket est public. Les plans du code (« source maps ») ne sont pas publiés |
+| Choix retenus | Des noms de colonnes et des réponses. Une fusion cite des valeurs : seule son empreinte, calculée avec un secret absent de la base, est gardée |
 | Journaux | Identifiants et durées seulement, jamais de données ni de clés |
 | Dépendances | Alertes et mises à jour automatiques par Dependabot |
 

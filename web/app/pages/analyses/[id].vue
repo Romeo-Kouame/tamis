@@ -16,6 +16,15 @@ if (connu) setTimeout(() => relie.value = false, 900)
 const tache = ref<Tache>(), souci = ref(''), occupe = ref(false), dort = ref(false)
 const feuilles = ref<string[]>(), feuille = ref('')
 const apercu = shallowRef<Apercu>(), propositions = shallowRef<Propositions>()
+/* Les choix d'un fichier semblable. Sans réponse, on s'en passe : ils ne font que préremplir. */
+const modele = shallowRef<Modele | null>(null)
+const chercherModele = () => appeler<Modele | null>(`jobs/${id}/recipe`).catch(() => null)
+async function oublier() {
+  await appeler(`recipes/${modele.value!.id}`, { method: 'DELETE' })
+  modele.value = null
+  await nextTick()
+  haut.value?.focus({ preventScroll: true })
+}
 const resultat = shallowRef<Resultat>(), cube = shallowRef<Cube>()
 useSeoMeta({ title: () => tache.value ? tache.value.objective || tache.value.file.name : connu || 'Analyse', robots: 'noindex' })
 
@@ -32,9 +41,10 @@ async function montrer(t: Tache) {
       feuilles.value = (await appeler<{ sheets: string[] }>(`jobs/${id}/preview`)).sheets
       feuille.value = ''
     }
-    else if (t.waiting_for === 'types') apercu.value = await appeler<Apercu>(`jobs/${id}/preview`)
+    else if (t.waiting_for === 'types') [apercu.value, modele.value] = await Promise.all([appeler<Apercu>(`jobs/${id}/preview`), chercherModele()])
     else if (t.waiting_for === 'corrections') {
-      const [a, p] = await Promise.all([appeler<Apercu>(`jobs/${id}/preview`), appeler(`jobs/${id}/corrections`)])
+      const [a, p, m] = await Promise.all([appeler<Apercu>(`jobs/${id}/preview`), appeler(`jobs/${id}/corrections`), chercherModele()])
+      modele.value = m
       apercu.value = a
       propositions.value = propre<Propositions>(p)
     }
@@ -100,6 +110,7 @@ onBeforeRouteLeave(to => to.path === '/connexion' || !enSuspens() || confirm('Vo
 /* --- Fichiers et suppression --- */
 const FICHIERS = [
   { id: 'pdf', titre: 'Rapport', quoi: 'Décisions, graphiques, qualité et corrections, prêts à partager.', format: 'PDF', nom: 'rapport.pdf' },
+  { id: 'pptx', titre: 'Présentation', quoi: 'Une diapo par décision, avec sa preuve. Textes et graphiques se modifient dans PowerPoint.', format: 'PowerPoint', nom: 'presentation.pptx' },
   { id: 'csv', titre: 'Données propres', quoi: 'Le fichier nettoyé, à ouvrir dans Excel.', format: 'CSV', nom: 'donnees-propres.csv' },
   { id: 'parquet', titre: 'Données propres, pour un programme', quoi: 'Les mêmes lignes avec leurs types, pour Python, R ou DuckDB.', format: 'Parquet', nom: 'donnees-propres.parquet' },
   { id: 'journal', titre: 'Journal des corrections', quoi: 'Chaque correction proposée, appliquée ou refusée, avec sa raison.', format: 'JSON', nom: 'journal.json' },
@@ -203,13 +214,13 @@ const titre = computed(() => {
       </form>
 
       <div v-else-if="tache.waiting_for === 'types' && apercu" class="pile">
-        <VerifierColonnes ref="colonnes" :apercu="apercu" :occupe="occupe" @continuer="r => repondre({ kind: 'types', ...r })" />
+        <VerifierColonnes ref="colonnes" :apercu="apercu" :occupe="occupe" :modele="modele" :oublier="oublier" @continuer="r => repondre({ kind: 'types', ...r })" />
         <section><h2>Les premières lignes</h2><ApercuFichier :apercu="apercu" /></section>
       </div>
 
       <div v-else-if="tache.waiting_for === 'corrections' && propositions" class="pile">
         <ScoreQualite :qualite="propositions.quality" />
-        <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" @appliquer="r => repondre({ kind: 'corrections', corrections: r })" />
+        <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" :modele="modele" :oublier="oublier" @appliquer="(r, remember) => repondre({ kind: 'corrections', corrections: r, remember })" />
       </div>
 
       <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" v-model:souci="echec" :resultat="resultat" :cube="cube" :fichiers="FICHIERS" :en-cours="enCours" :questions="`jobs/${id}/questions`" :ia="tache.ai" @telecharger="telecharger" />

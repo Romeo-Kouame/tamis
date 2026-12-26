@@ -130,6 +130,19 @@ const puces = computed(() => [
   ...(selection.value.periode ? [{ cle: 'periode', nom: `De ${nomPeriode(selection.value.periode[0])} à ${nomPeriode(selection.value.periode[1])}`, retirer: () => choisir({ ...selection.value, periode: null }) }] : []),
   ...cube.dimensions.flatMap(d => (selection.value.valeurs[d.id] ?? []).map(i => ({ cle: `${d.id}-${i}`, nom: `${d.label} : ${nomValeur(d, i)}`, retirer: () => basculer(d.id, i) }))),
 ])
+/* Une image quitte la page : elle dit de quel fichier et de quels filtres elle vient. */
+const source = () => sourceDe(res.source.name, puces.value.map(p => p.nom), lignes.value)
+const afficheCourbe = (): Affiche => ({
+  forme: 'courbe', noms: cube.periods.map(p => periode(p, cube.period, true)), valeurs: courbe.value, depuisZero: mesure.value.role !== 'mean',
+  ecrire: v => ecrire(mesure.value, v, false), source: sourceDe(res.source.name, puces.value.filter(p => p.cle !== 'periode').map(p => p.nom), regrouper(cube, EFFECTIF.id, null, { ...selection.value, periode: null }).get(null)?.lignes ?? 0),
+})
+const afficheBarres = (c: { m: Mesure, barres: Valeur[], choix: number[] }): Affiche => ({
+  forme: 'barres', noms: c.barres.map(b => b.nom), valeurs: c.barres.map(b => b.valeur), vises: c.barres.flatMap((b, k) => c.choix.includes(b.i) ? [k] : []),
+  ecrire: v => ecrire(c.m, v, false), source: source(),
+})
+const afficheTranches = (h: Histogramme): Affiche => ({
+  forme: 'colonnes', noms: h.bins.map(b => nombre(b[0])), valeurs: h.bins.map(b => b[2]), ecrire: v => nombre(v), source: sourceDe(res.source.name, [], res.rows),
+})
 const dernier = computed(() => cube.periods.length - 1)
 function borner(cote: 0 | 1, valeur: number) {
   const [de, a] = selection.value.periode ?? [0, dernier.value]
@@ -182,7 +195,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <div class="planche" :class="`n${cube.period ? cartes.length : 0}`">
       <CadreGraphique
         v-if="cube.period" :titre="`${nomMesure(mesure)} par ${parPeriode}`" :detail="detailMesure(mesure)" :entetes="[cube.time_label ?? 'Période', nomMesure(mesure)]"
-        :lignes="() => courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])"
+        :lignes="() => courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])" :affiche="afficheCourbe"
       >
         <GrapheCourbe
           :valeurs="courbe" :periodes="cube.periods" :unite="cube.period" :role="mesure.role" :choix="selection.periode" :ecrire="v => ecrire(mesure, v)"
@@ -190,7 +203,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
         />
       </CadreGraphique>
         <CadreGraphique
-          v-for="c in cartes" :key="c.d.id" :titre="c.titre" :detail="c.detail" :entetes="c.entetes" :lignes="c.lignes"
+          v-for="c in cartes" :key="c.d.id" :titre="c.titre" :detail="c.detail" :entetes="c.entetes" :lignes="c.lignes" :affiche="forme === 'barres' ? () => afficheBarres(c) : undefined"
         >
           <GrapheFormes
             :forme="forme" :barres="c.barres" :choix="c.choix" :ecrire="v => ecrire(c.m, v, false)" :suites="c.suites" :periodes="cube.periods" :unite="cube.period" :bande="selection.periode"
@@ -207,7 +220,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <div class="grille large">
         <CadreGraphique
           v-if="histogramme" balise="h3" :titre="lier(`Répartition de « ${histogramme.label} »`)" detail="Nombre de lignes par tranche" :entetes="['Tranche', 'Lignes']"
-          :lignes="() => histogramme!.bins.map(b => [`${nombre(b[0], histogramme!.unit)} à ${nombre(b[1], histogramme!.unit)}`, nombre(b[2])])"
+          :lignes="() => histogramme!.bins.map(b => [`${nombre(b[0], histogramme!.unit)} à ${nombre(b[1], histogramme!.unit)}`, nombre(b[2])])" :affiche="() => afficheTranches(histogramme!)"
         >
           <GrapheHistogramme :key="histogramme.measure" :tranches="histogramme.bins" :unite="histogramme.unit" />
         </CadreGraphique>

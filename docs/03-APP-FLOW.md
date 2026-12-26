@@ -32,7 +32,7 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | `/compte` | Analyses restantes, données gardées, suppression | Compte |
 | `/comptes` | Comptes ouverts et leur consommation | Propriétaire |
 | `/cles` | Clés API | Propriétaire |
-| `/messages` | Messages reçus et inscrits aux nouvelles | Propriétaire |
+| `/messages` | Messages reçus, inscrits aux nouvelles et erreurs du site | Propriétaire |
 | Toute autre adresse | Page 404 | Public |
 
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
@@ -212,6 +212,8 @@ Affiche les 20 premières lignes et le type détecté de chaque colonne.
 | Choisir une feuille (si plusieurs) | Relance la lecture et affiche l'aperçu de cette feuille |
 | Changer le type d'une colonne | Affiche combien de valeurs ne pourraient pas être converties |
 | Marquer une colonne comme sensible, ou l'inverse | Une colonne sensible n'est jamais transmise à l'IA, nom compris |
+| « Retenir ces choix pour mon prochain fichier du même modèle » | Vide la première fois. Cochée, elle reste cochée à l'étape suivante et pour les fichiers semblables |
+| Fichier semblable à un précédent | Un bandeau nomme l'ancien fichier ; ses réponses sont déjà placées. « Repartir de zéro » les enlève, « Oublier ces choix » les efface pour toujours |
 | « Continuer » | Lance le diagnostic, puis affiche les corrections |
 
 #### C. Diagnostic et corrections
@@ -219,7 +221,7 @@ Affiche les 20 premières lignes et le type détecté de chaque colonne.
 En haut : score de qualité et détail des quatre critères. Ensuite, deux listes :
 
 1. **Corrections sans risque** : appliquées automatiquement, pour information.
-2. **Corrections à valider** : raison, lignes touchées, exemple avant/après. Aucun choix n'est coché d'avance.
+2. **Corrections à valider** : raison, lignes touchées, exemple avant/après. Aucun choix n'est coché d'avance, sauf ceux que l'utilisateur a retenus d'un fichier semblable.
 
 | Action | Résultat |
 |---|---|
@@ -242,10 +244,11 @@ En haut, « Vos données en bref » raconte le fichier et la boîte de questions
 | **Tableau de bord** | Indicateurs, graphiques et filtres |
 | **Et si ?** | Simulateur : prix, coûts et quantités, total avant et après. Absent si aucune colonne ne s'additionne ou s'il n'y a pas de catégorie |
 | **Qualité** | Score avant et après nettoyage, carte des problèmes, trajet des lignes, journal des corrections avec leurs raisons, corrections refusées |
-| **Exports** | Données propres, rapport PDF, journal |
+| **Exports** | Rapport PDF, présentation PowerPoint, données propres, journal |
 
 | Action ou situation | Résultat |
 |---|---|
+| « Image », au-dessus d'un graphique | Enregistre le graphique en PNG, avec ses filtres |
 | « Voir la preuve » | Ouvre le tableau de bord déjà filtré sur le constat, avec la bonne mesure |
 | « Faire un essai », sous la décision principale | Ouvre « Et si ? » avec la bonne valeur déjà choisie |
 | Déplacer un curseur | Le total, l'écart et les barres suivent aussitôt ; l'essai est gardé dans l'adresse |
@@ -308,6 +311,8 @@ Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une 
 | « Répondre » | Ouvre la messagerie du propriétaire, avec le message d'origine |
 | « Effacer » | Confirmation, puis suppression définitive |
 | « Copier les adresses », « Copier le modèle de message » | Prêts à coller dans la messagerie, adresses en copie cachée ; le modèle contient le lien de désinscription |
+| Erreurs du site : « Copier le détail » | De quoi demander la correction |
+| Erreurs du site : « Effacer » | Retire la ligne ; si l'erreur revient, elle compte comme nouvelle |
 
 ### 4.6 Comptes
 

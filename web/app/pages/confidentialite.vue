@@ -8,6 +8,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <h2>Quand vous visitez le site</h2>
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
     <p>L'accueil affiche un nombre de visites. Pour ne pas compter deux fois la même personne le même jour, notre serveur garde une empreinte de l'adresse IP, qui change chaque jour et est effacée dans la nuit qui suit. <mark>Seul le total reste</mark>. Rien n'est écrit sur votre appareil.</p>
+    <h2 id="erreurs">Quand une page plante</h2>
+    <p>Votre navigateur signale l'erreur à notre serveur : le message technique, la partie de la page, le nom du navigateur et celui du système. Les textes cités et les longs nombres y sont masqués. <mark>Ni votre adresse IP ni votre compte n'y sont attachés</mark> ; l'adresse sert seulement, sur le moment, à limiter le nombre de signalements. L'erreur est effacée une fois corrigée, au plus tard 30 jours après sa dernière apparition.</p>
     <h2>Quand vous utilisez la démo</h2>
     <p>Vos clics et vos filtres restent dans votre navigateur. Les filtres apparaissent dans l'adresse de la page, pour que vous puissiez la partager.</p>
     <h2>Quand vous posez une question à l'assistant</h2>
@@ -39,6 +41,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <ul>
       <li>Le fichier et ses résultats ne sont plus accessibles <mark>7 jours</mark> après l'envoi. Vous pouvez tout effacer avant, avec une seule demande.</li>
       <li>La base de données est copiée chaque nuit, sans vos fichiers. Cette copie est chiffrée et effacée au bout de 14 jours : une trace de votre analyse peut donc y rester jusque-là.</li>
+      <li>Si vous cochez « Retenir ces choix », le serveur garde le nom du fichier, celui des colonnes et vos réponses, <mark>jamais les valeurs du fichier</mark>. Le bouton « Oublier ces choix » les efface. Sinon, ils disparaissent au bout d'un an sans servir. Une trace peut rester 14 jours dans les sauvegardes.</li>
       <li>Chaque compte, comme chaque clé, <mark>ne voit que ses propres analyses</mark>.</li>
       <li>L'auteur de Tamis administre le serveur. Il a techniquement accès aux fichiers, mais ne les consulte pas.</li>
       <li>Si vous laissez cochées les explications par IA, le service Groq reçoit votre question, le nom des colonnes non sensibles et la nature des constats. Il ne reçoit <mark>ni vos lignes ni aucun chiffre</mark> du fichier.</li>

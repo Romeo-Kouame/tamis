@@ -30,7 +30,17 @@ Une analyse automatique peut se tromper : relisez toujours les preuves et le niv
 ## Ce qu'on obtient à la fin
 page: /demo
 
-Un tableau de bord interactif avec des filtres et des graphiques en barres, en courbes ou en nuage de points, les décisions, un rapport PDF, les données propres en CSV ou Parquet, et le journal de chaque correction.
+Un tableau de bord interactif avec des filtres et des graphiques en barres, en courbes ou en nuage de points, les décisions, un rapport PDF, une présentation PowerPoint, les données propres en CSV ou Parquet, et le journal de chaque correction.
+
+## Exporter vers PowerPoint ou en image
+page: /demo
+
+L'onglet « Exports » d'un résultat donne une présentation PowerPoint : une diapo par décision, avec sa preuve et l'action conseillée. Textes et graphiques se modifient dans PowerPoint. Dans le tableau de bord, le bouton « Image » au-dessus d'un graphique l'enregistre en PNG, à coller dans un document ou à envoyer.
+
+## Réutiliser le même nettoyage chaque mois
+page: /documentation
+
+Quand un fichier revient avec les mêmes colonnes, par exemple les ventes de chaque mois, on peut cocher « Retenir ces choix ». Au fichier suivant, Tamis place déjà les mêmes réponses pour les types de colonnes et les corrections. On les vérifie, puis on valide : rien n'est appliqué tout seul. Un bouton permet d'oublier ces choix.
 
 ## Poser une question sur un résultat
 page: /demo

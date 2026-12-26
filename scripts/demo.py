@@ -115,7 +115,8 @@ def main() -> None:
         # L'API répond aux questions des visiteurs sur la même démo.
         shutil.copyfile(folder / "cube.json", ROOT / "api" / "src" / "tamis_api" / "demo_cube.json")
         for internal, public in {
-            "report.pdf": "rapport.pdf", "clean.csv": "donnees-propres.csv",
+            "report.pdf": "rapport.pdf", "slides.pptx": "presentation.pptx",
+            "clean.csv": "donnees-propres.csv",
             "journal.json": "journal.json",
         }.items():  # fmt: skip
             shutil.copyfile(folder / internal, FILES / public)

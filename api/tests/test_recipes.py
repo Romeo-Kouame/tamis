@@ -58,7 +58,9 @@ def test_the_next_file_finds_the_answers(tamis: Tamis, sales: bytes) -> None:
     assert (found["file_name"], found["columns"]) == ("janvier.csv", {"Ville": "text"})
     assert found["sensitive"] == ["Ville"]
     assert found["corrections"] == {}
-    answer(tamis, awa, url, kind="types", columns=found["columns"])
+    # Valider les types met le même modèle à jour : les corrections de janvier restent là.
+    answer(tamis, awa, url, kind="types", columns=found["columns"], remember=True)
+    assert tamis.sql("SELECT count(*), max(file_name) FROM recipes") == [(1, "janvier.csv")]
     filled = recipe(tamis, awa, url)["corrections"]
     kinds = {q["id"]: q["kind"] for q in questions(tamis, awa, url)}
     assert {kinds[id_]: value for id_, value in filled.items()} == {
@@ -119,8 +121,8 @@ def test_nothing_is_kept_unless_asked(tamis: Tamis, sales: bytes) -> None:
 def test_the_oldest_leaves_its_place(tamis: Tamis, sales: bytes) -> None:
     awa = tamis.key()
     tamis.sql(
-        "INSERT INTO recipes (client_id, signature, file_name, columns, updated_at)"
-        " SELECT c.id, sha256(n::text::bytea), n::text, '{}', now() - n * interval '1 day'"
+        "INSERT INTO recipes (client_id, file_name, columns, updated_at)"
+        " SELECT c.id, n::text, '{}', now() - n * interval '1 day'"
         " FROM clients c, generate_series(1, 20) n"
     )
     url = start(tamis, awa, sales)
