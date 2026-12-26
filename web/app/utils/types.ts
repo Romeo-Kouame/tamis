@@ -13,9 +13,12 @@ export type Reponses = Record<string, { accept: boolean, method?: string }>
 export interface Decision {
   id: string, finding: string, title: string, evidence: string, action: string, confidence: Niveau, reasons: string[]
   explanation: string | null
+  /** Une autre mesure dit l'inverse. Absent des analyses anciennes. */
+  mixed?: boolean
   filter: { measure: string, dimension: string | null, value: string | null, period: [string, string] | null }
 }
-export interface Constat { id: string, kind: string, measure: { id: string } | null, other: { id: string } | null, figures: { id: string, label: string, text: string }[] }
+interface MesureConstat { id: string, label: string, role: string, unit: string | null, value: string | null }
+export interface Constat { id: string, kind: string, measure: MesureConstat | null, other: MesureConstat | null, dimension: { id: string, label: string } | null, segment: string | null, figures: { id: string, label: string, text: string }[] }
 export interface Histogramme { type: 'histogram', measure: string, label: string, unit: string | null, bins: [number, number, number][] }
 export interface Entree { id: string, title: string, reason: string, status: 'applied' | 'refused' | 'not_answered', count: number }
 export interface Matrice {
@@ -112,4 +115,15 @@ export interface Modele { id: string, file_name: string, updated_at: string, col
 export interface ErreurSite { id: string, message: string, place: string, page: string, browser: string, times: number, first_seen: string, last_seen: string }
 export interface MessageRecu { id: string, name: string, email: string, body: string, created_at: string }
 export interface Inscrit { email: string, created_at: string }
+export interface Annonce { id: string, text: string, link: string | null, starts_at: string, ends_at: string }
+interface Chiffre { now: number, before: number | null }
+/** Le tableau de bord du propriétaire. */
+export interface VueEnsemble {
+  days: number, since: string, visits: Chiffre, jobs: Chiffre, keys: Chiffre, accounts: Chiffre, own_jobs: number
+  daily: { day: string, visits: number, jobs: number, keys: number, accounts: number }[]
+  todo: { key_requests: number, messages: number, errors: number }
+  funnel: { visits: number, asked: number, granted: number, active: number }
+  health: { completed: number, failed: number, waiting: number, seconds: number | null }
+  ai: { calls: number, max_calls: number, tokens: number, max_tokens: number } | null
+}
 export interface DemandeCle { id: string, name: string, email: string, reason: string, created_at: string }

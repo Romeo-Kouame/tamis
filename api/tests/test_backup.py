@@ -75,6 +75,7 @@ def test_back_up_then_restore(
         " SELECT id, 'été.csv', '{montant,\"a,b\"}', '[{\"key\": 1}]' FROM clients"
     )
     tamis.sql("INSERT INTO visits_daily (day, visits) VALUES ('2026-12-25', 7)")
+    tamis.sql("INSERT INTO events_daily (kind) VALUES ('request')")
 
     answer = tamis.http.post(PATH, headers=HEADERS)
     assert answer.status_code == 200, answer.text
@@ -92,7 +93,7 @@ def test_back_up_then_restore(
             ]
 
     before = everything(tamis.url)
-    assert [len(rows) for rows in before] == [2, 2, 1, 2, 1, 1, 1]
+    assert [len(rows) for rows in before] == [2, 2, 1, 2, 1, 1, 1, 1]
     with psycopg.connect(empty) as db:
         assert admin._restore(db, key[0], file) == 0
     assert everything(empty) == before
@@ -101,7 +102,7 @@ def test_back_up_then_restore(
 def test_an_older_backup_still_opens(
     tamis: Tamis, key: tuple[Path, str], empty: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Faite avant l'ajout du compteur de visites."""
+    """Faite avant l'ajout des compteurs par jour."""
     tamis.key()
     with monkeypatch.context() as before:
         before.setattr(backup, "TABLES", TABLES[:-1])

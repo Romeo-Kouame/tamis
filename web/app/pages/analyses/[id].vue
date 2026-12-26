@@ -115,26 +115,11 @@ const FICHIERS = [
   { id: 'parquet', titre: 'Données propres, pour un programme', quoi: 'Les mêmes lignes avec leurs types, pour Python, R ou DuckDB.', format: 'Parquet', nom: 'donnees-propres.parquet' },
   { id: 'journal', titre: 'Journal des corrections', quoi: 'Chaque correction proposée, appliquée ou refusée, avec sa raison.', format: 'JSON', nom: 'journal.json' },
 ]
-const enCours = ref(''), echec = ref('')
-async function telecharger(f: { id: string, nom?: string }) {
-  if (enCours.value) return
-  enCours.value = f.id
-  echec.value = ''
-  try {
-    const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: { job_id: id, type: f.id } }), () => {})
-    const r = await fetch(`${analyseUrl}/v1/jobs/${id}/files/${f.id}?token=${encodeURIComponent(token)}`)
-    if (!r.ok) throw new Error(String(r.status))
-    const adresse = URL.createObjectURL(await r.blob())
-    const lien = Object.assign(document.createElement('a'), { href: adresse, download: `tamis-${tache.value!.file.name.replace(/\.[^.]+$/, '')}-${f.nom}` })
-    lien.click()
-    setTimeout(() => URL.revokeObjectURL(adresse), 10_000)
-  }
-  catch (e) {
-    echec.value = e instanceof ErreurApi ? texteErreur(e) : 'Le téléchargement a échoué. Réessayez.'
-  }
-  finally {
-    enCours.value = ''
-  }
+const fichiers = computed(() => FICHIERS.map(f => ({ ...f, nom: `tamis-${tache.value!.file.name.replace(/\.[^.]+$/, '')}-${f.nom}` })))
+/* Une adresse à usage court, pour ce fichier seulement. */
+async function chercher(f: { id: string }, dire: (texte: string) => void) {
+  const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: { job_id: id, type: f.id } }), oui => dire(oui ? 'Démarrage du serveur…' : 'Préparation du fichier…'))
+  return `${analyseUrl}/v1/jobs/${id}/files/${f.id}?token=${encodeURIComponent(token)}`
 }
 const confirmation = useTemplateRef('confirmation')
 const avance = computed(() => tache.value?.status === 'queued' || tache.value?.status === 'running')
@@ -223,7 +208,7 @@ const titre = computed(() => {
         <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" :modele="modele" :oublier="oublier" @appliquer="(r, remember) => repondre({ kind: 'corrections', corrections: r, remember })" />
       </div>
 
-      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" v-model:souci="echec" :resultat="resultat" :cube="cube" :fichiers="FICHIERS" :en-cours="enCours" :questions="`jobs/${id}/questions`" :ia="tache.ai" @telecharger="telecharger" />
+      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="fichiers" :chercher="chercher" :questions="`jobs/${id}/questions`" :ia="tache.ai" />
 
       <div v-else-if="tache.status === 'failed'" class="panne">
         <p>{{ tache.error?.message }}</p>

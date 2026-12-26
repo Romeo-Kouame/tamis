@@ -116,9 +116,9 @@ const barre = (v: number | null) => {
 
         <section>
           <h2>Les chiffres</h2>
-          <div class="defile" tabindex="0" role="region" aria-label="Mesures comparées">
+          <CadreTableau nom="Mesures comparées">
             <table>
-              <thead><tr><th scope="col">Mesure</th><th scope="col">Référence</th><th scope="col">À comparer</th><th scope="col">Écart</th></tr></thead>
+              <thead><tr><th scope="col">Mesure</th><th scope="col" class="num">Référence</th><th scope="col" class="num">À comparer</th><th scope="col" class="num">Écart</th></tr></thead>
               <tbody>
                 <template v-for="(m, i) in vue.measures" :key="i">
                   <tr><th scope="row">{{ nomMesure(m) }}<span v-if="m.role === 'mean'" class="muet petit"> en moyenne</span></th><td class="num">{{ ecrire(m, m.before) }}</td><td class="num">{{ ecrire(m, m.after) }}</td><td class="num"><strong>{{ ecart(m, m.change) || 'non calculable' }}</strong></td></tr>
@@ -126,7 +126,7 @@ const barre = (v: number | null) => {
                 </template>
               </tbody>
             </table>
-          </div>
+          </CadreTableau>
         </section>
 
         <section v-if="vue.dimensions.length">
@@ -171,14 +171,7 @@ select { text-overflow: ellipsis; }
 .bilan p { font-size: 18px; }
 .bilan .petit { font-size: 14px; text-align: left; }
 .avis.attente { display: grid; gap: 6px; margin: 0; padding-left: 36px; }
-.defile { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--trait); text-align: right; white-space: nowrap; }
-th:first-child { text-align: left; white-space: normal; }
-thead th { color: var(--gris); font-weight: 400; }
-tbody th { font-weight: 600; }
-.sous th { padding-left: 20px; font-weight: 400; color: var(--gris); }
-th:last-child, td:last-child { padding-right: 0; }
+.sous th { font-weight: 400 !important; color: var(--gris); }
 .reglages { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; }
 .reglages .champ { flex: 0 1 280px; }
 .legende { display: flex; gap: 20px; margin-left: auto; }

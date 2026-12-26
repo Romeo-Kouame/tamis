@@ -54,6 +54,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <ul>
       <li>Votre réponse sur les cookies, pendant six mois, dans le stockage du navigateur. Elle ne nous est jamais envoyée.</li>
       <li>Votre choix de thème clair ou sombre, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.</li>
+      <li>Le numéro de la dernière annonce que vous avez fermée, dans le stockage du navigateur, pour ne pas vous la remontrer. Il ne nous est jamais envoyé.</li>
       <li>Un cookie nommé <code>tamis_session</code>, seulement si vous vous connectez à l'espace privé. Il dure 7 jours au plus et disparaît à la déconnexion.</li>
       <li>Un cookie nommé <code>tamis-essai</code>, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.</li>
     </ul>

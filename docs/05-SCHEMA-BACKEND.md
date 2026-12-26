@@ -37,7 +37,7 @@ erDiagram
   jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily` et `browser_errors` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily`, `browser_errors`, `events_daily` et `announcements` sont indépendantes.
 
 ## 3. Tables
 
@@ -59,6 +59,8 @@ erDiagram
 | `messages` | Un message de la page Contact | Nom, e-mail et texte ; absent des sauvegardes |
 | `subscribers` | Un inscrit aux nouvelles | Seulement l'e-mail et la date ; absent des sauvegardes |
 | `browser_errors` | Une erreur différente vue sur le site | Message masqué, partie de la page, navigateur, nombre de fois ; ni adresse ni compte ; absente des sauvegardes |
+| `events_daily` | Les demandes de clé ou les comptes ouverts d'un jour | Un total : il reste juste quand une demande est effacée ou un compte supprimé |
+| `announcements` | Une annonce affichée sur le site | Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes |
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 
@@ -179,6 +181,8 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
 | Choix de nettoyage retenus | Jusqu'à leur oubli, ou un an sans servir |
 | Erreurs du site | Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition |
+| Annonces | Jusqu'à leur retrait, ou 30 jours après leur fin |
+| Totaux des demandes et des comptes par jour | Conservés, sans donnée personnelle |
 | Inscrits aux nouvelles | Jusqu'à la désinscription |
 | Empreintes des visiteurs | Le jour même, effacées à la purge suivante |
 | Total des visites par jour | Conservé, sans donnée personnelle |

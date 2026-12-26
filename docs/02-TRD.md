@@ -291,7 +291,9 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/key-requests`, `DELETE /v1/key-requests/{id}` | Lire et effacer les demandes de clé (propriétaire) |
 | `GET /v1/messages`, `DELETE /v1/messages/{id}`, `GET /v1/subscribers` | Lire et effacer les messages, lire les inscrits aux nouvelles (propriétaire) |
 | `GET /v1/browser-errors`, `DELETE /v1/browser-errors/{id}` | Lire et effacer les erreurs vues par les visiteurs (propriétaire) |
-| `POST /v1/browser-errors`, `/v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits` | Pages publiques : seul le relais du site peut les appeler |
+| `GET /v1/overview?days=30` | Tableau de bord : totaux par jour, ce qui attend, parcours, santé (propriétaire) |
+| `GET /v1/announcements`, `POST /v1/announcements`, `DELETE /v1/announcements/{id}` | Lister, afficher ou retirer une annonce (propriétaire) |
+| `POST /v1/browser-errors`, `/v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits`, `/v1/announcements/current` | Pages publiques : seul le relais du site peut les appeler |
 | `GET /health` | État du service |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
@@ -393,15 +395,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 173 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 26 décembre 2026, sur 175 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
 | Par mots seulement | 90 % | 94 % |
 | Par sens seulement | 75 % | 66 % |
-| Les deux | 92 % | 91 % |
+| Les deux | 94 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Aucun réglage n'a suivi sa mesure. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : deux questions de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 

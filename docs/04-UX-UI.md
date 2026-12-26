@@ -167,11 +167,13 @@ Un état associe toujours couleur, signe et mot.
 | **Confiance** | Trois points, remplis selon le niveau, suivis du mot : élevée, moyenne, faible. |
 | **Correction** | Titre avec le nombre touché, raison, avant barré, après en gras, « Refuser » et « Accepter » de même poids visuel. |
 | **Score de qualité** | Grand nombre et quatre barres. Pas de cadran. |
-| **Tableau de données** | Police Mono, en-tête fixe. Une valeur manquante s'affiche « vide », en gris. |
+| **Tableau de données** | Police Mono, cases aérées, en-tête et première colonne fixes. « Agrandir le tableau » l'ouvre à la taille de l'écran. Une valeur manquante s'affiche « vide », en gris. |
 | **Fenêtre de dialogue** | Titre en question, conséquence, deux boutons. Départ sur « Annuler ». |
 | **Assistant** | Bouton « Aide » en bas à droite, « ? » seul sur téléphone, absent de la connexion ; il passe au-dessus d'une barre fixe. Le panneau sort du bouton. Questions du visiteur sur fond `brume` à droite, réponses derrière un filet `action`, puis leurs sources à déplier. Trois grains passent la maille pendant l'attente seulement. Les passages trouvés se posent un par un ; ceux qui ne servent pas tombent. |
 | **Message temporaire** | Pour les réussites simples. |
-| **Message d'erreur** | Il s'efface au bout de 5 secondes, avec une barre qui se vide. Le survol ou le clavier l'arrête. Une page qui n'a pas pu se charger garde le sien, avec « Réessayer ». |
+| **Message d'erreur** | Il flotte juste sous le menu, visible depuis n'importe quel endroit de la page. Il s'efface au bout de 5 secondes, avec une barre qui se vide. Le survol ou le clavier l'arrête. Une page qui n'a pas pu se charger garde le sien, avec « Réessayer ». |
+| **Barre de téléchargement** | Elle se remplit dans la ligne du fichier, avec le poids reçu. Taille inconnue : la barre va et vient, sans faux pourcentage. |
+| **Annonce** | Bandeau sous le menu, une phrase, un lien facultatif et « Fermer ». |
 | **Mot expliqué** | Souligné de points, sans icône. Deux phrases dans une bulle, au survol, au clavier ou au toucher. Échap la ferme. |
 | **Frise** | Sept étapes sur une ligne, collée sous le menu. Étape faite, en cours et à venir se distinguent par la forme, pas seulement par la couleur. |
 | **Présenter** | Bouton citron, sous le résumé et à côté des onglets : c'est la meilleure entrée pour comprendre ses données. |
@@ -230,8 +232,8 @@ Un état associe toujours couleur, signe et mot.
 | **Décisions** | Carte citron avec la preuve intégrée | Les autres en dessous, plus discrètes, avec un aperçu réel de leur graphique sur ordinateur |
 | **Tableau de bord** | Indicateurs, puis courbe | Graphiques liés et cliquables, filtres actifs toujours visibles |
 | **Et si ?** | Le total après changement | Curseurs à gauche, barres avant et après à droite ; citron si le total monte, rouge s'il baisse. Sur téléphone, le total reste en vue |
-| **Présentation** | Une phrase et son graphique | Plein écran indigo dans les deux thèmes ; les mêmes 400 grains passent d'un graphique au suivant ; hauteur des colonnes proportionnelle aux valeurs |
-| **Qualité** | Score avant et après | Carte du nettoyage traversée par la maille, trajet des lignes, journal en tableau |
+| **Présentation** | Une phrase et son graphique | Plein écran indigo dans les deux thèmes ; les mêmes 400 grains passent d'un graphique au suivant ; axes nommés et graduations rondes ; hauteur des colonnes proportionnelle aux valeurs |
+| **Qualité** | Score avant et après | Carte du nettoyage traversée par la maille, trois tas de lignes à ouvrir, journal en tableau |
 | **Exports** | Une ligne par fichier | Contenu, format et taille de chaque fichier |
 | **Clés API** | Tableau | Clé nouvelle dans une fenêtre, bouton « Copier » |
 | **404** | Un grain resté sur le tamis | Lien de retour |
@@ -335,4 +337,6 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 3. **Pied de page** : aplat indigo, inscription aux nouvelles, trois groupes de liens.
 4. **Connexion en étapes** : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.
 5. **Analyses restantes** : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.
-6. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.
+6. **Ne pas répéter** : la présentation dit chaque chose une fois. La confiance n'y apparaît que si elle est moyenne ou faible.
+7. **Tableau de bord du propriétaire** : ce qui attend une réponse d'abord, les chiffres ensuite, un seul graphique à la fois.
+8. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique.

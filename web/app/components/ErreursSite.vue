@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* Ce qui a planté dans le navigateur des visiteurs, une ligne par erreur différente. */
-const { appeler } = useApi()
+const { appeler } = useApi(), route = useRoute()
 const erreurs = ref<ErreurSite[]>(), souci = ref('')
 async function charger() {
   souci.value = ''
@@ -11,7 +11,12 @@ async function charger() {
     souci.value = texteErreur(e)
   }
 }
-onMounted(charger)
+/* Venu du tableau de bord : cette partie n'existe qu'après le chargement de la page. */
+const titre = useTemplateRef('titre')
+onMounted(async () => {
+  await charger()
+  if (route.hash === '#erreurs') titre.value?.scrollIntoView({ block: 'start' })
+})
 /* De quoi demander la correction sans rien avoir à comprendre. */
 const detail = (e: ErreurSite) => `Une erreur est survenue sur ${SITE}. Trouve la cause et corrige-la.\nMessage : ${e.message}\nPage : ${e.page}\n${e.place ? `Composant : ${e.place}\n` : ''}Navigateur : ${e.browser}\nVue ${e.times} fois, du ${dateHeure(e.first_seen)} au ${dateHeure(e.last_seen)}.`
 const occupe = ref('')
@@ -34,7 +39,7 @@ async function effacer(e: ErreurSite) {
 
 <template>
   <section>
-    <h2>Erreurs du site</h2>
+    <h2 id="erreurs" ref="titre">Erreurs du site</h2>
     <div v-if="souci" class="avis erreur" role="alert">{{ souci }} <button class="lien" type="button" @click="charger">Réessayer</button></div>
     <p v-if="!erreurs && !souci" class="muet" role="status">Chargement des erreurs…</p>
     <p v-else-if="erreurs && !erreurs.length" class="muet">Aucune erreur signalée. Si la page d'un visiteur plante, vous le verrez ici, et un e-mail vous préviendra la nuit suivante.</p>

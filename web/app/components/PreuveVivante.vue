@@ -173,12 +173,12 @@ onBeforeUnmount(() => taille?.disconnect())
         <button class="lien" type="button" @click="emit('prouver')"><SlidersHorizontal :size="20" :stroke-width="1.75" aria-hidden="true" />{{ explorer }}</button>
       </div>
       <p v-if="ouvert" class="muet petit">{{ decision.evidence }}</p>
-      <div v-if="tableau" class="defile" tabindex="0" role="region" :aria-label="`${nomMesure} par ${dimension.label} et par ${UNITE}`">
+      <CadreTableau v-if="tableau" :nom="`${nomMesure} par ${dimension.label} et par ${UNITE}`">
         <table>
-          <thead><tr><th scope="col">{{ dimension.label }}</th><th v-for="m in mois" :key="m" scope="col">{{ m }}</th><th scope="col">{{ mesure.role === 'sum' ? 'Total' : 'Ensemble' }}</th></tr></thead>
+          <thead><tr><th scope="col">{{ dimension.label }}</th><th v-for="m in mois" :key="m" scope="col" class="num">{{ m }}</th><th scope="col" class="num">{{ mesure.role === 'sum' ? 'Total' : 'Ensemble' }}</th></tr></thead>
           <tbody><tr v-for="l in series" :key="l.i"><th scope="row">{{ l.nom }}</th><td v-for="(v, m) in l.valeurs" :key="m" class="num">{{ ecrire(v, false) }}</td><td class="num"><strong>{{ ecrire(l.total, false) }}</strong></td></tr></tbody>
         </table>
-      </div>
+      </CadreTableau>
     </div>
 
     <svg v-if="cadre.l" class="dessin" :role="ouvert ? undefined : 'img'" :aria-hidden="ouvert" :aria-label="ouvert ? undefined : `${nomMesure}, ${visee.nom}, par ${UNITE}${negatifs ? ` : négatif ${negatifs} fois sur ${N}` : ''}`">
@@ -231,10 +231,6 @@ onBeforeUnmount(() => taille?.disconnect())
 .reperes .vise, .totaux { fill: var(--encre); font-weight: 600; font-variant-numeric: tabular-nums; }
 .bulle { position: absolute; z-index: 2; display: grid; width: max-content; max-width: 220px; padding: 8px 12px; border-radius: 10px; background: var(--encre); color: var(--fond); font-size: 14px; line-height: 1.4; text-align: center; transform: translate(-50%, calc(-100% - 8px)); pointer-events: none; }
 .bulle strong { font-size: 16px; font-variant-numeric: tabular-nums; }
-.defile { overflow-x: auto; background: var(--surface); }
-table { border-collapse: collapse; font-size: 14px; white-space: nowrap; }
-th, td { padding: 8px 12px; border-top: 1px solid var(--trait); text-align: right; }
-th:first-child { text-align: left; }
 @media (max-width: 820px) {
   .contenu { grid-template-columns: minmax(0, 1fr); }
   .zone { min-height: 190px; }

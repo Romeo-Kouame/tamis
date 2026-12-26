@@ -76,6 +76,7 @@ const accord = (n: number, un: string, plusieurs: string) => `${nombre(n)}${'\u0
         <h2 id="titre-carte">Où étaient les problèmes</h2>
         <p>À la réception : {{ accord(totaux[0], 'case à vérifier', 'cases à vérifier') }} et {{ accord(totaux[1], 'case vide', 'cases vides') }}. Après nettoyage : {{ accord(totaux[2], 'case laissée telle quelle', 'cases laissées telles quelles') }} et {{ accord(totaux[3], 'case vide', 'cases vides') }}.</p>
         <p v-if="totaux[3] > totaux[1]" class="muet">Il y a plus de cases vides qu'avant, car des valeurs illisibles ou écartées ont été vidées plutôt que devinées.</p>
+        <div class="rang bulles"><MotAide mot="nettoyer" pastille>Pourquoi nettoyer&nbsp;?</MotAide><MotAide mot="carte" pastille>Comment lire ce dessin&nbsp;?</MotAide></div>
       </div>
       <button class="btn rejouer" type="button" @click="jouer"><RotateCcw :size="20" :stroke-width="1.75" aria-hidden="true" />Revoir le nettoyage</button>
     </div>
@@ -120,4 +121,5 @@ h2 { font-size: clamp(24px, 3vw, 34px); }
 .orange { background: var(--s2); }
 .trou { background: var(--fond); box-shadow: 0 0 0 4px var(--s1); margin-inline: 4px; }
 @media (max-width: 560px) { .noms { max-width: 92px; } .noms li { font-size: 13px; } .corps { gap: 0 12px; } .bornes span { display: none; } .bornes { justify-content: center; } }
+.bulles { margin-top: 14px; gap: 8px; }
 </style>

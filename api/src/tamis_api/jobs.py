@@ -652,6 +652,8 @@ def download(
         headers={
             "Content-Disposition": f'attachment; filename="{label}"',
             "Content-Length": str(size),
+            # La compression retire la ligne du dessus ; le site garde celle-ci pour sa barre.
+            "X-File-Size": str(size),
         },
     )
 

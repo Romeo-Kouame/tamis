@@ -10,7 +10,7 @@ const etape = computed<Etape>(() => ouverts.value === false ? 'motdepasse' : cho
 const email = ref(''), code = ref(''), motDePasse = ref(''), accord = ref(false)
 const occupe = ref(false), dort = ref(false), souci = ref(''), attente = ref(0)
 const forme = useTemplateRef('forme')
-const entrer = () => navigateTo(adresseInterne(route.query.suite), { replace: true })
+const entrer = () => navigateTo(adresseInterne(route.query.suite, compte.value?.kind === 'owner' ? '/tableau-de-bord' : undefined), { replace: true })
 /* Le premier champ vide de l'étape reçoit le clavier. */
 async function viser() {
   await nextTick()
@@ -113,13 +113,12 @@ const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> 
       <label v-if="etape === 'code'" class="champ">Code<input v-model="code" class="code num" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*(\d\s*){6}" title="Les 6 chiffres reçus par e-mail" required maxlength="12"></label>
       <label v-if="etape === 'regles'" class="accord"><input v-model="accord" type="checkbox" required><span>J'ai 16 ans ou plus, ou l'accord de mes parents. J'accepte les <a href="/conditions" target="_blank" rel="noopener">conditions</a> et la <a href="/confidentialite#compte" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
       <button class="btn citron" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? TEXTES[etape].encours : TEXTES[etape].action }}</button>
-      <!-- Une seule ligne à la fois sous le bouton : le panneau garde sa taille, et la page ne défile pas. -->
-      <AvisErreur v-if="souci" v-model="souci" />
-      <p v-else-if="dort" class="note" role="status">Le serveur s'endort quand personne ne l'utilise. Il répond en général en moins d'une minute.</p>
+      <p v-if="dort" class="note" role="status">Le serveur s'endort quand personne ne l'utilise. Il répond en général en moins d'une minute.</p>
       <p v-else-if="etape === 'code'" class="note duo"><button type="button" :disabled="!!attente || occupe" @click="renvoyer">{{ attente ? `Renvoyer dans ${attente} s` : 'Renvoyer un code' }}</button><button type="button" @click="aller('email')">Changer d'adresse</button></p>
       <p v-else-if="etape === 'regles'" class="note">Vous pourrez supprimer votre compte à tout moment.</p>
       <p v-else-if="ouverts" class="note duo"><button v-if="etape === 'email'" type="button" @click="aller('motdepasse')">J'ai un mot de passe</button><button v-else type="button" @click="aller('email')">Recevoir un code par e-mail</button><NuxtLink to="/demo">Voir la démo</NuxtLink></p>
       <p v-else class="note">Pas de compte ? <NuxtLink to="/demo">Voyez la démo</NuxtLink> ou <NuxtLink to="/demander-une-cle">demandez une clé</NuxtLink>.</p>
+      <AvisErreur v-model="souci" />
     </form>
   </div>
 </template>

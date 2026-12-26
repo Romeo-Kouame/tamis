@@ -23,6 +23,7 @@ from tamis_api import (
     helpdesk,
     jobs,
     members,
+    overview,
     purge,
     recipes,
     results,
@@ -188,6 +189,7 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     v1.include_router(members.router)
     v1.include_router(contact.router)
     v1.include_router(browser_errors.router)
+    v1.include_router(overview.router)
     v1.include_router(purge.router)
     v1.include_router(helpdesk.router)
     v1.include_router(visits.router)
@@ -207,6 +209,6 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
         allow_origins=[settings.web_origin],
         allow_methods=["GET", "POST"],
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
-        expose_headers=["X-Request-ID", "Retry-After"],
+        expose_headers=["X-Request-ID", "Retry-After", "X-File-Size"],
     )
     return app

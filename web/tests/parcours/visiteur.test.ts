@@ -88,7 +88,7 @@ test('un mot souligné s\'explique au survol et au clavier', async () => {
   await aller('/demo?vue=corrections')
   const bulle = page.getByRole('tooltip')
   // La bulle se ferme si la page défile : l'amener à l'écran d'abord, la survoler ensuite.
-  const doublons = page.getByRole('button', { name: /^Supprimer 13 doublons/ }).first()
+  const doublons = page.getByRole('button', { name: /^Pourquoi, et que choisir\s\? Supprimer 13 doublons/ }).first()
   await doublons.scrollIntoViewIfNeeded()
   await page.waitForTimeout(400)
   await doublons.hover()

@@ -29,6 +29,7 @@ OLD_ROWS = (
     "DELETE FROM file_tokens WHERE expires_at < now()",
     "DELETE FROM login_codes WHERE created_at < now() - interval '1 day'",
     "DELETE FROM browser_errors WHERE last_seen < now() - interval '30 days'",
+    "DELETE FROM announcements WHERE ends_at < now() - interval '30 days'",
     "DELETE FROM recipes WHERE updated_at < now() - interval '1 year'",
     "DELETE FROM accounts_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
     # Un compte oublié pendant un an disparaît. Ses analyses sont parties depuis longtemps.

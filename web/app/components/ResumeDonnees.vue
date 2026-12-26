@@ -20,7 +20,7 @@ const copie = passages.map(p => `${p.titre}\n${p.texte}`).join('\n\n')
     <div class="rang">
       <button class="btn citron" type="button" @click="emit('presenter')"><Presentation :size="22" :stroke-width="2" aria-hidden="true" />Présenter</button>
       <BoutonCopier :texte="copie" nom="Copier le résumé" />
-      <p class="petit muet">« Présenter » reprend tout, un écran à la fois : le fichier, chaque décision avec sa preuve, puis l'essentiel à retenir.</p>
+      <p class="petit muet">« Présenter » reprend tout, un écran à la fois : le fichier, chaque décision avec sa preuve, puis par où commencer.</p>
     </div>
   </section>
 </template>

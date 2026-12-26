@@ -138,7 +138,7 @@ onBeforeUnmount(() => arret?.abort())
       </div>
     </div>
 
-    <AvisErreur v-model="erreur" class="erreur" />
+    <AvisErreur v-model="erreur" />
 
     <Transition name="resultat">
       <section v-if="resultat" class="resultat">
@@ -182,7 +182,6 @@ header p { max-width: 62ch; font-size: 18px; }
 .contour { box-shadow: none; background: none; border-color: #aab1ff; color: #fff; }
 .contour:hover { background: #ffffff1f; }
 .commande :focus-visible { outline-color: #fff; }
-.erreur { padding: 14px 18px; border-radius: 10px; background: var(--err-f); color: var(--err); }
 
 .resultat { display: grid; gap: 10px; padding: clamp(20px, 3vw, 36px); border-radius: 18px; background: var(--citron); color: var(--sur-citron); }
 .resultat h2 { outline: none; }

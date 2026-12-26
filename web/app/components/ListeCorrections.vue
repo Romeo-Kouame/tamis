@@ -41,14 +41,16 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
   <div>
     <CarteFichier class="carte" :corrections="toutes" :colonnes="colonnes" :reponses="reponses" />
     <h2>{{ risquees.length ? 'À valider' : 'Rien à valider' }}</h2>
-    <p v-if="risquees.length" class="muet">Ces corrections changent le sens des données. Tamis ne les applique jamais sans votre accord. Un mot souligné de points s'explique : survolez-le ou touchez-le.</p>
+    <p v-if="risquees.length" class="muet">Ces corrections changent le sens des données. Tamis ne les applique jamais sans votre accord.</p>
     <p v-else class="muet">Aucune correction ne change le sens de vos données. Vous pouvez lancer l'analyse.</p>
+    <div class="rang bulles"><MotAide mot="nettoyer" pastille>Pourquoi nettoyer&nbsp;?</MotAide><MotAide v-if="risquees.length" mot="repondre" pastille>Comment répondre&nbsp;?</MotAide></div>
     <RappelChoix v-if="modele && oublier && rappel" class="repris" :modele="modele" :nombre="repris.length" :oublier="async () => { await oublier!(); retenir = false; effacer() }" @effacer="effacer" />
     <ol v-if="risquees.length" class="liste">
       <li v-for="c in risquees" :key="c.id" :class="{ oui: reponses[c.id] === true, non: reponses[c.id] === false }">
         <div class="quoi">
-          <h3><MotAide :mot="c.kind">{{ c.title }}</MotAide></h3>
+          <h3>{{ c.title }}</h3>
           <p class="muet">{{ c.reason }}</p>
+          <MotAide v-if="estMot(c.kind)" class="pourquoi" :mot="c.kind" pastille>Pourquoi, et que choisir&nbsp;?<span class="cache"> {{ c.title }}</span></MotAide>
           <p v-if="rappel && modele?.corrections[c.id]" class="petit muet">Comme la dernière fois : {{ modele.corrections[c.id]!.accept ? 'acceptée' : 'refusée' }}.</p>
           <fieldset v-if="c.options.length > 1">
             <legend class="cache">Méthode</legend>
@@ -90,6 +92,8 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
 /* La carte reste visible pendant les réponses : on voit les grains tomber. */
 .carte { position: sticky; top: calc(var(--nav) + var(--repere)); z-index: 3; margin-bottom: 36px; padding-block: 16px 12px; background: var(--fond); border-bottom: 1px solid var(--trait); }
 h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
+.bulles { gap: 8px; margin-top: 14px; }
+.pourquoi { justify-self: start; }
 .liste { margin-block: 20px; }
 .liste > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding-block: 26px; border-top: 1px solid var(--trait); scroll-margin-top: 40px; }
 .quoi { display: grid; gap: 6px; }

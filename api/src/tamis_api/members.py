@@ -10,6 +10,7 @@ from fastapi import APIRouter, Request, Response
 from tamis_api.access import COOKIE, Member, Owner, RelayOnly, Services, Shared, address, limit
 from tamis_api.database import Connection
 from tamis_api.errors import ApiError, not_found
+from tamis_api.overview import count_event
 from tamis_api.schemas import Account, Accounts, Block, CodeAnswer, CodeRequest, IssuedCode
 from tamis_api.security import digest, new_secret
 
@@ -114,6 +115,7 @@ def _create(shared: Services, db: Connection, email: str) -> dict[str, Any]:
     if count[0]["n"] >= MAX_ACCOUNTS:
         message = "Les inscriptions sont complètes pour le moment."
         raise ApiError(429, "accounts_full", message, {"Retry-After": "86400"})
+    count_event(db, "account")
     return db.execute(
         "INSERT INTO clients (kind, name, email, daily_quota) VALUES ('account', %s, %s, %s)"
         " RETURNING id, revoked_at",
