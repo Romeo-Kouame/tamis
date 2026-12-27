@@ -1,13 +1,14 @@
 <script setup lang="ts">
 /* Type et confidentialité de chaque colonne. On n'envoie que ce qui change. */
-const { apercu, occupe, modele = null } = defineProps<{ apercu: Apercu, occupe: boolean, modele?: Modele | null, oublier: () => Promise<void> }>()
-const emit = defineEmits<{ continuer: [{ columns: Record<string, TypeColonne>, sensitive: string[], remember: boolean }] }>()
+const { apercu, occupe, modele = null, essayer } = defineProps<{ apercu: Apercu, occupe: boolean, modele?: Modele | null, oublier: () => Promise<void>, essayer: (f: Formule[], types: Record<string, TypeColonne>) => Promise<FormuleEssayee[]> }>()
+const emit = defineEmits<{ continuer: [{ columns: Record<string, TypeColonne>, sensitive: string[], computed: Formule[], remember: boolean }] }>()
 const CHOIX = (Object.keys(TYPES) as TypeColonne[]).filter(t => t !== 'empty')
 
 const detectes = () => Object.fromEntries(apercu.columns.map(c => [c.name, c.type]))
 const signalees = () => apercu.columns.filter(c => c.sensitive).map(c => c.name)
 /* Les choix d'un fichier semblable s'ajoutent à la détection. Une colonne signalée le reste. */
-const repris = new Set([...Object.keys(modele?.columns ?? {}), ...modele?.sensitive ?? []])
+const calculees = ref<Formule[]>(modele?.computed ?? [])
+const repris = new Set([...Object.keys(modele?.columns ?? {}), ...modele?.sensitive ?? [], ...calculees.value.map(f => f.name)])
 const types = ref({ ...detectes(), ...modele?.columns })
 const sensibles = ref([...signalees(), ...modele?.sensitive ?? []])
 const rappel = ref(repris.size > 0)
@@ -16,19 +17,24 @@ const retenir = ref(!!modele)
 function effacer() {
   types.value = detectes()
   sensibles.value = signalees()
+  calculees.value = []
   rappel.value = false
 }
 /* La page prévient avant de perdre un choix fait ici ; une réponse reprise reviendra toute seule. */
-const etat = () => JSON.stringify([types.value, sensibles.value])
+const etat = () => JSON.stringify([types.value, sensibles.value, calculees.value.map(f => f.name)])
 const depart = etat()
-defineExpose({ commence: computed(() => etat() !== depart) })
+defineExpose({ commence: computed(() => etat() !== depart || !!calcul.value?.commence) })
 /* Le serveur a compté ce qui se lit dans chaque type. */
 const illisibles = (c: Colonne) => {
   const t = types.value[c.name]
   return t === 'number' || t === 'date' || t === 'boolean' ? c.filled - c.readable[t] : 0
 }
+const changes = () => Object.fromEntries(apercu.columns.filter(c => types.value[c.name] !== c.type).map(c => [c.name, types.value[c.name]!]))
+const actuelles = computed(() => apercu.columns.map(c => ({ name: c.name, type: types.value[c.name]! })))
+const calcul = useTemplateRef('calcul')
 const continuer = () => emit('continuer', {
-  columns: Object.fromEntries(apercu.columns.filter(c => types.value[c.name] !== c.type).map(c => [c.name, types.value[c.name]!])),
+  columns: changes(),
+  computed: calculees.value,
   sensitive: sensibles.value,
   remember: retenir.value,
 })
@@ -53,6 +59,7 @@ const continuer = () => emit('continuer', {
         <p v-if="c.sensitive && sensibles.includes(c.name)" class="petit muet">Signalée automatiquement. Elle n'est ni analysée ni transmise à l'IA.</p>
       </li>
     </ul>
+    <ColonnesCalculees ref="calcul" v-model="calculees" class="calculees" :colonnes="actuelles" :essayer="f => essayer(f, changes())" />
     <div class="fin barre-fixe">
       <p class="muet">Une colonne sensible n'est jamais transmise à l'IA, nom compris.</p>
       <label class="retenir"><input v-model="retenir" type="checkbox">Retenir ces choix pour mon prochain fichier du même modèle</label>
@@ -70,6 +77,7 @@ li > p { grid-column: 1 / -1; }
 select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); border-radius: 10px; background: var(--surface); color: var(--encre); font: inherit; }
 .sensible { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .repris { margin-bottom: 20px; }
+.calculees { margin-block: 24px; }
 .retenir { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 input { width: 20px; height: 20px; margin: 0; accent-color: var(--action); }
 .attention { color: var(--att); font-weight: 600; }

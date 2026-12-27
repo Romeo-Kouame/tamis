@@ -22,7 +22,7 @@ export interface Decision {
 interface MesureConstat { id: string, label: string, role: string, unit: string | null, value: string | null }
 export interface Constat { id: string, kind: string, measure: MesureConstat | null, other: MesureConstat | null, dimension: { id: string, label: string } | null, segment: string | null, figures: { id: string, label: string, text: string }[] }
 export interface Histogramme { type: 'histogram', measure: string, label: string, unit: string | null, bins: [number, number, number][] }
-export interface Entree { id: string, title: string, reason: string, status: 'applied' | 'refused' | 'not_answered', count: number }
+export interface Entree { id: string, title: string, reason: string, status: 'applied' | 'refused' | 'not_answered', method?: string | null, count: number }
 export interface Matrice {
   measures: { id: string, label: string }[]
   links: { a: string, b: string, state: 'linked' | 'none' | 'computed' | 'same', rows: number, pearson: number, spearman: number }[]
@@ -34,12 +34,13 @@ export interface Impact {
   map: { lines: number[], removed: number[], columns: { id: string, name: string, empty: number[], wrong: number[], empty_after: number[], wrong_after: number[] }[] }
 }
 export interface Resultat {
-  source: { name: string }, objective: string, rows: number, tests: number, message: string | null
+  /** « assembled » : plusieurs tableaux réunis avant l'analyse. */
+  source: { name: string, assembled?: Assemblage | null }, objective: string, rows: number, tests: number, message: string | null
   answer: string | null, texts: 'ai' | 'standard'
   quality: { before: Qualite, after: Qualite }
   corrections: { pending: number, journal: Entree[] }
   decisions: Decision[], findings: Constat[], skipped: { subject: string, reason: string }[]
-  columns: { id: string, name: string }[]
+  columns: { id: string, name: string, type?: TypeColonne, /** Seulement pour une colonne calculée. */ formula?: string | null, total?: boolean | null }[]
   /* Absents des analyses terminées avant la phase 4 (25 décembre 2026). */
   cleaning?: Impact
   dashboard: { charts: (Histogramme | { type: 'line' | 'bar' | 'scatter', measure?: string })[], matrix?: Matrice | null, sample?: Echantillon | null }
@@ -49,14 +50,29 @@ export interface Colonne {
   name: string, type: TypeColonne, filled: number, distinct: number, unit: string | null, sensitive: string | null
   readable: { number: number, date: number, boolean: number }
 }
-export interface Apercu { rows: number, sheet: string | null, columns: Colonne[], sample: { row: number, cells: (string | null)[] }[] }
+export interface Apercu { rows: number, sheet: string | null, columns: Colonne[], sample: { row: number, cells: (string | null)[] }[], assembled?: Assemblage | null }
+export interface Assemblage { mode: 'stack' | 'join', files: string[], origin?: string, rows?: number, matched?: number, unused?: number }
+export interface Croisement {
+  id: string, main: number, main_column: string, other: number, other_column: string
+  /** Lignes du premier tableau, et celles qui ont trouvé leur correspondance. « unused » : lignes du second jamais utilisées. */
+  rows: number, matched: number, unused: number, added: string[], examples: string[], same_name: boolean
+}
+/** Les façons de réunir plusieurs tableaux, essayées par le serveur sur les vraies lignes. */
+export interface Plan {
+  recommended: 'stack' | 'join' | null, files: { name: string, sheet: string | null, rows: number, columns: string[] }[]
+  stack: { rows: number, columns: { name: string, /** Les rangs des fichiers qui l'ont. */ files: number[] }[] } | null, join: Croisement[]
+}
+export interface Formule { name: string, formula: string, total?: boolean | null }
+export interface FormuleEssayee { name: string, message: string | null, at: number, kind: 'number' | 'boolean' | 'category' | null, total: boolean | null, unit: string | null, examples: [number, string | number | boolean | null][] }
 
 export type EtatTache = 'queued' | 'running' | 'awaiting_review' | 'completed' | 'failed' | 'expired'
 export type EtapeTache = 'import' | 'diagnose' | 'propose' | 'clean' | 'analyze' | 'decide' | 'export'
 export interface Tache {
-  id: string, status: EtatTache, step: EtapeTache, waiting_for: 'sheet' | 'types' | 'corrections' | null, position: number | null
+  id: string, status: EtatTache, step: EtapeTache, waiting_for: 'sheet' | 'assembly' | 'types' | 'corrections' | null, position: number | null
   mode: 'review' | 'auto', objective: string, ai: boolean, file: { name: string, format: 'csv' | 'xlsx' | 'ods' | 'json', bytes: number }
   rows: number | null, quality: { before: number | null, after: number | null }, error: { code: string, message: string } | null
+  /** Combien de fois elle a été refaite. */
+  reruns?: number
   created_at: string, finished_at: string | null, expires_at: string | null
 }
 export interface Cle {
@@ -112,7 +128,7 @@ export interface Partage { created_at: string, expires_at: string }
 export interface CompteVisiteur { id: string, email: string, daily_quota: number, used_today: number, created_at: string, last_used_at: string | null, blocked: boolean }
 export interface Comptes { used_today: number, daily_limit: number, accounts: CompteVisiteur[] }
 /** Les choix retenus d'un fichier semblable, à proposer pour la validation en cours. */
-export interface Modele { id: string, file_name: string, updated_at: string, columns: Record<string, TypeColonne>, sensitive: string[], corrections: Record<string, { accept: boolean, method: string | null }> }
+export interface Modele { id: string, file_name: string, updated_at: string, columns: Record<string, TypeColonne>, sensitive: string[], corrections: Record<string, { accept: boolean, method: string | null }>, computed?: Formule[] }
 /** Une erreur survenue chez un visiteur, sans rien qui dise chez qui. */
 export interface ErreurSite { id: string, message: string, place: string, page: string, browser: string, times: number, first_seen: string, last_seen: string }
 export interface MessageRecu { id: string, name: string, email: string, body: string, created_at: string }

@@ -62,6 +62,13 @@ def prepare(server: str) -> dict[str, str]:
             " VALUES ('owner', 'Propriétaire', %s, %s)",
             [EMAIL, hash_password(PASSWORD)],
         )
+        # Une table ordinaire, pour lire une base depuis le site : un an de ventes.
+        db.execute(
+            "CREATE TABLE ventes_essai AS SELECT date '2025-01-01' + g AS jour,"
+            " CASE g % 2 WHEN 0 THEN 'Riz' ELSE 'Café' END AS produit,"
+            " 1000 + g % 7 * 50 AS montant, 'client' || g || '@exemple.test' AS email"
+            " FROM generate_series(0, 364) g"
+        )
     return {
         f"DATABASE_URL_{role.upper()}": re.sub(r"//[^@]*@", f"//tamis_{role}:test@", base)
         for role in ("api", "system")
@@ -107,10 +114,13 @@ def main() -> int:
             wait(API + "/health")
             wait(SITE)
             # L'un après l'autre : ces fichiers se partagent la même base.
-            names = ("parcours", "resultats", "visiteur", "comptes")
+            names = ("parcours", "resultats", "loin", "visiteur", "comptes")
             files = [f"tests/parcours/{name}.test.ts" for name in names]
             test = [node, "--test", "--test-concurrency=1", *files]
-            access = {"SITE": SITE, "EMAIL": EMAIL, "MOT_DE_PASSE": PASSWORD}
+            access = {
+                "SITE": SITE, "EMAIL": EMAIL, "MOT_DE_PASSE": PASSWORD,
+                "BASE": re.sub(r"/[^/]*$", "/parcours", server),
+            }  # fmt: skip
             return subprocess.run(  # noqa: S603
                 test, cwd=ROOT / "web", env={**os.environ, **access}
             ).returncode

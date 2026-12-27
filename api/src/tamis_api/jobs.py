@@ -21,6 +21,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import StreamingResponse
 from pydantic import ValidationError
 from starlette.datastructures import UploadFile
+from tamis_engine.assembly import MAX_PARTS
 from tamis_engine.errors import FileRejected
 from tamis_engine.export_names import EXPORTS
 from tamis_engine.filters import aggregate, shown
@@ -38,12 +39,15 @@ from tamis_api.access import (
     use_file_token,
 )
 from tamis_api.database import Connection
-from tamis_api.dispatcher import MESSAGES
+from tamis_api.dispatcher import MESSAGES, SOURCES
 from tamis_api.errors import ApiError, invalid, not_found
+from tamis_api.formulas import check_formulas, columns_of
 from tamis_api.logs import log_failure
 from tamis_api.recipes import remember
 from tamis_api.schemas import (
     Answer,
+    AssemblyAnswer,
+    CorrectionAnswer,
     CorrectionsAnswer,
     FileType,
     Job,
@@ -51,6 +55,7 @@ from tamis_api.schemas import (
     JobPage,
     QueryResult,
     QueryRow,
+    Rerun,
     Selection,
     SheetAnswer,
     TypesAnswer,
@@ -61,6 +66,7 @@ from tamis_api.storage import Missing, Storage, read
 log = logging.getLogger("tamis")
 MAX_QUEUED = 5
 MAX_WAITING = 3  # par client, pour laisser de la place aux autres
+MAX_RERUNS = 10  # par analyse : une relance ne compte pas dans le quota du jour
 UPLOAD_SECONDS = 240
 FILES: dict[FileType, tuple[str, str]] = {
     "csv": ("clean.csv", "text/csv; charset=utf-8"),
@@ -76,7 +82,7 @@ REFUSED = {"too_large": 413, "too_large_unzipped": 413, "empty_file": 422}
 COLUMNS = (
     "SELECT id, status, step, waiting_for, mode, objective, ai_enabled, file_name, file_format,"
     " file_bytes, row_count, quality_before, quality_after, error_code, created_at, queued_at,"
-    " finished_at, expires_at, request_hash,"
+    " finished_at, expires_at, request_hash, reruns,"
     " (files_deleted_at IS NOT NULL OR coalesce(expires_at <= now(), false)) AS gone FROM jobs"
 )
 
@@ -107,9 +113,11 @@ UPLOAD_DOC = {
                     "required": ["file"],
                     "properties": {
                         "file": {
-                            "type": "string",
-                            "format": "binary",
-                            "description": "CSV, .xlsx, .ods ou .json, 10 Mo au maximum.",
+                            "type": "array",
+                            "items": {"type": "string", "format": "binary"},
+                            "maxItems": MAX_PARTS,
+                            "description": "CSV, .xlsx, .ods ou .json, 10 Mo au maximum en tout."
+                            " Plusieurs fichiers sont réunis en un seul tableau.",
                         },
                         **JobOptions.model_json_schema()["properties"],
                     },
@@ -148,22 +156,25 @@ async def create_job(
     turn = shared.sending.setdefault(client.id, asyncio.Lock())
     async with turn, shared.uploads:
         with tempfile.TemporaryDirectory(prefix="tamis-envoi-") as folder:
-            path = Path(folder) / "source"
+            paths: list[Path] = []
+            names: list[str] = []
             try:
                 async with (
                     asyncio.timeout(UPLOAD_SECONDS),
-                    request.form(max_files=1, max_fields=10, max_part_size=10_000) as form,
+                    request.form(max_files=MAX_PARTS, max_fields=10, max_part_size=10_000) as form,
                 ):
-                    file = form.get("file")
-                    if not isinstance(file, UploadFile):
+                    files = [file for file in form.getlist("file") if isinstance(file, UploadFile)]
+                    if not files or len(files) != len(form.getlist("file")):
                         raise invalid("file", "Joignez un fichier CSV, .xlsx, .ods ou .json.")
                     options = _options({k: v for k, v in form.multi_items() if k != "file"})
-                    name = _file_name(file.filename or "")
-                    await run_in_threadpool(_copy, file, path)
+                    for i, file in enumerate(files):
+                        paths.append(Path(folder) / (f"source-{i}" if i else "source"))
+                        names.append(_other_name(_file_name(file.filename or ""), names))
+                        await run_in_threadpool(_copy, file, paths[-1])
             except TimeoutError:
                 raise ApiError(408, "too_slow", "L'envoi a pris trop de temps.") from None
             job, created = await run_in_threadpool(
-                _register, shared, client, path, name, options, idempotency_key
+                _register, shared, client, paths, names, options, idempotency_key
             )
     if not created:
         response.status_code = 200
@@ -190,22 +201,51 @@ def _file_name(sent: str) -> str:
     return "".join(c for c in name if c.isprintable()).strip()[-255:] or "fichier"
 
 
+def _other_name(name: str, used: list[str]) -> str:
+    """Deux fichiers du même nom, venus de deux dossiers, doivent rester distincts."""
+    found, n = name, 2
+    while found in used:
+        stem, dot, extension = name.rpartition(".")
+        found = f"{stem} ({n}){dot}{extension}" if stem else f"{name} ({n})"
+        n += 1
+    return found
+
+
+def _checked(path: Path, name: str | None) -> str:
+    try:
+        return check_file(path)
+    except FileRejected as error:
+        message = f"« {name} » : {error.message}" if name else error.message
+        raise ApiError(REFUSED.get(error.code, 415), error.code, message) from None
+
+
 def _register(
     shared: Services,
     client: Client,
-    path: Path,
-    name: str,
+    paths: list[Path],
+    names: list[str],
     options: JobOptions,
     idempotency_key: str | None,
 ) -> tuple[Job, bool]:
-    try:
-        file_format = check_file(path)
-    except FileRejected as error:
-        raise ApiError(REFUSED.get(error.code, 415), error.code, error.message) from None
-    with path.open("rb") as source:
-        sha256 = hashlib.file_digest(source, "sha256")
+    several = len(paths) > 1
+    if several and options.sheet:
+        raise invalid("sheet", "Une feuille se choisit seulement pour un fichier envoyé seul.")
+    formats = [
+        _checked(path, name if several else None) for path, name in zip(paths, names, strict=True)
+    ]
+    name = names[0]
+    if several:
+        others = f"{len(names) - 1} autre{'s' * (len(names) > 2)}"
+        name = f"{name[-220:]} et {others}"
+    digests = []
+    for path in paths:
+        with path.open("rb") as source:
+            digests.append(hashlib.file_digest(source, "sha256"))
+    sha256 = digests[0] if not several else hashlib.sha256(b"".join(d.digest() for d in digests))
     request_hash = hashlib.sha256(
-        json.dumps([sha256.hexdigest(), name, options.model_dump()], sort_keys=True).encode()
+        json.dumps(
+            [sha256.hexdigest(), names if several else name, options.model_dump()], sort_keys=True
+        ).encode()
     ).digest()
     if idempotency_key:
         with shared.database.client(client.id) as db:
@@ -214,7 +254,12 @@ def _register(
 
     id_, created = uuid4(), False
     try:
-        shared.storage.put(id_, "source", path)
+        for path in paths:
+            shared.storage.put(id_, path.name, path)
+        if several:
+            listed = paths[0].with_name(SOURCES)
+            listed.write_text(json.dumps(names), encoding="utf-8")
+            shared.storage.put(id_, SOURCES, listed)
         with shared.database.client(client.id) as db:
             # Une création à la fois : la place dans la file est comptée exactement.
             db.execute("SELECT pg_advisory_xact_lock(7101)")
@@ -236,7 +281,8 @@ def _register(
                 " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now() + %s)",
                 [
                     id_, client.id, options.mode, options.objective or None, options.ai, name,
-                    file_format, path.stat().st_size, sha256.digest(), idempotency_key,
+                    formats[0], sum(path.stat().st_size for path in paths), sha256.digest(),
+                    idempotency_key,
                     request_hash, None if days is None else timedelta(days=days),
                 ],
             )  # fmt: skip
@@ -337,12 +383,14 @@ def _view(shared: Services | None, row: dict[str, Any]) -> Job:
                 "SELECT count(*) + 1 AS n FROM jobs WHERE status = 'queued' AND queued_at < %s",
                 [row["queued_at"]],
             ).fetchall()[0]["n"]
-    if status == "failed":
+    if status == "failed" or (status == "completed" and row["error_code"]):
         message = MESSAGES.get(row["error_code"], "Ce fichier n'a pas pu être analysé.")
         error = {"code": row["error_code"], "message": message}
         if shared:
             with suppress(Missing):
-                error = json.loads(read(shared.storage, row["id"], "error.json"))
+                kept = json.loads(read(shared.storage, row["id"], "error.json"))
+                if kept["code"] == error["code"]:  # sinon, c'est l'erreur d'une relance d'avant
+                    error = kept
     return Job.model_validate(
         {
             "id": row["id"], "status": status, "step": row["step"],
@@ -354,7 +402,8 @@ def _view(shared: Services | None, row: dict[str, Any]) -> Job:
             },
             "rows": row["row_count"],
             "quality": {"before": row["quality_before"], "after": row["quality_after"]},
-            "error": error, "created_at": row["created_at"], "finished_at": row["finished_at"],
+            "error": error, "reruns": row["reruns"],
+            "created_at": row["created_at"], "finished_at": row["finished_at"],
             "expires_at": row["expires_at"],
         }
     )  # fmt: skip
@@ -420,7 +469,8 @@ def _json_file(shared: Services, job: UUID, name: str) -> Response:
 
 @router.get("/{job_id}/preview", summary="Aperçu du fichier et types détectés")
 def get_preview(job_id: UUID, client: Anyone, shared: Shared) -> Response:
-    """Si `waiting_for` vaut `sheet`, seule la liste `sheets` est présente."""
+    """Si `waiting_for` vaut `sheet`, seule la liste `sheets` est présente. S'il vaut `assembly`,
+    `assembly` décrit chaque fichier et les façons de les réunir."""
     with shared.database.client(client.id) as db:
         row = _find(db, job_id)
     _check_state(row, row["status"] in ("awaiting_review", "completed"))
@@ -470,7 +520,7 @@ def answer_job(
     with shared.database.client(client.id) as db:
         row = _find(db, job_id)
     _check_state(row, row["waiting_for"] == answer.kind)
-    _check_answer(shared, job_id, answer)
+    sheets = _check_answer(shared, job_id, answer)
     with shared.database.client(client.id) as db:
         db.execute("SELECT pg_advisory_xact_lock(7101)")
         _check_share(db, client)
@@ -482,12 +532,14 @@ def answer_job(
         if not changed:  # une autre réponse est arrivée juste avant
             _check_state(_find(db, job_id), False)
         content = answer.model_dump(exclude={"kind", "remember"})
+        if isinstance(answer, SheetAnswer):
+            content = {"sheets": sheets} if answer.all else {"sheet": answer.sheet}
         if isinstance(answer, CorrectionsAnswer):
             content = content["corrections"]
         _add_review(db, job_id, answer.kind, content)
         row = _find(db, job_id)
     shared.dispatcher.wake()
-    if not isinstance(answer, SheetAnswer) and answer.remember:
+    if isinstance(answer, TypesAnswer | CorrectionsAnswer) and answer.remember:
         try:  # l'analyse a déjà repris : ne pas retenir ces choix n'est pas une panne
             remember(shared, client.id, job_id, row["file_name"], answer)
         except Exception as error:
@@ -495,14 +547,25 @@ def answer_job(
     return _view(shared, row)
 
 
-def _check_answer(shared: Services, job: UUID, answer: Answer) -> None:
-    """Rien d'inconnu n'est accepté : feuille, colonne, correction ou méthode."""
+def _check_answer(shared: Services, job: UUID, answer: Answer) -> list[str]:
+    """Rien d'inconnu n'est accepté : feuille, colonne, correction ou méthode. Rend les feuilles."""
     if isinstance(answer, SheetAnswer):
-        sheets = json.loads(read(shared.storage, job, "preview.json"))["sheets"]
-        if answer.sheet not in sheets:
+        sheets: list[str] = json.loads(read(shared.storage, job, "preview.json"))["sheets"]
+        if answer.all and len(sheets) > MAX_PARTS:
+            raise invalid("all", f"{MAX_PARTS} feuilles au plus peuvent être réunies.")
+        if not answer.all and answer.sheet not in sheets:
             raise invalid("sheet", f"Feuilles possibles : {', '.join(sheets)}.")
+        return sheets
+    if isinstance(answer, AssemblyAnswer):
+        plan = json.loads(read(shared.storage, job, "preview.json"))["assembly"]
+        if answer.mode == "stack" and not plan["stack"]:
+            raise invalid("mode", "Ces tableaux n'ont aucune colonne du même nom.")
+        known = [option["id"] for option in plan["join"]]
+        if answer.mode == "join" and answer.option not in known:
+            raise invalid("option", f"Croisements possibles : {', '.join(known) or 'aucun'}.")
     elif isinstance(answer, TypesAnswer):
-        columns = json.loads(read(shared.storage, job, "preview.json"))["columns"]
+        preview = json.loads(read(shared.storage, job, "preview.json"))
+        columns = preview["columns"]
         types = {column["name"]: column["type"] for column in columns}
         for field, names in (("columns", answer.columns), ("sensitive", answer.sensitive or [])):
             for name in names:
@@ -511,19 +574,67 @@ def _check_answer(shared: Services, job: UUID, answer: Answer) -> None:
         for name in answer.columns:
             if types[name] == "empty":
                 raise invalid(f"columns.{name}", "Cette colonne est vide : elle n'a pas de type.")
+        check_formulas(columns_of(preview, answer.columns), answer.computed)
     elif isinstance(answer, CorrectionsAnswer):
-        proposed = json.loads(read(shared.storage, job, "corrections.json"))["corrections"]
-        questions = {
-            c["id"]: {o["method"] for o in c["options"]} for c in proposed if not c["safe"]
-        }
-        for id_, given in answer.corrections.items():
-            if id_ not in questions:
-                raise invalid(f"corrections.{id_[:100]}", "Cette correction n'est pas à valider.")
-            if given.method is not None and given.method not in questions[id_]:
-                methods = ", ".join(sorted(questions[id_])) or "aucune"
-                raise invalid(f"corrections.{id_}.method", f"Méthodes possibles : {methods}.")
-        if absent := questions.keys() - answer.corrections.keys():
-            raise invalid("corrections", f"Sans réponse : {', '.join(sorted(absent))}.")
+        _check_corrections(shared, job, answer.corrections)
+    return []
+
+
+def _check_corrections(shared: Services, job: UUID, answers: dict[str, CorrectionAnswer]) -> None:
+    proposed = json.loads(read(shared.storage, job, "corrections.json"))["corrections"]
+    questions = {c["id"]: {o["method"] for o in c["options"]} for c in proposed if not c["safe"]}
+    for id_, given in answers.items():
+        if id_ not in questions:
+            raise invalid(f"corrections.{id_[:100]}", "Cette correction n'est pas à valider.")
+        if given.method is not None and given.method not in questions[id_]:
+            methods = ", ".join(sorted(questions[id_])) or "aucune"
+            raise invalid(f"corrections.{id_}.method", f"Méthodes possibles : {methods}.")
+    if absent := questions.keys() - answers.keys():
+        raise invalid("corrections", f"Sans réponse : {', '.join(sorted(absent))}.")
+
+
+# --- Relancer ---
+
+
+@router.post("/{job_id}/rerun", status_code=202, summary="Refaire une analyse terminée")
+def rerun_job(job_id: UUID, asked: Rerun, client: Anyone, shared: Shared) -> Job:
+    """Avec d'autres réponses aux corrections, ou des colonnes calculées. Le fichier n'est pas
+    renvoyé et le quota du jour ne bouge pas. Le nouveau résultat remplace l'ancien ; si la relance
+    échoue, l'ancien reste."""
+    row = completed(shared, client, job_id)
+    _check_corrections(shared, job_id, asked.corrections)
+    with shared.database.client(client.id) as db:
+        known = db.execute(
+            "SELECT answer FROM job_reviews WHERE job_id = %s AND kind = 'types'", [job_id]
+        ).fetchone()
+    types = {"columns": {}, "sensitive": None, **(known["answer"] if known else {})}
+    preview = json.loads(read(shared.storage, job_id, "preview.json"))
+    check_formulas(columns_of(preview, types["columns"]), asked.computed)
+    types["computed"] = [one.model_dump() for one in asked.computed]
+    with shared.database.client(client.id) as db:
+        db.execute("SELECT pg_advisory_xact_lock(7101)")
+        _check_share(db, client)
+        # « attempts » repart de zéro : c'est un nouveau traitement, avec ses deux essais.
+        changed = db.execute(
+            "UPDATE jobs SET status = 'queued', mode = 'review', queued_at = now(), attempts = 0,"
+            " reruns = reruns + 1 WHERE id = %s AND status = 'completed' AND reruns < %s",
+            [job_id, MAX_RERUNS],
+        ).rowcount
+        if not changed:
+            _check_state(_find(db, job_id), row["reruns"] >= MAX_RERUNS)
+            message = f"Cette analyse a déjà été refaite {MAX_RERUNS} fois. Renvoyez le fichier."
+            raise ApiError(409, "too_many_reruns", message)
+        corrections = {id_: given.model_dump() for id_, given in asked.corrections.items()}
+        for kind, content in (("types", types), ("corrections", corrections)):
+            db.execute(
+                "INSERT INTO job_reviews (job_id, kind, answer) VALUES (%s, %s, %s)"
+                " ON CONFLICT (job_id, kind) DO UPDATE SET answer = EXCLUDED.answer,"
+                " created_at = now()",
+                [job_id, kind, json.dumps(content)],
+            )
+        row = _find(db, job_id)
+    shared.dispatcher.wake()
+    return _view(shared, row)
 
 
 # --- Résultats ---

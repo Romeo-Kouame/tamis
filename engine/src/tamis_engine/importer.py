@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from itertools import chain, islice
 from pathlib import Path
 from statistics import median_low
+from typing import Any
 from unicodedata import category
 
 import duckdb
@@ -44,6 +45,7 @@ class Imported:
     header_found: bool
     short_rows: int  # lignes de CSV auxquelles il manque des cellules
     overflow_rows: tuple[OverflowRow, ...]
+    assembled: dict[str, Any] | None = None  # plusieurs tableaux réunis : comment
 
 
 def import_file(

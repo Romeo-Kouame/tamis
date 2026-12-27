@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /* Le résultat d'une analyse, le même pour la démo et pour les vraies données. L'adresse garde l'onglet et les filtres. */
-import { AlignLeft, Check, Download, Presentation, Rows3 } from '@lucide/vue'
+import { AlignLeft, Check, Download, Presentation, RotateCcw, Rows3 } from '@lucide/vue'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
-const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true, analyse = '', lignes = undefined } = defineProps<{
+const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true, analyse = '', lignes = undefined, refaire = undefined } = defineProps<{
   resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean
   /** Prépare un fichier et rend son adresse. Inutile quand le fichier a déjà la sienne. */
   chercher?: (f: FichierProduit, dire: (texte: string) => void) => Promise<string>
@@ -13,6 +13,8 @@ const { resultat: res, cube, fichiers, prete = true, chercher = undefined, quest
   analyse?: string
   /* Trouve les lignes derrière un chiffre. Absent d'un résultat partagé. */
   lignes?: (q: QuestionLignes) => Promise<PageLignes>
+  /* Ouvre de quoi changer ses réponses. Sur les pages privées seulement. */
+  refaire?: () => void
 }>()
 
 /* --- La preuve partout --- */
@@ -188,7 +190,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">
         <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" :analyse="analyse" @prouver="prouver" @simuler="essayer" /></section>
-        <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:forme="forme" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
+        <section v-else-if="onglet === 'tableau'" key="tableau"><ObjectifsFichier v-if="questions" :cube="cube" :garder="!!analyse" /><TableauDeBord v-model:mesure="mesure" v-model:forme="forme" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
         <section v-else-if="onglet === 'comprendre'" key="comprendre"><ComprendreDonnees :cube="cube" :etat="etat" :selection="selection" :fichier="res.source.name" :lignes="res.rows" @changer="changerEtat" @vider="selection = { valeurs: {}, periode: null }" /></section>
         <section v-else-if="onglet === 'simulation'" key="simulation"><SimulateurEtSi v-model:scenario="scenario" :cube="cube" :depart="depart" /></section>
         <section v-else-if="onglet === 'qualite'" key="qualite" class="pile">
@@ -198,6 +200,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
             <FluxNettoyage :flux="res.cleaning.flow" :journal="res.corrections.journal" />
           </template>
           <p v-if="refus" class="etroit">{{ refus > 1 ? `${refus} corrections ont été refusées` : 'Une correction a été refusée' }}. Une case laissée vide vaut mieux qu'une valeur inventée, qui fausserait les totaux.</p>
+          <div v-if="refaire" class="revoir"><p><strong>Vous avez changé d'avis&nbsp;?</strong> Revenez sur une correction ou ajoutez une colonne calculée, sans renvoyer votre fichier.</p><button class="btn" type="button" @click="refaire()"><RotateCcw :size="19" :stroke-width="2" aria-hidden="true" />Changer mes réponses</button></div>
           <SuiteDetaillee v-if="tri.length" :quoi="`Le détail des ${tri.length} corrections, une par une, est rangé.`" />
           <CadreTableau v-if="tri.length && detaille" nom="Journal des corrections" hauteur="640px" class="journal">
             <table>
@@ -253,6 +256,9 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 .contenu { outline: none; min-height: 60svh; padding-block: 28px clamp(56px, 8vw, 104px); }
 .pile { display: grid; gap: 32px; }
 .etroit { max-width: 68ch; }
+/* Changer d'avis se propose là où l'on voit ce qui a été corrigé. */
+.revoir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding: 18px 22px; border-radius: 16px; background: var(--brume); }
+.revoir p { flex: 1 1 340px; text-align: left; }
 .journal td { min-width: 150px; white-space: normal; }
 .journal td:first-child { min-width: 260px; }
 .journal .raison { min-width: 340px; max-width: 68ch; color: var(--gris); }

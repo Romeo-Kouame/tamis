@@ -39,7 +39,7 @@ const forme = computed<Forme>(() => ({ tableau: 'barres', comprendre: 'question'
         <div class="haut">
           <TitreLie :texte="vue.result.objective || 'Ce que disent ces données'" />
           <div class="cote"><div class="dessin"><SculptureGrains :forme="forme" /></div><FaitsPage :faits="faitsDe(vue.result)" /></div>
-          <p class="muet">{{ vue.name }}, {{ nombre(vue.result.rows) }} lignes après nettoyage. Résultat partagé en <mark>lecture seule</mark>, jusqu'au {{ dateHeure(vue.expires_at) }}.</p>
+          <p class="muet">{{ vue.name }}, {{ nombre(vue.result.rows) }} lignes après nettoyage. {{ lier(direAssemblage(vue.result.source.assembled)) }} Résultat partagé en <mark>lecture seule</mark>, jusqu'au {{ dateHeure(vue.expires_at) }}.</p>
         </div>
       </div>
       <ResultatAnalyse :resultat="vue.result" :cube="vue.cube" :fichiers="[]" />

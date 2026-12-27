@@ -135,11 +135,10 @@ function lacher(e: DragEvent) {
   e.preventDefault()
   survol.value = false
   etoffe?.relacher()
-  const f = e.dataTransfer!.files[0]
-  if (!f) return
-  refus.value = refusFichier(f)
-  if (refus.value) return
-  depose.fichier = f
+  const r = ajouterFichiers([], [...e.dataTransfer!.files])
+  refus.value = r.refus
+  if (r.refus || !r.fichiers.length) return
+  depose.fichiers = r.fichiers
   void navigateTo('/analyses/nouvelle')
 }
 

@@ -13,6 +13,13 @@ export interface Rupture {
   series: (number | null)[], at: number, before: number, after: number, percent: number | null
 }
 export interface Ruptures { unit: string, starts: string[], tests: number, main: { measure: Mesure, series: (number | null)[] }, found: Rupture[] }
+/** La suite probable d'une mesure, ou pourquoi elle ne se prévoit pas. */
+export interface MesurePrevue extends Mesure {
+  series: (number | null)[], reason?: 'short' | 'flat' | 'erratic' | 'gaps'
+  method?: 'level' | 'trend' | 'season', tests?: number, /** Valeur probable, bas, haut. */ points?: [number, number, number][]
+}
+/** « started » : la première période prévue a déjà commencé dans le fichier. */
+export interface Previsions { unit: string, starts: string[], ahead: string[], started: boolean, needed: number, periods: number, measures: MesurePrevue[] }
 export interface ColonneLigne { id: string, name: string, unit: string | null, type: string }
 export interface Cube {
   period: string | null
@@ -21,7 +28,7 @@ export interface Cube {
   dimensions: Dimension[]
   measures: Mesure[]
   cells: { t: (number | null)[], d: number[][], n: number[], m: { sum: number[], count: number[] }[] }
-  shares?: Part[], days?: Jours | null, breaks?: Ruptures | null
+  shares?: Part[], days?: Jours | null, breaks?: Ruptures | null, forecast?: Previsions | null
   /** Jour de la semaine (0 : lundi), heure, lignes, puis somme et effectif de chaque mesure. */
   hours?: number[][] | null
   /** Absent d'un résultat partagé : ses lignes ne se montrent pas. */

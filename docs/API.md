@@ -104,6 +104,10 @@ En mode `review`, l'analyse s'arrête à chaque question. Répondez avec `POST /
 {"kind": "sheet", "sheet": "Ventes 2025"}
 ```
 
+Pour les réunir toutes : `{"kind": "sheet", "all": true}`.
+
+**`waiting_for: "assembly"`** : vous avez envoyé plusieurs fichiers (voir « Fichiers réunis », plus bas).
+
 **`waiting_for: "types"`** : vérifiez les types détectés dans `preview`. Ne citez que ce que vous changez.
 
 ```json
@@ -157,6 +161,10 @@ POST /v1/jobs/ID/rows
 
 `value` est la mesure recalculée sur les lignes trouvées, `total` leur nombre, `filled` celles où la mesure n'est pas vide, `rows` les lignes : d'abord le numéro dans votre fichier, puis une case par colonne de `columns`. `start` et `end` sont des périodes du cube ; `from_day`, `to_day`, `weekday` (0 pour lundi) et `hour` visent des jours ou des heures. `offset` et `limit` (200 au plus) donnent la suite. `hidden` nomme les colonnes personnelles, jamais renvoyées. Une analyse d'avant le 27 décembre 2026 répond `409` avec le code `no_rows`.
 
+**Refaire l'analyse** avec d'autres réponses, sans renvoyer le fichier : `POST /v1/jobs/ID/rerun` avec `corrections`, une réponse pour chaque correction dont `safe` vaut `false`, et `computed`, la liste complète des colonnes calculées. Dix fois au plus, sans toucher à votre quota. Si le nouveau calcul échoue, le résultat d'avant reste, et `error` dit pourquoi.
+
+**Lire les prévisions** : `forecast`, dans `GET /v1/jobs/ID/dashboard`. Chaque mesure donne `points`, une liste de `[valeur probable, bas, haut]` pour les dates de `ahead`, ou `reason` quand Tamis ne prévoit pas : `short` (passé trop court), `flat` (valeur constante), `erratic` (trop irrégulier), `gaps` (périodes sans valeur).
+
 ## Suivre une décision
 
 Tamis peut refaire la même mesure dans un fichier plus récent. Une décision se suit si son champ `follow` vaut `1` (hausse espérée) ou `-1` (baisse) :
@@ -174,10 +182,10 @@ Le mois suivant, analysez le nouveau fichier, puis appelez `POST /v1/jobs/ID/fol
 |---|---|
 | Analyses | 20 par jour et par clé. Le compteur repart à minuit UTC. Supprimer une analyse ne rend pas de crédit ; un fichier refusé à l'envoi ne compte pas. |
 | Requêtes | 60 par minute |
-| Fichiers envoyés | Un à la fois, 60 par heure, même refusés |
+| Envois | Un à la fois, 60 par heure, même refusés. 12 fichiers par envoi |
 | File d'attente | 5 analyses, tous clients confondus, dont 3 pour vous |
 | Durée d'une analyse | 4 minutes |
-| Taille d'un fichier | 10 Mo, 200 colonnes, 3 millions de cellules |
+| Taille d'un envoi | 10 Mo en tout, 200 colonnes, 3 millions de cellules |
 | Conservation | 7 jours. `DELETE /v1/jobs/ID` efface tout immédiatement. |
 
 `GET /v1/me` donne votre consommation du jour.
@@ -208,5 +216,50 @@ Toutes les erreurs ont la même forme :
 ## Lire une feuille Google Sheets
 
 `POST /v1/sheets` avec `{"url": "https://docs.google.com/spreadsheets/d/…"}` rend la feuille en CSV, à envoyer ensuite avec `POST /v1/jobs`. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : `422`, code `sheet_private`. 30 lectures par heure.
+
+## Fichiers réunis, colonnes calculées, objectifs et bases
+
+**Envoyer plusieurs fichiers**
+
+Répétez le champ `file`, 12 fois au plus, 10 Mo en tout. Cela compte pour une analyse.
+
+```bash
+curl -X POST "$URL/v1/jobs" -H "Authorization: Bearer $TAMIS_API_KEY" \
+  -F "file=@janvier.csv" -F "file=@fevrier.csv" -F "mode=review"
+```
+
+En mode `review`, `GET /v1/jobs/ID/preview` rend un plan : `stack` pour mettre les lignes bout à bout, `join` pour croiser deux fichiers par une colonne commune, `recommended` pour le conseil. Répondez avec l'un des deux :
+
+```json
+{"kind": "assembly", "mode": "stack"}
+{"kind": "assembly", "mode": "join", "option": "ID lu dans join"}
+```
+
+En mode `auto`, le conseil est suivi, sauf si plusieurs croisements se valent : le code est alors `assembly_unclear`.
+
+**Ajouter des colonnes calculées**
+
+Ajoutez `computed` à la réponse `types`, cinq colonnes au plus :
+
+```json
+{"kind": "types", "computed": [{"name": "Marge", "formula": "[Montant] - [Coût]", "total": true}]}
+```
+
+Une colonne se cite entre crochets. `;` sépare les arguments. Fonctions : `si`, `non`, `vide`, `arrondi`, `abs`, `min`, `max`, `tranche`, `jours`, `jour`, `mois`, `trimestre`, `annee`. Les mots `et` et `ou` relient deux conditions. `total` vaut `false` si la colonne se moyenne, comme un taux. Pour essayer sans rien enregistrer : `POST /v1/jobs/ID/formulas` avec la même liste. La réponse donne trois exemples, ou `message` et la place de la faute.
+
+**Fixer un objectif**
+
+```json
+POST /v1/goals
+{"measure": "Montant", "per": "month", "direction": 1, "target": 5000000}
+```
+
+`per` vaut `day`, `week`, `month`, `year` ou `file`. `direction` vaut `1` (au moins) ou `-1` (au plus). Pour la part d'un statut, ajoutez `"value": "En retard"` et un `target` entre 0 et 1. Un objectif de même colonne et de même durée remplace le précédent, 20 au plus. L'API garde l'objectif ; la comparaison se fait sur le site.
+
+**Lire une base PostgreSQL**
+
+`POST /v1/postgres/tables` avec `host`, `port`, `database`, `user` et `password` liste les tables et leurs colonnes. `POST /v1/postgres/table` avec en plus `schema`, `table` et `columns` rend la table en CSV, à envoyer avec `POST /v1/jobs`.
+
+La base doit être joignable depuis Internet et accepter une connexion chiffrée. Donnez un compte qui n'a que le droit de lire. Tamis ne garde ni l'adresse ni le mot de passe. 10 Mo par lecture. Certificat inconnu : `422`, code `postgres_certificate` ; si vous connaissez ce serveur, ajoutez `"trust": true`.
 
 En cas de problème, transmettez le `request_id`, jamais votre clé ni votre fichier.

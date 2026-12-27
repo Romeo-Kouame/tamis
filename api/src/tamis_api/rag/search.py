@@ -22,11 +22,12 @@ from tamis_engine.columns import plain_name
 from tamis_api.rag.vectors import STOP, Words
 
 HERE = Path(__file__).parent
-K1, B = 1.4, 0.6  # réglages usuels de BM25, avec une pénalité modérée pour les longs passages
+K1, B = 2.0, 0.6  # réglages de BM25, avec une pénalité modérée pour les longs passages
+TITLE_WEIGHT = 4  # le titre résume le passage : ses mots comptent plus
 # Réglés sur les questions de réglage, puis vérifiés sur d'autres : `scripts/rag.py mesurer`.
-FUSION, DEPTH = 20, 50  # constante de RRF : petite, les premiers rangs comptent plus ; et rangs lus
-WORDS_WEIGHT = 3.0  # la recherche par mots se trompe moins ici
-CARD_WEIGHT = 1.1  # une fiche est écrite pour un visiteur, les autres documents pour un développeur
+FUSION, DEPTH = 5, 50  # constante de RRF : petite, les premiers rangs comptent plus ; et rangs lus
+WORDS_WEIGHT = 2.0  # la recherche par mots se trompe moins ici
+CARD_WEIGHT = 1.2  # une fiche est écrite pour un visiteur, les autres documents pour un développeur
 
 
 @dataclass(frozen=True)
@@ -54,9 +55,9 @@ def terms(text: str) -> list[str]:
 class Index:
     def __init__(self, passages: list[Passage], words: Words) -> None:
         self.passages, self.words = passages, words
-        # Le titre compte double : il résume le passage.
         self._counts = [
-            Counter(terms(" ".join([p.title, p.title, p.text, *p.questions]))) for p in passages
+            Counter(terms(" ".join([*[p.title] * TITLE_WEIGHT, p.text, *p.questions])))
+            for p in passages
         ]
         self._lengths = [sum(count.values()) for count in self._counts]
         self._mean = sum(self._lengths) / len(passages)

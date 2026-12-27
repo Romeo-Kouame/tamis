@@ -278,6 +278,24 @@ Le cube évite aussi de réveiller Railway et de consommer son crédit à chaque
 
 **Fond de carte** : `scripts/carte.py` réduit à 21 ko les régions de geoBoundaries et les villes de GeoNames, toutes deux sous licence CC BY 4.0. Les noms se comparent sans accent, tiret ni majuscule.
 
+### 6.8 Prévoir, réunir, calculer
+
+**Prévoir** : `forecast.py` prolonge chaque mesure du tableau de bord, sans IA ni bibliothèque de plus. Trois façons, que l'on peut refaire à la main :
+
+| Façon | Calcul |
+|---|---|
+| Niveau | La moyenne des dernières périodes |
+| Mouvement | La pente récente, prolongée de moins en moins fort |
+| Saison | Le même moment du cycle d'avant (semaine ou année), corrigé de ce qui a changé |
+
+- **Choix** : chaque façon est essayée sur les mêmes périodes cachées du passé, 5 essais au moins et 60 au plus. La plus simple gagne à égalité (2 %).
+- **Marge** : intervalle à 80 %, tiré des erreurs constatées avec la loi de Student. Plus loin n'est jamais plus sûr.
+- **Passé nécessaire** : 42 jours, 16 semaines, 12 mois ou 10 ans entiers. Sinon la raison est rendue : `short`, `flat`, `erratic` ou `gaps`.
+
+**Réunir des fichiers** : `assembly.py` prépare un plan à partir des vraies lignes : colonnes communes pour mettre bout à bout, et jusqu'à six croisements. Une colonne ne sert de lien que si elle est unique d'un côté. Le croisement garde toutes les lignes du premier tableau (`LEFT JOIN`), une seule fois chacune. Les valeurs se comparent sans accent, majuscule, espace en trop ni zéro au début d'un nombre. Les limites d'un fichier (colonnes, cellules) valent pour l'ensemble.
+
+**Colonnes calculées** : `formula.py` lit la formule avec sa propre grammaire, vérifie les types, puis écrit le SQL. Le texte de l'utilisateur n'entre jamais dans la requête : les colonnes deviennent `c12`, les textes sont échappés. 300 caractères, 30 niveaux et 20 000 caractères de SQL au plus. Une colonne tirée d'une colonne personnelle l'est aussi. Une colonne et celles dont elle vient ne sont jamais comparées entre elles.
+
 ## 7. API
 
 Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
@@ -319,9 +337,13 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `POST /v1/google` | Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur |
 | `/v1/passkeys`, `/v1/entry`, `DELETE /v1/sessions` | Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions |
 | `POST /v1/sheets` | Lire une feuille Google Sheets publique, rendue en CSV |
+| `POST /v1/jobs/{id}/formulas` | Essayer des colonnes calculées, sans rien enregistrer |
+| `POST /v1/jobs/{id}/rerun` | Refaire une analyse terminée avec d'autres réponses |
+| `GET`, `POST /v1/goals`, `DELETE /v1/goals/{id}` | Lister, fixer ou retirer un objectif |
+| `POST /v1/postgres/tables`, `POST /v1/postgres/table` | Lister les tables d'une base, puis en lire une, rendue en CSV |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
-- **Attente** : avec `awaiting_review`, le champ `waiting_for` précise ce qui est attendu : `sheet`, `types` ou `corrections`.
+- **Attente** : avec `awaiting_review`, le champ `waiting_for` précise ce qui est attendu : `sheet`, `assembly`, `types` ou `corrections`.
 - **Double envoi** : l'en-tête `Idempotency-Key` renvoie la tâche existante.
 - **Erreurs** : format unique avec code, message lisible et identifiant de requête.
 - **Filtres** : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.
@@ -419,15 +441,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 27 décembre 2026, sur 201 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 27 décembre 2026, sur 218 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 85 % | 94 % |
-| Par sens seulement | 73 % | 62 % |
-| Les deux | 92 % | 91 % |
+| Par mots seulement | 92 % | 88 % |
+| Par sens seulement | 73 % | 56 % |
+| Les deux | 96 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : trois fois, des textes neufs l'ont fait descendre sous 90 %. Les deux premières, ils ont été rangés dans leurs propres sections, puis la fusion a été réglée de nouveau, sur le premier jeu seulement. La troisième, à 88 %, les réglages n'ont pas bougé : cinq fiches ont été réduites à trois, une section du guide de l'API a rejoint sa voisine, et les listes datées de choix de design ont quitté l'index. Le contrôle est remonté à 91 %, mais il a donc guidé cette mise en ordre : il est un peu moins indépendant qu'avant. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies font mieux que les mots seuls sur le premier jeu (trois questions de plus), un peu moins bien sur le second (une de moins). Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : quatre fois, des textes neufs l'ont fait descendre sous 90 %. Les deux premières, ils ont été rangés dans leurs propres sections, puis la fusion a été réglée de nouveau, sur le premier jeu seulement. La troisième, à 88 %, les réglages n'ont pas bougé : cinq fiches ont été réduites à trois, une section du guide de l'API a rejoint sa voisine, et les listes datées de choix de design ont quitté l'index. Le contrôle est remonté à 91 %, mais il a donc guidé cette mise en ordre : il est un peu moins indépendant qu'avant. La quatrième, à 88 % encore, deux fiches ont repris les mots des visiteurs et les réglages ont été choisis de nouveau sur le premier jeu : le titre compte quatre fois. Le contrôle n'a servi qu'à vérifier, trois fois. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies font mieux que les mots seuls sur le premier jeu (deux questions de plus) et sur le second (une question de plus). Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 
@@ -513,6 +535,14 @@ OpenID Connect par le serveur du site, avec `state`, `nonce` et PKCE. Seules les
 - `.ods` : même contrôle que `.xlsx` avant l'ouverture. Les cellules et les lignes « répétées » comptent toutes, et une archive qui contient deux classeurs est refusée.
 - `.json` : une liste d'objets ou de lignes, seule ou sous une clé, ou un objet par ligne. Le nombre de valeurs est compté avant la lecture. Les nombres restent tels qu'ils sont écrits.
 
+### Lecture d'une base PostgreSQL
+
+- **Adresse** : résolue une fois, puis imposée à la connexion. Le nom ne peut plus mener ailleurs entre les deux. Seules les adresses d'Internet sont acceptées : jamais celles du réseau de Railway.
+- **Chiffrement** : certificat vérifié (`verify-full`). Si l'autorité est inconnue, l'utilisateur peut continuer en connaissance de cause : la connexion reste chiffrée, et le mot de passe n'est jamais envoyé en clair (`scram-sha-256` exigé).
+- **Lecture** : transaction en lecture seule, table et colonnes choisies dans la liste rendue par la base, aucune requête écrite par l'utilisateur. 10 Mo, 25 secondes, une lecture à la fois.
+- **Isolation** : la connexion se fait dans un processus séparé, sans aucun secret du serveur, arrêté après 45 secondes.
+- **Identifiants** : reçus dans le corps d'une requête directe à l'API, jamais écrits en base, dans les journaux ni dans le navigateur.
+
 ## 10. Données et conservation
 
 - **PostgreSQL** : propriétaire, comptes, sessions, clés, tâches, réponses aux validations, compteurs. Détail dans le [schéma backend](05-SCHEMA-BACKEND.md).
@@ -565,6 +595,5 @@ Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement 
 
 ## 14. Évolutions prévues
 
-- **V2** : la connexion PostgreSQL devient une nouvelle source de l'étape d'import. Les identifiants seront chiffrés et les adresses internes bloquées.
-- **V3** : les prédictions deviennent une nouvelle famille d'analyses. La mémoire devra être mesurée à nouveau.
+- **V2 et V3** : la lecture d'une base et les prévisions sont faites (sections 6.8 et 9). Les identifiants d'une base ne sont pas gardés : une lecture planifiée devra d'abord les chiffrer.
 - **V4** : les analyses planifiées devront être déclenchées depuis l'extérieur, comme la purge.

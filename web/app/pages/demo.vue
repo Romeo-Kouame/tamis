@@ -6,7 +6,7 @@ const VUES = {
   corrections: { titre: 'Que faut-il corriger ?', page: 'Démo : les corrections à valider' },
   decisions: { titre: '', page: 'Démo : les décisions et leurs preuves' },
   tableau: { titre: '', page: 'Démo : le tableau de bord' },
-  comprendre: { titre: '', page: 'Démo : comprendre ses chiffres en six questions' },
+  comprendre: { titre: '', page: 'Démo : comprendre ses chiffres en sept questions' },
   simulation: { titre: '', page: 'Démo : et si vous changiez un prix ?' },
   qualite: { titre: '', page: 'Démo : la qualité des données' },
   exports: { titre: '', page: 'Démo : les fichiers à télécharger' },

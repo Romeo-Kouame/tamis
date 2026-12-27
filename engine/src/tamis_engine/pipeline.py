@@ -2,12 +2,13 @@
 
 # ruff: noqa: S608 (seuls des noms c0, c1… entrent dans le SQL)
 import json
-from collections.abc import Callable, Collection, Mapping
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
 from tamis_engine.analysis import Analysis, analyze
+from tamis_engine.assembly import Choice, Part, assemble
 from tamis_engine.cleaning import Correction, Decision, clean, propose
 from tamis_engine.columns import TypeChoice
 from tamis_engine.cube import build_cube, dashboard
@@ -16,6 +17,8 @@ from tamis_engine.decisions import Conclusion, decide
 from tamis_engine.diagnosis import Diagnosis, diagnose, load_tidy
 from tamis_engine.export import export_data, result_document, write_json
 from tamis_engine.followup import baseline, expected
+from tamis_engine.forecast import add_forecasts
+from tamis_engine.formula import Computed, add_computed
 from tamis_engine.impact import impact
 from tamis_engine.importer import Imported, OverflowRow, import_file
 from tamis_engine.insight import add_insights
@@ -44,17 +47,25 @@ def prepare(
     sheet: str | None = None,
     choices: Mapping[int, TypeChoice] | None = None,
     *,
+    parts: Sequence[Part] = (),
+    assembly: Choice | None = None,
+    automatic: bool = False,
     sensitive: Collection[int] | None = None,
     progress: Callable[[str], None] = silent,
 ) -> Prepared:
     """Import, diagnostic et corrections proposées. Rien n'est encore modifié.
 
-    Si le dossier contient déjà l'import du même fichier, il est réutilisé.
+    Si le dossier contient déjà l'import du même fichier, il est réutilisé. « parts » : plusieurs
+    tableaux à réunir, à la place de « path ».
     """
     progress("import")
     imported = load_import(folder)
     if imported is None:
-        imported = import_file(path, folder, sheet=sheet)
+        imported = (
+            assemble(parts, folder, assembly, automatic=automatic)
+            if len(parts) > 1
+            else import_file(path, folder, sheet=sheet)
+        )
         write_json(folder / "import.json", imported)
     progress("diagnose")
     diagnosis = diagnose(folder, imported.columns, choices, sensitive=sensitive)
@@ -101,11 +112,12 @@ def preview(folder: Path, imported: Imported, diagnosis: Diagnosis) -> dict[str,
         "rows": diagnosis.rows,
         "format": imported.file_format,
         "sheet": imported.sheet,
+        "assembled": imported.assembled,
         "columns": [
             {
                 "index": c.index, "name": c.name, "type": c.type, "filled": c.filled,
                 "distinct": c.distinct, "unit": c.unit, "ambiguous": c.ambiguous,
-                "sensitive": c.sensitive,
+                "sensitive": c.sensitive, "decimal": c.decimal, "month_first": c.month_first,
                 # Valeurs que chaque type saurait lire, pour prévenir avant un changement.
                 "readable": dict(zip(("number", "date", "boolean"), counts, strict=True)),
             }
@@ -132,6 +144,7 @@ def complete(
     *,
     name: str,
     objective: str = "",
+    computed: Sequence[Computed] = (),
     progress: Callable[[str], None] = silent,
     explain: Callable[[Analysis, Conclusion], Conclusion] | None = None,
 ) -> dict[str, Any]:
@@ -141,7 +154,9 @@ def complete(
     tableau de bord sont déjà calculés.
     """
     progress("clean")
-    cleaned = clean(folder, prepared.diagnosis, prepared.corrections, answers)
+    received = cleaned = clean(folder, prepared.diagnosis, prepared.corrections, answers)
+    if computed:
+        cleaned = add_computed(folder, received, computed)
     with connect(folder / "tmp") as db:
         progress("analyze")
         analysis = analyze(db, folder, cleaned, objective)
@@ -149,8 +164,9 @@ def complete(
         conclusion = decide(analysis, cleaned.quality_after.score, objective)
         cube = build_cube(db, analysis, conclusion)
         charts = dashboard(db, analysis, cube)
-        changed = impact(db, folder, cleaned)
+        changed = impact(db, folder, received)
         add_insights(db, folder, cleaned, analysis, cube)
+        add_forecasts(db, analysis, cube)
         tracks = build_tracks(db, analysis)
         conclusion = _followable(tracks, conclusion)
         if explain:
@@ -160,6 +176,7 @@ def complete(
     result = result_document(
         name=name,
         sha256=prepared.imported.sha256,
+        assembled=prepared.imported.assembled,
         objective=objective,
         cleaned=cleaned,
         analysis=analysis,

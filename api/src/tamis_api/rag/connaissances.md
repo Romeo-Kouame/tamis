@@ -15,7 +15,7 @@ On envoie un fichier et une question. Tamis détecte le type des colonnes et les
 ## Quelles corrections Tamis propose
 page: /demo
 
-Doublons, cases vides, écritures différentes d'un même nom (« Abidjan », « abidjan »), valeurs extrêmes, dates et nombres ambigus. Les corrections sans risque sont appliquées d'office. Celles qui présentent un risque attendent un accord. Le fichier d'origine n'est jamais modifié et chaque changement est noté dans un journal.
+Tamis supprime les lignes en double, ou doublons, et propose de corriger les cases vides, les écritures différentes d'un même nom (« Abidjan », « abidjan »), les valeurs extrêmes, les dates et nombres ambigus. Les corrections sans risque sont appliquées d'office. Celles qui présentent un risque attendent un accord. Le fichier original, celui d'origine, n'est jamais modifié ni abîmé : Tamis travaille sur une copie. Chaque changement est noté dans un journal.
 
 ## Ce que contient une décision
 page: /demo
@@ -70,7 +70,7 @@ Le bouton « Présenter » d'un résultat ouvre un mode plein écran : une déci
 ## Comparer deux fichiers ou deux périodes
 page: /documentation
 
-On peut comparer deux analyses qui ont les mêmes colonnes, par exemple janvier et février. Tamis montre les écarts et signale quand les durées ne sont pas comparables. Cela se fait depuis l'espace privé ou par l'API.
+On peut comparer deux analyses qui ont les mêmes colonnes, par exemple janvier et février, pour voir l'évolution entre deux mois. Tamis montre les écarts et signale quand les durées ne sont pas comparables. Cela se fait depuis l'espace privé ou par l'API.
 
 ## Savoir si une décision a marché
 page: /documentation
@@ -190,7 +190,7 @@ On s'inscrit aux nouvelles de Tamis en bas de chaque page, avec son e-mail. L'au
 ## Ce que Tamis ne fait pas encore
 page: /etude-de-cas
 
-Tamis ne prédit pas l'avenir : il ne peut pas prévoir les ventes ou les chiffres de l'an prochain. Il ne se connecte pas directement à une base de données et n'envoie pas d'alertes automatiques. Ces fonctions sont envisagées pour plus tard, sans date. Il ne traite ni images, ni sons, ni longs textes.
+Tamis n'envoie pas d'alertes automatiques et ne relance pas une analyse tout seul chaque semaine. Ces fonctions sont envisagées pour plus tard, sans date. Il ne lit pas d'autre base de données que PostgreSQL. Il ne traite ni images, ni sons, ni longs textes.
 
 ## Accessibilité du site
 page: /demo
@@ -220,9 +220,29 @@ Dans un résultat, un clic sur une barre, un jour, une ville ou le bouton « Voi
 ## Expliquer un résultat avec l'onglet « Comprendre »
 page: /demo
 
-Six questions, une phrase et un graphique pour chacune : ce qui pèse le plus (80/20), d'où vient une hausse ou une baisse entre deux mois, quand un chiffre a changé de niveau, quels jours et quelles heures sont les plus forts, une carte de Côte d'Ivoire (les autres pays n'en ont pas encore), et un graphique à composer soi-même, avec sa mesure, son axe, sa forme et son titre. Tamis trouve la date d'un changement, pas sa cause.
+Sept questions, une phrase et un graphique pour chacune : ce qui pèse le plus (80/20), d'où vient une hausse ou une baisse entre deux mois, quand un chiffre a changé de niveau, ce qui vient ensuite, quels jours et quelles heures sont les plus forts, une carte de Côte d'Ivoire (les autres pays n'en ont pas encore), et un graphique à composer soi-même, avec sa mesure, son axe, sa forme et son titre. Tamis trouve la date d'un changement, pas sa cause.
 
 ## Lecture simple ou détaillée
 page: /demo
 
 Un bouton « Simple / Détaillé », au-dessus d'un résultat, règle la quantité d'informations. Simple montre l'essentiel ; Détaillé ajoute les tests, le journal des corrections et d'autres graphiques. Le choix reste dans le navigateur.
+
+## Prévoir les ventes des prochains mois
+page: /demo
+
+Oui, avec prudence. Dans un résultat, l'onglet « Comprendre », question « Et ensuite ? », donne la valeur probable des trois prochains mois, avec un bas et un haut : la vraie valeur devrait tomber entre les deux environ huit fois sur dix. Cette marge vient d'essais sur le passé du fichier. Il faut une date et au moins 12 mois entiers, 16 semaines ou 42 jours. Trop court ou trop irrégulier, Tamis ne prédit rien et dit pourquoi. Il ne devine ni une promotion ni un concurrent.
+
+## Réunir plusieurs fichiers ou croiser deux tableaux
+page: /connexion
+
+On peut envoyer jusqu'à 12 fichiers ensemble, 10 Mo en tout : cela compte pour une seule analyse. Des mois séparés, comme janvier, février et mars, se mettent bout à bout. Une liste de clients ou de prix complète des ventes grâce à une colonne commune, comme RECHERCHEV dans Excel. Tamis propose la façon de faire et montre combien de lignes se correspondent, puis on choisit. Les feuilles d'un même classeur Excel se réunissent aussi.
+
+## Ajouter une marge, changer une correction, fixer un objectif
+page: /connexion
+
+Avant l'analyse, on peut ajouter jusqu'à cinq colonnes calculées avec une formule, par exemple [Montant] - [Coût] pour une marge. Après, le bouton « Modifier » d'un résultat permet d'annuler ou de changer une correction, puis de refaire le calcul sans renvoyer le fichier ni utiliser une analyse du jour. « Fixer un objectif », en haut du tableau de bord, suit un chiffre à atteindre, par exemple 5 millions par mois, et le retrouve dans les fichiers suivants.
+
+## Analyser une base de données PostgreSQL
+page: /connexion
+
+Oui, en lecture seule. Sur la page « Nouvelle analyse », le bouton « Base PostgreSQL » demande l'adresse et les identifiants de la base, puis montre les tables à lire. Tamis ne modifie rien dans la base et n'enregistre jamais ces identifiants. La base, chez Neon, Supabase ou ailleurs, doit être joignable depuis Internet. Mieux vaut un compte qui ne peut que lire. MySQL et MongoDB ne sont pas acceptés.

@@ -36,6 +36,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     </ul>
     <h2 id="feuille-google">Quand vous donnez un lien Google Sheets</h2>
     <p>Notre serveur lit la feuille chez Google, qui voit l'adresse de notre serveur et non la vôtre. <mark>Le lien n'est pas gardé.</mark> La feuille devient un fichier comme un autre : elle est effacée au bout de 7 jours. Le regard sur votre fichier avant l'envoi, lui, se fait dans votre navigateur.</p>
+    <h2 id="base">Quand vous lisez une base PostgreSQL</h2>
+    <p>Notre serveur se connecte à votre base avec les identifiants que vous donnez, sur une connexion chiffrée. <mark>Ces identifiants ne sont jamais enregistrés</mark> : ils servent à cette lecture, puis sont oubliés. Tamis ne fait que lire, et seulement la table et les colonnes choisies. La table devient un fichier comme un autre, effacé au bout de 7 jours.</p>
     <h2 id="demande-cle">Quand vous demandez une clé</h2>
     <p>Le formulaire enregistre votre nom, votre e-mail, votre message et la date, <mark>avec votre accord</mark>, pour vous répondre. Seul l'auteur y a accès. La demande est effacée une fois traitée, au plus tard au bout de 60 jours, et n'est pas copiée dans les sauvegardes. La clé créée garde le nom que vous avez donné.</p>
     <h2 id="contact">Quand vous écrivez à l'auteur</h2>
@@ -49,7 +51,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <ul>
       <li>Le fichier et ses résultats ne sont plus accessibles <mark>7 jours</mark> après l'envoi. Vous pouvez tout effacer avant, avec une seule demande.</li>
       <li>La base de données est copiée chaque nuit, sans vos fichiers. Cette copie est chiffrée et effacée au bout de 14 jours : une trace de votre analyse peut donc y rester jusque-là.</li>
-      <li>Si vous cochez « Retenir ces choix », le serveur garde le nom du fichier, celui des colonnes et vos réponses, <mark>jamais les valeurs du fichier</mark>. Le bouton « Oublier ces choix » les efface. Sinon, ils disparaissent au bout d'un an sans servir. Une trace peut rester 14 jours dans les sauvegardes.</li>
+      <li>Si vous cochez « Retenir ces choix », le serveur garde le nom du fichier, celui des colonnes, vos formules et vos réponses, <mark>jamais les valeurs du fichier</mark>. Le bouton « Oublier ces choix » les efface. Sinon, ils disparaissent au bout d'un an sans servir. Une trace peut rester 14 jours dans les sauvegardes.</li>
       <li>Chaque compte, comme chaque clé, <mark>ne voit que ses propres analyses</mark>.</li>
       <li>L'auteur de Tamis administre le serveur. Il a techniquement accès aux fichiers, mais ne les consulte pas.</li>
       <li>Si vous laissez cochées les explications par IA, le service Groq reçoit votre question, le nom des colonnes non sensibles et la nature des constats. Il ne reçoit <mark>ni vos lignes ni aucun chiffre</mark> du fichier.</li>
@@ -58,6 +60,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <p>Après une connexion refusée à l'espace privé, le serveur garde une empreinte de l'adresse IP, pour limiter le nombre d'essais.</p>
     <h2 id="suivi">Quand vous suivez une décision</h2>
     <p>Si vous choisissez « Suivre cette décision », le serveur garde votre note, le nom du groupe visé, par exemple un produit, son chiffre moyen et celui du reste, à chaque mesure. <mark>Aucune ligne du fichier</mark>, et rien dans les sauvegardes. « Arrêter de suivre » efface tout. Sinon, tout disparaît un an après la dernière mesure.</p>
+    <h2 id="objectifs">Quand vous fixez un objectif</h2>
+    <p>Le serveur garde le nom de la colonne visée, le statut suivi s'il y en a un, la durée et le chiffre à atteindre, <mark>aucune valeur du fichier</mark>. « Retirer » l'efface aussitôt. Sinon, il disparaît un an après votre dernière visite. Une trace peut rester 14 jours dans les sauvegardes.</p>
     <h2 id="cookies">Cookies et mesure des visites</h2>
     <p>À votre première visite, le site vous demande votre accord. <mark>Sans accord, cet outil n'est pas chargé.</mark> Seul le compteur de visites décrit plus haut fonctionne toujours, car il ne lit et n'écrit rien sur votre appareil. Si vous acceptez, l'outil de Vercel compte les pages publiques vues, avec le type d'appareil, le navigateur, le pays et le site d'où vous venez. Il ne dépose pas de cookie et ne vous suit pas sur d'autres sites. Les pages privées, les filtres et vos fichiers ne sont jamais mesurés. Le lien « Cookies », en bas de chaque page, permet de changer d'avis à tout moment.</p>
     <h2>Ce qui est gardé sur votre appareil</h2>

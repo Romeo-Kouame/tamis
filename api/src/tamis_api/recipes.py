@@ -12,11 +12,19 @@ from uuid import UUID
 from fastapi import APIRouter
 from tamis_engine.cleaning import CorrectionKind
 from tamis_engine.columns import plain_name
+from tamis_engine.formula import FormulaError, compile_formula, new_column
 
 from tamis_api.access import Anyone, Services, Shared
 from tamis_api.database import Connection
 from tamis_api.errors import ApiError, not_found
-from tamis_api.schemas import CorrectionAnswer, CorrectionsAnswer, Recipe, TypesAnswer
+from tamis_api.formulas import columns_of, computed_of
+from tamis_api.schemas import (
+    ComputedColumn,
+    CorrectionAnswer,
+    CorrectionsAnswer,
+    Recipe,
+    TypesAnswer,
+)
 from tamis_api.security import hash_address
 from tamis_api.storage import read
 
@@ -129,6 +137,7 @@ def get_recipe(job_id: UUID, client: Anyone, shared: Shared) -> Recipe | None:
                 recipe.columns[column["name"]] = types[name]
             if name in marked and not column["sensitive"]:
                 recipe.sensitive.append(column["name"])
+        recipe.computed = _usable(columns, recipe, found["types"].get("computed") or [])
     else:
         known = {answer["key"]: answer for answer in found["corrections"]}
         for question in _questions(shared, job_id):
@@ -139,6 +148,23 @@ def get_recipe(job_id: UUID, client: Anyone, shared: Shared) -> Recipe | None:
                     accept=answer["accept"], method=answer["method"]
                 )
     return recipe
+
+
+def _usable(
+    columns: list[dict[str, Any]], recipe: Recipe, kept: list[dict[str, Any]]
+) -> list[ComputedColumn]:
+    """Les formules déjà écrites qui conviennent encore : mêmes noms, mêmes types."""
+    known, usable = columns_of({"columns": columns}, recipe.columns), []
+    for content in kept:
+        asked = ComputedColumn.model_validate(content)
+        one = computed_of([asked])[0]
+        try:
+            found = compile_formula(one.formula, known, [True] * len(known))
+            known.append(new_column(one, found, known))
+        except FormulaError:
+            continue
+        usable.append(asked)
+    return usable
 
 
 @router.delete("/recipes/{recipe_id}", status_code=204, summary="Oublier des choix retenus")

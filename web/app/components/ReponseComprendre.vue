@@ -7,7 +7,7 @@ const emit = defineEmits<{ vider: [] }>()
 <template>
   <div class="reponse">
     <div v-if="$slots.choix" class="choix"><slot name="choix" /></div>
-    <div class="dite" role="status"><h2>{{ phrase }}</h2><p v-if="detail">{{ detail }}</p></div>
+    <div class="dite" role="status"><h2>{{ phrase }}</h2><p v-if="detail"><TexteTamis :texte="detail" /></p></div>
     <slot />
     <p v-if="filtres.length" class="portee petit">{{ entier ? 'Calculé sur toutes les lignes : les filtres du tableau de bord ne jouent pas ici.' : `Filtres du tableau de bord : ${filtres.join(' ; ')}.` }} <button v-if="!entier" class="lien" type="button" @click="emit('vider')">Les retirer</button></p>
   </div>

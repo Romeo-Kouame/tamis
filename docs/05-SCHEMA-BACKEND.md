@@ -54,10 +54,11 @@ erDiagram
 | `login_codes` | Un code de connexion envoyé | Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes |
 | `accounts_daily` | Les analyses de tous les comptes pour un jour | Un total, sans adresse. Il ne baisse pas quand un compte est supprimé |
 | `login_failures` | Un échec de connexion | Adresse IP hachée avec une clé secrète, effacée après 24 heures |
-| `jobs` | Une analyse | État, étape, options, empreinte du fichier, scores, dates |
-| `job_reviews` | Une réponse de validation | Une seule par type : feuille, types, corrections |
+| `jobs` | Une analyse | État, étape, options, empreinte du fichier, scores, dates. `reruns` : fois où elle a été refaite, 10 au plus |
+| `job_reviews` | Une réponse de validation | Une seule par type : feuille, réunion, types, corrections. Remplacée quand l'analyse est refaite |
 | `recipes` | Les choix retenus pour une famille de fichiers | Noms de colonnes, types et réponses ; une fusion n'est gardée que par son empreinte. 20 au plus par client |
 | `followups` | Une décision suivie | Note, date d'effet, sens espéré, chiffres de départ (`target`) et mesures (`checks`, 24 au plus). 30 au plus par client. Survit à l'analyse d'origine ; absente des sauvegardes |
+| `goals` | Un objectif chiffré | Nom de la colonne, statut suivi, durée, sens et chiffre visé. 20 au plus par client. Aucune valeur du fichier |
 | `file_tokens` | Un droit d'envoi ou de téléchargement | Valable 5 minutes, supprimé dès son utilisation |
 | `usage_daily` | Les analyses d'un client pour un jour | Sert au quota. Supprimer une analyse ne rend pas de crédit. |
 | `llm_usage_daily` | Les appels d'IA d'un jour | Sert à s'arrêter avant le quota de Groq |
@@ -81,7 +82,9 @@ erDiagram
 | Type | Exemple |
 |---|---|
 | `sheet` | `{"sheet": "Ventes 2025"}` |
-| `types` | `{"columns": {"date": "date"}, "sensitive": ["telephone"]}` |
+| `sheet`, toutes les feuilles | `{"all": true}` |
+| `assembly` | `{"mode": "stack"}` ou `{"mode": "join", "option": "0:2=1:0"}` |
+| `types` | `{"columns": {"date": "date"}, "sensitive": ["telephone"], "computed": [{"name": "Marge", "formula": "[Montant] - [Coût]"}]}` |
 | `corrections` | `{"c1": {"accept": true}, "c2": {"accept": true, "method": "median"}}` |
 
 L'API vérifie chaque réponse avec un modèle strict : colonnes et corrections inconnues refusées.
@@ -93,6 +96,7 @@ Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origi
 | Fichier | Contenu |
 |---|---|
 | `source` | Fichier d'origine, jamais modifié |
+| `source-1`…, `sources.json` | Les autres fichiers d'une même analyse, et leurs noms |
 | `raw.parquet`, `import.json`, `clean.parquet` | Données importées et leur description, puis données nettoyées |
 | `preview.json`, `corrections.json` | Aperçu, diagnostic et corrections proposées avec exemples |
 | `result.json`, `cube.json` | Analyses, décisions, bilan du nettoyage, matrice des liens et échantillon de 400 lignes au plus ; puis cube du tableau de bord |
@@ -110,6 +114,7 @@ Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origi
 | `running` | `awaiting_review` | Une réponse est nécessaire ; `waiting_for` dit laquelle |
 | `awaiting_review` | `queued` | Réponse reçue ; reprise à l'étape enregistrée |
 | `running` | `completed` ou `failed` | Fin normale, ou erreur avec son code |
+| `completed` | `queued` | Analyse refaite avec d'autres réponses. Si elle échoue, elle revient à `completed` avec le résultat d'avant |
 | `running` | `queued` | Serveur redémarré pendant le premier essai |
 | Tout état | `expired` | Fichiers effacés après 7 jours |
 
@@ -194,6 +199,7 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
 | Choix de nettoyage retenus | Jusqu'à leur oubli, ou un an sans servir |
 | Décisions suivies | Jusqu'à leur arrêt, ou un an après la dernière mesure |
+| Objectifs | Jusqu'à leur retrait, ou un an sans être consultés |
 | Erreurs du site | Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition |
 | Annonces | Jusqu'à leur retrait, ou 30 jours après leur fin |
 | Totaux des demandes et des comptes par jour | Conservés, sans donnée personnelle |
@@ -226,7 +232,9 @@ La liste utilise une pagination par curseur (date et identifiant), stable même 
 | Limite de 60 requêtes par minute | Gardée en mémoire : un seul serveur, et une écriture par requête serait inutile |
 | Corrections, analyses, graphiques | Contiennent des valeurs du fichier : ils restent dans le bucket |
 | Journal technique | Géré par Railway |
-| Connexions PostgreSQL, pipelines, alertes | Prévus en V2 et V4 ; ajoutés par migration le moment venu |
+| Identifiants d'une base PostgreSQL | Jamais enregistrés : ils servent à une seule lecture |
+| Prévisions | Dans `cube.json`, avec les autres chiffres |
+| Alertes | Prévues en V4 ; ajoutées par migration le moment venu |
 
 ## 11. Vérifications effectuées
 

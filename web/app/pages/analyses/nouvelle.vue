@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileSpreadsheet, FileUp } from '@lucide/vue'
+import { FilePlus2, FileSpreadsheet, FileUp, X } from '@lucide/vue'
 import type { EtatEnvoi } from '~/components/BoutonProgression.vue'
 
 definePageMeta({ layout: 'prive' })
@@ -14,21 +14,29 @@ onMounted(async () => {
   compte.value = await appeler<Compte>('me').catch(() => compte.value)
 })
 
-const fichier = shallowRef<File>(), refus = ref(''), survol = ref(false)
+const fichiers = shallowRef<File[]>([]), refus = ref(''), survol = ref(false)
+const seul = computed(() => fichiers.value.length === 1 ? fichiers.value[0]! : undefined), total = computed(() => fichiers.value.reduce((s, f) => s + f.size, 0))
 /* Le début du fichier choisi, lu dans le navigateur, donne un contrôle et des questions : rien ne part avant l'envoi. */
-const idees = ref<string[]>([]), controle = shallowRef<Controle>()
-watch(fichier, async (f) => {
+const idees = ref<string[]>([]), controles = shallowRef(new Map<File, Controle>())
+watch(fichiers, async (tous) => {
   idees.value = []
-  controle.value = undefined
-  // Un fichier qui se lit mal ici n'est pas refusé : le serveur, lui, le lira en entier.
-  const debut = f && await lireDebut(f).catch(() => undefined)
-  if (!debut || fichier.value !== f) return
-  idees.value = proposer(observer(debut.lignes))
-  controle.value = controler(debut)
+  controles.value = new Map()
+  const lus = new Map<File, Controle>()
+  for (const [i, f] of tous.entries()) {
+    // Un fichier qui se lit mal ici n'est pas refusé : le serveur, lui, le lira en entier.
+    const debut = await lireDebut(f).catch(() => undefined)
+    if (fichiers.value !== tous) return
+    if (!debut) continue
+    if (!i) idees.value = proposer(observer(debut.lignes))
+    lus.set(f, controler(debut))
+  }
+  controles.value = lus
 })
+const alertes = (f: File) => controles.value.get(f)?.remarques.filter(r => r.attention) ?? []
 const objectif = ref(''), mode = ref<'review' | 'auto'>('review'), ia = ref(true)
 const suite = computed(() => [
-  ['Tamis lit le fichier', 'Il reconnaît les colonnes et mesure la qualité des données.'],
+  ...(fichiers.value.length > 1 ? [['Tamis réunit vos fichiers', mode.value === 'review' ? 'Bout à bout, ou croisés par une colonne commune : vous choisissez.' : 'Bout à bout, ou croisés par une colonne commune : il prend la façon la plus sûre.']] : []),
+  [`Tamis lit ${fichiers.value.length > 1 ? 'l\'ensemble' : 'le fichier'}`, 'Il reconnaît les colonnes et mesure la qualité des données.'],
   ...(mode.value === 'review'
     ? [['Vous vérifiez les colonnes', 'Le type et la confidentialité de chacune se corrigent ici.'], ['Vous validez les corrections', 'Rien de risqué ne change sans votre accord.']]
     : [['Tamis corrige sans risque', 'Les corrections qui demandent un avis ne sont pas appliquées. Elles sont signalées dans le résultat.']]),
@@ -38,37 +46,52 @@ const etat = ref<EtatEnvoi>('repos'), envoye = ref(0), message = ref(''), souci 
 const actif = computed(() => etat.value === 'envoi')
 /* Même clé pour chaque nouvel essai de la même demande : une coupure ne crée pas deux analyses. */
 const cle = ref('')
-watch([fichier, objectif, mode, ia], () => {
+watch([fichiers, objectif, mode, ia], () => {
   cle.value = ''
   if (etat.value === 'echec') etat.value = 'repos'
 })
-const saisie = useTemplateRef('saisie')
-function choisir(f: File | undefined | null) {
+const saisie = useTemplateRef('saisie'), encore = useTemplateRef('encore')
+/** « ajout » : à la suite des fichiers déjà choisis. Sinon, ils les remplacent. */
+function choisir(nouveaux: Iterable<File> | null | undefined, ajout = false) {
   survol.value = false
-  if (!f || actif.value) return
-  refus.value = refusFichier(f)
-  fichier.value = refus.value ? undefined : f
+  const liste = [...nouveaux ?? []]
+  if (!liste.length || actif.value) return
+  const r = ajouterFichiers(ajout ? fichiers.value : [], liste)
+  refus.value = r.refus
+  fichiers.value = r.fichiers
+}
+/* Vider le champ permet de choisir deux fois de suite le même fichier. */
+function parcourir(e: Event, ajout = false) {
+  const champ = e.target as HTMLInputElement
+  choisir(champ.files, ajout)
+  champ.value = ''
+}
+async function retirer(f: File) {
+  fichiers.value = fichiers.value.filter(x => x !== f)
+  refus.value = ''
+  await nextTick()
+  ;(encore.value ?? saisie.value)?.focus()
 }
 /* Un exemple arrive avec sa question. Celle que la personne a déjà écrite reste. */
 function recevoir(f: File, question?: string) {
-  choisir(f)
+  choisir([f], !question)
   if (question) objectif.value ||= question
 }
 /* Copier dans un tableur, coller ici : le tableau devient le fichier. Dans un champ, le collage reste un collage. */
 function coller(e: ClipboardEvent) {
   if ((e.target as Element).closest?.('input:not([type=file]), textarea, dialog')) return
-  const f = e.clipboardData?.files[0] ?? fichierColle(e.clipboardData?.getData('text/plain') ?? '')
-  if (!f) return
+  const f = e.clipboardData?.files.length ? [...e.clipboardData.files] : [fichierColle(e.clipboardData?.getData('text/plain') ?? '')].filter(x => x !== undefined)
+  if (!f.length) return
   e.preventDefault()
-  choisir(f)
+  choisir(f, true)
 }
-const sources = useTemplateRef('sources'), route = useRoute()
+const sources = useTemplateRef('sources'), autres = useTemplateRef('autres'), route = useRoute()
 onMounted(() => {
   document.addEventListener('paste', coller)
-  choisir(depose.fichier)
-  depose.fichier = undefined
+  choisir(depose.fichiers)
+  depose.fichiers = undefined
   const exemple = MODELES.find(m => m.id === route.query.exemple)
-  if (exemple && !fichier.value) void sources.value?.essayer(exemple.id)
+  if (exemple && !fichiers.value.length) void sources.value?.essayer(exemple.id)
 })
 onBeforeUnmount(() => document.removeEventListener('paste', coller))
 let xhr: XMLHttpRequest | undefined
@@ -93,7 +116,7 @@ const envoyer = (jeton: string) => new Promise<Tache>((ok, non) => {
   formulaire.append('objective', objectif.value.trim())
   formulaire.append('mode', mode.value)
   formulaire.append('ai', String(ia.value))
-  formulaire.append('file', fichier.value!)
+  for (const f of fichiers.value) formulaire.append('file', f)
   xhr.open('POST', `${analyseUrl}/v1/jobs`)
   xhr.timeout = 270_000
   xhr.setRequestHeader('Authorization', `Bearer ${jeton}`)
@@ -102,7 +125,7 @@ const envoyer = (jeton: string) => new Promise<Tache>((ok, non) => {
 })
 async function lancer() {
   if (actif.value) return
-  if (!fichier.value) {
+  if (!fichiers.value.length) {
     refus.value ||= 'Choisissez d\'abord un fichier.'
     saisie.value?.focus()
     return
@@ -114,7 +137,7 @@ async function lancer() {
   cle.value ||= crypto.randomUUID()
   try {
     const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: {} }), oui => message.value = oui ? 'Démarrage du serveur' : 'Préparation de l\'envoi')
-    message.value = 'Envoi du fichier'
+    message.value = fichiers.value.length > 1 ? 'Envoi des fichiers' : 'Envoi du fichier'
     const tache = await envoyer(token)
     await navigateTo(`/analyses/${tache.id}`, { replace: true })
   }
@@ -122,7 +145,8 @@ async function lancer() {
     if (e instanceof ErreurApi && e.status === 401 && !e.numero) return
     // Le fichier lui-même est refusé : réessayer ne servirait à rien, il faut en choisir un autre.
     if (e instanceof ErreurApi && [413, 415, 422].includes(e.status)) {
-      fichier.value = undefined
+      // Avec plusieurs, le message nomme celui qui bloque : les autres restent choisis.
+      if (seul.value) fichiers.value = []
       refus.value = e.message
       etat.value = 'repos'
       return
@@ -144,21 +168,33 @@ onBeforeRouteLeave(to => !actif.value || to.path.startsWith('/analyses/') || to.
   <div class="w page">
     <div class="une">
       <h1>Que <span class="lie">voulez-vous</span> savoir ?</h1>
-      <div class="dessin"><SculptureGrains :forme="fichier ? 'fichier' : 'depot'" /></div>
+      <div class="dessin"><SculptureGrains :forme="fichiers.length ? 'fichier' : 'depot'" /></div>
     </div>
     <form @submit.prevent="lancer">
       <fieldset class="saisie" :disabled="actif">
         <legend class="cache">Votre analyse</legend>
         <div>
-          <label class="depot" :class="{ survol, rempli: fichier, faux: refus }" @dragover.prevent="survol = !actif" @dragleave="survol = false" @drop.prevent="choisir($event.dataTransfer?.files[0])">
-            <component :is="fichier ? FileSpreadsheet : FileUp" :size="40" :stroke-width="1.5" aria-hidden="true" />
-            <span v-if="fichier"><strong>{{ fichier.name }}</strong>{{ poids(fichier.size) }}. Cliquez pour en choisir un autre.</span>
-            <span v-else><strong>Déposez votre fichier ici</strong>ou cliquez pour le choisir. Excel, CSV, ODS ou JSON, 10 Mo au maximum.</span>
-            <input ref="saisie" class="cache" type="file" :accept="ACCEPTES" :aria-invalid="!!refus" aria-describedby="refus" @change="choisir(($event.target as HTMLInputElement).files?.[0])">
+          <label class="depot" :class="{ survol, rempli: fichiers.length, faux: refus }" @dragover.prevent="survol = !actif" @dragleave="survol = false" @drop.prevent="choisir($event.dataTransfer?.files)">
+            <component :is="fichiers.length ? FileSpreadsheet : FileUp" :size="40" :stroke-width="1.5" aria-hidden="true" />
+            <span v-if="seul"><strong>{{ seul.name }}</strong>{{ poids(seul.size) }}. Cliquez pour en choisir un autre.</span>
+            <span v-else-if="fichiers.length"><strong>{{ fichiers.length }} fichiers</strong>{{ poids(total) }} en tout. Cliquez pour en choisir d'autres à la place.</span>
+            <span v-else><strong>Déposez votre fichier ici</strong>ou cliquez pour le choisir. Excel, CSV, ODS ou JSON, 10 Mo au maximum. Vous pouvez en choisir plusieurs.</span>
+            <input ref="saisie" class="cache" type="file" multiple :accept="ACCEPTES" :aria-invalid="!!refus" aria-describedby="refus" @change="parcourir($event)">
           </label>
           <div id="refus"><AvisErreur v-model="refus" /></div>
+          <ul v-if="fichiers.length > 1" class="plusieurs" aria-label="Fichiers choisis">
+            <li v-for="f in fichiers" :key="`${f.name}${f.size}${f.lastModified}`">
+              <span><strong>{{ f.name }}</strong><span class="muet petit num">{{ poids(f.size) }}{{ controles.get(f)?.entete.length ? `, ${compter(controles.get(f)!.entete.length, 'colonne')}` : '' }}</span><span v-if="alertes(f).length" class="alerte petit">À regarder : {{ lier(alertes(f).map(r => r.titre).join(', ')) }}</span></span>
+              <button type="button" :aria-label="`Retirer ${f.name}`" @click="retirer(f)"><X :size="20" :stroke-width="2" aria-hidden="true" /></button>
+            </li>
+          </ul>
+          <div v-if="fichiers.length" class="encore">
+            <button v-if="fichiers.length < MAX_FICHIERS" ref="encore" class="btn" type="button" @click="autres?.click()"><FilePlus2 :size="20" :stroke-width="1.75" aria-hidden="true" />Ajouter un fichier</button>
+            <p class="muet petit">Un autre mois, ou une liste à croiser comme vos produits et leurs prix : <b>Tamis</b> réunit le tout avant d'analyser.</p>
+            <input ref="autres" class="cache" type="file" multiple tabindex="-1" aria-hidden="true" :accept="ACCEPTES" @change="parcourir($event, true)">
+          </div>
           <AutresSources ref="sources" @fichier="recevoir" />
-          <ControleFichier v-if="controle" :controle="controle" />
+          <ControleFichier v-if="seul && controles.get(seul)" :controle="controles.get(seul)!" />
         </div>
 
         <div class="question">
@@ -238,6 +274,17 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .faux { border-color: var(--err); }
 .depot:focus-within { outline: 3px solid var(--action); outline-offset: 3px; }
 #refus > * { margin-top: 10px; }
+/* Plusieurs fichiers : un par ligne, chacun se retire. */
+.plusieurs { margin: 14px 0 0; padding: 0; list-style: none; }
+.plusieurs li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 12px; padding: 8px 4px; border-bottom: 1px solid var(--trait); text-align: left; }
+.plusieurs li > span { display: grid; }
+.plusieurs strong { overflow-wrap: anywhere; }
+.alerte { color: var(--att); font-weight: 600; }
+.plusieurs button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.plusieurs button:hover { background: var(--brume); }
+.encore { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 18px; margin-block: 16px 20px; }
+.encore p { text-align: left; }
+@media (max-width: 600px) { .encore { grid-template-columns: minmax(0, 1fr); } }
 legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
 .choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .choix label, .ia { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; cursor: pointer; }

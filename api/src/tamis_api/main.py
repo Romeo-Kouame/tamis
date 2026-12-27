@@ -21,12 +21,15 @@ from tamis_api import (
     browser_errors,
     contact,
     followups,
+    formulas,
+    goals,
     helpdesk,
     jobs,
     links,
     members,
     overview,
     passkeys,
+    postgres,
     purge,
     recipes,
     results,
@@ -93,7 +96,7 @@ class Envelope:
         method, path = scope["method"], scope["path"]
         # Marge pour les autres champs du formulaire : la limite exacte est vérifiée après.
         upload = (method, path) == ("POST", "/v1/jobs")
-        small = MAX_ANSWER if path.endswith("/decisions") else MAX_JSON
+        small = MAX_ANSWER if path.endswith(("/decisions", "/rerun")) else MAX_JSON
         allowed = MAX_FILE + 64 * 1024 if upload else small
         started, received, status, whole = time.monotonic(), 0, 0, upload
 
@@ -112,7 +115,7 @@ class Envelope:
             whole = whole or not message.get("more_body", False)
             received += len(message.get("body", b""))
             if received > allowed:
-                raise ApiError(413, "too_large", "Envoi trop lourd : 10 Mo au maximum par fichier.")
+                raise ApiError(413, "too_large", "Envoi trop lourd : 10 Mo au maximum en tout.")
             return message
 
         async def complete(message: Message) -> None:
@@ -188,9 +191,12 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     )
     v1.include_router(jobs.router)
     v1.include_router(links.router)
+    v1.include_router(postgres.router)
+    v1.include_router(formulas.router)
     v1.include_router(recipes.router)
     v1.include_router(results.router)
     v1.include_router(followups.router)
+    v1.include_router(goals.router)
     v1.include_router(accounts.router)
     v1.include_router(members.router)
     v1.include_router(passkeys.router)

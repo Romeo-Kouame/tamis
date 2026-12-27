@@ -28,7 +28,7 @@ export function useOuverts() {
 export const useGoogle = () => useState('google-ouvert', () => false)
 
 export function useApi() {
-  const compte = useCompte(), router = useRouter()
+  const compte = useCompte(), router = useRouter(), { public: { analyseUrl } } = useRuntimeConfig()
 
   /** `au` : la réponse arrive par morceaux, chacun est remis dès son arrivée. */
   async function suivre<T>(chemin: string, body: object, au: (etape: T) => void) {
@@ -79,7 +79,18 @@ export function useApi() {
       }
     }
   }
-  return { appeler, suivre, patienter }
+  /** Une réponse trop lourde pour le relais, comme un tableau entier, vient droit du serveur d'analyse. Un jeton court remplace la session. */
+  async function direct(chemin: string, corps: object, dormir: (oui: boolean) => void): Promise<Response> {
+    const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: {} }), dormir)
+    const r = await fetch(`${analyseUrl}/v1/${chemin}`, {
+      method: 'POST', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: AbortSignal.timeout(60_000),
+    }).catch(() => undefined)
+    if (!r) throw new ErreurApi('offline', 'La lecture a échoué. Vérifiez votre connexion, puis réessayez.', 0)
+    if (r.ok) return r
+    const e = (await r.json().catch(() => undefined) as { error?: { code: string, message: string, request_id?: string, fields?: { message: string }[] } } | undefined)?.error
+    throw new ErreurApi(e?.code ?? 'internal', e?.fields?.[0]?.message ?? e?.message ?? 'La lecture a échoué. Réessayez.', r.status, e?.request_id)
+  }
+  return { appeler, suivre, patienter, direct }
 }
 
 export const texteErreur = (e: unknown) => {
