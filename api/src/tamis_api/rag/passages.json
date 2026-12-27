@@ -672,6 +672,54 @@
   "vectors": "8AfV9v/u/fzo8Pf28voT8Qr8Aun4CPHq7P0S8P0ICP/7Cuz+BAD9/wX34B3x/e8T/Az79/oGAPUh9gD/9gQSAgQEDgH9A/b9BPzy/f729woF9vX7/+wM+fv0CP31CAL1/vsE8BIAAv0EAfgF/QUC//r/Avf+BPr8/fr7DAH+/Av3BPDt9fEB+uX+AvbyEB/7/vD/+PMC3+Xq9/33AgEBDPz86A0A/Pz99fnkEPP69AQCCQjzBA4D/wnuBvn+AwsBBgUaEQIE/P8ABPv7Awz8EAv06gT86gXv//P5+/QL/wIF8gb1FAD++/8F8gjxBfgBAgL59AIL9v8G+/UJ9fX+/iEW4eMaARX+7f3w9ffzFwH1A/r7Bfzt+u8BEPjp/gL/BgL0/AD4/vcA/u8U/BT3C/4P+QoH/PUEGQEI+AD0BwD+Dfj+Bgf1EPcB+f0E9AH4/v339AgHDuz3+gPwEewD/fwDDPYM8wL6AQIS8QL7BfcA/QD4AQT5AfcACQENAQMP+xn39v8C/QDt8u/xBuf98R30+vUD8QzrA/jvBvPyAQv1DOkHBfT9Cwfx7BXwAg0S/QoLC/UJ/foQ7Pv9DADt8f0H+vkEDPUDEfTzA/716w0DAvMMBv38/wQAAPgMBgT1Cf/++Qv+BvoF/vv8Ahz9CfsQAhD/Cv7o8vgB9wAJ9gTuBuzxAfD67N0H8e7rCh0A+v4E7Prt6f8EBAbv9/3/B/sB/fcLBAoKAuT38/oA9BUFBvsIAQMJ+A4HEfgDBBXx/P4A9vX59Az0/vwHDg788wH2/gH9BAT6+/r/9/AL9Pj+8QL6Gv0AAgMEBP7sAP338fcDAfQG8P0DAvcC5vEFDPMH6PP56wz49vkRBv0EBfYNAAr58wbn8u38GPbz/xQPCf8EBwf+9/cTBPMh/gbsFAAK/egMCgj1CQAJDfEMEwMI6xH0+/wI+QMA8PT7AvwT/PLx8/nxEPkF+gz99wr5Cv0FAe4QB/sGBQb3Cf0B/g4EAQn19/0GBAPxAv7++/EH"
  },
  {
+  "id": "fiche#vérifier-un-chiffre--voir-les-lignes-qui-le-donnent",
+  "place": "Tamis en bref",
+  "title": "Vérifier un chiffre : voir les lignes qui le donnent",
+  "url": "/demo",
+  "page": "/demo",
+  "text": "Dans un résultat, un clic sur une barre, un jour, une ville ou le bouton « Voir les lignes » ouvre les lignes du fichier qui font ce chiffre. Tamis le recalcule sur ces lignes : on peut donc le vérifier soi-même. Les colonnes personnelles restent masquées, et un lien partagé ne montre aucune ligne.",
+  "questions": [
+   "Comment voir les données derrière un nombre ?",
+   "Est-ce que je peux vérifier le calcul moi-même ?",
+   "Quel bouton ouvre les lignes correspondantes ?",
+   "Les colonnes privées restent-elles invisibles ?",
+   "Un lien partagé masque-t-il les lignes détaillées ?"
+  ],
+  "vectors": "7wbb+Prl/ffv5P32/PUa9PzvCOn2+Pfy++8C7fP+BvwOEvX/ABL//gD76BQB/vEgAf8ABvoB9/YbCgwBD/YRAfsGCPH79PsN9gj/8f/4BAD39AL5/QMBCfn/DwQED/r+/voD8/8E+AgO/vwE+/sK8v75/P0IAO36AAcJAPf4BwvyHOH2+v8I8Pj4Cery7wQCCwIF7gL7AQ348An97gAN+w34/f4E8wL+A/ryFAYB5xv67gIN/vwB7hIJCA36DA0H+AAD8/T4Axb39//+EAn/AeQB7gD0BQUBAvkTFf8NDBcHBvoD/wv7BBEGCuz7//X69f//+AL5B/sF+goD8/f2AO4e5fr95Q0M9vP9+wL6DPX77gP/F+X49OwL6vnyBwn+AP/5HQgKC/4BCf8A/PgFDQX5CQn4/O32BgsF/Af6/v8ABQIIBPT5+OcD5uUY+wvt8/wG/u3/+PoGBv36AhAABQv7+vYD9QgGBgcJDPvyBPv58wIA+P3yAQYE/fwE+A4LEfni+QT9Av3v8PD+AwcO/f/8/PDuA/oIAPQU8wMCAPYIGP778BEM+gD38CX5A/okCQP/9/4A+vEbCggMGvoXBP36APMB/wD2+RcA/e/6DA/8AAcCCAQKD+r/B/n+CwPu7v8O9/oD+gQC9vsD/vkT+QcF+wYECfr59AYJB/8C/QU19vYI9/4H//35Bg35BAUF/P4DCOYC9AkB+ff8BgH0+fv4/u3n/O4DDg3tBwsB4gv5CucG8gAE3QMU/Qn1DRUGC/z2/vIA8fgD/hEB/e8BDv0D/wgI+/cE9vEG/AIGBRAHAgH+Df/+/A4L9/sA9wP7+On9BPgLAAb+9gD7A/f5ABgD6Pj96O0C6/v+Cfj5Gf0GCQHv/f/h/fr6EeXoBPIM9BP6/vwIBf7z7+kH8/rsEAYF9v/3BwH3D/4KF/vtCvoCAO7yAfz+BwD/+vEBAQQGCwcO/gABDAb7+Qb99w/++vX4+/D8CfgKCP79+/b5D/cA8Pv4CfcH/P8XBgcO9wsN"
+ },
+ {
+  "id": "fiche#expliquer-un-résultat-avec-longlet--comprendre",
+  "place": "Tamis en bref",
+  "title": "Expliquer un résultat avec l'onglet « Comprendre »",
+  "url": "/demo",
+  "page": "/demo",
+  "text": "Six questions, une phrase et un graphique pour chacune : ce qui pèse le plus (80/20), d'où vient une hausse ou une baisse entre deux mois, quand un chiffre a changé de niveau, quels jours et quelles heures sont les plus forts, une carte de Côte d'Ivoire (les autres pays n'en ont pas encore), et un graphique à composer soi-même, avec sa mesure, son axe, sa forme et son titre. Tamis trouve la date d'un changement, pas sa cause.",
+  "questions": [
+   "Quels indicateurs l'onglet Comprendre affiche-t-il ?",
+   "Comment identifier les heures où l’activité est maximale ?",
+   "Puis-je concevoir mon propre diagramme avec mes mesures ?",
+   "Pourquoi l’outil ne précise pas la raison d’une variation ?",
+   "Existe-t-il une carte pour d’autres pays que la Côte d’Ivoire ?"
+  ],
+  "vectors": "/RTt/vnz/vfl6fb18AYX7AP7Bvr85wTg8QD+9ewJAwcF/fj39wP88QTy+wAC/e8gDvP6DQsMAAwWAvv8EAkV7xD/BPoI+PL69QsFAgD48vv58Oz87/8W9gH5/f0B/voF+PwA9xMH/AEFD/8H+AMDBAD9//cNBfz3+goGAfT5/xIUCe3lCv/z/OP//voA/gwOC/QA+fAH7f4A8/ACEfTn+AIGAAHr9Qn3+AHzFwH/+RAO+QPy9wrzAgcDDvsX9/sHBQYZ/Qb69/n9BwIc9PcU9vL5AAH/9AQA+9/6EQkEAxH5+Qz+/AP4+Af1Av76BRH5+ggK+gsK9vEEDAAD8gT7CAsU4PUG8/gE6Af89v8PDwb/7Pb+9vv/Ev77+fro9wYSB+YHA+EE+/gBBvr8Jg/2+/cGBAb//wX3DP3z8AgH/vYMCAn4/gf4+vcREAH6Cv33A/j4/u73EfoFBwoIBgT9BgMR//gJDPAEGPj8AAD1+vzx9wEF5vAH+fj8DAUK+/kFGAjo3wUDABfp7v0M9+EHCBX4/PYL8u//+fcM9PIF/hAa+vj58vz0+f/98Rv69Pj39f/7FwINAhAMAPj5BwYS9gwK9Qbu8AP8AvQH+PkC+fn0+/X4DAYA/fP+8/n/+AMLAxoKAP4E9QUABfsK+PryBAr2/Pf4//38/wH/APr8/gb0E94R/vYL7vDzB/IPCQD4BvPw/v/e/vfsDvH16wQFEhHw5Qj5CPn/8On5CP0H4RMF/v4EAQQI/P32DPkF/Ab++/317Ab27vkC/P8L//38BwEM+v/z+gj2++wIA/YH+/j+AQP/DfkEBwULDwT29fUBAfb++gT/9vP4AQH3/AL6GAbuARQI8R4D6O4E7wcJBv0MCxns+/gA/O8K8v/0Bv78/wD85Qb2/fgN+BoDDwDtAwP9AwYKAAcOAAj2EvQHC/YKD/4RAf8D+xH98PQEAPgRAPn1/QT/DPcN7P0ACvADBvEFC/4LCPoOBwIJ//wOBQ/2Bv/qDv4TBO0J8fwKDQAN"
+ },
+ {
+  "id": "fiche#lecture-simple-ou-détaillée",
+  "place": "Tamis en bref",
+  "title": "Lecture simple ou détaillée",
+  "url": "/demo",
+  "page": "/demo",
+  "text": "Un bouton « Simple / Détaillé », au-dessus d'un résultat, règle la quantité d'informations. Simple montre l'essentiel ; Détaillé ajoute les tests, le journal des corrections et d'autres graphiques. Le choix reste dans le navigateur.",
+  "questions": [
+   "À quoi sert le bouton Simple/Détaillé ?",
+   "Comment afficher plus de détails sur un résultat ?",
+   "Quelles informations supplémentaires apparaissent en mode détaillé ?",
+   "Le réglage persiste-t-il après rafraîchissement ?",
+   "Est-ce que je peux basculer entre les deux vues facilement ?"
+  ],
+  "vectors": "Bhnk4v7xAvLn6ur5+vwS8Afw+vn+5fL48/r7Av4I+AgM++X/DQjz/f3v9A8CAQIfAQIPCfoF9fUb8wL8DwYJ/QMGAvAG/QD6BQX0+P4FBvz78/jz8wIH9fH1Bf7+Agjz/PwI9w0B/wQJAAL77/MHAvP+/P0CDPzr9PX3AwD8Cgns/tjz8O795Pjw3Qz59xH6+uj+AAvyCP73DA4R/A0F9gUP8P8GAgED+vMAGPwHDQ0J/gL7+fjt9Rb1AQQJ/AEL/AYF8g4ACvARAwAE9vcGEfwCAPz+/REC9fEJ+gMEC/MCAfrxBf37BgX1+wfr8A4B7wj6Bv4EBPfuA/sG/AQGAAEb7e8W9Pzr/PH+6/YECfYC8/z8/ALv5vsC9gfy8Pb+Avn8/Azx8ff49PcB/foEFQH4FQD2DPbkAQIHAgwB8A36/gT+Evz5DggC9wv6Bvn38Oz9+vIBBfwI5QEIDQf89hP+9/IBA/YAEwn//fL/BOsCAPcIAPrw/PITBwHt8Av8HTbu9gjv9/Du7fXw+vQJ/fzx/f4G+PH18/7z8vUAAwX6B+v3APz18vzu//cUCOkVBgUJDfcK+vEW//URDAX1AAT9//kE+vgGBQD7AfwCDAb4CvQE7f0B/fL0CwgF/gQO9/gMA/8NBwwAAAnyAu76BP7+CPz5BQL4+fwB/fv0+QL9+fnrLAcG7PX37AIBCBMH4hDu8PzmBf8O+g765Ov/BwsA8wv46P77A/EB//4G9gYEEvoRBgT1DQz9Buj7/AUE/PX/6wQA/wPzA/IDAvr7+/n2BPEFAvny8gT88gr3DvUGAgf0C/37/wQFDvf/+wXw9/j+Av7+9wT29wYNBA75Aw4E1BbkBAD5EO387/ITHAPuAPACFun8CvX7+/D2Af4I//wC5vgGAQj0Afz99Pf5Cwr4/xX++/3yEwUFAwwMFvr7/Ano+f0FDvoK9PYG//sEC///CP71DPgACwL4BA4L+QED/fwF/vcI8/wN//P8BAn59vz49/sM/Anx9wT+9gQM"
+ },
+ {
   "id": "confidentialite#quand-vous-visitez-le-site",
   "place": "Politique de confidentialité",
   "title": "Quand vous visitez le site",
@@ -757,15 +805,15 @@
   "title": "Quand vous partagez un résultat",
   "url": "/confidentialite",
   "page": "/confidentialite",
-  "text": "La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas. Rien n'est téléchargeable.",
+  "text": "La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas, et les lignes du fichier ne s'y ouvrent pas. Rien n'est téléchargeable.",
   "questions": [
-   "Combien de temps le lien reste-il actif ?",
-   "Puis-je couper le partage quand je veux ?",
-   "Qu’est-ce qui est visible par la personne qui possède le lien ?",
-   "Les colonnes sensibles sont-elles exposées ?",
-   "Y a-t-il une option de téléchargement ?"
+   "Combien de temps l'URL reste-t-elle active ?",
+   "Puis-je annuler le partage à tout moment ?",
+   "Qu’est-ce que les visiteurs voient sur l’interface ?",
+   "Les champs privés du document sont-ils cachés ?",
+   "Est-il possible de télécharger les données depuis l’URL ?"
   ],
-  "vectors": "9Anf8AztA/7w5vn48/cR9Ab5GO3/+ff1AvUY+fkGCgQGB/76BBLr/wIE6hcDB9wV//0NCvgAAvEh+QICCvsMAAYIBfQG+fr6BgQE+QLwBfb67/z19foL+/7vFgMHDPYCAv8C+Q8PAAcEBQ0C+vQG/QLy9v/7+vX+/PoFBgL4BAX8GOwHEPv3/ekE+/D4ECgF/voA+AH07goJBBf28gkLBQ35D/4MHQMM+e/49wwR4Qz8AO8DD/YA/hT+AfYCDfsAB/sD+PD7+gL0EQkFFu769wD4Cf78/xT3/gUJCf4U+v7+Dgn4CQD+CQgNAAP7/QH6/e4MDfUF+QX4Cf8HA/UBAAD95QH/7BsK/dT47/f3/u8XFhwUDwX69fcACvPx/P73Bw35/QUJ/vgFBe8R/PTkCf8M+g/79fQJG/P///3uBgUJ//n3BBb0BwL0BP0J6/4A//oE+gz9Dvn8/Ab/C/7y//sL9/cF/fsD9wMFCv4KBQIH/vz2/QT2/AAJAQQMAgoK6xnX+Qf07vnw7A4A9v8X+RL6/vgFDP71AgMW8AD9Agr3C/727gX9CQwD8g/yBuMM9AfyDOX9CPUQDBAOBwQM//QHCvvz7vf49g0H9gAADPz4BfoD+QUS/f77BAME+gMP9QIA+QkB/gkG8A/8/PkP7vH8/AX3AwYA9Pz+Agb2/AYm+O8J9/X++/P59wv1Bxr5CP72C+Xy9AkG9u3wDArz/Pb6BvvU9wD+AQDqCf0C5gsDBvYIBAkF7P8cBwkOFhv6+wX8BwX3/P3+AQf9//UBEQMAAgcH8fEB8vgKAAQPA/v7/gT/B/j9/wUC+QIC8AP3AfH1/wIG9wQG+g76/v37/iQO++cLBPsBAAD35xH89fgG+Bf1BAXs6wMJ7gvz9gjsAQcABv39EfUDBv8dA/0NEQX3Ggz++vwAE+4A/g4GAPsSDPkN9wAHBAQD9Qj37gr4F/AZAfD6+/wG/AHxBgX97gP4BgEDDRP8B/gB+/z9BQ4CBgDz9QP2A/P79vwF+QUA"
+  "vectors": "+Qfj7g/tAf/v5vn39fUU9Qb3Fer7/vj1AvQY9/cECQcJC/79AxPt/QIF5xwCBN0YAfwPBvoAAfAf+QQFDPwNAAUGB/YD+fj/BgUC+v3wA/j58f719/kK//7vFgQGD/cAAP4F+QkN/gYFAgsB+fYJ/gb1+Pn9+vP7/fsEBwD1Agb+Gez/A/31+e/27+wFDhj5/ggH/QHq7wb8AxD57QUVBQjxD/8DGAL4/e75+AgX5xT/AO4ECfv//xT+/vQAEgIFAvIF/uz07ADsDAkCDfbv8v3yAAj6/xP2+wcJB/4V7wH9DAz1CQX5AQQSAAL3/fr78vEFB/f9/v30BPoKBvn6+hIc5vr+CQT+5/f4+PcIBAL9DhMIAgUB4wTvDAMJ+wjyDw0a/QYI+vEGDPMO8QDuCgf////t/P0DHeMI9goB/P8GCvsA9g3j/wjxAAUL9vf7AfoLCQkBBejx9gf9DfH49gf99fUO/QT5+BMGAQgBAP76+Qv98gD+APn9C/oHDQEMBQfZ6P37/vUY9BnsAQgIBBkHEPYBFwMI+Ajy+Rr3Auf6C/Xg+AMDAgj9+wEa9vL9/f7z9fcSDPAN+hADABIBCAX3Cf8IAQMFBAoFCQAICgEFCvbs/f71A/sNDAIN+AD8/PoFBPEI9AQJ9/r69AYOAwD4AP0L+v7qBv/9AgMGAgUk/wzv/O4XBgQAAwnw9+8GEw0VAPf28vr+8gUC6QH+EfUOBgv0+e8EEwLpDQz16QXz//f66vD07wwI/Pf5Cv8IEfMEBwb8//0FC/f9+fP3E/vz+Av/7PwNBvcDAgsC+wAM+QHv/Avz8wgBCfgADwj6/AYQAAAD/PP98vf+C/bz/vQV9d8G/f/29f7r5vzo+/UG+Q7pBfb46u39/Pru/g/zAAr3DgIQBO4K/e4MAQb8CAD1/Az+7/bvGfIaDgAPDwb++w0A5QUBEwX+BfsBAfX6/Pj/DPcCD/n7+RX+AwsIA/r3CAL5CgUADgkG/vsE9vb7+gPxAvb1Af/u/QX1/f4F"
  },
  {
   "id": "confidentialite#quand-vous-ouvrez-un-compte",
@@ -981,15 +1029,15 @@
   "title": "Ce qui est gardé sur votre appareil",
   "url": "/confidentialite",
   "page": "/confidentialite",
-  "text": "Un cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nLe fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
+  "text": "Un cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nLe fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.\n\nVotre niveau de lecture, simple ou détaillé, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
   "questions": [
-   "Quel cookie est créé quand je lance un essai ?",
-   "Combien de temps ce cookie reste-t-il actif ?",
-   "Mes données de visite guidée sont-elles envoyées au serveur ?",
-   "Y a-t-il de la publicité ou de la revente de mes infos ?",
-   "Le stockage du navigateur garde-t-il la trace de la visite guidée ?"
+   "Quel type de petit fichier est créé quand j’essaie le service ?",
+   "Combien de temps ce fichier reste-il valable ?",
+   "Est-ce que les infos sur la visite guidée sont envoyées au serveur ?",
+   "Mes préférences de lecture sont-elles conservées localement ?",
+   "Y a-t-il de la publicité ou de la revente de mes données ?"
   ],
-  "vectors": "DQba5w3+//rr6uLq7wUEAx0TDv4K/vwCBwsF+u//AgAC9PT7AgD/Ag349Bb79vwKCQsM/u8V/wIb+/4DBvkQBgT+E/H99ffzBAMBAggNBwgD8fnyAPoF+P34Cw78Bv36BPUT+hEA/QgJABLr+v7+9fHxBAP28/r69vn9Cfz++QD8A/UFBN39HPTz6v3kBvv4EBMN+AH//wcZ8/vrAAL/Df4G9/UC9/4LA/b4C/oABgUMCBUC8ggFCRHpAAv1/A/8//YG9wsCBvIE9Q8FAwkJ9/r1B+4CCvsECP7+EfYE+vsT/Bb8CAH2EQXyAfkHAfT17/cQF/UH8vUE+fQJ7gr2AwAI+QkJ5v0U6/r29vcVE/ILAhEGDfH5FhUDEP31/RX8B/MEAQcIBgD77An7Cw/lDgkGA/4NCfUPDvn9+fgJBAcM+wMAA/v++/gDEwMSAP/w+/IBAPsIAu4HBwcT/QvwAgcMFAANBv8NCQX79wD+8fb27hUc8gjw+/sD9Qn+/Pb8Bgji6Pj6A+0I+u/yBPYEACYQGv/8FPsC6AIG9Qz6CPH3BAbw8wT09gT78QUP9QAFC/v5/vIE+PgI8wkP8wITAwr+CvXx+/0IAgAB+QQU/hr4CPcGAfcB/gP6DREFEQkF+PAK+/4DCAwMBBf1AAEI+fz/AfQNAwsM+PcQDvfw/QIQA+rrDfUB/+/0/+0B+QUD+gEa9Q359g39+QIF9QQD/e768AUKAhAAH/L1Dvr87P78B/z68wkW/AH/4v0R8AINCxkL/A32A/gL/QACAQkI9gP09AcABPL18vESBfz9AQT99wcG9AD77RAN/Of2+Qrw/vYNCgUDCvf8BAUP8A3y/yH/0ez8Bgr/B/kA8vwN/AYN+gcK8wwLAAH3BPHx8/j+/vr05wP17/X58PkI//YEAwIL+gDtEP8MEQz8/fgJG/sG+BgB6u7+BQIE9AUQGggRBgLz9/T7BgH9BAYD8g71AQABD/8J/AERDQEH+AEBAQD5/QP5AvX/+fr0+AEK8vYF"
+  "vectors": "DwrV5QX7/vfq5+Ls8QgCAxwKCf4G/PoCBwgE+u///v4D9vf6BgH6Agv79hf6+QIJCAsL/u0R/QIf+wEDB/0QAgb8EPL39/jzBQQBBwcMBwkG7/Xw/fkJ+fz1CQn6Bf74BPYP+RECAQwJ/g/s+/wB9/X0Af/38/r28fn6CgD/+AHzEPfwA+b+/v7z9v/x9gvtEPwP+/YKAvwF9/757BATFQoE9wAP/+MCAvnvI/n7BgUACRH28vYB8xTh+Qz8CAD6+/QM+QT/+QMI7gMI8PX3Bf8EAOP8+wIHDPIXBQIN+/oT/gT4+wb0EQb3CP0E/hH+CgMD8gP9+/oC/gAP9vj8/vcO8/r9/gr29vP88AAEEQ0M+wv3CerwA/wBBf7n+x8FCu0GEgwf7vMW9/YMAv3sGw75Av0GBgP5Evn3/f8R+QEH9AkH8fXnCvX9/wIC7vbz/fr+8PX6FPgGAw4HCBL39QECBP7++/z+CBAE+/z4CQD4AwD2CgLzAfYC8RQH9/oBFRDl7gDu//AL+PD4DgUEBScWHAMAGP0C6vwE8wruA+72CQrt/gLy/f35+wAM6wX7C/399vIB8fsF6wQI/fgHABH/C/X28/YCBgX2+QIQ/xkAB/cD/vb8AQP8Bg4DDQIA9PYI/PsCCggKABP1AwEO/v0FAPMMCAcK8gEMEPn3/v4lE+nv+AAEAvTm8xH++AgFDgcCAu8A4wn49ArsCRj9DvsKCQL6APX3DO39Cfb98hL7AwD6AQcGC/oOBQPr/A4AC/b5BQL37wME/f4EAw8QBu71/QAB/gXv+AgO/QEEBfAIEAEAD/7+FhAEAO0OBgv5/gMJ/wMMC/4C9fPrAgz7CwX86+MI/wX87voC5fjt///9+xXxDfP8CfwABwb1CQf88fvtCAUHEfoi9O8U+wPtB/wD+gDyCxv+AwHtAwr5CAwFFw38CP0J/gj7CgIFDQT1+/b0BwEG+vb19BcG+wAHCwPzBgb5A/vzEg4A6fP6BO/89QoJBQAL+gT6Bg/wB/L+"
  },
  {
   "id": "confidentialite#pays-de-traitement",
@@ -1253,15 +1301,15 @@
   "title": "Aller plus loin avec un résultat",
   "url": "/documentation",
   "page": "",
-  "text": "Partager en lecture seule : POST /v1/jobs/ID/share avec {\"days\": 1}, 3 ou 7 renvoie un lien, montré une seule fois. La personne qui l'ouvre voit les décisions et le tableau de bord, sans pouvoir télécharger les données. DELETE sur la même adresse coupe le lien.",
+  "text": "Partager en lecture seule : POST /v1/jobs/ID/share avec {\"days\": 1}, 3 ou 7 renvoie un lien, montré une seule fois. La personne qui l'ouvre voit les décisions et le tableau de bord, sans pouvoir télécharger les données. DELETE sur la même adresse coupe le lien.\n\nVoir les lignes derrière un chiffre, pour le vérifier :\n\nPOST /v1/jobs/ID/rows\n{\"measure\": \"m3\", \"filters\": {\"d1\": [\"Bouaké\"]}, \"start\": \"2025-03-01\", \"end\": \"2025-03-01\", \"order\": \"high\"}\n\nvalue est la mesure recalculée sur les lignes trouvées, total leur nombre, filled celles où la mesure n'est pas vide, rows les lignes : d'abord le numéro dans votre fichier, puis une case par colonne de columns. start et end sont des périodes du cube ; from_day, to_day, weekday (0 pour lundi) et hour visent des jours ou des heures. offset et limit (200 au plus) donnent la suite. hidden nomme les colonnes personnelles, jamais renvoyées. Une analyse d'avant le 27 décembre 2026 répond 409 avec le code no_rows.",
   "questions": [
-   "Comment créer un lien en lecture seule ?",
-   "Combien de jours le lien reste-t-il actif ?",
-   "Que voit la personne qui ouvre le lien ?",
-   "Peut-on télécharger les données depuis le lien partagé ?",
-   "Comment désactiver le lien après l'avoir créé ?"
+   "Comment créer un URL en lecture seule ?",
+   "Est-ce que je peux annuler le partage d’un fichier ?",
+   "Quel endpoint permet d’obtenir les lignes d’un job ?",
+   "Y a-t-il une restriction sur le nombre de lignes retournées ?",
+   "Quel code d’erreur apparaît si je lance une analyse trop tôt ?"
   ],
-  "vectors": "9AnR5Pf8//j46u7c+/MK9QwFDeL7Buz2/wcM8/r4AvoKC/z4BQ/5/gIB8Br18fIcAAEBAvz3+/YX//8HAQUO+wIOC/v3DPf5BwT18v/7/gEA7PUB/QEI8f/2Cv8JBPz5+wYF/AUBBQEJBAj8+/wC9f38Aff/APL4+AMDA/z5DhXuCeHy+O/wE/fx6Pr18g8BBvgD6fwL8P767Q/mFRHvGgQJB/UFC/oR+Bb0GO35CgrxCAcL9f4J/gvx+gnyBw3vCQj9+P0F8+r8BAgL+Pn9BAb4A/gGCwgE+/8D/v////cD9Pr9+f0ABw78//0FBAj9/O4B9QUGBf37BfoA9Qr+FPQQ7QYJ/vX84Qb97vMEJPn8A/3x/vDtDAgIFfb4Bw//DfsOAQkhBwb46fz8DAziDvr99gYO+AEECv8C/AQP+wENAAb79fsACPkXCQEZ7/P4AvkJ/v4AFPgHAw4I/Q/4BAANBvACBAQEBQf/CPj7B/r77QcJ+An+CvcJAQ8E8AAE9gnnAQoABf7x6QTlBfwR/Q39Bu/0FPwAAfUZ7AL8/gz7Ewb78wgKAQD69yD7BOkdAgL1/e/qBQMNBA0KCwITA/wGDgD37Or49h37+/36Bf0BBAwE/QwTCgH6CgX/AgD4/gAD/QX/9gIB8xAC/PwW9P/9AwT1AwgF8vr/AfP6ARTpFOnfCff++PL+9PPx5Qn9DP4M5f0J9/H0+gPx8QgM9fwZ9AQHFAbxBALuCwEB8gf+9fcN/+727hv3FBH/BAsA/wAG++sNCBcF/AIACPj++wb6D/sC/xMC/PwSAAMLCv0A9PwAAQoF/Q0DAwH3Bgj4A/sM+QT6/AID/f8H+PcIEeIV7AD///gL8gT77evvFvEA+Qn2+AYA7gbvA+n4DvsN+hD/9QMBAh7v/e0Z8w7/9/YEAg7p7Aj1CuoACf3+B/75+gXpAg4G+gMGCQf/8fUN+fUT8wUEDAcC+QIA/Ab/+QUD+wH8A/UFCvMKBgUCDvME8gQK9gn+DwH+AP70CAII"
+  "vectors": "8f3a9PPx+frz7vLY9vYP8/78Cez3+uz7BQcL9e77Dv0HBvr8+Rvs+v/96hMG6+8d9/n5CgAK+PwWCfsDDQoS+wEECPn7Au/7/f4A8AUB+v/09fD/+QcEBv78C/8HCP37/gIA7wID/QMKBQQB/vv98/z1+/QEAvX7/AkHCPrwBgj+CuTw+e/1EP3r3/b9+AL2APwE9QMB9fny6ArtEhD4GAL8DvP9AvIG+hP0GO4BDQzwDggK7wEHAAnwAAbtDxHzB//5//b/7uf5+w8H8QD0AQPu+QMCCQv7+QIB+gD79vwE+f759/z6CBAE/vcIAAP9+e777QQABPv5//n/9w/5DwAH/OEL/wn56Pv///DzBvUCABX5AwwD8fv9AAL98BH5FxQHFQoD7fcHA+QZ6vTwDRD+Dvr0/PnzE+IB/QYH/AIBCA3+9QjzFQzz9Aj78vP4/PoI+gT3AuwG9AwFC/8A8gn4+vj8/AP7BgQB/wAFDwILCgjoBwL6//39/wwD+AAQ+Q3b2RPz+wPu9vL7AQQSBgH1/wD6Be/tBQsU/usV/gEIAfXu+CD8Af4D+Q4A9/4M9vgC/vPvAPgRFPwJ/QL2BwcOCPIJBPMGBfwJ+Pb+Avb3AfAC/voBA+r8CQYFC/P17vr46/3y9wn4/QsE8QEDAwsA9+4BAf31BgYPBwP3CAMDD/jp+/fvAfL+BfEP/SH76g0F8enz+QEB7Qf39/vy/Bn7+A0HEQsI/Ab7Afjy7yME8/78Bf8C+RMK9ggR6Bj4CAsB9/v9AQX++wX0/QgD9P3/+/QMA/AI+gEL9AEM+AjlFvn3/wwJBAgHBv34AAED/v4IA/4FAff4+Rn9C/8CAxYI5/8DAQcK8gTv4gITFez1BBbl+PMA5wHz5PD+9u8BAQH+A/0GAQ0M+/L4//TwFhcJ/Az4/gIFFAL+/wv5EOv69wX8AvoBCfP9APz5AQ4FAv37//nzDgD65/kA/QP/+QP6CQUG+v0NCgYHAvH17/fy+fUE/w4D8fn4/vrsBQkM"
  },
  {
   "id": "API#suivre-une-décision",
@@ -1808,6 +1856,38 @@
   "vectors": "Bg7d5PvbAPbt6/Tm8P8j8xH4E+779fT3+AD+8vQIAgQN+/r8/QfvBPr+5w8F8PIT+QcIC/8BAPkZ/wD+CQQY/An9D/j8Aff//PkD/wT6/woE5/P+APcB/Pv2CgQDBf32/vwI9w7//wP9BQD99v8AAPr2/PX7CAH7+fsCCf36BQbmCffj9v786eP/++nt/RPwF/sH9fzk6e/oAwP6+w3z/xD17v8ECwn7A/3zAA4B/QIG8g0E/voM7QkBDQL5BhD9BwgG//sM+hH2Bwv8DhEB/Pfp8wv8BwX0/vsMBgILAfoP+wQBAAn9BgECCffw9PX/+f4B/P7+Cwn7/A4D7e8BAf788fn04Rf6DATf8vUAEP/89Qzz/w3m9Af98PYDBff0/vQMCf8C4PDtA+oG/gLwCwYOAAL+Bvb4EAwT9RX97/jsBAH6DQcB+AHxBu0K8gP5+fL6EPr7BQMK9Qf9A/sG9Pb8DfcRCfv+EQICAf0PDfv8AQAA/wr49PsAAhL+/g8JEAve6QzuC/L2/eD48fkW/Pr/8/D/AO3t6wAS9vIF+v/7A+gBB/X4BP/+5R/9A/sO/Av2CAMD9Qoc/gHx+vUGAwEVAxELBPUI/gH3AwD2+/wB+O/3BgQO8P75//AG8wb+AfkH+A/8+vQCAwr4AAMF+PwDA/UCB/MB+f/+CQcCABAW/fbd/OUO8t/59/b67AD/Ee0E+vDx/f/7+AX1+gcH7QoK8//rD/nzBPXyFAYN7w4K/fcC+wAD+Q8LDgUHCBYPAwkJ9gEF/g4EAwz2BgX8CPD/8gEECvoABfUaDPoRBwwD/fj0DQoHCQT7BPgA9/r+/v34/Pb3/wEH7xX8+AL0+AIs9QAF5gzy4PX6+w0BCvMB7hEI9fb0CfEFDfj3DAv8APf6AvsU//r78f71FQbi+fj9/f0M+wT7Avv49gkI/PkH+wD7B/n89+kLCwUHBfH+CAAADOj2BgT/BBIRBRXp9wQSAfwHAfwK9gX7/O379vv3+PcE+f8NBu8GBAAL+QUH"
  },
  {
+  "id": "01-PRD#f27-comprendre-un-chiffre",
+  "place": "Exigences produit",
+  "title": "Comprendre un chiffre",
+  "url": "",
+  "page": "",
+  "text": "Ajouté le 27 décembre 2026. Un onglet « Comprendre » répond à six questions, chacune par une phrase, puis par le graphique qui la montre. Aucune IA.\n\n- Ce qui pèse le plus : combien de valeurs font 80 % d'un total. Si rien ne domine, la phrase le dit.\n- D'où vient la différence : une cascade montre ce que chaque valeur a ajouté ou retiré, entre deux périodes ou dans un total. Un dernier mois à peine commencé est laissé de côté.\n- Quand ça a changé : les changements de niveau nets et durables, avec leur date. Tamis dit quand, jamais pourquoi.\n- Les jours les plus forts : une semaine type, un calendrier colorié, et les heures si le fichier les donne. Un écart qui peut venir du hasard n'est pas présenté comme un résultat.\n- Où ça se passe : la carte de Côte d'Ivoire quand une colonne contient des villes, des communes d'Abidjan, des régions ou des districts. Les lieux inconnus sont listés sous la carte.\n- Mon propre graphique : mesure, axe, découpage, forme et titre au choix. L'adresse garde tout, et se partage.",
+  "questions": [
+   "Comment savoir quelle valeur représente la majeure partie du total ?",
+   "Est-ce que je peux voir ce qui a fait varier les chiffres entre deux périodes ?",
+   "Le tableau indique-t-il les dates où les niveaux ont réellement changé ?",
+   "Peut-on visualiser les jours et heures où l’activité est la plus forte ?",
+   "Comment afficher une carte avec les lieux mentionnés dans mes données ?"
+  ],
+  "vectors": "BBHi+vTzBfXp5fzu7v4X8gwCDfYA5P7v8/EI8vAECwYI+/3w/Qvs7wby9AcD+OchCPL3CQIIAgQdC/gACQgS+BH5+/oF+vL6+gL+9AX89v/49/P68fsP9v70B/4FBPUBAAcF9AkG+AcHCgAG/fsH/Pf3AfoPA/sA9wcBA/39BAwKF+wJ/wYN9uzoBggEAAULC+vvAx7eB/X1/vf5+gUTFAHoBPrwBef+AAH4BPf98B0I+QQR+wcM+AESAPbyDvrt+Pn3+P7u7Pb1Afr6/f74+fb97/n9+AfwC/0J/wMF+/wAA/nwBAUAAhID/PUL/gD68/j3CggAAQD3BwgD+ff/EhYW9v/2/xHnDOgV+/P9DgD87gsFCfgKB/H//OztAQkIDPj7/gUI+ff+9QjtC/bjHgTnAhAJBPD1EBL2AwoHCAYM/wL1/gH0CfEK//kR9fju//cEAfH/DP8BBQUCEQH/D/z9+/cKC+UJ+wkDBvv7Af3z/fn9B/T69QUF+wfy+xD46Svb/gL2BvD5/AXs+wYJAwT3Avz98ff7+vT57vQNBAT//AbzBgzx9Qvz/wQI+vEYA/b+EgED8/UhEAz5E/QDAQ3/BfUNCPn5APoB8wfw+e/1+f8L8vsG8/z2CwEKAAQH+vcF8RAGCBj+AwcE9wQJ+/72/wEGAff+5QABCwAG/wb+CNP5+Pr6/wTwDOrxDw4DDfL7/vb4/QL7BAHz8wMOEQ7wC/jkEAjz9RD5AhYF7f3yAAAG/Q0DAQX++fgQDwf+EAMM+vkI4f37Dg/7Cwbv9wD88w72+BEF/wMJDQr8+xH8BgP8CAr+9RP2+xT7/PTy+fgCBvr3AvsH/QMN+/MMAg0Y/OoQ9A316Pv26/L3Df8P+v7x+vvvC+f0COjzEAH79QIE6wUCAO4CAfgZB/PpDAL6EPr//wbzDw4GGw0IAvsLCAv/BwHzCxT7BgADBPkC8u/3/vYCA/YD+BIJDQ4OCwEFDvoOBv8KAvwE8vX9A/vzAwP9/PgOCPb2Cf/2BfUK"
+ },
+ {
+  "id": "01-PRD#f28-la-preuve-partout-et-deux-niveaux-de-lecture",
+  "place": "Exigences produit",
+  "title": "La preuve partout, et deux niveaux de lecture",
+  "url": "",
+  "page": "",
+  "text": "Ajouté le 27 décembre 2026.\n\n- Les lignes derrière un chiffre : un clic sur une barre, un jour, une ville ou une décision ouvre les lignes du fichier qui la font. Le chiffre est recalculé sur ces lignes. Les colonnes personnelles restent masquées.\n- Jamais dans un partage : un lien partagé ne donne accès à aucune ligne.\n- Simple ou Détaillé : au niveau simple, l'essentiel ; le reste est rangé, et un bouton le dit. Le choix reste dans le navigateur.",
+  "questions": [
+   "En cliquant sur un élément du graphique, puis-je accéder aux lignes correspondantes ?",
+   "Le chiffre affiché se met-il à jour selon les lignes affichées ?",
+   "Est-ce que les colonnes privées restent invisibles même après le clic ?",
+   "Un lien partagé donne-t-il accès aux données brutes ?",
+   "Comment basculer entre la vue résumée et la vue complète ?"
+  ],
+  "vectors": "8wnW7/Xo//Ti6AHw8voe8gD6BO/37vT+AOoF8/YEDQAICQH+BBL19Ab16xcA/vQeBvz9Cvz8+/wfBQYBCwIUAQEEAvL++/sQ/P4C/f75BAX/8/7/+QALAfv7EgH/Cfz4/vz+7wQD+ggKAAP59PoN/P31//QGAPL5+gcG/Pz4Awz/FhPfHOr8+vj97/jo+x4HAffw9/gA+e369gbw8wP8/QMB9vUAAff9+PjjDvP18Rb//gYC7wP6/iH7CwEJCwkD+P4A8vz0/vj7BA0E8vsVAAr6+/4A+QEB9P0J/PkF+gTo+w7w/wDpAw3+/vzw/gT6Bfv6/PUE9fn5/gsJAgb3CewT5PIE5fnv7PgD8ff2Evj4/vv39wn78frp7e/2/Qb+Bw35/wYM/PMJ8vUIEQD2EPb7/v78CfP/ChAIAxL6EADx/QH3D+v3C/QDBfz38/X+7+T5/vgF/Q/9AhAJ/QP+DQH99vb8BfsACv79AfMGDe/8+wQJGgfy+QgQEQn2+wYJOQPvDfr1BAD6+A8F+gcF//76BATr9foFCP36/vj5+Pn7+f/r7vzzBwkM6AkH/OUM9wjnAOf4/uAJCwIG+w8OCgj8/P3xBfL4AgAPAgPxBgn//v0FBAD9B/T1Cvn/AQQNCQEGBRP9/PkRC/r0//ID//Xr+QH1C/0E/fT9/P77+Pz9BeHtAwUC9/EC+vHq+QftDfr95wH6/v7x8ggA+wwI+PoR/vDzERj6BfboDQEB7BAF9+0K7/rv7hH/ABT4CBH99gUK+fUSAwr49gX1/QcCAv0HCA/4ARTyAP8WAQAKBv/58/ru/gQCBBME+Qf5Agr69/ML+/zuBgf9/AgI9PYDEwIB3QcA/AfvBuX+6/UZDwwBBPoGDu8GCun3AfAC6QcIB/cJ5PsI7wD09PoI/Or7FP71+Bf5CQfzFAwR/xILD+vw8grq//j+CPgB//j+Cf77Bfb2A/jwA/b8/Af5/Av9AAsDAPcB/vsJAgYK/vT5//P++PXy9/kM+wb89gMA+gEP"
+ },
+ {
   "id": "01-PRD#6-place-de-lia",
   "place": "Exigences produit",
   "title": "Place de l'IA",
@@ -2112,6 +2192,38 @@
   "vectors": "GAbg9Aj8BgPm7vH79P0W/QYCBOwA6/L39wAS8O0I/g4T/vPu9wnq+Qfw7xL69OcaCA3+C/8I+vIYGQH/DwMZ+v8HBfL7+QD5+v//+f8BA/r++fn4/vsK9Pv7DPoIBgD6AQkJ/RH/9hAI/Qb//PX6/f32+vgC/vX6/AEEBgb3AgkL9vsD/wcUD/EA/OwI/g/7Bgb49QL59eTx9RABDPH++wkM/vDx7wH6+vL+EPkH+Qr7B/cUBx/y7PQW+QcVERD19gcGAfkMCwsE6wL1BPsGBPocBA/2Bg32/+H59/4IBgL7+fn8AvYBCRAQ9gH/9PoG9vEE6gYCAQACAwX//vUKCA753fv5AQvzDPn0+vgWCwTz+QzmBgL2BwPwBff1BuoHEf794wAL9gvsBPoD9+nsHQcR//z3BfTrDgIE/wv6D+/1Eg//EggG9PwD/fT9Agb4AfnsDfv9/fj3BAz+Aw0C+/MBDvQJA/MFEQP8Af8KBPf8C/v1BAD4+/kHABMB+wUSC/zq3/X96fHf/vYBDu0ZDvv++usD2Pb9+hAD8QH9/wAP/ekC8QT89vYC/vUJ+PoEDPb3CPH8D/0SAvHzEQkM/xP5C/L59Pv0Bgj+AP4CAfb8AP4GB//7+/L7+AMOAQ3/8gD5/QX/AAX79PoFBuzrBxH0AQH8/voNAw3+9Ab6Bv3l/uHsCwX9C+b/4QQDCgbzAfIN+vjqB/sCCwwB6gj+AQUL6gr8+P8BAeX5CQXwBPr0+/z/+f359P8QCv/5AhQPB+/0+BAFBvYP9fXx+AD2/AX/+vTt7wAH//j6BgH/AQ8aCAD8BvYJAv3zA/f9/wD9BvDs+/cG9f4IDgMN//cZAhrt/PEU5wML6+Pw7/MDBPgGCwL+COr8+v0PFALwBP0GIv/x+wYD7/Me9P8O/f3yBv4E+/n9AgMQ7wsI+BAFBQX6A/zz9wYA+wEKAPsNCAnqCPn99Qj9//T+CP73D/4G8AAQAQMA9v0P/PAK+/b7/wLy6xgE9wH8A/T8AAIIB/79"
  },
  {
+  "id": "02-TRD#67-comprendre-un-chiffre",
+  "place": "Choix techniques",
+  "title": "Comprendre un chiffre",
+  "url": "",
+  "page": "",
+  "text": "insight.py ajoute au cube ce que l'onglet « Comprendre » affiche. Le site n'a plus qu'à l'écrire en phrases.\n\nCalcul : Règle\n80/20 : 6 colonnes au plus, y compris celles qui ont trop de valeurs pour les graphiques ; 40 valeurs gardées. Une perte ne compte pas dans le total\nJours et heures : Un total par jour, 1 100 jours au plus. L'heure est relue dans le fichier d'origine, à côté de la date ou dans une colonne d'heures\nJour qui se détache : Écart à la moyenne de plus de 2,9 erreurs types, seuil pour sept jours essayés à la fois, et de plus de 10 %\nRupture : Un palier explique mieux la série qu'une pente (critère BIC), sur 16 périodes entières au moins. Fausses alertes tenues sous 1 % (Benjamini-Hochberg). Écart d'au moins 15 %, ou 5 points pour une part\nCascade, carte, créateur : Calculés dans le navigateur, depuis le cube\n\nContrôle des ruptures : sur des séries sans rupture, au hasard ou en pente, 0,3 % de fausses alertes au plus avant correction. Un palier net est retrouvé trois fois sur quatre sur 52 semaines, toujours sur 150.",
+  "questions": [
+   "Quel est le nombre maximal de colonnes affichées ?",
+   "Comment je sais si un jour se démarque ?",
+   "Quelle condition déclenche une alerte de rupture ?",
+   "Combien de jours au total peuvent être analysés ?",
+   "Quel taux de fausses alertes est accepté avant correction ?"
+  ],
+  "vectors": "Ggzd+/jzAfbu9O396QAT+ukADPEE5f3y9vj7/PQIBg0R9vz97w/08wP57g0H+e0cCPkCA/EL8QEfDgL/DAsQ9QX/BfUEB/L09QAI/Ab9+fvz8f387vcK8P75C/sFBPX7BwIIBQL++gIACQr///YA/fb2+AUGCP/6/AEFCvjv/QkXDPH2/PMFAd/s+/39+RcC/vD2DfPx9AoB8Ojs+v3/Af/xAvTu/+vz/wTmBQcA5w75+/0E/AsB6ggT9gAQAwf+9wj2+wzy+gD5BRML++8B/vn05QT2BvIBAPsQAP8WB/sHEPj7BQD/AggF+vEB9Q7+9fjt/vgJAfb++wgO+wD7+tbx6CL85v/69BoA7/jg9gYLEPr7CgYGAfj7/vDs9gT9CPQA8AL+AAH74QMA+gvp9AH0/BQOC/QSDP8JAAMEBwcI7P0BCw/5BA//Af0BAQIM7P74Afr/BQUE8wEI/vz5/wcFA/oH/An/B/IDBAUBC/n58gECAgXxAvn8CP4F/AwFAgL08/4E+wrvD/Xr4gYH8uUG/+b46wkC+AL1DPjt+/kTBg0GAff/AQXs/QMEAPUMCAv6Bu0M/SQYGwT2/fUL9gwPBwEFBO3tAQQH+fj/9Qj5DRII/PsOAwAAAQb/CAEF/PbxEAkFDAL/8gIEAg/69gD28hLy+wQOAAIA+vkD9v7YBwv98/8B+N0G+vb/BRDjAwkV/QPg6P35BP/9AAH7+Qj5BRL7IwT0+fAJ9hjz8RX/8f8GCxIC+P8CBgIDFQMCCfIDBAEBAP/yEAj8CgT57/72APn7BQQEFQcFAQYD9gsEBPv0/gYA/PYE/Qjt+P8D9Pn+/gYN//4BB/QI//ED+Bwk5/wQDxP67Qvd+PEYDv/y/AUHFer68/sA8wL5AAv8BwcCCe4I+vMY9fj3Bfj2DA79BAHtA/0CEAf8+vUECQMB/gUEBgL48/MHD/4N//379/UCC/D0BO739AoG+vUI8QH5AwcC9QkLBQQL+v7++/by9PsAAvoCBvP3Av7v9P0I"
+ },
+ {
+  "id": "02-TRD#67-comprendre-un-chiffre~2",
+  "place": "Choix techniques",
+  "title": "Comprendre un chiffre",
+  "url": "",
+  "page": "",
+  "text": "Les lignes : rows.parquet garde les lignes nettoyées, sans les colonnes personnelles, avec leur numéro dans le fichier. rows.py les filtre avec DuckDB, 64 Mo au plus, une lecture à la fois, 200 lignes par réponse. Les noms de colonnes viennent du cube, jamais de la demande. Dans la démo, le navigateur fait la même recherche ; un test compare les deux sur 30 questions. Un résultat partagé ne contient ni ces lignes ni la liste des colonnes.\n\nFond de carte : scripts/carte.py réduit à 21 ko les régions de geoBoundaries et les villes de GeoNames, toutes deux sous licence CC BY 4.0. Les noms se comparent sans accent, tiret ni majuscule.",
+  "questions": [
+   "Où sont stockées les lignes nettoyées ?",
+   "Quelle taille maximale peut atteindre un fichier lu par rows.py ?",
+   "Comment les noms de colonnes sont-ils obtenus ?",
+   "Combien de questions sont comparées dans le test de démonstration ?",
+   "Quelle réduction de taille obtient le script de carte ?"
+  ],
+  "vectors": "A+/n5f7l//zj6AD19PUX8P38C/nt8O/1+/8I7PAKA////+rzBAzwAvL+7RD56uMMBfTvAfj7+fAWEv8FAvQX/AT+CvgB9/QEBgAD/P/3+gn68+/3/QD+//sBDAEBC//5BgMK9QgE9A0KCv/7+/8LBf3+/vIAB/789QUA/Pv6Awjo8ffr/vfw+uwD9Pn4AQsD8/EA+eQB4vUMBwvr5xLzBAr//vUDEg33DPj6AAD2Ag8ECQYF/Arz+wsdD/8J8xj15wz/8/7/AQIJ+Ar2/Abv/vP8+vQAAvkM9wsA+/0X9Ajz+QH1/gMAAwAC9RT2Av74DgUF8gYF7/sFAwYEA+8CAvD86/YP+QH47wEJBv79Cuzr/wH2BPno+f4DDQLi8BEcC/sBBQAH5PX3Be8LCfIGDwwBCA36//vwDfwL/fgD/fP/AgT27/zzA/n7Bgnl+/j2+fbr8ffvBvUO/hT+AQL9+QX7BfbzAfMID/n69f70EwEC/v/t+gDt/PQB/BkC+vQGLwwDAhD1C/nq+vb7//sGBQX0+Bjw9PQR//L/9vwTBvD79wDy9/bsCfP77fv499oHA+cGDfP8+ugKFe8OAPkJBwUA9vcF8gEPAv0OAQD2+v7/7/f19Qb7/fz9CgQGDAX9AwgC/wQF+wcBDAD4BvX9Avn37AH1/fr19PwJBPj9//oeFP78Cv7/AvT16wHtAAb8FgMA8gzm7+/+Evf/Af4J/P73+Qj+FAsFAOwJ/gz09Ajs+PgPDwD/5gEHFfsA/An1C/j8+/rx9ATlBfMHCPr7Cvr4/frsBgoF//r+BAEJ+PUOCQnvB//4+fQSAvPy7Qvz4vb6+/4G+v31C/4GBvUJBxT46PcR8QEI7f3r7A8DCfoA+QX7BvUOAvcAEQzrGwr//+7+BvUBAvILBwQQBAbvKwX+/gEC9gIJ+vkLAx31//MRBfcBBPzxA/AADBT09wX5AfXx//3x/vgABQP6Bv3/9/8NAQgG9PoJCw348/sABfj8Bfj//gQI++UF8gL4DOsK"
+ },
+ {
   "id": "02-TRD#7-api",
   "place": "Choix techniques",
   "title": "API",
@@ -2149,15 +2261,15 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "GET /v1/browser-errors, DELETE /v1/browser-errors/{id} : Lire et effacer les erreurs vues par les visiteurs (propriétaire)\nGET /v1/overview?days=30 : Tableau de bord : totaux par jour, ce qui attend, parcours, santé (propriétaire)\nGET /v1/announcements, POST /v1/announcements, DELETE /v1/announcements/{id} : Lister, afficher ou retirer une annonce (propriétaire)\nPOST /v1/browser-errors, /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/messages, /v1/subscribers, /v1/unsubscribe, /v1/visits ; GET /v1/visits, /v1/announcements/current : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service\nPOST /v1/followups, GET /v1/followups, DELETE /v1/followups/{id} : Suivre une décision, lister ses suivis, en arrêter un\nPOST /v1/jobs/{id}/followups : Mesurer les décisions suivies avec cette analyse\nPOST /v1/google : Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur\n/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions",
+  "text": "GET /v1/browser-errors, DELETE /v1/browser-errors/{id} : Lire et effacer les erreurs vues par les visiteurs (propriétaire)\nGET /v1/overview?days=30 : Tableau de bord : totaux par jour, ce qui attend, parcours, santé (propriétaire)\nGET /v1/announcements, POST /v1/announcements, DELETE /v1/announcements/{id} : Lister, afficher ou retirer une annonce (propriétaire)\nPOST /v1/browser-errors, /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/messages, /v1/subscribers, /v1/unsubscribe, /v1/visits ; GET /v1/visits, /v1/announcements/current : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service\nPOST /v1/followups, GET /v1/followups, DELETE /v1/followups/{id} : Suivre une décision, lister ses suivis, en arrêter un\nPOST /v1/jobs/{id}/rows : Les lignes derrière un chiffre, et ce chiffre recalculé (section 6.7)\nPOST /v1/jobs/{id}/followups : Mesurer les décisions suivies avec cette analyse\nPOST /v1/google : Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur",
   "questions": [
-   "Quelle route donne le tableau de bord des 30 derniers jours ?",
-   "Comment lire les erreurs rencontrées par les visiteurs ?",
-   "Quelle URL sert à publier une annonce ?",
-   "Quel endpoint vérifie l’état de santé du service ?",
-   "Comment suivre une décision liée à une analyse ?"
+   "Comment récupérer les erreurs du navigateur ?",
+   "Quel endpoint donne le tableau de bord des 30 derniers jours ?",
+   "Quelle route permet de publier une nouvelle annonce ?",
+   "Quelles API sont réservées aux pages publiques ?",
+   "Comment lancer une session Google vérifiée ?"
   ],
-  "vectors": "DATe4AX59+4J7vPN//kN8/34Egr/EPb6/hH37fbpA/IB//P5AQEABxP9/w8C5wcN9//+/vUI7vsT8/jzA/4C9v36EQb4DvkIDwPv+AP1/QkD+voG9AsABgX4B/sQ/fz0AgMEAwEB/f37/An7//oC9AEA+gH1+frw8/n4+vz5BAzl/O/x6QQE/QgI8eb4AAH3DQ8M7fX/7AsP7Qf08w3++Qv9Au4DCPf1AfMF/wH37w8M+/z7BxXx8AEG/wUUChL//wwPDA4MCvgN9wDq/AoFAAb+7g/6/Qn1B/0L+g8J+fz3+wDwDQMMCQkR/gcMAgYE+/gP8gb79/rtCf0Y/O8EDAoW3/UACf4E/+8C9QYGF/AEIg7uBQ0IEPvr7+0Y+wcF+A3++PoH/fsQ//kCEObw/gQMBRX3DwnqFAULAvsLEQIB+gwB/vj3Dv4FAPsOEQn/Cvz87gAGA/nzAQwQDPzz9AnxCAzz/QH9+fYG9/78AQX4//n5DAH/9/vz/gX7BwYKEfnm6hvsCOfy7d34C/QL+/P3DwwMCwXn+vkW/fsM+gn7AAP/9/n//gfw9/zv//f5/gH1AvADA/wNDf72+gT8/P0HB/jx9/zzEQMB+u8G+PHv+wgcBQIR8fIHDgP1/QIBCvr85gb/+fcIAAn0AwQF+Pzx/Pf2+gb/9fr/B/QBA/Xn8/jw/gT64Ab69PL5AgkHDf4L+vPt+ATtFQMH+wn7+wIA7gfrEAUO7u0S/QX+/AEcAQIA/PnsGusG9wbx+vkDDf8JAAsD5wUF+Orx9/38AwED9ffz8wEKDPsX+P8J/gr7+fL+GAv1Cfvs8/8ACwD5Bwb6BAkABwEBDQH+8/QC//Ua6/UP7P/05wUJ8fX8Eer09QLrAPD9+/gL+fcP+fwDCQUHC/AB+wj94fr0BO7uE/32DxQKBwb5C/4N5/j8D/f8/AMEDAL9+/wK/AcOEg76Cfb4DP/6BfcE+vf38QX4/vvwDPoN+gn99Q7//+8C+AHx8vf6+QLw/wr9Buvw9gYK"
+  "vectors": "DAbd4QX29+sI7fXN//oP8fr4EAkAEPb5/hD27vTrBfIBAPL6AwH9CBL8/A0C6QQN+AD9//UI7f4V9PnzB/4C9Pz7EAT3CPwMDALu+AL2/AgB+PgH9Qz+Bwb4CPoN//z0AgQCBAEB/P3+/gn7/fwB8gEC+AP4+vnv9Pz7+vz3Bw4cCu3mCRMH//ny6vEAAQD9AxMDBPoHEPgC/e/6+fP5BQj88gYAB/f0FQ7pDP70/vgM/BMG5fr+/h72DPIC9wcR//cG7PMGCxIKAvgDCQkWBwLw8+v48xL5+e8H/PwB9PUEAf8G/vj+CgAGD/b79PsCA/kAB/v//f/15Pz9AP8IA+IG7/DwAf/2BQn27e4D/fsNCQ/0+ADrBBXvCPz2Ff75AwH+7AMJ+fkD+Aj+BPT2Fwr1/fsDEvPyAxD8AwwJCQACFAkKFRUE7RHwBe/9Af78/ffyEvn6CfX69xUCDAD7+vj2+u0SAQ0JCwr4Bwn/BQYC+xDvCvr+/fYLCBH77gQN/Pza3hvyBe3o5/PtCgID+vj9EwL2B/DvBvUR/vD+9AIE/vj9//r49fnu9wMA+vDu/f33AfYODfMRDe3uBwH59Pb5Avn5Bg37Fgjy9fcODvr7/vcFCAUN/v8IBPkKCf4JA/T+8AADBAT4AAn5AQcJAgby+QL1BPry9Ab3Efr5AfgQDwLmCvAg6eoCCgL6Awz5AgsYDP8K5AT4+hr19wLyBPH68gEH+vQAB+/qAv4N+wv69+/58Q3r7woK7ALxB/r7BgIIBPQN+PMKAQr1/PrxBPL1/gcM+vIFAg4L9Pv//vzyDvr2+Aj+7wAGBf8HDQsB+f4GC/8M/vr07wH4CgYEAQwS6OD24Pf3Cv/g8PL2+g/7BwP1/Bf24gv7EuwA+Pz96wP19v7+9gv8AfQHDP4J/QX4BA3zC/r4A+79BfPz/AEUBxb+/QTz9/4FDvgPAv8HCPcABeQKCf8EAPQK9/UIAAn4AwEPCAAJ+/nz/Pjy+f/2BAX59wHxAvoC8/v6BvsF"
  },
  {
   "id": "02-TRD#7-api~4",
@@ -2165,15 +2277,15 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "POST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "text": "/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions\nPOST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
   "questions": [
-   "Comment lancer la lecture d’une feuille Google publique ?",
-   "Quels statuts ma tâche peut-elle avoir ?",
-   "Comment éviter d’envoyer deux fois la même requête ?",
-   "Qu’est-ce qui est renvoyé quand il y a une erreur ?",
-   "Puis-je filtrer les colonnes avec n’importe quel opérateur ?"
+   "Quels sont les états possibles d’une tâche ?",
+   "Comment indiquer ce qui est attendu quand une tâche attend une révision ?",
+   "Quel en-tête empêche la création de doublons ?",
+   "À quoi ressemble le format d’erreur renvoyé ?",
+   "Pourquoi les filtres n’autorisent-ils pas de SQL libre ?"
   ],
-  "vectors": "KhPe8BD1BvP2+fb29fwM/wQIFPv4+vL98gcEAPf3CwEHAwMA8AvsCRH75BAO9PMWCAf7AesH/fopAPr8BgoB9wQGEgIDBfH9/P34+v78/A3+8/L6AusC+fntB/oCCwj3/f4KAQX++gwGBgr5CfP/9/wA//YB9/oD9/z4BAX5BQj1Aenh+OgCBvD2+//0CQkGAvr94+0W5Ov68wzkCv/5EvcE/gIB+fYDAQPmD+f3Agv9Avf4/Q3/BQH47v/sAQXwDfwTBvv+A/MMB/YB9gL8EgDt8v8D8xL4AgT7APELAf8F9fv2DAH78//+7foDCP8GAgAE7gAL9AH3+fj8CQH8CAYT5vUF9gjxBRj6DwwD/wkG8wPzAfX/Ger2Ce7lDwoLDvQQ/+f/9hcC/fAN/gj4DP0UEQH4+fEIFv3zCPgG8vT5BQ79BPoGBfQH9fz68PX9+f/pA/PnAvgJ9/rx/w4C/QMHCwL59/oRBwIJ8Q379/f2BgL6Av8BAP75BggI9QUTAiHnCAYD/fn58/X/DfoH+gciDAEU8wgG6Qb6APf9AvwLB/0BAggGAggF3QT1/AAQBwUBAvX57wMZ9QDzF/ASCQf8BvjxBPjw/Av97QX0+wH09vTrDusC9gDyCfz99ArvAvwEAgX9BP/78hL1CAT09f0F++v49P8S9vr4BwL7/v3v+PURDRYG/gjp6N8E/BIM+CYM8QH9DAH+EPHyAekKBgX4AQkJEgACCfnoBgHnAgYCC/z9+vIBAB0HAwL99gYI+gH97vYH9AAEDPf8/vkEAAb+//kA9BABAOn+/wT5+fMOAv35BPgICfoADwED7/f09Pf1/gn9+QH07P4A+P8HEzzzAO8G/RgC6PX7/Ar7E/sH4gAG9AoI9gcE+Pfu9gbzFvoK/ur8CQEEBPEMCwny/BD+/Pr3/Pz9EQAI+xj6Bf3+/AEFB/wGD/wPCwkD9AAJCf0CBQsGAwP08A0AAAUB/AX9Av0T/fUSBwkKBAL6AgIM8u76+P/3/f3uCfYEAwQB"
+  "vectors": "JQ7Y6Q70AvX8+PHs9fgN/wMDFv71/PH+9QsE+vbxCv4IAQP98gryCBP86RYQ7/oaAwX8/+wF+fck/vb8BAkD9wMBFQIADu3+/wH39v/5/BD/8fj6/fIC/fzwBfoJBwT5/QAJAQIB+gsABAn5B/IC9/z+Aff/+fr/9/v2AgH7AwgOH+4CBQoF/AUJ+hwGDQMEB/oI7//t8RD2AQHx5g0HEg32FADmDgAE+gTlEgMJ+wUECwL+6v38Cx3/9AT+EPf1BQgGAAoB/AXxB/MF+AL+9vz49P7n4v71A/L79f8UCQQE/QMCBfb9EPsPCvwM+QX09/0F/wH6BPsB+wIDBe4D/Rck2PYiAwMA9gL+BAkACQoCAwwBBAP6GPP3+/oC+An9CgEL+/kJ8Qf1BuQDAfkOIPwMAA3zAwAIIgUC9w8F9fYI/wH9CQDq+/QE9wEDBQf17/r4//nq/vH/9Pz+CQb/Bwb/Cv0O8QQS+QQJ9wL3Bvfy8QL6Af3/+gL9/AL/+QIH+/bz9/EB/Q7yA/YB9Qj//Pr7+Pb3+wcGBeYBAwMI/QkO/A766/j0FAP88Sn2BgoLAyEMCfwCEQcI+e/2+Pr/+/f+9egUAxHx/PUN9vYFAgj+/gzx+Pj2BPPnAwQJAu8QAAkB/e4E8gMF9xj6+P4C/AQO/P8OEwP+BwT/9+v9/Qn1D+IPAgz38wrn7eEE8RMG/R//+Anw//4BCfL1A/UNCwX98gcF/vYJDf7gDwDu9gcABwAC8QoB/iMEBAb9/QgB/Aj77u/2+vv9AvIA8wH/BAH7/Pj08QcF+uQC/Q7++uwGA////wf/Ev7/DfoA9AH7+ffz9Qf6AP/28PoM+PoGDBXz+PUB6fPk9PP9/wb6E/j38wQC/e7s3/L7EhLw9//9EgYJ/gEOCfgQ/OwNAvX1AA0F/PPz/wb/DusLDPH7Dvz9/B4GAxX79gb+9w4A9AP6/fUA+Qn2Avn0/gUICAgB9fsNAgYH8QEPAQEW9fH8B/r38wcBBfv6BPr29vcLAwoT"
  },
  {
   "id": "02-TRD#exécution-des-tâches",
@@ -2661,15 +2773,15 @@
   "title": "Graphiques",
   "url": "",
   "page": "",
-  "text": "Série : 1 : 2 : 3 : 4 : 5\nClair : #3A45C9 : #EB6834 : #0D9488 : #C98500 : #D55181\nSombre : #7C88F5 : #E06A2C : #16A08F : #C98A14 : #E0568C\n\n- Ordre fixe, une couleur par élément, conservée après filtrage.\n- Au-delà de 5 séries : regrouper en « Autres » ou faire plusieurs petits graphiques.\n- Une seule série : toujours la couleur 1.\n\nContrôles effectués : tous les couples texte/fond testés dépassent 4,5:1, le minimum recommandé (WCAG AA). Les bordures de champ dépassent 3:1. Les deux palettes de graphiques passent un contrôle automatique de distinction entre couleurs voisines, y compris pour les daltonismes simulés.",
+  "text": "Série : 1 : 2 : 3 : 4 : 5 : 6\nClair : #3A45C9 : #EB6834 : #109B74 : #B0368F : #A88400 : #338FBF\nSombre : #7C88F5 : #E06A2C : #22B58C : #B54A8F : #BF9620 : #3F9FD0\n\n- Ordre fixe, une couleur par élément, conservée après filtrage.\n- Au-delà de 6 séries : regrouper en « Autres » ou faire plusieurs petits graphiques.\n- Une seule série : toujours la couleur 1.\n\nContrôles effectués : tous les couples texte/fond testés dépassent 4,5:1, le minimum recommandé (WCAG AA). Les bordures de champ dépassent 3:1. Les deux palettes de graphiques passent un contrôle automatique de distinction entre couleurs voisines, y compris pour les daltonismes simulés.",
   "questions": [
-   "Comment choisir les teintes pour les barres de données ?",
-   "Que faire si j’ai plus de cinq catégories à afficher ?",
-   "Quelle couleur s’applique quand il n’y a qu’une seule catégorie ?",
-   "Les contrastes respectent-ils les normes d’accessibilité ?",
-   "Les tests automatisés vérifient-ils la différenciation des teintes pour les déficients visuels ?"
+   "Combien de couleurs différentes sont prévues pour les séries ?",
+   "Quelle couleur est utilisée quand il n’y a qu’une seule série ?",
+   "Que se passe-t-il si on a plus de six séries ?",
+   "Quel contraste minimum est respecté entre texte et fond ?",
+   "Les palettes sont-elles testées pour les daltoniens ?"
   ],
-  "vectors": "Fvrn9ens/wX99vn46ukJ6O/w+wkA9/fiAQn8+vgAEwcXB/b46/P6AQXx8wYK/fcQ//j5BAAI8u4UCPf6GgcL/PgJBP0IBAcI7/MI+AH0BPn9BProAAD58/D1D/wF+wP3BAIJ/REF8A0GBQr0+wD8A/7/AAAKDAPr+gD4DxAEAQEI6u7+BwL/9PTv7vX48wYM+/oT5Abv9AHv9vb38SH69RMJ+frnFATu+/34GvYS8R0J+wEPAf0A7AcNAPYHBAsDAv0P8woGAQ4B9wUHDAQIC/ED+Pzy+gL09vcRBQYJ/wn3CAX+AP8DDQ79B/jw8/4D9/sB8/4I9wEBAPwEDv4M/hsRBvwF9Qb5+vMG/+kDDgkB8gD+//7y//v+AAHyExUH/PUBAP4D7PzyBuzzAu36DgEFCP/4AvvqBhYEBgQb+Pb6BP/1BPzk+/gCCBYI/wYBC+f9DfT2+fn96wsDBv74AA8ID/EK+/AQCgsL7Aru9/gD8gYI7ff5Ag4B//wV8/MB9Qb07u7kAvf48fTp8woG7/r4/v8C9ePy7PkF/f/0Bf8b/fQB+vr3Avvr+QgJEAcc+wb5CAII//8JDfkBCPrz+v7/BAQS//j/++8DCQT1AAECB/P4C/8Q+v3jFvgJ9Pf3+AH//wL3AfwRBQgACwAE/v4AD/Qc+fTs8wf5Ahn5C/EsBu7rBAr+A/MIAQbuBAsIBgPuD/rj9vwJ9P3/EgX8BAEI+PTy/wH2C/8DAgPw8RD48vsM+gwCBBISCfnzCQb6DvDuAP/45/L/+gsE9wH7+voQ+/f++gTz7gkOA//q/+/6EgkCA/cA9AUCC/AH9AX//Pn3++/1/Az47PcBD/4DDeHm7QIhC+z4DPsI8ewBDQ0J8gfm/+Pz8QEU9wD9C/kGEwXw/dsHEQT+APz/A/PqEQABAgv59/D2CwIG7QUHCQQP9gjxBP/5BAQBBvf5/AYA9wH/+/vw/wME/v//Cf8IBxMA//399O4GAPsI/An7A/n2AP0ECQoE7/0D/wcIAAwA"
+  "vectors": "Gfjs+evr///89Pb97PMM6urw9ggI+Pjk/AT4+/UBFAQXB/v66vL4AATw9AwCAfIU/fT7AgEM6+4VBvgBHAQN+vkJCf4LAgEE8PcG+QX1B/v8AfXn/fr69fDvD/gB+AH6BAYKAgwA8AgHBA75/Qb7Bv39/P0GCATr+f36DQ0A/f8ICAD+9fQF7/7k9AX+6wz7+PsWCgT16PL28g4E9wb8BBv58vjyC/nuAegA9hcE7hb95AsVEgwE8gIB8AkL/gr++v/4AxP2/f/1+w7/CO4C8/QMBwD8BgL+9u0KAwEM/AcK/wEE9wb7AvoK/AH/APwN/f37/hMHAv30Bv4UGfgL9uoN7fnk5fjvC+3p8AD+Bezy9gP2BPn76/P7APH6+wEFHPzq+vr0AAf/8Pn8ERoAE/b8+wn9/wXxCAT4BgfzCPf89v7+Df74CgD0CP0B8g33/gT59f8AEvTy6Ar3AwMH+QD+BAMFCQIHCAMG/wr9+Af6AQEAHPvy7O8CAA0R/Qbx/wjsAffr/+b7/PYF9e4K+PkFFQgBAAfnCQwK9fgM/AoN+ADm7BL49QIB8/kCC/EKBusDB/0C/fMHEAATAhEf9BMHB/j1Auj+9xL4/wP3Bvv//Ajv6gT8+gEAC/73DwcNDf0GAPwN8RH0AwoB9f3zFAME9RIEBvoF+wIPAgTyAAIBDPb4BQPyCuj9+wf8BAkCFfvz8QvXAPkB8P3zEPIF/A8GBPcF+fMDBQcGEfHw+hsQ//sEAQbwCBQKAvv6GQvnCvwHB/gI/Qbx7wUA9P7r/PYS9wQDAgTz/wUD/fn1/uv8AP8DE+n98gn+EP0N/f399gMD8+8JAfn77vANDQMHBhX93wwCDA79AfrwFuT4CwwEBAHp9O/XAfgI/AEEGfcD9en38uD9/fr98vMM+xLqBvgC9wMFAAzpEAwH+fn+FQf/9fr8/AEDB//7/foJ+AYQA/wCBfr6Af35+Az0Bv4L+wj8CvkJ//oDAgcH+QL4+vL37vkABP39AAAK+AAQBgYF"
  },
  {
   "id": "04-UX-UI#4-typographie",
@@ -2848,38 +2960,6 @@
   "vectors": "F//d7gPi+fX57vbn8AYXAQbzCgcD8eXt8/75A/L8+AoN/gD89Q/7Avz89RAK9wkZ/wb6DfEK8PInAgvuCA0AA/YGAQMABQD3Bf7+//rzEAP99PgB+/YE8u33FAP/+QT3Af4C/RP79gIHBQX4/PMNA/n8/QEHBvz+/AP9/P0F/wAbA+gGFvsLBvb/DvX0BRoGEADjB/vfCPMGAAP/C/IUCvz3/ALj//P9AQEGDAjzDRMJCfQdAAn5DAkHBwP0BxX4AwIJAwcD/grw8fv8+QH++hkJ6/sEAP/1B/0OBwHxBfYADP0MAwECAfsTBv0MCQX99PT6/fLu/wL7+wALCwT3BBoE2/4BAwAH+/gCAPcC8gf+9wYY+QAI/QXzCPTxCPwEEPz38Pfn8/cFA+4LCAb2//79BxHtB/T7IgYZ+P0AC/wH/AXk9/j4+/0GAhwPBQ7zCfDl9Pv6Afrx9A77BQIB+/gICf8IA/oDBggQ9fz1+gL7+P749uoA+vPz+wIA+fT/ABTy+SMJ8OnjC+Xk4wME5xMDCv4SCf3//QoF8P0H8wP8COrx8A8A/vXxA/cE9vANAQf48u3yAgQL++0A/P79CQsDA/8A/ffsAvf0Awb39/v+/AAN/wP9Avn/+f8PA/wG/f8C7wrwDfoFBwkCAgUTBAf8BQgK+APyBgfxAvb+APj9Ddz0Auzp/u0GEPcFDxIADvH++Pr57gH1BPDn7gb99AcC++YLAwXs/RHyARUO/hEM/PURAfgL/A35AgUB/fTwEAsFAvsMAevy/gQB+PX//QUQBAIEBfrsBwgOAgjv+ff3BP8GAgHpBRH3+P/9+BAC9AEDDvkHAvf7DfsLAAj19Of88RAD/Pvw+fn6/PoaEfMCBPzwC9UG+v7lEe3vAgIBBN38AvMD9f0NB/EA9/D+Ef8L/Qv/AO37IP72/Q8NC/L+/f4K7gL3DPkE9gT4+PT5AP329gv/AvP8AQ3w/QH+7wMEAgAN8f76/AQH//wACADu///zBwH69/v79w/78gMD"
  },
  {
-  "id": "04-UX-UI#14-demandes-du-26-décembre-2026",
-  "place": "Charte graphique",
-  "title": "Demandes du 26 décembre 2026",
-  "url": "",
-  "page": "",
-  "text": "1. Fond de page : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.\n2. Verre dépoli : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.\n3. Pied de page : aplat indigo, inscription aux nouvelles, trois groupes de liens.\n4. Connexion en étapes : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.\n5. Analyses restantes : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.\n6. Ne pas répéter : la présentation dit chaque chose une fois. La confiance n'y apparaît que si elle est moyenne ou faible.",
-  "questions": [
-   "Quel arrière-plan doit apparaître sur chaque écran ?",
-   "Comment la zone de connexion doit-elle être affichée avec un effet flou ?",
-   "Quel style de bas de page est prévu, couleur et liens ?",
-   "Combien de phases comporte la connexion et que montre chaque écran ?",
-   "Comment les indicateurs restants sont-ils représentés, forme et couleur ?"
-  ],
-  "vectors": "AA/g5+/m+fHr6vb39fUc9wgLCuv37urz8fcH7/0DBwv5Bv3+AQjvAvv59AQP9vMZAwP7Bf358f8nBP76DgQW/gX7C/cK//wA6/0D9wT3+QQB9fb09QAB+vP5EAQA+vz4+g4G8wsB/wUC/wnz+v4DBPP4AQMLBgD++//+Bf7/BAEaGfL0Cgj/9fP3+/jw+g8DBQcCBfoH8wHx/PAT9/gCFRPvD/EGB/r8+Af6BwwOEBjwB/8L/v379SQCEvgOCgkA+QT2Ef78+/wE8Qf3A+4DCfkN+Avy8PIH9/0F+wT//gAB/vYLDfHzDfELCO/zCPcB5fn1BvgRAgoACQD8Df0F+voKzOoE+v/1+Pv29OYAC/QIB/bw+gD38uwH8fnt5xr3DQ7++woJDPrx+uUD/wn8BQgH8gj7+wzzE/wCDv34CvD5Aw0HAPv//Pn8BAYP9gH6AAL9+fED+PL3/g8K/vAK+PcA/f4HEPYPBfYF/f0ABfP78g4DBQAACwDyBgPvCgX88wrn6+zp8/D+6e/u+AIGB/kIAvD69eP7APAF8vIT8wUNC/YAAQn/DfDw9wMDAfcO/O0BDPsS/vYG+/r/DPL3BPD9/P8V9P0F9PkY+Qz6CQgBEAMI9fsGAvPxDQP/7fvu8QgHAPkGBfcLAgkIBxoIAgD1A/wQBgL0+APzDgH9BvcDFOnn+voN9+/q7Af8BwsHEwIJ8wH67/X2AvwF+OgK+RMI/fUEFwD89/b+AR8BAx8ABvIWARD/9x7+DP8MCAX3/u/4/fv38gLrBAj+C/IH9f/4Av7nBgL7//oIAfsH/Pv8AP76Cwn8CvEH//v79wYB4/D7DgEG9wT4+QH5CgX9/ywL+/YM8gjx+u0A9Aj9Dwj6Be8H/vDr/QH69vEJDBAH/AD0/fD+/Q728gj1AAnsEwX6AQT6Df71/wkF9h0C/fz8+/T2Du8C+PjsCRL19gYG+vz2+AX5Av/25gwACvTxBPYUBgb6DP4DDvwE+/0ND/8AABT8DfwB8gAN+wwO/gTp"
- },
- {
-  "id": "04-UX-UI#14-demandes-du-26-décembre-2026~2",
-  "place": "Charte graphique",
-  "title": "Demandes du 26 décembre 2026",
-  "url": "",
-  "page": "",
-  "text": "7. Tableau de bord du propriétaire : une barre latérale indigo, puis une grille de cartes, d'après un modèle choisi par le propriétaire. Ce qui attend une réponse passe avant tout le reste. Une seule carte est pleine, celle de la courbe : indigo, la période en citron, celle d'avant en pointillés. L'anneau des origines va du plus foncé au plus clair selon leur poids. Sur sept barres, seule la plus haute est en pleine couleur. Chaque carte porte un vrai chiffre ou une vraie action.\n8. Revenir en un geste : sur un appareil connu, la page de connexion n'a qu'un grand bouton avec l'initiale, l'adresse et la façon d'entrer. Le bouton Google garde son fond blanc et son logo officiel.\n9. Enseigner sans gêner : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique. Seule exception, la visite guidée, une fois, à la première connexion : la page s'assombrit sauf l'élément montré, et « Passer » la ferme pour de bon.",
-  "questions": [
-   "À quoi ressemble la barre latérale du tableau de bord ?",
-   "Quelle couleur voit-je sur la carte de la courbe ?",
-   "Comment revenir à la page de connexion sur mon appareil ?",
-   "Quel bouton apparaît pour se connecter avec Google ?",
-   "Quand la visite guidée s’affiche-t-elle ?"
-  ],
-  "vectors": "+gPT+fPtB/Dj5fH18gwU+gEDD/X/+Pvq9fUE+voFCPoIAfjq+wXx//nx9xwFBfsfCAf1+fb5+/oZ///9DQATBAn/B/oR8vb4/f4E+wv+AQkD9vD59v4H9P/3CQIBB/z0+AcE+hD//gYOBAnz9gABBPP3+wUE/fr+6QIGBQH+BgroBd8G7AEN7gb/6vsBCAIM+AYM+BIG8AwD9P/r7xD0AQ//+uYC7+b8+/3zCP/89hUOE/n++RP9+hMIB/oK+Avx+wsOABIEBfb6+vj//wQE9wP08A/08gXx//sI/QMJBPb5BQb9Fwr+EBIMAfH+AAcA+AL4+/4M+vz///YT//MJDxHr8Pru5hUT/tjt7P0CAfn2/gT9E/Du9fACBP0BBgALFgr28/sA+wL/7woRBgzsFwQF+gMH+wf4AP35/BPw/PsHAQP9BP79Dvn0C/78/wEPCgT1//wAA/H88QQGDQX0/O0CBf8HCPUFCgYI/AYR+wLxBATwFQX99+YJ9wASAf78DBnm3Qb0/Pb1/Pbr9AsPA/0LDvX5Dvv5/QITBvH1Au8LDfb4CwkJ/u3x9wcNAAcCBA31BPz+8v0p9Rn8/voCBvn++QD7A/QH//3++xIJCgYG6/777gUHBAD4DP388wX79wYC9gkOBw38+hkH+AT+9//x9gb6BPkEAfIN7AENBfQgEeb3//j///zr6vnsFv79BvL7+QMGCu4CCAEEBQQD7P4Q3/EACgX/+P3tDu0FDQMFB/AN5wz2/CH6BAv7/P8I/QIJBQMGBPgBBA4O/fgQEgH4+gT4+hD+9fEGA/38Cvj/7gH4GQz9DgX5AwX/+Av1/vzyBf8A+PTx+gEH+A0AAQwO4PYKAP79B/wK6/IYCvwOFhgKBxz8A/33CPoD2vz0+wAH6A359vH0/PAKBd3/CP8F/PUGEQX7+fb1DQz7Awf/CB3+Bfbx+goM9f0EAgcFBAj7A/r7BAP+/wIOCQwAB/r8EQHz8gP9Cf8BAfIKCfjt9wcCEQf49AYH/v7+/P8D"
- },
- {
   "id": "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où",
   "place": "Schéma de la base",
   "title": "Ce qui est stocké, et où",
@@ -2981,15 +3061,15 @@
   "title": "Fichiers d'une tâche",
   "url": "",
   "page": "",
-  "text": "Tous les fichiers sont sous jobs/{id}/. Leurs noms sont fixes ; le nom d'origine n'est jamais utilisé comme chemin.\n\nFichier : Contenu\nsource : Fichier d'origine, jamais modifié\nraw.parquet, import.json, clean.parquet : Données importées et leur description, puis données nettoyées\npreview.json, corrections.json : Aperçu, diagnostic et corrections proposées avec exemples\nresult.json, cube.json : Analyses, décisions, bilan du nettoyage, matrice des liens et échantillon de 400 lignes au plus ; puis cube du tableau de bord\nchanges.parquet : Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant\nerror.json : Cause d'un échec, telle qu'affichée\nclean.csv, export.parquet, report.pdf, slides.pptx, journal.json : Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes.",
+  "text": "Tous les fichiers sont sous jobs/{id}/. Leurs noms sont fixes ; le nom d'origine n'est jamais utilisé comme chemin.\n\nFichier : Contenu\nsource : Fichier d'origine, jamais modifié\nraw.parquet, import.json, clean.parquet : Données importées et leur description, puis données nettoyées\npreview.json, corrections.json : Aperçu, diagnostic et corrections proposées avec exemples\nresult.json, cube.json : Analyses, décisions, bilan du nettoyage, matrice des liens et échantillon de 400 lignes au plus ; puis cube du tableau de bord\nchanges.parquet : Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant\nerror.json : Cause d'un échec, telle qu'affichée\nclean.csv, export.parquet, report.pdf, slides.pptx, journal.json : Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes.\nrows.parquet : Lignes nettoyées sans les colonnes personnelles, avec leur numéro, leur date et leur heure : la preuve d'un chiffre. Absent des analyses d'avant le 27 décembre 2026",
   "questions": [
-   "Où sont rangés les fichiers d'une tâche ?",
-   "Quel format est utilisé pour le CSV exporté afin d'être compatible Excel français ?",
-   "Comment sont nommés les fichiers d'origine ?",
-   "Quel fichier indique la raison d'un échec ?",
-   "Quel document contient les modifications apportées aux cellules ?"
+   "Où sont placés les documents d’une tâche ?",
+   "Le nom d’origine du document apparaît-il dans le répertoire ?",
+   "Quel format exporté convient à Excel en français ?",
+   "Comment sont consignées les cellules modifiées ou les lignes supprimées ?",
+   "Quel fichier décrit les causes d’un plantage ?"
   ],
-  "vectors": "E/7g4A3qCfDq+ez58PgP+BH6B/X27/vw8xQE/uoDBAIPAfn+AA/xC//z4xH4//8Z+vb9BPAF+fIPAQYA/gcN8gEACfUE/AH/Bvf57Az8/AT29PMH+v4J+/rxEPQCDAb6CvkJ/AEC/goHCwDz8v4I/f/4+vf++Pr8AfQBDPr0BhH9De3wCv4ABAsGAg8F8wgKAP0H7f/w7RrwAAn76QYOBBH/CQn0AvUA/wbbGgH9ChUOBw8D9/nz9Br19ff1GPj9/v0M/wz8AAz4APEH+/r49v337//y4wD3BOkEAfkMEQII/ggG+fH5EgkEBfn79gb4+P79+Qb//vr89gYOBvEEAwT88uP94P/w8vrm7+r8D/sS6wIDBe348QUY2vj0AxINBgL5BQL8+gkN+eEFB/sD/vr+Avv6AwH///YA8ggKBQv6AP0C+fb6C/P1Aff4Awj/BecA+QPxFgMB8wT4+fAB8vb/AvgIDwYKAPcK/fASCgP89PzyBvr7BPb9AAEH9gIGE/4L8BUC+/Lp8f//+/UF/Rb7Avv89vj9+fED/ff4DfoT9PII+fT8BPMB8yT28vINDekbA+z86PEKCvoT9AAI+vP0DvcE8fsNDe4E//737/wD8/3zAPf6Bv74Dv0KBf4B//8EBesABxUD/AD79ggIDg0N9QELAPUF//EKDfn7BgHrC+39EvgIAPQCBxDt9wwBFQD6+AL2Agr8BOMC8vUFCR79CQoFCPj+/vjaCPH89BYP+w3t/Pb89wr/CAEF/gsN/QoN7gP59AkC8vIJ7v3xA/jr9vn79Q/4AOkPBgMG/fIA9Aju/fcL/P3/Cfjy/wkIBwH+8QAC8gPz/fkB9/j6DxMR/PII8QII7/TYCurrDfMK7f8DA+n69fcO+vcKBgP/+wnqDuH/+f3//PMO9fn7BPMACwb9BfbvE+oL+AwKCAT6Aef6BwX6+wzz+vYB/fQE/fnvCwP4BwP+8Q3rBw/79voCBvcIA/4H+wT49wcOA/YE+gwLDAb+7fr3/PwB+/YF"
+  "vectors": "Ev/g3gnpCPDl+e737/kQ9hD5Cff07vvx9BEE/usDBAENAfsAARDwCAL04xH8/vwb+fb8BfEH+PERAwX/AgcP8wEACvQG+/4ABPf86gv9+Qb09PMG+gAK//nzD/YDDQP8C/oH+wME/AkICgD08f8G+/34+fcA+fn9AfcDCvjzBhAJHt7pEAAN/gEL/RUD9QL8DfMF8P318hT3+wH15ggEEfkDEgbp+vgD/QLiF/kIBgoCDgX89//p+CcA9/r7Evf8/wgIAQn9Af3/BPf3+QHzAwL88AH16P8BAfUA+AkKCwAIAAT7Bff4C/8E9/f9AP349Qj7BQsA+vYC+gcIBe8IBx8Q/vUY+Qvz8Pf16AX4CPwO//YG+PoE+fzq+AEF/gcG/+rsCAj19QvzAfQZ5gLxFfruCQ3rBvMBEgD8DwHw+/T39AH8Dez2BgruA/797fMG/e72AgDxCQb+8QcGAgwE+v/1APv+EvoGEgYJ8/sN+vn4BvoI+wsI/Pn1Bvz7CP8G9fQB4/n5/frq9+v88vgO9xL/AgAF6vXtDgzf/AAJEggA/wMODAL4/Av++AUM+/wDAv4V8gAQBAYEAfwAFQQPCvz/9vwK9P338Pn48fMEAwAB7wD6C+gIAvvwB/H56Pry8PsD9fkQBQv98wkE7SAEAvvx/u0H/foN9gAD+AL1AQQmAQYDC/rn/fUB8gj47hP68/MG+fv7+/H0Bwf2/wDs/QsD+g/kBwIDDPr1Dfb2+hULCQL9+vz78Q3+AQQMCBwIBwn09RANBPwJ9wfzA+8DAvz87AcHDvEG7PYN7w4YAwHrAwb8AwYBFPX29gb/CQ7wD/UGCAkI+PUB/wgABAL7BvUPCO0L8AX99hH6APDvB/AO9grn+fcJ+e75AAnp/AEJDvn3FgEG6ADt8eAT++nzD//8CAX+CAPxCPQDCQoC/vb+AAsDBPMABxPr/AT5+uwDAwHt+fL1BQ0P8AX1Bwv19RMABwIB/wAI//0J/vP3/AEJ//XrEAT99/X5/A4E9v8E"
  },
  {
   "id": "05-SCHEMA-BACKEND#5-vie-dune-tâche",

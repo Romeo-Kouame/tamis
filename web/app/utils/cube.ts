@@ -2,6 +2,18 @@
 export type Role = 'sum' | 'mean' | 'rate'
 export interface Mesure { id: string, label: string, role: Role, unit: string | null, value: string | null }
 export interface Dimension { id: string, label: string, values: { label: string }[], empty: number, others: number }
+/* --- Pour l'onglet « Comprendre ». Absents des analyses d'avant le 27 décembre 2026. --- */
+export interface PartMesure { id: string, total: number, count: number, needed: number, reached: number, negative: number, top: [string, number][] }
+/** « wide » : trop de valeurs pour les graphiques, mais une liste à trier. */
+export interface Part { id: string, label: string, count: number, wide: boolean, measures: PartMesure[] }
+/** Un total par jour du calendrier. « m » suit l'ordre des mesures du cube. */
+export interface Jours { label: string, start: string, cut: boolean, n: number[], m: { sum: number[], count: number[] }[] }
+export interface Rupture {
+  measure: Mesure, dimension: { id: string, label: string } | null, value: string | null
+  series: (number | null)[], at: number, before: number, after: number, percent: number | null
+}
+export interface Ruptures { unit: string, starts: string[], tests: number, main: { measure: Mesure, series: (number | null)[] }, found: Rupture[] }
+export interface ColonneLigne { id: string, name: string, unit: string | null, type: string }
 export interface Cube {
   period: string | null
   time_label: string | null
@@ -9,6 +21,11 @@ export interface Cube {
   dimensions: Dimension[]
   measures: Mesure[]
   cells: { t: (number | null)[], d: number[][], n: number[], m: { sum: number[], count: number[] }[] }
+  shares?: Part[], days?: Jours | null, breaks?: Ruptures | null
+  /** Jour de la semaine (0 : lundi), heure, lignes, puis somme et effectif de chaque mesure. */
+  hours?: number[][] | null
+  /** Absent d'un résultat partagé : ses lignes ne se montrent pas. */
+  rows?: { columns: ColonneLigne[], hidden: string[] }
 }
 export interface Choix { valeurs: Record<string, number[]>, periode: [number, number] | null }
 export interface Groupe { lignes: number, somme: number, remplies: number }

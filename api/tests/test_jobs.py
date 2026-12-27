@@ -312,6 +312,46 @@ def test_query_matches_the_cleaned_file(tamis: Tamis, sales: bytes) -> None:
         assert ask(**bad).status_code == 422, bad
 
 
+def test_rows_prove_a_figure(tamis: Tamis, sales: bytes) -> None:
+    awa = tamis.key()
+    job = tamis.send(awa, sales, mode="auto").json()["id"]
+    tamis.work()
+    url = f"/v1/jobs/{job}"
+    cube = tamis.http.get(f"{url}/dashboard", headers=awa).json()
+    amount = next(m["id"] for m in cube["measures"] if m["label"] == "Montant")
+    city = next(d["id"] for d in cube["dimensions"] if d["label"] == "Ville")
+
+    def ask(headers: dict[str, str] = awa, **content: Any) -> Any:
+        return tamis.http.post(f"{url}/rows", json=content, headers=headers)
+
+    chosen = {"filters": {city: ["Korhogo"]}, "start": "2025-03-01", "end": "2025-05-01"}
+    figure = tamis.http.post(f"{url}/query", json=chosen | {"measure": amount}, headers=awa)
+    page = ask(**chosen, measure=amount, order="high", limit=5).json()
+    [shown] = figure.json()["items"]
+    assert (page["total"], page["value"]) == (shown["rows"], pytest.approx(shown["value"]))
+    assert [c["name"] for c in page["columns"]] == ["Date", "Ville", "Montant"]
+    assert page["hidden"] == ["Téléphone"]
+    assert "07 01 02" not in json.dumps(page)
+    assert len(page["rows"]) == 5
+    assert all(row[2] == "Korhogo" for row in page["rows"])
+    amounts = [row[3] for row in page["rows"]]
+    assert amounts == sorted(amounts, reverse=True)
+    second = ask(**chosen, measure=amount, order="high", limit=5, offset=5).json()["rows"]
+    assert not {row[0] for row in second} & {row[0] for row in page["rows"]}
+    new_year = {"from_day": "2025-01-01", "to_day": "2025-01-01"}  # un mercredi
+    assert ask(**new_year).json()["total"] == ask(**new_year, weekday=2).json()["total"] > 0
+    assert ask(**new_year, weekday=3).json()["total"] == 0
+    for bad in (
+        {"measure": "x"}, {"start": "hier"}, {"filters": {"c1": ["Abidjan"]}}, {"weekday": 7},
+        {"filters": {"d3": ["07 01 02 10"]}}, {"limit": 1000}, {"offset": -1}, {"from_day": "x"},
+        {"filters": {city: ["a"] * 101}},
+    ):  # fmt: skip
+        assert ask(**bad).status_code == 422, bad
+    assert ask(tamis.key("autre")).status_code == 404
+    (tamis.folder / "jobs" / job / "rows.parquet").unlink()  # une analyse plus ancienne
+    assert ask().json()["error"]["code"] == "no_rows"
+
+
 def test_downloads(tamis: Tamis, sales: bytes) -> None:
     awa = tamis.key()
     job = tamis.send(awa, sales, mode="auto", name='été "2025".csv').json()["id"]

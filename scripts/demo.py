@@ -14,10 +14,12 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 import duckdb
 from tamis_engine.cleaning import CorrectionKind, Decision
 from tamis_engine.pipeline import complete, prepare
+from tamis_engine.rows import find_rows
 
 ROOT = Path(__file__).parent.parent
 DATA, FILES = ROOT / "web" / "app" / "data", ROOT / "web" / "public" / "demo"
@@ -120,7 +122,8 @@ def main() -> None:
             "journal.json": "journal.json",
         }.items():  # fmt: skip
             shutil.copyfile(folder / internal, FILES / public)
-        write_checks(folder / "clean.parquet")
+        write_rows(folder / "rows.parquet")
+        write_checks(folder / "clean.parquet", folder / "rows.parquet")
     sizes = {path.name: path.stat().st_size for path in sorted(FILES.iterdir())}
     (DATA / "fichiers.json").write_text(json.dumps(sizes), encoding="utf-8", newline="\n")
     for decision in result["decisions"]:
@@ -130,7 +133,22 @@ def main() -> None:
         print(f"{path.relative_to(ROOT)} : {path.stat().st_size / 1000:.0f} ko")
 
 
-def write_checks(clean: Path) -> None:
+def write_rows(source: Path) -> None:
+    """Les lignes de la démo, rangées par colonne : le site les cherche lui-même, sans serveur."""
+    with duckdb.connect() as db:
+        found = db.execute("SELECT * FROM read_parquet(?) ORDER BY n", [str(source)])
+        names = [column[0] for column in found.description]
+        rows = found.fetchall()
+    table = {
+        name: [v.isoformat() if isinstance(v, dt.date) else v for v in values]
+        for name, values in zip(names, zip(*rows, strict=True), strict=True)
+        if name != "h"  # la démo n'a pas d'heures
+    }
+    text = json.dumps(table, ensure_ascii=False, separators=(",", ":"))
+    (FILES / "lignes.json").write_text(text, encoding="utf-8", newline="\n")
+
+
+def write_checks(clean: Path, lines: Path) -> None:
     """Totaux calculés par DuckDB, que les tests du site comparent au calcul du navigateur."""
     cube = json.loads((DATA / "cube.json").read_text("utf-8"))
     r = random.Random(1)  # noqa: S311
@@ -163,9 +181,41 @@ def write_checks(clean: Path) -> None:
             checks.append(
                 {"measure": measure["id"], "filters": filters, "between": between, "expected": row}
             )
+    write_row_checks(cube, lines)
     path = ROOT / "web" / "tests" / "cube.attendu.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(checks), encoding="utf-8", newline="\n")
+
+
+def write_row_checks(cube: dict[str, Any], lines: Path) -> None:
+    """Les lignes trouvées par le serveur, que les tests du site comparent aux leurs."""
+    r = random.Random(2)  # noqa: S311
+    checks = []
+    for i in range(30):
+        asked: dict[str, Any] = {
+            "measure": r.choice(["rows", *(m["id"] for m in cube["measures"])]),
+            "filters": {}, "order": r.choice(["file", "high", "low"]), "offset": r.choice([0, 3]),
+        }  # fmt: skip
+        for d in r.sample(cube["dimensions"], r.randint(0, 2)):
+            names = [v["label"] for v in d["values"]] + [None]
+            asked["filters"][d["id"]] = r.sample(names, r.randint(1, 2))
+        if i % 3 == 0:
+            asked["start"], asked["end"] = sorted(r.sample(cube["periods"], 2))
+        elif i % 3 == 1:
+            asked["from_day"], asked["to_day"] = "2025-05-05", "2025-08-31"
+            asked["weekday"] = r.randrange(7)
+        between = (asked["start"], asked["end"]) if "start" in asked else None
+        first, last = (asked.get(k) for k in ("from_day", "to_day"))
+        found = find_rows(
+            lines, cube, filters=asked["filters"], between=between, limit=8,
+            days=(first and dt.date.fromisoformat(first), last and dt.date.fromisoformat(last)),
+            weekday=asked.get("weekday"), measure=asked["measure"], order=asked["order"],
+            offset=asked["offset"],
+        )  # fmt: skip
+        checks.append({"asked": asked, "expected": found})
+    path = ROOT / "web" / "tests" / "lignes.attendu.json"
+    text = json.dumps(checks, ensure_ascii=False, separators=(",", ":"))
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

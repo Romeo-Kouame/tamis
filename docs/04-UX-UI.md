@@ -90,13 +90,13 @@ Un état associe toujours couleur, signe et mot.
 
 ### Graphiques
 
-| Série | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Clair | `#3A45C9` | `#EB6834` | `#0D9488` | `#C98500` | `#D55181` |
-| Sombre | `#7C88F5` | `#E06A2C` | `#16A08F` | `#C98A14` | `#E0568C` |
+| Série | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Clair | `#3A45C9` | `#EB6834` | `#109B74` | `#B0368F` | `#A88400` | `#338FBF` |
+| Sombre | `#7C88F5` | `#E06A2C` | `#22B58C` | `#B54A8F` | `#BF9620` | `#3F9FD0` |
 
 - Ordre fixe, une couleur par élément, conservée après filtrage.
-- Au-delà de 5 séries : regrouper en « Autres » ou faire plusieurs petits graphiques.
+- Au-delà de 6 séries : regrouper en « Autres » ou faire plusieurs petits graphiques.
 - Une seule série : toujours la couleur 1.
 
 **Contrôles effectués** : tous les couples texte/fond testés dépassent 4,5:1, le minimum recommandé (WCAG AA). Les bordures de champ dépassent 3:1. Les deux palettes de graphiques passent un contrôle automatique de distinction entre couleurs voisines, y compris pour les daltonismes simulés.
@@ -342,3 +342,11 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 7. **Tableau de bord du propriétaire** : une barre latérale indigo, puis une grille de cartes, d'après un modèle choisi par le propriétaire. Ce qui attend une réponse passe avant tout le reste. Une seule carte est pleine, celle de la courbe : indigo, la période en citron, celle d'avant en pointillés. L'anneau des origines va du plus foncé au plus clair selon leur poids. Sur sept barres, seule la plus haute est en pleine couleur. Chaque carte porte un vrai chiffre ou une vraie action.
 8. **Revenir en un geste** : sur un appareil connu, la page de connexion n'a qu'un grand bouton avec l'initiale, l'adresse et la façon d'entrer. Le bouton Google garde son fond blanc et son logo officiel.
 9. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique. Seule exception, la visite guidée, une fois, à la première connexion : la page s'assombrit sauf l'élément montré, et « Passer » la ferme pour de bon.
+
+## 15. Choix du 27 décembre 2026
+
+1. **Une phrase avant le graphique** : dans « Comprendre », la réponse s'écrit en grand titre. Le graphique la montre, il ne la remplace pas.
+2. **Un geste, un sens** : cliquer sur un chiffre ouvre ses lignes. Passer dessus le lit. Au clavier, les flèches et Entrée font la même chose.
+3. **Couleur ou taille** : un total se lit par la taille, une moyenne par la force d'une seule couleur. L'orange est réservé à ce qui retire ou à ce qui est négatif.
+4. **Échelle qui ne part pas de zéro** : seulement dans la cascade, quand les marches seraient invisibles. Les barres coupées s'effacent à gauche, et une phrase le dit.
+5. **Ne rien cacher en silence** : le niveau simple annonce toujours ce qu'il range.

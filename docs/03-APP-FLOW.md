@@ -257,7 +257,7 @@ Il n'y a pas de bouton « Tout accepter » : une correction à risque mérite d'
 
 #### D. Résultat
 
-En haut, « Vos données en bref » raconte le fichier et la boîte de questions attend à côté. Ensuite, cinq onglets, chacun avec son ancre (`#tableau-de-bord`) : la page glisse jusqu'à lui et ses filtres restent en vue. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
+En haut, « Vos données en bref » raconte le fichier et la boîte de questions attend à côté. Ensuite, six onglets, chacun avec son ancre (`#tableau-de-bord`) : la page glisse jusqu'à lui et ses filtres restent en vue. **Décisions** s'ouvre en premier, car c'est le but de l'analyse.
 
 | Onglet | Contenu |
 |---|---|
@@ -391,6 +391,21 @@ Première page du propriétaire après sa connexion.
 | Pas encore de fichier plus récent | « En attente d'un fichier plus récent », avec le chiffre de départ |
 | Ouvrir « Les N mesures » | Tableau : période, chiffre du groupe, chiffre du reste, lecture |
 | « Arrêter de suivre » | Confirmation, puis effacement de la note et de toutes ses mesures |
+
+### 4.10 Onglet « Comprendre » et lignes d'un chiffre
+
+L'onglet se place entre « Tableau de bord » et « Et si ? ». Une question sans données pour y répondre ne s'affiche pas.
+
+| Action ou situation | Résultat |
+|---|---|
+| Choisir une question | La réponse s'affiche à côté, ou dessous sur un téléphone. L'adresse la retient |
+| Changer la mesure, la colonne ou les périodes | La phrase et le graphique suivent |
+| Clic sur une barre, une marche, un jour, une ville | Fenêtre « lignes » : le chiffre recalculé, puis ses lignes, 50 à la fois |
+| « Voir les lignes », sous une décision ou une réponse | Même fenêtre, sur le groupe visé |
+| Fenêtre ouverte depuis un changement | Deux boutons : avant et après |
+| Analyse faite avant cette fonction | « Relancez-la avec le même fichier pour voir ses lignes » |
+| Filtres posés dans le tableau de bord | Appliqués à la cascade, à la carte et au créateur, avec « Les retirer ». Ailleurs, une phrase dit qu'ils ne jouent pas |
+| « Simple » ou « Détaillé » | Change tous les onglets d'un coup. Au niveau simple, « Tout afficher » dit ce qui est rangé |
 
 ## 5. Parcours par API
 

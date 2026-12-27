@@ -23,6 +23,10 @@ const FIGURES: Record<string, Affiche> = {
   negatives: { ...base, forme: 'barres', noms: ['A', 'B'], valeurs: [-5, -80] },
   nulles: { ...base, forme: 'barres', noms: ['A', 'B'], valeurs: [0, 0] },
   courbe: { ...base, forme: 'courbe', noms: Array.from({ length: 60 }, (_, i) => `sem. ${i}`), valeurs: Array.from({ length: 60 }, (_, i) => i % 9 ? i * 3 : null) },
+  parts: { ...base, forme: 'parts', noms: ['Un nom de produit vraiment très long', 'B', '3 autres'], valeurs: [1200, 300, 80] },
+  empilees: { ...base, forme: 'colonnes', noms: Array.from({ length: 36 }, (_, i) => `mois ${i}`), valeurs: [], empile: true, series: [0, 1, 2, 3, 4, -1].map(t => ({ nom: `Une série au nom bien long ${t}`, teinte: t, valeurs: Array.from({ length: 36 }, (_, i) => i % 5 ? i * 9 : 0) })) },
+  cotes: { ...base, forme: 'barres', noms: Array.from({ length: 20 }, (_, i) => `Une ville au nom très très long ${i}`), valeurs: [], series: [0, 1].map(t => ({ nom: `S${t}`, teinte: t, valeurs: Array.from({ length: 20 }, (_, i) => (i - 6) * 100) })) },
+  suivies: { ...base, forme: 'courbe', noms: Array.from({ length: 12 }, (_, i) => `m${i}`), valeurs: [], series: [0, 1].map(t => ({ nom: `S${t}`, teinte: t, valeurs: Array.from({ length: 12 }, (_, i) => i % 4 ? i - 5 : null) })) },
   colonnes: { ...base, forme: 'colonnes', noms: Array.from({ length: 20 }, (_, i) => String(i * 1000)), valeurs: Array.from({ length: 20 }, (_, i) => i) },
 }
 for (const [nom, a] of Object.entries(FIGURES)) {

@@ -34,6 +34,9 @@ const barres = computed(() => {
   if (!r?.by || r.by === 'period' || r.items.length < 2) return []
   return r.items.slice(0, 6).map(x => ({ i: x.place!, nom: x.label!, valeur: x.value }))
 })
+const ouvrir = useLignes()
+/* Une réponse sur un groupe ouvre ses lignes ; un classement ouvre toutes celles qu'il a comptées. */
+const direLignes = () => ouvrir?.({ titre: posee.value, volets: [{ nom: 'Réponse', question: questionDe(cube, mesure.value, filtres(reponse.value!)) }] })
 /* Après une réponse, d'autres questions restent à portée de clic. */
 const suites = computed(() => (reponse.value?.suggestions?.length ? reponse.value.suggestions : exemples.value).filter(e => e !== posee.value))
 const voir = (i?: number) => {
@@ -63,7 +66,10 @@ const voir = (i?: number) => {
             <p class="muet petit">{{ reponse.basis }}<template v-if="reponse.ai"> L'IA a choisi la mesure : vérifiez que c'est la bonne.</template></p>
             <p v-for="n in reponse.notes" :key="n" class="petit note">{{ n }}</p>
             <GrapheBarres v-if="barres.length" :barres="barres" :choix="[]" :ecrire="ecrire" @basculer="voir" />
-            <button class="lien" type="button" @click="voir()">Voir dans le tableau de bord</button>
+            <div class="rang">
+              <button v-if="ouvrir" class="lien" type="button" @click="direLignes">Voir les lignes</button>
+              <button class="lien" type="button" @click="voir()">Voir dans le tableau de bord</button>
+            </div>
           </template>
         </div>
       </Transition>

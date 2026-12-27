@@ -3,7 +3,7 @@ useSeoMeta({ title: 'Mentions légales', description: 'Éditeur, hébergeurs et 
 </script>
 
 <template>
-  <PageTexte titre="Mentions légales" maj="25 décembre 2026" forme="carte">
+  <PageTexte titre="Mentions légales" maj="27 décembre 2026" forme="carte">
     <h2>Éditeur</h2>
     <p>Tamis est un projet personnel et gratuit, édité et publié par Romeo Kouame.<br>Contact : <a :href="`mailto:${CONTACT}`">{{ CONTACT }}</a></p>
     <h2>Hébergement</h2>
@@ -14,6 +14,7 @@ useSeoMeta({ title: 'Mentions légales', description: 'Éditeur, hébergeurs et 
     </ul>
     <h2>Droits d'utilisation</h2>
     <p>Les polices Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono et Mona Sans (version réduite et renommée « Tamis Titres ») sont sous licence SIL Open Font License 1.1.</p>
+    <p>La carte de Côte d'Ivoire utilise les limites de région de <a href="https://www.geoboundaries.org">geoBoundaries</a> (Banque mondiale, OCHA) et les villes de <a href="https://www.geonames.org">GeoNames</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">Creative Commons Attribution 4.0</a>. Les tracés ont été simplifiés.</p>
     <p>Les ventes, produits et clients montrés sur ce site sont <mark>fictifs</mark>.</p>
     <p>Voir aussi la <NuxtLink to="/confidentialite">politique de confidentialité</NuxtLink> et les <NuxtLink to="/conditions">conditions d'utilisation</NuxtLink>.</p>
   </PageTexte>

@@ -138,6 +138,10 @@ test('du fichier au résultat, avec validation', async () => {
   await p.unroute('**/files/csv?*')
   await garder('exports')
   await p.getByRole('button', { name: 'Tableau de bord' }).click()
+  // Au premier niveau de lecture, le détail est rangé, et la page le dit.
+  await p.getByText(/les lignes une par une et la répartition sont rangés/).waitFor()
+  assert.equal(await p.getByRole('heading', { name: 'Ligne par ligne' }).count(), 0)
+  await p.getByRole('button', { name: 'Tout afficher' }).click()
   await p.getByRole('heading', { name: 'Ligne par ligne' }).waitFor()
   const [image] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: /^Image/ }).first().click()])
   assert.match(image.suggestedFilename(), /^tamis-.+\.png$/)
@@ -262,6 +266,7 @@ test('les graphiques se manipulent au clavier, et l\'adresse garde la sélection
   await q.emulateMedia({ reducedMotion: 'no-preference' }) // les animations ne doivent rien bloquer
   await q.goto(`${SITE}/demo?vue=tableau&m=m6`)
   const parametre = (nom: string, valeur: string | null) => q.waitForURL(u => u.searchParams.get(nom) === valeur)
+  await q.getByRole('button', { name: 'Détaillé' }).click()
   const croise = q.getByRole('group', { name: /^Croisement/ })
   await croise.focus()
   await q.keyboard.press('ArrowRight')

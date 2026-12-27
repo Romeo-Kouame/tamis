@@ -296,6 +296,25 @@ Ajouté le 26 décembre 2026 : une page vide et un fichier à préparer arrêtai
 - **Questions selon l'activité** : trois pour le commerce, trois pour les études, trois pour une association. Un fichier choisi les remplace par des questions sur ses colonnes.
 - **Visite guidée** : quatre repères à la première connexion, à revoir depuis « Mon compte ».
 
+### F27. Comprendre un chiffre
+
+Ajouté le 27 décembre 2026. Un onglet « Comprendre » répond à six questions, chacune par une phrase, puis par le graphique qui la montre. Aucune IA.
+
+- **Ce qui pèse le plus** : combien de valeurs font 80 % d'un total. Si rien ne domine, la phrase le dit.
+- **D'où vient la différence** : une cascade montre ce que chaque valeur a ajouté ou retiré, entre deux périodes ou dans un total. Un dernier mois à peine commencé est laissé de côté.
+- **Quand ça a changé** : les changements de niveau nets et durables, avec leur date. Tamis dit quand, jamais pourquoi.
+- **Les jours les plus forts** : une semaine type, un calendrier colorié, et les heures si le fichier les donne. Un écart qui peut venir du hasard n'est pas présenté comme un résultat.
+- **Où ça se passe** : la carte de Côte d'Ivoire quand une colonne contient des villes, des communes d'Abidjan, des régions ou des districts. Les lieux inconnus sont listés sous la carte.
+- **Mon propre graphique** : mesure, axe, découpage, forme et titre au choix. L'adresse garde tout, et se partage.
+
+### F28. La preuve partout, et deux niveaux de lecture
+
+Ajouté le 27 décembre 2026.
+
+- **Les lignes derrière un chiffre** : un clic sur une barre, un jour, une ville ou une décision ouvre les lignes du fichier qui la font. Le chiffre est recalculé sur ces lignes. Les colonnes personnelles restent masquées.
+- **Jamais dans un partage** : un lien partagé ne donne accès à aucune ligne.
+- **Simple ou Détaillé** : au niveau simple, l'essentiel ; le reste est rangé, et un bouton le dit. Le choix reste dans le navigateur.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |

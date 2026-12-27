@@ -37,6 +37,11 @@
   --err-f: light-dark(#fdeaea, #451c26);
   --s1: light-dark(#3a45c9, #7c88f5);
   --s2: light-dark(#eb6834, #e06a2c);
+  /* Jusqu'à six séries, dans cet ordre : chaque couleur se distingue de ses voisines, y compris pour un daltonien. */
+  --s3: light-dark(#109b74, #22b58c);
+  --s4: light-dark(#b0368f, #b54a8f);
+  --s5: light-dark(#a88400, #bf9620);
+  --s6: light-dark(#338fbf, #3f9fd0);
   --mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, Consolas, monospace;
   --sortie: cubic-bezier(.2, .8, .2, 1);
   /* Graphiques : la révélation part doucement, accélère et se pose. Les motifs prennent la couleur du texte de leur élément. */

@@ -17,6 +17,7 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 | Essayer | Lien |
 |---|---|
 | Changer un prix et voir l'effet sur la marge | [Simulateur « Et si ? »](https://tamis-mocha.vercel.app/demo?vue=simulation) |
+| Comprendre un chiffre, jusqu'à ses lignes | [Onglet « Comprendre »](https://tamis-mocha.vercel.app/demo?vue=comprendre) |
 | Voir les décisions en plein écran, une par une | [Mode présentation](https://tamis-mocha.vercel.app/demo?vue=decisions&diapo=1) |
 | Envoyer un petit fichier sans compte | [Essai en direct](https://tamis-mocha.vercel.app/essai) |
 | Comprendre comment le projet a été construit | [Étude de cas](https://tamis-mocha.vercel.app/etude-de-cas) |

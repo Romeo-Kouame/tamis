@@ -148,6 +148,15 @@ POST /v1/jobs/ID/compare
 
 **Partager en lecture seule** : `POST /v1/jobs/ID/share` avec `{"days": 1}`, `3` ou `7` renvoie un lien, montré une seule fois. La personne qui l'ouvre voit les décisions et le tableau de bord, sans pouvoir télécharger les données. `DELETE` sur la même adresse coupe le lien.
 
+**Voir les lignes derrière un chiffre**, pour le vérifier :
+
+```json
+POST /v1/jobs/ID/rows
+{"measure": "m3", "filters": {"d1": ["Bouaké"]}, "start": "2025-03-01", "end": "2025-03-01", "order": "high"}
+```
+
+`value` est la mesure recalculée sur les lignes trouvées, `total` leur nombre, `filled` celles où la mesure n'est pas vide, `rows` les lignes : d'abord le numéro dans votre fichier, puis une case par colonne de `columns`. `start` et `end` sont des périodes du cube ; `from_day`, `to_day`, `weekday` (0 pour lundi) et `hour` visent des jours ou des heures. `offset` et `limit` (200 au plus) donnent la suite. `hidden` nomme les colonnes personnelles, jamais renvoyées. Une analyse d'avant le 27 décembre 2026 répond `409` avec le code `no_rows`.
+
 ## Suivre une décision
 
 Tamis peut refaire la même mesure dans un fichier plus récent. Une décision se suit si son champ `follow` vaut `1` (hausse espérée) ou `-1` (baisse) :

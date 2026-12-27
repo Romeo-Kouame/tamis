@@ -100,6 +100,7 @@ test('un mot souligné s\'explique au survol et au clavier', async () => {
 
 test('« Ligne par ligne » se lit avec ses axes et sa conclusion', async () => {
   await aller('/demo?vue=tableau')
+  await page.getByRole('button', { name: 'Détaillé' }).click()
   const grains = page.locator('#grains')
   await grains.getByText(/le plus bas est «\sSavon parfumé\s»/).waitFor()
   await grains.locator('.noms span', { hasText: 'Savon parfumé' }).hover()

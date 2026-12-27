@@ -69,6 +69,7 @@ const LECTURES = [
   ['GET …/result', 'Décisions, preuves, niveau de confiance, qualité avant et après.'],
   ['GET …/dashboard', 'Sommes et effectifs par période et par catégorie, à filtrer vous-même.'],
   ['POST …/query', 'Les mêmes chiffres, filtrés par le serveur.'],
+  ['POST …/rows', 'Les lignes derrière un chiffre, et ce chiffre recalculé dessus : {"measure": "m3", "filters": {"d1": ["Bouaké"]}}.'],
   ['POST …/questions', 'Une question en français : {"question": "Quelle ville vend le plus ?"}. La réponse vient du calcul, ou dit ce qui manque.'],
   ['POST …/compare', 'L\'écart avec une autre de vos analyses : {"before": "ID"}.'],
   ['POST …/share', 'Un lien de lecture pour 1, 3 ou 7 jours : {"days": 3}. DELETE au même endroit le coupe.'],

@@ -121,6 +121,7 @@ async function chercher(f: { id: string }, dire: (texte: string) => void) {
   const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: { job_id: id, type: f.id } }), oui => dire(oui ? 'Démarrage du serveur…' : 'Préparation du fichier…'))
   return `${analyseUrl}/v1/jobs/${id}/files/${f.id}?token=${encodeURIComponent(token)}`
 }
+const lignes = (q: QuestionLignes) => patienter(() => appeler<PageLignes>(`jobs/${id}/rows`, { method: 'POST', body: q }), () => {})
 const confirmation = useTemplateRef('confirmation')
 const avance = computed(() => tache.value?.status === 'queued' || tache.value?.status === 'running')
 async function supprimer() {
@@ -143,7 +144,7 @@ const forme = computed<Forme>(() => {
   if (t?.waiting_for === 'corrections') return 'entonnoir'
   if (t?.status === 'failed' || t?.status === 'expired') return 'question'
   if (t?.status !== 'completed') return 'fichier'
-  return ({ tableau: 'barres', simulation: 'balance', qualite: 'bouclier', exports: 'depot' } as Record<string, Forme>)[String(route.query.vue)] ?? 'coche'
+  return ({ tableau: 'barres', comprendre: 'question', simulation: 'balance', qualite: 'bouclier', exports: 'depot' } as Record<string, Forme>)[String(route.query.vue)] ?? 'coche'
 })
 const titre = computed(() => {
   const t = tache.value
@@ -208,7 +209,7 @@ const titre = computed(() => {
         <ListeCorrections ref="liste" :corrections="propositions.corrections" :colonnes="apercu?.columns.map(c => c.name) ?? []" :occupe="occupe" :modele="modele" :oublier="oublier" @appliquer="(r, remember) => repondre({ kind: 'corrections', corrections: r, remember })" />
       </div>
 
-      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="fichiers" :chercher="chercher" :questions="`jobs/${id}/questions`" :ia="tache.ai" :analyse="id" />
+      <ResultatAnalyse v-else-if="resultat && cube && tache.status === 'completed'" :resultat="resultat" :cube="cube" :fichiers="fichiers" :chercher="chercher" :questions="`jobs/${id}/questions`" :ia="tache.ai" :analyse="id" :lignes="lignes" />
 
       <div v-else-if="tache.status === 'failed'" class="panne">
         <p>{{ tache.error?.message }}</p>

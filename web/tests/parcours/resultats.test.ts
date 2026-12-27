@@ -69,6 +69,46 @@ test('une question reçoit un chiffre calculé, ou un aveu', async () => {
   await p.getByText(/^28 lignes sélectionnées/).waitFor()
 })
 
+test('un chiffre montre les lignes qui le font', async () => {
+  // Filtré sur le riz : 28 ventes de 200 à 227, soit 5 978.
+  await p.getByRole('button', { name: /^Voir ces 28/ }).click()
+  const preuve = p.getByRole('dialog')
+  await preuve.getByText(/Ces 28\slignes donnent le total de «\sMontant\s» : 5\s978, soit 214 par ligne/).waitFor()
+  assert.equal(await preuve.locator('tbody tr').count(), 28)
+  await preuve.getByLabel('Ordre').selectOption('Les plus grandes d\'abord')
+  await preuve.locator('tbody tr').first().getByText('227', { exact: true }).waitFor()
+  await garder('lignes')
+  await p.keyboard.press('Escape')
+  await preuve.waitFor({ state: 'detached' })
+})
+
+test('« Comprendre » répond en une phrase, et chaque réponse a sa preuve', async () => {
+  const page = await contexte.newPage()
+  const aller = async (c: string) => {
+    await page.goto(`${SITE}/demo?vue=comprendre&c=${c}`)
+    return page.locator('.comprendre h2').first()
+  }
+  const dire = async (c: string, phrase: RegExp) => (await aller(c)).filter({ hasText: phrase }).waitFor()
+  await dire('poids', /80\s%|total|dominent|font/)
+  await dire('jours', /./)
+  await dire('carte', /^Abidjan fait \d+\s% du total de «\sMarge\s», devant Bouaké/)
+  await page.locator('.comprendre').getByRole('button', { name: /^Abidjan/ }).click()
+  await page.getByRole('dialog', { name: 'Ville : Abidjan' }).getByText(/Ces 472\slignes/).waitFor()
+  await page.keyboard.press('Escape')
+  await garder('comprendre-carte', page)
+  // Le créateur garde ses réglages dans l'adresse.
+  await aller('libre')
+  await page.getByLabel('Découpé par').selectOption('Ville')
+  await page.getByRole('button', { name: 'Barres', exact: true }).click()
+  await page.getByLabel('Titre').fill('Ma marge')
+  await page.keyboard.press('Tab')
+  await page.waitForURL(u => u.searchParams.get('gt') === 'Ma marge' && !!u.searchParams.get('g')?.endsWith('~barres'))
+  await page.reload()
+  await page.getByRole('heading', { name: 'Ma marge' }).waitFor()
+  await garder('comprendre-libre', page)
+  await page.close()
+})
+
 test('la démo répond aussi, sans compte', async () => {
   const page = await contexte.newPage()
   await page.goto(`${SITE}/demo?vue=decisions`)
@@ -226,6 +266,10 @@ test('un lien partagé s\'ouvre sans compte, en lecture seule, puis se coupe', a
   await page.getByRole('heading', { name: /^Montant par jour|^Montant par/ }).first().waitFor()
   assert.ok(page.url().includes('#partage_'))
   await garder('partage', page)
+  // « Comprendre » s'ouvre aussi, mais aucune ligne ne se lit depuis un lien partagé.
+  await page.getByRole('button', { name: 'Comprendre' }).click()
+  await page.locator('.comprendre h2').first().waitFor()
+  assert.equal(await page.getByRole('button', { name: /^Voir (les|ces) .*lignes?/ }).count(), 0)
   // Sans colonne de marge, seuls le prix et les quantités se règlent. 7 756 au total, dont 28 × 200 + 378 pour le riz.
   await page.getByRole('button', { name: 'Et si ?' }).click()
   await page.locator('.bilan').getByText(/7\s756/).waitFor()
@@ -245,6 +289,7 @@ test('un lien partagé s\'ouvre sans compte, en lecture seule, puis se coupe', a
 test('les comparaisons changent de forme, se lisent et se filtrent dans chacune', async () => {
   const page = await contexte.newPage()
   await page.goto(`${SITE}/demo?vue=tableau`)
+  await page.getByRole('button', { name: 'Détaillé' }).click()
   const formes = page.getByRole('group', { name: 'Forme des comparaisons' })
   await formes.getByRole('button', { name: 'Évolution' }).click()
   await page.waitForURL(u => u.searchParams.get('f') === 'courbes')

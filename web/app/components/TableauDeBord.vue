@@ -1,11 +1,13 @@
 <script setup lang="ts">
 /* Tous les graphiques partagent une sélection, gardée dans l'adresse de la page. */
-import { ChartNoAxesColumn, ChartScatter, ChartSpline } from '@lucide/vue'
+import { ChartNoAxesColumn, ChartScatter, ChartSpline, Rows3 } from '@lucide/vue'
 
 const { cube, resultat: res } = defineProps<{ cube: Cube, resultat: Resultat }>()
 const mesureId = defineModel<string>('mesure', { required: true })
 const selection = defineModel<Choix>('selection', { required: true })
 const lien = defineModel<[string, string] | null>('lien', { default: null })
+const { detaille } = useDetail()
+const ouvrir = useLignes()
 const formeVoulue = defineModel<string>('forme', { default: 'barres' })
 
 const mesures = computed(() => [EFFECTIF, ...cube.measures])
@@ -59,7 +61,7 @@ const LECTURE: Record<FormeBarres, string> = {
   nuage: 'À droite, plus de lignes. En haut, une valeur plus élevée pour chaque ligne.',
 }
 const forme = computed<FormeBarres>({
-  get: () => FORMES.find(f => f.id === formeVoulue.value)?.id ?? 'barres',
+  get: () => detaille.value ? FORMES.find(f => f.id === formeVoulue.value)?.id ?? 'barres' : 'barres',
   set: f => formeVoulue.value = f,
 })
 const cartes = computed(() => cube.dimensions.map((d) => {
@@ -125,6 +127,13 @@ const annuler = () => {
   const s = passe.value.pop()
   if (s) selection.value = s
 }
+/* Toute la sélection, puis chaque chiffre d'un tableau : ses lignes sont à un clic. */
+const direLignes = () => ouvrir?.({ titre: filtre.value ? puces.value.map(p => p.nom).join(', ') : 'Toutes les lignes', volets: [{ nom: 'Sélection', question: questionDe(cube, mesure.value, selection.value) }] })
+const lignesPeriode = (i: number) => ouvrir?.({ titre: `${nomMesure(mesure.value)}, ${nomPeriode(i)}`, volets: [{ nom: nomPeriode(i), question: questionDe(cube, mesure.value, { ...selection.value, periode: [i, i] }) }] })
+const lignesValeur = (c: { d: Dimension, m: Mesure, barres: Valeur[] }, rang: number) => {
+  const b = [...c.barres].sort((x, y) => y.valeur - x.valeur)[rang]!
+  ouvrir?.({ titre: `${c.d.label} : ${b.nom}`, volets: [{ nom: b.nom, question: questionDe(cube, c.m, { ...selection.value, valeurs: { ...selection.value.valeurs, [c.d.id]: [b.i] } }) }] })
+}
 const nomPeriode = (i: number) => periode(cube.periods[i]!, cube.period)
 const puces = computed(() => [
   ...(selection.value.periode ? [{ cle: 'periode', nom: `De ${nomPeriode(selection.value.periode[0])} à ${nomPeriode(selection.value.periode[1])}`, retirer: () => choisir({ ...selection.value, periode: null }) }] : []),
@@ -133,7 +142,7 @@ const puces = computed(() => [
 /* Une image quitte la page : elle dit de quel fichier et de quels filtres elle vient. */
 const source = () => sourceDe(res.source.name, puces.value.map(p => p.nom), lignes.value)
 const afficheCourbe = (): Affiche => ({
-  forme: 'courbe', noms: cube.periods.map(p => periode(p, cube.period, true)), valeurs: courbe.value, depuisZero: mesure.value.role !== 'mean',
+  forme: 'courbe', noms: periodesCourtes(cube.periods, cube.period), valeurs: courbe.value, depuisZero: mesure.value.role !== 'mean',
   ecrire: v => ecrire(mesure.value, v, false), source: sourceDe(res.source.name, puces.value.filter(p => p.cle !== 'periode').map(p => p.nom), regrouper(cube, EFFECTIF.id, null, { ...selection.value, periode: null }).get(null)?.lignes ?? 0),
 })
 const afficheBarres = (c: { m: Mesure, barres: Valeur[], choix: number[] }): Affiche => ({
@@ -181,13 +190,14 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <button v-if="filtre" class="lien" type="button" @click="choisir(VIDE)">Tout effacer</button>
     </div>
     <p class="etat petit muet" role="status">{{ filtre ? `${nombre(lignes)} lignes sélectionnées. Les décisions, elles, portent sur toutes les données.` : `${nombre(lignes)} lignes, aucun filtre.` }}</p>
+    <button v-if="ouvrir && lignes" class="lien voir" type="button" @click="direLignes"><Rows3 :size="18" :stroke-width="2" aria-hidden="true" />{{ filtre ? `Voir ces ${compter(lignes, 'ligne')}` : 'Voir les lignes' }}</button>
 
     <div v-if="!lignes" class="rien">
       <p>Aucune donnée pour cette sélection</p>
       <button class="btn" type="button" @click="choisir(VIDE)">Effacer les filtres</button>
     </div>
     <template v-else>
-      <div v-if="FORMES.length > 1 && cartes.length" class="allure">
+      <div v-if="detaille && FORMES.length > 1 && cartes.length" class="allure">
         <span>Comparer en</span>
         <ChoixForme v-model="forme" :options="FORMES" nom="Forme des comparaisons" />
         <p class="muet petit" role="status">{{ LECTURE[forme] }}</p>
@@ -195,7 +205,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
       <div class="planche" :class="`n${cube.period ? cartes.length : 0}`">
       <CadreGraphique
         v-if="cube.period" :titre="`${nomMesure(mesure)} par ${parPeriode}`" :detail="detailMesure(mesure)" :entetes="[cube.time_label ?? 'Période', nomMesure(mesure)]"
-        :lignes="() => courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])" :affiche="afficheCourbe"
+        :lignes="() => courbe.map((v, i) => [nomPeriode(i), v === null ? 'vide' : ecrire(mesure, v)])" :affiche="afficheCourbe" :ouvrir="ouvrir ? lignesPeriode : undefined"
       >
         <GrapheCourbe
           :valeurs="courbe" :periodes="cube.periods" :unite="cube.period" :role="mesure.role" :choix="selection.periode" :ecrire="v => ecrire(mesure, v)"
@@ -203,7 +213,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
         />
       </CadreGraphique>
         <CadreGraphique
-          v-for="c in cartes" :key="c.d.id" :titre="c.titre" :detail="c.detail" :entetes="c.entetes" :lignes="c.lignes" :affiche="forme === 'barres' ? () => afficheBarres(c) : undefined"
+          v-for="c in cartes" :key="c.d.id" :titre="c.titre" :detail="c.detail" :entetes="c.entetes" :lignes="c.lignes" :affiche="forme === 'barres' ? () => afficheBarres(c) : undefined" :ouvrir="ouvrir && forme === 'barres' ? i => lignesValeur(c, i) : undefined"
         >
           <GrapheFormes
             :forme="forme" :barres="c.barres" :choix="c.choix" :ecrire="v => ecrire(c.m, v, false)" :suites="c.suites" :periodes="cube.periods" :unite="cube.period" :bande="selection.periode"
@@ -211,11 +221,11 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
           />
         </CadreGraphique>
       </div>
-      <GrapheCroise v-if="cube.dimensions.length > 1 || (cube.dimensions.length && cube.periods.length > 1 && cube.periods.length <= 24)" :cube="cube" :mesure="suite.mesure" :selection="suite.selection" :nom="nomMesure" :detail="detailMesure" :ecrire="ecrire" @choisir="choisir" />
-      <GrapheGrains v-if="res.dashboard.sample" id="grains" v-model:lien="lien" :cube="cube" :echantillon="res.dashboard.sample" :matrice="res.dashboard.matrix" :mesure="suite.mesure.id" :selection="suite.selection" />
+      <GrapheCroise v-if="detaille && (cube.dimensions.length > 1 || (cube.dimensions.length && cube.periods.length > 1 && cube.periods.length <= 24))" :cube="cube" :mesure="suite.mesure" :selection="suite.selection" :nom="nomMesure" :detail="detailMesure" :ecrire="ecrire" @choisir="choisir" />
+      <GrapheGrains v-if="res.dashboard.sample && (detaille || lien)" id="grains" v-model:lien="lien" :cube="cube" :echantillon="res.dashboard.sample" :matrice="res.dashboard.matrix" :mesure="suite.mesure.id" :selection="suite.selection" />
     </template>
 
-    <template v-if="histogramme || matrice">
+    <template v-if="detaille && (histogramme || matrice)">
       <h2 class="sous-titre">Sur toutes les lignes, sans filtre</h2>
       <div class="grille large">
         <CadreGraphique
@@ -227,6 +237,7 @@ const parPeriode = computed(() => ({ day: 'jour', week: 'semaine', month: 'mois'
         <MatriceLiens v-if="matrice" :matrice="matrice" @ouvrir="ouvrirLien" />
       </div>
     </template>
+    <SuiteDetaillee quoi="Les autres formes, le croisement de deux colonnes, les lignes une par une et la répartition sont rangés." />
   </div>
 </template>
 
@@ -249,6 +260,7 @@ select { min-height: 44px; padding: 0 10px; border: 1px solid var(--champ); bord
 .puce span { margin-left: 4px; font-weight: 700; }
 @keyframes entre { from { opacity: 0; transform: scale(.9); } }
 .etat { margin-top: -8px; }
+.voir { justify-self: start; margin-top: -8px; }
 .allure { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px 48px; align-items: start; }
 .sous-titre { font-size: clamp(24px, 3vw, 32px); margin-top: 40px; }

@@ -2,6 +2,9 @@
 /* « analyse » : son numéro, sur les pages privées. Absent, rien ne se suit. */
 const { resultat: res, cube, analyse = '' } = defineProps<{ resultat: Resultat, cube: Cube, analyse?: string }>()
 const emit = defineEmits<{ prouver: [Decision], simuler: [Decision] }>()
+const { detaille } = useDetail()
+const ouvrir = useLignes()
+const lignesDe = (d: Decision) => ouvrir ? lignesDecision(cube, d) : null
 
 const phare = computed(() => res.decisions[0]?.confidence === 'high' ? res.decisions[0] : undefined)
 const autres = computed(() => phare.value ? res.decisions.slice(1) : res.decisions)
@@ -49,16 +52,17 @@ const preuve = computed(() => {
     </div>
     <p v-else-if="res.message" class="avis">{{ res.message }}</p>
 
-    <PreuveVivante v-if="phare && vivante" :key="phare.id" balise="h2" :cube="cube" :decision="phare" :preuve="vivante" @prouver="emit('prouver', phare)"><BoutonSuivre v-if="analyse && phare.follow" :analyse="analyse" :decision="phare" /></PreuveVivante>
+    <PreuveVivante v-if="phare && vivante" :key="phare.id" balise="h2" :cube="cube" :decision="phare" :preuve="vivante" @prouver="emit('prouver', phare)"><button v-if="lignesDe(phare)" class="btn" type="button" @click="ouvrir!(lignesDe(phare)!)">Voir les lignes</button><BoutonSuivre v-if="analyse && phare.follow" :analyse="analyse" :decision="phare" /></PreuveVivante>
     <article v-else-if="phare" class="phare" :class="{ seul: !preuve }">
       <div class="texte">
         <h2>{{ phare.title }}</h2>
         <p v-if="phare.explanation">{{ phare.explanation }}</p>
-        <p><TexteExplique :texte="phare.evidence" /></p>
+        <p v-if="detaille || !phare.explanation"><TexteExplique :texte="phare.evidence" /></p>
         <p class="action"><TexteExplique :texte="phare.action" /></p>
         <NiveauConfiance :niveau="phare.confidence" />
         <div class="rang">
           <button v-if="visible(phare)" class="btn plein" type="button" @click="emit('prouver', phare)">Voir la preuve</button>
+          <button v-if="lignesDe(phare)" class="btn plein" type="button" @click="ouvrir!(lignesDe(phare)!)">Voir les lignes</button>
           <BoutonSuivre v-if="analyse && phare.follow" :analyse="analyse" :decision="phare" />
         </div>
       </div>
@@ -86,26 +90,28 @@ const preuve = computed(() => {
         </div>
         <div class="suite">
           <p v-if="d.explanation">{{ d.explanation }}</p>
-          <p><TexteExplique :texte="d.evidence" /></p>
+          <p v-if="detaille || !d.explanation"><TexteExplique :texte="d.evidence" /></p>
           <p class="action"><TexteExplique :texte="d.action" /></p>
-          <details>
+          <details v-if="detaille">
             <summary>Pourquoi ce niveau de confiance</summary>
             <ul class="raisons"><li v-for="r in d.reasons" :key="r">{{ r }}</li></ul>
             <dl><div v-for="c in chiffres(d)" :key="c.id"><dt>{{ c.label }}</dt><dd class="num">{{ c.text }}</dd></div></dl>
           </details>
           <div class="rang">
             <button v-if="visible(d)" class="lien" type="button" :aria-label="`Voir la preuve : ${d.title}`" @click="emit('prouver', d)">Voir la preuve</button>
+            <button v-if="lignesDe(d)" class="lien" type="button" :aria-label="`Voir les lignes : ${d.title}`" @click="ouvrir!(lignesDe(d)!)">Voir les lignes</button>
             <BoutonSuivre v-if="analyse && d.follow" discret :analyse="analyse" :decision="d" />
           </div>
         </div>
         <MiniPreuve class="apercu" :cube="cube" :resultat="res" :decision="d" />
       </li>
     </ol>
-    <p class="muet petit">{{ res.texts === 'ai' ? 'Explications rédigées par une IA, chiffres calculés par le code.' : 'Textes standards, sans IA.' }}<template v-if="res.decisions.length">{{ ' ' }}{{ compter(res.tests, 'test') }} sur les écarts, les liens et les tendances : seuls ceux qui se distinguent du hasard sont présentés.</template></p>
-    <details v-if="res.skipped.length" class="ecarte" :open="!res.decisions.length">
+    <p class="muet petit">{{ res.texts === 'ai' ? 'Explications rédigées par une IA, chiffres calculés par le code.' : 'Textes standards, sans IA.' }}<template v-if="res.decisions.length && detaille">{{ ' ' }}{{ compter(res.tests, 'test') }} sur les écarts, les liens et les tendances : seuls ceux qui se distinguent du hasard sont présentés.</template></p>
+    <details v-if="res.skipped.length && (detaille || !res.decisions.length)" class="ecarte" :open="!res.decisions.length">
       <summary><span>Ce que Tamis a volontairement laissé de côté</span></summary>
       <dl><div v-for="s in res.skipped" :key="s.subject"><dt>{{ s.subject }}</dt><dd>{{ s.reason }}</dd></div></dl>
     </details>
+    <SuiteDetaillee v-if="res.decisions.length" quoi="Les tests, les raisons de chaque niveau de confiance et ce que Tamis a laissé de côté sont rangés." />
   </div>
 </template>
 

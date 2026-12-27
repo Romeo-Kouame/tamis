@@ -10,7 +10,7 @@ const PERMIS: [string, RegExp][] = [
   ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts|browser-errors|overview|announcements|followups|entry)$/],
   ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts|browser-errors|recipes|announcements|followups|passkeys)/${ID}|jobs/${ID}/share)$`)],
   ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|recipe|result|dashboard|share))?$`)],
-  ['POST', new RegExp(`^(jobs/${ID}/(decisions|questions|compare|share|followups)|accounts/${ID}/block)$`)],
+  ['POST', new RegExp(`^(jobs/${ID}/(decisions|questions|compare|share|followups|rows)|accounts/${ID}/block)$`)],
 ]
 /* La réponse de l'assistant arrive par morceaux : elle est transmise de même. */
 const AU_FIL = 'questions'
