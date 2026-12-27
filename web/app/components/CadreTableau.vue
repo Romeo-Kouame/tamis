@@ -2,7 +2,8 @@
 /* Un tableau qui respire : la première colonne et les titres restent en vue, et un bouton l'ouvre en grand. */
 import { Maximize2, X } from '@lucide/vue'
 
-const { nom, hauteur = '560px' } = defineProps<{ nom: string, hauteur?: string }>()
+/* « seul » : déjà dans une fenêtre, il ne s'agrandit pas. */
+const { nom, hauteur = '560px', seul = false } = defineProps<{ nom: string, hauteur?: string, seul?: boolean }>()
 const boite = useTemplateRef('boite'), grand = ref(false)
 async function agrandir() {
   grand.value = true
@@ -13,7 +14,7 @@ async function agrandir() {
 
 <template>
   <div class="cadre">
-    <button class="lien" type="button" @click="agrandir"><Maximize2 :size="18" :stroke-width="2" aria-hidden="true" />Agrandir le tableau<span class="cache"> : {{ nom }}</span></button>
+    <button v-if="!seul" class="lien" type="button" @click="agrandir"><Maximize2 :size="18" :stroke-width="2" aria-hidden="true" />Agrandir le tableau<span class="cache"> : {{ nom }}</span></button>
     <div class="defile" tabindex="0" role="region" :aria-label="nom" :style="{ maxHeight: hauteur }"><slot /></div>
     <dialog ref="boite" :aria-label="`${nom}, en grand`" @close="grand = false" @click.self="boite?.close()">
       <template v-if="grand">

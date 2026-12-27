@@ -154,17 +154,42 @@ Answer = Annotated[SheetAnswer | TypesAnswer | CorrectionsAnswer, Field(discrimi
 # --- Tableau de bord filtré ---
 
 
-class Query(Input):
+class Selection(Input):
     measure: str = Field(description="`rows`, ou l'`id` d'une mesure du tableau de bord.")
-    by: str | None = Field(
-        default=None, description="`period`, l'`id` d'une dimension, ou rien pour le total."
-    )
-    filters: dict[str, list[str | None]] = Field(
+    filters: dict[str, Annotated[list[str | None], Field(max_length=100)]] = Field(
         default_factory=dict,
         description="Valeurs gardées par dimension. `null` désigne les cases vides.",
     )
     start: str | None = Field(default=None, description="Première période, telle que listée.")
     end: str | None = Field(default=None, description="Dernière période, incluse.")
+
+
+class Query(Selection):
+    by: str | None = Field(
+        default=None, description="`period`, l'`id` d'une dimension, ou rien pour le total."
+    )
+
+
+class RowsQuery(Selection):
+    measure: str = Field(default="rows", description="La mesure à recalculer sur ces lignes.")
+    from_day: date | None = Field(default=None, description="Premier jour, inclus.")
+    to_day: date | None = Field(default=None, description="Dernier jour, inclus.")
+    weekday: int | None = Field(default=None, ge=0, le=6, description="0 pour lundi.")
+    hour: int | None = Field(default=None, ge=0, le=23)
+    order: Literal["file", "high", "low"] = Field(
+        default="file", description="Ordre du fichier, ou mesure la plus haute ou la plus basse."
+    )
+    offset: int = Field(default=0, ge=0, le=10_000_000)
+    limit: int = Field(default=50, ge=1, le=200)
+
+
+class RowsPage(BaseModel):
+    total: int = Field(description="Lignes de la sélection.")
+    filled: int = Field(description="Parmi elles, celles où la mesure n'est pas vide.")
+    value: float | None = Field(description="La mesure, calculée sur toutes ces lignes.")
+    columns: list[dict[str, Any]]
+    hidden: list[str] = Field(description="Colonnes personnelles, jamais montrées ici.")
+    rows: list[list[Any]] = Field(description="Numéro dans le fichier, puis une case par colonne.")
 
 
 class QueryRow(BaseModel):

@@ -30,6 +30,12 @@ export function periode(iso: string, unite: string | null, abrege = false): stri
   return abrege ? `${j}/${m}` : `${unite === 'week' ? 'semaine du ' : ''}${j}/${m}/${a}`
 }
 
+/** Un nom court pour un axe. L'année s'ajoute quand la série en couvre plusieurs : « mars » serait ambigu. */
+export const periodesCourtes = (debuts: string[], unite: string | null) => {
+  const plusieurs = unite !== 'year' && debuts[0]?.slice(0, 4) !== debuts.at(-1)?.slice(0, 4)
+  return debuts.map(d => `${periode(d, unite, true)}${plusieurs ? (unite === 'month' ? ' ' : '/') + d.slice(unite === 'month' ? 0 : 2, 4) : ''}`)
+}
+
 export const poids = (octets: number) => `${nombre(Math.max(1, Math.round(octets / 1000)))}${NBSP}ko`
 
 const jour = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })

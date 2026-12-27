@@ -3,7 +3,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
 </script>
 
 <template>
-  <PageTexte titre="Politique de confidentialité" maj="26 décembre 2026" forme="bouclier">
+  <PageTexte titre="Politique de confidentialité" maj="27 décembre 2026" forme="bouclier">
     <p>En bref : pas de publicité, pas de revente, et <mark>aucune mesure de votre navigation sans votre accord</mark>. La démo se visite sans compte. Pour analyser vos fichiers, un compte ne demande qu'une adresse e-mail.</p>
     <h2>Quand vous visitez le site</h2>
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
@@ -18,7 +18,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <h2>Quand vous posez une question sur un résultat</h2>
     <p>Dans la démo comme dans une vraie analyse, votre question va à notre serveur, qui calcule la réponse et ne l'enregistre pas. S'il ne comprend pas vos mots, il demande à l'IA Groq quelle colonne regarder. Groq reçoit alors votre question et le nom des colonnes ; <mark>les catégories du fichier que Tamis reconnaît sont masquées, et aucun chiffre ne part</mark>. Une analyse envoyée sans IA n'utilise jamais Groq.</p>
     <h2>Quand vous partagez un résultat</h2>
-    <p>La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas. Rien n'est téléchargeable.</p>
+    <p>La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas, et les lignes du fichier ne s'y ouvrent pas. Rien n'est téléchargeable.</p>
     <h2 id="compte">Quand vous ouvrez un compte</h2>
     <p>Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. <mark>Ni mot de passe, ni nom, ni numéro de téléphone.</mark> L'adresse sert à vous reconnaître et à vous envoyer vos codes de connexion, rien d'autre.</p>
     <ul>
@@ -70,6 +70,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>Un cookie nommé <code>tamis-google</code>, seulement si vous passez par Google. Il est chiffré et expire au bout de 10 minutes.</li>
       <li>Un cookie nommé <code>tamis-essai</code>, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.</li>
       <li>Le fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.</li>
+      <li>Votre niveau de lecture, simple ou détaillé, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.</li>
     </ul>
     <p>Ces éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.</p>
     <h2>Pays de traitement</h2>

@@ -6,21 +6,23 @@ const VUES = {
   corrections: { titre: 'Que faut-il corriger ?', page: 'Démo : les corrections à valider' },
   decisions: { titre: '', page: 'Démo : les décisions et leurs preuves' },
   tableau: { titre: '', page: 'Démo : le tableau de bord' },
+  comprendre: { titre: '', page: 'Démo : comprendre ses chiffres en six questions' },
   simulation: { titre: '', page: 'Démo : et si vous changiez un prix ?' },
   qualite: { titre: '', page: 'Démo : la qualité des données' },
   exports: { titre: '', page: 'Démo : les fichiers à télécharger' },
 } as const
 type Vue = keyof typeof VUES
-const FORMES_VUES: Record<Vue, Forme> = { fichier: 'fichier', corrections: 'entonnoir', decisions: 'coche', tableau: 'barres', simulation: 'balance', qualite: 'bouclier', exports: 'depot' }
+const FORMES_VUES: Record<Vue, Forme> = { fichier: 'fichier', corrections: 'entonnoir', decisions: 'coche', tableau: 'barres', comprendre: 'question', simulation: 'balance', qualite: 'bouclier', exports: 'depot' }
 /* Le parcours complet. Dans la démo, l'envoi et le calcul sont déjà faits : ces deux étapes se lisent, sans se cliquer. */
 const FRISE: Etape[] = [
   { id: 'envoyer', nom: 'Envoyer' }, { id: 'verifier', nom: 'Vérifier', vue: 'fichier' }, { id: 'corriger', nom: 'Corriger', vue: 'corrections' }, { id: 'analyser', nom: 'Analyser' },
   { id: 'decider', nom: 'Décider', vue: 'decisions' }, { id: 'explorer', nom: 'Explorer', vue: 'tableau' }, { id: 'exporter', nom: 'Exporter', vue: 'exports' },
 ]
-const RANGS: Record<Vue, number> = { fichier: 1, corrections: 2, decisions: 4, tableau: 5, simulation: 5, qualite: 5, exports: 6 }
+const RANGS: Record<Vue, number> = { fichier: 1, corrections: 2, decisions: 4, tableau: 5, comprendre: 5, simulation: 5, qualite: 5, exports: 6 }
 const SUITE: Partial<Record<Vue, { vue: Vue, texte: string }>> = {
   decisions: { vue: 'tableau', texte: 'Explorer le tableau de bord' },
-  tableau: { vue: 'simulation', texte: 'Tester un changement de prix' },
+  tableau: { vue: 'comprendre', texte: 'Comprendre ces chiffres' },
+  comprendre: { vue: 'simulation', texte: 'Tester un changement de prix' },
   simulation: { vue: 'exports', texte: 'Récupérer les fichiers' },
   qualite: { vue: 'exports', texte: 'Récupérer les fichiers' },
 }
@@ -48,6 +50,16 @@ const faits = computed<Fait[]>(() => [
   [{ valeur: aValider.length, nom: 'corrections à valider' }, { valeur: propositionsDemo.corrections.length - aValider.length, nom: 'corrections sans risque', suite: 'déjà appliquées' }],
   faitsDe(resultatDemo),
 ][etape.value]!)
+
+/* Les 1 200 lignes fictives ne se chargent qu'à la première demande ; le navigateur les cherche lui-même. */
+let table: Promise<TableLignes> | undefined
+async function lignes(q: QuestionLignes) {
+  table ??= $fetch<TableLignes>('/demo/lignes.json').catch((e) => {
+    table = undefined
+    throw e
+  })
+  return chercherLignes(cubeDemo, await table, q)
+}
 
 const haut = useTemplateRef('haut'), resultat = useTemplateRef('resultat')
 async function aller(v: string) {
@@ -89,7 +101,7 @@ async function aller(v: string) {
       </section>
 
       <template v-else>
-        <ResultatAnalyse ref="resultat" :resultat="resultatDemo" :cube="cubeDemo" :fichiers="FICHIERS" :prete="prete" questions="demo/questions" />
+        <ResultatAnalyse ref="resultat" :resultat="resultatDemo" :cube="cubeDemo" :fichiers="FICHIERS" :prete="prete" questions="demo/questions" :lignes="lignes" />
         <div class="suite">
           <p><strong>Étape {{ RANGS[vue] + 1 }} sur {{ FRISE.length }}</strong>{{ SUITE[vue] ? 'La suite du parcours vous attend.' : 'Vous avez vu tout le parcours. À votre tour, avec vos données ?' }}</p>
           <button v-if="SUITE[vue]" class="btn principal" type="button" @click="aller(SUITE[vue]!.vue)">{{ SUITE[vue]!.texte }}</button>

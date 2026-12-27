@@ -18,6 +18,7 @@ from tamis_engine.export import export_data, result_document, write_json
 from tamis_engine.followup import baseline, expected
 from tamis_engine.impact import impact
 from tamis_engine.importer import Imported, OverflowRow, import_file
+from tamis_engine.insight import add_insights
 from tamis_engine.report import write_report
 from tamis_engine.slides import write_slides
 from tamis_engine.tracks import build_tracks
@@ -149,6 +150,7 @@ def complete(
         cube = build_cube(db, analysis, conclusion)
         charts = dashboard(db, analysis, cube)
         changed = impact(db, folder, cleaned)
+        add_insights(db, folder, cleaned, analysis, cube)
         tracks = build_tracks(db, analysis)
         conclusion = _followable(tracks, conclusion)
         if explain:

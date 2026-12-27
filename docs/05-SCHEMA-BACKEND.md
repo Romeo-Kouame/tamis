@@ -99,6 +99,7 @@ Tous les fichiers sont sous `jobs/{id}/`. Leurs noms sont fixes ; le nom d'origi
 | `changes.parquet` | Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant |
 | `error.json` | Cause d'un échec, telle qu'affichée |
 | `clean.csv`, `export.parquet`, `report.pdf`, `slides.pptx`, `journal.json` | Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes. |
+| `rows.parquet` | Lignes nettoyées sans les colonnes personnelles, avec leur numéro, leur date et leur heure : la preuve d'un chiffre. Absent des analyses d'avant le 27 décembre 2026 |
 
 ## 5. Vie d'une tâche
 

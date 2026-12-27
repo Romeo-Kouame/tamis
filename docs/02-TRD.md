@@ -260,6 +260,24 @@ Le résultat contient aussi trois éléments que le cube ne permet pas de calcul
 
 Le cube évite aussi de réveiller Railway et de consommer son crédit à chaque filtre.
 
+### 6.7 Comprendre un chiffre
+
+`insight.py` ajoute au cube ce que l'onglet « Comprendre » affiche. Le site n'a plus qu'à l'écrire en phrases.
+
+| Calcul | Règle |
+|---|---|
+| 80/20 | 6 colonnes au plus, y compris celles qui ont trop de valeurs pour les graphiques ; 40 valeurs gardées. Une perte ne compte pas dans le total |
+| Jours et heures | Un total par jour, 1 100 jours au plus. L'heure est relue dans le fichier d'origine, à côté de la date ou dans une colonne d'heures |
+| Jour qui se détache | Écart à la moyenne de plus de 2,9 erreurs types, seuil pour sept jours essayés à la fois, et de plus de 10 % |
+| Rupture | Un palier explique mieux la série qu'une pente (critère BIC), sur 16 périodes entières au moins. Fausses alertes tenues sous 1 % (Benjamini-Hochberg). Écart d'au moins 15 %, ou 5 points pour une part |
+| Cascade, carte, créateur | Calculés dans le navigateur, depuis le cube |
+
+**Contrôle des ruptures** : sur des séries sans rupture, au hasard ou en pente, 0,3 % de fausses alertes au plus avant correction. Un palier net est retrouvé trois fois sur quatre sur 52 semaines, toujours sur 150.
+
+**Les lignes** : `rows.parquet` garde les lignes nettoyées, sans les colonnes personnelles, avec leur numéro dans le fichier. `rows.py` les filtre avec DuckDB, 64 Mo au plus, une lecture à la fois, 200 lignes par réponse. Les noms de colonnes viennent du cube, jamais de la demande. Dans la démo, le navigateur fait la même recherche ; un test compare les deux sur 30 questions. Un résultat partagé ne contient ni ces lignes ni la liste des colonnes.
+
+**Fond de carte** : `scripts/carte.py` réduit à 21 ko les régions de geoBoundaries et les villes de GeoNames, toutes deux sous licence CC BY 4.0. Les noms se comparent sans accent, tiret ni majuscule.
+
 ## 7. API
 
 Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
@@ -296,6 +314,7 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `POST /v1/browser-errors`, `/v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits`, `/v1/announcements/current` | Pages publiques : seul le relais du site peut les appeler |
 | `GET /health` | État du service |
 | `POST /v1/followups`, `GET /v1/followups`, `DELETE /v1/followups/{id}` | Suivre une décision, lister ses suivis, en arrêter un |
+| `POST /v1/jobs/{id}/rows` | Les lignes derrière un chiffre, et ce chiffre recalculé (section 6.7) |
 | `POST /v1/jobs/{id}/followups` | Mesurer les décisions suivies avec cette analyse |
 | `POST /v1/google` | Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur |
 | `/v1/passkeys`, `/v1/entry`, `DELETE /v1/sessions` | Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions |
@@ -400,15 +419,15 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 26 décembre 2026, sur 196 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 27 décembre 2026, sur 201 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 90 % | 94 % |
+| Par mots seulement | 85 % | 94 % |
 | Par sens seulement | 73 % | 62 % |
 | Les deux | 92 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : deux fois, des textes neufs mêlés à d'anciennes sections l'ont fait descendre, et ils ont été rangés dans leurs propres sections. La seconde fois, avec 190 passages, il restait à 84 % : la fusion a été réglée de nouveau. Les valeurs retenues sont les meilleures sur le premier jeu, qui seul a servi à choisir ; le contrôle est ensuite remonté à 91 %. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies ne font pas mieux que les mots seuls : une question de plus sur le premier jeu, une de moins sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : trois fois, des textes neufs l'ont fait descendre sous 90 %. Les deux premières, ils ont été rangés dans leurs propres sections, puis la fusion a été réglée de nouveau, sur le premier jeu seulement. La troisième, à 88 %, les réglages n'ont pas bougé : cinq fiches ont été réduites à trois, une section du guide de l'API a rejoint sa voisine, et les listes datées de choix de design ont quitté l'index. Le contrôle est remonté à 91 %, mais il a donc guidé cette mise en ordre : il est un peu moins indépendant qu'avant. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies font mieux que les mots seuls sur le premier jeu (trois questions de plus), un peu moins bien sur le second (une de moins). Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 

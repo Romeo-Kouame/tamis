@@ -211,3 +211,18 @@ Avec un compte, la page « Nouvelle analyse » propose quatre exemples fictifs �
 page: /connexion
 
 Oui, avec le lien de partage. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien » : dans Google Sheets, bouton Partager. Tamis en lit une copie, une seule fois ; il ne modifie rien dans le compte Google et ne garde pas le lien. Une feuille privée est refusée.
+
+## Vérifier un chiffre : voir les lignes qui le donnent
+page: /demo
+
+Dans un résultat, un clic sur une barre, un jour, une ville ou le bouton « Voir les lignes » ouvre les lignes du fichier qui font ce chiffre. Tamis le recalcule sur ces lignes : on peut donc le vérifier soi-même. Les colonnes personnelles restent masquées, et un lien partagé ne montre aucune ligne.
+
+## Expliquer un résultat avec l'onglet « Comprendre »
+page: /demo
+
+Six questions, une phrase et un graphique pour chacune : ce qui pèse le plus (80/20), d'où vient une hausse ou une baisse entre deux mois, quand un chiffre a changé de niveau, quels jours et quelles heures sont les plus forts, une carte de Côte d'Ivoire (les autres pays n'en ont pas encore), et un graphique à composer soi-même, avec sa mesure, son axe, sa forme et son titre. Tamis trouve la date d'un changement, pas sa cause.
+
+## Lecture simple ou détaillée
+page: /demo
+
+Un bouton « Simple / Détaillé », au-dessus d'un résultat, règle la quantité d'informations. Simple montre l'essentiel ; Détaillé ajoute les tests, le journal des corrections et d'autres graphiques. Le choix reste dans le navigateur.

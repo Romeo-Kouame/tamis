@@ -3,18 +3,23 @@ import { graduer } from './cube.ts'
 import { nombre } from './nombres.ts'
 
 export interface Affiche {
-  forme: 'barres' | 'courbe' | 'colonnes'
+  forme: 'barres' | 'courbe' | 'colonnes' | 'parts'
   /** Un nom et une valeur par barre ou par point ; null : pas de valeur à cet endroit. */
   noms: string[], valeurs: (number | null)[], ecrire: (v: number) => string
   /** Les barres choisies par un filtre. Vide : toutes se valent. */
   vises?: number[]
   /** Une moyenne ne se lit pas forcément depuis zéro. */
   depuisZero?: boolean
+  /** Plusieurs séries : « noms » garde l'axe, « valeurs » ne sert plus. La teinte est un rang de la palette ; −1 : gris. */
+  series?: { nom: string, valeurs: (number | null)[], teinte: number }[], empile?: boolean
   /** D'où viennent les chiffres : fichier et filtres. Une image voyage sans sa page. */
   source: string
 }
 export const LARGEUR = 1600, HAUTEUR = 900, MAX_BARRES = 12
 const COULEURS = { fond: '#ffffff', encre: '#14173a', gris: '#565a78', trait: '#dcdeee', serie: '#3a45c9', pale: '#b4b9ec', citron: '#d8f24a' }
+/** Les six séries, comme --s1 à --s6 sur fond clair. Validées pour les daltoniens : ne pas en changer l'ordre. */
+const PALETTE = ['#3a45c9', '#eb6834', '#109b74', '#b0368f', '#a88400', '#338fbf']
+const teinter = (t: number) => PALETTE[t % PALETTE.length] ?? '#8085a6'
 const TITRES = '"Tamis Titres"', TEXTE = '"Atkinson Hyperlegible Next Variable"'
 const MARGE = 80
 
@@ -48,7 +53,12 @@ export function dessinerAffiche(x: CanvasRenderingContext2D, titre: string, deta
   ecrire(titre, MARGE, 112, `700 50px ${TITRES}, sans-serif`, COULEURS.encre, LARGEUR - 2 * MARGE)
   const zone = { x: MARGE, y: 220, l: LARGEUR - 2 * MARGE, h: 550 }
 
-  if (a.forme === 'barres') {
+  if (a.forme === 'parts' || a.series) {
+    ecrire(detail, MARGE, 160, `30px ${TEXTE}, sans-serif`, COULEURS.gris, zone.l)
+    if (a.forme === 'parts') dessinerParts(x, a, zone, ecrire)
+    else dessinerSeries(x, a as Affiche & Required<Pick<Affiche, 'series'>>, zone, ecrire, mesurer)
+  }
+  else if (a.forme === 'barres') {
     const barres = garder(a), total = a.valeurs.filter(v => v !== null).length
     const dit = barres.length < total ? `${detail}. Les ${barres.length} plus grandes valeurs sur ${total}.` : detail
     ecrire(dit, MARGE, 160, `30px ${TEXTE}, sans-serif`, COULEURS.gris, zone.l)
@@ -123,6 +133,112 @@ export function dessinerAffiche(x: CanvasRenderingContext2D, titre: string, deta
   }
   ecrire('Tamis', MARGE + 68, 851, `700 32px ${TITRES}, sans-serif`, COULEURS.encre)
   ecrire(a.source, LARGEUR - MARGE, 850, petit, COULEURS.gris, LARGEUR - 2 * MARGE - 240, 'right')
+}
+
+type Ecrire = (t: string, px: number, py: number, police: string, couleur: string, large?: number, sens?: CanvasTextAlign) => void
+interface Zone { x: number, y: number, l: number, h: number }
+const PETIT = `26px ${TEXTE}, sans-serif`
+
+/** Un anneau, et chaque part nommée à côté avec son poids. */
+function dessinerParts(x: CanvasRenderingContext2D, a: Affiche, zone: Zone, ecrire: Ecrire) {
+  const parts = a.noms.flatMap((nom, i) => (a.valeurs[i] ?? 0) > 0 ? [{ nom, v: a.valeurs[i]! }] : [])
+  const total = parts.reduce((s, p) => s + p.v, 0), rayon = zone.h / 2 - 10, cx = zone.x + rayon + 60, cy = zone.y + zone.h / 2
+  let ici = -Math.PI / 2
+  parts.forEach((p, i) => {
+    const fin = ici + p.v / total * 2 * Math.PI
+    x.strokeStyle = teinter(i)
+    x.lineWidth = rayon * 0.42
+    x.beginPath()
+    x.arc(cx, cy, rayon * 0.79, ici + 0.008, fin - 0.008)
+    x.stroke()
+    ici = fin
+    const py = cy + (i - (parts.length - 1) / 2) * 74, debut = cx + rayon + 110
+    x.fillStyle = teinter(i)
+    x.fillRect(debut, py - 16, 30, 30)
+    ecrire(p.nom, debut + 52, py + 9, PETIT, COULEURS.encre, 400)
+    ecrire(`${nombre(Math.round(p.v / total * 1000) / 10)}\u00a0%`, debut + 600, py + 9, `600 26px ${TEXTE}, sans-serif`, COULEURS.encre, 140, 'right')
+    ecrire(a.ecrire(p.v), LARGEUR - MARGE, py + 9, PETIT, COULEURS.gris, 240, 'right')
+  })
+}
+
+/** Plusieurs séries, avec leur légende. Empilées quand elles se partagent un total, côte à côte sinon. */
+function dessinerSeries(x: CanvasRenderingContext2D, a: Affiche & Required<Pick<Affiche, 'series'>>, zone: Zone, ecrire: Ecrire, mesurer: (t: string) => number) {
+  const { series, empile } = a, n = a.noms.length
+  x.font = PETIT
+  const place = Math.min(zone.l / series.length, 330)
+  let cx = zone.x
+  for (const s of series) {
+    x.fillStyle = teinter(s.teinte)
+    x.fillRect(cx, zone.y - 20, 24, 24)
+    x.font = PETIT
+    const nom = couper(s.nom, place - 60, mesurer)
+    ecrire(nom, cx + 36, zone.y + 1, PETIT, COULEURS.encre, place - 60)
+    cx += Math.min(place, 36 + mesurer(nom) + 34)
+  }
+  const cumul = a.noms.map((_, k) => series.reduce((s, y) => s + (y.valeurs[k] ?? 0), 0))
+  const toutes = empile ? cumul : series.flatMap(s => s.valeurs.filter(v => v !== null))
+  const crans = graduer(Math.min(0, ...toutes), Math.max(0, ...toutes))
+  x.font = PETIT
+  const etendue = (crans.at(-1)! - crans[0]!) || 1, bas = zone.y + zone.h - 50, haut = zone.y + 50, epais = series.length
+  if (a.forme === 'barres') {
+    const cote = Math.min(420, Math.max(...a.noms.map(mesurer))) + 24, long = zone.l - cote - 60, montre = Math.min(n, MAX_BARRES)
+    const px = (v: number) => zone.x + cote + (v - crans[0]!) / etendue * long, pas = (bas - haut) / montre
+    for (const c of crans) {
+      x.fillStyle = c === 0 ? COULEURS.gris : COULEURS.trait
+      x.fillRect(px(c) - 1, haut, 2, bas - haut)
+      ecrire(a.ecrire(c), px(c), bas + 40, PETIT, COULEURS.gris, 200, 'center')
+    }
+    a.noms.slice(0, montre).forEach((nom, k) => {
+      ecrire(nom, zone.x, haut + pas * (k + 0.5) + 9, PETIT, COULEURS.encre, cote - 24)
+      let pose = 0
+      series.forEach((s, i) => {
+        const v = s.valeurs[k]
+        if (v == null) return
+        const de = empile ? pose : Math.min(0, v), a_ = empile ? pose += v : Math.max(0, v), h = pas * 0.72 / (empile ? 1 : epais)
+        x.fillStyle = teinter(s.teinte)
+        x.fillRect(px(de), haut + pas * (k + 0.14) + (empile ? 0 : i * h), Math.max(2, px(a_) - px(de) - 2), h - (empile ? 0 : 2))
+      })
+    })
+    return
+  }
+  const cote = Math.max(...crans.map(c => mesurer(a.ecrire(c)))) + 20, large = zone.l - cote - 20
+  const py = (v: number) => bas - (v - crans[0]!) / etendue * (bas - haut)
+  const px = (i: number) => zone.x + cote + (a.forme === 'courbe' ? i / Math.max(1, n - 1) : (i + 0.5) / n) * large
+  for (const c of crans) {
+    x.fillStyle = c === 0 ? COULEURS.gris : COULEURS.trait
+    x.fillRect(zone.x + cote, py(c) - 1, large, 2)
+    ecrire(a.ecrire(c), zone.x + cote - 20, py(c) + 9, PETIT, COULEURS.gris, cote, 'right')
+  }
+  const saut = Math.ceil(n * (Math.max(...a.noms.map(mesurer)) + 30) / large)
+  a.noms.forEach((nom, i) => i % saut === 0 && ecrire(nom, px(i), bas + 44, PETIT, COULEURS.gris, large, i === 0 && a.forme === 'courbe' ? 'left' : 'center'))
+  if (a.forme === 'courbe') {
+    x.lineWidth = 5
+    x.lineJoin = x.lineCap = 'round'
+    for (const s of series) {
+      x.strokeStyle = x.fillStyle = teinter(s.teinte)
+      x.beginPath()
+      s.valeurs.forEach((v, i) => v !== null && (s.valeurs[i - 1] == null ? x.moveTo(px(i), py(v)) : x.lineTo(px(i), py(v))))
+      x.stroke()
+      s.valeurs.forEach((v, i) => {
+        if (v === null || s.valeurs[i - 1] != null || s.valeurs[i + 1] != null) return
+        x.beginPath()
+        x.arc(px(i), py(v), 8, 0, 7)
+        x.fill()
+      })
+    }
+    return
+  }
+  const l = large / n * 0.76
+  a.noms.forEach((_, k) => {
+    let pose = 0
+    series.forEach((s, i) => {
+      const v = s.valeurs[k]
+      if (!v) return
+      const de = empile ? pose : Math.min(0, v), a_ = empile ? pose += v : Math.max(0, v), bande = l / (empile ? 1 : epais)
+      x.fillStyle = teinter(s.teinte)
+      x.fillRect(px(k) - l / 2 + (empile ? 0 : i * bande), py(a_), Math.max(1, bande - (empile ? 0 : 1)), Math.max(1, py(de) - py(a_) - (empile ? 2 : 0)))
+    })
+  })
 }
 
 const nomFichier = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)

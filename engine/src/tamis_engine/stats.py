@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from math import exp, isfinite, lgamma, log, log1p, sqrt
+from statistics import median
 
 
 def _beta(a: float, b: float, x: float) -> float:
@@ -116,6 +117,56 @@ def line(points: Sequence[tuple[int, float]]) -> Line | None:
     repeated = min(max(repeated, 0.0), 0.9)
     error = sqrt(rss / (n - 2) / sxx * (1 + repeated) / (1 - repeated))
     return Line(slope, start, t_p_value(slope / error, n - 2), r, residuals)
+
+
+@dataclass(frozen=True)
+class Shift:
+    at: int  # premier point du nouveau niveau
+    before: float
+    after: float
+    p: float
+
+
+def shift(values: Sequence[float]) -> Shift | None:
+    """Le changement de niveau le plus net d'une suite, s'il l'explique mieux qu'une droite.
+
+    La probabilité tient compte du nombre de places essayées, et de périodes qui se ressemblent
+    d'une fois sur l'autre.
+    """
+    n = len(values)
+    side = max(4, n // 12)  # un niveau qui dure, pas un accident
+    total, squares = sum(values), sum(v * v for v in values)
+    spread = squares - total * total / n
+    if n < 2 * side or not isfinite(spread) or spread <= 1e-12 * max(squares, 1e-300):
+        return None
+    left = sum(values[:side])
+    best, at = -1.0, side
+    for k in range(side, n - side + 1):
+        gap = left / k - (total - left) / (n - k)
+        if (gained := gap * gap * k * (n - k) / n) > best:
+            best, at = gained, k
+        if k < n:
+            left += values[k]
+    before, after = sum(values[:at]) / at, sum(values[at:]) / (n - at)
+    residuals = [v - (before if i < at else after) for i, v in enumerate(values)]
+    rss = sum(e * e for e in residuals)
+    # Les médianes doivent bouger aussi : quelques très grandes valeurs ne font pas un niveau.
+    middle = median(values[at:]) - median(values[:at])
+    if middle * (after - before) <= 0 or abs(middle) < 0.5 * abs(after - before):
+        return None
+    if rss <= 1e-9 * spread:
+        return Shift(at, before, after, 0.0)
+    # Une droite a deux réglages, un palier trois : il doit faire nettement mieux (critère BIC).
+    fitted = line(list(enumerate(values)))
+    straight = sum(e * e for e in fitted.residuals) if fitted else spread
+    if n * log(rss) + 3 * log(n) + 6 > n * log(max(straight, 1e-300)) + 2 * log(n):
+        return None
+    repeated = sum(a * b for a, b in zip(residuals, residuals[1:], strict=False)) / rss
+    repeated = min(max(repeated, 0.0), 0.9)
+    error = sqrt(rss / (n - 2) * n / (at * (n - at)) * (1 + repeated) / (1 - repeated))
+    places = n - 2 * side + 1
+    p = places * t_p_value((after - before) / error, n - 2)
+    return Shift(at, before, after, min(1.0, p))
 
 
 def surprises(points: Sequence[tuple[int, float]], fitted: Line) -> list[float]:

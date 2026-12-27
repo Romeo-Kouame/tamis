@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /* Le résultat d'une analyse, le même pour la démo et pour les vraies données. L'adresse garde l'onglet et les filtres. */
-import { Check, Download, Presentation } from '@lucide/vue'
+import { AlignLeft, Check, Download, Presentation, Rows3 } from '@lucide/vue'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
-const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true, analyse = '' } = defineProps<{
+const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true, analyse = '', lignes = undefined } = defineProps<{
   resultat: Resultat, cube: Cube, fichiers: FichierProduit[], prete?: boolean
   /** Prépare un fichier et rend son adresse. Inutile quand le fichier a déjà la sienne. */
   chercher?: (f: FichierProduit, dire: (texte: string) => void) => Promise<string>
@@ -11,7 +11,15 @@ const { resultat: res, cube, fichiers, prete = true, chercher = undefined, quest
   questions?: string, ia?: boolean
   /* Son numéro, sur les pages privées : ses décisions peuvent être suivies. */
   analyse?: string
+  /* Trouve les lignes derrière un chiffre. Absent d'un résultat partagé. */
+  lignes?: (q: QuestionLignes) => Promise<PageLignes>
 }>()
+
+/* --- La preuve partout --- */
+const preuves = useTemplateRef('preuves')
+fournirLignes(lignes && cube.rows ? d => void preuves.value?.ouvrir(d) : null)
+const { niveau, detaille } = useDetail()
+const NIVEAUX = [{ id: 'simple' as const, nom: 'Simple', icone: AlignLeft }, { id: 'detaille' as const, nom: 'Détaillé', icone: Rows3 }]
 
 /* --- Téléchargements : chacun sa barre, du clic jusqu'au fichier enregistré --- */
 const souci = ref(''), avances = reactive<Record<string, Avancement>>({})
@@ -34,7 +42,7 @@ async function telecharger(f: FichierProduit) {
   }
 }
 
-const TOUS = { decisions: 'Décisions', tableau: 'Tableau de bord', simulation: 'Et si ?', qualite: 'Qualité', exports: 'Exports' } as const
+const TOUS = { decisions: 'Décisions', tableau: 'Tableau de bord', comprendre: 'Comprendre', simulation: 'Et si ?', qualite: 'Qualité', exports: 'Exports' } as const
 type Onglet = keyof typeof TOUS
 const simulable = !!cube.dimensions.length && !!additives(cube).length
 const ONGLETS = Object.fromEntries(Object.entries(TOUS).filter(([id]) => id === 'exports' ? fichiers.length : id !== 'simulation' || simulable)) as Partial<typeof TOUS>
@@ -78,6 +86,9 @@ const scenario = computed({
   get: () => typeof q.value.si === 'string' ? q.value.si : undefined,
   set: si => void router.replace(avec({ si })),
 })
+const CLES = ['c', 'par', 'entre', 'g', 'gt'] as const
+const etat = computed<EtatComprendre>(() => ({ m: mesure.value, ...Object.fromEntries(CLES.map(k => [k, typeof q.value[k] === 'string' ? q.value[k] : undefined])) }))
+const changerEtat = (e: Partial<EtatComprendre>) => void router.replace(avec(e))
 const depart = ref<{ dimension: string, valeur: string } | null>(null)
 async function essayer(d: Decision) {
   depart.value = { dimension: d.filter.dimension!, valeur: d.filter.value! }
@@ -162,27 +173,33 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
       <i class="pastille" :class="{ vue: pastille }" :style="pastille" aria-hidden="true" />
       <button v-for="(nom, id) in ONGLETS" :key="id" type="button" :aria-current="onglet === id ? 'true' : undefined" @click="aller(id)">{{ id === 'tableau' ? 'Tableau' : nom }}<span v-if="id === 'tableau'" class="long">&nbsp;de bord</span></button>
     </nav>
-    <button class="btn citron presenter" type="button" @click="presenter"><Presentation :size="22" :stroke-width="2" aria-hidden="true" />Présenter</button>
+    <div class="outils">
+      <ChoixForme v-model="niveau" class="niveau" :options="NIVEAUX" nom="Niveau de lecture" />
+      <button class="btn citron presenter" type="button" @click="presenter"><Presentation :size="22" :stroke-width="2" aria-hidden="true" />Présenter</button>
     </div>
+    </div>
+    <LignesPreuve v-if="lignes && cube.rows" ref="preuves" :cube="cube" :lire="lignes" />
     <LazyModePresentation v-if="diapo" v-model="diapo" :resultat="res" :cube="cube" :scenario="scenario" @fermer="finPresentation" />
     <p v-if="attente && onglet !== 'qualite'" class="avis attente bas">
       {{ attente > 1 ? `${attente} corrections attendaient votre accord et n'ont pas été appliquées.` : 'Une correction attendait votre accord et n\'a pas été appliquée.' }}
-      <button class="lien" type="button" @click="aller('qualite')">Voir lesquelles</button>
+      <button class="lien" type="button" @click="niveau = 'detaille'; aller('qualite')">Voir lesquelles</button>
     </p>
 
     <div ref="contenu" tabindex="-1" class="contenu">
       <Transition name="vue" mode="out-in">
         <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" :analyse="analyse" @prouver="prouver" @simuler="essayer" /></section>
         <section v-else-if="onglet === 'tableau'" key="tableau"><TableauDeBord v-model:mesure="mesure" v-model:forme="forme" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
+        <section v-else-if="onglet === 'comprendre'" key="comprendre"><ComprendreDonnees :cube="cube" :etat="etat" :selection="selection" :fichier="res.source.name" :lignes="res.rows" @changer="changerEtat" @vider="selection = { valeurs: {}, periode: null }" /></section>
         <section v-else-if="onglet === 'simulation'" key="simulation"><SimulateurEtSi v-model:scenario="scenario" :cube="cube" :depart="depart" /></section>
         <section v-else-if="onglet === 'qualite'" key="qualite" class="pile">
           <ScoreQualite :qualite="res.quality.after" :avant="res.quality.before" />
-          <template v-if="res.cleaning">
+          <template v-if="res.cleaning && detaille">
             <CarteNettoyage :impact="res.cleaning" :colonnes="res.columns" />
             <FluxNettoyage :flux="res.cleaning.flow" :journal="res.corrections.journal" />
           </template>
           <p v-if="refus" class="etroit">{{ refus > 1 ? `${refus} corrections ont été refusées` : 'Une correction a été refusée' }}. Une case laissée vide vaut mieux qu'une valeur inventée, qui fausserait les totaux.</p>
-          <CadreTableau v-if="tri.length" nom="Journal des corrections" hauteur="640px" class="journal">
+          <SuiteDetaillee v-if="tri.length" :quoi="`Le détail des ${tri.length} corrections, une par une, est rangé.`" />
+          <CadreTableau v-if="tri.length && detaille" nom="Journal des corrections" hauteur="640px" class="journal">
             <table>
               <thead><tr><th scope="col">Correction</th><th scope="col">Pourquoi</th><th scope="col">Décision</th><th scope="col" class="num">Changements</th></tr></thead>
               <tbody>
@@ -190,7 +207,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
               </tbody>
             </table>
           </CadreTableau>
-          <p v-else class="avis">Aucune correction n'était nécessaire.</p>
+          <p v-if="!tri.length" class="avis">Aucune correction n'était nécessaire.</p>
         </section>
         <section v-else key="exports" class="pile">
           <AvisErreur v-model="souci" />
@@ -222,10 +239,11 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 .ouverture { display: grid; gap: 36px clamp(32px, 4vw, 72px); padding-top: 28px; }
 @media (min-width: 1100px) { .ouverture:not(.seule) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; } }
 .zone { margin-top: clamp(32px, 4vw, 56px); }
-.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.outils { display: flex; align-items: center; gap: 12px; }
 .onglets { position: relative; display: flex; gap: 4px; width: fit-content; max-width: 100%; padding: 5px; overflow-x: auto; border-radius: 16px; background: var(--brume); scrollbar-width: none; }
-.onglets button { position: relative; flex: none; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: none; color: var(--gris); font-size: 17px; font-weight: 600; cursor: pointer; transition: color .2s; }
-.pastille { position: absolute; inset: 5px auto 5px 0; border-radius: 12px; background: var(--action); opacity: 0; transition: transform .5s var(--sortie), width .5s var(--sortie), opacity .2s; }
+.onglets button { position: relative; flex: none; min-height: 46px; padding: 0 clamp(12px, 1.25vw, 20px); border: 0; border-radius: 12px; background: none; color: var(--gris); font-size: 17px; font-weight: 600; cursor: pointer; transition: color .2s; }
+.pastille { position: absolute; inset: 0 auto auto 0; border-radius: 12px; background: var(--action); opacity: 0; transition: transform .5s var(--sortie), width .5s var(--sortie), opacity .2s; }
 .pastille.vue { opacity: 1; }
 .onglets button:hover { color: var(--encre); }
 .onglets button:focus-visible { outline-offset: -3px; }
@@ -261,10 +279,12 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 .vue-enter-from { opacity: 0; transform: translateY(12px); }
 .vue-leave-to { opacity: 0; }
 @media (max-width: 600px) {
-  .onglets { width: auto; justify-content: space-between; }
-  .onglets { gap: 0; padding: 4px; }
-  .onglets button { padding: 0 7px; font-size: 14px; }
+  /* Six parties sur deux rangées : toutes se voient, sans rien faire défiler. */
+  .onglets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 2px; padding: 4px; }
+  .onglets button { padding: 0 4px; font-size: 15px; }
   .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .outils { width: 100%; }
+  .outils > * { flex: 1 1 0; width: auto; }
   .exports li { grid-template-columns: minmax(0, 1fr); }
   .journal td:first-child { min-width: 170px; }
   .journal .raison { min-width: 260px; }

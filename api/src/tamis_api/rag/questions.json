@@ -419,6 +419,36 @@
    "Que se passe-t-il si la feuille est privée ?"
   ]
  },
+ "fiche#vérifier-un-chiffre--voir-les-lignes-qui-le-donnent": {
+  "mark": "5e732a46b8d0",
+  "questions": [
+   "Comment voir les données derrière un nombre ?",
+   "Est-ce que je peux vérifier le calcul moi-même ?",
+   "Quel bouton ouvre les lignes correspondantes ?",
+   "Les colonnes privées restent-elles invisibles ?",
+   "Un lien partagé masque-t-il les lignes détaillées ?"
+  ]
+ },
+ "fiche#expliquer-un-résultat-avec-longlet--comprendre": {
+  "mark": "ae992c448889",
+  "questions": [
+   "Quels indicateurs l'onglet Comprendre affiche-t-il ?",
+   "Comment identifier les heures où l’activité est maximale ?",
+   "Puis-je concevoir mon propre diagramme avec mes mesures ?",
+   "Pourquoi l’outil ne précise pas la raison d’une variation ?",
+   "Existe-t-il une carte pour d’autres pays que la Côte d’Ivoire ?"
+  ]
+ },
+ "fiche#lecture-simple-ou-détaillée": {
+  "mark": "6fe2f45f8d89",
+  "questions": [
+   "À quoi sert le bouton Simple/Détaillé ?",
+   "Comment afficher plus de détails sur un résultat ?",
+   "Quelles informations supplémentaires apparaissent en mode détaillé ?",
+   "Le réglage persiste-t-il après rafraîchissement ?",
+   "Est-ce que je peux basculer entre les deux vues facilement ?"
+  ]
+ },
  "confidentialite#quand-vous-visitez-le-site": {
   "mark": "1c46a6fa7bca",
   "questions": [
@@ -470,13 +500,13 @@
   ]
  },
  "confidentialite#quand-vous-partagez-un-résultat": {
-  "mark": "021ecd6b37bc",
+  "mark": "b052d1739c52",
   "questions": [
-   "Combien de temps le lien reste-il actif ?",
-   "Puis-je couper le partage quand je veux ?",
-   "Qu’est-ce qui est visible par la personne qui possède le lien ?",
-   "Les colonnes sensibles sont-elles exposées ?",
-   "Y a-t-il une option de téléchargement ?"
+   "Combien de temps l'URL reste-t-elle active ?",
+   "Puis-je annuler le partage à tout moment ?",
+   "Qu’est-ce que les visiteurs voient sur l’interface ?",
+   "Les champs privés du document sont-ils cachés ?",
+   "Est-il possible de télécharger les données depuis l’URL ?"
   ]
  },
  "confidentialite#quand-vous-ouvrez-un-compte": {
@@ -610,13 +640,13 @@
   ]
  },
  "confidentialite#ce-qui-est-gardé-sur-votre-appareil~2": {
-  "mark": "65bc25078542",
+  "mark": "ecef681b06af",
   "questions": [
-   "Quel cookie est créé quand je lance un essai ?",
-   "Combien de temps ce cookie reste-t-il actif ?",
-   "Mes données de visite guidée sont-elles envoyées au serveur ?",
-   "Y a-t-il de la publicité ou de la revente de mes infos ?",
-   "Le stockage du navigateur garde-t-il la trace de la visite guidée ?"
+   "Quel type de petit fichier est créé quand j’essaie le service ?",
+   "Combien de temps ce fichier reste-il valable ?",
+   "Est-ce que les infos sur la visite guidée sont envoyées au serveur ?",
+   "Mes préférences de lecture sont-elles conservées localement ?",
+   "Y a-t-il de la publicité ou de la revente de mes données ?"
   ]
  },
  "confidentialite#pays-de-traitement": {
@@ -780,13 +810,13 @@
   ]
  },
  "API#aller-plus-loin-avec-un-résultat~2": {
-  "mark": "85364640f733",
+  "mark": "7f1dd431c953",
   "questions": [
-   "Comment créer un lien en lecture seule ?",
-   "Combien de jours le lien reste-t-il actif ?",
-   "Que voit la personne qui ouvre le lien ?",
-   "Peut-on télécharger les données depuis le lien partagé ?",
-   "Comment désactiver le lien après l'avoir créé ?"
+   "Comment créer un URL en lecture seule ?",
+   "Est-ce que je peux annuler le partage d’un fichier ?",
+   "Quel endpoint permet d’obtenir les lignes d’un job ?",
+   "Y a-t-il une restriction sur le nombre de lignes retournées ?",
+   "Quel code d’erreur apparaît si je lance une analyse trop tôt ?"
   ]
  },
  "API#suivre-une-décision": {
@@ -1129,6 +1159,26 @@
    "Combien de questions types sont proposées selon l’activité ?"
   ]
  },
+ "01-PRD#f27-comprendre-un-chiffre": {
+  "mark": "c7e0ed0545eb",
+  "questions": [
+   "Comment savoir quelle valeur représente la majeure partie du total ?",
+   "Est-ce que je peux voir ce qui a fait varier les chiffres entre deux périodes ?",
+   "Le tableau indique-t-il les dates où les niveaux ont réellement changé ?",
+   "Peut-on visualiser les jours et heures où l’activité est la plus forte ?",
+   "Comment afficher une carte avec les lieux mentionnés dans mes données ?"
+  ]
+ },
+ "01-PRD#f28-la-preuve-partout-et-deux-niveaux-de-lecture": {
+  "mark": "ba8781f53b5e",
+  "questions": [
+   "En cliquant sur un élément du graphique, puis-je accéder aux lignes correspondantes ?",
+   "Le chiffre affiché se met-il à jour selon les lignes affichées ?",
+   "Est-ce que les colonnes privées restent invisibles même après le clic ?",
+   "Un lien partagé donne-t-il accès aux données brutes ?",
+   "Comment basculer entre la vue résumée et la vue complète ?"
+  ]
+ },
  "01-PRD#6-place-de-lia": {
   "mark": "d73dde6c42f4",
   "questions": [
@@ -1319,6 +1369,26 @@
    "Le cube évite-t-il de consommer le crédit de Railway à chaque filtre ?"
   ]
  },
+ "02-TRD#67-comprendre-un-chiffre": {
+  "mark": "93de01279373",
+  "questions": [
+   "Quel est le nombre maximal de colonnes affichées ?",
+   "Comment je sais si un jour se démarque ?",
+   "Quelle condition déclenche une alerte de rupture ?",
+   "Combien de jours au total peuvent être analysés ?",
+   "Quel taux de fausses alertes est accepté avant correction ?"
+  ]
+ },
+ "02-TRD#67-comprendre-un-chiffre~2": {
+  "mark": "4354db4a3214",
+  "questions": [
+   "Où sont stockées les lignes nettoyées ?",
+   "Quelle taille maximale peut atteindre un fichier lu par rows.py ?",
+   "Comment les noms de colonnes sont-ils obtenus ?",
+   "Combien de questions sont comparées dans le test de démonstration ?",
+   "Quelle réduction de taille obtient le script de carte ?"
+  ]
+ },
  "02-TRD#7-api": {
   "mark": "b45244a573f3",
   "questions": [
@@ -1340,23 +1410,23 @@
   ]
  },
  "02-TRD#7-api~3": {
-  "mark": "438fd50a00c4",
+  "mark": "5fe9969bbc65",
   "questions": [
-   "Quelle route donne le tableau de bord des 30 derniers jours ?",
-   "Comment lire les erreurs rencontrées par les visiteurs ?",
-   "Quelle URL sert à publier une annonce ?",
-   "Quel endpoint vérifie l’état de santé du service ?",
-   "Comment suivre une décision liée à une analyse ?"
+   "Comment récupérer les erreurs du navigateur ?",
+   "Quel endpoint donne le tableau de bord des 30 derniers jours ?",
+   "Quelle route permet de publier une nouvelle annonce ?",
+   "Quelles API sont réservées aux pages publiques ?",
+   "Comment lancer une session Google vérifiée ?"
   ]
  },
  "02-TRD#7-api~4": {
-  "mark": "abb7ffa5bd39",
+  "mark": "8c88e8f210ff",
   "questions": [
-   "Comment lancer la lecture d’une feuille Google publique ?",
-   "Quels statuts ma tâche peut-elle avoir ?",
-   "Comment éviter d’envoyer deux fois la même requête ?",
-   "Qu’est-ce qui est renvoyé quand il y a une erreur ?",
-   "Puis-je filtrer les colonnes avec n’importe quel opérateur ?"
+   "Quels sont les états possibles d’une tâche ?",
+   "Comment indiquer ce qui est attendu quand une tâche attend une révision ?",
+   "Quel en-tête empêche la création de doublons ?",
+   "À quoi ressemble le format d’erreur renvoyé ?",
+   "Pourquoi les filtres n’autorisent-ils pas de SQL libre ?"
   ]
  },
  "02-TRD#exécution-des-tâches": {
@@ -1660,13 +1730,13 @@
   ]
  },
  "04-UX-UI#graphiques": {
-  "mark": "981613745750",
+  "mark": "3d214b88287b",
   "questions": [
-   "Comment choisir les teintes pour les barres de données ?",
-   "Que faire si j’ai plus de cinq catégories à afficher ?",
-   "Quelle couleur s’applique quand il n’y a qu’une seule catégorie ?",
-   "Les contrastes respectent-ils les normes d’accessibilité ?",
-   "Les tests automatisés vérifient-ils la différenciation des teintes pour les déficients visuels ?"
+   "Combien de couleurs différentes sont prévues pour les séries ?",
+   "Quelle couleur est utilisée quand il n’y a qu’une seule série ?",
+   "Que se passe-t-il si on a plus de six séries ?",
+   "Quel contraste minimum est respecté entre texte et fond ?",
+   "Les palettes sont-elles testées pour les daltoniens ?"
   ]
  },
  "04-UX-UI#4-typographie": {
@@ -1779,26 +1849,6 @@
    "Le texte reste-t-il lisible quand je le grossis à deux fois sa taille ?"
   ]
  },
- "04-UX-UI#14-demandes-du-26-décembre-2026": {
-  "mark": "61d931f93ff4",
-  "questions": [
-   "Quel arrière-plan doit apparaître sur chaque écran ?",
-   "Comment la zone de connexion doit-elle être affichée avec un effet flou ?",
-   "Quel style de bas de page est prévu, couleur et liens ?",
-   "Combien de phases comporte la connexion et que montre chaque écran ?",
-   "Comment les indicateurs restants sont-ils représentés, forme et couleur ?"
-  ]
- },
- "04-UX-UI#14-demandes-du-26-décembre-2026~2": {
-  "mark": "8315eb7b7de4",
-  "questions": [
-   "À quoi ressemble la barre latérale du tableau de bord ?",
-   "Quelle couleur voit-je sur la carte de la courbe ?",
-   "Comment revenir à la page de connexion sur mon appareil ?",
-   "Quel bouton apparaît pour se connecter avec Google ?",
-   "Quand la visite guidée s’affiche-t-elle ?"
-  ]
- },
  "05-SCHEMA-BACKEND#1-ce-qui-est-stocké-et-où": {
   "mark": "4dddb69ab724",
   "questions": [
@@ -1860,13 +1910,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
-  "mark": "4cc2df756afb",
+  "mark": "5d91e12039ec",
   "questions": [
-   "Où sont rangés les fichiers d'une tâche ?",
-   "Quel format est utilisé pour le CSV exporté afin d'être compatible Excel français ?",
-   "Comment sont nommés les fichiers d'origine ?",
-   "Quel fichier indique la raison d'un échec ?",
-   "Quel document contient les modifications apportées aux cellules ?"
+   "Où sont placés les documents d’une tâche ?",
+   "Le nom d’origine du document apparaît-il dans le répertoire ?",
+   "Quel format exporté convient à Excel en français ?",
+   "Comment sont consignées les cellules modifiées ou les lignes supprimées ?",
+   "Quel fichier décrit les causes d’un plantage ?"
   ]
  },
  "05-SCHEMA-BACKEND#5-vie-dune-tâche": {

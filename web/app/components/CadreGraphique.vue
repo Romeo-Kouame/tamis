@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* Titre, unité et version en tableau, communs à tous les graphiques. Les lignes du tableau ne sont écrites que s'il est ouvert. */
-const { titre, detail, entetes, lignes, affiche = undefined, balise = 'h2' } = defineProps<{ balise?: 'h2' | 'h3', titre: string, detail: string, entetes: string[], lignes: () => string[][], affiche?: () => Affiche }>()
+const { titre, detail, entetes, lignes, affiche = undefined, balise = 'h2', ouvrir = undefined } = defineProps<{ /** Ouvre les lignes derrière une ligne du tableau. */ ouvrir?: (rang: number) => void, balise?: 'h2' | 'h3', titre: string, detail: string, entetes: string[], lignes: () => string[][], affiche?: () => Affiche }>()
 const tableau = ref(false)
 const image = ref<'' | 'encours' | 'faite' | 'echec'>('')
 let minuteur: ReturnType<typeof setTimeout> | undefined
@@ -54,7 +54,7 @@ onBeforeUnmount(() => {
     <CadreTableau v-if="tableau" :nom="`Tableau : ${titre}`" hauteur="440px">
       <table>
         <thead><tr><th v-for="(e, i) in entetes" :key="e" scope="col" :class="{ num: i }">{{ e }}</th></tr></thead>
-        <tbody><tr v-for="(l, i) in lignes()" :key="i"><th scope="row">{{ l[0] }}</th><td v-for="(c, j) in l.slice(1)" :key="j" class="num">{{ c }}</td></tr></tbody>
+        <tbody><tr v-for="(l, i) in lignes()" :key="i"><th scope="row"><button v-if="ouvrir" class="lien" type="button" :aria-label="`${l[0]} : voir les lignes`" @click="ouvrir(i)">{{ l[0] }}</button><template v-else>{{ l[0] }}</template></th><td v-for="(c, j) in l.slice(1)" :key="j" class="num">{{ c }}</td></tr></tbody>
       </table>
     </CadreTableau>
     <div v-else class="graphe"><slot /></div>

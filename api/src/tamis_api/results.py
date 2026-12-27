@@ -1,6 +1,8 @@
 """Ce qu'on fait d'un résultat : poser une question, comparer, partager un lien."""
 
 import json
+import tempfile
+import threading
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -19,23 +21,26 @@ from tamis_engine.ask import (
     suggestions,
 )
 from tamis_engine.compare import compare
+from tamis_engine.rows import UnknownField, find_rows
 
 from tamis_api.access import Anyone, RelayOnly, Services, Shared, address
 from tamis_api.assistant import PUBLIC_SHARE
-from tamis_api.errors import ApiError, not_found
+from tamis_api.errors import ApiError, invalid, not_found
 from tamis_api.explain import Question
-from tamis_api.jobs import completed
+from tamis_api.jobs import chosen_periods, completed
 from tamis_api.schemas import (
     CompareWith,
     CreatedShare,
     NewShare,
     ResultAnswer,
     ResultQuestion,
+    RowsPage,
+    RowsQuery,
     Share,
     SharedToken,
 )
 from tamis_api.security import SECRET, SHARE_PREFIX, digest, new_secret
-from tamis_api.storage import read
+from tamis_api.storage import Missing, read
 
 router = APIRouter()
 
@@ -153,6 +158,46 @@ def _choose(
     return chosen(reading, measure, by or None, order)
 
 
+# --- Les lignes derrière un chiffre ---
+
+_reading = threading.Lock()  # une lecture à la fois : le serveur a peu de mémoire
+
+
+@router.post("/jobs/{job_id}/rows", tags=["Analyses"], summary="Voir les lignes d'un chiffre")
+def job_rows(job_id: UUID, asked: RowsQuery, client: Anyone, shared: Shared) -> RowsPage:
+    """Les lignes propres que le tableau de bord a comptées, et la mesure recalculée sur elles :
+    `value` redonne le chiffre affiché. Les colonnes personnelles n'y sont jamais."""
+    completed(shared, client, job_id)
+    cube = json.loads(read(shared.storage, job_id, "cube.json"))
+    between = chosen_periods(cube["periods"], asked)
+    with _reading, tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "rows.parquet"
+        try:
+            shared.storage.fetch(job_id, path.name, path)
+        except Missing:
+            message = "Cette analyse est trop ancienne pour montrer ses lignes. Relancez-la."
+            raise ApiError(409, "no_rows", message) from None
+        try:
+            found = find_rows(
+                path,
+                cube,
+                filters=asked.filters,
+                between=between and (cube["periods"][between[0]], cube["periods"][between[1]]),
+                days=(asked.from_day, asked.to_day),
+                weekday=asked.weekday,
+                hour=asked.hour,
+                measure=asked.measure,
+                order=asked.order,
+                offset=asked.offset,
+                limit=asked.limit,
+            )
+        except UnknownField as error:
+            name = error.field[:50]
+            place = "measure" if asked.measure == error.field else f"filters.{name}"
+            raise invalid(place, "Ce fichier n'a pas cette mesure ou cette colonne.") from None
+    return RowsPage(**cube["rows"], **found)
+
+
 # --- Comparaison ---
 
 
@@ -239,7 +284,7 @@ def open_shared(asked: SharedToken, shared: Shared) -> dict[str, Any]:
         "name": row["file_name"],
         "expires_at": row["expires_at"],
         "result": _readable(files["result"]),
-        "cube": files["cube"],
+        "cube": _public(files["cube"]),
     }
 
 
@@ -247,6 +292,14 @@ SHOWN = (
     "source", "objective", "rows", "tests", "message", "answer", "texts", "quality", "corrections",
     "cleaning", "decisions", "findings", "skipped", "columns", "dashboard",
 )  # fmt: skip
+
+
+def _public(cube: dict[str, Any]) -> dict[str, Any]:
+    """Les totaux seulement. Les lignes restent à leur propriétaire, comme les longues listes
+    (articles, codes client) que le tableau de bord ne montrait pas."""
+    seen = {key: value for key, value in cube.items() if key != "rows"}
+    seen["shares"] = [part for part in cube.get("shares", []) if not part["wide"]]
+    return seen
 
 
 def _readable(result: dict[str, Any]) -> dict[str, Any]:

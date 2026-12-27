@@ -42,8 +42,9 @@ const aires = computed(() => role === 'mean' ? [] : morceaux.value.filter(m => m
 const fantome = computed(() => avant.value ? ligne(periodes.map((_, i) => i).filter(i => i >= avant.value![0] && i <= avant.value![1] && valeurs[i] !== null), choix![0] - avant.value[0]) : '')
 const axe = (v: number) => role === 'rate' ? `${nombre(v * 100)}\u00a0%` : court(v)
 const reperes = computed(() => {
-  const [de, a] = fenetre.value, saut = Math.ceil((a - de + 1) / 6)
-  return periodes.map((p, i) => ({ i, nom: periode(p, unite, true) })).filter(r => r.i >= de && r.i <= a && (r.i - de) % saut === 0)
+  const [de, a] = fenetre.value, noms = periodesCourtes(periodes, unite)
+  const saut = Math.ceil((a - de + 1) / (noms[0]!.length > 6 ? 4 : 6))
+  return noms.map((nom, i) => ({ i, nom })).filter(r => r.i >= de && r.i <= a && (r.i - de) % saut === 0)
 })
 const zone = useTemplateRef('zone')
 const survol = ref<number | null>(null)

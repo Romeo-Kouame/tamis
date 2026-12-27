@@ -184,7 +184,7 @@ const pale = (i: number) => (choix.length && !choix.includes(i)) || (actif.value
         <i v-if="bande" class="bande" :style="{ left: `${pt(bande[0]) - 3}px`, width: `${pt(bande[1]) - pt(bande[0]) + 6}px`, bottom: `${PIED}px` }" />
         <i v-for="b in fixes" :key="b.i" class="zero" :style="{ top: `${niveaux(b.i, b.rang).zero}px` }" />
         <i v-if="instant !== null" class="curseur" :style="{ left: `${pt(instant)}px`, bottom: `${PIED}px` }" />
-        <span class="bout petit">{{ periode(periodes[0]!, unite, true) }}</span><span class="bout fin petit">{{ periode(periodes.at(-1)!, unite, true) }}</span>
+        <span class="bout petit">{{ periodesCourtes(periodes, unite)[0] }}</span><span class="bout fin petit">{{ periodesCourtes(periodes, unite).at(-1) }}</span>
         <span v-if="instant !== null" class="date" :style="{ left: `${pt(instant)}px`, transform: `translateX(${-instant / (K - 1) * 100}%)` }">{{ periode(periodes[instant]!, unite) }}</span>
       </div>
       <div v-else-if="plan" class="fond num" aria-hidden="true">

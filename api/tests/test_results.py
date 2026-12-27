@@ -165,6 +165,9 @@ def test_a_shared_link(tamis: Tamis, sales: bytes) -> None:
     assert seen.status_code == 200
     assert set(seen.json()) == {"name", "expires_at", "result", "cube"}
     assert "07 01 02" not in seen.text  # la colonne personnelle ne sort pas
+    # Ni les lignes, ni les longues listes : seulement ce que le tableau de bord montrait.
+    assert "rows" not in seen.json()["cube"]
+    assert not any(part["wide"] for part in seen.json()["cube"]["shares"])
 
     # Un ami ne voit pas, ne remplace pas et ne coupe pas le lien d'un autre.
     for method in ("GET", "POST", "DELETE"):

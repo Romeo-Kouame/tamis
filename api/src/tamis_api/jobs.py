@@ -51,6 +51,7 @@ from tamis_api.schemas import (
     JobPage,
     QueryResult,
     QueryRow,
+    Selection,
     SheetAnswer,
     TypesAnswer,
 )
@@ -576,7 +577,7 @@ def query_job(job_id: UUID, asked: DashboardQuery, client: Anyone, shared: Share
         asked.measure,
         "t" if asked.by == "period" else asked.by,
         filters,
-        _period(cube["periods"], asked),
+        chosen_periods(cube["periods"], asked),
     )
     names = cube["periods"] if asked.by == "period" else dimensions.get(asked.by or "", [])
     role = measures[asked.measure]["role"]
@@ -592,7 +593,7 @@ def query_job(job_id: UUID, asked: DashboardQuery, client: Anyone, shared: Share
     )
 
 
-def _period(periods: list[str], asked: DashboardQuery) -> tuple[int, int] | None:
+def chosen_periods(periods: list[str], asked: Selection) -> tuple[int, int] | None:
     if asked.start is None and asked.end is None:
         return None
     for field, value in (("start", asked.start), ("end", asked.end)):

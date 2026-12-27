@@ -40,7 +40,7 @@ SKIPPED = re.compile(
     r"|critères de réussite.*|variables d'environnement|vérifications effectuées|parcours type"
     r"|services et limites vérifiées|test de mémoire réalisé|organisation du code|index"
     r"|ce qui n'a pas de table|composants|mise en page|écrans|états.*|contenu de .*|tests"
-    r"|f13.*|f14.*)$",
+    r"|f13.*|f14.*|(demandes|choix) du \d.*)$",
     re.IGNORECASE,
 )
 DOCUMENTS = {
