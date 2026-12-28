@@ -26,7 +26,7 @@ test('la connexion tient dans l\'écran, sans pied de page ni bouton flottant', 
   for (const [width, height] of [[1265, 551], [1366, 700], [1920, 950], [820, 1100], [390, 780], [360, 600]] as const) {
     await page.setViewportSize({ width, height })
     await aller('/connexion')
-    const bouton = (await page.getByRole('button', { name: 'Recevoir mon code' }).boundingBox())!
+    const bouton = (await page.getByRole('button', { name: 'Se connecter' }).boundingBox())!
     assert.ok(bouton.y + bouton.height < height, `${width} × ${height} : bouton visible`)
     assert.equal(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), 0, `${width} × ${height} : aucun défilement`)
   }
@@ -37,11 +37,10 @@ test('la connexion tient dans l\'écran, sans pied de page ni bouton flottant', 
 
 test('une erreur s\'efface seule après cinq secondes, sauf pendant sa lecture', async () => {
   await aller('/connexion')
-  await page.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await page.getByLabel('Email').fill('personne@exemple.test')
-  await page.getByLabel('Mot de passe').fill('un-mauvais-mot-de-passe')
+  await page.getByLabel('Mot de passe', { exact: true }).fill('un-mauvais-mot-de-passe')
   await page.keyboard.press('Enter')
-  const erreur = page.getByRole('alert').filter({ hasText: 'Identifiants incorrects.' })
+  const erreur = page.getByRole('alert').filter({ hasText: 'Adresse ou mot de passe incorrect.' })
   await erreur.waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), 0)
   await erreur.hover()
@@ -130,9 +129,8 @@ test('un message et une inscription arrivent au propriétaire, et une désinscri
   await page.getByText('Merci, c\'est noté.').waitFor()
 
   await aller('/connexion?suite=/messages')
-  await page.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await page.getByLabel('Email').fill(EMAIL)
-  await page.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
+  await page.getByLabel('Mot de passe', { exact: true }).fill(MOT_DE_PASSE)
   await page.keyboard.press('Enter')
   await page.getByRole('heading', { name: '1 message à lire' }).waitFor()
   assert.match((await page.getByRole('link', { name: 'Répondre à Awa Koné' }).getAttribute('href'))!, /^mailto:awa%40exemple\.test/)

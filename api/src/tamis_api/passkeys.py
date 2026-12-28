@@ -87,7 +87,12 @@ def entry(request: Request, member: Member, shared: Shared) -> Entry:
             " AND expires_at > now()",
             [member.id, digest(request.cookies.get(COOKIE, ""))],
         ).fetchall()[0]["n"]
-    return Entry(passkeys=[Passkey(**row) for row in rows], other_sessions=others)
+        choices = db.execute(
+            "SELECT password_hash IS NOT NULL AS has_password, mail_notices FROM clients"
+            " WHERE id = %s",
+            [member.id],
+        ).fetchall()[0]
+    return Entry(passkeys=[Passkey(**row) for row in rows], other_sessions=others, **choices)
 
 
 @router.post("/passkeys/options")

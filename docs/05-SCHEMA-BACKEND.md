@@ -34,6 +34,7 @@ erDiagram
   clients  ||--o{ jobs : "lance"
   clients  ||--o{ sessions : "ouvre"
   clients  ||--o{ passkeys : "entre avec"
+  clients  ||--o{ notices : "reçoit"
   clients  ||--o{ usage_daily : "consomme"
   clients  ||--o{ recipes : "retient"
   clients  ||--o{ followups : "suit"
@@ -49,11 +50,11 @@ erDiagram
 
 | Table | Une ligne représente | Points importants |
 |---|---|---|
-| `clients` | Le propriétaire, une clé API **ou** un compte (`owner`, `key`, `account`) | Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse et un quota, sans mot de passe. |
+| `clients` | Le propriétaire, une clé API **ou** un compte (`owner`, `key`, `account`) | Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse, un quota et un mot de passe haché, facultatif. |
 | `sessions` | Une connexion à l'interface | Expire après 12 heures. `lasting` : 90 jours prolongés à chaque visite, un an au plus. La supprimer déconnecte. |
 | `login_codes` | Un code de connexion envoyé | Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes |
 | `accounts_daily` | Les analyses de tous les comptes pour un jour | Un total, sans adresse. Il ne baisse pas quand un compte est supprimé |
-| `login_failures` | Un échec de connexion | Adresse IP hachée avec une clé secrète, effacée après 24 heures |
+| `login_failures` | Un échec de connexion | Adresse hachée avec une clé secrète, effacée après 24 heures |
 | `jobs` | Une analyse | État, étape, options, empreinte du fichier, scores, dates. `reruns` : fois où elle a été refaite, 10 au plus |
 | `job_reviews` | Une réponse de validation | Une seule par type : feuille, réunion, types, corrections. Remplacée quand l'analyse est refaite |
 | `recipes` | Les choix retenus pour une famille de fichiers | Noms de colonnes, types et réponses ; une fusion n'est gardée que par son empreinte. 20 au plus par client |
@@ -72,6 +73,7 @@ erDiagram
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 | `visits_sources` | Les visites d'un jour venues d'une famille de sites | Un mot d'une liste fermée (`whatsapp`, `search`…), jamais une adresse |
+| `notices` | Un avis à un compte | Deux nombres et une date, lus par cette personne seulement |
 | `passkeys` | Une clé d'accès | Clé publique seulement, 10 au plus par client ; absente des sauvegardes |
 | `passkey_challenges` | Un défi envoyé à un appareil | Empreinte seulement, une seule utilisation, 5 minutes |
 
@@ -134,7 +136,7 @@ Si une étape échoue, tout est annulé, y compris le compteur. Le fichier déj�
 
 ### Propriétaire
 
-1. Le compte est créé en ligne de commande. Le mot de passe est haché avec Argon2id.
+1. Le compte est créé en ligne de commande. Le mot de passe est haché avec Argon2id. Un déclencheur refuse que l'application le change.
 2. À la connexion, l'API compte les échecs de l'adresse IP. Au-delà de 5 en 15 minutes : `429`.
 3. Email inconnu ou mot de passe faux : même message et même durée, grâce à un hachage fictif.
 4. En cas de succès, l'API crée un jeton aléatoire de 256 bits. Le navigateur le garde en cookie ; la base n'en garde que l'empreinte.
@@ -145,7 +147,7 @@ L'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le rel
 
 1. L'API crée un code à 6 chiffres et n'en garde que l'empreinte, calculée avec un secret du serveur : la base seule ne permet pas de le deviner.
 2. Chaque essai est compté **avant** la comparaison. Au cinquième, le code ne sert plus.
-3. Un code juste ouvre une session. S'il n'y a pas encore de compte, il est créé dans la même transaction, avec l'accord de la personne. 500 comptes au plus.
+3. Un code juste ouvre une session, puis la personne choisit son mot de passe. Les fois suivantes, l'adresse et le mot de passe suffisent, avec les mêmes contrôles que pour le propriétaire. S'il n'y a pas encore de compte, il est créé dans la même transaction, avec l'accord de la personne. 500 comptes au plus.
 4. Une adresse vérifiée par Google suit le même chemin, sans code. Rien de plus n'est gardé : ni nom, ni photo, ni identifiant Google.
 5. Bloquer un compte remplit `revoked_at` et supprime ses sessions. Le supprimer efface aussi ses analyses et ses fichiers.
 
@@ -176,7 +178,8 @@ Au début de chaque transaction, l'API indique le client avec `set_config('app.c
 | Clés | Voir, créer, renommer, changer le quota, révoquer | Voir la sienne |
 | Consommation | Voir celle de tous | Voir la sienne |
 | Lien de partage de ses analyses | Créer, voir, couper | Créer, voir, couper |
-| Comptes | Voir l'adresse et la consommation, bloquer, supprimer | Un compte : voir et supprimer le sien |
+| Comptes | Voir l'adresse et la consommation, changer le quota, bloquer, supprimer | Un compte : voir et supprimer le sien |
+| Avis | Écrire, par un changement de quota | Un compte : lire les siens |
 | Demandes de clé | Voir, effacer | **Rien** |
 
 **Limite à connaître** : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.
@@ -194,6 +197,7 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Sessions et jetons expirés, échecs de connexion | 24 heures au plus après expiration |
 | Comptes | Jusqu'à leur suppression, ou un an sans connexion |
 | Codes de connexion | 10 minutes utiles, effacés par la purge après un jour |
+| Avis | 90 jours |
 | Clés d'accès | Jusqu'à leur retrait, ou la suppression du compte |
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
 | Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |

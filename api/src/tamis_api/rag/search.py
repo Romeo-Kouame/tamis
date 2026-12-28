@@ -22,7 +22,7 @@ from tamis_engine.columns import plain_name
 from tamis_api.rag.vectors import STOP, Words
 
 HERE = Path(__file__).parent
-K1, B = 2.0, 0.6  # réglages de BM25, avec une pénalité modérée pour les longs passages
+K1, B = 2.0, 0.8  # réglages de BM25, avec une pénalité modérée pour les longs passages
 TITLE_WEIGHT = 4  # le titre résume le passage : ses mots comptent plus
 # Réglés sur les questions de réglage, puis vérifiés sur d'autres : `scripts/rag.py mesurer`.
 FUSION, DEPTH = 5, 50  # constante de RRF : petite, les premiers rangs comptent plus ; et rangs lus

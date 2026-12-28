@@ -39,6 +39,8 @@ export const clePossible = () => isSecureContext && typeof PublicKeyCredential !
 /** L'appareil lui-même sait reconnaître une empreinte, un visage ou un code. */
 export const lecteurPresent = () => clePossible() ? PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(() => false) : Promise.resolve(false)
 
+/** Ce qui ouvre le compte, et ses choix. */
+export interface Acces { passkeys: CleAcces[], other_sessions: number, has_password: boolean, mail_notices: boolean }
 export interface CleAcces { id: string, name: string, created_at: string, last_used_at: string | null }
 /** Fenêtre fermée ou délai dépassé : ce n'est pas une panne, rien n'est à signaler. */
 export const cleAnnulee = (e: unknown) => e instanceof DOMException && ['NotAllowedError', 'AbortError'].includes(e.name)

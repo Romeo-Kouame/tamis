@@ -12,9 +12,9 @@ useSeoMeta({ title: 'Conditions d\'utilisation', description: 'Ce que Tamis prop
     <h2 id="compte">Règles des comptes</h2>
     <ul>
       <li>Il faut avoir <mark>16 ans, ou l'accord de ses parents</mark>.</li>
-      <li>Un compte par personne, avec une adresse qui vous appartient. Ne donnez votre code de connexion, ni le lien qui l'accompagne, à personne.</li>
+      <li>Un compte par personne, avec une adresse qui vous appartient. Ne donnez votre mot de passe, un code reçu ou le lien qui l'accompagne à personne.</li>
       <li>N'envoyez que des fichiers que vous avez le droit d'utiliser.</li>
-      <li>Le nombre d'analyses est limité à <mark>5 par jour</mark>. Une limite commune à tous les comptes, 30 par jour, protège le serveur : les jours chargés, une analyse peut être refusée plus tôt.</li>
+      <li>Le nombre d'analyses est limité à <mark>5 par jour</mark>. L'auteur peut changer ce nombre pour un compte, qui en est prévenu. Une limite commune à tous les comptes, 30 par jour plus ce qu'il accorde en plus, protège le serveur : les jours chargés, une analyse peut être refusée plus tôt.</li>
       <li>Un compte utilisé pour nuire au service, ou pour contourner ces limites, peut être bloqué ou supprimé.</li>
       <li>Vous pouvez supprimer votre compte à tout moment, depuis la page « Mon compte ». Gardez une copie de vos résultats : ils sont effacés au bout de 7 jours.</li>
     </ul>

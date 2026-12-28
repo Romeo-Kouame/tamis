@@ -23,7 +23,7 @@ from tamis_api.rag.search import Passage, open_index, terms
 router = APIRouter(include_in_schema=False)
 
 MAX_ANSWER = 900
-GIVEN = 7  # passages lus par l'IA : assez pour trouver, assez peu pour tenir dans le quota
+GIVEN = 8  # passages lus par l'IA : assez pour trouver, assez peu pour tenir dans le quota
 OWN = 4  # dont ceux de la recherche principale, quand la question en suit une autre
 SHOWN = 3  # passages montrés au visiteur
 INTRODUCTION = "fiche#à-quoi-sert-tamis"

@@ -13,7 +13,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from tamis_api.assistant import Helper, open_helper
 from tamis_api.config import Settings
-from tamis_api.database import Database
+from tamis_api.database import Connection, Database
 from tamis_api.dispatcher import Dispatcher
 from tamis_api.errors import ApiError
 from tamis_api.security import FILE_PREFIX, KEY_PREFIX, SECRET, RateLimiter, digest
@@ -49,6 +49,7 @@ class Services:
         self.codes = RateLimiter(10, 3600)
         self.code_checks = RateLimiter(30, 3600)
         self.passkeys = RateLimiter(60, 3600)
+        self.passwords = RateLimiter(10, 3600)
         self.sheets = RateLimiter(30, 3600)
         self.postgres = RateLimiter(20, 3600)
         self.postgres_turn = asyncio.Semaphore(1)  # une base lue à la fois : peu de mémoire
@@ -106,6 +107,17 @@ def limit(limiter: RateLimiter, identity: str) -> None:
         raise ApiError(
             429, "too_many_requests", "Trop de requêtes. Patientez.", {"Retry-After": str(wait)}
         )
+
+
+def shared_limit(db: Connection, settings: Settings) -> int:
+    """Analyses par jour, tous comptes réunis. Ce que le propriétaire accorde en plus à quelqu'un
+    s'y ajoute : sinon, son nombre plus grand ne servirait à rien."""
+    extra = db.execute(
+        "SELECT coalesce(sum(greatest(daily_quota - %s, 0)), 0)::int AS n FROM clients"
+        " WHERE kind = 'account' AND revoked_at IS NULL",
+        [settings.account_daily_jobs],
+    ).fetchall()[0]["n"]
+    return settings.accounts_daily_jobs + int(extra)
 
 
 def unauthorized() -> ApiError:

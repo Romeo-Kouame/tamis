@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test'
 import { type Browser, chromium, type Page } from 'playwright-core'
 
 const { SITE = 'http://localhost:3111', EMAIL = 'moi@exemple.test', MOT_DE_PASSE = 'mot-de-passe-test' } = process.env
-const AWA = 'awa@exemple.test', KOFFI = 'koffi@gmail.com'
+const AWA = 'awa@exemple.test', KOFFI = 'koffi@gmail.com', MANGUE = 'une mangue bien mûre', PAPAYE = 'une papaye bien mûre'
 let navigateur: Browser, page: Page, boite: Server, google: ServeurHttp
 const erreurs: string[] = [], messages: string[] = []
 
@@ -88,11 +88,13 @@ after(async () => {
   boite?.close()
   google?.close()
 })
+const mot = (p: Page, nom = 'Mot de passe') => p.getByLabel(nom, { exact: true })
 const tient = () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
 const menu = (p: Page) => p.getByRole('navigation', { name: 'Menu principal' })
 
 test('un code reçu par e-mail ouvre un compte, une fois les règles acceptées', async () => {
   await page.goto(`${SITE}/connexion?suite=/analyses/nouvelle`)
+  await page.getByRole('button', { name: 'Créer un compte' }).click()
   await page.getByLabel('Email').fill(AWA)
   await page.getByRole('button', { name: 'Recevoir mon code' }).click()
   await page.getByRole('heading', { name: 'Regardez vos e-mails' }).waitFor()
@@ -102,20 +104,18 @@ test('un code reçu par e-mail ouvre un compte, une fois les règles acceptées'
   // Le navigateur ne connaît pas le code : il n'est que dans l'e-mail.
   assert.ok(!(await page.content()).includes(code))
   await page.getByLabel('Code').fill(code === '000000' ? '000001' : '000000')
-  await page.getByRole('button', { name: 'Ouvrir mon espace' }).click()
+  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   await page.getByText('Code faux ou expiré.').waitFor()
   await page.getByLabel('Code').fill(`${code.slice(0, 3)} ${code.slice(3)}`)
   await page.keyboard.press('Enter')
   await page.getByRole('heading', { name: 'Une dernière chose' }).waitFor()
   assert.equal(await tient(), 0)
+  await mot(page).fill(MANGUE)
   // Sans accord, rien ne se crée.
   await page.getByRole('button', { name: 'Créer mon compte' }).click()
   assert.equal(new URL(page.url()).pathname, '/connexion')
   await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: 'Créer mon compte' }).click()
-  await page.getByRole('heading', { name: 'Plus vite la prochaine fois' }).waitFor()
-  assert.equal(await tient(), 0)
-  await page.getByRole('button', { name: 'Activer' }).click()
   await page.waitForURL(u => u.pathname === '/analyses/nouvelle')
   await page.getByText('Il vous reste 5\u00a0analyses aujourd\'hui.').waitFor()
   const cookie = (await page.context().cookies()).find(c => c.name === 'tamis_session')!
@@ -184,15 +184,48 @@ test('les pages du propriétaire restent fermées à un compte', async () => {
   assert.equal(await page.evaluate(() => fetch('/api/v1/accounts').then(r => r.status)), 403)
 })
 
-test('le propriétaire voit le compte, le bloque, puis le débloque', async () => {
+test('le propriétaire change le nombre d\'analyses, et la personne est prévenue deux fois', async () => {
   const chef = await onglet()
   await chef.goto(`${SITE}/connexion?suite=/comptes`)
-  await chef.getByRole('button', { name: 'J\'ai un mot de passe' }).click()
   await chef.getByLabel('Email').fill(EMAIL)
-  await chef.getByLabel('Mot de passe').fill(MOT_DE_PASSE)
+  await mot(chef).fill(MOT_DE_PASSE)
   await chef.keyboard.press('Enter')
   await chef.getByRole('heading', { name: AWA }).waitFor()
   await chef.getByText('1 sur 5 aujourd\'hui').waitFor()
+  const changer = async (n: string) => {
+    await chef.getByRole('button', { name: `Changer le nombre d'analyses de ${AWA}` }).click()
+    await chef.getByLabel(/^Nombre d'analyses/).fill(n)
+    await chef.getByRole('button', { name: 'Enregistrer et prévenir' }).click()
+    await chef.getByText(`${AWA} a maintenant ${n}\u00a0analyses par jour.`).waitFor()
+  }
+  await changer('12')
+  await chef.getByText('dans son espace et dans sa boîte mail').waitFor()
+  await chef.getByText('1 sur 12 aujourd\'hui').waitFor()
+  assert.equal(messages.length, 2)
+  assert.match(messages[1]!, /^To: .*awa@exemple\.test/m)
+  assert.match(messages[1]!, /compte#preferences/)
+  await page.goto(`${SITE}/analyses`)
+  await page.getByRole('button', { name: 'Vos avis, 1 nouveau' }).click()
+  await page.getByText('Vous avez maintenant 12\u00a0analyses par jour. Avant, c\'était 5.').waitFor()
+  // Elle ne veut plus d'e-mail : l'avis suivant reste dans son espace.
+  await page.goto(`${SITE}/compte`)
+  await page.getByRole('button', { name: 'Vos avis', exact: true }).waitFor()
+  await page.locator('main').getByText('Il vous reste 11\u00a0analyses aujourd\'hui').waitFor()
+  const accord = page.getByRole('checkbox', { name: /^Avis par e-mail/ }), garde = page.waitForResponse(r => r.url().endsWith('/notices/mail'))
+  await accord.uncheck()
+  assert.equal((await garde).status(), 204)
+  await changer('5')
+  await chef.getByText('a choisi de ne pas en recevoir').waitFor()
+  assert.equal(messages.length, 2)
+  await chef.context().close()
+})
+
+test('le propriétaire bloque le compte, puis le débloque', async () => {
+  const chef = await onglet()
+  await chef.goto(`${SITE}/connexion?suite=/comptes`)
+  await chef.getByLabel('Email').fill(EMAIL)
+  await mot(chef).fill(MOT_DE_PASSE)
+  await chef.keyboard.press('Enter')
   await chef.getByRole('button', { name: `Bloquer ${AWA}` }).click()
   await chef.getByText('Bloqué', { exact: true }).waitFor()
   await page.goto(`${SITE}/compte`)
@@ -202,18 +235,41 @@ test('le propriétaire voit le compte, le bloque, puis le débloque', async () =
   await chef.context().close()
 })
 
-test('on revient d\'un geste, avec son empreinte', async () => {
-  // Cet appareil connaît l'adresse : rien à taper, aucun e-mail à attendre.
-  await page.getByRole('button', { name: /^Continuer/ }).getByText(AWA).waitFor()
+test('au retour, l\'adresse est déjà écrite : il ne manque que le mot de passe', async () => {
+  assert.equal(await page.getByLabel('Email').inputValue(), AWA)
+  assert.equal(await mot(page).evaluate(c => c === document.activeElement), true)
   assert.equal(await tient(), 0)
-  await page.getByRole('button', { name: /^Continuer/ }).click()
+  await page.keyboard.type('un mauvais mot de passe')
+  await page.keyboard.press('Enter')
+  await page.getByText('Adresse ou mot de passe incorrect.').waitFor()
+  assert.equal(await tient(), 0)
+  assert.equal(await page.getByLabel('Email').inputValue(), AWA)
+  await mot(page).fill(MANGUE)
+  await page.keyboard.press('Enter')
   await page.waitForURL(u => u.pathname === '/compte')
-  assert.equal(messages.length, 1)
+  assert.equal(messages.length, 2)
+})
+
+test('on change son mot de passe, et une clé d\'accès le remplace', async () => {
+  await page.getByRole('button', { name: 'Changer mon mot de passe' }).click()
+  await mot(page, 'Mot de passe actuel').fill('ce n\'est pas lui')
+  await mot(page, 'Nouveau mot de passe').fill(PAPAYE)
+  await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+  await page.getByText('Le mot de passe actuel est incorrect.').waitFor()
+  await mot(page, 'Mot de passe actuel').fill(MANGUE)
+  await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+  await page.getByText('Mot de passe changé.').waitFor()
+  await page.getByRole('button', { name: 'Ajouter une clé' }).click()
+  await page.getByRole('button', { name: /^Retirer la clé/ }).waitFor()
+  await page.getByRole('button', { name: 'Fermer ma session' }).click()
+  await page.waitForURL(u => u.pathname === '/')
+  await page.goto(`${SITE}/connexion?suite=/compte`)
+  await page.getByRole('button', { name: 'Clé d\'accès' }).click()
+  await page.waitForURL(u => u.pathname === '/compte')
   await page.getByRole('button', { name: /^Retirer la clé/ }).click()
   await page.getByText('Clé retirée').waitFor()
   await page.getByRole('button', { name: 'Fermer ma session' }).click()
   await page.waitForURL(u => u.pathname === '/')
-  await page.goto(`${SITE}/connexion?suite=/compte`)
 })
 
 test('Google ouvre un compte, et une adresse qu\'il ne gère pas passe par un code', async () => {
@@ -246,11 +302,14 @@ test('Google ouvre un compte, et une adresse qu\'il ne gère pas passe par un co
   await q.context().close()
 })
 
-test('le lien de l\'e-mail évite de recopier le code, puis on supprime son compte', async () => {
-  await page.getByRole('button', { name: /^Continuer/ }).click()
+test('un mot de passe oublié se remplace par e-mail, puis on supprime son compte', async () => {
+  await page.goto(`${SITE}/connexion?suite=/compte`)
+  await page.getByRole('button', { name: 'Mot de passe oublié' }).click()
+  assert.equal(await page.getByLabel('Email').inputValue(), AWA)
+  await page.getByRole('button', { name: 'Recevoir mon code' }).click()
   assert.equal(await page.getByRole('button', { name: /^Renvoyer le code dans \d+/ }).isDisabled(), true)
-  await dernierCode(2)
-  const lien = /http:\/\/localhost:3111\/connexion#\S+/.exec(messages[1]!.replace(/=\r\n/g, '').replace(/=3D/g, '='))![0]
+  await dernierCode(3)
+  const lien = /http:\/\/localhost:3111\/connexion#\S+/.exec(messages[2]!.replace(/=\r\n/g, '').replace(/=3D/g, '='))![0]
   // Ouvert ailleurs, sur un appareil partagé : l'adresse est montrée avant d'entrer, et n'est pas retenue.
   const autre = await onglet()
   await autre.goto(lien)
@@ -258,15 +317,15 @@ test('le lien de l\'e-mail évite de recopier le code, puis on supprime son comp
   assert.equal(new URL(autre.url()).hash, '')
   await autre.getByRole('checkbox', { name: 'Rester connecté' }).uncheck()
   await autre.getByRole('button', { name: 'Ouvrir mon espace' }).click()
+  await autre.getByRole('heading', { name: 'Votre mot de passe' }).waitFor()
+  await mot(autre).fill(MANGUE)
+  await autre.keyboard.press('Enter')
   await autre.waitForURL(u => u.pathname === '/analyses')
   assert.equal((await autre.context().cookies()).find(c => c.name === 'tamis_session')!.expires, -1)
   assert.equal(await autre.evaluate(() => localStorage.getItem('tamis-connu')), null)
   await page.goto(`${SITE}/connexion?suite=/compte`)
-  await page.getByRole('button', { name: /^Continuer/ }).click()
-  await page.getByLabel('Code').fill(await dernierCode(3))
+  await mot(page).fill(MANGUE)
   await page.keyboard.press('Enter')
-  await page.getByRole('button', { name: 'Plus tard' }).click()
-  // Le compte existe déjà : les règles ne sont pas redemandées.
   await page.waitForURL(u => u.pathname === '/compte')
   await page.getByRole('button', { name: 'Déconnecter' }).click()
   await page.getByText('Vos autres appareils sont déconnectés.').waitFor()

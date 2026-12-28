@@ -24,7 +24,7 @@ export const FREQUENTES: Frequente[] = [
     reponse: 'Il vous faut une clé d\'API, gratuite. Demandez-la avec le formulaire du site. Vous envoyez ensuite votre fichier avec le script Python fourni. En attendant, la démo montre le résultat sur des ventes fictives.',
     page: '/demander-une-cle',
     compte: {
-      reponse: 'Ouvrez la page Connexion et donnez votre e-mail : un code arrive, et votre espace s\'ouvre. Vous y envoyez votre fichier, 5 fois par jour. Pour appeler Tamis depuis un programme, demandez plutôt une clé d\'API, gratuite elle aussi.',
+      reponse: 'Ouvrez la page Connexion et créez un compte : un code vérifie votre e-mail, puis vous choisissez un mot de passe. Vous y envoyez votre fichier, 5 fois par jour. Pour appeler Tamis depuis un programme, demandez plutôt une clé d\'API, gratuite elle aussi.',
       page: '/connexion',
     },
   },

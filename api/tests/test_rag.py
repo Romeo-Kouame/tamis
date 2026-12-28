@@ -33,9 +33,9 @@ def test_every_card_leads_to_a_page() -> None:
 
 @pytest.mark.parametrize(("name", "least"), [("rag_questions", 0.9), ("rag_control", 0.9)])
 def test_the_right_source_is_found(name: str, least: float) -> None:
-    """La bonne source est parmi les 7 passages envoyés à l'IA. Contrôle : jamais servi à régler."""
+    """La bonne source est parmi les 8 passages envoyés à l'IA. Contrôle : jamais servi à régler."""
     ranks = rag.measure(open_index(), name)["les deux (RRF)"]
-    assert rag.share(ranks, 7) >= least
+    assert rag.share(ranks, 8) >= least
 
 
 def test_words_lose_accents_and_endings() -> None:

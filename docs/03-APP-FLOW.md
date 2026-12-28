@@ -39,7 +39,7 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
 **Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages. « Comparer » et « Décisions suivies » s'ouvrent depuis Analyses. Sur ordinateur, dans ses pages privées, ce menu passe dans une barre sur le côté, avec Suivi, « Voir le site » et « Nouvelle analyse ».
-**Menu d'un compte** : Analyses, Suivi, Démo. À droite, dans cet ordre : « Nouvelle analyse », le thème et, tout au bout, la pastille du compte. Elle ouvre l'adresse, le nombre d'analyses restantes, « Mon compte » et « Déconnexion ». « Comparer » n'a pas d'onglet : il s'ouvre depuis la page Analyses dès que deux analyses sont terminées, et depuis chaque résultat.
+**Menu d'un compte** : Analyses, Suivi, Démo. À droite, dans cet ordre : « Nouvelle analyse », le thème, la cloche des avis et, tout au bout, la pastille du compte. Elle ouvre l'adresse, le nombre d'analyses restantes, « Mon compte » et « Déconnexion ». « Comparer » n'a pas d'onglet : il s'ouvre depuis la page Analyses dès que deux analyses sont terminées, et depuis chaque résultat.
 **Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
 
 **Annonce** : un bandeau sous le menu de toutes les pages, quand le propriétaire en a publié une. « Fermer » la fait disparaître sur cet appareil ; la suivante s'affichera.
@@ -52,7 +52,7 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 Recruteur     : Accueil -> Démo -> Étude de cas -> Contact
 Propriétaire  : Connexion -> Analyses -> Nouvelle -> Vérification
                 -> Corrections -> Résultat -> Export
-Compte        : Connexion -> code reçu par e-mail -> Nouvelle -> Résultat
+Compte        : Connexion -> Nouvelle -> Résultat
 Ami ou projet : reçoit une clé -> Documentation -> appels API
 ```
 
@@ -88,44 +88,42 @@ Contient un exemple complet en `curl` et en Python, les états d'une tâche, les
 
 ### 3.4 Connexion
 
-Par e-mail, si les comptes sont ouverts :
+Avec son mot de passe :
+
+| Action ou situation | Résultat |
+|---|---|
+| Retour sur un appareil connu | « Bon retour » : l'adresse est déjà écrite, le curseur attend dans le mot de passe |
+| Adresse et mot de passe justes | Ouvre la page demandée au départ, sinon `/analyses`, ou `/tableau-de-bord` pour le propriétaire |
+| Adresse ou mot de passe faux | « Adresse ou mot de passe incorrect. » L'adresse reste écrite, et la page propose de choisir un mot de passe |
+| 5 échecs en 15 minutes | « Trop de tentatives. Réessayez dans 15 minutes. » |
+| L'œil, dans le champ | Montre ou cache ce qui est écrit |
+| « Mot de passe oublié ? » | Un code arrive par e-mail, puis on choisit un nouveau mot de passe. Celui du propriétaire se change en ligne de commande |
+| Personne qui entrait avant par un code | « On entre maintenant avec un mot de passe. » et un lien pour choisir le sien |
+| Serveur en veille | « Démarrage du serveur… », avec nouvelles tentatives automatiques pendant 1 minute |
+
+Avec « Créer un compte », si les comptes sont ouverts :
 
 | Action ou situation | Résultat |
 |---|---|
 | « Recevoir mon code » | Un code à 6 chiffres et un lien partent à cette adresse ; la page demande le code |
 | Lien de l'e-mail | Montre l'adresse et « Ouvrir mon espace » ; un clic suffit |
-| Code juste, compte existant | Ouvre la page demandée au départ, sinon `/analyses` |
-| Code juste, première fois | Demande d'accepter les conditions et de confirmer l'âge, puis « Créer mon compte » |
+| Code juste, première fois | Demande un mot de passe, l'accord sur les conditions et l'âge, puis « Créer mon compte » |
+| Code juste, compte existant | Demande un nouveau mot de passe ; on peut garder l'actuel |
 | Code faux ou expiré | « Code faux ou expiré », sans quitter l'écran ; 5 essais par code |
 | « Renvoyer le code » | Le bouton est visible tout de suite et s'active au bout de 45 secondes |
 | Plus de 5 codes en une heure | « Trop de codes demandés. Réessayez plus tard. » |
 | Compte bloqué | Le dit et renvoie vers la page Contact |
-| « J'ai un mot de passe » | Montre la connexion du propriétaire |
 
-Sans attendre d'e-mail :
+Sans mot de passe :
 
 | Action ou situation | Résultat |
 |---|---|
-| Retour sur un appareil connu | « Bon retour » et un seul bouton, « Continuer », qui reprend la dernière façon d'entrer |
-| « Utiliser une autre adresse » | L'appareil oublie l'ancienne adresse |
 | « Continuer avec Google » | Choix du compte chez Google, puis retour ; les règles sont demandées la première fois |
 | Adresse que Google ne gère pas | Retour au formulaire, adresse déjà écrite : un code la confirme |
 | « Clé d'accès » | L'appareil demande l'empreinte, le visage ou son code, puis l'espace s'ouvre |
-| Entrée par code, sur un appareil avec lecteur | Propose une clé d'accès ; « Plus tard » ne la propose plus |
 | Session encore ouverte | L'en-tête montre le compte sur toutes les pages, et la connexion mène à l'espace |
 
-Par mot de passe :
-
-| Action ou situation | Résultat |
-|---|---|
-| Identifiants corrects | Ouvre la page demandée au départ, sinon `/tableau-de-bord` |
-| Email ou mot de passe faux | « Identifiants incorrects. » L'email reste rempli. |
-| 5 échecs en 15 minutes | « Trop de tentatives. Réessayez plus tard. » |
-| Serveur en veille | « Démarrage du serveur… », avec nouvelles tentatives automatiques pendant 1 minute |
-
 La page tient dans l'écran, sans défilement, pied de page ni bouton flottant.
-
-Il n'y a pas de lien « Mot de passe oublié » : seul le propriétaire a un mot de passe, et il le change en ligne de commande.
 
 ### 3.5 Assistant
 
@@ -350,6 +348,7 @@ Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une 
 |---|---|
 | Ouverture de la page | Nombre de comptes, analyses du jour sur 30, puis la liste : adresse, dates, analyses du jour |
 | Comptes fermés | La page explique le réglage qui manque |
+| « Changer », à côté du nombre d'analyses | Une fenêtre : de 1 à 100 par jour, avec le message que la personne recevra. « Enregistrer et prévenir » dit ensuite si l'e-mail est parti |
 | « Bloquer » | La personne est déconnectée aussitôt et ne peut plus entrer ; « Débloquer » annule |
 | « Supprimer » | Confirmation, puis effacement du compte, de ses analyses et de ses fichiers |
 
@@ -382,6 +381,9 @@ Première page du propriétaire après sa connexion.
 |---|---|
 | Ouverture de la page | Le profil, puis une ligne par réglage : utilisation du jour, préférences, données gardées, aide. La liste des rubriques reste à gauche sur ordinateur |
 | « Ajouter une clé » | L'appareil demande l'empreinte, le visage ou son code ; la clé s'ajoute à la liste, avec « Retirer » |
+| Cloche, dans l'en-tête | Compte les avis non lus ; l'ouvrir les montre et les marque comme lus |
+| « Changer » ou « Choisir », sur la ligne « Mot de passe » | Demande l'ancien s'il existe, puis le nouveau. Les autres appareils sont déconnectés |
+| « Avis par e-mail », dans Préférences | Décochée, les avis n'arrivent plus que dans l'espace |
 | « Déconnecter », sur la ligne « Autres appareils » | Ferme toutes les autres sessions ; celle-ci reste ouverte |
 | « Supprimer mon compte », dans la « Zone dangereuse », tout en bas | Il faut recopier « supprimer » pour confirmer. Effacement immédiat et retour à l'accueil |
 

@@ -581,6 +581,8 @@ class Passkey(BaseModel):
 class Entry(BaseModel):
     passkeys: list[Passkey]
     other_sessions: int
+    has_password: bool
+    mail_notices: bool
 
 
 class Account(BaseModel):
@@ -606,6 +608,36 @@ class Block(Input):
 class Login(Input):
     email: str = Field(max_length=254)
     password: str = Field(max_length=200)
+    remember: bool = Field(default=False, description="Rester connecté. Comptes seulement.")
+
+
+class NewPassword(Input):
+    password: str = Field(min_length=10, max_length=200)
+    current: str | None = Field(default=None, max_length=200)
+
+
+class NewQuota(Input):
+    daily_quota: Annotated[int, Field(ge=1, le=100)]
+
+
+class QuotaChange(BaseModel):
+    email: str
+    before: int
+    after: int
+    mail: bool = Field(description="Le compte accepte d'être prévenu par e-mail.")
+
+
+class Notice(BaseModel):
+    id: UUID
+    kind: str
+    before: int
+    after: int
+    created_at: datetime
+    read: bool
+
+
+class MailChoice(Input):
+    mail: bool
 
 
 class FileTokenRequest(Input):

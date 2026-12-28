@@ -32,6 +32,13 @@ async function bloquer(c: CompteVisiteur) {
     occupe.value = ''
   }
 }
+const quota = useTemplateRef('quota'), dit = ref('')
+/* Un nombre plus grand que d'habitude relève d'autant la limite commune : le serveur donne la nouvelle. */
+async function change(c: CompteVisiteur, apres: number, envoi: 'parti' | 'rate' | 'inutile') {
+  c.daily_quota = apres
+  dit.value = direEnvoi(c.email, apres, envoi)
+  donnees.value = await appeler<Comptes>('accounts').catch(() => donnees.value)
+}
 const vise = ref<CompteVisiteur>(), confirmation = useTemplateRef('confirmation')
 async function viser(c: CompteVisiteur) {
   vise.value = c
@@ -49,7 +56,7 @@ async function supprimer() {
     <div class="tete une">
       <div>
         <h1>Comptes</h1>
-        <p class="muet">Les personnes qui ont ouvert un compte avec leur e-mail. Vous voyez leur nombre d'analyses, <mark>jamais leurs fichiers</mark> ni leurs résultats.</p>
+        <p class="muet">Les personnes qui ont ouvert un compte avec leur e-mail. Vous choisissez leur nombre d'analyses par jour, et vous voyez combien elles en ont fait, <mark>jamais leurs fichiers</mark> ni leurs résultats.</p>
       </div>
       <div class="dessin"><SculptureGrains forme="cadenas" accent="#ffffff" /></div>
     </div>
@@ -66,6 +73,7 @@ async function supprimer() {
           <span class="jauge" aria-hidden="true"><i :style="{ transform: `scaleX(${Math.min(1, donnees.used_today / donnees.daily_limit)})` }" /></span>
         </div>
       </dl>
+      <p class="dit" :class="{ avis: dit }" role="status">{{ dit }}</p>
       <AvisErreur v-model="refus" />
       <div v-if="!donnees.accounts.length" class="rien">
         <Users :size="40" :stroke-width="1.5" aria-hidden="true" />
@@ -77,7 +85,7 @@ async function supprimer() {
         <ul class="liste">
           <li v-for="c in trouves.slice(0, montres)" :key="c.id">
             <div><h2>{{ c.email }}</h2><p class="muet petit">Ouvert le {{ dateLongue(c.created_at) }}{{ c.last_used_at ? `, dernière connexion le ${dateHeure(c.last_used_at)}` : '' }}</p></div>
-            <p class="num"><strong>{{ c.used_today }}</strong> sur {{ c.daily_quota }} aujourd'hui<span v-if="c.blocked" class="bloque">Bloqué</span></p>
+            <p class="num"><strong>{{ c.used_today }}</strong> sur {{ c.daily_quota }} aujourd'hui <button class="lien" type="button" @click="quota?.ouvrir(c)">Changer<span class="cache"> le nombre d'analyses de {{ c.email }}</span></button><span v-if="c.blocked" class="bloque">Bloqué</span></p>
             <div class="rang"><button class="btn" type="button" :disabled="occupe === c.id" @click="bloquer(c)">{{ c.blocked ? 'Débloquer' : 'Bloquer' }}<span class="cache"> {{ c.email }}</span></button><button class="btn" type="button" @click="viser(c)">Supprimer<span class="cache"> le compte {{ c.email }}</span></button></div>
           </li>
         </ul>
@@ -85,6 +93,7 @@ async function supprimer() {
         <button v-if="trouves.length > montres" class="btn" type="button" @click="montres += 20">Afficher la suite</button>
       </section>
     </template>
+    <ChangerQuota ref="quota" @change="change" />
     <ConfirmerAction ref="confirmation" :titre="`Supprimer le compte ${vise?.email} ?`" texte="Son adresse, ses analyses et ses fichiers sont effacés. Cette action est définitive. Pour empêcher la personne de revenir, bloquez plutôt son compte." action="Supprimer" :faire="supprimer" />
   </div>
 </template>
@@ -106,6 +115,9 @@ section { display: grid; justify-items: start; gap: 20px; }
 .liste li { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; padding-block: 20px; border-top: 1px solid var(--trait); text-align: left; }
 .liste h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .liste p { text-align: left; }
+.dit { text-align: left; }
+.dit:empty { display: none; }
+.liste .lien { margin-left: 6px; }
 .bloque { display: inline-block; margin-left: 12px; padding: 2px 10px; border-radius: 6px; background: var(--err-f); color: var(--err); font-weight: 650; }
 .ligne { height: 72px; margin-top: 12px; }
 .rien { display: grid; justify-items: start; gap: 16px; padding: clamp(28px, 5vw, 56px); border-radius: 18px; background: var(--brume); }

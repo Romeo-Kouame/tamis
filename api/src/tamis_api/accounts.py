@@ -15,7 +15,6 @@ from tamis_api.schemas import (
     Key,
     KeyChange,
     KeyRequest,
-    Login,
     Me,
     NewKey,
     ReceivedRequest,
@@ -24,13 +23,10 @@ from tamis_api.security import (
     FILE_PREFIX,
     KEY_PREFIX,
     digest,
-    hash_address,
     new_secret,
-    password_matches,
 )
 from tamis_api.sessions import extend
 
-MAX_FAILURES = 5
 MAX_REQUESTS = 100  # demandes en attente : au-delà, c'est un abus
 router = APIRouter()
 
@@ -60,51 +56,6 @@ def me(client: Anyone, request: Request, response: Response, shared: Shared) -> 
 
 
 # --- Session ---
-
-
-@router.post(
-    "/session", status_code=204, tags=["Propriétaire"], summary="Se connecter",
-)  # fmt: skip
-def log_in(login: Login, request: Request, response: Response, shared: Shared) -> None:
-    settings = shared.settings
-    place = hash_address(address(request, settings), settings.ip_hash_secret)
-    # L'essai est compté avant la vérification : des essais simultanés ne passent pas au travers.
-    with shared.database.system() as db:
-        db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", [place.hex()])
-        failures = db.execute(
-            "SELECT count(*) AS n FROM login_failures WHERE ip_hash = %s"
-            " AND failed_at > now() - interval '15 minutes'",
-            [place],
-        ).fetchall()[0]["n"]
-        if failures >= MAX_FAILURES:
-            raise ApiError(
-                429, "too_many_attempts", "Trop de tentatives. Réessayez plus tard.",
-                {"Retry-After": "900"},
-            )  # fmt: skip
-        db.execute("INSERT INTO login_failures (ip_hash) VALUES (%s)", [place])
-        owner = db.execute(
-            "SELECT id, password_hash FROM clients WHERE kind = 'owner' AND email = %s",
-            [login.email.strip().lower().replace("\0", "")],
-        ).fetchone()
-    stored = owner["password_hash"] if owner else None
-    if not password_matches(stored, login.password) or owner is None:
-        raise ApiError(401, "wrong_credentials", "Identifiants incorrects.")
-    token = new_secret()
-    with shared.database.system() as db:
-        db.execute("DELETE FROM login_failures WHERE ip_hash = %s", [place])
-        db.execute("DELETE FROM sessions WHERE expires_at < now()")
-        # Le mot de passe a pu changer pendant la vérification : l'ancien n'ouvre plus rien.
-        opened = db.execute(
-            "INSERT INTO sessions (token_hash, client_id) SELECT %s, id FROM"
-            " (SELECT id FROM clients WHERE id = %s AND password_hash = %s FOR SHARE) AS owner"
-            " RETURNING client_id",
-            [digest(token), owner["id"], stored],
-        ).fetchone()
-    if opened is None:
-        raise ApiError(401, "wrong_credentials", "Identifiants incorrects.")
-    response.set_cookie(
-        COOKIE, token, max_age=12 * 3600, httponly=True, secure=settings.online, samesite="strict"
-    )
 
 
 @router.delete("/session", status_code=204, tags=["Propriétaire"], summary="Se déconnecter")

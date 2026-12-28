@@ -35,7 +35,8 @@ def hash_address(address: str, secret: str) -> bytes:
 
 
 def hash_password(password: str) -> str:
-    return _hasher.hash(password)
+    with _one_at_a_time:
+        return _hasher.hash(password)
 
 
 def password_matches(stored: str | None, password: str) -> bool:

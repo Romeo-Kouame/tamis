@@ -27,8 +27,10 @@ from tamis_api import (
     jobs,
     links,
     members,
+    notices,
     overview,
     passkeys,
+    passwords,
     postgres,
     purge,
     recipes,
@@ -198,7 +200,9 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     v1.include_router(followups.router)
     v1.include_router(goals.router)
     v1.include_router(accounts.router)
+    v1.include_router(passwords.router)
     v1.include_router(members.router)
+    v1.include_router(notices.router)
     v1.include_router(passkeys.router)
     v1.include_router(sessions.router)
     v1.include_router(contact.router)
