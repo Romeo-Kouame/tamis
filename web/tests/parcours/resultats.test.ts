@@ -99,9 +99,13 @@ test('« Comprendre » répond en une phrase, et chaque réponse a sa preuve', a
   // Le créateur garde ses réglages dans l'adresse.
   await aller('libre')
   await page.getByLabel('Découpé par').selectOption('Ville')
-  await page.getByRole('button', { name: 'Barres', exact: true }).click()
-  await page.getByLabel('Titre').fill('Ma marge')
-  await page.keyboard.press('Tab')
+  // Deux réglages dans le même instant : le second ne doit pas effacer le premier.
+  await page.getByRole('button', { name: 'Barres', exact: true }).evaluate((b: HTMLElement) => {
+    b.click()
+    const titre = document.querySelector<HTMLInputElement>('.titre input')!
+    titre.value = 'Ma marge'
+    titre.dispatchEvent(new Event('change', { bubbles: true }))
+  })
   await page.waitForURL(u => u.searchParams.get('gt') === 'Ma marge' && !!u.searchParams.get('g')?.endsWith('~barres'))
   await page.reload()
   await page.getByRole('heading', { name: 'Ma marge' }).waitFor()

@@ -160,6 +160,16 @@ def write_report(path: Path, result: dict[str, Any], cube: dict[str, Any]) -> No
             case "scatter":
                 _scatter(pdf, chart)
 
+    _forecasts(pdf, cube, result["dashboard"]["charts"], measures)
+
+    computed = [c for c in result["columns"] if c.get("formula")]
+    if computed:
+        pdf.heading("Colonnes calculées")
+        for column in computed:
+            pdf.room(8)
+            pdf.write_text(f"{column['name']} = {column['formula']}", 9)
+            pdf.ln(0.8)
+
     pdf.heading("Corrections")
     if not result["corrections"]["journal"]:
         pdf.write_text("Aucune correction n'était nécessaire.")
@@ -189,6 +199,41 @@ def write_report(path: Path, result: dict[str, Any], cube: dict[str, Any]) -> No
         9, GREY,
     )  # fmt: skip
     pdf.output(str(path))
+
+
+def _forecasts(
+    pdf: Report, cube: dict[str, Any], charts: list[dict[str, Any]], measures: dict[str, Any]
+) -> None:
+    """La suite probable de la mesure principale, seulement si elle est prévisible."""
+    found = cube.get("forecast")
+    main = next((measures[c["measure"]] for c in charts if c["type"] == "line"), None)
+    if not found or main is None:
+        return
+    told: dict[str, Any] = next((m for m in found["measures"] if m["id"] == main["id"]), {})
+    if "points" not in told:
+        return
+    pdf.heading("Prévisions")
+    pdf.write_text(
+        f"{_told(main)}, si rien ne change. La vraie valeur tombe dans la fourchette"
+        " environ 8 fois sur 10. Marge mesurée en rejouant le passé du fichier"
+        f" ({number(told['tests'])} essais).",
+        9, GREY,
+    )  # fmt: skip
+    pdf.ln(2)
+    for start, (value, low, high) in zip(found["ahead"], told["points"], strict=True):
+        pdf.room(7)
+        y = pdf.get_y()
+        name = period_name(dt.date.fromisoformat(start), found["unit"])
+        pdf.label(18, y, name, 60, size=10, color=INK)
+        pdf.label(78, y, _show(main, value), 40, size=10, color=INK)
+        pdf.label(
+            118, y, f"entre {_show(main, low)} et {_show(main, high)}", 74,
+        )  # fmt: skip
+        pdf.set_y(y + 6)
+
+
+def _told(measure: dict[str, Any]) -> str:
+    return f"{measure['label']} ({measure['value']})" if measure["value"] else str(measure["label"])
 
 
 def _show(measure: dict[str, Any], value: float) -> str:

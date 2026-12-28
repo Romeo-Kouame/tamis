@@ -298,7 +298,7 @@ Ajouté le 26 décembre 2026 : une page vide et un fichier à préparer arrêtai
 
 ### F27. Comprendre un chiffre
 
-Ajouté le 27 décembre 2026. Un onglet « Comprendre » répond à six questions, chacune par une phrase, puis par le graphique qui la montre. Aucune IA.
+Ajouté le 27 décembre 2026. Un onglet « Comprendre » répond à sept questions, chacune par une phrase, puis par le graphique qui la montre. Aucune IA.
 
 - **Ce qui pèse le plus** : combien de valeurs font 80 % d'un total. Si rien ne domine, la phrase le dit.
 - **D'où vient la différence** : une cascade montre ce que chaque valeur a ajouté ou retiré, entre deux périodes ou dans un total. Un dernier mois à peine commencé est laissé de côté.
@@ -314,6 +314,52 @@ Ajouté le 27 décembre 2026.
 - **Les lignes derrière un chiffre** : un clic sur une barre, un jour, une ville ou une décision ouvre les lignes du fichier qui la font. Le chiffre est recalculé sur ces lignes. Les colonnes personnelles restent masquées.
 - **Jamais dans un partage** : un lien partagé ne donne accès à aucune ligne.
 - **Simple ou Détaillé** : au niveau simple, l'essentiel ; le reste est rangé, et un bouton le dit. Le choix reste dans le navigateur.
+
+### F29 à F34. Aller plus loin avec ses fichiers
+
+Ajouté le 27 décembre 2026.
+
+**F29. Prévoir, avec une marge d'erreur**
+
+- **« Et ensuite ? »** : la valeur probable des prochaines périodes (14 jours, 4 semaines, 3 mois ou 2 ans), avec un bas et un haut. La vraie valeur devrait tomber entre les deux environ huit fois sur dix.
+- **Une marge mesurée** : Tamis cache la fin du passé, essaie de la prévoir, et compte ses erreurs. La marge vient de là, jamais d'une supposition.
+- **Savoir se taire** : passé trop court, valeur toujours égale, périodes manquantes ou erreurs trop fortes. La raison remplace la prévision.
+- **Aucune IA**, et un rappel : une prévision ne sait rien d'une promotion, d'un concurrent ou d'une panne.
+
+**F30. Réunir plusieurs fichiers**
+
+Douze fichiers au plus, 10 Mo en tout.
+
+- **Mettre bout à bout** : janvier, février, mars… Une colonne « Fichier » dit d'où vient chaque ligne. Les feuilles d'un même classeur se réunissent aussi.
+- **Croiser** : compléter des ventes avec une liste de clients ou de prix. Tamis essaie les colonnes communes sur les vraies lignes et dit combien trouvent leur correspondance. Chaque ligne de départ reste, une seule fois.
+- **Vous choisissez** : Tamis conseille, montre le résultat attendu et attend votre accord.
+
+**F31. Colonnes calculées**
+
+Cinq au plus par analyse.
+
+- **Une formule comme dans un tableur** : `[Montant] - [Coût]`, `jours([Livraison] ; [Commande])`, `si([Âge] < 18 ; "Mineur" ; "Adulte")`.
+- **Essayée avant** : trois lignes d'exemple s'affichent. Une faute est expliquée, avec sa place.
+- **Des idées** : marge, prix moyen ou délai, proposés quand les colonnes existent.
+- **Honnête** : une marge et le montant dont elle vient ne sont jamais présentés comme une découverte.
+
+**F32. Changer d'avis après l'analyse**
+
+« Modifier » rouvre les réponses données : on en change une, on ajoute une colonne, et Tamis refait le calcul à partir du fichier d'origine. Cela ne compte pas comme une nouvelle analyse, dix fois au plus. Un essai qui échoue laisse le résultat d'avant.
+
+**F33. Objectifs**
+
+Au moins ou au plus un chiffre, par jour, semaine, mois, année, ou pour le fichier entier.
+
+- **Seulement des périodes entières** : un mois à peine commencé n'est jamais « raté ».
+- **Relié à la prévision** : l'objectif du mois suivant est probable, possible ou hors de portée.
+- **Retrouvé au fichier suivant** : Tamis garde le nom de la colonne et le chiffre visé. 20 au plus.
+
+**F34. Lire une base PostgreSQL**
+
+- **Lecture seule** : choisir une table et ses colonnes. Personne ne peut écrire de requête, et la transaction interdit toute écriture.
+- **Identifiants jamais gardés** : ils servent à une lecture, puis sont oubliés.
+- **Prudence** : un modèle de compte limité à la lecture est fourni, et les colonnes qui désignent des personnes sont décochées d'avance.
 
 ## 6. Place de l'IA
 
@@ -334,7 +380,7 @@ Ajouté le 27 décembre 2026.
 | Version | Contenu |
 |---|---|
 | **V1** | F1 à F11, fichiers CSV et Excel |
-| **V2** | Connexion à PostgreSQL en lecture seule, pipelines enregistrés et réutilisables |
+| **V2** | Connexion à PostgreSQL en lecture seule, pipelines enregistrés et réutilisables. Faits le 27 décembre 2026 |
 | **V3** | Prédictions, toujours affichées avec leur marge d'erreur et comparées à une méthode simple |
 | **V4** | Analyses planifiées, alertes par email ou Telegram |
 

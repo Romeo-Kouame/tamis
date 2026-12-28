@@ -11,7 +11,7 @@ const rang = (i: number) => `la ${i + 1}${i ? 'e' : 're'}`
 
 export function controler({ lignes, feuilles, tout }: Debut): Controle {
   const remarques: Remarque[] = [], dire = (titre: string, conseil: string, attention = true) => remarques.push({ titre, conseil, attention })
-  if (feuilles > 1) dire(`Ce classeur a ${feuilles} feuilles`, 'Si plusieurs contiennent un tableau, Tamis vous demandera laquelle lire.', false)
+  if (feuilles > 1) dire(`Ce classeur a ${feuilles} feuilles`, 'Si plusieurs contiennent un tableau, Tamis vous demandera laquelle lire, ou s\'il faut les réunir.', false)
   if (!lignes.length) return { entete: [], lignes: [], vues: 0, tout, remarques }
 
   /* Un titre posé au-dessus du tableau remplit moins de cases que le tableau. Le moteur fait le même calcul. */

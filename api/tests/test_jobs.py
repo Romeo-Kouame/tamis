@@ -488,7 +488,7 @@ def test_background_loop_survives_an_outage(
 def test_processing_receives_no_secret(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in ("DATABASE_URL_API", "S3_SECRET_KEY", "RELAY_SECRET"):
         monkeypatch.setenv(name, "secret")
-    given = dispatching._harmless_environment()
+    given = dispatching.harmless_environment()
     assert "secret" not in given.values()
     shown = subprocess.run(  # noqa: S603
         [sys.executable, "-c", "import os, json; print(json.dumps(dict(os.environ)))"],

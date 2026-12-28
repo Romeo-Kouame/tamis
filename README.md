@@ -18,6 +18,7 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 |---|---|
 | Changer un prix et voir l'effet sur la marge | [Simulateur « Et si ? »](https://tamis-mocha.vercel.app/demo?vue=simulation) |
 | Comprendre un chiffre, jusqu'à ses lignes | [Onglet « Comprendre »](https://tamis-mocha.vercel.app/demo?vue=comprendre) |
+| Voir la suite probable, avec sa marge d'erreur | [Prévision](https://tamis-mocha.vercel.app/demo?vue=comprendre&c=prevision) |
 | Voir les décisions en plein écran, une par une | [Mode présentation](https://tamis-mocha.vercel.app/demo?vue=decisions&diapo=1) |
 | Envoyer un petit fichier sans compte | [Essai en direct](https://tamis-mocha.vercel.app/essai) |
 | Comprendre comment le projet a été construit | [Étude de cas](https://tamis-mocha.vercel.app/etude-de-cas) |
@@ -26,7 +27,9 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 
 - **Nettoyage réversible** : aucune correction risquée sans accord, original jamais modifié, journal complet.
 - **Statistiques prudentes** : chaque écart est testé, corrigé pour les comparaisons multiples et vérifié par une seconde méthode. Sur 264 tableaux tirés au hasard, aucune décision n'a reçu une confiance élevée.
+- **Prévisions qui avouent leur marge** : trois méthodes simples, essayées sur le passé caché du fichier. Trop peu de recul, et Tamis se tait.
 - **Tableau de bord instantané** : les filtres se calculent dans le navigateur à partir de sommes préparées par DuckDB ; un test vérifie que les deux donnent les mêmes totaux.
+- **Plusieurs sources** : fichiers mis bout à bout ou croisés, Google Sheets, base PostgreSQL en lecture seule dont les identifiants ne sont jamais gardés.
 - **Isolation vérifiée** : chaque clé ne voit que ses analyses, grâce aux règles de PostgreSQL (RLS). Les tests tournent sur une vraie base, avec demandes simultanées et pannes provoquées.
 - **Assistant fondé sur un RAG** : recherche par mots (BM25) et par sens (vecteurs) dans la documentation, puis réponse rédigée par une IA, affichée au fur et à mesure une fois ses sources vérifiées. Sur 32 questions jamais utilisées pour le régler, la bonne source est trouvée 29 fois. [Fonctionnement et mesures](docs/02-TRD.md#recherche-dans-la-documentation-rag)
 - **Accessibilité** : utilisable au clavier, thèmes clair et sombre, mouvement réduit, chaque graphique disponible en tableau.

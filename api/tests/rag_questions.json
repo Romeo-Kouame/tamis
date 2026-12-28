@@ -164,12 +164,13 @@
  {
   "question": "Pouvez-vous prévoir mes ventes de l'an prochain ?",
   "sources": [
-   "fiche#ce-que-tamis-ne-fait-pas-encore"
+   "fiche#prévoir-les-ventes-des-prochains-mois"
   ]
  },
  {
   "question": "Peut-on brancher ma base MySQL ?",
   "sources": [
+   "fiche#analyser-une-base-de-données-postgresql",
    "fiche#formats-et-taille-des-fichiers-acceptés",
    "fiche#ce-que-tamis-ne-fait-pas-encore"
   ]

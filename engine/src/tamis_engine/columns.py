@@ -35,6 +35,9 @@ class Column:
     ambiguous: bool = False  # nombre ou date lisible de deux façons
     unit: str | None = None
     sensitive: str | None = None  # raison du signalement
+    formula: str | None = None  # colonne calculée : absente du fichier reçu
+    sources: frozenset[int] = frozenset()  # colonnes dont elle dépend
+    additive: bool | None = None  # s'additionne ; None : deviné d'après le nom
 
     @property
     def id(self) -> str:

@@ -37,15 +37,15 @@
   "title": "Quelles corrections Tamis propose",
   "url": "/demo",
   "page": "/demo",
-  "text": "Doublons, cases vides, écritures différentes d'un même nom (« Abidjan », « abidjan »), valeurs extrêmes, dates et nombres ambigus. Les corrections sans risque sont appliquées d'office. Celles qui présentent un risque attendent un accord. Le fichier d'origine n'est jamais modifié et chaque changement est noté dans un journal.",
+  "text": "Tamis supprime les lignes en double, ou doublons, et propose de corriger les cases vides, les écritures différentes d'un même nom (« Abidjan », « abidjan »), les valeurs extrêmes, les dates et nombres ambigus. Les corrections sans risque sont appliquées d'office. Celles qui présentent un risque attendent un accord. Le fichier original, celui d'origine, n'est jamais modifié ni abîmé : Tamis travaille sur une copie. Chaque changement est noté dans un journal.",
   "questions": [
-   "Quelles irrégularités corrige-t-il automatiquement ?",
-   "Je peux refuser une suggestion ?",
-   "Le fichier original reste-il intact ?",
-   "Comment sont consignées les modifications ?",
-   "Quel type d’erreur nécessite mon accord ?"
+   "Comment Tamis élimine-t-il les répétitions dans un tableau ?",
+   "Est-ce que mon fichier source sera modifié pendant le nettoyage ?",
+   "Que se passe-t-il quand une correction pourrait être risquée ?",
+   "Le programme travaille-t-il sur une copie ou directement sur le fichier original ?",
+   "Où puis-je consulter le suivi des modifications appliquées ?"
   ],
-  "vectors": "Fg/v9hYGCvDk+QPm9wIg/A39AwgI6v4N9/f++PgE/wcTAPIJ+wflBv306gAJ+eYj/fYH/vQBAwYS/+sGAQ4F+w34+/n8+/3vA/kD7QP/+gLw/foF9fYB9vj+GvgLBAD2BP0F/ggCCwX3CfcAAPkEBwj5/vkF/AH3+fMMBPoA+hb0EfUAFgUNCuzy4fwO/RT6+v369gbsDOv99QD68/L2DwX96AsACPr7APnuFwX4Dg8VAgYRCgLyCBcB8/EJAQgDABQD6vkI//wMBf3xA/oIBfz/Cgj/+fbw+Pb/8Rf/BQEQ8QwGCP4JCv8CAwX3+f/uBPcEAgYMBAf/6AT79fgGEhAZ4fMF//kH+/sA9g73AQL+Dw8TBQMW9wD5/vwU7vrhA/wCCvb9Df8UB/UZ7Pvo+wEJDesBDQwNEfb17wYEBu0DDOn1Df3y7RDxCAYIBwD6B/n1Bf/z/vP+AwEJ/gUI8wEO9fv99QwJ9gX9Avz+9/H8BwX49Pn+A/YGBvwCEwL89gLs+Ab0/vfpAfv8+AQTBAoH/ur+9QMD/PzyDPL0GQ4L/+0FEwrp/hLx8B/0AfwUEwYJAvoA+esJ+AIF9xD4AwIBCPr/+PIdBPr2CO3x8vv5/QX2/vL/+P/5DQP4DvzrAAUFBQT4BQcN/Qj09AwF/wAQ9vcB/uwH9gH6Gvv5+AwJE/DxB/jsDPb4+/0D8gLzA+T6CQUBBvMCCvf+8wf4C/oT7AIG+hcIAPIDC/fuCB0CBQMR9gIIABzz+/oIBvUKCw7j+AUBCvgI7/gHBPX8A/YI4wMHEeTzDfUG7A8BAgX4/vwCDvwTBvH5/P4ICwQI+gEHBwj7Bfb78ggC/vsA/wsJ4fYTEQ8G5vDo6QEAE/IL+QADDvER8/L69/Xy9QMDEAP5BvMF8/cEAPf7Cv75EQgECQTs9gEIHQj/+/z2BQoABvoI/fj3AfT8BPwB+An2CwUE8/v6Gv707AgFDPkA2AEGAvwCBAQF9P0LAAn0+QQB/P78+QD+C/7u/wP0APwb"
+  "vectors": "Dw7o+BP8C/Xd8ALp+v0g9Qf+BQUL7f8F+fQD/PQC/wcY/PQI9AroBgTw5QgG+esg+f0D//gBAQAUAusFBw0I8xD8+/f6+fv1AfsC7P//+//1/PoF+vgC9/EBF/cLBf/2//0I/wz/CAf2CPsC+vkDBAb5+vYD/gP1+vMKAvr9/hcgCf38FAP+AggI+gsHDA8TAAb+8fn0+A8IBv0G+Qj7Hfno7xIDFOz37fnfC/bz9wgADP0PBPr88BUCBfgJ7gfzAwMJ+QoE/v73AwX5/+349+nk9wz5B/79CPYD+/0EC/kKAv4EEgzv/QsZDPf6/QDx+v0C/vwH+PwD/QH+9/gEC/cT5Ov6AvEK6fr7CAP1+fMK7f7/AfMH/vsFBPvl+gkNDRzwCwED6vgG9Osc9PILCwMFDgvtAQTpEfP+Bf4I+woDAQDyA/v+ChD47Pj79Pv88fz78/XsAvX99w/+AgX8CQwBCwgK+QUNBv779P74B/4L+gPwCfzy9QD2/hgB+QMK8hn2EBDjF/zw+fn4CwEG8PkpEvf63wj3CRAL8+P0+wsABu4NBhAEAAX+9v/97/8NAQv9DQILDQYVAgD//QET+wb2/f8BBv/5+A7zAQQE+wT7/PIG8/sB7vrxCfsA9QT2Bvv+8wj8+Qn7CgkH/PP+/vr2AwEG//7/DvIE8vUBBxT1B+bfBOUJB+/sA/3+9Az0EfYF9QH++/T9/P8K8vsVDBH6BwT+A/b3CvXlGgP+CwT+CAT6+fj26xD28QkJEwDsEwYY9vf68Bf/9v705/j3+QD5DwL8/Qj++vT7AQALAv0B+woG/vT7CAUJDgH2DPwD/QLy9vcL+/r7/P0J//QAERck4OYF/f4H8gj7//oBC94D5AMJBPz1B+0O/e0F8vwG9Rfs/v7sCQEC5vMBBfwDDPEHBRH1CgDzGfP7AQj2AhEG9QD7Af36A/z69/8IAPoG8gTu/gIK/vUHAAnyBQL9Avf6/QIQ+hP19wj++AQQAf35+woACAD59/38/vsB+QsM"
  },
  {
   "id": "fiche#ce-que-contient-une-décision",
@@ -213,15 +213,15 @@
   "title": "Comparer deux fichiers ou deux périodes",
   "url": "/documentation",
   "page": "/documentation",
-  "text": "On peut comparer deux analyses qui ont les mêmes colonnes, par exemple janvier et février. Tamis montre les écarts et signale quand les durées ne sont pas comparables. Cela se fait depuis l'espace privé ou par l'API.",
+  "text": "On peut comparer deux analyses qui ont les mêmes colonnes, par exemple janvier et février, pour voir l'évolution entre deux mois. Tamis montre les écarts et signale quand les durées ne sont pas comparables. Cela se fait depuis l'espace privé ou par l'API.",
   "questions": [
-   "Puis-je comparer deux jeux de données ?",
-   "Faut-il que les colonnes soient identiques pour la comparaison ?",
-   "Comment le service indique-t-il les écarts entre les deux analyses ?",
-   "Que se passe-t-il si les périodes ne sont pas compatibles ?",
-   "Est-ce possible de lancer la comparaison via l'API ?"
+   "Comment voir l’évolution entre deux mois ?",
+   "Est-ce que je peux comparer deux fichiers différents ?",
+   "Qu’est-ce qui se passe si les périodes ne sont pas de même longueur ?",
+   "Où se lance la comparaison, dans l’interface ou via l’API ?",
+   "Le système indique-t-il les écarts entre les colonnes ?"
   ],
-  "vectors": "DxDy8e/5Du3i+/wF8/4V+Qr3BwED+/b//P0A8PL6BwgQ9e/6AAv29Qj3+AAB+OQbAPP0DAQN/uUeFQjxAgsPAA3y/P32/OX/8//7/An9+Pn6+PUL+wcIAv8GAAAHDgT8AAIO/A0A9Qr5CgkD9+sJ+vj19vXy9/sBAvP3B+36CPTzBPDo/P399fD2APLw9gX0GAYF9wj79OrrCgT99gj++BL27PYLDxDxDgL1/wQD+w4F7QUSAfcG3g8RC/HxCwj7AgYA+fgL+RHwAgD9FAMDAPPv8A8BBgv2+gIL/v8MCfYR9wwFAQz5B/AEDwL18AEA8wQH++/3EAz/+AT+8/YAACoW7xX67BXu5vrxBPEEEQkJ9/j9/e79Af4E8/r+/wX9Af3j8vID9fUB/OYEAwDiDPv7/A8MCAHvGBkBAAUDCAgDDO32Cf71/+4B+/8P9QQFA/v1A/gEAAv3AQL6AQQK+gYDDAkA9v37/QMF+f7sCvr29vT07wL///33///7AAYECBXt+gn3/fDnEPT39v0W9wT6AgkE8gIE8QTn8gEH9/oE//z1+AwO+Pjo/vcI9PAZCAAI+QH77PYKDwD5Df4LBRPtAPoG8/kD8QX7C/sY8/gF/PsA+vYEAfkKBQn7DfcFAfoO8x/9+grpBxP38vcP/vn19vj4/QD8/f7zDu3wA/0mIefxBvkb9fL/BBr3AgQCBPj6/Pr3+wgEDg3q5/cJEgT1+vP3Dvr2C/36AgX9+hgI8fMG+Q4B7B0M/Qf6DA0ECvsD/fgM+AT9/fkCCwUL+hH5AAD8+g/5/wkL+wn2B/72Agj2AATxDvkIB/wB7v7y/uwIAPj29wkB9gQB+woA/QcY7e7s9A735wIA6u0QDg75CQj8Cxbo6gsPB+/69OwGBgrr+vwADf4A8+/4BwT2+wvs+wn1BQT0EP4I8fkA8fkC//L17wbx8vUT+wkP/gUK/vH6C/38BQQEBfz9/wwN+Qf/Agr09+/8BPQKA/nwBP739/T38P70+vf6APn8BP4N"
+  "vectors": "Cw7w8u79Cu/l9/sC9f8U9g36BAAD+/f9/AD+8PX7CQkR9+/4AAb48gTz/f4A+eMc/vb1EwYN/ugeEQnwAw0O/g3v+/70/uUB8wP6/Qr99vj6+vMK9wcIAP4HAgEHDgb/AP8L+AwB9QnzDA0D9u0M/fvz9vTz9vf/AfT4B+r4Bvb1/+7+8Q71/v3q+fX/BQXxEwj0/wL///f+Cvf2CgAMCQsD9/T/8QLu8OkU9fz96hP3B/8nCgj+/RL8DPUDEAb4BO34AfQH8wn4EfkEDP3w+/kF8gPuAwf5+gYIBgQJDAr98vzvBAX8AeMNFgH6/xIKC/T89QH56/f7AP4B6/T7ARUY/PID+Qj48/MCBPTvFPcH9gv/Ewj6+vQF/gP0+BEHFfzmBAr/+vIKCfcL+fflEgPwChD+APvWDwoL6/QPAAQG+f749fbwEf718wkO+/sI+vv0CPbyBvoEBAj9/gkJ/RH7DggDAfgI8ggDA/f0CwQIAfXq8/kBAP/19QcC9QkADSPt/PAHFfv1+QQW+f8D/QL6+frx9P8O+/8a4uL+BB0K9gH3/hT3/wz9/gUA9PUaBvD7AAEQ/fQcC/wNCAYQBw/3/vL9BPn99P38/QoEAvj//v709QEP8gAFCwMP9/j/7/sJ8wgK9hUBCgH/++v9/f70//n68vUFAAIEB/cD/foBD+Tq/uwG+OkKDerrExAJBgwA7v8U6/b+Dv73BOzs8QgE5Oj3Bgn9Be7t/A0A+gQK9O328wUD9xQGFPv8DPf1CPrx8PIEAP/0BvkKBwQIBQL89P0BAAgE/gv4/vkCDff+/wgF+fjnAgL1///y+AwI//v6//r8+vAB/QAB/AsADRcJ8PcJ7QTx4ADwAfP9GfkD8e4A9eUGCPwB4+r5/Pj8DPPz6/EK/PX1APP/B/j0DwP2+Pv1A/3tDxkCCBUDBP8IAPTwAvYA+/sBBw8D/vcABPP4DP71/wr2/Av+DAwM+fsF+vgO+PkH9f8J+QrwC/4A7egA/hD2//YD9P8C9wEA"
  },
  {
   "id": "fiche#savoir-si-une-décision-a-marché",
@@ -597,15 +597,15 @@
   "title": "Ce que Tamis ne fait pas encore",
   "url": "/etude-de-cas",
   "page": "/etude-de-cas",
-  "text": "Tamis ne prédit pas l'avenir : il ne peut pas prévoir les ventes ou les chiffres de l'an prochain. Il ne se connecte pas directement à une base de données et n'envoie pas d'alertes automatiques. Ces fonctions sont envisagées pour plus tard, sans date. Il ne traite ni images, ni sons, ni longs textes.",
+  "text": "Tamis n'envoie pas d'alertes automatiques et ne relance pas une analyse tout seul chaque semaine. Ces fonctions sont envisagées pour plus tard, sans date. Il ne lit pas d'autre base de données que PostgreSQL. Il ne traite ni images, ni sons, ni longs textes.",
   "questions": [
-   "Est-ce que le programme peut deviner les résultats futurs ?",
-   "Peut-il se brancher directement à mon serveur ?",
-   "Envoie-t-il des notifications sans que je le demande ?",
-   "Le système analyse les vidéos ou les enregistrements audio ?",
-   "Peut-on lui faire lire de gros documents texte ?"
+   "Tamis envoie-t-il des notifications ?",
+   "Est-ce que je peux le faire tourner chaque semaine tout seul ?",
+   "Peut-il analyser des fichiers audio ou vidéo ?",
+   "Quels types de bases de données sont supportés ?",
+   "Un développeur peut-il ajouter un module d’alerte maintenant ?"
   ],
-  "vectors": "HRXm+RUGCO7n/uvn+gcQBAv1CQAF9fjw/vgUAeIPBP8TAwv47hj1/gP49voK8fQRAvX8BuwL+foQBgEDARIT/QP6E/35//UH+gMNBAcA8AD36/0M//kH+/j1Dwb//Q4GAfsAAQDzAQwD/hL2AAT7+vn0+PoH/v4HAQMU+fX7AAH68OffCwMD+/7vEQPy+e8ABPII+vb/7u8E+P/+BwENCwD5/vb3/Pf+BecFAQv8/AMJ6AYSDgcM8ef38e8EBw0GEgUcBvf9APz+9/v0/fvz+PbqCA/8ABL8+OzxBAIOBvsMA/z/8/70C/QT/QD+FwD9/uz3/wIO/wD5EAMBAwkSBwb64OLw9Q3vCvXt+wbzDA8H+w4KDhEDBPH7CvLv/wP0DQcM8PgN9wYE9/QCDP4J+Q0F9wHkBOoEDO8T/fL1BvQJ+f/u/vD3AgsB+w4CAQEP+vwFAfT7AwD9/wwH/wcD9wcABekECfoMDQAX7AD6DwECCfLzAgwJDfECDg7x/v0FBRjm8BH59Pbm+/rmDvv2ARYMAQb7A/8E7wf6/vT7B+v9Cg4R+v359v4N+Qj58gQZD/4E8u7+9Aga+Ar3Fv0GAAj6HQD29P7kAQgG/vEB9w4GAAQACf8BA/f3AAgDBBcD8PIAB/f6B/399P/1FAX98gML///5+QIMAA4QAgXy/v4IDwLU+O7w9f79/efuBRL8D/4K9fv/8vr/Avz6Afn6CQL07Pj+DP0V+fgB/QzwDgL8+QwE9gkF3gXlB/4KBRD7BggI/AYF9QIMDA8B+vP0+fnlAgTvFAL/+/EA/gz/DfoKAP3pAAv+DAANCfIF9v8K+/v5/wb7AQYBEfLx7PoB++0C+/EM9gb+9fvw+v31FPYS/fXrA+P7/Pjh/u0KBvYQ/e/3DvkK8QsMDO0S7ewBEPsDA/UDBugDGvj6+gAXCuX9BREJ/AH4DAUD/vfs//MNCP71Agr2/fkDCwv6AAL59AbyAP8E+P/3/fb6AP0I/gHzCQD0Awv67fn2/AMK9goK"
+  "vectors": "Fw7m/goAAfDqBOTo+Q4Z/gj3CPf18+/w/PcP/OsO+wEH/AP78hHw/gX97QD/9PUSCvv3A+oJ+/obBAUG/BIN8g79E/wBDvcJ+AALAwoA+QP17/sS/PsL8fz3D//1BAUIB/kOBQH1Bw0EAxD4Avr98fjz/P76+v0DAPsWA/f0/QcPGPDsFvf1++38++oTBfb+FxD4AvUP/Ab9BfkG/P4H7QQHDxj6/ff3+w/6BfbtAhIW/Qj87wDtDBP9Cf4a/vz+BPYV/e/zB+sBDQIC8gn4DAH3CgML//v+9PL7BAIJDwjw6/4I+/4I//v2+PoZ/QLwAwgCAgH4BA76CA8CBfT7/vP75QPt8P3yFOvm/Q8TDAIQ9SgJ9gP78QzlDPoA9wIKDuwH/AYW8u39/vIBAQX//fv+9g8DAAUIFvkBAgcHBPoXBADyEQfx/PsI+/0UAQL1/vgEAe//Du75+RH48gr6CgUG/vn5Avz9+gIJBwL9Bf726f0EAAP9+ggLAwsD+gEK/wsE2fry9Pb99wLj7AEP9w/2EPwNAer7BAP7BvT5+gkK+egCAgr3GPwG/QQC7gIA//0bAf0K++QA6Qb1AAEKBPoPEgMFDe0GBxECAvT++AL/8AP+9P/+AgHt/wgJ+wT3Efb/7fwB9wkSBv3x7gAHDwX98/f/+QAMBwT2AurxAfXrAvvc/vYD8uYA9ej39f72DPoB6wbq7gP6Cfz29RMB/vwL7wTvEPz48fb+CBb99wUP8AL29fHy3g71+RLtCgb5/AQIAP0GAQ0L+f76FQj/AP4O+Q/+AfsD/O8ZAwIN+/z6AQAB9v4G9Qf6E/ny/f77/P8L+Qf/BwMS8gAHA/v7/v4O0eUNBgkA4/Tl7P75AOQA8vz+BQP25vH69wAQ+AECDAj87/jv9/r4+/MIAxAHAhUNBA74/hIGEPUE/gv9COsB/AQA6gHyBQII+gz0/P8F9f4CAfsDBvz1AxH+CfwKARIBA/j7/Q0RCvgEAQb69AcGAP0A/hH8APcAAvr//PMK"
  },
  {
   "id": "fiche#accessibilité-du-site",
@@ -693,15 +693,15 @@
   "title": "Expliquer un résultat avec l'onglet « Comprendre »",
   "url": "/demo",
   "page": "/demo",
-  "text": "Six questions, une phrase et un graphique pour chacune : ce qui pèse le plus (80/20), d'où vient une hausse ou une baisse entre deux mois, quand un chiffre a changé de niveau, quels jours et quelles heures sont les plus forts, une carte de Côte d'Ivoire (les autres pays n'en ont pas encore), et un graphique à composer soi-même, avec sa mesure, son axe, sa forme et son titre. Tamis trouve la date d'un changement, pas sa cause.",
+  "text": "Sept questions, une phrase et un graphique pour chacune : ce qui pèse le plus (80/20), d'où vient une hausse ou une baisse entre deux mois, quand un chiffre a changé de niveau, ce qui vient ensuite, quels jours et quelles heures sont les plus forts, une carte de Côte d'Ivoire (les autres pays n'en ont pas encore), et un graphique à composer soi-même, avec sa mesure, son axe, sa forme et son titre. Tamis trouve la date d'un changement, pas sa cause.",
   "questions": [
-   "Quels indicateurs l'onglet Comprendre affiche-t-il ?",
-   "Comment identifier les heures où l’activité est maximale ?",
-   "Puis-je concevoir mon propre diagramme avec mes mesures ?",
-   "Pourquoi l’outil ne précise pas la raison d’une variation ?",
-   "Existe-t-il une carte pour d’autres pays que la Côte d’Ivoire ?"
+   "Que montre le tableau « Comprendre » ?",
+   "Comment savoir quel facteur domine mes ventes ?",
+   "Puis-je visualiser les pics horaires dans un graphique ?",
+   "Y a-t-il une carte pour d’autres pays que la Côte d’Ivoire ?",
+   "Un analyste peut-il obtenir la raison d’un pic grâce à Tamis ?"
   ],
-  "vectors": "/RTt/vnz/vfl6fb18AYX7AP7Bvr85wTg8QD+9ewJAwcF/fj39wP88QTy+wAC/e8gDvP6DQsMAAwWAvv8EAkV7xD/BPoI+PL69QsFAgD48vv58Oz87/8W9gH5/f0B/voF+PwA9xMH/AEFD/8H+AMDBAD9//cNBfz3+goGAfT5/xIUCe3lCv/z/OP//voA/gwOC/QA+fAH7f4A8/ACEfTn+AIGAAHr9Qn3+AHzFwH/+RAO+QPy9wrzAgcDDvsX9/sHBQYZ/Qb69/n9BwIc9PcU9vL5AAH/9AQA+9/6EQkEAxH5+Qz+/AP4+Af1Av76BRH5+ggK+gsK9vEEDAAD8gT7CAsU4PUG8/gE6Af89v8PDwb/7Pb+9vv/Ev77+fro9wYSB+YHA+EE+/gBBvr8Jg/2+/cGBAb//wX3DP3z8AgH/vYMCAn4/gf4+vcREAH6Cv33A/j4/u73EfoFBwoIBgT9BgMR//gJDPAEGPj8AAD1+vzx9wEF5vAH+fj8DAUK+/kFGAjo3wUDABfp7v0M9+EHCBX4/PYL8u//+fcM9PIF/hAa+vj58vz0+f/98Rv69Pj39f/7FwINAhAMAPj5BwYS9gwK9Qbu8AP8AvQH+PkC+fn0+/X4DAYA/fP+8/n/+AMLAxoKAP4E9QUABfsK+PryBAr2/Pf4//38/wH/APr8/gb0E94R/vYL7vDzB/IPCQD4BvPw/v/e/vfsDvH16wQFEhHw5Qj5CPn/8On5CP0H4RMF/v4EAQQI/P32DPkF/Ab++/317Ab27vkC/P8L//38BwEM+v/z+gj2++wIA/YH+/j+AQP/DfkEBwULDwT29fUBAfb++gT/9vP4AQH3/AL6GAbuARQI8R4D6O4E7wcJBv0MCxns+/gA/O8K8v/0Bv78/wD85Qb2/fgN+BoDDwDtAwP9AwYKAAcOAAj2EvQHC/YKD/4RAf8D+xH98PQEAPgRAPn1/QT/DPcN7P0ACvADBvEFC/4LCPoOBwIJ//wOBQ/2Bv/qDv4TBO0J8fwKDQAN"
+  "vectors": "/BTo/vn0/fTp6fX28QQY7gT5Cvn85wbh7gIA+u4GAwgE/Pf2+AP78gPz+QIE/OshDPD6CwoMAAwW/vz7EQsV8Q78AvkL+PX79wsFAQD48vj38Or88f8V9wD4//sA//sG9vsC+BIH/AAFEgAH+gMCAQH6//gNAv73+wkDAvX7ARLrB+Xi6PoJBPwA8f4ODv8JFfIK6wT15+/89fP7DQT1A/3+/fcB/vL69P0DEvj58xoPCgALBQj49hQTDPMJ+wbu/foGBAkJ7vL6/wD1+/MK7vP29RAFAgf9BvjrAgUFBwv49An4CgQA/g0IAAP5BwP76QQFDwgT9AX9AQEC+QILDyT89vYCCA308PP95vrzBA8c6gX7D+UE6PYBBf77FxT1EO4A+fEBDwkJBu798AP0/Q8GCwD+/AX/6w4L+wLxEPEGAgb7GQH5+PUH/PgNBff2/AHqAg3++/n3BQL1CfoEBfrx9/b4AQb+CAID9P0H/vbp+Qj5CQf7AwIABwD++AP6Iwft8gjlB/YS8g3v8gcQ+gTyBgr9EfP07/0B7OkEB/wH9vP1AAcC8f0L+P0P5fYN7/IACAMUAvUWAf8CFwUFAPwKBQH2/OH/B/8IAPj9EPIM/fkJ7gIDCff39wb/AfoH9f0CBf4D9fUS+/v8+fr+8PEE/QDzCP7xAf0JB/r4DwUM6gURB/EiBO3wBfEIBwMACwsa7vz4A/3uCvMC8wX+/AABAOUI+P32DPYX/xP88QIC+QIDDQAHEAAJ9BL3Bwr4Cg78EgH8BPwS/PL1BAD7D//29f8EAw35D+3//QjtAwbzCAz+CwP6EAYBBAH6DgQR+Af+7A/+EwTtCPH7Cw0BDAER5/YX9Az13AgX+/IRGvL8AvwUDvL55P8JCf/+Bw3+CvYC9vMDAAPv8PT6/Pz1Dw4DAAT2BgkEBgMVBf4ICwL4AQz7A/XqDAAACgbyBvv9BAbvBAPsDvb+/AMBA/8E+gDyCPoJ7AECABAS/fPx8/z29gD1+/bvAwL5+P7n9vgI"
  },
  {
   "id": "fiche#lecture-simple-ou-détaillée",
@@ -718,6 +718,70 @@
    "Est-ce que je peux basculer entre les deux vues facilement ?"
   ],
   "vectors": "Bhnk4v7xAvLn6ur5+vwS8Afw+vn+5fL48/r7Av4I+AgM++X/DQjz/f3v9A8CAQIfAQIPCfoF9fUb8wL8DwYJ/QMGAvAG/QD6BQX0+P4FBvz78/jz8wIH9fH1Bf7+Agjz/PwI9w0B/wQJAAL77/MHAvP+/P0CDPzr9PX3AwD8Cgns/tjz8O795Pjw3Qz59xH6+uj+AAvyCP73DA4R/A0F9gUP8P8GAgED+vMAGPwHDQ0J/gL7+fjt9Rb1AQQJ/AEL/AYF8g4ACvARAwAE9vcGEfwCAPz+/REC9fEJ+gMEC/MCAfrxBf37BgX1+wfr8A4B7wj6Bv4EBPfuA/sG/AQGAAEb7e8W9Pzr/PH+6/YECfYC8/z8/ALv5vsC9gfy8Pb+Avn8/Azx8ff49PcB/foEFQH4FQD2DPbkAQIHAgwB8A36/gT+Evz5DggC9wv6Bvn38Oz9+vIBBfwI5QEIDQf89hP+9/IBA/YAEwn//fL/BOsCAPcIAPrw/PITBwHt8Av8HTbu9gjv9/Du7fXw+vQJ/fzx/f4G+PH18/7z8vUAAwX6B+v3APz18vzu//cUCOkVBgUJDfcK+vEW//URDAX1AAT9//kE+vgGBQD7AfwCDAb4CvQE7f0B/fL0CwgF/gQO9/gMA/8NBwwAAAnyAu76BP7+CPz5BQL4+fwB/fv0+QL9+fnrLAcG7PX37AIBCBMH4hDu8PzmBf8O+g765Ov/BwsA8wv46P77A/EB//4G9gYEEvoRBgT1DQz9Buj7/AUE/PX/6wQA/wPzA/IDAvr7+/n2BPEFAvny8gT88gr3DvUGAgf0C/37/wQFDvf/+wXw9/j+Av7+9wT29wYNBA75Aw4E1BbkBAD5EO387/ITHAPuAPACFun8CvX7+/D2Af4I//wC5vgGAQj0Afz99Pf5Cwr4/xX++/3yEwUFAwwMFvr7/Ano+f0FDvoK9PYG//sEC///CP71DPgACwL4BA4L+QED/fwF/vcI8/wN//P8BAn59vz49/sM/Anx9wT+9gQM"
+ },
+ {
+  "id": "fiche#prévoir-les-ventes-des-prochains-mois",
+  "place": "Tamis en bref",
+  "title": "Prévoir les ventes des prochains mois",
+  "url": "/demo",
+  "page": "/demo",
+  "text": "Oui, avec prudence. Dans un résultat, l'onglet « Comprendre », question « Et ensuite ? », donne la valeur probable des trois prochains mois, avec un bas et un haut : la vraie valeur devrait tomber entre les deux environ huit fois sur dix. Cette marge vient d'essais sur le passé du fichier. Il faut une date et au moins 12 mois entiers, 16 semaines ou 42 jours. Trop court ou trop irrégulier, Tamis ne prédit rien et dit pourquoi. Il ne devine ni une promotion ni un concurrent.",
+  "questions": [
+   "Tamis prédit-il les prochains mois ?",
+   "Quelle précision a la fourchette proposée ?",
+   "Combien de données historiques sont nécessaires pour une prévision ?",
+   "Que se passe-t-il si le fichier est trop court ?",
+   "Un recruteur peut-il compter sur Tamis pour anticiper l’impact d’une campagne ?"
+  ],
+  "vectors": "7AnVBP8LB/bx5/n2AQcH+wkDDvYA4/zxCP8FAu0DCxAN9vcA7QwC9Af09f8H8eAV+ub7EAEOAQUHBf/vDQAV/ALyBv8H+vj97voK7wYI/fzz+/4D9fAS9/7+CwYBAgv1AP8C7gP7AAH5DgME+/0E/Oz2/vgOAvgB+gD+Bu/+CQ32BAMIBwcH9tjv+QMW9vzzAf4K//z+DfIIASL77f8FDgT6Bv37Cv3y+/gI/BPj6wvz6ggLAhgCA/378vgLFBQGA/IKE/sG/f0F/QIABwj89OwCCAztAgMM/P8RAgMBGP78Evzr/fwFB/b9AAkE+woBBu/7/gYAAe0NCgEE8gIG+BYS2fgF7wT87/YHEAD3Bv768wT8+ffn9ez2FwDuAwkF+g8A/vH09/ED+fIWEP/3EwURDf4MCvv6DhT2+Q74Dvj/AvjvBe789gAJ8AMEFf31AQL79Pr6FPf79wYE9wMI/BECA+0N7fgK+v/0BvP/9QIM/wD5Dff/CfkKCvz9AvgCCggC9BD8Dujo9wL2BvT+/Rb4CvD88/j86e8FCecACgr9AAAO/Bz48BTvAAgYAO8Y9uEJDQcNBPgJEfYMAgwHA/71A/oCAPcJ7QYN9hIK8vnxAwEC9QIJAAMBEAkDDREHB/n//vgDBRAKDQX27vf6BPkFAQIGBgf/BwP/Cff1/Prq+Pbh//MSBAQD+gkBAgzqFAMZ7Pn2AvsB/fgD7vIMCRwMBQcLDewCBP/pEPT09BwA+A70BP777w/7AAb7CA0DBPIO/wH8ARIH9fUD8/QAEP379vHw8wz9EwATBQQG//X++wz4+wj7/gn5BP/59gwQDAYB6gb5+QUD+PkF+fAFCAYO4uAO9BYV4/Tx/PsFAgn+BfgKB/0TBvn5BAH/CwMMFPwQ8/QVBPsLBN8GAf3wCwL5+A/8CAkPBhD87gcF+Q4G+wX9Af71BPX9BQgMBgPt/On/C/X1Dvv5+AUA/AT8BAHw//735QX9AgUF9vz4+/L3+Av+AgYN9fUQCRL1/fv7"
+ },
+ {
+  "id": "fiche#réunir-plusieurs-fichiers-ou-croiser-deux-tableaux",
+  "place": "Tamis en bref",
+  "title": "Réunir plusieurs fichiers ou croiser deux tableaux",
+  "url": "/connexion",
+  "page": "/connexion",
+  "text": "On peut envoyer jusqu'à 12 fichiers ensemble, 10 Mo en tout : cela compte pour une seule analyse. Des mois séparés, comme janvier, février et mars, se mettent bout à bout. Une liste de clients ou de prix complète des ventes grâce à une colonne commune, comme RECHERCHEV dans Excel. Tamis propose la façon de faire et montre combien de lignes se correspondent, puis on choisit. Les feuilles d'un même classeur Excel se réunissent aussi.",
+  "questions": [
+   "Combien de fichiers puis-je charger en même temps ?",
+   "Est-ce que je peux joindre des mois séparés dans une même analyse ?",
+   "Peut-on relier deux tableaux grâce à une colonne commune ?",
+   "Que fait Tamis lorsqu’il trouve des lignes correspondantes ?",
+   "Un développeur peut-il combiner plusieurs feuilles Excel d’un classeur ?"
+  ],
+  "vectors": "DAXk8/jpBfni3OL3BQQY8Q/9DvQC8vP48fkH9wIFFQED+AH19xHq7/sD5wjz8e4d//3+APoO+fkOCQbzCQALAAb8//YD/vL5+fD6+wb9/foF6vP//PUL/P/9DPn9CAX+/fwA+gT89AD8CQIN8PwH/gb4+PD8Afn4+gQEBQL1AwAFFgz5APr/C//78Pb7/An9Dv0X+An96PT5Dgf90gkWAR/8/Q4GFvL8FQ76BA/2+xAN8/8HCQnr9hP5/v/5FvkB/vMEBvL18wH+//4FCfX3/wXp+vnxBhD9DQUIB/4Y9/8JAQwBBv4F+QENAPX8+gkDCvn8+A799Pz6+v8JD/n5/Agc9fbzBPHw1vn3/foQEPEIBgX8/e/08/UJ/u8M+gD6AAoA+vcC+O4G6gL2/gPqFQgM/AX8C/D+EwQD9AcIFPYW9gECCwzxAe7+9wQWBgv8C/L8/voDAv77/wn19/z3DwP2AvwJ+vP6+w4DAvUEAfv+8vD38gTz7AQGAQbm9QgDCPrn8vnzEQL48/HzAgQY+QL++vfy7/8KCPMN5gr9EhAA+fbx/APw7fro6QXp+P4LD/v9BwQI/f8TEwzxB/nt9ggM+vb9+f8C9QHo9/cA/PMI9/MCAf0G+w/7FfwLDQ/2AfwDBhXy9QQIBxEJBQAT/vf2+gD5B/sC/O8GCATtAv8EDO4BDPUF/fHy9//9AR/8AwIJ8ez+6vn47xfqAvv5BQAP8f73F/kCB/fuDPby7hz///kCBwoA9RkMBwgM8Rj5CPgG7vzs+wj0Cv//9QYJBQL89vMLCAcK8gUH+foRAv7n/wbx+QTzDfMABgv69gjxC/36/hAH+vP+BAwCCAL+/RD25fIA9QgH++Lm//TzDu7/8fH7/grr7vH/8fQE/wwVE+7/9uL+4uz7DOMJ+BHyDwkB/gUCBQP6/gkH/xL8/vcD8gf4BfkEAQj0+gsFAgIOBe/s9P7xCff5+AD++/4C+wT/AfEE/gAB+QX+C/L+AwgHAPb09w369v4GAwMCA/wJ"
+ },
+ {
+  "id": "fiche#ajouter-une-marge-changer-une-correction-fixer-un-objectif",
+  "place": "Tamis en bref",
+  "title": "Ajouter une marge, changer une correction, fixer un objectif",
+  "url": "/connexion",
+  "page": "/connexion",
+  "text": "Avant l'analyse, on peut ajouter jusqu'à cinq colonnes calculées avec une formule, par exemple [Montant] - [Coût] pour une marge. Après, le bouton « Modifier » d'un résultat permet d'annuler ou de changer une correction, puis de refaire le calcul sans renvoyer le fichier ni utiliser une analyse du jour. « Fixer un objectif », en haut du tableau de bord, suit un chiffre à atteindre, par exemple 5 millions par mois, et le retrouve dans les fichiers suivants.",
+  "questions": [
+   "Puis-je créer une colonne de marge avant l’analyse ?",
+   "Comment changer une correction déjà appliquée ?",
+   "Quel bouton permet d’annuler une modification ?",
+   "Combien de colonnes calculées peut-on ajouter ?",
+   "L’objectif fixé reste-t-il visible dans les prochains fichiers ?"
+  ],
+  "vectors": "ARXd6wb2A/3b9O7z+gEP9fjxAvwJ5/rx+QME+vIFEwUPBfgFBf369gP86AIK+P8hCwMQCfkC+/gZAf/xDwkKAQL/+PgEA/r98wD/+wz3+PDy5+wH8AAL+v/1BfkJBPn+Dvv/+hL/+QcGBwb1+PcC/APx/PwHDPD4/f0CA/b8Bw4KBO7rAOwHCNj0/fL3AhMG8/P8Cfnq/fj24Pru/QT6FQXzBuv5+vD/9fjmCgMB/xcDEP8B+Q0H/AnxAPMMCwvu/v73+QgG+fzq/REAAA71AgP98gT3/AIIAQIJ9PkL/P0C+AYACfT1BAsHAff8/AL67fn2APsT/fcHAvsA4gIBDhsk4PoQ/wwG8P3o8f77Durw+gII+u0J7gUL+vnuBfgHDA/xBvryCQEO9fz5/QoGD+0IAhT7BAf5F/z68/oHBQ8LBf37AAv8/QEE9gAW9//99P7yA/wC/eb69/wDC/wC/QPzAgAZ9P0E+gYB/AH+BP8N9QUADv/3+/7tA/n5BgkWBwnc7/wR+QHi9PQA+wX99fPhBwkG8wr++RIAAwb7AO4DHfcCCwALB/71+BDxAQYO/wENBvYBAfYh5ff1EgP0FP8G9e4GEv/sCQX4/wb4CQD0BvgIBAL+8/v4A/cZ+wXzBAP4+A/+CAf///0HBPoK/vUFCAcGCf307/sBAAQK/gUcFu8I/+4fB+H17f369g3z+u4HAgjk8QLv/fj5+wwFAP75AgH7Dvjy+v/rAQQB/hcJAQcGAgb++gwR/AUQDf38+wbv+gH09gPmAwj7Dfj69vXy/APqDQUKCQUJ8QQY/v4QCf37Df8CAQIT/vIA8An++vHuAfwO/QIEAPz5/PT/BxYR2vUb8/r08/EH//YAFg3//fj7//b/CAz5EwLp8B8KBfgJ/fEA+PYC+/UQEfj9FAT1EArzBvvqDAwD/P0KCA4AAQUH9/UGAwv9DQQN9/vo+Oj1CPbtCvzs7wgJ+wAGBQMNAwL6+fsCBfoF9/UHCfwE8wTvBQT2AwACAQYD+vsB"
+ },
+ {
+  "id": "fiche#analyser-une-base-de-données-postgresql",
+  "place": "Tamis en bref",
+  "title": "Analyser une base de données PostgreSQL",
+  "url": "/connexion",
+  "page": "/connexion",
+  "text": "Oui, en lecture seule. Sur la page « Nouvelle analyse », le bouton « Base PostgreSQL » demande l'adresse et les identifiants de la base, puis montre les tables à lire. Tamis ne modifie rien dans la base et n'enregistre jamais ces identifiants. La base, chez Neon, Supabase ou ailleurs, doit être joignable depuis Internet. Mieux vaut un compte qui ne peut que lire. MySQL et MongoDB ne sont pas acceptés.",
+  "questions": [
+   "Est-ce que je peux analyser une base PostgreSQL en écriture ?",
+   "Comment fournir les infos de connexion à Tamis ?",
+   "Quel type de bases de données sont compatibles ?",
+   "Les identifiants que je saisis sont-ils conservés ?",
+   "Dois-je avoir un accès internet pour que Tamis y accède ?"
+  ],
+  "vectors": "9wfY+Any/PHT8ffm+QAO+v//BPf+9uv78Qb+/PwI9O7wCvb18AP4/QTz8BoQAvYMCgL9+/QG+fUc/w0J8QIS+QIFCvoCB/H/8fYD8xX8DgD78PYJ/AkE9fYACgT/Bgj4//kC9wEECw8NBwX5+vYB++v7AwP7BwD6/v0GAfz+/wkV+gDiD/UI7ukB//v2BBf79/75Df707frs+fP/BAfq//n3/wD8AfQZ9wX6EAn3DAMI/gTy+Ab1BxD2Ewz1AQLy/gMH7/cYBA7pARIADAULBOvw+xgGBPrt+hEA6vP6+voA6gf+A/kQCgMEAQj+8Qb2/vz2AAMT/v0IAv7+APL//AYc4OAX6AX63/jp/Pz+CAEJBgj5BRH39PL4B+7x/Qbr/Bn7AvcaDPHy8gAIAgH4/gH9/An38/HxFfMGCP72AfwDA/n89f3zB/n7BfwLAwgKAfkB//QDBPj7+xAE+/4I9/f3A/f7FQIK//ASA/wBBPX99gj5/PYBAPn3EQPyCP0ECA7v5AfyC/Xi///v9PYC+gju9+gF7vL9+w8A+ewNC///Be386gr97/z78QcTBvwLDPHyCPT4+t8Y/wMO7AUJ9/sDDAj5BP8WAfcA/xAKCAII+vkQ//8LAP39GAMABgn5/wQCBvoBBAAC/xT5/fj37/7yB/f//QAJBu0ABAcA8wQvDPUMEe0O9/ISBAP8//4UDw//CQD/APf79/r1+voGAO8L7PPbAPQHGe/+EgMI7wIKDAv9/wP57A4RDQAACA8T/vAE/AP9/PUA/Af5/wIP+fDwAvkCAvf9+vMKA/sLCwQADfsFCP3xEgkDCPoCAf748gkEDf/2Ef0F8//+AwD3COULAfYKBgL26xsB7+n5IQMQAhf9BgzwCvP9AAEC/Oz4ABH+7P8TCwEC++n2Df35/P8FAP3u9fgMEPgEAP8KBgT2EggD9wwICvX5C/j0/gj5+AkF+vD9CuvzAw8I9fj+7/j4Avn2Fe0S9/0EA/b0BQTz9fr4Dfr//f0ABPgGFAf/"
  },
  {
   "id": "confidentialite#quand-vous-visitez-le-site",
@@ -880,6 +944,22 @@
   "vectors": "7/nh7/33A/v78/D28fgT/xv9BfP7Fvr09P4Q+/cDC/4KC/4FDgftAwX94hny7fULBAIH9/MB+f0W6QwG+AIQAgf9DPv48foCCvzwA/v8+A4B/O349OoI+wPyDQXyEQf2AvMJ9wwF/AAF/An7AQUPAwQCAekLBP//+fj9F/30BAHu/OLt+ucG+AH1+/AG/hD+FvwP9f8X9gLkBRz49AIK/AIKDPYLB/IFDP/yDgHt/AQIBgDu+wT8BQbmEgTw+w73CPUB+/7t9/4I+vT+/fz6DQAC6Pvy8Qj7/PEMBvIUBPYCAgf0Cwz6BgcFBvkD/wz/Awv87AgOCQX59QkT+/0B+yUH6f8ZAAkA7vPvBP3zBA8M+wMF+gn06/LyF+TzCwYEBiD9+/cO//8M7AAG4/r9Bf0BC/74AvH8BQMRBgj7EgH6/ff49Oz1/gb+9/0AAgP86vkM/wb1C/7u+AwD8hAM9wAKAQAIBQAJCP8L+wENBPIA+QAT9/cGAAr78gz4Cf8JBQLo+f/0Ce8C8+//AvwdDw8CDQEF/ugC5AIZ8+wBFwAH+Af7/hny9hTz9gEJBO8PCAHy8gQG+/UT9QT88g8J+g/0+/v38+0D/vj8BAn59QL/8vb19u0HAfz6CQv3GP7+BgYG9hIL+gP/Fgnz/PwFBv4G/vcNDgAI9/8FEQH59/wPAQPvEP74+fME/Qj76gb6BO4F9w//Efrz/PwM8+UGAxEC+RkN/ewBFwDmHefs+xURBhP29PD26wnv/wn2DwgDAQAN9QAJ/wgM8/gB8PQBBfj7+fL19vr99/gMAAsKBfsDAQMH+gb9/wf2/AL1BRH6E/gE8AUA+foE/fgPA/f7BQjs+eYOAgbz8/oV+v/++wQJ8/sN/gAHBQH59Prn6v8TBwAFDQUG6/4FAuoc/O3z9QH1EwXxBAX5EeUD8wEMDgYL7Bn78v0KDgb5/w34Bwv8CwD2+u/y//v8+RoH/QMM+gcEAQcEAvsMDP0L8f37DgwQ+gP4Avz+8frx8wX79vgK"
  },
  {
+  "id": "confidentialite#quand-vous-lisez-une-base-postgresql",
+  "place": "Politique de confidentialité",
+  "title": "Quand vous lisez une base PostgreSQL",
+  "url": "/confidentialite",
+  "page": "/confidentialite",
+  "text": "Notre serveur se connecte à votre base avec les identifiants que vous donnez, sur une connexion chiffrée. Ces identifiants ne sont jamais enregistrés : ils servent à cette lecture, puis sont oubliés. Tamis ne fait que lire, et seulement la table et les colonnes choisies. La table devient un fichier comme un autre, effacé au bout de 7 jours.",
+  "questions": [
+   "La connexion entre mon serveur et Tamis est-elle sécurisée ?",
+   "Que se passe-t-il avec les mots de passe que je fournis ?",
+   "Est-ce que Tamis garde les données extraites longtemps ?",
+   "Quel délai de rétention a le fichier généré ?",
+   "Peut-on choisir quelles colonnes seront lues ?"
+  ],
+  "vectors": "Cg3e+gjvBPbr8/T+8PoWAwgOBOz+CfsH+PcG9vz9CvT9Dgb57QvnBwf+5R4N/u8PCggAAPT8/+wV/AYS8AgL+xD8AvYBA/T///II/w37DgUB5fz/+gMEAQAAGQj8Dwz5B/sD+w0RAxIHARDz+vEH//n1APcH/AX//PgGBvv8AQkIB97n+uf65wQC6gUH+gUOEQUJCRQJBvv2AhP3AO0I8goXA/j6Dvz+Be39/xIICPgJ/vMF7vf5AhL1EALj9BD+BfX9/vH8Bwv9Bgf/CgIDDwEDAAfs9vv8/goYC/oGCvQE+v3wAxP+DgP2EvwG8w/8APf8/QMGDAj49gcN+QQDBAkH4fX8AQ/25PPwDxMAB/okDAUH8vT38QAAD+vzBggEBgX/7/MKCwIMBfYc9fXyEgr4FPIBC/H2Egn5BPkME/4K7Qj/8gD79Pj++/32AwIUBPb5+f/+EfL/AQ0FAwT+Cv0HA/X5AQAH+gEKB/3uEP0O6gcF+vIFBAcEBf73BwQA/QHv+/sLE/zm+vns7/kE9xYC+e729w7x7/QM+fIQ9wrxB/AI/BLx8ADs9gQJ+gAbBQH2BQUC/fYTB/oU+wwg+fv3CQD2+PEJ/wD18gMF9AblAgb+8wENAPIAGQX0CwcEAgcG+AgF+Q0RBQMJ/vvz9/L/AfoD8wAIA/ILAQPt+gXmCwDsIAsGBPv7+Qb15AoJBfgD6gT2Dv8G8Q/27/gVBQz19xcCFe36BPjsBfP2/RUGBhEI9wP8ABXu+v4IBgoABPYHAPr98gUB8AD27/v0Bfr//+cB+A/5C+0WBAcIBvAF/Af+9QMEAAj9A/7//g0ECvP78wn67/8I/v0M8/H0+hL46w317xb56+Po+AD7Dvf99v8G9PLvB//1/fUBDvkEAwEM+fYV7QT3DuYA9ffmCfn7CRENAwrzBxP6+wYODAUDCusBA/r6+v8HAhUI/g8KCPj4Cvv/9wn89w/8BhMG+QAGAwIN9wED+AD+BQTiBgn78+z0AQ73CwP3/f4GCgj4"
+ },
+ {
   "id": "confidentialite#quand-vous-demandez-une-clé",
   "place": "Politique de confidentialité",
   "title": "Quand vous demandez une clé",
@@ -949,15 +1029,15 @@
   "title": "Quand vous envoyez un fichier",
   "url": "/confidentialite",
   "page": "/confidentialite",
-  "text": "Le fichier est envoyé au serveur d'analyse, hébergé par Railway. Le serveur garde aussi votre question, le nom et la taille du fichier, l'état de l'analyse et votre consommation du jour, dans une base de données hébergée par Neon.\n\nLe fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi. Vous pouvez tout effacer avant, avec une seule demande.\n\nLa base de données est copiée chaque nuit, sans vos fichiers. Cette copie est chiffrée et effacée au bout de 14 jours : une trace de votre analyse peut donc y rester jusque-là.\n\nSi vous cochez « Retenir ces choix », le serveur garde le nom du fichier, celui des colonnes et vos réponses, jamais les valeurs du fichier. Le bouton « Oublier ces choix » les efface. Sinon, ils disparaissent au bout d'un an sans servir. Une trace peut rester 14 jours dans les sauvegardes.\n\nChaque compte, comme chaque clé, ne voit que ses propres analyses.\n\nL'auteur de Tamis administre le serveur. Il a techniquement accès aux fichiers, mais ne les consulte pas.",
+  "text": "Le fichier est envoyé au serveur d'analyse, hébergé par Railway. Le serveur garde aussi votre question, le nom et la taille du fichier, l'état de l'analyse et votre consommation du jour, dans une base de données hébergée par Neon.\n\nLe fichier et ses résultats ne sont plus accessibles 7 jours après l'envoi. Vous pouvez tout effacer avant, avec une seule demande.\n\nLa base de données est copiée chaque nuit, sans vos fichiers. Cette copie est chiffrée et effacée au bout de 14 jours : une trace de votre analyse peut donc y rester jusque-là.\n\nSi vous cochez « Retenir ces choix », le serveur garde le nom du fichier, celui des colonnes, vos formules et vos réponses, jamais les valeurs du fichier. Le bouton « Oublier ces choix » les efface. Sinon, ils disparaissent au bout d'un an sans servir. Une trace peut rester 14 jours dans les sauvegardes.\n\nChaque compte, comme chaque clé, ne voit que ses propres analyses.\n\nL'auteur de Tamis administre le serveur. Il a techniquement accès aux fichiers, mais ne les consulte pas.",
   "questions": [
-   "Combien de temps mes fichiers restent-ils accessibles?",
-   "Puis-je supprimer mes données avant les 7 jours?",
-   "Quelles informations sont conservées dans la base de données?",
-   "Les sauvegardes contiennent-elles les fichiers eux-mêmes?",
-   "L'administrateur peut-il voir le contenu de mes fichiers?"
+   "Où sont stockés les fichiers que j’envoie ?",
+   "Puis-je supprimer mon analyse avant les 7 jours ?",
+   "Les sauvegardes conservent-elles mes données plus longtemps ?",
+   "Quels métadonnées le serveur retient-il si je coche \"Retenir ces choix\" ?",
+   "L’administrateur peut-il lire le contenu de mes fichiers ?"
   ],
-  "vectors": "6Pzf5wLxA/Hs6+j28vsS+Rr+DfsA9fsA9P0K/+38DvwSBv8GAwvo/Qby7RgA9PcSDAEM+vL89/EU+AkD9gsT/w34A/T0+fAHAfcA/gAB+QT09PT69PUL+AP8FAEEDQD3BPgJ+Qb+/wkJABDu/fwH/vr7+PEHAvv/9/wIDf7xAP4TF/rxCf/5+/gA9AL8Ahb/D/kN/AT76Aj5/hEE5gAVBQX/9wUBI/XwGQP7Bg3y8hr+7fr+/wP38Bn4/QbtGf0LA/AIBO/76vkAAQMJAPL3+wH3AfT2+wz+BPoQ/gMQ9v0BCAT89QcD/AUOBPXv+wwJ/vQCAAUB8f4B+O4FD/T/+fkE7un9DvP35wr17Pjj/fQA/wLxBeoD+fECBQT/9Pr4AQj0GPsQAPYPCP8YBAfyFfzxB/3/8vv2+fgADgASCwoRAgL1ARoB+hUDDO0NDPwF6vzxB//3+QIAAA8GEAkHFAoL/Q77BA/29foKBvb/Afn28xAGBf8IBgcAAw0N9gYBDwX56gfwBvLo/vvk+fH+CRj//PL/8vP75vj39/cM/vf+F/MD9Ab+7ALoBBgDBPwDDAEB+/YA7/cEBgwPAgcKCPQHCPcCAwUSBPn+8BkP9Pve+vX/Af8E/PT8GAj4EQ0A+AP8Bf4PBgYRAxD2+wL5+fYDBgv6/wUDEfT9AfkG9QMDAPn7Bfb56fbx5g77+gP+FAL9BAb79ArvAQIA7AYQEAAH7BHwCOwAB/rsEvj59BAP+AoH/P326QP+/QfoCiEN/vj98vgJ+QUH8PMEAAD7B/LmD/X27PL8++sa9gYWBfYB/gf39wMDDAL+Bfv9AQz8CPn3Agn+CQEF9P/8BP38CgwFBd4S/gb29/MA+f7zBgUg6wsFEQwCEP71DvoA9Qz/FgYBCvgB7BH9DvMP+/ID+gYADvny/P33C/IHAfUOBQ/sBhr49gv9AA7+9goBAPYA9wH8A+jm9fD89A/6Afz+CAv0/g71C/gGAQwQ/Pr5GQH/BPn4APv6/P/5BAgL8hP/"
+  "vectors": "6/zg6ALyBPHs6+n28vsT+Rn8DPsB9PoA8/wK/u39EP0SBv8HAgro/Aby7RgA9fYTDQAN+fL89vEV+AgD9woU/gz5A/T0+PAGAPcA/gAB+APz9PP79PUN+AP8E/8DDf/3A/kJ+Qb+/goIABDu/fsI/fr7+PEHAvr/+P0IDf7xAf4S/w7lDff/6Pr57vn7+AIDG/v/9AMH6v4DB/wB4PoQ8wwCBQAAB/j9CQvyCfH2ChsNBBr07vzp9w78CQsBCQb59PYT9u31/QQE/PgA+/3sB/zwAvYG8vr+Auz++/kTB/8C7wH99gUAAQP3//z6BgYAFQv+7wP79A0B/QEMA+cB+fsI6uz8CvD44g749ff2CvHx/QkAB+X99vIE/gAO6esA/gP6GfkE+gIO/AMLA/7vFvv6CPsA+gD09PUD+wcVDwIX+Pn0BxX88Q4GB/EGEgAA+PftC/j18/v/AwT5Dwb2DQwJBA4G9Qz17P4EBfL9BPjy7g4EAggD+AIM+woE8w0C7v7d9e31B/Ho9O/1+fX8AQ3+9gH17v7+7QIKA+wRBAoADPUH9Qj17wr09Q35AQITDPzwAgP8A/7/BwUI7g8YBwT4APL0CfcNBfv8CRIN9/3e8wj/Af0A+/PyEvz8HBD7AwAB+gMOAg4JCBH6+wf++vr4BQoJ8AsIDfkG/wX3/Abv6ejtBv/xB/7n5v8G+RsWCQYT/wXnBQT9EhgI+wwCAgQNCOwACv/5C/H2DhQC+f35AREE/vT5/hYCBfUA9AICEPb//fzl9vQNAgf+Bf4DDPj0+/77/AL8AAgE+f0E7QIFDffwBgEAAwkKGu0M+xMA+f36AgkVAgDz/g8G/AgBBggBCN0U+v/+6vT++f/wDPoX8gP6Dwf+DgD1EfYF+gUEFwkDEPgI7BcHDfAU+fQG+w4CEfj3/f38Ce8DAfYWDgf0Axv78w79AQsC8gQAAvn+/P0AAfHq+Or9/w75/v/4Aw7sAAz0CvwFAAkJ+/73GQf/Bfr2Afz8+/n2BAsM9xcB"
  },
  {
   "id": "confidentialite#quand-vous-envoyez-un-fichier~2",
@@ -990,6 +1070,22 @@
    "Le nom du produit que j’ai indiqué est-il stocké ?"
   ],
   "vectors": "4QrT8fvt8eXn7fX2/f4Y9wj/CPoD7RPz8/sG/O75DwMO+Pf+AgPvAv7x7AsB9/YZCgMJAf4B/PwX+wH19Pcb9Af//vj38PYA/P0C/wID//v37fX2+fsFAf75EQf7Dfr7BQH78Q8HAwb+CQH7/vwAAfj2+/cH//0EAAEL9gb7Agn5ANzp8twE9/f76vgL/QEPGA8KA/gF/v/19g3w8Pf68wEWCfH8C/ABCu3zAQT3A/4N/fX+8/b3BgHwDv72+RD4C/T/+Pry9woN/fYLDQ/+BOb8+gX49wYD/v0PB/QVCPUDCQL3/wz/BQQGFfAEBQv/8ggBAQgICgv7AwgR+gL/AQj/Ct0KA/z6CP74/+32FAgGAwDy+A4ABvn7AQPz8QcF/gHy/goG9AMH+PIT+PEHDwr9FgL9BPDnDOQEA/4KCwoIAxX4+vj5HBP6Cfr34vT39ecH+fISAvb/9wv8/AkO9wkHBvD5EwkKAQf+8gT9BAsBCPf1D/H+CgUB9P7z9PwF/Qfq5An++PPmBvHt/OT47wnzBfgK7gQB8AADAP/w+Pn+CesUAQX/8xcA8hgC/PkTA/gDC/r09vcB+QUQ+w8RDwYGDfb+Hv0FDQAM/AkPBwzn/PgJ+wX9/fT5Dg0RBgwRB//2BAQHC/oC/gQE8gf67PbzCf76Ag0FBfcCBQEB/wTlDuACBALu7wUI+g4FFh/3/xMYAu/w9/QJ7/335AjxCAPk8f70CAH+BvoF7BL36hX99fMDAQb17xAU/AMABAoCA+sF8PgC/v3w/wf3Bfz/B/LuAv4FCA8C/PT4BwoL/gT3AAAH+/b5A/0MAP329/4D/PwJ/QYE+//+AAAAAv/0+OwL9vUV6QHy4Pbx8QLz+f4B5wYEB/n69/X6+fjyCAP1AO3y/QLsAw7w7Qbz/g0F//z2GQvsCv34ChgDDQruDfLy/uz6BOIB/PjnE/r9B//5++4G9gH0AwX59//8/gT+AQT99fgFEg8IAfT7BPb6/fv2/QoJ+fgCDAADAAEI+/kA"
+ },
+ {
+  "id": "confidentialite#quand-vous-fixez-un-objectif",
+  "place": "Politique de confidentialité",
+  "title": "Quand vous fixez un objectif",
+  "url": "/confidentialite",
+  "page": "/confidentialite",
+  "text": "Le serveur garde le nom de la colonne visée, le statut suivi s'il y en a un, la durée et le chiffre à atteindre, aucune valeur du fichier. « Retirer » l'efface aussitôt. Sinon, il disparaît un an après votre dernière visite. Une trace peut rester 14 jours dans les sauvegardes.",
+  "questions": [
+   "Quels renseignements sont mémorisés quand je fixe un objectif ?",
+   "Si je supprime mon objectif, disparaît-il tout de suite ?",
+   "Après combien de temps les objectifs expirent-ils automatiquement ?",
+   "Les valeurs du fichier sont-elles enregistrées avec l’objectif ?",
+   "Les sauvegardes conservent-elles une trace des objectifs supprimés ?"
+  ],
+  "vectors": "7QXO7Arv/OL2+fjx+gIP/Q0FA/v++BH/9vYP+ubwFAAR/wP5AQHo/wP19Q0K/PYcCgMFCPkD8gERAgL89wQN9wrxCvrz8/kHAPwC9Qb48ATw7/L97/cRBAL6Egn8Cvn7Cfr++gYD/QsOAQn0AAEF9/n5+vkMA/0BAQINCfz7/APtAu7/HPnqBObm9QQF9R0IBwv89AXz7gn1ABD27u8PAgT6AQDw9wf8+/f5GCj6/QsI9A0C+f3r/xQJAPwC/w8AFfkA/AH7EPMHAAX7EvYC6/zu+gkA/QsI8e8DCvf3/PQKCv4EBPn8AwP8BAT1/gT7BvkI/AYF+wAAAw/99gb2Afj1zvsZ6Pft8fwHAxAE/f/7+fb+CQUL7QD5HBzw9AMVAvAN6/YCCfkH+vILEAP8DPnw+QP+/fz9/wYB/wYDGfQB+v7/AfMG+wD3Avb9+/72AO/sB/j0DAHq9wn1+vkG/wcCBg8I+/MBAf0E+foA+P4F8f/p9P4F+vUFCPsDCvj89hzzAQgA8/7q+O/5Fgz8ABL6AQH88vzy+/4I/eP7DRcR9AkFABr+9An+/wUo//4eC+YBDQIBAQEWAf36AfwDCA3wBPD3CPj6/fsP9AP7+fH26/QA9/IPCPb9/wABBPD2AwUEBAP8/wL9DQUC9vj5///uE/r/Avb/7Af8CAH5/gIXBPnpHP376gHvA/T2+xYTDe33/QD59Qf7/f7//gQYCgT2DgLvBfb7BgH0CRf5/hoO7BkA/Af97wcCDAbzFAoQ+/kMAfT8CQf+7Qz6/fDx9fPpAP/9+AYC/+cVCQT9/vIBAQf89v74/xQD/QEL+wsADQEH9gb+9gL6/wH/9Pz2Dwz91+wF+vv28gbyBgX6AgkJ+fcM+O7/APAACQLw+AENCgX8++7+9vQF6fIX+fUJHgz++wbz8/39+g3+/u0LI/8Q9ALu8gYFAAXzAAgMCQT+5eb9Af/5/AXr7wP1/BAC9/sTAQL/A/sM/gcH+fULAvAD9AkE+/4F/v7/AAQG/PkG"
  },
  {
   "id": "confidentialite#cookies-et-mesure-des-visites",
@@ -1253,15 +1349,15 @@
   "title": "Valider les corrections",
   "url": "/documentation",
   "page": "",
-  "text": "En mode review, l'analyse s'arrête à chaque question. Répondez avec POST /v1/jobs/ID/decisions, puis reprenez le suivi.\n\nwaiting_for: \"sheet\" : le classeur a plusieurs feuilles. Leurs noms sont dans GET /v1/jobs/ID/preview.\n\n{\"kind\": \"sheet\", \"sheet\": \"Ventes 2025\"}\n\nwaiting_for: \"types\" : vérifiez les types détectés dans preview. Ne citez que ce que vous changez.\n\n{\"kind\": \"types\", \"columns\": {\"Code postal\": \"identifier\"}, \"sensitive\": [\"Téléphone\"]}\n\nTypes possibles : number, date, boolean, category, identifier, text. Une colonne sensitive n'est ni analysée ni affichée. Si vous envoyez cette liste, elle remplace la détection automatique. Si tout est juste, envoyez {\"kind\": \"types\"}.\n\nwaiting_for: \"corrections\" : lisez GET /v1/jobs/ID/corrections. Répondez à chaque correction dont safe vaut false. Les autres sont appliquées d'office.\n\n{\"kind\": \"corrections\", \"corrections\": {\n  \"duplicates\": {\"accept\": true},\n  \"fill-4\": {\"accept\": true, \"method\": \"median\"},\n  \"outliers-6\": {\"accept\": false}\n}}\n\nLes method possibles sont dans options. Sans method, la première est utilisée.",
+  "text": "En mode review, l'analyse s'arrête à chaque question. Répondez avec POST /v1/jobs/ID/decisions, puis reprenez le suivi.\n\nwaiting_for: \"sheet\" : le classeur a plusieurs feuilles. Leurs noms sont dans GET /v1/jobs/ID/preview.\n\n{\"kind\": \"sheet\", \"sheet\": \"Ventes 2025\"}\n\nPour les réunir toutes : {\"kind\": \"sheet\", \"all\": true}.\n\nwaiting_for: \"assembly\" : vous avez envoyé plusieurs fichiers (voir « Fichiers réunis », plus bas).\n\nwaiting_for: \"types\" : vérifiez les types détectés dans preview. Ne citez que ce que vous changez.\n\n{\"kind\": \"types\", \"columns\": {\"Code postal\": \"identifier\"}, \"sensitive\": [\"Téléphone\"]}\n\nTypes possibles : number, date, boolean, category, identifier, text. Une colonne sensitive n'est ni analysée ni affichée. Si vous envoyez cette liste, elle remplace la détection automatique. Si tout est juste, envoyez {\"kind\": \"types\"}.\n\nwaiting_for: \"corrections\" : lisez GET /v1/jobs/ID/corrections. Répondez à chaque correction dont safe vaut false. Les autres sont appliquées d'office.",
   "questions": [
-   "Comment arrêter l'examen à chaque interrogation ?",
-   "Quelle requête envoie-t-on pour valider une décision ?",
-   "Comment obtenir la liste des onglets d'un classeur ?",
-   "Quel format utiliser pour corriger les doublons ?",
-   "Quelles options permettent de choisir une méthode de remplissage ?"
+   "Comment reprendre l’analyse après avoir envoyé une décision ?",
+   "Quel endpoint utilise-t-on pour poster une réponse ?",
+   "Comment récupérer la liste des onglets d’un classeur ?",
+   "Quelle requête permet de demander toutes les feuilles d’un coup ?",
+   "Comment indiquer qu’une colonne contient des données sensibles ?"
   ],
-  "vectors": "GBXX5gXt/Pr17fXa/f4U9Af5DP776e/rAxj0++8HA/oFBu8M/Q3rCQX98wsJ9fkV+QL8BfgJ+voQAvf7BggC+QQDDv4D+vv3Cf37/wYDAgv/9u8F/QD3+vvpBfoJAQDs9f39/Q34+wf8BgT+/vEA+vYC9PsEAwL0+vX5/QD5CwoNF/brDf7+AfYB7RD6DQwNAhT69Qb2Agr1BNsNCevvCRDy+QsCDPwQBwAMCwQJBgrz/wkCDff3Bg39GPsN9BkEHwsL/fsB8e0BB/b3+/YK//n9APz++PH08wUBAhAM+f8KAf30Fv7++uwF9/r/AfsB8O0F9QoP/wL+Cf0FCfcABiQQ4gMdBxXu/u8K7gHyBgf/APr/FvER/PMPAAED/A31/PoSDfYN7Qb6/vP2+v37GQT8B/f0BPwHF/gN9/7rCAEGBAn/Bf/v9QkJA/oF9AkDBPP0AgrxDOwD8f77/P8E8/r0DwEA/AT6/gkI9Av3/fQBAfXz7+33CPv8DvkE9wMDDQDu9Pjv+gPt8+jpEvUNAQby9PnkBvH/9gAC+AYR+wbz8gkG7gDx9PoR8BT/AwUpC/MGCOsA7v4CDwP3DPXwBQz3FA0E7wL4/fwHBwIABf3++fQBAvb/9v/q/xX38v76/QYF8gIL9A0DAwAF/vv//AEH/fXyBf7w+QX2BQEQAwkQ//br/O4FCPPv6+r+9QLq8uvvAAT4+vcCBPH5+g3//gwE5QcD/+4fDgT1B/wBBBH3DBEGAAr98A75+fQE7/UNBwj98ewGBvgNAQAE9/8LCQL0BgX0APgA8O0Q9Bvx/OP+CAgHBwn4CP7zDv/29wgACQL9+A4C+/X+Av37BfwJAxEQ3vEA/QP36ub6BBL3CwYM9PwFAe3o+fQEAPbxAwARBAP9/e8G9/L2BekSAgMACfYFEQ/+Af//Dwb1/A3+GgoFAPv+/wEI7/wM7AUCCBn2CvL29uz+CfsD8Qf2BxH78wYCDP8O/wUHA/oA+fbjBwv/+P31Dgbz/vAJ+/0M+QAH"
+  "vectors": "FxDV5gfq/ff45/Lc9QAX9gn5EP3+7+3zABL3/O8HA/gGBvYIABDlBQQB8Q0F8fkW/gD6CPcL9vMSBfj+BwgC+AADDP0E+fT5Cvr7/gQBAQ4C9/AEAPv4/vnsCf0JAgHx+fz8/Qr4+wf7BwIB/vYC9/4A9vYFAwHz+/f7AQH3DAfvIObqBvsJ8d//APIBAhP3+AwT/f/3CvcEAe8DBvcH/v38Cg/3A/oK+fLs+vr19QwB+wj8BPIHCQ/2Du8H/BD2CPT+AfoD+/j7CPYAAxgD/wjm9AX+6wP0+u/z9+wI+AHx/Qn+DPoM/PQR+/juAPH/+/Xy/fr07AUA/A/49PsHAQYb39kN7Pvr+vMB9fIF//P7Cwb3BADx8gocAvz5AQf19f/x+wr1/BQD/v4Q+/sA/gADBvT0/Q72Df728/399gcCBwL07wL3BRv4CBQB9/4B9e78+/r1C/b15gH4+fkB6u8E//sO+v/+Cv/58Pf+APv8+fvwAf8E/v4LFAMH9g0BDQDn6vLx9gb38ODoEPwM/gMC/PPmCPT7/QUD9wUH/v7z+AIN+ATt9QQU5hMCAQglCfIKAun37wAEDgXyC/LzBBD2EgcA/AX9BfgBAgUGDwX57/j4AvgB9wHq/gzz+vf9+An89P0H/Q0BBvoJ9/v++QwI+gDyBfz0/gT7BAQLDAgSDeYBGPoGCv/p+BH49gf4AQUK/w7t8v7YBBT5/PcL/wMD/fsDCvr39vveD/sE6RHyAQfw+ALv+hn0BPkC9A3+D/wB+hT/8/QB9vb6AeT9E/z76vYC6wj1APoKAv8L/QDv/Af4APkD/wH//vv7BPv9Aw0F9vn89Aj+AAEFCPv5AhYK3/YU6gDz4vb1Ae3wDwMP8/P8Beb8AfH38voHCfv3BQH29uAK+/cDCOIV8Qj0EQb8/Qf6C/b4EBMUBg0PCPv8DQPz9/r5Bf4CC/4IBgcA8vsE+wjxCfz2+xIBAwwEAgD+B/8QAv4NDQL/+gL2AfXx8/z//QABAgT4Bgj3Afb+"
  },
  {
   "id": "API#valider-les-corrections~2",
@@ -1269,15 +1365,15 @@
   "title": "Valider les corrections",
   "url": "/documentation",
   "page": "",
-  "text": "Le même fichier chaque mois : ajoutez \"remember\": true à ces deux réponses. Au fichier suivant qui a presque les mêmes colonnes, GET /v1/jobs/ID/recipe rend vos réponses, prêtes à renvoyer : columns et sensitive pour les types, corrections pour les corrections. Relisez-les : une correction nouvelle n'y figure pas et attend votre réponse. null veut dire qu'aucun fichier ne ressemble. Pour tout oublier : DELETE /v1/recipes/ID.",
+  "text": "{\"kind\": \"corrections\", \"corrections\": {\n  \"duplicates\": {\"accept\": true},\n  \"fill-4\": {\"accept\": true, \"method\": \"median\"},\n  \"outliers-6\": {\"accept\": false}\n}}\n\nLes method possibles sont dans options. Sans method, la première est utilisée.\n\nLe même fichier chaque mois : ajoutez \"remember\": true à ces deux réponses. Au fichier suivant qui a presque les mêmes colonnes, GET /v1/jobs/ID/recipe rend vos réponses, prêtes à renvoyer : columns et sensitive pour les types, corrections pour les corrections. Relisez-les : une correction nouvelle n'y figure pas et attend votre réponse. null veut dire qu'aucun fichier ne ressemble. Pour tout oublier : DELETE /v1/recipes/ID.",
   "questions": [
-   "Comment garder les réponses d’un même fichier chaque mois ?",
-   "Que renvoie l’appel GET /v1/jobs/ID/recipe ?",
-   "Comment repérer les nouvelles corrections qui n’apparaissent pas encore ?",
-   "Que veut dire la valeur null dans la réponse du serveur ?",
-   "Quelle requête permet d’effacer toutes les recettes enregistrées ?"
+   "Comment accepter les doublons ?",
+   "Je veux garder les réglages d’un fichier mensuel, comment faire ?",
+   "Quelle option choisir si aucune méthode n’est indiquée ?",
+   "Comment récupérer les réponses déjà enregistrées pour un nouveau fichier ?",
+   "Comment annuler toutes les configurations d’un projet ?"
   ],
-  "vectors": "/hjd9hD1Av/y7PHqAO8Y9vwFC/8A7fr7BhEB+PP0CgAGBOoQBArmAAgB7xX/7v8aBwMDCvj/+fMV9vv+ARQF/gwCAev9B/QDAwHv+gP6/xL08PL/9v7/+fvtDPwIBAju//8HAQb7/gT8Agv4A/UP+v789vf+/fz3/OgFBfX6CQ3qCgXz9AL+AOrx8AL49xL5HQQD/AkBAPb2/gnv7P8QCgr56BIGD+LuAP/6EPv49AwL/wgABPns9RXzA//zFRIECvkR/fgC9BQFAvUJAfj8EO718vXyAAH6BfUVAvkRAfP+AwXw/Pv5/AP9/vf79g8AAvf88P/7+AT4AgMWAfMJ/AH74+ob/AgFAfAB2gP5DgrxDw8A/gnuBAEi/g4B5AvrAfHq/gwN9f8E9OgJ9PMMBvYI7/L7+fAJBv75/woK+v8QAQUB/P35CP4F8vj69P8G/AD0AvsI/QQC9/r0BQYF8PcF/gn09P8F/P0F9gQD+e4BD/v98+/+8wP0B/r9+w4FKybr9hcCAwEB9/T1/fYVA+8JBggBBAT8B/vy8wQA+wz8CuMO//jv/wP9+vQJ/OkV+gb/G/0O+vUOEgPxAP37/vj/8u7/B/3+EQL1AAv2CgPt+fUI+vv88u7tAQkFAg0O+vj/AgP+BAH5EAb7//IA+QTz9QH6AAP4CO8D/vz6AAnqBdvx9fcA6w7w+uMH/AIQFP4NDRPuAvHyFAb6AvwJ6gv0EQD9E/sKDPMCCgD5BQIG/f4A8f4CBRDxEPXrCwryBP72+fn69P7++AoEBPv0CvAA8QD89gX9/wkECvn8+/EKBAH2/wj+Aw4JDPUO+hL2+Ab8+AcOAhXrAA0G/P4NAS4H6/EsCgD6+/D4CvbwEA0ECwT7AfPxBOoFDQoE8wMD9Aj0DArz9f8E/u0DAfoOB/79CPLzDez4CvL+DAfyCwsF/wn6Egb1CAfzBfMD8QL46+/89QIDCfH+/hEAB/wS9A0E+QQDAfcOBgME+AUC+fz6/wcF9/YAB/8F+AABBgIG"
+  "vectors": "BiDa8wn1/QHw7/DrCPAV8wADCf7/6vnwCBT99/H4DQMEBOcP/gvqAwT+7xMA8/0Y/QMECPYC+PcS9Pn8/g8DAA0CCPP8Bvv9AgLx/QT9AAz27vH/9v/+9PzqCPsIAAbo+gAFAAj4/AT7Awr4APAL//kB8/n//f73+uv/Afn8CBAeAPkC/RgN/90E9P0KAAT47fP2FwQT+vwG9/gBFxIN7QEHDe3lCPkSFvL4BPQJ8RD//wT5+wj/AhL1CQH0DPQICPkBDAP2A/4P9wkL7A8H+w729P3+DPL1/QQS/P8IAPHzDgX5/vf0+PkHDPMH9AL8AAn8/v3++/XzBwX5AP0CERH48ugHFfYA/efyAfbtFwwI/AMAA/X9Bf78Eurl9gUBCPfqEwAR5vgH/esPBPj0Dff9FQADAvj4JPX88v0GCw0ABAnz/v35GAQA+wX67//87gHx9v8BAvj59BP+/wII/v0HDer8//sI/fQE+f/8DwULBQDwBQL6AP77AQ4L9gUC/xba/AL1/vPm7gj1FvUMABfsBfgD9fH+8gH/BPn8+wsH+fr/+/749vL49Bb/AvsR8gQVBgD9/v0PDfj9DQANCQ0C+/v6+gXp9gr4BQkIFPoH7Pv/6/cI+PzuAvgGCALwAQYL+hQCCxEL9QME8ecEC/34+/QAAe0G8Qj5/Qn+Agj/IuvmFfL38PT07vH7+Qz8AhMK9QMG+/QC9/z+8/MW+/sJ9hMJCOv3BfvxCwPvAAUG9xX79fX15xbzBfj+AwMJBPgS/P0ABBkO6/v79fUACPLkAez5APv4AfMLAf4LCP/8/v748QECCAAE+PcB/gQICv/6Bwb0+Qn//gQJ9/MJBRED498W9Af64APr8vX7BwP++w0I6P8G/fwGCfgA7v3/Cg0QCf39/wv89gUUAuoO8QLwAQv3AwwIFuH79AME/foKBvcD/fkDAgLwDQQPAP4B9QXyCwD76vgJBP77Cf4H+A8S9fXy/QIL/Q4CCQf+9AoE/gDsCg4G/PoFDwAJDP8F"
  },
  {
   "id": "API#aller-plus-loin-avec-un-résultat",
@@ -1312,6 +1408,22 @@
   "vectors": "8f3a9PPx+frz7vLY9vYP8/78Cez3+uz7BQcL9e77Dv0HBvr8+Rvs+v/96hMG6+8d9/n5CgAK+PwWCfsDDQoS+wEECPn7Au/7/f4A8AUB+v/09fD/+QcEBv78C/8HCP37/gIA7wID/QMKBQQB/vv98/z1+/QEAvX7/AkHCPrwBgj+CuTw+e/1EP3r3/b9+AL2APwE9QMB9fny6ArtEhD4GAL8DvP9AvIG+hP0GO4BDQzwDggK7wEHAAnwAAbtDxHzB//5//b/7uf5+w8H8QD0AQPu+QMCCQv7+QIB+gD79vwE+f759/z6CBAE/vcIAAP9+e777QQABPv5//n/9w/5DwAH/OEL/wn56Pv///DzBvUCABX5AwwD8fv9AAL98BH5FxQHFQoD7fcHA+QZ6vTwDRD+Dvr0/PnzE+IB/QYH/AIBCA3+9QjzFQzz9Aj78vP4/PoI+gT3AuwG9AwFC/8A8gn4+vj8/AP7BgQB/wAFDwILCgjoBwL6//39/wwD+AAQ+Q3b2RPz+wPu9vL7AQQSBgH1/wD6Be/tBQsU/usV/gEIAfXu+CD8Af4D+Q4A9/4M9vgC/vPvAPgRFPwJ/QL2BwcOCPIJBPMGBfwJ+Pb+Avb3AfAC/voBA+r8CQYFC/P17vr46/3y9wn4/QsE8QEDAwsA9+4BAf31BgYPBwP3CAMDD/jp+/fvAfL+BfEP/SH76g0F8enz+QEB7Qf39/vy/Bn7+A0HEQsI/Ab7Afjy7yME8/78Bf8C+RMK9ggR6Bj4CAsB9/v9AQX++wX0/QgD9P3/+/QMA/AI+gEL9AEM+AjlFvn3/wwJBAgHBv34AAED/v4IA/4FAff4+Rn9C/8CAxYI5/8DAQcK8gTv4gITFez1BBbl+PMA5wHz5PD+9u8BAQH+A/0GAQ0M+/L4//TwFhcJ/Az4/gIFFAL+/wv5EOv69wX8AvoBCfP9APz5AQ4FAv37//nzDgD65/kA/QP/+QP6CQUG+v0NCgYHAvH17/fy+fUE/w4D8fn4/vrsBQkM"
  },
  {
+  "id": "API#aller-plus-loin-avec-un-résultat~3",
+  "place": "Guide de l'API",
+  "title": "Aller plus loin avec un résultat",
+  "url": "/documentation",
+  "page": "",
+  "text": "Refaire l'analyse avec d'autres réponses, sans renvoyer le fichier : POST /v1/jobs/ID/rerun avec corrections, une réponse pour chaque correction dont safe vaut false, et computed, la liste complète des colonnes calculées. Dix fois au plus, sans toucher à votre quota. Si le nouveau calcul échoue, le résultat d'avant reste, et error dit pourquoi.\n\nLire les prévisions : forecast, dans GET /v1/jobs/ID/dashboard. Chaque mesure donne points, une liste de [valeur probable, bas, haut] pour les dates de ahead, ou reason quand Tamis ne prévoit pas : short (passé trop court), flat (valeur constante), erratic (trop irrégulier), gaps (périodes sans valeur).",
+  "questions": [
+   "Puis-je relancer l’analyse sans renvoyer le fichier ?",
+   "Je veux voir les prévisions, où les trouver ?",
+   "Quel est le nombre maximum de relances autorisées ?",
+   "Que se passe-t-il si le nouveau calcul échoue ?",
+   "Comment savoir pourquoi aucune prévision n’est disponible ?"
+  ],
+  "vectors": "8w7V8QTxEPzx7uzf+QkP+/r8BvgF4PTv/wX+/OYFDgQJ9/QJBhHz/ggA9QEH6vgjB/T/Cf0LAfcUBADzBBAK+PsCB/gCAvT/+v388gkB+f/1+PcF8PwM9gD6BvgHBf7uBf789wj7AQgICgAC/PMG9vf1+P34AvX9/fwA//b2DRDyCf3gHPwA9+b98+r+9hUM/Qr89Qf+6PEFAQD9BfkL/gwJBhEFCO77EQXrCfrvBRAYBQX39/oB9RbxE/MKEwkDBAAE7PEH/AwA/vII8Az9Cf3t/wP8/gj//vQO+PcI+PkD7QQC+PQAAQb3BPH4DgT2A/327fv79vz6/gYE7vH9AxAQ2QERBBLuE94G9Pj/ChMM+A8NCQDpAvzuA/349v8D/wb7AfwG9foL9/b/B+XtDOn1BxIEDhT0DQP79/n7D/0BBwUN/u/pAfL5EwEDDQfw8fz1/PLxBgb9+AYMAQkHAAIK9gD/8v8R9v4B/voDBv0KAPj1/wEFBQgG+gf89ggCHhr2/wgA6vfmAQTmDfoRCOgJ+vsC5eIGBvAJ+vXy/AoF/AcJ+AL9/QgB6vcUCfsKA/cF/f34Bw3+A9gBBP4B/QAGDwP+BQ4C/AkL8u31/fwB+vwB+vz0/AsBA/sKBQn8/hfy9fkDAQkL/gLvBgcDDPoHCAbs/AgE9PgOCwIDBA/tDd7/AOkEAfH66v7zAfrzCggC+P/28gT7AOIG9xgLChD2DxISB/4B+vTz/AfjAhEaAAIC9wkA+BkO+/YGDwr8+vr3+vv9Bf77/vT6Avz7BPT4BvntDwL8EQP88w4ODg3/+vTz+/sKBgIJ+wIB8gsEBe4KCvX8AgEJBQXx9/IHEP8W5/0G8P716uv69w0F/g0G7AoGA/L46fT1CQrs6QYBEfn7FgUJ9v4J5QgJD/vvEfjy+Q4FAwT2Dff7/AsDDPH89gEJ/vbo8vH2C/75CQEG+wn6BvbpAvTv8/8Q+wMI/v/96vv+9Q8OAgkH+fH4AQD6/PsIBQ74C/kL9QP+8/8D"
+ },
+ {
   "id": "API#suivre-une-décision",
   "place": "Guide de l'API",
   "title": "Suivre une décision",
@@ -1333,15 +1445,15 @@
   "title": "Limites",
   "url": "/documentation",
   "page": "",
-  "text": "Limite : Valeur\nAnalyses : 20 par jour et par clé. Le compteur repart à minuit UTC. Supprimer une analyse ne rend pas de crédit ; un fichier refusé à l'envoi ne compte pas.\nRequêtes : 60 par minute\nFichiers envoyés : Un à la fois, 60 par heure, même refusés\nFile d'attente : 5 analyses, tous clients confondus, dont 3 pour vous\nDurée d'une analyse : 4 minutes\nTaille d'un fichier : 10 Mo, 200 colonnes, 3 millions de cellules\nConservation : 7 jours. DELETE /v1/jobs/ID efface tout immédiatement.\n\nGET /v1/me donne votre consommation du jour.",
+  "text": "Limite : Valeur\nAnalyses : 20 par jour et par clé. Le compteur repart à minuit UTC. Supprimer une analyse ne rend pas de crédit ; un fichier refusé à l'envoi ne compte pas.\nRequêtes : 60 par minute\nEnvois : Un à la fois, 60 par heure, même refusés. 12 fichiers par envoi\nFile d'attente : 5 analyses, tous clients confondus, dont 3 pour vous\nDurée d'une analyse : 4 minutes\nTaille d'un envoi : 10 Mo en tout, 200 colonnes, 3 millions de cellules\nConservation : 7 jours. DELETE /v1/jobs/ID efface tout immédiatement.\n\nGET /v1/me donne votre consommation du jour.",
   "questions": [
-   "Combien d'examens puis-je faire chaque jour ?",
-   "Quel est le plafond de demandes par minute ?",
-   "Puis-je transférer plusieurs documents en même temps ?",
-   "Combien de temps les résultats restent-ils stockés ?",
-   "Comment effacer immédiatement un travail ?"
+   "Combien d'analyses puis-je faire chaque jour ?",
+   "Est-ce que je perds un crédit si je supprime un job ?",
+   "Quelle est la vitesse maximale d’envoi de fichiers ?",
+   "Mon quota d’appels API, c’est quoi ?",
+   "Combien de temps les résultats restent-ils disponibles ?"
   ],
-  "vectors": "Cf3s5v778A3n9+fl8vEJ5/4GDvL/5Pvz9hEG/Pz7DfIMAAIK9g/4ARX89g0J6u8ZAAIH+/EN8PkO+Pr9CxAV/hH+CAT+DuX///j/9P368/n7+O799voF+wf1CvwFBvjyBQMFAP/2+/0HBwX1+f//Avz4/PX5//n/8wMDCP7w/QPwBQb+AfoC+ujt5v7w+wkCDAsO+f305wr8APQEBAIOCBPuAQ4SGvL+EPcM+Q4FAx/y5AcMFfv1BAYBCwEJDAoCEPoGAPkG6/z7BvL5Cfr88wD8AQTuAPgEDgYH/woN+gYN9fvoBwQE9+sI+QP5+AUI9fkAAggV/vr9//sPC/UM/w0W7e/3//8N5wT6/vbu8AP9AQf//vHu//EBEADx9Af86QwM9fYR9O8DAwL6Dff6FQcC/uz5DvL8Cvn38Qf3EQsIAwgEFwDk7fT8C/3+4fr1ARHz+ucCAQEGAgn/APkN+vz/AfbrAvr8CQT+7/z6+gML+vnr8P0FCv/7CgMB9wgCISf2+AgFDAQCBuoHCPcPEBz5BPYF+vT2AvH66vIJAgoJ/QL79A74/QcL+wz79/MO9v75+fH+5/Mb9gL8Bwv/+gPz+vvoCfYABgT38wD8/Az/+Ov9AvkB+w4MBvwb9Qr9/gIF/QgK9wXwDQLwAwfxAAL9AgEB/+z9//QOBP719PzlBg3r+vT37vn67PgDCAgLAP8N9Pvr6vwDBAT95gcG/v/5+f4PGAP8CvUL4hED+Rr77QQMEA72/QYIBPn/BAH7+e8E/v/29/rv+An6DALr6vfrAvP/Aw0ABv/5Av0b8/kGAPH4BA4D+v4T9QPsAfz7+wEIAwEF8wX9DPIBBvIQ9An54fwOBAQR7wPoA/cBBgoQ+Pb3/wX3/gD/7AvwCw8ND/sIF/3yAAEMDe8C+fEB8wEaAf377ub9Bgv4DQQZ9vwTEQv3AA7vC/X0BfXw/AP+Aw0DBf7+AffpAfYHBPT7BwYB+gMP8v///wD7Cvf66/b3+vb18v7+8wMCEQYB7RUB"
+  "vectors": "C//p6QD99Qzn9OTg9PQH6QQLDPQA6Pnw+BIG/fsADu4M/QgJ9xD4/xb9+QsG6vMbAQQI+PAI6/4Q9v7+EBAX/xH8BgH7C+b7/vv/8/399f/99/L/9/oG+gXzBfsEBPfz//8HAf34+vsCBgX2/gD9//z5/PX5/voC8QYFBv/u/gHpDAgF+/QI8+H78u74/QvzAQER+Pvs6Pv0/wIA+wUIAAr8/w4PG/LwBesO/BsC+Bj98wUOFg38/AX8CAL+GQr2BvT+/ggI8gPzDwMHEgj39P/7+gPvCAf9DgIH+wQS8QcM9wP4CPoD+fgL+vnt8wIE9/wEAvwQAff7AfgO/+UF/vLx6+gR+RAO5vD2BPrj8fH5ARH8EQAK6gUSFQrmAfkADfj8//4G9AsZ+v4GAO/+B+/1/u327w8M8QzmBAAVBAMC/gn5BgL6//L9Avv9AwPt+wP8Cvf/BQTwAf/8+QIB+/wDAfoD8fn9+AEJAPL4Cgrz9AT19fcO+gH9FQP8/Q78BgHp8/sP+vYE8P7v9/4RDQ38/PoO8frsCwcBCN7yEwkY+ggE/wr08wgJ9PsJ9fwVCvUS/ALv7vgW8fn1DwYEAvv/Ee/n9v/6BQn//OsG8wcG+Pfy+/cG8ggABv4JBf/+/vkHAvcB7AYG/Av3CwELBg35+er47fMD8gMHBwf09/0BAwf5+vwd+9wH/vb4IBbe/wYWEwoE4v3xFBUQB+7/7gD9/grwEgH19P3n+QgF9AYI/fX4BQPsDAf9CP/+8/b+FPrzBPsD+/rtBQ32/fX//vf3//AE/QIA/P0D/P4L/gH7B/0E9/vwBgkO8wEFCf74+fwH+gb39v0E+QL+/voEDO0d+fIB+Pr29/Dx8wgDDA3+AxH6+ezs+/8BD/7tBRD7APn8CAsa+vwO8QjrFATsHPzn/QoRCvv4Cv4E+gAH/gQF9QL9+vfw++v+BP8CAfDv+/EH9/UCFfkD/wMDAxjz+AMD+v3+DgP6/Rn7/u8A/vn3+AMFCAL4AfQQ8wQI9RDw"
  },
  {
   "id": "API#erreurs",
@@ -1365,15 +1477,63 @@
   "title": "Lire une feuille Google Sheets",
   "url": "/documentation",
   "page": "",
-  "text": "POST /v1/sheets avec {\"url\": \"https://docs.google.com/spreadsheets/d/…\"} rend la feuille en CSV, à envoyer ensuite avec POST /v1/jobs. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : 422, code sheet_private. 30 lectures par heure.\n\nEn cas de problème, transmettez le request_id, jamais votre clé ni votre fichier.",
+  "text": "POST /v1/sheets avec {\"url\": \"https://docs.google.com/spreadsheets/d/…\"} rend la feuille en CSV, à envoyer ensuite avec POST /v1/jobs. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : 422, code sheet_private. 30 lectures par heure.",
   "questions": [
    "Comment transformer une feuille Google en CSV ?",
-   "Quel niveau de partage doit avoir le document pour être lu ?",
-   "Combien de lectures sont permises chaque heure ?",
-   "Après la conversion, où envoyer le fichier obtenu ?",
-   "Quelles informations fournir en cas d’erreur ?"
+   "Dois-je rendre le doc public pour l’importer ?",
+   "Que se passe-t-il si le lien est privé ?",
+   "Y a-t-il une limite de lectures par heure ?",
+   "Quelle requête POST dois-je appeler ?"
   ],
-  "vectors": "+vne7wPh9/n+8+bv7OgS9Q37Cez5/uft9QoG9fIACf/8BfMH+gf3BgUD5hz37/gO8wP68fgF8PcP9fP+/AwH+AL/FQn4//H+BgTt/O/3+BAE9PX5/PYM/vz0BQL+CAny/PkL9QUEAvsC/v/+Agn+BAQG/O7+BPv2/Pf6CwH//gQg4/P3/eYCBhL89fTqBQ8NDeYC+v788OH7CPL39QcNCP8L9v/0APr6CADmFPHoAP/+B/H+8f0AAv3vBvD6EAL6Bw0IAvwB/P4A8Pr5/P32EQb17/MH/An5AvX1Av0QCQT99v73Ggz9//0I+QLzBgcNEgYD+wME+f379/4K/wz8CewQ6uYB9w3z7vHo6/Po+ewU/wDtDfL36//mAAD3BgUG+QL+BwIL9wDxEe8T9Pj3C/z+/A3++PEHGfkL9f0AAPH6BAQPAg36Af/29gD99+wDC//+CfjoCwAL/v/4Be72+AEA/O38+f/1/P0J/QQTDAX7BgD+8wT8/QX4+AYM9wEQAhD8//f5/f3y6+YGAwQQ9gsPEvgHAu0I9/YY7foB/REH7RAD+SAB8gsDAwQW6vgd/PMBABQHAAcBBOv9AQkN7xL5A/0D/uns8xIB+ff+AvwA9gj69hcX/v4N/AkSDP/5/QcA/QUGAgUAD/r8AvkADPb9CwMJEQj/+AT2Awv8AQL0G/TpEfgHAPH98/r/9gD8CwED+Av/C+wFCPQI9/cf+wkQBgr/B/f7BvruD/7mBhIF+xoD7O/w6w3tCAMJBQALAv0L+PD8+xb/+Pj87gPv+fr0/ucC9gj2EO4I/AP9Bfj19f389Pv9AQr5APn9DwQCCwX88wz26gbz+wIJ8/j+AAkK7vQX+BL/3PXj6QL4DfsACgf6CvwM9OYK5uXy+fr8+fz1B+8K//UPAf8A+vPwBA8EBwD2/vb/FPMF+wX1BQgCDQD3+PH8Af/9+PH5AAf+///8/wD6Ffr15AYG/f8C9AgAAf0DAAkAAAIR/wjz7AT0/PD+/AEMCfntDwb5Af4U"
+  "vectors": "A/Xf8APh9/MC9Ons7OgO9Az5Au/2BOTv+AYI9fgGCwX5BPIC+wX5BggF5Br18/oP8QT59PwI8voN9/L6/RAF9gEHFgz4//H/CALs+PD++BED8fL7/fcL//n2AQH6CQf0+vkN+ggDAfoDAPkEAQoAAgEI/e8BB/vz/fb3CgP//QQg4/P3/eYCBhL89fTqBQ8NDeYC+v788OH7CPL39QcNCP8L9v/0APr6CADmFPHoAP/+B/H+8f0AAv3vBvD6EAL6Bw0IAvwB/P4A8Pr5/P32EQb17/MH/An5AvX1Av0QCQT99v73Ggz9//0I+QLzBgcNEgYD+wME+f379/4K/wz8CQP2AeAfAA717/fw8AXjAvYd9gP6/QcI+gkE9wYFAQD0/Pb3/AH79BAECOUF8gMKC/fy+vQHCu3+/vf+9fAC/fYJ9wkG//n5ABH08e/59fUPAvv5/BvsCvsWAw/6Af0IAfv49vf7AAL8BRAX8AEIBQAF/gb8+w/zAfnw/fX98fj56wzg7/v2Bvv09QYB//wG+xMAF+/0DPL4Agcb5/cF+w4QDQEAFA4DDBD99yEB+O4N/fnz9wf6BvUPCgkP8v8VCg36EfHs/AL9/Bb7/gL+Awj/AgD5+wsLAwkIFAb+AvcF+wH88RAJ+gwMBAcGBAEFBwfyDP/1+gEI//b///P5+xD/DPns7fzrEgH17/oKAwf4BgEF7AIM9QX37Q/xDwTyEA70FAH9GgYCBAgCABLu+hkC/f/5Bgn8Cwb97ff9/Q3oEgr8BPoE5+YABP/17wID/Pr4AfryEBT78Az2DRP4/vX6AQYECQ//CQsF/PoN//sS+/EL+xEICP33Bvj4CAQEBCQV9vsYBQ/6/AAEAP/6DfL0FxICC/z8BOgFCAAL7APu9AEIEAMD+AX7+eAD9wABCPcD/PLwEO8RG/4C9QbgAwIR+QII+v/t+wADDPr/4gID8AP3+AsEBfcE+Q38/fn9//X+BQP+/wH/CQAE9A/99+4FBgH37Pj8CQAECfQF9AT/"
+ },
+ {
+  "id": "API#fichiers-réunis-colonnes-calculées-objectifs-et-bases",
+  "place": "Guide de l'API",
+  "title": "Fichiers réunis, colonnes calculées, objectifs et bases",
+  "url": "/documentation",
+  "page": "",
+  "text": "Envoyer plusieurs fichiers\n\nRépétez le champ file, 12 fois au plus, 10 Mo en tout. Cela compte pour une analyse.\n\ncurl -X POST \"$URL/v1/jobs\" -H \"Authorization: Bearer $TAMIS_API_KEY\" \\\n  -F \"file=@janvier.csv\" -F \"file=@fevrier.csv\" -F \"mode=review\"\n\nEn mode review, GET /v1/jobs/ID/preview rend un plan : stack pour mettre les lignes bout à bout, join pour croiser deux fichiers par une colonne commune, recommended pour le conseil. Répondez avec l'un des deux :\n\n{\"kind\": \"assembly\", \"mode\": \"stack\"}\n{\"kind\": \"assembly\", \"mode\": \"join\", \"option\": \"ID lu dans join\"}\n\nEn mode auto, le conseil est suivi, sauf si plusieurs croisements se valent : le code est alors assembly_unclear.\n\nAjouter des colonnes calculées\n\nAjoutez computed à la réponse types, cinq colonnes au plus :\n\n{\"kind\": \"types\", \"computed\": [{\"name\": \"Marge\", \"formula\": \"[Montant] - [Coût]\", \"total\": true}]}",
+  "questions": [
+   "Combien de fichiers puis-je envoyer en une fois ?",
+   "Quel est le poids maximum autorisé ?",
+   "Comment obtenir un aperçu du plan avant le traitement ?",
+   "Quelle différence entre les modes stack et join ?",
+   "Puis-je ajouter cinq colonnes calculées via l’API ?"
+  ],
+  "vectors": "DQXa6/vbBAHu4+Pp9vkR+QL2CPgB6/D+/QsC8fT6E/0NBfr3/Q7qBO4A5Q389fIXBQAH/vMF9fkV//L7AQf9+v79Af/5//cC+PMB+QX6Bf//7/IG8vwIAwQADvgBDf73BAgE+gT3/An/Bgv+AvYKAgn79+z8BPf6+fj/BwD1CQf4FA/2APb69/fy+voG8Af4DQkU7xH/6vz2DP8G7PwY6RAF+xMLE/b+Cgz0D/7r+xkO9BD2BP3u6w/y+AcBCv8J+/QQ8eoAAQT4Cfj9//Ls+//1/O4D+/8EDvIG+voPAf8E/fz28gEA+wP/A/36BwkFCAv36QsJ+wT1AvoLCuz++PoL+PfzDvb95vwHCAMNAOj0/vkCEObu8A8LARDsBf4YC/f9Gf0RCAASDAL2BP0JAATyBv4IBfQC/wLzAw4N/wD8BfwP9PYR8wQTBPr0AfX1C/b7Be73APUIEg3zB/z6++IP+wME/wcBD/v+8//3EgL/BAUF7QDzDfQI+BYF9wYTFhXr6BP3Gu3hA/rvBP0KBQkDFAUACPnu7PYLCPX1AgAJBgT9/g34/en2+QkJ7gIS7/QQGf0A/PQB+gALDAMEDv/8BA8B9vsNBvgC8wkC//L+CugB8vP4AQD1//b7BP/5Cwj8BQz88Qr2CQ307fjr/QIE7Pr3BwH9+gb5Av/2/QUJDN/l/Prv+wHyAPDt+Q76DAD68vn4+f0TCP/76e8Q8QYBAOQQ9gQA8fsD8f4E7xUDCgMIBw0CAxgN8QL2Bff2EPD+AvgL9f0A6gIQHfkHDQP8+Az7/wj4BQIQ/fQCAvgG+QEA/Pj7DvX//wkIAgUSBgQK/QcJ9vfw/vUHFQAFEQ8P5//18SMC6Pn+/uv/FvP59A0DA/HvBvwB/vj6CgYC+wD7//EI//vr+93/AfoDBQkABQj5/fT3ERQGBxAU+fj/D+32/ADuAeUIBvsM8/39+Oj5BPD+/QP/Bf/2DhMG/hIDAvoN//gICA4D8gv0/v7/7PYE9gP3Awv8//f7/fcL"
+ },
+ {
+  "id": "API#fichiers-réunis-colonnes-calculées-objectifs-et-bases~2",
+  "place": "Guide de l'API",
+  "title": "Fichiers réunis, colonnes calculées, objectifs et bases",
+  "url": "/documentation",
+  "page": "",
+  "text": "Une colonne se cite entre crochets. ; sépare les arguments. Fonctions : si, non, vide, arrondi, abs, min, max, tranche, jours, jour, mois, trimestre, annee. Les mots et et ou relient deux conditions. total vaut false si la colonne se moyenne, comme un taux. Pour essayer sans rien enregistrer : POST /v1/jobs/ID/formulas avec la même liste. La réponse donne trois exemples, ou message et la place de la faute.\n\nFixer un objectif\n\nPOST /v1/goals\n{\"measure\": \"Montant\", \"per\": \"month\", \"direction\": 1, \"target\": 5000000}\n\nper vaut day, week, month, year ou file. direction vaut 1 (au moins) ou -1 (au plus). Pour la part d'un statut, ajoutez \"value\": \"En retard\" et un target entre 0 et 1. Un objectif de même colonne et de même durée remplace le précédent, 20 au plus. L'API garde l'objectif ; la comparaison se fait sur le site.\n\nLire une base PostgreSQL\n\nPOST /v1/postgres/tables avec host, port, database, user et password liste les tables et leurs colonnes. POST /v1/postgres/table avec en plus schema, table et columns rend la table en CSV, à envoyer avec POST /v1/jobs.",
+  "questions": [
+   "Comment écrire une formule qui utilise la fonction arrondi ?",
+   "Quel mot sépare les arguments dans une expression ?",
+   "Comment tester une formule sans l’enregistrer ?",
+   "Quel paramètre indique si l’objectif doit être au minimum ou au maximum ?",
+   "Comment récupérer la liste des tables d’une base PostgreSQL ?"
+  ],
+  "vectors": "DQDf7Pz3CPHt9+rd/AIZAAD4CfT35vP2AQsD9e4BDPoE9P318A/z/PsD6g0L7QIYA/kCCPkN8wMRB/v7Ag0C8wYICQD4B/cF9ff8+w3+9gD56+4R8wEOBf/+C/kFAQLu/AgH+Aj5/AT9CgYABOwH8f35//L0DPv4/f0BCPzzBQ0JG/TwEgEF9PL19O4F+hcC//jsBgD78v3s9wjuAP8OEBH3+wTz9esS9gXxFvsWCAcJBg/p/foFBhb0/P8J/PrxCfQH8ff/9/X1AgoA9vkC+ury8QH/9Rbx/Qj+6wD98QcAAA78D/T8CvwHEf8F6QX8/voE8f77/vf8BQX5DPv/Be8K/e///hgA6wf4Bf4DCQUKEAQBDfcI5A0K6xUV/+4W+/IDEu/7Ahf48/cF3gP0BAT3CwACDhj7AvoIAQUJG+8GAgL6DgP6A/vxBAUJ9QEZ9Ab1AgH2BuoA/vgC+AkB9fEL+P3+/fH1AP4JB/r0CfQIABP4/AD5/Qn7CPQA/f0HEQXh4wr+8/vo6eQG9AEUF//wA/wH8/Lz+QP37f0AE/0I9/8LAfrxEgYCAQwDCv4J/P0Q7QT0AO4Q+gj1BvcK+QUCEPv38vjxA/cC+grq+gTz9vgEBgEN//0HBu79DQD3CwcG/g7+8hD4BwsA/PT3Bef2DPr++fb4/w/4AQcGDAMBFOX6CfvdBOL9A/oQ9AoACuv6+A/n+P3+CPkF6fsLCQLuCO/3Bg70+wz7BiH+BxQH9AkL+Ab2CQsIBe0Q/wL0CAUCA/n7Du72BAr79f/98gP7+QH6+RD8/QIGBwXo/Pj6D//6//EBBAX2DPj++ggG+voI/ekA/AP5C/cOBgPvBw/+8eIF8Avz8/fw8f4GDf32Bwb5AgPv9fQMBfLtBAPj5fv/+wUD6u8FBOkGAu8FDAX5//ro7fn8AgUICu7w/Pf9EA38AhH8DgTrAfsVBAgF8eb8DAD7BwABBQL28AcA9+0E+AH0BwkRBQcEAu/0+fQCAAEG9Az3AwL6AQwG+QkK"
+ },
+ {
+  "id": "API#fichiers-réunis-colonnes-calculées-objectifs-et-bases~3",
+  "place": "Guide de l'API",
+  "title": "Fichiers réunis, colonnes calculées, objectifs et bases",
+  "url": "/documentation",
+  "page": "",
+  "text": "La base doit être joignable depuis Internet et accepter une connexion chiffrée. Donnez un compte qui n'a que le droit de lire. Tamis ne garde ni l'adresse ni le mot de passe. 10 Mo par lecture. Certificat inconnu : 422, code postgres_certificate ; si vous connaissez ce serveur, ajoutez \"trust\": true.\n\nEn cas de problème, transmettez le request_id, jamais votre clé ni votre fichier.",
+  "questions": [
+   "Quel type de connexion la base doit-elle accepter ?",
+   "Quel est le plafond de données par lecture ?",
+   "Que faire si le certificat du serveur n’est pas reconnu ?",
+   "Quel champ doit-on transmettre en cas d’erreur ?",
+   "Est-ce que Tamis conserve le mot de passe de la base ?"
+  ],
+  "vectors": "+wja7xDoCAfj6uv49PgX+BQGDvIJ7QH47gIE9PwCCPUBDgMA7xLs/foC8RoH9f0PBQH7++n57/0R/gUD8f4R/Qb7CwLy8/gI9/j6+wP3AAAE+Pr67QEE9wD5Fwb9BAL4//4A+PsI/AcGCBTxCPn4Afr6+u35/QIF+fwDCP7+AQ4MG+DuCAQC/OUC9vP2+Q/4Af4EAwoJ//j8CQf/AAYP8AEW/fbmCQH6+fX1DwYM+wH/+/QF5fX29x/wCwfvCfz6+vwGCfvz/P/8+QwEDwQH+hL08vz0/gbw/wEZAvsB/ODpAgH5BAMCDPr8FfcE+//49vD7+fT7/PX39QH8AP4CD/UD7dLx/gML5wr27Oju8AAG+fXg8vTl/fz9EQEEAAEC/gUEB/cY//D+DQQIB+z7EgME+P0JCfb3/wsNCfYMCf39BQEGBxL+/v0HAwQD+Pv67wH0+/QKB/wCBAADAf0NCgXx/vf7EAb+FAD18vv3/wf79vvjAwIKCP/0AwL+AAoP/P7j4wPhC/cB8PMBAfoKDw76DBAP9Q38+Q8BAQUHDgL/Bwv8+P/oCAf4CREJ9gQABPcB9On59gb//h766PQD/QkCAQj46PoLEvMA/P4FCwUIAgj+9AH6BBoBCw/+/g0FBvb3APsW+QAGChfwC/8HBu8P9PwEAg0U+v0FCQH9/QYUBPr3AQYVBvMB5/f38QUHDhYO7gr1CO/0Eev87/UFAwT7BwvtBfoKDQbwCPvv9gYJAv4H8fDyAQ/1CPgR+wcDB/f27+z6CgH5D+39/PcI/f72Afz+/hD6AeUGAA/6A+7+//74/AAFBP4EIfkQ+PD/8vcA+/wDAQ/18gkNAAABGff72/Po8hcH6/f6+gUI/wUWD/cEAfED+PwRB//s+/38CxX77fP2/P7+9O8f7P8HBgn/9vb6/wQA9Q0CCf0NGwP79wbz+Pn+A/766gwTBv7/7Pv2+gP/Ce70/hT09hUF8PgR/P3/AQENDQUV/AMEAvf29wkB+f8FAAYE+v8EAgAF"
  },
  {
   "id": "01-PRD#1-résumé",
@@ -1861,15 +2021,15 @@
   "title": "Comprendre un chiffre",
   "url": "",
   "page": "",
-  "text": "Ajouté le 27 décembre 2026. Un onglet « Comprendre » répond à six questions, chacune par une phrase, puis par le graphique qui la montre. Aucune IA.\n\n- Ce qui pèse le plus : combien de valeurs font 80 % d'un total. Si rien ne domine, la phrase le dit.\n- D'où vient la différence : une cascade montre ce que chaque valeur a ajouté ou retiré, entre deux périodes ou dans un total. Un dernier mois à peine commencé est laissé de côté.\n- Quand ça a changé : les changements de niveau nets et durables, avec leur date. Tamis dit quand, jamais pourquoi.\n- Les jours les plus forts : une semaine type, un calendrier colorié, et les heures si le fichier les donne. Un écart qui peut venir du hasard n'est pas présenté comme un résultat.\n- Où ça se passe : la carte de Côte d'Ivoire quand une colonne contient des villes, des communes d'Abidjan, des régions ou des districts. Les lieux inconnus sont listés sous la carte.\n- Mon propre graphique : mesure, axe, découpage, forme et titre au choix. L'adresse garde tout, et se partage.",
+  "text": "Ajouté le 27 décembre 2026. Un onglet « Comprendre » répond à sept questions, chacune par une phrase, puis par le graphique qui la montre. Aucune IA.\n\n- Ce qui pèse le plus : combien de valeurs font 80 % d'un total. Si rien ne domine, la phrase le dit.\n- D'où vient la différence : une cascade montre ce que chaque valeur a ajouté ou retiré, entre deux périodes ou dans un total. Un dernier mois à peine commencé est laissé de côté.\n- Quand ça a changé : les changements de niveau nets et durables, avec leur date. Tamis dit quand, jamais pourquoi.\n- Les jours les plus forts : une semaine type, un calendrier colorié, et les heures si le fichier les donne. Un écart qui peut venir du hasard n'est pas présenté comme un résultat.\n- Où ça se passe : la carte de Côte d'Ivoire quand une colonne contient des villes, des communes d'Abidjan, des régions ou des districts. Les lieux inconnus sont listés sous la carte.\n- Mon propre graphique : mesure, axe, découpage, forme et titre au choix. L'adresse garde tout, et se partage.",
   "questions": [
-   "Comment savoir quelle valeur représente la majeure partie du total ?",
-   "Est-ce que je peux voir ce qui a fait varier les chiffres entre deux périodes ?",
-   "Le tableau indique-t-il les dates où les niveaux ont réellement changé ?",
-   "Peut-on visualiser les jours et heures où l’activité est la plus forte ?",
-   "Comment afficher une carte avec les lieux mentionnés dans mes données ?"
+   "Qu’est-ce qui contribue le plus au total ?",
+   "D’où vient la différence entre deux périodes ?",
+   "Quand les valeurs ont-elles changé de façon durable ?",
+   "Quels jours de la semaine sont les plus actifs ?",
+   "Où se situent les points de données en Côte d’Ivoire ?"
   ],
-  "vectors": "BBHi+vTzBfXp5fzu7v4X8gwCDfYA5P7v8/EI8vAECwYI+/3w/Qvs7wby9AcD+OchCPL3CQIIAgQdC/gACQgS+BH5+/oF+vL6+gL+9AX89v/49/P68fsP9v70B/4FBPUBAAcF9AkG+AcHCgAG/fsH/Pf3AfoPA/sA9wcBA/39BAwKF+wJ/wYN9uzoBggEAAULC+vvAx7eB/X1/vf5+gUTFAHoBPrwBef+AAH4BPf98B0I+QQR+wcM+AESAPbyDvrt+Pn3+P7u7Pb1Afr6/f74+fb97/n9+AfwC/0J/wMF+/wAA/nwBAUAAhID/PUL/gD68/j3CggAAQD3BwgD+ff/EhYW9v/2/xHnDOgV+/P9DgD87gsFCfgKB/H//OztAQkIDPj7/gUI+ff+9QjtC/bjHgTnAhAJBPD1EBL2AwoHCAYM/wL1/gH0CfEK//kR9fju//cEAfH/DP8BBQUCEQH/D/z9+/cKC+UJ+wkDBvv7Af3z/fn9B/T69QUF+wfy+xD46Svb/gL2BvD5/AXs+wYJAwT3Avz98ff7+vT57vQNBAT//AbzBgzx9Qvz/wQI+vEYA/b+EgED8/UhEAz5E/QDAQ3/BfUNCPn5APoB8wfw+e/1+f8L8vsG8/z2CwEKAAQH+vcF8RAGCBj+AwcE9wQJ+/72/wEGAff+5QABCwAG/wb+CNP5+Pr6/wTwDOrxDw4DDfL7/vb4/QL7BAHz8wMOEQ7wC/jkEAjz9RD5AhYF7f3yAAAG/Q0DAQX++fgQDwf+EAMM+vkI4f37Dg/7Cwbv9wD88w72+BEF/wMJDQr8+xH8BgP8CAr+9RP2+xT7/PTy+fgCBvr3AvsH/QMN+/MMAg0Y/OoQ9A316Pv26/L3Df8P+v7x+vvvC+f0COjzEAH79QIE6wUCAO4CAfgZB/PpDAL6EPr//wbzDw4GGw0IAvsLCAv/BwHzCxT7BgADBPkC8u/3/vYCA/YD+BIJDQ4OCwEFDvoOBv8KAvwE8vX9A/vzAwP9/PgOCPb2Cf/2BfUK"
+  "vectors": "BBDh+PTzBPTq5fvu7v0Y8wsBDvYA5P/w8vEJ9PADCwYH+v3w/grr8Abz9AgE+eYhB/H3CAIHAgQdCvkACQgR+BH4+vkH+/T6/AL+9QX89/33+PP78vsO9/3zCP0FBfUBAAcG9AkG+QcHCv8G//sI+/j2AvoQAvwA9wcAA/79BgwYF+IEG/cP+dvs9vkAAf7o+fn8/x30/OwFAgX8Aw8R+gICDfr9Avvp7RH0//cBAw0NDvME/PoD/f0AAgH/G/byAv8H+P8W+A/+Av8JAPwF+Pr3AAP5Bf32ExMG+xEB9wYQE/gGBvMEAQMABfwB/vkCBhMGDf8FBf/7CwUP++4C/AEW7AD0DwfzB/IRCOz+Dv8B8wX6/uoQBfgMC/ny/woQD/bx+AUOBvP/9Ab2/uvmHwLs/RQIC/71FQ73AgMLCwMT9/X2CQTu+QD7/P0VDPnwCgkABf7zDv0EBgMHAvkKA/TyC/cNDO0P7BAGA/n1/gD49v8F+/QA/QD58wr3AAf/+RncCfMOAfYE4f7m8e/8BP/1+wYJ6Pzt/f799/QiDQUF+f/+AQn9AA/wCvsQBegG/v38CAYHDQQTDAAB9AsRCAD08/j6CPLq/vwA9xj29gP/BfkCCfwD9/jzDAIKBez78wAB9QD9BwYMBf4JBvwQCAT9DgoL+u/87wQC/AEEBQYFDP36BvH27vj4BOv0DRjyAvwNAPb67gUD/Q33AAYKAgzzEQH3EwXy/vf57AcO8fz5+/QJ+wj+FQf/Af8DHPz/GPkM/wgR/wABDgjzGP7t9fb6BQX08RDxAgMLAPcE+RsFBQ7w7gb8+P8D/BgFAAv1/+0IEgIL/QcPCQUWBO8EAQrs6vwR8xDv8PgG7fX/A/8XAAPs+uoFBfQM9wv9AgLzAAb+3QAI//IT/QcHGPfuAQLmBQYE9v8NDxQPDfcJ/PgLDgwDAgMG+hH+BPsQDfEF6gP9+/r8DPcA9wv4AgADBfv+EP0CCvIPFgED/O0CAwb5/gr1BPcVBwb3Agb0CQUD"
  },
  {
   "id": "01-PRD#f28-la-preuve-partout-et-deux-niveaux-de-lecture",
@@ -1886,6 +2046,54 @@
    "Comment basculer entre la vue résumée et la vue complète ?"
   ],
   "vectors": "8wnW7/Xo//Ti6AHw8voe8gD6BO/37vT+AOoF8/YEDQAICQH+BBL19Ab16xcA/vQeBvz9Cvz8+/wfBQYBCwIUAQEEAvL++/sQ/P4C/f75BAX/8/7/+QALAfv7EgH/Cfz4/vz+7wQD+ggKAAP59PoN/P31//QGAPL5+gcG/Pz4Awz/FhPfHOr8+vj97/jo+x4HAffw9/gA+e369gbw8wP8/QMB9vUAAff9+PjjDvP18Rb//gYC7wP6/iH7CwEJCwkD+P4A8vz0/vj7BA0E8vsVAAr6+/4A+QEB9P0J/PkF+gTo+w7w/wDpAw3+/vzw/gT6Bfv6/PUE9fn5/gsJAgb3CewT5PIE5fnv7PgD8ff2Evj4/vv39wn78frp7e/2/Qb+Bw35/wYM/PMJ8vUIEQD2EPb7/v78CfP/ChAIAxL6EADx/QH3D+v3C/QDBfz38/X+7+T5/vgF/Q/9AhAJ/QP+DQH99vb8BfsACv79AfMGDe/8+wQJGgfy+QgQEQn2+wYJOQPvDfr1BAD6+A8F+gcF//76BATr9foFCP36/vj5+Pn7+f/r7vzzBwkM6AkH/OUM9wjnAOf4/uAJCwIG+w8OCgj8/P3xBfL4AgAPAgPxBgn//v0FBAD9B/T1Cvn/AQQNCQEGBRP9/PkRC/r0//ID//Xr+QH1C/0E/fT9/P77+Pz9BeHtAwUC9/EC+vHq+QftDfr95wH6/v7x8ggA+wwI+PoR/vDzERj6BfboDQEB7BAF9+0K7/rv7hH/ABT4CBH99gUK+fUSAwr49gX1/QcCAv0HCA/4ARTyAP8WAQAKBv/58/ru/gQCBBME+Qf5Agr69/ML+/zuBgf9/AgI9PYDEwIB3QcA/AfvBuX+6/UZDwwBBPoGDu8GCun3AfAC6QcIB/cJ5PsI7wD09PoI/Or7FP71+Bf5CQfzFAwR/xILD+vw8grq//j+CPgB//j+Cf77Bfb2A/jwA/b8/Af5/Av9AAsDAPcB/vsJAgYK/vT5//P++PXy9/kM+wb89gMA+gEP"
+ },
+ {
+  "id": "01-PRD#f29-à-f34-aller-plus-loin-avec-ses-fichiers",
+  "place": "Exigences produit",
+  "title": "F29 à F34. Aller plus loin avec ses fichiers",
+  "url": "",
+  "page": "",
+  "text": "Ajouté le 27 décembre 2026.\n\nF29. Prévoir, avec une marge d'erreur\n\n- « Et ensuite ? » : la valeur probable des prochaines périodes (14 jours, 4 semaines, 3 mois ou 2 ans), avec un bas et un haut. La vraie valeur devrait tomber entre les deux environ huit fois sur dix.\n- Une marge mesurée : Tamis cache la fin du passé, essaie de la prévoir, et compte ses erreurs. La marge vient de là, jamais d'une supposition.\n- Savoir se taire : passé trop court, valeur toujours égale, périodes manquantes ou erreurs trop fortes. La raison remplace la prévision.\n- Aucune IA, et un rappel : une prévision ne sait rien d'une promotion, d'un concurrent ou d'une panne.\n\nF30. Réunir plusieurs fichiers\n\nDouze fichiers au plus, 10 Mo en tout.",
+  "questions": [
+   "Quelle fourchette de valeurs fournit-t-on pour les prévisions ?",
+   "Dans quels cas le système refuse-t-il de faire une estimation ?",
+   "Combien de fichiers peut-on charger au maximum ?",
+   "Quelle taille totale est autorisée pour l’ensemble des fichiers ?",
+   "L’outil se base-t-il sur de l’intelligence artificielle pour les prévisions ?"
+  ],
+  "vectors": "ARLYAAQIDPns7vz99wQJAgEBBfgL7P/y/fQD9uXwExQR7/4C9w738w397gf46uMfBu8BCwQV/v4PAvL4DQUJ+gf+APsD+vAA8fgF8hH++Pvz+vP88/IV+Pn9EQL//Av4BAMA9AX8/QUACg4B/fP//fv1+foJAvwD+vn/BvMABQo2/PXvFgkY7AHmBgP4AAQTAej/CwLz9Onu/BUD/BcTBAQFCP/5Dfr4EPkBAg308AgC7xQCDBEN/gMF/AD8BBL38v/6Bvzz8O7z+gP5CQr0++////78+BH//PcABv76/PwGCf76APACBAMC9QIE+QICCwT6AggAAQAJBv8F9gcFAxIN8ucI+gH55Qfu+QcKGAMDCfEH++ACA/QW6ffzAgD/CPH6C/IEB/8T+QP8DeryDP/t/fv2BAv5EfkF/f0HCPYUAQEB/fAA+AX7DgT+Cvrz/O7tCffzBfIL9wry+g0N8AQG+QkE7AUG+AkQARDsAQP69/T7BwcCDfwIBvP78wQNCgwM8vz29g74/vb0/vUF9gP7EfkS+ers/hj8BdoBFwQZ/wIUBhDz+RQR+wUU8wEMEvMICwgJ8PkB+/X/+RHx+/79CQT29QEAAg0CCP7t9AAM8vn68gYK/BUIDwD9Eff8CgUA+f8BA/sJBADw/PQTCAv/+PMDAfsA9P8CDxP69AYJCvH2Afn9/ewA9P78DhT0B+gH7grx9gT/6woD9+0VARz1Awbz/+nmBgXtCgQEABsK/QkQ+AX77wr5+wn3/AQM9wcJBvQABQz++fH+5e3y9v/+CO/59Pv1DQMN9Qz8Du36Av36/Pv4Bw4G9vzzAQsUB/79+QP79Qn+/v4OBO8EDC0C9vYW8/3t5wsJ9vUUA/0J8PICAgLz+vj69w/09esDCfX08+4J9vf69/0RGwj3BwsO8/sDCgLtC/n9+vb8/wH8D/f7APr/9vP6BQcDCAj35Pj/AAPvBfr+8vcJAwwWCQb89gsE5vcQAxAH/v77/AT/AP8KCAf//QkCAPb49PQF"
+ },
+ {
+  "id": "01-PRD#f29-à-f34-aller-plus-loin-avec-ses-fichiers~2",
+  "place": "Exigences produit",
+  "title": "F29 à F34. Aller plus loin avec ses fichiers",
+  "url": "",
+  "page": "",
+  "text": "- Mettre bout à bout : janvier, février, mars… Une colonne « Fichier » dit d'où vient chaque ligne. Les feuilles d'un même classeur se réunissent aussi.\n- Croiser : compléter des ventes avec une liste de clients ou de prix. Tamis essaie les colonnes communes sur les vraies lignes et dit combien trouvent leur correspondance. Chaque ligne de départ reste, une seule fois.\n- Vous choisissez : Tamis conseille, montre le résultat attendu et attend votre accord.\n\nF31. Colonnes calculées\n\nCinq au plus par analyse.\n\n- Une formule comme dans un tableur : [Montant] - [Coût], jours([Livraison] ; [Commande]), si([Âge] < 18 ; \"Mineur\" ; \"Adulte\").\n- Essayée avant : trois lignes d'exemple s'affichent. Une faute est expliquée, avec sa place.\n- Des idées : marge, prix moyen ou délai, proposés quand les colonnes existent.\n- Honnête : une marge et le montant dont elle vient ne sont jamais présentés comme une découverte.\n\nF32. Changer d'avis après l'analyse",
+  "questions": [
+   "Comment assembler plusieurs mois de données en un seul tableau?",
+   "Est-ce que je peux garder chaque ligne d’origine une seule fois?",
+   "Comment Tamis identifie-t-il les colonnes communes pour le jointure?",
+   "Quelle limite de colonnes calculées puis-je ajouter à une analyse?",
+   "Le résultat de la marge sera-t-il présenté comme une découverte?"
+  ],
+  "vectors": "CBXb9v31Bf7V6O73+QUV9gn/C/P67fL18/QG8vkDFAcK/f/y9Q7z+QH06gj78uggCAEHAgcQAfoVCgL8Dv4P+QYDAfkJ9PD78fUC+wYC/PoE7/T/+PgN+P/8C/8BDP/4AP8H9gH/+gj9DAT/+/ID+//z+PUBBfL8/QMDBv/9AQcCAO7m7PkK9OIG3+3/AQ34FO8J+AYB8PP5AwcA9P8FAAfx/fj9EPHg9QHoCvX+8RAFCf4X9gn29RsKFgcLAgb39RAFBAsQBggE/gX7C/P5+Pfs+AH//wr5BvwPBQANEgYKBv71CAUBCAkIBwL3/wYA/vn99gMA+/0B/QwK9v8FCt3x4gHm/QH97/P18PoEFfYMCg3t+QkM5/flAuf8B/MJDvnj+P0L//f6+vkWAAj6F///AwsA+PIBGv4CDP7/G/b8BQX18v74BAjzA/sO+f39+fr4/gX/+QUH/RP5BQb08vn8++70+v0GBf4FAf36/f76BgIE/wH9/vsFDQYIAgsDFAb97xTpDf/j6/AD+AYN+g3u9/3nAQUe8/Py7Af5CvUACvTf7v3x8Pb55gLyA/APFv/uDPgF/AIPEPf5/vX9+QQO+gAJBQQCAfT6+QL5A/0K9v7/+Qf7/wX2E/8NCAsEAwP4Cfn5/wwFBf0KC/4Q/wL5+wMECf74APMF+fv1CfsZEen2AO4SBt7+9vj2+hLx8+gD/Abb7//w9PT3Bgb2BgL6A/3zBvz6+vzn/wP8+hgPCAgC+AgC+A8IAvoOCgf0/wry/QD++QXt+gT3BAX/8/f39QjpCP8BBQYJ7QkN/P0LAQUDFP75BgYPA/L98gX8/O3z/vsI+fsFAf/27/UCCvgW3OgHAP0D7+4I9vYIBgsCBfj8A/367gLg+/UD9wgT8fb08gPx+frz3/b/BvvuDfoGAA79CgTzCf8G+Q/8CPH98QAEEfQDAfn0+//0FgH7BPMB9fTyDf398QcI9xL6/wX6/vr7EPL+DBb9/e//+/L6/u8EEP3z/PwE/fv4+ggS"
+ },
+ {
+  "id": "01-PRD#f29-à-f34-aller-plus-loin-avec-ses-fichiers~3",
+  "place": "Exigences produit",
+  "title": "F29 à F34. Aller plus loin avec ses fichiers",
+  "url": "",
+  "page": "",
+  "text": "« Modifier » rouvre les réponses données : on en change une, on ajoute une colonne, et Tamis refait le calcul à partir du fichier d'origine. Cela ne compte pas comme une nouvelle analyse, dix fois au plus. Un essai qui échoue laisse le résultat d'avant.\n\nF33. Objectifs\n\nAu moins ou au plus un chiffre, par jour, semaine, mois, année, ou pour le fichier entier.\n\n- Seulement des périodes entières : un mois à peine commencé n'est jamais « raté ».\n- Relié à la prévision : l'objectif du mois suivant est probable, possible ou hors de portée.\n- Retrouvé au fichier suivant : Tamis garde le nom de la colonne et le chiffre visé. 20 au plus.\n\nF34. Lire une base PostgreSQL\n\n- Lecture seule : choisir une table et ses colonnes. Personne ne peut écrire de requête, et la transaction interdit toute écriture.\n- Identifiants jamais gardés : ils servent à une lecture, puis sont oubliés.\n- Prudence : un modèle de compte limité à la lecture est fourni, et les colonnes qui désignent des personnes sont décochées d'avance.",
+  "questions": [
+   "Que se passe-t-il si je modifie une réponse déjà enregistrée ?",
+   "Combien de fois puis-je relancer le calcul sans créer une nouvelle analyse ?",
+   "Comment définir un objectif chiffré pour une période donnée ?",
+   "Un objectif peut-il dépasser la prévision du mois suivant ?",
+   "Comment se connecter à une base PostgreSQL en mode lecture-seule ?"
+  ],
+  "vectors": "/RXg7gjyAfXd6vb38/wV9QkEA+v47Pj3/usC9vr9Bw0L/vwB+gjy+gX76RkD8u4gBwMHBfcJ/AAaDf0CCAgQ8gz8B/UEAPf99fsC7wrz/fnw6O3/+gEJAgUBEfwCBAYDCf389Aj9BAkIA/77+/YK+/71+Pn+A/34+gMHBfn2Awz+M9n3A/z59ejv/fML8w38ChEE8v34A/gCA//5+vIJ//sL+/3/8QMMCuz8DAD5DgoHCgz/+g8G9Rb2BQEDCAwKDPgH9fgFBQsC7f4CBPf2C/bx/PIAD/jy/wELAQYDCwAFBALwDA4EDwEOAPUNBAgR9fYGEgX2AQf6Cw7u/AUABPYM8PH+4Pf92fv14v79DgXr+Qr6A+br5/3z+/X4EvwD/wICEwkG9/n9A/4BDPn/Egf8BAEDBBH1Dfv78wEQAPT89PLzBwsE9/L6/wEO/Pn2/ez8APYLBwsJAv7s+Q/xDBP97v/4+f8HAwkD+PD8B//08/0E+QoA+QoI/f/v9gULCAEG+Bv0D/jv/AP68e8OAQ8A9O37+fv+9OgI/+78FgwJ+gcC+AP19QL18xQY+PsaC/IQE/4I+gQRBREKBf8O/w75/wP4Cgv9+fgC/An9BN/5Au8J/vQc/ff4APsK9fsH//8A9QD/6wICAwf/7PoE8wHwEfYC+vMFCQsTCvUG+/8fAO35FQfz+PDy/QcNC/8IDP/5DAcD/fIO9Qf89fEBGQj9DfPpCAHs/QACCCT8/Bn45gsZ/hf5BgUDAPEKAxT8Bvb++/QFDP759wbwBwD76fP48Qn0+g4L+f0EDAXtCAMEBvT8BPj8A/sCBvn1/gsBDPYE/foI9v38EPoB+v74ARn65eT89AL99u7q+e8FCP4C+fnwAf7v8wcKE/AF9+/tBgn87fgK+gX7B/oFEPgPAf8M7QLrCvsDEAgEE+4EBOoE/gj28gz0Bff5Eg4M/hMK+uv5CPkND/n5BwwA/PkA8vXxB/YDCg0TCQAI/wz6Af/+7//0+wD7+PX4CQAGBvsO"
  },
  {
   "id": "01-PRD#6-place-de-lia",
@@ -2224,6 +2432,38 @@
   "vectors": "A+/n5f7l//zj6AD19PUX8P38C/nt8O/1+/8I7PAKA////+rzBAzwAvL+7RD56uMMBfTvAfj7+fAWEv8FAvQX/AT+CvgB9/QEBgAD/P/3+gn68+/3/QD+//sBDAEBC//5BgMK9QgE9A0KCv/7+/8LBf3+/vIAB/789QUA/Pv6Awjo8ffr/vfw+uwD9Pn4AQsD8/EA+eQB4vUMBwvr5xLzBAr//vUDEg33DPj6AAD2Ag8ECQYF/Arz+wsdD/8J8xj15wz/8/7/AQIJ+Ar2/Abv/vP8+vQAAvkM9wsA+/0X9Ajz+QH1/gMAAwAC9RT2Av74DgUF8gYF7/sFAwYEA+8CAvD86/YP+QH47wEJBv79Cuzr/wH2BPno+f4DDQLi8BEcC/sBBQAH5PX3Be8LCfIGDwwBCA36//vwDfwL/fgD/fP/AgT27/zzA/n7Bgnl+/j2+fbr8ffvBvUO/hT+AQL9+QX7BfbzAfMID/n69f70EwEC/v/t+gDt/PQB/BkC+vQGLwwDAhD1C/nq+vb7//sGBQX0+Bjw9PQR//L/9vwTBvD79wDy9/bsCfP77fv499oHA+cGDfP8+ugKFe8OAPkJBwUA9vcF8gEPAv0OAQD2+v7/7/f19Qb7/fz9CgQGDAX9AwgC/wQF+wcBDAD4BvX9Avn37AH1/fr19PwJBPj9//oeFP78Cv7/AvT16wHtAAb8FgMA8gzm7+/+Evf/Af4J/P73+Qj+FAsFAOwJ/gz09Ajs+PgPDwD/5gEHFfsA/An1C/j8+/rx9ATlBfMHCPr7Cvr4/frsBgoF//r+BAEJ+PUOCQnvB//4+fQSAvPy7Qvz4vb6+/4G+v31C/4GBvUJBxT46PcR8QEI7f3r7A8DCfoA+QX7BvUOAvcAEQzrGwr//+7+BvUBAvILBwQQBAbvKwX+/gEC9gIJ+vkLAx31//MRBfcBBPzxA/AADBT09wX5AfXx//3x/vgABQP6Bv3/9/8NAQgG9PoJCw348/sABfj8Bfj//gQI++UF8gL4DOsK"
  },
  {
+  "id": "02-TRD#68-prévoir-réunir-calculer",
+  "place": "Choix techniques",
+  "title": "Prévoir, réunir, calculer",
+  "url": "",
+  "page": "",
+  "text": "Prévoir : forecast.py prolonge chaque mesure du tableau de bord, sans IA ni bibliothèque de plus. Trois façons, que l'on peut refaire à la main :\n\nFaçon : Calcul\nNiveau : La moyenne des dernières périodes\nMouvement : La pente récente, prolongée de moins en moins fort\nSaison : Le même moment du cycle d'avant (semaine ou année), corrigé de ce qui a changé\n\n- Choix : chaque façon est essayée sur les mêmes périodes cachées du passé, 5 essais au moins et 60 au plus. La plus simple gagne à égalité (2 %).\n- Marge : intervalle à 80 %, tiré des erreurs constatées avec la loi de Student. Plus loin n'est jamais plus sûr.\n- Passé nécessaire : 42 jours, 16 semaines, 12 mois ou 10 ans entiers. Sinon la raison est rendue : short, flat, erratic ou gaps.",
+  "questions": [
+   "Quelles sont les trois méthodes de prévision décrites dans le script ?",
+   "Comment la technique saisonnière utilise-t-elle les cycles passés ?",
+   "Combien d’essais sont effectués pour choisir la meilleure approche ?",
+   "Quel intervalle de confiance est appliqué aux prévisions ?",
+   "Quelle durée historique minimale est requise pour générer une prévision ?"
+  ],
+  "vectors": "AxfU//YBA/jr7/kG9QcNBP0B//v57fz4AfwJ7esFAyEP8f/2/BT08P76+Pv88+0dBPv0BwMN+wIVDf34FAcK+hT9CPICBe/08vr38QryAPX2+fn77/wP9P4ACfsFAQP4CQME9Ar7/g/3CQYF/PP/Avf4Awj9APT9/AP7Bfv4CA0gBvjsBe7/9/0CCv4F9A/7FgAD/Pv0+PDv9wQC8AD4Ggb7/gL7/fYV7+z6FhHj/ALj9QsJABL4AAYD7w0P+RL+AvME/vnzBvTw9wb69gf/9vDt+ADw9wr3+fEE9gQAAPoRBgQICvj2DfcMAwf89AARBAj6+g4KB/b9CPMM+/MC/w8J6eYB7+z0GQD7/PYQB/cF9gUA7gHy9gQDBebiAP4RE/MC8QD5+v7q8/f6EAj5/wP4+fjy/AP0EP/8+xX8DAEM7APy/AX+Ag4B7PMH/wjw9QT9/vMJEvL+7gL0CPcRDvj6Avv+CgQVAAkXAQL08ADzAwQI/fntAv0GBf4B/gb+DQ/hDCEDCPXf6/UL9gIW/g0P+wME++8E+wrsAfwM/hkD+Az97A4B6wb87wAS+vUT+vwMDgv4Cv0T/wD6B/4GCAD1BvIB8gr58QX3/g0FCfIJ8/r8+f8ACPwBBPoDEfb5CAcI8hD3CAL0BAYD+fL/AO8B+f/6Avn+8wHyARX8C/YUHNvlDwUT9u4FCvr3Cwz3AuT2GgX+6wP0+PwCAvf5Ewr7AvvrE/30Bu7t9wsL8RD9/fQDBQX//hgOBQAC8wkJBe0B+/j39P7m8wX6AAnu8u/9//70BAv/BQIKAf8JBO38DgP/Dvz7BwEH/vz4/wcB9fYE/wf+/QAGAf0G/vYCBiUM9Psa/fr+8+0LDP/5A/8E+foBBPoL/vfpDPfq8/wYAusG+/YN6/cU+vYIAv0GFvj1CRn7FAkCEvnx/QEEBu8J+AYIAf3p/PH+EPf9Af389gkAAfIEEvUA/g0QDfsJ8AAEAAP3+AETEAIP9Pv0APb7AfwE9ff9+wQM9BH3+fj3"
+ },
+ {
+  "id": "02-TRD#68-prévoir-réunir-calculer~2",
+  "place": "Choix techniques",
+  "title": "Prévoir, réunir, calculer",
+  "url": "",
+  "page": "",
+  "text": "Réunir des fichiers : assembly.py prépare un plan à partir des vraies lignes : colonnes communes pour mettre bout à bout, et jusqu'à six croisements. Une colonne ne sert de lien que si elle est unique d'un côté. Le croisement garde toutes les lignes du premier tableau (LEFT JOIN), une seule fois chacune. Les valeurs se comparent sans accent, majuscule, espace en trop ni zéro au début d'un nombre. Les limites d'un fichier (colonnes, cellules) valent pour l'ensemble.\n\nColonnes calculées : formula.py lit la formule avec sa propre grammaire, vérifie les types, puis écrit le SQL. Le texte de l'utilisateur n'entre jamais dans la requête : les colonnes deviennent c12, les textes sont échappés. 300 caractères, 30 niveaux et 20 000 caractères de SQL au plus. Une colonne tirée d'une colonne personnelle l'est aussi. Une colonne et celles dont elle vient ne sont jamais comparées entre elles.",
+  "questions": [
+   "Quel script crée le plan de fusion des fichiers?",
+   "Puis-je joindre jusqu’à combien de tables simultanément?",
+   "Comment les valeurs sont-elles comparées pour ignorer les majuscules et les espaces?",
+   "Quelles sont les contraintes de taille pour une formule?",
+   "Les noms de colonnes d’un utilisateur sont-ils insérés tels quels dans la requête SQL?"
+  ],
+  "vectors": "Gv3r9wDmDfny6fYG9/4f/gL0BPr74/T48/cF7f0E/gwN+ALz7xTo/fX86BP2+PEXBfz8A/sF8fQbEf0DCwMQ9AMM//n/APcA9fYI9AH0+wL98PMA/PcGAAIHFfgDDQDzBgMA/An38Q0FBAAGA/UN+gj19fUECPv0+QABB/78CQYC+eneCe33+P/y/Pv1+ADw//P+8wP8/+3y8/z79v8aCxIQ/fUCBvgI8QrtIf7+BQQF/xAC6wQD8QXn8Qzz+P4KAgn++AQMA/4B7AQFCPLm/Q/wAfj59fsP+wwK7/gDDvkH9/sM9APvFPwJBwr+BgoEFPr/+QAIAPwJAQYG8AH/BxAm8goL+QT17//y/QYBCgsG/wn4BwDx+/cAC/nv+xDvAv8C+goi6OQM/PHsCgf/Gv//7w4IAvb/E/7y/wP99f4L+/7/AgnhAu4B+QIM9xH7Buz2CfwADwn9DAr/AQ0CAAT5+wEAB+4E+gv4+/b4+gLy9gH0/f8EBvP8CBEO+v8PAv3/AP0C9fPp6PD5/wkhEAYEAgwL7+r47gzw7QkE+f787vzx9BX8/QsP/PAL9eIF+/0ACgP8DfUYFQj16hoO/v77//f+C/r6/PIA/QXx7BAB9PYCAvj49/P7BhT/Bvr8/hME/Pn99AMMAgL4CfAO+Av4AAL8BgT8+f0H9/QCBAEbBvYCD/YKBOP+AwQACg/7++T39Qbe/vfp8wz4+PcODhb6Bw3mAe/zBAL5CPsE+xoE/AgB/wH8ABQF8vwP7BL5Bf8E+//w+/Pu9AQE+Pbz/ukK8AAAAA78/QkB7QIB8/X6EQ0EAfvyAv0MB/b7+/8J/vEI+vcG9fUDB/0MAwQGBSb8DfUa6v/pA/rnAP7xBPwC9wUM+un2DvP4/+/9BPzo9PYB+vr88gj2AOEF/v3kA/z0+gDpB/30FQb5C/7wCwcG9gH6Cvj6Cfj7Hf4G7v/+8u73/fT5AgIB/BQECAYFAAICCP4GBQALBQgH8AX4D/z87/cD8/X9/Pv5CAIA/P3+"
+ },
+ {
   "id": "02-TRD#7-api",
   "place": "Choix techniques",
   "title": "API",
@@ -2277,15 +2517,15 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions\nPOST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "text": "/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions\nPOST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\nPOST /v1/jobs/{id}/formulas : Essayer des colonnes calculées, sans rien enregistrer\nPOST /v1/jobs/{id}/rerun : Refaire une analyse terminée avec d'autres réponses\nGET, POST /v1/goals, DELETE /v1/goals/{id} : Lister, fixer ou retirer un objectif\nPOST /v1/postgres/tables, POST /v1/postgres/table : Lister les tables d'une base, puis en lire une, rendue en CSV\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, assembly, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
   "questions": [
-   "Quels sont les états possibles d’une tâche ?",
-   "Comment indiquer ce qui est attendu quand une tâche attend une révision ?",
-   "Quel en-tête empêche la création de doublons ?",
-   "À quoi ressemble le format d’erreur renvoyé ?",
-   "Pourquoi les filtres n’autorisent-ils pas de SQL libre ?"
+   "Quelles actions puis-je réaliser avec l’API ?",
+   "Comment relancer une analyse déjà terminée ?",
+   "Quel statut indique qu’une tâche attend une validation ?",
+   "Comment éviter d’envoyer deux fois la même tâche ?",
+   "Quelles règles encadrent les filtres de requête ?"
   ],
-  "vectors": "JQ7Y6Q70AvX8+PHs9fgN/wMDFv71/PH+9QsE+vbxCv4IAQP98gryCBP86RYQ7/oaAwX8/+wF+fck/vb8BAkD9wMBFQIADu3+/wH39v/5/BD/8fj6/fIC/fzwBfoJBwT5/QAJAQIB+gsABAn5B/IC9/z+Aff/+fr/9/v2AgH7AwgOH+4CBQoF/AUJ+hwGDQMEB/oI7//t8RD2AQHx5g0HEg32FADmDgAE+gTlEgMJ+wUECwL+6v38Cx3/9AT+EPf1BQgGAAoB/AXxB/MF+AL+9vz49P7n4v71A/L79f8UCQQE/QMCBfb9EPsPCvwM+QX09/0F/wH6BPsB+wIDBe4D/Rck2PYiAwMA9gL+BAkACQoCAwwBBAP6GPP3+/oC+An9CgEL+/kJ8Qf1BuQDAfkOIPwMAA3zAwAIIgUC9w8F9fYI/wH9CQDq+/QE9wEDBQf17/r4//nq/vH/9Pz+CQb/Bwb/Cv0O8QQS+QQJ9wL3Bvfy8QL6Af3/+gL9/AL/+QIH+/bz9/EB/Q7yA/YB9Qj//Pr7+Pb3+wcGBeYBAwMI/QkO/A766/j0FAP88Sn2BgoLAyEMCfwCEQcI+e/2+Pr/+/f+9egUAxHx/PUN9vYFAgj+/gzx+Pj2BPPnAwQJAu8QAAkB/e4E8gMF9xj6+P4C/AQO/P8OEwP+BwT/9+v9/Qn1D+IPAgz38wrn7eEE8RMG/R//+Anw//4BCfL1A/UNCwX98gcF/vYJDf7gDwDu9gcABwAC8QoB/iMEBAb9/QgB/Aj77u/2+vv9AvIA8wH/BAH7/Pj08QcF+uQC/Q7++uwGA////wf/Ev7/DfoA9AH7+ffz9Qf6AP/28PoM+PoGDBXz+PUB6fPk9PP9/wb6E/j38wQC/e7s3/L7EhLw9//9EgYJ/gEOCfgQ/OwNAvX1AA0F/PPz/wb/DusLDPH7Dvz9/B4GAxX79gb+9w4A9AP6/fUA+Qn2Avn0/gUICAgB9fsNAgYH8QEPAQEW9fH8B/r38wcBBfv6BPr29vcLAwoT"
+  "vectors": "JgTX6BTy/vX99fHi9fYVAvz/Ef71+e38+g0D9fPyCPoE+f/99gfwBg8A6xQJ6AEXAAQB/vAC9fcc//X4AQoC+QEFDwL+EfIGAv329wL7/Q387fUH/voBAPr0A/UGBAX1/wUIAgAA+gr8Agr8BPAF8v78/vj3APr6+Pz6AgT3BQr1F+rvBfsWB+QOA/n6Bx/3CAEFFf8H8AkLDwgFAPf+BwL7/PbpAgEM5PXiAAMQDfD++g8P8Pf9/QP1/e/7+v/7DAj++wMN9vD0CQn5Bvnl/fgE8/kQ7/P6APb9Av7//wEABvsHAvby/g7+8xX19vsB+vz/A/H0Afvq9vn9Av8CBSET6f0Z/v765f705vgDFw3kB/z09vDk6g3sCP0G//z+A/sMCPj38v0L7f7uEf0DBAQB///9/hL4DgUQ9AYNDgAO/vz5CBIBEP7z/AH/EgkC/u78Dvr9/AD7/vX59ALzAxL7/QMAAQUGAwb99fcJ+/396vcE9/v9+QYHBwPvAAQFASHP7xb0Ce76Cv4FBgP/EAnz/vUL+P8U7fz48vMCEvwJ9Bb86Qv0FPYB9QQBAQIO+wwKAu799gob/f8C+v/69gQFEwID/v4D9QP0+/z//vsC+/YA8+4H8gb3+f0IAQj7A/wP/AH0Ag8IAwv3DfkC9Of8AvgC+An6Af0ABQT5/hH0JNoD+AT+AP8B+QwSBQT8DAkN+Aj7/gvvA/b65QgEBRYBCwDy/QQEAwnbEfkDBw4PEgME/PLxAx75+PMQCAQD/v8B+PMEAP30D+7x/gj79/3y9vP85wH3/Oz8+gAEEPkIAgICCvQAC/39EPsE+fby9P/49QL5BAb3+AEKAvgDARX3++kb/AICBOv1//7lEALoAw71AOT6BekMGwH6/AX+AwTtBPwU+AsBBOgHCQDrEvj3DfbrA/v/DvP1+QTyCQoHBxcNCwH+8fr8+vz/4Qn29gv79wT8B/f8+f/3BPwG9/gCEf8A9AIL+foD9f/+/P8D9xL89fUBCgD0/P0P/gEH"
  },
  {
   "id": "02-TRD#exécution-des-tâches",
@@ -2638,6 +2878,22 @@
    "Comment les nombres sont-ils conservés dans un fichier JSON ?"
   ],
   "vectors": "EPzm7gXj8fzz9N7u+fse+RD5C+j0/+ry9f8T7AAO+f//APID9RH+BgL75Rv/8vkY+Pf89e8H9PgVAf4CBQQRAwj8Cf74+PD2AAT+8QD9+wj98vX+AfsD/PbuCQH9DgD2+fgH+wgJ/wcHDf//AAEJ+fz4AfX5Af/8+///BfcA/wkS9+nzCfb+BAYQ4Pv3BhgFB/UM4/UI+vLsAxLp9xvz9/8F7Pn/DAAE++3kF/jw+wjsA+/97/jzBgsB7wP89gr/BgwVDQMD+wMNCe0GAfv2DRMG9QEB/QEACvcCB+wHB/wG9AcFCwH6AgP9/QT9A/78+vwB9gIG9Pr9/v4Q/gMDAd0X+xMX+fz59vro+AjwCf33BxP4BPn1CAcNCvn+ARAE/wHwDQMa+vQB9f30CfLxGgD3AhMKC/0DAQj8/wII/QAA5v7z9f4C/+EZBAUJ//fy+Pb/AwAJDQMAAfr79xX0AgEA/e///Qn0+RD68PEBDAbu//r7/BUD/O8E9wMN/AMGAhP96w0D6wf5DgwD+wcZ9AHsCvAC7O76+/EV++8CAwcb9voI8Qj18Q8S9QcEAe0SAfgA/vsN8PQe+AD/9gQCBAX7+wbvBu/+//j5/+vx/urwA/bt+/n+/wf9D/4H9/3v/AIGBv0G9PwK/wP1AP8JDwL1C/MM+On6/AL8CQ73Bwb++wLu/v39Bf/58vMJ+BD2AQ4M5vnvBQL9CPkPAO4K+hf2+Rv9DusGDAHuDPL2/hcKAQ36+Pnw8gX+AP0NDAEECPAUDQH9/fQI8PQR+wLwA/335/kP7/z6COYTCfn6A+oG/AHu8gILCfoOAfr4AQ0AAv747v8K7PoD//4IBA0M+yQCCfEI7gHs+/72APz1CQgjBQIG/P779/T8AfrwAgvtDg35DwkH6BMD9O0T6Ar6GP/0D//4DfP0/vz7DPoBBgL+9Qnx9fYHFAv4//IK/fkA6fD5AP///fv49hn9BhUO/gkB/wcBCPoJEgr98v0BDwQBBQD5/PL+AwX1/A4A+/3/"
+ },
+ {
+  "id": "02-TRD#lecture-dune-base-postgresql",
+  "place": "Choix techniques",
+  "title": "Lecture d'une base PostgreSQL",
+  "url": "",
+  "page": "",
+  "text": "- Adresse : résolue une fois, puis imposée à la connexion. Le nom ne peut plus mener ailleurs entre les deux. Seules les adresses d'Internet sont acceptées : jamais celles du réseau de Railway.\n- Chiffrement : certificat vérifié (verify-full). Si l'autorité est inconnue, l'utilisateur peut continuer en connaissance de cause : la connexion reste chiffrée, et le mot de passe n'est jamais envoyé en clair (scram-sha-256 exigé).\n- Lecture : transaction en lecture seule, table et colonnes choisies dans la liste rendue par la base, aucune requête écrite par l'utilisateur. 10 Mo, 25 secondes, une lecture à la fois.\n- Isolation : la connexion se fait dans un processus séparé, sans aucun secret du serveur, arrêté après 45 secondes.\n- Identifiants : reçus dans le corps d'une requête directe à l'API, jamais écrits en base, dans les journaux ni dans le navigateur.",
+  "questions": [
+   "Comment le service se connecte-t-il à la base de données ?",
+   "Mon mot de passe est-il jamais transmis en clair ?",
+   "Quelle taille maximale de données peut-on lire en une fois ?",
+   "Comment la connexion est-elle isolée du reste du système ?",
+   "Où sont-ils conservés les identifiants d’accès ?"
+  ],
+  "vectors": "DhLg6QPp++/v+/f39vca+AwSCvgH9Pj/8PwD/Af2/vcGAgL79Q74BwTu8BYM/fYHBPz9/OME7fUkBAgK9QQW+Qr+C/f2/PP8+v4F+Qb8AQ0G7/b5+gIE8f8ADgP5Aw3x+/D99wUV+Q8M/gz2/vcH//jy/vP/+PwD8PsGA/35/gv7BubhAfMB9+4B6t/v8AD/Dfz+7QMB9v/xBg358wwF7QUT+/X0Ggzu9fP1FgsDCgAPAev67/b0+QT8BBTx/QX4BAAN8v4N/RP/+AP+HAD7CQAD+/75CgIDAf4XCfcIBgb69AEACQ8ICAX1Fv75Avz0/v39+fz6/wAC9hH+9wP9AfME6ffq6wwR9AAB/w4IDvoVGRD4Ae4G2f4C+vTy7gABCwYQAuwSBgsB+gAVBuv8Bgf/AQbv//n6CAT9/wUICQn/5wLq6gYD/f0K/gfxA/0TB/oC+wAJCPz7AQsDAgAR+vkA9vj6AvkIBAcY/P74CP8F9iD3/fr3EvwECgQBAQT35QPk+vX69gDm/Ano+vUQ9P77/98P4vP4APME9esCAwsI+AEQ8wX47gkN9QwP/fsYCfsCEwYGAe8Q/f8BARAR7v8MBf7vB/4J9wb/9/4F/fL2//Hv/AUE9gYHE/0EBQL7Cvv3+f4IAP8T9/7vAfkFBe/+/O329Pz++/0FEAIB+wELEdfzAer46usI+fn2BRwABg/15ff8+gb2BAHr+uz9+AsA9fL9Dgby/O8FDQsIAwMQCuv89PwO7Bb/AQn7Cw71DAf8+vT8+gH8AwYJEvwC8gTz/P35AQH2+/gU9QH+DvH7+fQBBA3/F/vzFwEC/AD5AfL8/f/8AP3y/wX5A/b+BjUP7QIV+wn97QwI/fsCAw8UBvcI/AL8+/n69vr/9wb87w/v8+kH9wkV8AMWBAnzCAQPBvj7Afb2EBEJBvsNChX88wH8/vz39wL6Avr+BBH28PEE+fz+/fn1+g0B+AwGA/8J+gcHCPAZCgII8wD+/vfvAwoS+vYN/Qbx/AEFAPQB"
  },
  {
   "id": "02-TRD#10-données-et-conservation",
@@ -2997,15 +3253,15 @@
   "title": "Tables",
   "url": "",
   "page": "",
-  "text": "Table : Une ligne représente : Points importants\nclients : Le propriétaire, une clé API ou un compte (owner, key, account) : Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse et un quota, sans mot de passe.\nsessions : Une connexion à l'interface : Expire après 12 heures. lasting : 90 jours prolongés à chaque visite, un an au plus. La supprimer déconnecte.\nlogin_codes : Un code de connexion envoyé : Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes\naccounts_daily : Les analyses de tous les comptes pour un jour : Un total, sans adresse. Il ne baisse pas quand un compte est supprimé\nlogin_failures : Un échec de connexion : Adresse IP hachée avec une clé secrète, effacée après 24 heures\njobs : Une analyse : État, étape, options, empreinte du fichier, scores, dates\njob_reviews : Une réponse de validation : Une seule par type : feuille, types, corrections",
+  "text": "Table : Une ligne représente : Points importants\nclients : Le propriétaire, une clé API ou un compte (owner, key, account) : Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse et un quota, sans mot de passe.\nsessions : Une connexion à l'interface : Expire après 12 heures. lasting : 90 jours prolongés à chaque visite, un an au plus. La supprimer déconnecte.\nlogin_codes : Un code de connexion envoyé : Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes\naccounts_daily : Les analyses de tous les comptes pour un jour : Un total, sans adresse. Il ne baisse pas quand un compte est supprimé\nlogin_failures : Un échec de connexion : Adresse IP hachée avec une clé secrète, effacée après 24 heures\njobs : Une analyse : État, étape, options, empreinte du fichier, scores, dates. reruns : fois où elle a été refaite, 10 au plus\njob_reviews : Une réponse de validation : Une seule par type : feuille, réunion, types, corrections. Remplacée quand l'analyse est refaite",
   "questions": [
-   "Qu’est-ce qui identifie un client dans la base ?",
-   "Combien de temps dure une session avant expiration ?",
-   "Que contient la table des codes de connexion ?",
-   "Comment les échecs de connexion sont-ils stockés ?",
-   "Quel type d’information est enregistré pour chaque analyse ?"
+   "Combien de détenteurs peut avoir un client ?",
+   "Comment puis-je mettre fin à ma session ?",
+   "Quel est le délai de validité d’un code de connexion ?",
+   "Les échecs de connexion sont-ils supprimés après 24 h ?",
+   "Quel champ identifie une analyse de travail ?"
   ],
-  "vectors": "8hTd4gnfA/rl9eHr9wIN9hUDD/n//v3/9goF+/b9C/gKAAYC/w78AAz57AwL9vgYAwP0+/b/APwZAQUA+wQMAAr5DO77Bu779v4G8wr+/gT56/H18/sD8f34FPsFB/r5/f7/9AEJ/wsCAwT9+vsB+Pbs//r59gT8+vEICPX7AAXlCALvGeQC/uj7A+37+QgGBu/8+AYI9wrf/PUFBAf87gAM+efi+PX/CfX6CBIGAQIWEfH42/wB8woAEAz4/AIABQUS/g37/vv97wn1DvcL+/wK8Pn9DwEA/v4SAv4GA//9+Pb9+AMHAhD9Df37Av31+Qr6/wMCBPb/AAIB8fX4C/YK7vP/A/sA+//f8/749vQHCBAHCAH++/79Cvvp+xIFEu0FBAAZ8wURA/71IgL2Hfnz+wgMEf35DPYA/wUE/wMT7wDz/Qri7PgCDOkN/PD29/8J++wFE//6Cv0HBf3y+PsB/P0GDAYH+AsBBPnzAQjw8w79Av73CAEL+AUIAPD9Cv7l6ALaA/3v9dz96voLBQv6CfYP+PkC/QYN9P3/BfMAFuwH+hLx+/IH7QUBAvgOAQLxCvD+9u8S/v8E/vcI+foFAf31//YE7/QO/AYDCgMG9AL/+foD8vT9F/f+/QX08AMHAAMOABgMAQoCCvwA7Pjw//b7AwP79foBCvcNBhAD/ATf//H8/AMJ+QvpCQYHFAoG/gMM8RAKBfoG6Qf2AwUREf8JERr2+vPz8AIGChIEBQQC8/P9/BQLCAT5+Q7++v779/wGAf319gQDEQjwBvfeAAICCf72//gK//oEAurz6e/mAwoCBvDuAQjrBgMFBQQGAAAL9Av37Pbx/foBA/QZ8t8H3vvx5Pv95fYFGfoA8wz89PL0AvP87/UCAf4K+QD3AQH/7fv+5/8CHv30CgkA/wb9//nrCvgR9Q0HBPcD+hD3C/kEBv3+BPoPFf/5+fb2AvYIAfQE+Rr+DBAC/wP6AvwDCP8GAQkC/Pbz+wLy/QD88wAD+AUJ+fvp9/cB"
+  "vectors": "9hPc4w3hAvrl9uDq+v8Q+A8JDfcA+wAC9g0G+/j8DvkH/gQDAQ38/wv36AwL9PYaBAT0/fcAAPsZAQT+/AQL/gv5Cu3+Buz89/4F8wr//AP67O/28/wC8fz4EvkDBfr4/gD/9AMJAAoBBAP++fsC+Pbs//r59QL7+vMIB/X6AAbkB/T4+An4Dfb47PAI7f7pEQgaCAn68P7u/w75+AsV9PoADAPzFQLvFPEJCxED8wsLAPf/CgMEEA0GBAQDCvsPDvQO9APx9+3rCgD0A/r6APsD7vXzART8+BAL+wQG6fkN+v32BRD5/wUEBPLp9gAH9Af5+QgCBQT0B/4E/vz5AfMQ3eL77+f2AQDgCfz3BQUFBAQBAQsBAhAAHvn57hL4+fwH8/375wD0DPIFEPYID/gHDQgLCPr2+u0BB/z7+QMf/f/5BQ/07/v2FvL99vv7/PoAAvANCv/4B/oBCt4DAv4D/fcGCQII+fr1AAL8/wr8/Qr4/wn6//8BAgX6APcDBBXg9gT3BgLu+gLl9/MD/gzwBPEO+AUB+QYN+uv7CfcHA/wQAyX3+gL+BfkDAfcWAP/7EusHCAQa+/kBBPUKAgP2Dvz5AuwF7PYH8QX6Ag4R/v72+AMR7/v2FgQK/ADx8/sJ/P0IBQoKBxUMCPz67fHu9/z78f7/9vv+Bv4J/gYeC/wFDP74AwEO/QzvAQcIDgQJBQULBQb8/AMR8Pj1AgIUDBICCgz7BvXqAfP6/BcG/QL86eL58w4CAv78ARkF/wL+7wEY/vn/+f8DCgz3EOvi/f75Df7y7/oIAQX+BO3r9v/uBQb8AfDuCQ7tAwgECPEJBPoU9Qb39AP3+wED+ub9++QO5w0C4goA9vD/BA4M8gP2/ffwBun07gb5CvoJBv0EBuT59gwD7eoDC/v1AggZ9A359/b4BQ4M+wEW/PUOAQP9CgsACe7yAf/6DgT5AgX/APgBAPf8+AH+BAb7EPv0AP0L/wP9CA0LBvf++Pnt/wH68gcA5gMFAQPw5wsG"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables~2",
@@ -3013,15 +3269,15 @@
   "title": "Tables",
   "url": "",
   "page": "",
-  "text": "recipes : Les choix retenus pour une famille de fichiers : Noms de colonnes, types et réponses ; une fusion n'est gardée que par son empreinte. 20 au plus par client\nfollowups : Une décision suivie : Note, date d'effet, sens espéré, chiffres de départ (target) et mesures (checks, 24 au plus). 30 au plus par client. Survit à l'analyse d'origine ; absente des sauvegardes\nfile_tokens : Un droit d'envoi ou de téléchargement : Valable 5 minutes, supprimé dès son utilisation\nusage_daily : Les analyses d'un client pour un jour : Sert au quota. Supprimer une analyse ne rend pas de crédit.\nllm_usage_daily : Les appels d'IA d'un jour : Sert à s'arrêter avant le quota de Groq\nshares : Le lien de lecture d'une analyse : Un seul par analyse ; seule l'empreinte du jeton est gardée\nkey_requests : Une demande de clé : Nom, e-mail et usage prévu ; une seule par e-mail\nmessages : Un message de la page Contact : Nom, e-mail et texte ; absent des sauvegardes\nsubscribers : Un inscrit aux nouvelles : Seulement l'e-mail et la date ; absent des sauvegardes",
+  "text": "recipes : Les choix retenus pour une famille de fichiers : Noms de colonnes, types et réponses ; une fusion n'est gardée que par son empreinte. 20 au plus par client\nfollowups : Une décision suivie : Note, date d'effet, sens espéré, chiffres de départ (target) et mesures (checks, 24 au plus). 30 au plus par client. Survit à l'analyse d'origine ; absente des sauvegardes\ngoals : Un objectif chiffré : Nom de la colonne, statut suivi, durée, sens et chiffre visé. 20 au plus par client. Aucune valeur du fichier\nfile_tokens : Un droit d'envoi ou de téléchargement : Valable 5 minutes, supprimé dès son utilisation\nusage_daily : Les analyses d'un client pour un jour : Sert au quota. Supprimer une analyse ne rend pas de crédit.\nllm_usage_daily : Les appels d'IA d'un jour : Sert à s'arrêter avant le quota de Groq\nshares : Le lien de lecture d'une analyse : Un seul par analyse ; seule l'empreinte du jeton est gardée\nkey_requests : Une demande de clé : Nom, e-mail et usage prévu ; une seule par e-mail\nmessages : Un message de la page Contact : Nom, e-mail et texte ; absent des sauvegardes",
   "questions": [
-   "Quel est le nombre maximum de menus par client ?",
-   "Comment sont enregistrés les suivis de décision ?",
-   "Combien de temps reste valide un jeton d’envoi ?",
-   "Est-ce que retirer une analyse redonne du crédit ?",
-   "Quelles données sont conservées pour un abonné ?"
+   "Quel est le nombre maximal de recettes par client ?",
+   "Comment obtenir un jeton de téléchargement ?",
+   "Les objectifs sont-ils associés aux colonnes du fichier ?",
+   "Quelle limite s’applique aux appels d’IA chaque jour ?",
+   "Où sont enregistrées les demandes de clé ?"
   ],
-  "vectors": "Awzh2APq9PXh+OPp+/YR8w8BDP8B8/f27gQA+f0KCvgJ+wAOBAvxBgb07gsD8PEgBvwAAvb/9v4X+/75+wcN/Av0BvX2AvD+/PwN+QYG+AX18PP39fsC9vf6GAEFCvr5+foC9ggE+gQBA/z6/AL++PvyBPj/9f/7/v0IAvzwAAYGEf7k8PTlCOfu+/AR7AL+Du4VCAP05AXr9Qb59g4G+gjxBvcD//EHDw72AQ77+gQL/QT68wME/gP5+QMDBv4NCv8PAQ4A9/wBABn8/wAD+fkH5wbxAvf0BQ4cAQsGAwEEB/D5/wzyAgQCBuwC/gcDBwv+7/YDBPvzAwES8/74EhYg7+8X+ALt+foA/P3uCvTzBfz/+fwTFAD99fj/+hH/9wUKAfEH8gvy8Pf1DvT8DPvqEwgHA/3tDfkI+/35BQ4C9hAJDPH8BQX7FAIG+Af6+90M+vsG+PoA8woFAQkS/QEICfgIEBH/9BQE/v74+AX4/fMD/vL5Cwn/A+YDAgAN+gnaCv0ODPP06fHoBQgOEhsNCfkB7/X7/Q4N/+8LFfUD8RAAChzx+hDvAv/8CvYgCQH/9QYB/QIX/v/9CwsPAwLzBvrq8O//7wv5+wL8+/gI7wD8/vwR+P78/v8FCff3+foJ/AEBAf39DgT8Aff/+/oA+vYB+voD8wcDDQv2+wHy9RLZIPH5AvLz7uHz7wrw8A4K/QTqAPoXEwv6DgwB/QMA9gf/+vUECPj8BQXs9w8C+/ju8PURBPwSAAERAf8FBPr78gIHAATtFPn7BwgJ7AEE+Q3uBQnvAAQE9goH/fgPAAPzAv77AAX/B/369wgA9OwF/foDAgABAwMB8fn9ACcOAfENBwv05QD57+/7+wsQ/wANCfX6+/HwA/v3Dwj9AhX4AvkNA/AI5PkW9QP/DAUHB/33BvoCEA8NBwYKDgry/QX8+vsACvwB/PkGDPv94/QM8/8EB/fs/BcEABAJ+AH4/gn/GgcKEAQN6v0F+P359wAH9/sMAhL6AP4C9/gK"
+  "vectors": "AQni3AXo9fXi+Ofq+PcS8w/+Cvz+7PX17QEC+vwIDvcN+QILAA3yBQbz7AsF8PEgB/wDBfIB9v8X/f37/QgN/Ar0CPf4/fAB+/0P+QUC+f/37+339fwH+fv5FQEGCfj4/vz/9wkE+AEGA/35/QH/9vv1A/X9+v37/f0IBfjxAQkOC/7f//P4B/HzB/YR6xACB/sR/wTu6gLp+BYD/wgD/fr0+gn++uz4CwLzBAwGBQUD/wH69gv2/f/r9QQHAAkEAPkC+BL28gkA+Aj6B/8E6+r85/T0Dg/nBQgV+AUNC/kSA+4J+gbzDwUKBfT3A/QH+wcD9/n8Bf35BfUW8wX/EhkQ7/IXEv0KAP3q//z/DAIO/Q4DBgr94fgT/AH6ABTm/A7/8wwA/vIP9PoW7ggJDfr1Fhb58vzuEfX9BAH///wJAgQB9O0DDwT9/fzy6AjtDfj7A/TvAfQJ/P/qBgUB9gf8//3vAgXyBP0E7/j5+ggACvf3+f73//Hx+gP7+gEBFwD+5g3vBvvs/PUH9fsP+BPp8/z1+PwRBPcG9fn0EggPBwL+6BPu9fEA5Q8R+/cQBPYQDfkC+ucNBPoABQEHAwUCAPj2/QcMAPQECP/r8vsA8PAD9vIBDwHvEv0CBv35CQMGCP79+v4KAvn0+f0FBQz6+ub4DvL3+fcADO33/gf8Ev0A/AEJ9dwO/Or2Dhbi/QcM/wIF1fPu/gcJBuX69xHuBP7uDfXz+vLvDfoN9g39CPX49QvvEwf6BQP7/wT7HPn8Cv8E/AL4BAT8/vn//e/9+/P+Cg3/CfYT/ggC/vsB/QUFDADy//YGAvoD/vr2/wQN/Az77vf5/AMBDPgCCRcW8/sT7PQF9vX39PPoDfwD/gz//fX4CuT+AvT+Avz38QoZ++v/+/0A8PQKDQEKEwL4Bebx+gD1CQD5/fb9DxIK9xgEDv3v+foBFvUJ6fkGAfwF+gELAAYG/xsHBgMUAPj+AOjzCQP+AwcF8AsKAQQABPwG+/AMCAwDBv32Avv7"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables~3",
@@ -3029,15 +3285,15 @@
   "title": "Tables",
   "url": "",
   "page": "",
-  "text": "browser_errors : Une erreur différente vue sur le site : Message masqué, partie de la page, navigateur, nombre de fois ; ni adresse ni compte ; absente des sauvegardes\nevents_daily : Les demandes de clé ou les comptes ouverts d'un jour : Un total : il reste juste quand une demande est effacée ou un compte supprimé\nannouncements : Une annonce affichée sur le site : Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes\nvisitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\nvisits_sources : Les visites d'un jour venues d'une famille de sites : Un mot d'une liste fermée (whatsapp, search…), jamais une adresse\npasskeys : Une clé d'accès : Clé publique seulement, 10 au plus par client ; absente des sauvegardes\npasskey_challenges : Un défi envoyé à un appareil : Empreinte seulement, une seule utilisation, 5 minutes",
+  "text": "subscribers : Un inscrit aux nouvelles : Seulement l'e-mail et la date ; absent des sauvegardes\nbrowser_errors : Une erreur différente vue sur le site : Message masqué, partie de la page, navigateur, nombre de fois ; ni adresse ni compte ; absente des sauvegardes\nevents_daily : Les demandes de clé ou les comptes ouverts d'un jour : Un total : il reste juste quand une demande est effacée ou un compte supprimé\nannouncements : Une annonce affichée sur le site : Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes\nvisitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\nvisits_sources : Les visites d'un jour venues d'une famille de sites : Un mot d'une liste fermée (whatsapp, search…), jamais une adresse\npasskeys : Une clé d'accès : Clé publique seulement, 10 au plus par client ; absente des sauvegardes",
   "questions": [
-   "Quel type d’information est enregistré pour chaque erreur de navigation ?",
-   "Comment le site compte-t-il les ouvertures de comptes chaque jour ?",
-   "Quelle longueur maximale a le texte d’un avis affiché ?",
-   "Comment l’adresse du visiteur est-elle protégée quotidiennement ?",
-   "Combien de clés d’accès peut-on attribuer à un client ?"
+   "Quelles informations sont conservées pour un abonné ?",
+   "Comment les erreurs de navigateur sont-elles anonymisées ?",
+   "Quel attribut indique la provenance des visites ?",
+   "Y a-t-il une restriction du nombre de clés publiques par client ?",
+   "Les annonces peuvent-elles contenir un lien ?"
   ],
-  "vectors": "/hba4Pfn+PDv9e3l9PsP9BcMEvn8Bf//6/b79vX8CvoHBg77BwT3/Qvz8xYG7vocBAD99vkI+AEZ+wD/+AYR/QTyEfn6/uv8AwAB9g36+Ar29/bz+fgB/QT4FwUICPkABP799QMMAQIDBArz/AQE9fn4BgMA/QT2/fsDBPz6/gMIFu3jBvIA+fLt6t0F/REAAwQJ9fICDgTz+uX19PcADQIA8QAH++35Avv6CRf0/AEO/wcD9Pn7+Bz1BvcJ+AQH+gQS7v35CgMFAv77FAkL+QH5+vb5/wn69+UWBQ4KBfD/AvYDAAkDCAMID/sE7vUG9/r7A/f8Cgb67/r/9gH3E/oQ9PcL5Arz5fPg7Pf7AfwLAAjz/fb+Avb3D+/6ERD4CAYM+QgCAOwK/f4VEgH8Fv4EC/r9De0JDAQEBgADFwT1/QsGAQTm/PUJBfEN9/D79OgDA/j8+AQO/A/5BRH4BAL7+vH9DAH0+A4J9AH4Bfzw/QgK8QsI+f33BA318foB5hHi9QMB9vzw/ALv/AMVBAn7/vkJ6Or+9+b87/T0+RsE9ggH9wTyBRMG+wUA7gQP+QH7+gUJ9fchCP74DgYC7foPBv0C/v0H9QUABuL++vj7+fT4//sD8gIEEPcAAfbtAQH8+g7+BQMS9Qn1/vYL9vj+COb6+vT4+AYACA4G+wEqGuj1AfcO9PnwEwQGDAvsDxMXCgwZ/xD69AvwB/8F9/sLB//6AfbtBvcEBAcB/P4DBOz7+AH+BQ4DCAQBChIA+/gPAvbw+P4GA/f4AwgGBwEQ9v70CAbu9vAQ9/wP/f32+wT0BAkJAxL2+vYC/vfv7ewB9PP7FPkGAwICAfwECegAAe8T5PoJ7fXz5gjzFO0H/xUDDwHr/+3/C/36DAfs/wEKBvcg+vkU9vj9FPb5Df4E9vDv8P/9DAYBBvoQ9QcF7goBBgDx+PAKEP4K7gUD/f/29fYJEvcLBQ7/CQny//789On6Bfr7BAoH9PL3BQf6BfX6/wICAf/+BAv4+wIB"
+  "vectors": "/BTd4fbm+ezu9e7i9/sR9RYJEv3/BgMC6fP79ff9CfkGBg8ACgLz/Qr18xUF7/YdBv/+9vkH+AMW+wH++AcP/APyE/n8AOz9A/8C9Q779gr1+Pn1/Pr9/P/6HAMGCvgBAfz99QEMAQMEBAn3+wYH9fj3BgQC/Qn3AfsEBPr4AAMtFQH3EfwH9+j9/PT5CAESDwEBFwn9+P7v7vn4/gsB/gEW9wD7Cf7yBNwCEPMC+wUHDwn58wj1BhALBP8NBAUK8v4A/f/z/wH6AvX3AAv+/uvyCu79AwP16PsSBPsOA+/7+/0K/hgJBg0DCegCAvsD+ff+CfQADAANA/39B/r4CwYHCe0LDPnx6/v18/8DCv4MCwQT8AEE/wbr7/4EAe8HCfr1AfP8+/8QB/gNCf7q+hEH/QbgBP4BI/YP9gEGFxj99AHt9gYSDgIDBAv9BQsNCfH4AfrzDPTz7REIAfwD/AwCCAAI/fkJCQUL8gv2/wT49A4B+wIH+fbg+fX9//8KBhbo5A4BBvH1AQ3v9AwU7iD/FAkSCQD/6fjzAw4KBPcDA+ryBQ4ABAHx9QoE8usS8vcIAfMGCgIGCQ0JCf/2+wTyBf4G6gABAP0C9AYNDQH49vrwAfwD+wP9BPwL/PQW7vkD+vUCCBMVAQLx9RIB+/EKDAkG//0BAfsCAfgA//UQEf7iEOEBAe3xCPYF8RXw++8PAfTw9Abq7gf19Qr5+Qf9DQYC/voBC/z3Av8A8xP1/Ovx6v789QMI4QDz/Q8GDvwUCQAFAvQEAg74AO768/T49fwDBwP2BAsU+wgE+gn8BfX0CA388/wIB+n//AME+gMK/f/5A/347Q78/AL5CgX97v0Y7/0I4PLk+Pv+Eg4F8RD79wfpAgH5BPP6Du0LERn2/eYJB/wAAOz87fftAP338QX9+gT4ChYB/QD2DRL6Ff8C+fj5/g8FAwkCAAgG/PsSCAn6+/j29hf8CQoK+O/89/X+/fv5AgcJ+A7+Buv/8AcI9voG9vkEAgj+/woM"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables~4",
@@ -3045,15 +3301,15 @@
   "title": "Tables",
   "url": "",
   "page": "",
-  "text": "Une seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
+  "text": "passkey_challenges : Un défi envoyé à un appareil : Empreinte seulement, une seule utilisation, 5 minutes\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
   "questions": [
-   "Y a-t-il une seule table pour les clients ?",
-   "Comment mes tâches sont-elles liées à mon compte ?",
-   "Les règles d’accès sont-elles identiques pour tous les clients ?",
-   "Comment un ami avec deux clés est-il comptabilisé ?",
-   "Peut-on différencier le propriétaire d’une clé d’un compte ?"
+   "Quelle est la durée de validité d’un défi de clé ?",
+   "Comment le système gère-t-il un ami avec deux clés ?",
+   "Chaque tâche est-elle liée à la même catégorie d’entité ?",
+   "Les défis sont-ils limités à une utilisation unique ?",
+   "Quel critère permet d’identifier un client dans la base ?"
   ],
-  "vectors": "+xbp9/vn/Pj19PDwAv0X8Qr3FvwE9vQK6/Ub+PYNEfYE+A328Af7Bgjy7gwJA/MG+A32+O3x/focAgH89gYJEAX5DgkP+/D39wQD9Qj1B/v/9+j4+/wF6gEDDfsLBQD9BP8E+QkI+gb+CAvs/vb7Afn5+fz19/0IAe0JEfT0AQzy/e3u9+UA9/f+8OsG9AH3//ob9goJ7Pzn7wr0AAgL8Pb7CPj2BvD4Dvf3Ag8L/gv9GfH67QEC+Af/AgX+BgkCFRMO+AwB9/YG6g75DgME/AH34Qb2AQT6/AoO9w37+vz79fj9CAwEBwkJ++759vf7AwP88QH/8ggC/AsP7wACEw4j7AAK/QIDAgDqCQABDAAH9gvz+/blE+0ECvP0If8CCPoTAeX6BP0FCuELDQX9DgML/An5A/UBGQb0/PQNDggC/QMCAAX4B/T/+/oE/fr6/fT7DPXs+/YJ8gT4AQ0FC/0CBAD+8gEJ+hUJ+wP+/fX18/8L+QQU+/8AFA4B6wgM/gnz+Qj2+vbsAPDuBfIb+AEGBfrx9OUI7PoD9wYC/fP37uz65xf5CQ//8PkVCe8N/PwDAvD57fYSAewE9QMJG/4CC/4NCPb37vcC8P3yDPv9Cvf4/gwA8vkHDv4K/gL58PwGBAEC/A34+wD6+fDy+fv2DQD2APoQAeoFBQD0AQ3lBPUS/971A+fx+vbtDCHs//0M7RDr8ALw/QwMBRUF9xj4FQjrBwX6+QP6AwP6+QD/A/f++PD77QoN+AD+AwQJ+fQDCvcF9wr+CfT1Cf8EAvrlBvX//wD6AhMK+RYQ+wUAAgHuAgr7/+8HD/r/8wAD+v37/fz8BAUG+P4B/P36/O4J+vUQ6f398eMA6/rqCu4G9QkA/v0K/vr4D/f2CRH8BQUQ+/nuA/sO+/MNC/3wAv8J+fH3+g38FxEP+vD4AxAB9g0EB/H0+P4NBPQM8/z1Cffu+Qb9B+sNBA/6DAb49xUN+/EHB/38CA4P8AP+BAH59PYI8O0O+P7sCwj+/Pr9"
+  "vectors": "/hne7Pzr9P/z9uzy+/sS8Q4BFPf/+vEB8f0U/e8KEv0E/Anz7QkACQnv8Q4K/v0M9w/1/PH3+vUhAP/69gMMDgz0BwAC+/D39/4D+wX1AwH+8enz9vcL7gj/CAEP/wD7BgAF9wsI+wb4Bgvq//X2//35+f319PcD+/MJC/72+gn+C+IDCgL7Cf/zBuPt7v/1C/P98g7oAfv3AgII7AAHBArxEwXzHPz6BfgCDP8D/hD+AP4N+QUH/A4H8vj0AgkDDu0I+fME6P35//nxBu36DBH8Afvx+hzyAvkFCRf/8P7//Av3/QECAQQMEfoJ/fvu6vv3/vPtAfr2BPsHBg/0BgEG9gII/PP39/D2B/H6NPgA+/4L/wYE7Ob+Dev/Cf74CuH38fcCBv/77P4IDvkN/Ab17/Tz7P7xEwHu+vUJEAAB/AQA9/j9/AgR/wEPBP0HCPX1CwD0DPD/Aw/0Dw8N+QP/9vEN/PEO7gIM9wzxBgUF9foABvz8Avn6AgAG+wAAAh70CQ38///8AfsS+AYJCRLnA+D49PgT7AAHAPUUCRMP+BD79AL4//n63hEJBwgPEBUFC+77+AAdAPr9/wn78P0HAwIK9/MB9f7sCAkFAvwOBPn88/AK+wjxAPUDCAb+/wMBBQf19A8ICQf/Bvj/8Pf6/AP/+gb3//cJAwbrDwoqFPr4FAjmC/f9BADu/f74/P315wj96PkE+Avw7/wDFQMD+/f2Aw/8Fv4DCxj6BAX7EfgH+wEH7AoF9vfy+A31FPfw8ewF/fL/8AQBAvAC9f/z9gTr8gsGCvz7/Qrw+P7+DAUC/QMHA/cCDfcC+fcH9gf7BvT0/uv4BQUCBwf8DhkG6+4b5wAC6/EJ+vfxFwQC8QL+DfX5/NwK/gUCCPf0AgP74uwD7AUC/gEQFAX5AQUH+/Pg+/7xDwAQA/j9+//7/gwBCv4B9AL8CPsP+hjzBgDoAfoLEfgBAxD/Bgz5+AAC/P3//PsGEvsP9vTzBfj8Afr1/gT8+f0B/QcB+/0F"
  },
  {
   "id": "05-SCHEMA-BACKEND#4-fichiers-dune-tâche",
@@ -3061,15 +3317,31 @@
   "title": "Fichiers d'une tâche",
   "url": "",
   "page": "",
-  "text": "Tous les fichiers sont sous jobs/{id}/. Leurs noms sont fixes ; le nom d'origine n'est jamais utilisé comme chemin.\n\nFichier : Contenu\nsource : Fichier d'origine, jamais modifié\nraw.parquet, import.json, clean.parquet : Données importées et leur description, puis données nettoyées\npreview.json, corrections.json : Aperçu, diagnostic et corrections proposées avec exemples\nresult.json, cube.json : Analyses, décisions, bilan du nettoyage, matrice des liens et échantillon de 400 lignes au plus ; puis cube du tableau de bord\nchanges.parquet : Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant\nerror.json : Cause d'un échec, telle qu'affichée\nclean.csv, export.parquet, report.pdf, slides.pptx, journal.json : Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes.\nrows.parquet : Lignes nettoyées sans les colonnes personnelles, avec leur numéro, leur date et leur heure : la preuve d'un chiffre. Absent des analyses d'avant le 27 décembre 2026",
+  "text": "Tous les fichiers sont sous jobs/{id}/. Leurs noms sont fixes ; le nom d'origine n'est jamais utilisé comme chemin.",
   "questions": [
-   "Où sont placés les documents d’une tâche ?",
-   "Le nom d’origine du document apparaît-il dans le répertoire ?",
-   "Quel format exporté convient à Excel en français ?",
-   "Comment sont consignées les cellules modifiées ou les lignes supprimées ?",
-   "Quel fichier décrit les causes d’un plantage ?"
+   "Où sont stockés les fichiers d’une analyse ?",
+   "Puis-je accéder aux fichiers en utilisant leur nom d’origine ?",
+   "Quel répertoire contient les données d’un job ?",
+   "Les chemins des fichiers sont-ils dynamiques ?",
+   "Comment le système assure-t-il l’unicité des chemins ?"
   ],
-  "vectors": "Ev/g3gnpCPDl+e737/kQ9hD5Cff07vvx9BEE/usDBAENAfsAARDwCAL04xH8/vwb+fb8BfEH+PERAwX/AgcP8wEACvQG+/4ABPf86gv9+Qb09PMG+gAK//nzD/YDDQP8C/oH+wME/AkICgD08f8G+/34+fcA+fn9AfcDCvjzBhAJHt7pEAAN/gEL/RUD9QL8DfMF8P318hT3+wH15ggEEfkDEgbp+vgD/QLiF/kIBgoCDgX89//p+CcA9/r7Evf8/wgIAQn9Af3/BPf3+QHzAwL88AH16P8BAfUA+AkKCwAIAAT7Bff4C/8E9/f9AP349Qj7BQsA+vYC+gcIBe8IBx8Q/vUY+Qvz8Pf16AX4CPwO//YG+PoE+fzq+AEF/gcG/+rsCAj19QvzAfQZ5gLxFfruCQ3rBvMBEgD8DwHw+/T39AH8Dez2BgruA/797fMG/e72AgDxCQb+8QcGAgwE+v/1APv+EvoGEgYJ8/sN+vn4BvoI+wsI/Pn1Bvz7CP8G9fQB4/n5/frq9+v88vgO9xL/AgAF6vXtDgzf/AAJEggA/wMODAL4/Av++AUM+/wDAv4V8gAQBAYEAfwAFQQPCvz/9vwK9P338Pn48fMEAwAB7wD6C+gIAvvwB/H56Pry8PsD9fkQBQv98wkE7SAEAvvx/u0H/foN9gAD+AL1AQQmAQYDC/rn/fUB8gj47hP68/MG+fv7+/H0Bwf2/wDs/QsD+g/kBwIDDPr1Dfb2+hULCQL9+vz78Q3+AQQMCBwIBwn09RANBPwJ9wfzA+8DAvz87AcHDvEG7PYN7w4YAwHrAwb8AwYBFPX29gb/CQ7wD/UGCAkI+PUB/wgABAL7BvUPCO0L8AX99hH6APDvB/AO9grn+fcJ+e75AAnp/AEJDvn3FgEG6ADt8eAT++nzD//8CAX+CAPxCPQDCQoC/vb+AAsDBPMABxPr/AT5+uwDAwHt+fL1BQ0P8AX1Bwv19RMABwIB/wAI//0J/vP3/AEJ//XrEAT99/X5/A4E9v8E"
+  "vectors": "AhDn9w3x+/X19fv9+vsI+hfzCfr39fIG9PgH7uICEf0a8PMD/PbwEfoA4hj3+fAGA/UK/+n07vAXAeYP8gcFCQDyBPcD+P8OAwEAAf33+/v/8fH18vIF/AHwCAIGDQf9BQIF/gH/AREECQnz/PYEAgL9/fv88f7z+PYOEP/6AwL5+g7VBej66OgH9/jr/Qz4AuoK9ALv5P77BfX67vcC/wb+9wX9BP7/Cfv3/v/w/REFARYC/A716QX/C/rzEAzz+fIM/v39/Q7/8/4BAwrx+P7z8wD49ff7CPoA9fUT+QML8AD7APz8AwQC+f3lAgMDCAUB8/4G8v0M9vUE7ekF/gIa9uwY+gPt6fz28/v8DvYT9fv//wP9APH4//H3+g75D/ju/QLz+Qj7Auwa9wLwCgDyDALk9e/zGPj7EfIABgX87QX89/X8EAX2CAX/8AL3/O/57/bwCPoH8xIBBwr5/QH6A/r0Bf0WCfoN8vv8AQcBA/cC/ff29u7vEQgA/vwHCfnx2g7sCPvn++Tt8/EFBhD39fgD7v4E+AQQAvwSD/wH+/UN9xPw9A8L6Bf9BwQA9fwDCwAB/vMLBQsJ/QwABQP/CO78/vkRA/gB9QMH8vrp+wUHA/wL+fL2FQTyEwv8+/z9+wYOAQYLEgn9+f/28vT7Avr5BA4JCvgJCvYACgUbA/3wEQD5CQj3FxHn6Bf7E/f+7+/79REF/gv16wMVDBkB9vX+DfXv9/XsCfbw6gL46Qb++vj69hAE/gUDBggRCfQG5v//BRAIDPv//vwHBQz8+gP59v/8AfsGAQ8Q/gX8AQf07AX9BQL7DQD8AgkJE/cN+/339QD+APcJAPr9AAn/3/cN+Pj37wD7C/ACGf0P9/38+O/6BvoGCuD6AQ0NFfj46PYV//b86foICPr/APzr8fPk+QX5DRT5CQgGCQcL+vTu+fgF+w0O9P0FCAsEFPj1CAD6Af76+gb2EBAG//gB+vv+/PkQ9/oXBgr2AP0I7QYA+//4+f4K+v8R+voL"
+ },
+ {
+  "id": "05-SCHEMA-BACKEND#4-fichiers-dune-tâche~2",
+  "place": "Schéma de la base",
+  "title": "Fichiers d'une tâche",
+  "url": "",
+  "page": "",
+  "text": "Fichier : Contenu\nsource : Fichier d'origine, jamais modifié\nsource-1…, sources.json : Les autres fichiers d'une même analyse, et leurs noms\nraw.parquet, import.json, clean.parquet : Données importées et leur description, puis données nettoyées\npreview.json, corrections.json : Aperçu, diagnostic et corrections proposées avec exemples\nresult.json, cube.json : Analyses, décisions, bilan du nettoyage, matrice des liens et échantillon de 400 lignes au plus ; puis cube du tableau de bord\nchanges.parquet : Chaque cellule modifiée ou ligne retirée, avec la valeur d'avant\nerror.json : Cause d'un échec, telle qu'affichée\nclean.csv, export.parquet, report.pdf, slides.pptx, journal.json : Exports. Le CSV est prêt pour Excel en français (point-virgule, virgule décimale) ; une cellule qui commencerait une formule est précédée d'une apostrophe. Le Parquet garde les données exactes.\nrows.parquet : Lignes nettoyées sans les colonnes personnelles, avec leur numéro, leur date et leur heure : la preuve d'un chiffre. Absent des analyses d'avant le 27 décembre 2026",
+  "questions": [
+   "Quels types de fichiers puis-je récupérer après le traitement ?",
+   "Où sont rangées les données brutes et celles déjà nettoyées ?",
+   "Comment le CSV est-il adapté pour Excel en français ?",
+   "Quel fichier indique les raisons d’un échec ?",
+   "Est-ce que les lignes sans infos personnelles sont stockées ailleurs ?"
+  ],
+  "vectors": "E//j3gjqCO/m++357/kQ9w75CPj17vrx9BID/+4EAwAMA/0AABPwBwP04xD8//wc+vX7BfIK+fEPAQj9AQcP8AICCvQF/P4AA/f76Qz++Qfz9fMH+QEK/vn0D/UCDgP9C/gI/QID/AgKC//z8P8G+/34+fcA+/n+A/cBCffxBRAADfHcAPYH/QD+9fYK/w7tCv4d9fr//fj5DAP98PcS+QYK5xUECOn/CQbwCwbw/RAE8xgE7+bv7wD2/QP3BAEMA/QV/f0H/RIO+fX7/QYGAv728+/39AD1B+0L8f4H8/j9APUC+P/+Avj2BPjo+vsDEQHyAAgA9wX+8/8CA/EH/er45f4FDAn27vTs8O3wCf7pAPnu9dn1A/L9BRD5Fgb+AfAC/PELA/MH8uwNCvrzEQT+/gru/vPuCwEE+fgSEALzBQz5CAoBC//xCP0CB/f76f33B/T9BvT9/BQM+gQFDwT6DP31A/wCCwf7AvoF/Pj0/QD6CO8F+/r9ChHy/vsEDfb4+PffDfQDAPL04/IaAxT2/QkH5vL3AxDi/vz+Ehf4DwYD8QXy9gwC5A389/38+vz+AfT/+Af/9wTuBREDE/kO/f0A8/376PcG+P//CwP+7fYCAfoS+/z+CP738fz7//UL/w79Bgb7+QL/6AgNAQX7AvcEAgMH9AQD/AL9DxDmD/n4EPkBAPoEBxHs9QkAEf8F8wD2AQz4AuEI8/b+DBn9BwwFB/sABfncB/b28xYP9xHq/vf/9g36BwME/gsMAQYK7QH6+QkB8fAM7/ruBfno9Pr6+Qv5AOURCAQGAPID8gXx+/oJ//j6BffwAAYHCAD88QMA7wT0/fb/+vr4DPgH/+T85fzq4PX6+gb7EvYM+RD05gPq9/7tB+zrAv39AQr7/wQSB/gK/QUSDwb0EgT9/v8IBP70GAsQEQT+HREBDgjt+wMACQX6A+sMCfoK8Pr6+AIIAwL6/AsF+Qn5Bvj79+76DQUFAvYBAvj+AAcDCQ/z9vb6//79D/IE/PUE"
  },
  {
   "id": "05-SCHEMA-BACKEND#5-vie-dune-tâche",
@@ -3077,15 +3349,15 @@
   "title": "Vie d'une tâche",
   "url": "",
   "page": "",
-  "text": "De : Vers : Déclencheur\n(création) : queued : Fichier accepté\nqueued : running : Le répartiteur prend la plus ancienne\nrunning : awaiting_review : Une réponse est nécessaire ; waiting_for dit laquelle\nawaiting_review : queued : Réponse reçue ; reprise à l'étape enregistrée\nrunning : completed ou failed : Fin normale, ou erreur avec son code\nrunning : queued : Serveur redémarré pendant le premier essai\nTout état : expired : Fichiers effacés après 7 jours\n\n- Essais : attempts augmente à chaque prise en charge et revient à 0 à chaque pause de validation. Une même partie du traitement est donc essayée 2 fois au maximum.\n- Changement d'état : toujours conditionné à l'état attendu (WHERE status = …). Si aucune ligne ne change, l'API répond 409.\n- Pas d'interrogation en boucle : le répartiteur est réveillé par l'API et au démarrage. Sinon, il empêcherait la mise en veille de Railway.",
+  "text": "De : Vers : Déclencheur\n(création) : queued : Fichier accepté\nqueued : running : Le répartiteur prend la plus ancienne\nrunning : awaiting_review : Une réponse est nécessaire ; waiting_for dit laquelle\nawaiting_review : queued : Réponse reçue ; reprise à l'étape enregistrée\nrunning : completed ou failed : Fin normale, ou erreur avec son code\ncompleted : queued : Analyse refaite avec d'autres réponses. Si elle échoue, elle revient à completed avec le résultat d'avant\nrunning : queued : Serveur redémarré pendant le premier essai\nTout état : expired : Fichiers effacés après 7 jours\n\n- Essais : attempts augmente à chaque prise en charge et revient à 0 à chaque pause de validation. Une même partie du traitement est donc essayée 2 fois au maximum.\n- Changement d'état : toujours conditionné à l'état attendu (WHERE status = …). Si aucune ligne ne change, l'API répond 409.\n- Pas d'interrogation en boucle : le répartiteur est réveillé par l'API et au démarrage. Sinon, il empêcherait la mise en veille de Railway.",
   "questions": [
-   "Quels sont les états possibles d’une tâche ?",
-   "Que se passe-t-il quand le serveur redémarre ?",
-   "Combien de fois une même étape peut-elle être réessayée ?",
-   "Que renvoie l’API si aucun statut ne change ?",
-   "Pourquoi le répartiteur n’est-il pas interrogé en boucle ?"
+   "Quels statuts peut prendre une tâche ?",
+   "Que se passe-t-il si le serveur redémarre pendant le premier essai ?",
+   "Comment distinguer une tâche réussie d’une tâche en erreur ?",
+   "Pourquoi l’API renvoie-t-elle parfois un code 409 ?",
+   "Combien de tentatives maximum sont autorisées pour une même étape ?"
   ],
-  "vectors": "/hra6wcD9AL89eTs8gAR//ooFvT19gH+BRL///TlDAoU/gMB9BP4BAH08QsQ7wUOBQT8C/gABAYi+wP9AgAC7xT9B/cCA/AA8/n69gD//Av9+Pf///H9+gD5C/gDCAf4BAAG+QQAAQsCAgvzDP39+PX8/P0A/PsB+Aj4AQL1DAgOH+4CBQoF/AUJ+hwGDQMEB/oI7//t8RD2AQHx5g0HEg32FADmDgAE+gTlEgMJ+wUECwL+6v38Cx3/9AT+EPf1BQgGAAoB/AXxB/MF+AL+9vz49P7n4v71A/L79f8UCQQE/QMCBfb9EPsPCvwM+QX09/0F/wH6BPsB+wIDBe4D/ef37ev0/Qr6B+/a+QPnFxIMGhoGCQz6CvsRDPIA+wn5D/wI9QsF6xgHAPkIAfn++gb49gHs8vn8D/j/CvX1FAcM8/j/+Aj5CAT/AwT+A/0E+QX3APbzC/gDCBcHBQUF9wj6Be8ACP0EBA0Q9Q35D/kCBQL4CgwIDAD7BgP29wIC0Ar1CwELBPPy9+MAAP0RAQwnCe317PEJDxICCfz0GxL58/8DAgb+7f/yAwgJ7f0XB/f9Cwb+Bf0WAfcODQH8Avvt/u78B/r+8gX99wb4+/sB+/T3/fsDAxQBBgQGB/MDDAQF+Qf7AgX5Cv7/9fMEDP7+9PkI//v6+fz4CAr++/v0C/HrCgH/5+0BAuX//xAG9AsW//cDDA3+Dwv//O4C9wgF+gQIBfwUCN7/BfX6+QT/AwT39ezzBRb8AgQA/e/3DAj/+v4P9OL7AgH9BNzyEgD+7gQP8/vxDQH99QkBCfjxAP77/AMJCRL9DvcMCfz2AwkL9AH9//f89QcC+gQEEgkR/g4J/A/6/eUBDwkMGQLvEwb1COIJ/gH9AAL/+QfqDu/wAgsdBQT19/sACQz59gwH7woB/wQABfsY9A4AEf4M+PjmBvjy9fYD9AoN+fgSBQL8Bg8UC/by+gwDDAjtCgAKCgAFAAgEAPwD9P0D9Qv37QX9BBn69/8MAfv69QMI"
+  "vectors": "/hrZ7QsC9AL69eTt8AEQ//omFPX19AD/BREAAffoDQwT/wIC9hP2BP/x8AgS7gMPCAP8DPYBBAQj+gT7AQIF8BL8B/cGA/EE8/j59gAB+gz89vf9/fL7+QD4CPgEBgf3AgAF+AUBAQsDAwj0Cv3+9/b6/f/++/kB+Qr5AAH1DggFF+L2CPUN8gIR/REO/vwNBPf/8f7zAhfs9Qns5Q8KCRDzEP7m/fUWAf7vDPsH9Q39EBAB/vbzCRX+8wX0B/L2/wMJ/wD2BQb2BPf/+/T3+fr76QHu6AP0Bvj88QEO//4BBwwB+fj6DwIBBPAJ9vP1+gQC/AH9Af//+QMBBvQGFfL54ucABwj0AvLcCPXlFBsUHxsBBwD8AwkY//oH9gEEE/sB9/8K8hUI/PcM//gJ+AP0+f/q+AbzB/UAAfP5EfwG9/8F9wT6Bf/5+wj/Af8J9P8E+vj2BvwADBQIAwcK+Qb5BeYIBPsMBQUT8Q/2CPr6A/r3AQQIA//6BAX7+wcBFRjYABILBgQG/gQSAvsA+v/9BOwL+P4J8Pf88u0CCBAO9hL/5fn8AgQD4BIGAgcMBhMKBPX6+gUiB/r5AQcA/P8BBPoC/wEI9Any/AAJBPUA/Pb68+gL9P/q+P4EBgj7DQMCBAjx+xMHDwr5BPP28PL69wYD/gMD9/QIBgL2CRD9A/79+vgM9//rCegA+Rr5AxEb/wEC8gb9DAkL/OkDAgsE3hANFvsR9vnnA/r9/wMF+ejxBPr5CBD5BQYH8vf2+QEN9vUI5/Dt/AL6BfACDwcG6vIR9ff69/b7+QH4+wT9BfsD9/QNCQ4ICAMDBfDw+/T9+A3+BfTz/gEJ/gAGDg8s6AgJCPr88gf8Dg0LD/4FAQr2/O/rAgn2/QPu7xIbCvYMAPYO+vMJ8/b4GPr0FADzBw0GAAYKDfj0CAT7+/z+AAb7+AQG+/gKDfD+9/v5Cv34BfTwBPwSCQ77CQcA7gES/fD+8vsP/QoC+f3yCRH6/vr+//T2A/T88A8MBPUQ"
  },
  {
   "id": "05-SCHEMA-BACKEND#création-dans-une-seule-transaction",
@@ -3189,15 +3461,15 @@
   "title": "Conservation",
   "url": "",
   "page": "",
-  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nClés d'accès : Jusqu'à leur retrait, ou la suppression du compte\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé et messages : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir\nDécisions suivies : Jusqu'à leur arrêt, ou un an après la dernière mesure\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nAnnonces : Jusqu'à leur retrait, ou 30 jours après leur fin\nTotaux des demandes et des comptes par jour : Conservés, sans donnée personnelle\nInscrits aux nouvelles : Jusqu'à la désinscription",
+  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nClés d'accès : Jusqu'à leur retrait, ou la suppression du compte\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé et messages : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir\nDécisions suivies : Jusqu'à leur arrêt, ou un an après la dernière mesure\nObjectifs : Jusqu'à leur retrait, ou un an sans être consultés\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nAnnonces : Jusqu'à leur retrait, ou 30 jours après leur fin\nTotaux des demandes et des comptes par jour : Conservés, sans donnée personnelle",
   "questions": [
-   "Combien de temps les fichiers et résultats restent-ils dans le bucket ?",
-   "Après combien de jours les réponses aux validations sont-elles supprimées ?",
-   "Quelle est la durée de conservation des fiches d’analyse ?",
-   "Quand les sessions expirées sont-elles effacées ?",
-   "Combien de temps un code de connexion reste-il valide ?"
+   "Pendant combien de jours les fichiers restent-ils accessibles ?",
+   "Quand les réponses aux validations sont-elles effacées ?",
+   "Quelle est la durée de vie d’un compte inactif ?",
+   "Combien de temps les clés d’accès restent-elles valides ?",
+   "Quelles données sont conservées sans aucune information personnelle ?"
   ],
-  "vectors": "AxDl5g728/3l/eHw7/gH8AoNC/T87Pj89gQK9+8BDAAHBAsO/Bj7+gv1+QsI7/Ui/vEEAfUI8PUNAv//AwYTDBL7B/EACO/+Af0D7w7++APy5Pv79gAG+AH4FwEKAv0EAAP+9vsFAvn3Bgr/+PoF/PfsBgIB/AL//QEKCQbz/f79AgPv//X1/APm6QHzDgEE+foS6Afu8Av5ChAT6QwOAQkD9QMOEe73CgX+Awn59BT93w/8EQ/z7gTzBgTzCgMJBvoN9f76+P8G9vkEDwLr9fjwB/b7+RD5DPwKDAIa9/kLAPj6/AYD+QMK9f/u+AkGDAcC+gn8+v/8BvoKDe0I9xMUAA8EBfzr7f71+APuC/3/Bg8DDOnp9e8H/wIA+Qf5+/X5HvcV/AEN9w36Ae70GQPz/fv/9vj5EQEAB+0SIAgJ9Ar0BhT9AvkCAPAHBP4QBfMA+f4N+/by9vcAEgP9+voEA/r+Av708Qv9BvrzD/Hy5AQDCQYKBvsB/gYL+QYEFADz7gz6/wDxBQb+4v0N8wLx/v3y7PEI8vsI7/MAGBsEAgP/9vvt9vvv/gX26egZEAQBC/4JA/cNAAb4+A0X9RrwEfYBBPv8BP32Cf4Q/vPy+fUG+hEO8f3wAv34C/j++f8MBAP7/wQLEwzy8wf9+vT1CAP6/Ar9/gPxDP7+AAXa+ez3AwQBAv8C2gzx+RP7CQUEEvga8QMKEOz/BQ4SEwbvDA8GBvb9A/3u8Abo6RMIBP0N/xL48vr+/xIBBAoSDvkJ9QIT9Pv9+BDuAe0K+/YH/QH1BAcC+wD6/gT4BPQCAgL0/gL/BfT5AQb79AQD+vEF8wH9APr8+wUA+fr2/vUO2Pv28gb28e/34fsEDw4MBA7yCezyAvgGD/vt+hH6AgD9BQMl+vv88//8Cgb1GgkC6QMC/gf8FgDyAf0ACv39+g4D6/3sCuP/CP4N9QD4CfD99vgHDvX7AhEC/wP49f4BB/oGBwQOBwsOBvv3//X19P38//7++vX+/gkCBAEJ"
+  "vectors": "BRDl5g338/7l/uDx8fsG8AoNCfP96vn89gcM9/H/CwEHBAsN/Bn99wr0+gsK7/ci/vIEAfUG8PUOAwD/BAYVCxL6CPD+CO/8Av4D7g7++ALz5Pr89v8H+QD4FQAJAfsD/wb+9fwEAfn3Bwv/9voE+/jtBwEA/AH+/AEKCQXz/v4JEPXw/Qn3++4E+QDz8Az3DAMO8/3z8AX7AxEI7fgZAAIG8gT8KffqFgABCwjt+Br96/8C+gn69Az4AAr0HvoMDfcNBfT69P0DCP4KAvT1/Pv7Bvb5+w4CDfYX/QEG9AIBBv/39A0J/AAGA/jy9w8I/PL++gYE+AMD+fMQDfH8/QUF9wwQBQv6+v3v/e4AFAgD+voSCf7Z9v8S7w0ECCAD+vUGHgEQ/A/9+wLm/e7wCAn9/Pn8AvX5DgQIBusLIAkI+BH3Aw4ACPj5//MH+goQBQD9AAQF/fLx9fP+BQML7gX9CfUB7vwE+QIDAQj3CfT07AP/AvgLAPb4CPv8AQUE5BLw/gz//vfz8Anj9QIA+wv+/fgG8/sO/QIW//gIDQsO9hz09wn8CAX/BQYLDPIH+QvyEgkB9Q8H/wbw8QwEDAL4GAL4C/kP/Qn7+BDu8gAB8f4J+voO9RHvCPwLFP0M/AcQ+QUF/gIFEQj1+/f39vfrAw/uAwz+/wwKDAgE7fYHAuMH/QYD9f319+j0AB8RC/QL+/3j4QjxBgz79gv/AfLxC//vIfj2BwH+8w317RkD+vPz/foA+hAR7/7xDBMO+egKAPYG8f3yAv74AfMA/wvxBvv8/RD0/f4KAxIL9Pz3AwT2+/4AA/0QBP388v/99vwCCP74/f3+//3+A/3/ARIH+fME7gDw4gL56fnz/QkZ+gj29fP++evx/vbu/QT3Ag/3DfsG+/MR6wUcBQb3EQoF/AIC/Pr2BwsNBQUSDQr2Bw31/wgECwz9BPMOFfUI3/n6/wP+CP/2+x8I/AoPBf0F+wX9DwYLDgMQ9v0D/vXzBwkL9/kCBg/7AQH4CPkA"
  },
  {
   "id": "05-SCHEMA-BACKEND#8-conservation~2",
@@ -3205,14 +3477,14 @@
   "title": "Conservation",
   "url": "",
   "page": "",
-  "text": "Empreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour, et par origine : Conservé, sans donnée personnelle\nSauvegardes chiffrées de la base : 14 jours\n\n- Purge quotidienne : effacer les fichiers, puis passer la tâche en expired. Si l'effacement échoue, la tâche reste à purger le lendemain.\n- Fichiers orphelins : la purge efface aussi les dossiers sans tâche correspondante, s'ils ont plus d'un jour. Elle n'y touche pas si la base ne contient aucun client : c'est le signe d'une base perdue ou pas encore restaurée.\n- Suppression demandée : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.\n- En local : expires_at est vide, donc rien n'expire.",
+  "text": "Inscrits aux nouvelles : Jusqu'à la désinscription\nEmpreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour, et par origine : Conservé, sans donnée personnelle\nSauvegardes chiffrées de la base : 14 jours\n\n- Purge quotidienne : effacer les fichiers, puis passer la tâche en expired. Si l'effacement échoue, la tâche reste à purger le lendemain.\n- Fichiers orphelins : la purge efface aussi les dossiers sans tâche correspondante, s'ils ont plus d'un jour. Elle n'y touche pas si la base ne contient aucun client : c'est le signe d'une base perdue ou pas encore restaurée.\n- Suppression demandée : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.\n- En local : expires_at est vide, donc rien n'expire.",
   "questions": [
-   "À quelle fréquence le nettoyage quotidien supprime-t-il les documents ?",
-   "Que se passe-t-il si l’effacement d’un document échoue ?",
-   "Comment les dossiers abandonnés sont-ils gérés ?",
-   "Que se passe-t-il lorsqu’un effacement est demandé ?",
-   "Pourquoi rien n’expire en local ?"
+   "Que se passe-t-il chaque jour avec les fichiers expirés ?",
+   "Comment les dossiers sans tâche associée sont-ils traités ?",
+   "Que signifie la \"suppression demandée\" pour une tâche ?",
+   "Combien de temps les sauvegardes chiffrées sont-elles gardées ?",
+   "Pourquoi les enregistrements locaux ne disparaissent-ils jamais ?"
   ],
-  "vectors": "CAPT7wr/BP70++0C+PwJ8QoPCPj5AvsF7/789+z7EAcWA/8JA/3u/hL27CL/8P8fEgsBCev/9/kMAwYD9RMQBBT9DvQBCfIGCfj06gr++ALu+fj49e36/PbxC/8HBQL8BAEAAv38BQID+gH39gMD8PnyAQQH/PsCB/0LCQr4AAT2Berd/PsA/eP6/gkI6v3uCvD3///x+AP78Q/36/oQEQ0R8Av7E/L1C+3wGgQCAhH5+fsHCw3rAwn79fwA/BgE+vgF+Aj8+PwRBvvt9vr6AQH7+vPt+f759v0G9v75BwwKAf30CAL1/gL17AHy8fj4+vX/+Qb6+fMC/gkDDfMO/vEH7fkN/wYC9vfYDOP4AP0eEvX1+gH4CwED4QoCBhsXBvkPCw379BYF+uYI+en4EBMLAfr2CfoCGfoGAfkPCAIAAQr99wT5/gP7/Pz4A/cV+QDwAvD4BgII+PoCCPwM+f77+vMD9QP1Afv18gIBAgP/9gED+vwL+Qj8B/EA//gELQn/AAseFfz6Af0I7uoY/QoQ/Q3uDxcJ7/H93v37/fj88f7y/PwA+xTs9A0S7P37CPcB+/f2CvscBf0B8Q8MCAHyEQD69gMCAwMB+/4P9goH9P8D+vQC//v5BPr0+vz9Aw0C+/MNBwH6AwL19gEFAgQA+QMCB/j3AwMH/gj6Cv/nHeL8AvcP/+rw5gb1+w77EBEM/gQD+v/rC//69/UdA/cACgcO+PoPBv3wCAb38gwQBgLw+Q38/BPzDgz++hANEfEPBgMC+vLz9QLxAPr6CvgV6Pjy/hAE/AYGCvz4AgPzB/j3+fn8AvIA/+j9+wMB/vQBAP77/AAE/gz4BAH4A/ID+AwMAfgJ9e318hT+DvcCERL+7wYDAv7/9wPz+QkQEPH2EBwJ+f0W9O8NAwPtEggK7/cB9hMJA/UNBfbr//wQ/Qf2Dgjh/gn4+vYG9wIFCAr3+grxCPH0+An7DAH08gIE8wT69gUGDPsNFgj8Cv789AH5CwHuE/0BAPz2FAAG"
+  "vectors": "BwTS7g39Av3y+u0A9/kJ8QsPCfj4AvwG7/z89+v8EAYVAwAKAv7tABD27CL/7/4fEQkBCewA9vkMAwQB9RIPBRT8DPQBCfQGCPf06wr8+APu+Pj39e76/PbyDQAHBgP9BP//Avv9BgIB+gH39wME8fnxAQUG/fwCBv8KCAv4/wTgA/n0C/cJ8fb15vnz7hP+Ch0L8/318gUEAfj57wESBxP4+QULEvb0EQD0FQTwAg4A9xkK+AXx8Qf6+xQDFQ8HCvAN9PwL8AYG+foD/Pf6Cfb4+PP58v36D/UY/QUCBv//+gX98wX9Bf7+AgTx+A4FCvgJ/AP7AAMB+wQKA+b9/xYW5fQMARcA/h//FQj5Cf4d7grwCO/7Ee7xAurvDAgDCvwP/PAEA/4F+t4PAwH/DgIDBwbv//X7IAj3Af0WCAEC8AcBCAACBfgG7P/3AQAGAvb5/O7w//wH9f/3+AUS/AAIBQUF/P4KAwoD/QD6+P/5+AL4/wT7/P0BCgkB9gYNESTa+gv++wAED/sdD/P5+AX6BP8U8AgL6P789+/2+wAJ/QgR7AH7CAHz5RXzAwgRDQ4BAvUDAwMV9/MC/wUI9g4OBvsJB/f49QD+9/f5APoBBOzz7/IB+fb1+QMHBwgH/ggDA//0//4DAQXzBfwJ6fT5EAP++gf6+wMLCRH6BAnl/foJ9AUG9vvx7QX8AA3/EQsKDQAG9/3s+gz15RENDAr+/BD/DOrzDPL5ARHv/hwQA/wEEP3+9BEL9QTxFBUPBOv1+PQD7vfvAAD7DQH2AOj3DP/9/P//+/oC/wgh/Pb7BAPrBv3+CQEHCP74/gf4/fQBAgr1DAAMA/8ADvcEAQQS6e339/f29fkACAcBHQgAFgD08P4GAATqDvjq8vgO/vb3+AYN+REK+fz7B/kBAfv2A/7//wXqBPMPEPz7DQIJAA7uDATzChb9FP3/3QH/+uYF+P8RBfD19AX6BgMU+xEH///8AwANAQ0O+QzyBQ34AvvzBvX/CgMG/PLrDPT8"
  }
 ]

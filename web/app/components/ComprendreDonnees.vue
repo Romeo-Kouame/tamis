@@ -1,6 +1,6 @@
 <script setup lang="ts">
-/* Six questions que tout le monde se pose devant un fichier. Une phrase d'abord, puis le graphique qui la montre. */
-import { CalendarDays, ChartNoAxesColumnIncreasing, MapPinned, PencilRuler, Scale, Split } from '@lucide/vue'
+/* Les questions que tout le monde se pose devant un fichier. Une phrase d'abord, puis le graphique qui la montre. */
+import { CalendarDays, ChartNoAxesColumnIncreasing, MapPinned, PencilRuler, Scale, Split, Telescope } from '@lucide/vue'
 
 const { cube, etat, selection, fichier, lignes } = defineProps<{ cube: Cube, etat: EtatComprendre, selection: Choix, fichier: string, lignes: number }>()
 const emit = defineEmits<{ changer: [Partial<EtatComprendre>], vider: [] }>()
@@ -20,6 +20,7 @@ const questions = computed(() => [
   ...(cube.shares?.length ? [{ id: 'poids', nom: 'Qu\'est-ce qui pèse le plus\u00a0?', icone: Scale }] : []),
   ...(cube.dimensions.length ? [{ id: 'ecart', nom: 'D\'où vient la différence\u00a0?', icone: ChartNoAxesColumnIncreasing }] : []),
   ...(cube.breaks !== undefined && cube.period ? [{ id: 'rupture', nom: 'Quand est-ce que ça a changé\u00a0?', icone: Split }] : []),
+  ...(cube.forecast?.measures.length ? [{ id: 'prevision', nom: 'Et ensuite\u00a0?', icone: Telescope }] : []),
   ...(cube.days ? [{ id: 'jours', nom: 'Quels jours marchent le mieux\u00a0?', icone: CalendarDays }] : []),
   ...(lieux.value.length ? [{ id: 'carte', nom: 'Où ça se passe\u00a0?', icone: MapPinned }] : []),
   ...(axesDe(cube).length ? [{ id: 'libre', nom: 'Mon propre graphique', icone: PencilRuler }] : []),
@@ -46,6 +47,7 @@ async function choisir(c: string) {
       <ComprendrePoids v-else-if="ici === 'poids'" :cube="cube" :etat="etat" :filtres="filtres" :fichier="fichier" :lignes="lignes" @changer="e => emit('changer', e)" />
       <ComprendreEcart v-else-if="ici === 'ecart'" :cube="cube" :etat="etat" :selection="selection" :filtres="etat.entre === 'total' ? filtres : sansPeriode" @changer="e => emit('changer', e)" @vider="emit('vider')" />
       <ComprendreRuptures v-else-if="ici === 'rupture'" :cube="cube" :filtres="filtres" />
+      <ComprendrePrevision v-else-if="ici === 'prevision'" :cube="cube" :etat="etat" :filtres="filtres" @changer="e => emit('changer', e)" />
       <ComprendreJours v-else-if="ici === 'jours'" :cube="cube" :etat="etat" :filtres="filtres" @changer="e => emit('changer', e)" />
       <ComprendreCarte v-else-if="ici === 'carte'" :cube="cube" :geo="geo!" :colonnes="lieux" :etat="etat" :selection="selection" :filtres="filtres" @changer="e => emit('changer', e)" @vider="emit('vider')" />
       <ComprendreLibre v-else-if="ici === 'libre'" :cube="cube" :etat="etat" :selection="selection" :filtres="filtres" :fichier="fichier" @changer="e => emit('changer', e)" @vider="emit('vider')" />

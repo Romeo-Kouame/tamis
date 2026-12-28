@@ -202,6 +202,8 @@ Chacun ne voit que ses propres analyses. Le propriétaire ne voit ni celles des 
 | « Coller un tableau », ou Ctrl+V sur la page | Le tableau devient le fichier. Un texte sans colonnes est refusé avec la marche à suivre. |
 | « Lien Google Sheets » | Fenêtre avec un champ. Feuille privée : le message dit comment l'ouvrir. |
 | « Modèles et exemples » | Quatre lignes : « Essayer l'exemple » remplit le fichier et la question, « Modèle vide » se télécharge. |
+| « Ajouter un fichier », ou plusieurs choisis d'un coup | Une liste, où chacun se retire. 12 au plus, 10 Mo en tout |
+| « Base PostgreSQL » | Une fenêtre : adresse collée, puis table, puis colonnes. Le mot de passe s'efface quand elle se ferme |
 | Fichier choisi | Trois premières lignes, points à regarder, questions tirées des colonnes. Le bouton de lancement reste actif. |
 
 ### 4.3 Page d'une analyse
@@ -210,6 +212,7 @@ Une seule adresse, dont le contenu suit l'état de la tâche. On peut fermer la 
 
 ```
 queued -> running -> awaiting_review (feuille, si le classeur en a plusieurs)
+                  -> awaiting_review (réunion, s'il y a plusieurs tableaux)
                   -> awaiting_review (types)
                   -> awaiting_review (corrections)
                   -> completed
@@ -394,7 +397,7 @@ Première page du propriétaire après sa connexion.
 
 ### 4.10 Onglet « Comprendre » et lignes d'un chiffre
 
-L'onglet se place entre « Tableau de bord » et « Et si ? ». Une question sans données pour y répondre ne s'affiche pas.
+L'onglet se place entre « Tableau de bord » et « Et si ? ». Une question sans données pour y répondre ne s'affiche pas. « Et ensuite ? » s'affiche dès que le fichier a une date, même pour dire qu'il est trop tôt.
 
 | Action ou situation | Résultat |
 |---|---|
@@ -407,11 +410,26 @@ L'onglet se place entre « Tableau de bord » et « Et si ? ». Une question san
 | Filtres posés dans le tableau de bord | Appliqués à la cascade, à la carte et au créateur, avec « Les retirer ». Ailleurs, une phrase dit qu'ils ne jouent pas |
 | « Simple » ou « Détaillé » | Change tous les onglets d'un coup. Au niveau simple, « Tout afficher » dit ce qui est rangé |
 
+### 4.11 Réunir, calculer, viser, refaire
+
+| Action ou situation | Résultat |
+|---|---|
+| Plusieurs fichiers envoyés | « Comment réunir vos tableaux ? » : la façon conseillée est déjà choisie, avec ce qu'elle donne |
+| Classeur à plusieurs feuilles | Choisir une feuille, ou « Réunir les feuilles » |
+| Aucune façon de réunir | L'analyse s'arrête et dit pourquoi |
+| « Ajouter une colonne » | Nom et formule. « Ajouter » l'essaie : trois lignes d'exemple, ou la faute expliquée |
+| Une colonne calculée | S'affiche toujours dans le tableau de bord, « Se totalise » ou « Se moyenne » au choix |
+| « Modifier », sur un résultat | Les réponses d'avant, déjà placées. « Refaire l'analyse » garde la même adresse |
+| L'analyse refaite échoue | Le résultat d'avant revient, avec la raison |
+| « Fixer un objectif », en haut du tableau de bord | Mesure, durée, sens, chiffre. Le niveau actuel est rappelé |
+| Fichier suivant | Les objectifs du même nom sont mesurés. Les autres sont comptés, pas affichés |
+| Résultat partagé | Ni objectif, ni « Modifier » |
+
 ## 5. Parcours par API
 
 1. L'ami envoie son fichier avec `POST /v1/jobs`. Il reçoit `202` et un numéro.
 2. Il interroge `GET /v1/jobs/{id}` toutes les 2 à 5 secondes.
-3. Si l'état est `awaiting_review`, le champ `waiting_for` vaut `sheet`, `types` ou `corrections`. Il répond avec `POST /v1/jobs/{id}/decisions`.
+3. Si l'état est `awaiting_review`, le champ `waiting_for` vaut `sheet`, `assembly`, `types` ou `corrections`. Il répond avec `POST /v1/jobs/{id}/decisions`.
 4. Quand l'état est `completed`, il lit le résultat et télécharge les fichiers.
 
 En mode automatique, l'étape 3 disparaît. Pour un classeur à plusieurs feuilles, la première est utilisée, sauf si le paramètre `sheet` en indique une autre ; le résultat précise laquelle.

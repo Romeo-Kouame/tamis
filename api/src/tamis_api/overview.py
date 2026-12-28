@@ -48,11 +48,11 @@ SELECT d.day,
 FROM days d ORDER BY d.day
 """
 HEALTH = """
-SELECT count(*) FILTER (WHERE finished_at IS NOT NULL AND error_code IS NULL)::int AS completed,
-  count(*) FILTER (WHERE error_code IS NOT NULL)::int AS failed,
+SELECT count(*) FILTER (WHERE status = 'completed')::int AS completed,
+  count(*) FILTER (WHERE status = 'failed')::int AS failed,
   count(*) FILTER (WHERE status = 'awaiting_review')::int AS waiting,
   percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM finished_at - started_at))
-    FILTER (WHERE finished_at IS NOT NULL AND error_code IS NULL) AS seconds
+    FILTER (WHERE status = 'completed' AND reruns = 0) AS seconds
 FROM jobs WHERE (created_at AT TIME ZONE 'UTC')::date >= %s
 """
 

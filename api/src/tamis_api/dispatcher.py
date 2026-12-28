@@ -31,6 +31,7 @@ log = logging.getLogger("tamis")
 
 # Gardés pendant les pauses de validation, pour reprendre sans tout refaire.
 WORKING = ("import.json", "raw.parquet", "preview.json", "corrections.json")
+SOURCES = "sources.json"  # noms des fichiers, quand il y en a plusieurs
 RESULTS = ("clean.parquet", "changes.parquet", "tracks.json", "rows.parquet", *EXPORTS)
 STEPS = {"import", "diagnose", "propose", "clean", "analyze", "decide", "export"}
 RETRIES = 5
@@ -111,8 +112,10 @@ class Dispatcher:
     def run_pending(self) -> None:
         """Reprend les tâches interrompues, puis vide la file."""
         with self._database.system() as db:
+            # Une relance interrompue rend le résultat précédent, toujours enregistré.
             db.execute(
-                "UPDATE jobs SET status = 'failed', error_code = 'interrupted', finished_at = now()"
+                "UPDATE jobs SET status = CASE WHEN reruns > 0 THEN 'completed' ELSE 'failed'"
+                " END::job_status, error_code = 'interrupted', finished_at = now()"
                 " WHERE status = 'running' AND attempts >= 2"
             )
             db.execute("UPDATE jobs SET status = 'queued' WHERE status = 'running'")
@@ -127,7 +130,7 @@ class Dispatcher:
                 " WHERE id = (SELECT id FROM jobs WHERE status = 'queued'"
                 "   AND (expires_at IS NULL OR expires_at > now())"
                 "   ORDER BY queued_at FOR UPDATE SKIP LOCKED LIMIT 1)"
-                " RETURNING id, attempts, mode, objective, ai_enabled, file_name,"
+                " RETURNING id, attempts, reruns, mode, objective, ai_enabled, file_name,"
                 " (SELECT coalesce(jsonb_object_agg(kind, answer), '{}') FROM job_reviews"
                 "  WHERE job_id = jobs.id) AS reviews"
             ).fetchone()
@@ -139,10 +142,11 @@ class Dispatcher:
             folder.mkdir()
             try:
                 self._storage.fetch(job["id"], "source", folder / "source")
+                names = self._fetch_others(job["id"], folder)
             except Missing:
                 outcome: dict[str, Any] = {"error": {"code": "internal"}}
             else:
-                self._prepare_folder(job, folder)
+                self._prepare_folder(job, folder, names)
                 outcome = self._run(job, folder)
             with self._saving:
                 if self._stopping or job["id"] in self._cancelled:
@@ -153,14 +157,28 @@ class Dispatcher:
             waiting_for=outcome.get("waiting_for"), error=outcome.get("error", {}).get("code"),
         )  # fmt: skip
 
-    def _prepare_folder(self, job: dict[str, Any], folder: Path) -> None:
+    def _fetch_others(self, job: UUID, folder: Path) -> list[str]:
+        """Les autres fichiers d'une même analyse, et tous leurs noms. Vide s'il n'y en a qu'un."""
+        try:
+            self._storage.fetch(job, SOURCES, folder / SOURCES)
+        except Missing:
+            return []
+        names: list[str] = json.loads((folder / SOURCES).read_text(encoding="utf-8"))
+        for i in range(1, len(names)):
+            self._storage.fetch(job, f"source-{i}", folder / f"source-{i}")
+        return names
+
+    def _prepare_folder(self, job: dict[str, Any], folder: Path, names: list[str]) -> None:
         reviews = job["reviews"]
         task = {
             "name": job["file_name"],
             "objective": job["objective"] or "",
             "mode": job["mode"],
             "ai": job["ai_enabled"] and self._assistant is not None,
+            "names": names,
             "sheet": reviews.get("sheet", {}).get("sheet"),
+            "sheets": reviews.get("sheet", {}).get("sheets"),
+            "assembly": reviews.get("assembly"),
             "types": reviews.get("types"),
             "corrections": reviews.get("corrections"),
         }
@@ -181,7 +199,7 @@ class Dispatcher:
                 stdout=subprocess.PIPE,
                 text=True,
                 encoding="utf-8",
-                env=_harmless_environment(),
+                env=harmless_environment(),
             )
             self._current = (job["id"], process)
         late = Event()
@@ -260,6 +278,9 @@ class Dispatcher:
             if (folder / name).exists():
                 self._storage.put(job["id"], name, folder / name)
         status = "failed" if error else "awaiting_review" if waiting else "completed"
+        if error and job["reruns"]:
+            self._give_back(job, error["code"])
+            return
         with self._database.system() as db:
             # « attempts » évite qu'un ancien serveur écrase le travail de celui qui l'a remplacé.
             saved = db.execute(
@@ -284,6 +305,15 @@ class Dispatcher:
         if gone:  # supprimée pendant l'enregistrement
             self._storage.delete(job["id"])
 
+    def _give_back(self, job: dict[str, Any], code: str) -> None:
+        """Une relance échouée ne coûte pas le résultat précédent : ses fichiers sont intacts."""
+        with self._database.system() as db:
+            db.execute(
+                "UPDATE jobs SET status = 'completed', error_code = %s, finished_at = now()"
+                " WHERE id = %s AND status = 'running' AND attempts = %s",
+                [code, job["id"], job["attempts"]],
+            )
+
 
 def _hide_memory() -> None:
     """Sous Linux, un processus du même compte pourrait lire les secrets de celui-ci dans /proc.
@@ -294,7 +324,7 @@ def _hide_memory() -> None:
         ctypes.CDLL(None, use_errno=True).prctl(4, 0, 0, 0, 0)  # PR_SET_DUMPABLE
 
 
-def _harmless_environment() -> dict[str, str]:
+def harmless_environment() -> dict[str, str]:
     """Le minimum pour lancer Python : ni adresse de base, ni clé."""
     kept = ("PATH", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR", "HOME", "LANG", "VIRTUAL_ENV")
     return {k: v for k, v in os.environ.items() if k.upper() in kept} | {"PYTHONUTF8": "1"}

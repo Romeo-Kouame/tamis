@@ -1,14 +1,14 @@
 <script setup lang="ts">
-/* Sans fichier sous la main : coller un tableau, lire une feuille Google, ou partir d'un exemple. Chacun rend un fichier. */
-import { ClipboardPaste, Download, Link2, Table2 } from '@lucide/vue'
+/* Sans fichier sous la main : coller un tableau, lire une feuille Google ou une base, ou partir d'un exemple. Chacun rend un fichier. */
+import { ClipboardPaste, Database, Download, Link2, Table2 } from '@lucide/vue'
 
 const emit = defineEmits<{ fichier: [fichier: File, question?: string] }>()
-const { appeler, patienter } = useApi(), { public: { analyseUrl } } = useRuntimeConfig()
-const coller = useTemplateRef('coller'), lien = useTemplateRef('lien'), exemples = useTemplateRef('exemples')
+const { direct } = useApi()
+const coller = useTemplateRef('coller'), lien = useTemplateRef('lien'), exemples = useTemplateRef('exemples'), base = useTemplateRef('base')
 const ouverte = ref('')
 const colle = ref(''), adresse = ref(''), souci = ref(''), occupe = ref(''), dort = ref(false)
 function donner(f: File, question?: string) {
-  for (const b of [coller, lien, exemples]) b.value?.fermer()
+  for (const b of [coller, lien, exemples, base]) b.value?.fermer()
   colle.value = adresse.value = ''
   emit('fichier', f, question)
 }
@@ -28,17 +28,7 @@ async function lire() {
   occupe.value = 'lien'
   souci.value = ''
   try {
-    const { token } = await patienter(() => appeler<{ token: string }>('file-tokens', { method: 'POST', body: {} }), oui => dort.value = oui)
-    const r = await fetch(`${analyseUrl}/v1/sheets`, {
-      method: 'POST', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ url: adresse.value.trim() }), signal: AbortSignal.timeout(60_000),
-    }).catch(() => undefined)
-    if (!r) throw new ErreurApi('offline', 'La lecture a échoué. Vérifiez votre connexion, puis réessayez.', 0)
-    if (!r.ok) {
-      const e = (await r.json().catch(() => undefined) as { error?: { code: string, message: string, request_id?: string, fields?: { message: string }[] } } | undefined)?.error
-      throw new ErreurApi(e?.code ?? 'internal', e?.fields?.[0]?.message ?? e?.message ?? 'La lecture a échoué. Réessayez.', r.status, e?.request_id)
-    }
-    const nom = /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1] ?? 'google-sheets.csv'
-    donner(new File([await r.blob()], nom, { type: 'text/csv' }))
+    donner(await enFichier(await direct('sheets', { url: adresse.value.trim() }, oui => dort.value = oui), 'google-sheets.csv'))
   }
   catch (e) {
     souci.value = texteErreur(e)
@@ -71,6 +61,7 @@ defineExpose({ essayer })
     <button class="btn" type="button" @click="ouvrir('coller', coller)"><ClipboardPaste :size="20" :stroke-width="1.75" aria-hidden="true" />Coller un tableau</button>
     <button class="btn" type="button" @click="ouvrir('lien', lien)"><Link2 :size="20" :stroke-width="1.75" aria-hidden="true" />Lien Google Sheets</button>
     <button class="btn" type="button" @click="ouvrir('exemples', exemples)"><Table2 :size="20" :stroke-width="1.75" aria-hidden="true" />Modèles et exemples</button>
+    <button class="btn" type="button" @click="ouvrir('base', base)"><Database :size="20" :stroke-width="1.75" aria-hidden="true" />Base PostgreSQL</button>
 
     <FenetreModale ref="coller" titre="Coller un tableau" @fermee="ouverte = ''">
       <form class="boite" @submit.prevent="utiliser">
@@ -86,6 +77,10 @@ defineExpose({ essayer })
         <AvisErreur v-if="ouverte === 'lien'" v-model="souci" />
         <div class="rang"><button class="btn principal" type="submit" :disabled="!!occupe || !adresse.trim()">{{ dort ? 'Démarrage du serveur…' : occupe ? 'Lecture…' : 'Lire la feuille' }}</button><button class="btn" type="button" @click="lien?.fermer()">Annuler</button></div>
       </form>
+    </FenetreModale>
+
+    <FenetreModale ref="base" titre="Lire une base PostgreSQL" @fermee="ouverte = ''">
+      <SourcePostgres v-if="ouverte === 'base'" @fichier="donner" @annuler="base?.fermer()" />
     </FenetreModale>
 
     <FenetreModale ref="exemples" titre="Modèles et exemples" @fermee="ouverte = ''">
@@ -106,8 +101,8 @@ defineExpose({ essayer })
 </template>
 
 <style scoped>
-.autres { display: flex; gap: 10px; margin-top: 12px; }
-.autres > .btn { flex: 1 1 auto; gap: 9px; padding-inline: 10px; font-size: 16px; white-space: nowrap; }
+.autres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; margin-top: 12px; }
+.autres > .btn { gap: 9px; padding-inline: 10px; font-size: 16px; white-space: nowrap; }
 .autres :deep(svg) { flex: none; }
 .boite { display: grid; gap: 18px; }
 .boite textarea { font: 15px/1.5 var(--mono); white-space: pre; overflow: auto; }
@@ -115,5 +110,5 @@ ul { display: grid; margin: 0; padding: 0; list-style: none; }
 li { display: grid; gap: 12px; padding-block: 18px; border-top: 1px solid var(--trait); text-align: left; }
 li p { text-align: left; }
 h3 { font-size: 20px; }
-@media (max-width: 600px) { .autres { display: grid; } .autres > .btn { justify-content: flex-start; padding-inline: 18px; } }
+@media (max-width: 480px) { .autres { grid-template-columns: minmax(0, 1fr); } .autres > .btn { justify-content: flex-start; padding-inline: 18px; } }
 </style>

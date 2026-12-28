@@ -13,11 +13,13 @@ from pathlib import Path
 from typing import Any
 
 from tamis_engine.analysis import Analysis
+from tamis_engine.assembly import AssemblyRequired, Choice, Part
 from tamis_engine.cleaning import Decision, InvalidDecisions, Method
 from tamis_engine.columns import ColumnType, TypeChoice
 from tamis_engine.decisions import Conclusion
 from tamis_engine.errors import FileRejected, SheetRequired
 from tamis_engine.export import ENGINE_VERSION, write_json
+from tamis_engine.formula import Computed, FormulaError
 from tamis_engine.pipeline import Prepared, complete, prepare
 
 from tamis_api.explain import Explanation, visible_columns
@@ -47,6 +49,7 @@ def run(folder: Path) -> dict[str, Any]:
             answers if review else None,
             name=task["name"],
             objective=task["objective"],
+            computed=[Computed(**one) for one in (task["types"] or {}).get("computed", [])],
             progress=progress,
             explain=lambda analysis, conclusion: _explain(
                 folder, task, prepared, analysis, conclusion
@@ -55,6 +58,11 @@ def run(folder: Path) -> dict[str, Any]:
     except SheetRequired as question:
         write_json(folder / "preview.json", {"version": 1, "sheets": question.sheets})
         return {"waiting_for": "sheet"}
+    except AssemblyRequired as question:
+        write_json(folder / "preview.json", {"version": 1, "assembly": question.plan})
+        return {"waiting_for": "assembly"}
+    except FormulaError as error:
+        return {"error": {"code": "formula", "message": error.message}}
     except FileRejected as error:
         return {"error": {"code": error.code, "message": error.message}}
     except InvalidDecisions:
@@ -66,6 +74,15 @@ def run(folder: Path) -> dict[str, Any]:
 def _prepare(folder: Path, task: dict[str, Any]) -> Prepared:
     source, sheet = folder / "source", task["sheet"]
     if task["types"] is None:
+        if parts := _parts(folder, task):
+            chosen = task["assembly"] and Choice(
+                task["assembly"]["mode"], task["assembly"]["option"]
+            )
+            automatic = task["mode"] == "auto"
+            return prepare(
+                source, folder, parts=parts, assembly=chosen or None, automatic=automatic,
+                progress=progress,
+            )  # fmt: skip
         try:
             return prepare(source, folder, sheet, progress=progress)
         except SheetRequired as question:
@@ -82,6 +99,14 @@ def _prepare(folder: Path, task: dict[str, Any]) -> Prepared:
     marked = task["types"].get("sensitive")
     sensitive = None if marked is None else {places[name] for name in marked}
     return prepare(source, folder, sheet, choices, sensitive=sensitive, progress=progress)
+
+
+def _parts(folder: Path, task: dict[str, Any]) -> list[Part]:
+    """Plusieurs tableaux à réunir : des fichiers, ou les feuilles d'un classeur."""
+    if task["names"]:
+        paths = [folder / (f"source-{i}" if i else "source") for i in range(len(task["names"]))]
+        return [Part(path, name) for path, name in zip(paths, task["names"], strict=True)]
+    return [Part(folder / "source", sheet, sheet) for sheet in task["sheets"] or []]
 
 
 def _explain(

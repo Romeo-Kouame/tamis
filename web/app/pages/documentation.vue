@@ -51,7 +51,7 @@ const ERREUR = `{"error": {
 }}`
 
 const CHAMPS = [
-  ['file', 'Obligatoire. CSV, .xlsx, .ods ou .json, 10 Mo au maximum.'],
+  ['file', 'Obligatoire. CSV, .xlsx, .ods ou .json, 10 Mo au maximum. Répétez-le pour réunir plusieurs fichiers : 12 au plus, 10 Mo en tout.'],
   ['objective', 'Ce que vous cherchez à savoir, en 500 caractères au maximum.'],
   ['mode', 'review (par défaut) : vous validez les corrections. auto : seules les corrections sans risque sont appliquées.'],
   ['sheet', 'Feuille du classeur à lire. Sans elle, auto prend la première feuille remplie et review vous demande.'],
@@ -67,17 +67,19 @@ const ETATS = [
 ] as const
 const LECTURES = [
   ['GET …/result', 'Décisions, preuves, niveau de confiance, qualité avant et après.'],
-  ['GET …/dashboard', 'Sommes et effectifs par période et par catégorie, à filtrer vous-même.'],
+  ['GET …/dashboard', 'Sommes et effectifs par période et par catégorie, à filtrer vous-même. forecast donne la suite probable, avec un bas et un haut.'],
   ['POST …/query', 'Les mêmes chiffres, filtrés par le serveur.'],
   ['POST …/rows', 'Les lignes derrière un chiffre, et ce chiffre recalculé dessus : {"measure": "m3", "filters": {"d1": ["Bouaké"]}}.'],
   ['POST …/questions', 'Une question en français : {"question": "Quelle ville vend le plus ?"}. La réponse vient du calcul, ou dit ce qui manque.'],
   ['POST …/compare', 'L\'écart avec une autre de vos analyses : {"before": "ID"}.'],
   ['POST …/share', 'Un lien de lecture pour 1, 3 ou 7 jours : {"days": 3}. DELETE au même endroit le coupe.'],
+  ['POST …/rerun', 'Refaire l\'analyse avec d\'autres réponses, sans renvoyer le fichier : {"corrections": {…}, "computed": [{"name": "Marge", "formula": "[Montant] - [Coût]"}]}.'],
   ['GET …/files/csv', 'Données propres pour Excel. Aussi : parquet, pdf et journal.'],
 ] as const
 const QUESTIONS = [
-  ['sheet', 'Le classeur a plusieurs feuilles. Leurs noms sont dans preview. Répondez {"kind": "sheet", "sheet": "Ventes 2025"}.'],
-  ['types', 'Vérifiez les types détectés dans preview. Si tout est juste, répondez {"kind": "types"}. Sinon, citez dans columns ce que vous changez, et dans sensitive la liste des colonnes personnelles.'],
+  ['sheet', 'Le classeur a plusieurs feuilles. Leurs noms sont dans preview. Répondez {"kind": "sheet", "sheet": "Ventes 2025"}, ou {"kind": "sheet", "all": true} pour les réunir.'],
+  ['assembly', 'Vous avez envoyé plusieurs fichiers. preview montre chaque façon de les réunir. Répondez {"kind": "assembly", "mode": "stack"} pour les mettre bout à bout, ou {"kind": "assembly", "mode": "join", "option": "ID"} pour les croiser.'],
+  ['types', 'Vérifiez les types détectés dans preview. Si tout est juste, répondez {"kind": "types"}. Sinon, citez dans columns ce que vous changez, et dans sensitive la liste des colonnes personnelles. computed ajoute des colonnes calculées.'],
   ['corrections', 'Lisez corrections. Répondez à chaque correction dont safe vaut false ; les autres sont appliquées d\'office.'],
 ] as const
 const LIMITES = [
@@ -85,7 +87,7 @@ const LIMITES = [
   ['Requêtes', '60 par minute.'],
   ['File d\'attente', '5 analyses, tous clients confondus.'],
   ['Durée', '4 minutes par analyse.'],
-  ['Fichier', '10 Mo, 200 colonnes, 3 millions de cellules.'],
+  ['Envoi', '10 Mo en tout, 200 colonnes, 3 millions de cellules.'],
   ['Conservation', '7 jours. DELETE /v1/jobs/ID efface tout immédiatement.'],
 ] as const
 const ERREURS = [

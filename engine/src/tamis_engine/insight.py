@@ -42,11 +42,11 @@ CERTAIN = 0.01
 HOUR_NAME = re.compile(r"^heure\b|\bhoraires?\b|^hour\b|^time\b")
 
 
-def _described(m: Measure) -> dict[str, Any]:
+def described(m: Measure) -> dict[str, Any]:
     return {"id": m.id, "label": m.label, "role": m.role.value, "unit": m.unit, "value": m.value}
 
 
-def _shown(analysis: Analysis, cube: dict[str, Any]) -> list[Measure]:
+def shown_measures(analysis: Analysis, cube: dict[str, Any]) -> list[Measure]:
     """Les mesures du tableau de bord, dans le même ordre."""
     known = {m.id: m for m in analysis.measures}
     return [
@@ -65,7 +65,7 @@ def add_insights(
 ) -> None:
     """Complète le cube. « db » doit avoir la vue « clean » et la table « work »."""
     _add_hours(db, folder, cleaned, analysis)
-    measures = _shown(analysis, cube)
+    measures = shown_measures(analysis, cube)
     cube["shares"] = _shares(db, cleaned, analysis, measures)
     cube["days"] = _days(db, analysis, measures)
     cube["hours"] = _hours(db, measures)
@@ -153,7 +153,7 @@ def _add_hours(
     candidates += [
         c.index for c in cleaned.columns
         if c.index != analysis.time.column and not c.sensitive and c.type is not ColumnType.EMPTY
-        and HOUR_NAME.search(plain_name(c.name))
+        and c.formula is None and HOUR_NAME.search(plain_name(c.name))
     ]  # fmt: skip
     raw = folder / "raw.parquet"
     if not raw.exists():  # un tableau déjà propre, sans import
@@ -243,13 +243,13 @@ def _breaks(
     for unit, days in (("month", 30.4), ("week", 7), ("day", 1)):
         if (last - first).days / days < MIN_POINTS:
             continue
-        starts = _whole(db, unit, first, last)
+        starts = whole_periods(db, unit, first, last)
         if len(starts) >= MIN_POINTS:
             break
     else:
         return None
     measures = [ROWS, *analysis.measures]
-    everywhere = _series(db, unit, starts, measures, None)
+    everywhere = period_series(db, unit, starts, measures, None)
     if sum(value or 0 for value in everywhere[None][0]) < MIN_ROWS:
         return None
     wanted: list[tuple[Measure, Dimension | None, str | None, list[float | None]]] = [
@@ -262,7 +262,7 @@ def _breaks(
         if d.id not in shown:
             continue
         frequent = {name for name, count in d.values[:12] if count >= MIN_ROWS}
-        for name, series in sorted(_series(db, unit, starts, [main], d).items(), key=str):
+        for name, series in sorted(period_series(db, unit, starts, [main], d).items(), key=str):
             if name in frequent:
                 wanted.append((main, d, name, series[0]))
 
@@ -294,10 +294,10 @@ def _breaks(
         "unit": unit,
         "starts": [start.isoformat() for start in starts],
         "tests": tests,
-        "main": {"measure": _described(main), "series": everywhere[None][measures.index(main)]},
+        "main": {"measure": described(main), "series": everywhere[None][measures.index(main)]},
         "found": [
             {
-                "measure": _described(b.measure),
+                "measure": described(b.measure),
                 "dimension": b.dimension and {"id": b.dimension.id, "label": b.dimension.label},
                 "value": b.value, "series": b.series, "at": b.at,
                 "before": b.before, "after": b.after,
@@ -309,7 +309,7 @@ def _breaks(
     }  # fmt: skip
 
 
-def _whole(
+def whole_periods(
     db: duckdb.DuckDBPyConnection, unit: str, first: dt.date, last: dt.date
 ) -> list[dt.date]:
     """Les périodes entières : la première et la dernière, à moitié vides, feraient une chute."""
@@ -322,7 +322,7 @@ def _whole(
     return starts
 
 
-def _series(
+def period_series(
     db: duckdb.DuckDBPyConnection,
     unit: str,
     starts: list[dt.date],

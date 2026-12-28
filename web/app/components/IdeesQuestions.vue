@@ -19,6 +19,7 @@ const liste = computed(() => idees.length ? idees : QUESTIONS[metier.value])
 
 <style scoped>
 .idees { display: grid; justify-items: start; gap: 10px; margin-top: 16px; }
+#titre-idees { text-align: left; }
 ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 li { animation: vient .4s var(--sortie) backwards; }
 @keyframes vient { from { opacity: 0; transform: translateY(10px); } }

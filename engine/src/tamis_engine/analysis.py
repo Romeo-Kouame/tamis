@@ -162,6 +162,7 @@ class Analysis:
     links: list[Link] = field(default_factory=list)
     tests: int = 0
     skipped: list[Skipped] = field(default_factory=list)
+    computed: frozenset[int] = frozenset()  # colonnes demandées avec une formule
 
 
 ROWS = Measure("rows", "Nombre de lignes", Role.SUM, None)
@@ -189,7 +190,7 @@ def analyze(
 
     tested: list[Finding] = []
     tested += _comparisons(db, cleaned, [*(m for m in numbers if m.id in varied), *rates], result)
-    tested += _correlations(db, [m for m in numbers if m.id in varied], result)
+    tested += _correlations(db, cleaned, [m for m in numbers if m.id in varied], result)
     trends, anomalies = _trends(db, [ROWS, *result.measures], result)
     tested += trends
 
@@ -256,17 +257,24 @@ def _prepare(
         else:
             plain = plain_name(name)
             averaged = column.unit == "%" or AVERAGED.search(plain)
-            role = Role.SUM if ADDITIVE.search(plain) and not averaged else Role.MEAN
+            additive = bool(ADDITIVE.search(plain)) and not averaged
+            if column.additive is not None:  # colonne calculée : choisi avec sa formule
+                additive = column.additive
+            role = Role.SUM if additive else Role.MEAN
             measures.append(Measure(f"m{column.index}", name, role, column.index, column.unit))
 
-    # D'abord ce que l'objectif nomme, puis ce qui s'additionne, puis l'ordre du fichier.
+    # Une colonne calculée a été demandée : elle ne laisse jamais sa place. Puis ce que l'objectif
+    # nomme, ce qui s'additionne, et l'ordre du fichier.
+    result.computed = frozenset(c.index for c in cleaned.columns if c.formula)
     order = list(Role)
-    measures.sort(key=lambda m: (relevance(m.label), order.index(m.role), m.column))
+    measures.sort(key=lambda m: (
+        m.column not in result.computed, relevance(m.label), order.index(m.role), m.column
+    ))  # fmt: skip
     for measure in measures[MAX_MEASURES:]:
         result.skipped.append(Skipped(measure.label, f"Au-delà de {MAX_MEASURES} mesures."))
     result.measures = measures[:MAX_MEASURES]
 
-    for column in sorted(categories, key=lambda c: (relevance(c.name), c.index)):
+    for column in sorted(categories, key=lambda c: (c.formula is None, relevance(c.name), c.index)):
         boolean = column.type is ColumnType.BOOLEAN
         value = f"CASE WHEN {column.id} THEN 'Oui' ELSE 'Non' END" if boolean else column.id
         values = db.execute(
@@ -399,7 +407,10 @@ def _comparisons(
     names = {m.column: m.label for m in measures}
     small: set[str] = set()
     for d in result.dimensions:
-        eligible = [m for m in measures if m.column != d.column and not _reverse(cleaned, m, d)]
+        eligible = [
+            m for m in measures
+            if not _related(cleaned, m.column, d.column) and not _reverse(cleaned, m, d)
+        ]  # fmt: skip
         if not eligible:
             continue
         cells = ", ".join(
@@ -456,6 +467,14 @@ def _rank(m: Measure) -> str:
     return m.id if m.role is Role.RATE else f"k{m.id}"
 
 
+def _related(cleaned: Cleaned, a: int | None, b: int | None) -> bool:
+    """Une colonne et celle qui en est calculée sont liées d'avance : ce n'est pas un constat."""
+    if a is None or b is None:
+        return False
+    first, second = ({i} | cleaned.columns[i].sources for i in (a, b))
+    return bool(first & second)
+
+
 def _reverse(cleaned: Cleaned, m: Measure, d: Dimension) -> bool:
     """Entre deux taux possibles, on suit le résultat (statut, sinon la dernière colonne)."""
     if m.role is not Role.RATE or m.column is None:
@@ -510,9 +529,13 @@ def _compare(m: Measure, d: Dimension, segment: str, a: Group, b: Group) -> Find
 
 
 def _correlations(
-    db: duckdb.DuckDBPyConnection, measures: list[Measure], result: Analysis
+    db: duckdb.DuckDBPyConnection, cleaned: Cleaned, measures: list[Measure], result: Analysis
 ) -> list[Finding]:
     computed = _computed(db, measures)
+    for a, b in combinations(measures, 2):
+        if _related(cleaned, a.column, b.column):
+            reason = "L'une est calculée à partir de l'autre."
+            computed.setdefault(frozenset((a.label, b.label)), reason)
     for reason in dict.fromkeys(computed.values()):
         subject = next(" et ".join(sorted(pair)) for pair, why in computed.items() if why == reason)
         result.skipped.append(Skipped(subject, reason))

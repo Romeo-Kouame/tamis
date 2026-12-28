@@ -350,3 +350,6 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 3. **Couleur ou taille** : un total se lit par la taille, une moyenne par la force d'une seule couleur. L'orange est réservé à ce qui retire ou à ce qui est négatif.
 4. **Échelle qui ne part pas de zéro** : seulement dans la cascade, quand les marches seraient invisibles. Les barres coupées s'effacent à gauche, et une phrase le dit.
 5. **Ne rien cacher en silence** : le niveau simple annonce toujours ce qu'il range.
+6. **Le probable ne ressemble pas au mesuré** : trait plein pour le passé, pointillé orange et bande claire pour la suite. La fourchette s'écrit à côté de chaque valeur.
+7. **Un objectif se lit sans couleur** : « Atteint » ou « Pas atteint » en toutes lettres, un signe différent, une barre avec son repère.
+8. **Conseiller sans décider** : pour réunir des fichiers, la meilleure façon est cochée et marquée « Conseillé ». Rien ne part sans un clic.

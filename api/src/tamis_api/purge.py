@@ -33,6 +33,7 @@ OLD_ROWS = (
     "DELETE FROM announcements WHERE ends_at < now() - interval '30 days'",
     "DELETE FROM recipes WHERE updated_at < now() - interval '1 year'",
     "DELETE FROM followups WHERE updated_at < now() - interval '1 year'",
+    "DELETE FROM goals WHERE updated_at < now() - interval '1 year'",
     "DELETE FROM accounts_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
     # Un compte oublié pendant un an disparaît. Ses analyses sont parties depuis longtemps.
     "DELETE FROM clients c WHERE kind = 'account' AND last_used_at < now() - interval '1 year'"

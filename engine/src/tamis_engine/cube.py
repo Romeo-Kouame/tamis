@@ -10,6 +10,7 @@ from tamis_engine.decisions import Conclusion
 
 MAX_DIMENSIONS = 3
 MAX_MEASURES = 4
+MAX_WITH_COMPUTED = 6  # les colonnes calculées s'ajoutent, sans chasser les autres
 MAX_VALUES = 12
 MAX_CELLS = 50_000
 MAX_POINTS = 400
@@ -32,15 +33,18 @@ def build_cube(
 
 
 def _choose(analysis: Analysis, conclusion: Conclusion) -> tuple[list[Dimension], list[Measure]]:
-    """Ce que montrent les décisions d'abord, pour que chaque preuve soit visible."""
+    """Ce que la personne a calculé, puis ce que montrent les décisions : chaque preuve est vue."""
     findings = {f.id: f for f in analysis.findings}
     shown = [findings[d.finding] for d in conclusion.decisions]
     measures = [f.measure for f in shown if f.measure is not ROWS]
     dimensions = [f.dimension for f in shown if f.dimension]
     dimensions += [d for f in shown for d in analysis.dimensions if d.column == f.measure.column]
+    asked = [m for m in analysis.measures if m.column in analysis.computed]
+    wanted = [d for d in analysis.dimensions if d.column in analysis.computed]
+    size = min(MAX_MEASURES + len(asked), MAX_WITH_COMPUTED)
     return (
-        list(dict.fromkeys(dimensions + analysis.dimensions))[:MAX_DIMENSIONS],
-        list(dict.fromkeys(measures + analysis.measures))[:MAX_MEASURES],
+        list(dict.fromkeys(wanted + dimensions + analysis.dimensions))[:MAX_DIMENSIONS],
+        list(dict.fromkeys(asked + measures + analysis.measures))[:size],
     )
 
 

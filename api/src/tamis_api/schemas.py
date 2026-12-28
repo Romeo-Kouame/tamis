@@ -8,7 +8,7 @@ from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
 
 JobStatus = Literal["queued", "running", "awaiting_review", "completed", "failed", "expired"]
 Step = Literal["import", "diagnose", "propose", "clean", "analyze", "decide", "export"]
-Waiting = Literal["sheet", "types", "corrections"]
+Waiting = Literal["sheet", "assembly", "types", "corrections"]
 FileType = Literal["csv", "parquet", "pdf", "pptx", "journal"]
 Type = Literal["number", "date", "boolean", "category", "identifier", "text"]
 
@@ -81,7 +81,12 @@ class Job(BaseModel):
     file: SourceFile
     rows: int | None
     quality: QualityScores
-    error: Failure | None = Field(default=None, description="Cause de l'échec si `failed`.")
+    error: Failure | None = Field(
+        default=None,
+        description="Cause de l'échec si `failed`. Avec `completed` : la dernière relance a"
+        " échoué, le résultat précédent est gardé.",
+    )
+    reruns: int = Field(default=0, description="Nombre de relances, 10 au plus.")
     created_at: datetime
     finished_at: datetime | None
     expires_at: datetime | None = Field(description="Date de suppression des fichiers.")
@@ -92,12 +97,86 @@ class JobPage(BaseModel):
     next: str | None = Field(description="À repasser dans `cursor` pour la page suivante.")
 
 
+class PostgresColumn(BaseModel):
+    name: str
+    type: str
+
+
+class PostgresTable(BaseModel):
+    model_config = ConfigDict(protected_namespaces=(), populate_by_name=True)
+
+    schema_name: str = Field(alias="schema")
+    name: str
+    view: bool
+    rows: int = Field(description="Estimation de PostgreSQL. 0 : inconnue.")
+    columns: list[PostgresColumn]
+
+
+class PostgresTables(BaseModel):
+    tables: list[PostgresTable]
+    more: bool = Field(description="Il y a d'autres tables que celles-ci.")
+    can_write: bool = Field(
+        description="Ce compte peut modifier la base. Tamis ne le fait pas, mais un compte limité"
+        " à la lecture serait plus sûr."
+    )
+
+
 # --- Réponses de validation ---
 
 
 class SheetAnswer(Input):
     kind: Literal["sheet"]
-    sheet: str
+    sheet: str | None = None
+    all: bool = Field(
+        default=False, description="Réunir toutes les feuilles, au lieu d'en choisir une."
+    )
+
+
+class AssemblyAnswer(Input):
+    kind: Literal["assembly"]
+    mode: Literal["stack", "join"] = Field(
+        description="`stack` : mettre bout à bout. `join` : croiser par une colonne commune."
+    )
+    option: str | None = Field(
+        default=None, max_length=40, description="Pour `join` : l'`id` d'un croisement proposé."
+    )
+
+
+class ComputedColumn(Input):
+    name: Annotated[Text, Field(min_length=1, max_length=60, examples=["Marge"])]
+    formula: Annotated[
+        Text, Field(min_length=1, max_length=300, examples=["(Prix - Coût) * Quantité"])
+    ]
+    total: bool | None = Field(
+        default=None,
+        description="`true` si ses valeurs s'additionnent, `false` si elles se moyennent."
+        " Absent : deviné d'après la formule.",
+    )
+
+
+ComputedColumns = Annotated[
+    list[ComputedColumn],
+    Field(default_factory=list, max_length=5, description="Colonnes calculées à ajouter."),
+]
+
+
+class FormulaCheck(Input):
+    columns: dict[str, Type] = Field(
+        default_factory=dict, description="Types changés mais pas encore validés."
+    )
+    computed: Annotated[list[ComputedColumn], Field(min_length=1, max_length=5)]
+
+
+class CheckedFormula(BaseModel):
+    name: str
+    message: str | None = Field(default=None, description="Raison du refus, s'il y en a une.")
+    at: int = Field(default=0, description="Place du problème dans la formule.")
+    kind: str | None = Field(default=None, description="`number`, `boolean` ou `category`.")
+    total: bool | None = None
+    unit: str | None = None
+    examples: list[list[Any]] = Field(
+        default_factory=list, description="Numéro de ligne et valeur calculée."
+    )
 
 
 class TypesAnswer(Input):
@@ -110,6 +189,7 @@ class TypesAnswer(Input):
         default=None,
         description="Liste complète des colonnes personnelles. Absente : la détection est gardée.",
     )
+    computed: ComputedColumns
     remember: bool = Field(
         default=False,
         description="Retenir ces réponses pour vos prochains fichiers du même modèle.",
@@ -133,6 +213,14 @@ class CorrectionsAnswer(Input):
     )
 
 
+class Rerun(Input):
+    corrections: dict[str, CorrectionAnswer] = Field(
+        default_factory=dict,
+        description="Une réponse pour chaque correction dont `safe` vaut `false`.",
+    )
+    computed: ComputedColumns
+
+
 class Recipe(BaseModel):
     id: UUID
     file_name: str = Field(description="Le fichier sur lequel ces choix ont été faits.")
@@ -146,9 +234,14 @@ class Recipe(BaseModel):
     corrections: dict[str, CorrectionAnswer] = Field(
         default_factory=dict, description="Réponses des corrections déjà rencontrées."
     )
+    computed: list[ComputedColumn] = Field(
+        default_factory=list, description="Colonnes calculées qui conviennent à ce fichier."
+    )
 
 
-Answer = Annotated[SheetAnswer | TypesAnswer | CorrectionsAnswer, Field(discriminator="kind")]
+Answer = Annotated[
+    SheetAnswer | AssemblyAnswer | TypesAnswer | CorrectionsAnswer, Field(discriminator="kind")
+]
 
 
 # --- Tableau de bord filtré ---
@@ -298,6 +391,34 @@ class Followup(BaseModel):
     text: str = Field(description="Le chiffre de départ.")
     created_at: datetime
     checks: list[Checked]
+
+
+class NewGoal(Input):
+    measure: Annotated[
+        Text, Field(min_length=1, max_length=100, description="Le nom de la colonne visée.")
+    ]
+    value: Annotated[Text, Field(max_length=100)] | None = Field(
+        default=None, description="Le statut suivi, si la mesure est une part."
+    )
+    per: Literal["file", "day", "week", "month", "year"] = Field(
+        default="month", description="Durée visée. `file` : sur tout le fichier."
+    )
+    direction: Literal[-1, 1] = Field(
+        default=1, description="`1` : au moins ce chiffre. `-1` : au plus."
+    )
+    target: float = Field(
+        ge=-1e15, le=1e15, allow_inf_nan=False, description="Une part s'écrit de 0 à 1."
+    )
+
+
+class Goal(BaseModel):
+    id: UUID
+    measure: str
+    value: str | None
+    per: str
+    direction: int
+    target: float
+    created_at: datetime
 
 
 class NewShare(Input):

@@ -91,6 +91,7 @@ def result_document(
     *,
     name: str,
     sha256: str,
+    assembled: dict[str, Any] | None,
     objective: str,
     cleaned: Cleaned,
     analysis: Analysis,
@@ -102,13 +103,14 @@ def result_document(
     return {
         "version": 1,
         "engine": ENGINE_VERSION,
-        "source": {"name": name, "sha256": sha256},
+        "source": {"name": name, "sha256": sha256, "assembled": assembled},
         "objective": objective,
         "rows": cleaned.rows,
         "columns": [
             {
                 "id": c.id, "name": c.name, "type": c.type, "unit": c.unit,
-                "sensitive": c.sensitive, "converted": converted,
+                "sensitive": c.sensitive, "converted": converted, "formula": c.formula,
+                "total": c.additive if c.formula else None,
             }
             for c, converted in zip(cleaned.columns, cleaned.converted, strict=True)
         ],

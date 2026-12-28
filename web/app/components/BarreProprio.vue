@@ -47,7 +47,7 @@ watch(() => route.path, compter)
 </script>
 
 <template>
-  <aside class="cote" :class="{ reduite }">
+  <aside class="cote" aria-label="Espace du propriétaire" :class="{ reduite }">
     <div class="haut">
       <NuxtLink class="marque" to="/" aria-label="Tamis, accueil"><LogoTamis /></NuxtLink>
       <button v-if="!forcee" type="button" :aria-expanded="!reduite" aria-controls="menu-proprio" :aria-label="reduite ? 'Ouvrir le menu en entier' : 'Réduire le menu'" :title="reduite ? 'Ouvrir le menu en entier' : 'Réduire le menu'" @click="basculer"><component :is="reduite ? PanelLeftOpen : PanelLeftClose" :size="22" :stroke-width="1.75" aria-hidden="true" /></button>
