@@ -618,7 +618,7 @@ Deux fichiers séparés, jamais versionnés : `.env` pour le PC, `.env.productio
 
 Côté interface : `NUXT_API_URL` et `NUXT_RELAY_SECRET`, utilisées uniquement par le serveur Nuxt, et `NUXT_PUBLIC_FILES_URL`, publique, pour la page `/essai`. Pour les écrans privés : `NUXT_ANALYSE_URL` et `NUXT_ANALYSE_SECRET` (égal à `RELAY_SECRET`), utilisées uniquement par le serveur, et `NUXT_PUBLIC_ANALYSE_URL`, l'adresse où le navigateur envoie et télécharge les fichiers. Pour les comptes : les variables de la section « Envoi des codes ».
 
-**Relais** : `/api/v1/…` ne transmet qu'une liste fermée d'adresses, refuse toute écriture venue d'un autre site et n'envoie à l'API que le cookie `tamis_session`. Le secret reste sur le serveur.
+**Relais** : `/api/v1/…` ne transmet qu'une liste fermée d'adresses, refuse toute écriture venue d'un autre site et n'envoie à l'API que le cookie `tamis_session`. Le secret reste sur le serveur. Il ne transmet pas les visites d'un appareil qui porte `tamis_proprietaire`, un cookie d'un an que l'API pose quand elle reconnaît le propriétaire. Ce cookie ne donne aucun droit.
 
 ## 12. Tests
 

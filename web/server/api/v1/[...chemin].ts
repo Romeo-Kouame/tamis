@@ -28,6 +28,8 @@ export default defineEventHandler(async (event) => {
   if (!PERMIS.some(([m, forme]) => m === methode && forme.test(chemin)))
     return repondre(refus(404, 'not_found', 'Adresse inconnue.'))
   if (methode !== 'GET' && !vientDuSite(event)) return repondre(refus(403, 'wrong_origin', 'Cette demande ne vient pas du site.'))
+  // Le propriétaire ne gonfle pas son propre compteur, même déconnecté.
+  if (chemin === 'visits' && getCookie(event, 'tamis_proprietaire')) return sendNoContent(event)
   if (!analyseUrl || !analyseSecret)
     return repondre(refus(503, 'unavailable', 'Le serveur d\'analyse n\'est pas relié à ce site.'))
 
