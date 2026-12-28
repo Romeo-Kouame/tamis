@@ -16,10 +16,10 @@ async function agrandir() {
   <div class="cadre">
     <button v-if="!seul" class="lien" type="button" @click="agrandir"><Maximize2 :size="18" :stroke-width="2" aria-hidden="true" />Agrandir le tableau<span class="cache"> : {{ nom }}</span></button>
     <div class="defile" tabindex="0" role="region" :aria-label="nom" :style="{ maxHeight: hauteur }"><slot /></div>
-    <dialog ref="boite" :aria-label="`${nom}, en grand`" @close="grand = false" @click.self="boite?.close()">
+    <dialog ref="boite" :aria-label="`${nom}, ${$t('en grand')}`" @close="grand = false" @click.self="boite?.close()">
       <template v-if="grand">
         <div class="tete"><h2>{{ nom }}</h2><button class="btn" type="button" autofocus @click="boite?.close()"><X :size="20" aria-hidden="true" />Fermer</button></div>
-        <div class="defile" tabindex="0" role="region" :aria-label="`${nom}, en grand`"><slot /></div>
+        <div class="defile" tabindex="0" role="region" :aria-label="`${nom}, ${$t('en grand')}`"><slot /></div>
       </template>
     </dialog>
   </div>

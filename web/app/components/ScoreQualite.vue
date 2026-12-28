@@ -46,7 +46,7 @@ dd > :last-child { width: 126px; flex: none; }
   .bilan dt { width: auto; font-weight: 600; }
   .bilan dd { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 14px; }
   .bilan dd > :last-child { width: auto; font: 800 clamp(34px, 2.8vw, 50px)/1 var(--titres); letter-spacing: -.02em; }
-  .bilan dd > :last-child span { font: 400 15px/1 "Atkinson Hyperlegible Next Variable", sans-serif; letter-spacing: 0; }
+  .bilan dd > :last-child span { font: 400 15px/1 var(--texte); letter-spacing: 0; }
   .bilan .barre { flex: none; }
 }
 @media (max-width: 820px) { .score { grid-template-columns: minmax(0, 1fr); } }

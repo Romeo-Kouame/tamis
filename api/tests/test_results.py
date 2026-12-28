@@ -163,7 +163,7 @@ def test_a_shared_link(tamis: Tamis, sales: bytes) -> None:
 
     seen = open_link(tamis, url)
     assert seen.status_code == 200
-    assert set(seen.json()) == {"name", "expires_at", "result", "cube"}
+    assert set(seen.json()) == {"name", "expires_at", "result", "cube", "comments"}
     assert "07 01 02" not in seen.text  # la colonne personnelle ne sort pas
     # Ni les lignes, ni les longues listes : seulement ce que le tableau de bord montrait.
     assert "rows" not in seen.json()["cube"]

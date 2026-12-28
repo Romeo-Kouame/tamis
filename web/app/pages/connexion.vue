@@ -7,12 +7,14 @@ import { Fingerprint, RotateCw } from '@lucide/vue'
 definePageMeta({ nu: true })
 useSeoMeta({ title: 'Connexion', description: 'Ouvrez votre espace Tamis avec votre adresse e-mail et votre mot de passe.', robots: 'noindex' })
 const compte = useCompte(), route = useRoute(), ouverts = useOuverts(), google = useGoogle(), { appeler, patienter } = useApi(), cles = useCles()
-type Etape = 'entrer' | 'inscrire' | 'oubli' | 'code' | 'lien' | 'google' | 'regles' | 'nouveau'
+type Etape = 'entrer' | 'inscrire' | 'oubli' | 'code' | 'lien' | 'google' | 'regles' | 'nouveau' | 'telephone'
 const etape = ref<Etape>('entrer')
 const email = ref(''), code = ref(''), motDePasse = ref(''), accord = ref(false), rester = ref(route.query.rester !== '0')
 const occupe = ref(false), dort = ref(false), souci = ref(''), attente = ref(0), renvoye = ref(false), rate = ref(false)
 const connu = ref<Connu | null>(null), empreinte = ref(false), parGoogle = ref(false), dejaUn = ref(false)
 const forme = useTemplateRef('forme')
+/* Le propriétaire peut avoir un deuxième verrou : son mot de passe n'ouvre alors qu'une étape de plus. */
+let ticket = ''
 /* Sur un réseau lent, on tape avant que la page soit prête : ce qui est déjà écrit reste. */
 if (import.meta.client && useNuxtApp().isHydrating) {
   const deja = (nom: string) => document.querySelector<HTMLInputElement>(`form.verre input[name=${nom}]`)?.value ?? ''
@@ -82,7 +84,14 @@ async function demanderCode() {
   aller('code')
 }
 async function parMotDePasse() {
-  await poster('session', { email: email.value, password: motDePasse.value, remember: rester.value })
+  const r = await poster('session', { email: email.value, password: motDePasse.value, remember: rester.value }) as { ticket?: string } | undefined
+  if (!r?.ticket) return ouvrir('motdepasse')
+  ticket = r.ticket
+  code.value = ''
+  aller('telephone')
+}
+async function parTelephone() {
+  await poster('session/second', { ticket, code: code.value.trim() })
   await ouvrir('motdepasse')
 }
 /** L'adresse est prouvée : reste à choisir le mot de passe des prochaines fois. */
@@ -135,16 +144,18 @@ async function agir(action: () => Promise<unknown>, rater: (e: unknown) => unkno
   }
 }
 const ACTIONS: Record<Etape, () => Promise<unknown>> = {
-  entrer: parMotDePasse, inscrire: demanderCode, oubli: demanderCode, code: donnerCode, lien: donnerCode, google: finirGoogle, regles: creerCompte, nouveau: choisir,
+  entrer: parMotDePasse, inscrire: demanderCode, oubli: demanderCode, code: donnerCode, lien: donnerCode, google: finirGoogle, regles: creerCompte, nouveau: choisir, telephone: parTelephone,
 }
 const envoyer = () => agir(ACTIONS[etape.value], (e) => {
   const raison = e instanceof ErreurApi ? e.code : ''
   // L'adresse est vérifiée, mais aucun compte n'existe encore : il reste à accepter les règles.
   if (raison === 'consent_needed') return aller('regles')
   if (raison === 'wrong_code') {
-    etape.value = 'code'
+    if (etape.value !== 'telephone') etape.value = 'code'
     code.value = ''
   }
+  // Cinq minutes ont passé : le mot de passe est à redonner.
+  if (raison === 'ticket_expired') etape.value = 'entrer'
   if (etape.value === 'google' || (parGoogle.value && raison === 'google_expired')) {
     parGoogle.value = false
     etape.value = 'entrer'
@@ -171,6 +182,7 @@ const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> 
   google: { titre: 'Encore un instant', action: 'Ouverture…', encours: 'Ouverture…' },
   regles: { titre: 'Une dernière chose', action: 'Créer mon compte', encours: 'Création…' },
   nouveau: { titre: 'Votre mot de passe', action: 'Enregistrer et entrer', encours: 'Enregistrement…' },
+  telephone: { titre: 'Le code de votre téléphone', action: 'Ouvrir mon espace', encours: 'Vérification…' },
 }
 </script>
 
@@ -186,6 +198,7 @@ const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> 
         <p v-else-if="etape === 'google'" role="status">Google a confirmé votre adresse. Votre espace s'ouvre.</p>
         <p v-else-if="etape === 'code'" role="status">{{ renvoye ? 'Un nouveau message est parti vers' : 'Un message est parti vers' }} <strong class="adresse">{{ email }}</strong>. {{ renvoye ? 'Le code précédent ne sert plus.' : 'Touchez son bouton ou recopiez son code. Rien reçu ? Voyez les indésirables.' }}</p>
         <p v-else-if="etape === 'regles'">Votre adresse est vérifiée. {{ parGoogle ? 'Vos fichiers sont effacés au bout de 7 jours.' : 'Choisissez le mot de passe de vos prochaines visites.' }}</p>
+        <p v-else-if="etape === 'telephone'">Ouvrez votre application de codes et recopiez les 6 chiffres de Tamis. Téléphone perdu ? Un code de secours marche aussi.</p>
         <p v-else-if="etape === 'nouveau'">La prochaine fois, votre adresse et ce mot de passe suffiront.</p>
       </div>
       <template v-if="etape === 'entrer' || etape === 'inscrire'">
@@ -201,6 +214,7 @@ const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> 
       <ChampMotDePasse v-if="etape === 'entrer'" v-model="motDePasse" />
       <ChampMotDePasse v-else-if="etape === 'nouveau' || (etape === 'regles' && !parGoogle)" v-model="motDePasse" neuf />
       <label v-if="etape === 'code'" class="champ">Code<input v-model="code" class="code num" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*(\d\s*){6}" title="Les 6 chiffres reçus par e-mail" required maxlength="12"></label>
+      <label v-if="etape === 'telephone'" class="champ">Code<input v-model="code" class="num" type="text" name="code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required minlength="6" maxlength="20"></label>
       <label v-if="etape === 'regles'" class="accord"><input v-model="accord" type="checkbox" required><span>J'ai 16 ans ou plus, ou l'accord de mes parents. J'accepte les <a href="/conditions" target="_blank" rel="noopener">conditions</a> et la <a href="/confidentialite#compte" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
       <label v-if="['entrer', 'inscrire', 'lien'].includes(etape)" class="accord"><input v-model="rester" type="checkbox"><span>Rester connecté sur cet appareil</span></label>
       <button v-if="etape !== 'google'" class="btn citron" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? TEXTES[etape].encours : TEXTES[etape].action }}</button>
@@ -211,7 +225,7 @@ const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> 
       </template>
       <p v-else-if="etape === 'regles'" class="note">Vous pourrez supprimer votre compte à tout moment.</p>
       <p v-else-if="etape === 'nouveau' && dejaUn" class="note duo"><button type="button" @click="entrer">Garder mon mot de passe actuel</button></p>
-      <p v-else-if="etape === 'oubli' || etape === 'inscrire'" class="note duo"><button type="button" @click="aller('entrer')">{{ etape === 'oubli' ? 'Revenir à la connexion' : 'J\'ai déjà un compte' }}</button></p>
+      <p v-else-if="etape === 'oubli' || etape === 'inscrire' || etape === 'telephone'" class="note duo"><button type="button" @click="aller('entrer')">{{ etape === 'inscrire' ? 'J\'ai déjà un compte' : 'Revenir à la connexion' }}</button></p>
       <template v-else-if="etape === 'entrer'">
         <p v-if="ouverts && (sansMot || rate)" class="note conseil">{{ rate ? 'Oublié ou jamais choisi ?' : 'On entre maintenant avec un mot de passe.' }} <button type="button" @click="aller('oubli')">Choisir mon mot de passe</button></p>
         <p v-else-if="ouverts" class="note duo"><button type="button" @click="aller('inscrire')">Créer un compte</button><button type="button" @click="aller('oubli')">Mot de passe oublié&nbsp;?</button></p>

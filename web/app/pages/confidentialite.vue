@@ -24,12 +24,14 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <p>Dans la démo comme dans une vraie analyse, votre question va à notre serveur, qui calcule la réponse et ne l'enregistre pas. S'il ne comprend pas vos mots, il demande à l'IA Groq quelle colonne regarder. Groq reçoit alors votre question et le nom des colonnes ; <mark>les catégories du fichier que Tamis reconnaît sont masquées, et aucun chiffre ne part</mark>. Une analyse envoyée sans IA n'utilise jamais Groq.</p>
     <h2>Quand vous partagez un résultat</h2>
     <p>La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas, et les lignes du fichier ne s'y ouvrent pas. Rien n'est téléchargeable.</p>
+    <p id="commentaires">Si cette personne l'a permis, vous pouvez laisser un commentaire. Le nom que vous donnez et votre texte sont alors <mark>lus par quiconque a le lien</mark>. Ils sont effacés avec l'analyse, au plus tard au bout de 7 jours, et ne sont pas copiés dans les sauvegardes. Pour en faire retirer un, demandez à la personne qui partage. L'image à partager, elle, est dessinée dans votre navigateur : elle ne passe pas par notre serveur.</p>
     <h2 id="compte">Quand vous ouvrez un compte</h2>
     <p>Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. <mark>Ni nom, ni numéro de téléphone.</mark> L'adresse sert à vous reconnaître, à vous envoyer vos codes et vos avis, rien d'autre.</p>
     <ul>
       <li>De votre mot de passe, le serveur ne garde qu'une empreinte : <mark>personne ne peut le relire</mark>, pas même l'auteur. Oublié, il se remplace avec un code reçu par e-mail.</li>
       <li>Si l'auteur change votre nombre d'analyses par jour, vous recevez un avis dans votre espace et par e-mail. Un réglage de « Mon compte » et un lien dans chaque message arrêtent ces e-mails. Un avis s'efface au bout de 90 jours.</li>
-      <li>Codes et avis partent de la boîte Gmail de Tamis, un code seulement quand quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur ne garde du code qu'une empreinte, effacée au bout de deux jours au plus.</li>
+      <li>Vous pouvez demander un e-mail quand une analyse est prête, et avant son effacement. <mark>Il ne part qu'avec votre accord</mark>, et ne contient ni le nom du fichier ni un résultat. Le même réglage et le même lien l'arrêtent.</li>
+      <li>Codes, avis et nouvelles partent de la boîte Gmail de Tamis, un code seulement quand quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur ne garde du code qu'une empreinte, effacée au bout de deux jours au plus.</li>
       <li>Vos fichiers et leurs résultats suivent les mêmes règles qu'avec une clé, décrites plus bas : <mark>7 jours</mark>, et vous seul les voyez dans Tamis.</li>
       <li>L'auteur voit la liste des comptes et leur nombre d'analyses, qu'il peut changer, pas leurs fichiers. Il peut bloquer un compte qui nuit au service.</li>
       <li>Le bouton « Supprimer mon compte » efface aussitôt l'adresse, les analyses et les fichiers. Un compte inutilisé pendant un an est supprimé. Une trace de l'adresse, de l'empreinte du mot de passe et des analyses peut rester 14 jours dans les sauvegardes chiffrées.</li>
@@ -42,7 +44,9 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>Si vous créez une clé d'accès, votre empreinte ou votre visage <mark>ne quittent jamais votre appareil</mark>. Le serveur garde une clé publique, qui ne permet pas de les retrouver, le nom du navigateur et la date du dernier usage. La clé s'efface depuis « Mon compte ».</li>
     </ul>
     <h2 id="feuille-google">Quand vous donnez un lien Google Sheets</h2>
-    <p>Notre serveur lit la feuille chez Google, qui voit l'adresse de notre serveur et non la vôtre. <mark>Le lien n'est pas gardé.</mark> La feuille devient un fichier comme un autre : elle est effacée au bout de 7 jours. Le regard sur votre fichier avant l'envoi, lui, se fait dans votre navigateur.</p>
+    <p>Notre serveur lit la feuille chez Google, qui voit l'adresse de notre serveur et non la vôtre. <mark>Le lien n'est pas gardé</mark>, sauf si vous planifiez une analyse. La feuille devient un fichier comme un autre : elle est effacée au bout de 7 jours. Le regard sur votre fichier avant l'envoi, lui, se fait dans votre navigateur.</p>
+    <h2 id="planifier">Quand vous planifiez une analyse</h2>
+    <p>Le serveur garde le lien de la feuille, <mark>chiffré</mark>, avec le nom, le jour et la question que vous avez choisis. Il s'en sert une fois par semaine pour relire la feuille. « Supprimer » efface tout cela aussitôt. Après deux mois sans visite, les relectures s'arrêtent d'elles-mêmes. Une trace, toujours chiffrée, peut rester 14 jours dans les sauvegardes.</p>
     <h2 id="base">Quand vous lisez une base PostgreSQL</h2>
     <p>Notre serveur se connecte à votre base avec les identifiants que vous donnez, sur une connexion chiffrée. <mark>Ces identifiants ne sont jamais enregistrés</mark> : ils servent à cette lecture, puis sont oubliés. Tamis ne fait que lire, et seulement la table et les colonnes choisies. La table devient un fichier comme un autre, effacé au bout de 7 jours.</p>
     <h2 id="demande-cle">Quand vous demandez une clé</h2>
@@ -50,7 +54,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <h2 id="contact">Quand vous écrivez à l'auteur</h2>
     <p>La page Contact enregistre votre nom, votre e-mail, votre message et la date, <mark>avec votre accord</mark>, pour vous répondre. Seul l'auteur y a accès. Le message est effacé une fois traité, au plus tard au bout de 60 jours, et n'est pas copié dans les sauvegardes. La réponse, elle, part de la messagerie de l'auteur.</p>
     <h2 id="nouvelles">Quand vous suivez les nouvelles</h2>
-    <p>L'inscription garde votre e-mail et la date, rien d'autre, jusqu'à votre <NuxtLink to="/desinscription">désinscription</NuxtLink>, qui les efface aussitôt. Chaque envoi contient ce lien. L'auteur écrit depuis sa messagerie, sans montrer votre adresse aux autres inscrits et <mark>sans mesurer si vous ouvrez le message</mark>. Si vous recevez ces nouvelles sans les avoir demandées, quelqu'un a donné votre adresse à votre place : la désinscription suffit.</p>
+    <p>L'inscription garde votre e-mail et la date, rien d'autre, jusqu'à votre <NuxtLink to="/desinscription">désinscription</NuxtLink>, qui les efface aussitôt. Chaque envoi contient ce lien. L'envoi part de la boîte Gmail de Tamis, un message par personne, sans montrer votre adresse aux autres inscrits et <mark>sans mesurer si vous ouvrez le message</mark>. Si vous recevez ces nouvelles sans les avoir demandées, quelqu'un a donné votre adresse à votre place : la désinscription suffit.</p>
     <h2>Quand vous lancez l'essai en direct</h2>
     <p>Votre navigateur crée des ventes fictives et les envoie à un serveur hébergé par Railway. Ce serveur reçoit aussi votre adresse IP. Aucune donnée personnelle n'est demandée, et seul le fichier fictif prévu est accepté.</p>
     <h2>Quand vous envoyez un fichier</h2>
@@ -81,6 +85,8 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
       <li>Un cookie nommé <code>tamis-google</code>, seulement si vous passez par Google. Il est chiffré et expire au bout de 10 minutes.</li>
       <li>Un cookie nommé <code>tamis-essai</code>, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.</li>
       <li>Le fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.</li>
+      <li>Votre choix d'économie de données, dans le stockage du navigateur, seulement si vous utilisez l'interrupteur. Il ne nous est jamais envoyé.</li>
+      <li>Une page qui dit « Pas de connexion », gardée pour les moments sans réseau, et rien d'autre. Installer l'application n'ajoute aucune collecte.</li>
       <li>Votre niveau de lecture, simple ou détaillé, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.</li>
     </ul>
     <p>Ces éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.</p>

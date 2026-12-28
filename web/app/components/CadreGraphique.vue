@@ -47,14 +47,14 @@ onBeforeUnmount(() => {
         <p class="muet petit">{{ detail }}</p>
       </div>
       <div class="outils">
-        <button v-if="affiche && !tableau" class="lien" type="button" @click="enregistrer"><span aria-live="polite">{{ image === 'faite' ? 'Image enregistrée' : image === 'echec' ? 'Échec, réessayez' : 'Image' }}</span><span class="cache"> : {{ titre }}</span></button>
-        <button class="lien" type="button" :aria-pressed="tableau" @click="tableau = !tableau">{{ tableau ? 'Voir le graphique' : 'Voir en tableau' }}</button>
+        <button v-if="affiche && !tableau" class="lien" type="button" @click="enregistrer"><span aria-live="polite">{{ image === 'faite' ? $t('Image enregistrée') : image === 'echec' ? $t('Échec, réessayez') : $t('Image') }}</span><span class="cache"> : {{ titre }}</span></button>
+        <button class="lien" type="button" :aria-pressed="tableau" @click="tableau = !tableau">{{ tableau ? $t('Voir le graphique') : $t('Voir en tableau') }}</button>
       </div>
     </div>
-    <CadreTableau v-if="tableau" :nom="`Tableau : ${titre}`" hauteur="440px">
+    <CadreTableau v-if="tableau" :nom="$t('Tableau : {titre}', { titre })" hauteur="440px">
       <table>
         <thead><tr><th v-for="(e, i) in entetes" :key="e" scope="col" :class="{ num: i }">{{ e }}</th></tr></thead>
-        <tbody><tr v-for="(l, i) in lignes()" :key="i"><th scope="row"><button v-if="ouvrir" class="lien" type="button" :aria-label="`${l[0]} : voir les lignes`" @click="ouvrir(i)">{{ l[0] }}</button><template v-else>{{ l[0] }}</template></th><td v-for="(c, j) in l.slice(1)" :key="j" class="num">{{ c }}</td></tr></tbody>
+        <tbody><tr v-for="(l, i) in lignes()" :key="i"><th scope="row"><button v-if="ouvrir" class="lien" type="button" :aria-label="`${l[0]} : ${$t('voir les lignes')}`" @click="ouvrir(i)">{{ l[0] }}</button><template v-else>{{ l[0] }}</template></th><td v-for="(c, j) in l.slice(1)" :key="j" class="num">{{ c }}</td></tr></tbody>
       </table>
     </CadreTableau>
     <div v-else class="graphe"><slot /></div>

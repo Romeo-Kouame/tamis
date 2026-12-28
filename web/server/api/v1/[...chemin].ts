@@ -5,12 +5,12 @@ import { FetchError } from 'ofetch'
 const ID = '[0-9a-f-]{36}'
 const PERMIS: [string, RegExp][] = [
   ['GET', /^me$/],
-  ['POST', /^(session|keys|file-tokens|questions|votes|open-questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits|browser-errors|codes\/check|announcements|followups|goals|password|notices\/(read|mail)|passkeys(\/options|\/login(\/options)?)?)$/],
+  ['POST', /^(session|session\/second|second-factor\/(start|confirm|stop)|schedules|mailings|shared\/comments|keys|file-tokens|questions|votes|open-questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits|browser-errors|codes\/check|announcements|followups|goals|password|notices\/(read|mail)|passkeys(\/options|\/login(\/options)?)?)$/],
   ['DELETE', /^(session|sessions|me)$/],
-  ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts|browser-errors|assistant|overview|announcements|followups|goals|entry|notices)$/],
-  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts|browser-errors|open-questions|recipes|announcements|followups|goals|passkeys)/${ID}|jobs/${ID}/share)$`)],
-  ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|recipe|result|dashboard|share))?$`)],
-  ['POST', new RegExp(`^(jobs/${ID}/(decisions|questions|compare|share|followups|rows|rerun|formulas)|accounts/${ID}/block)$`)],
+  ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts|browser-errors|assistant|overview|announcements|followups|goals|entry|notices|schedules|mailings|second-factor)$/],
+  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts|browser-errors|open-questions|recipes|announcements|followups|goals|passkeys|schedules|mailings)/${ID}|jobs/${ID}/share|jobs/${ID}/comments/${ID})$`)],
+  ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|recipe|result|dashboard|share|comments))?$`)],
+  ['POST', new RegExp(`^(jobs/${ID}/(decisions|questions|compare|share|comments|followups|rows|rerun|formulas)|accounts/${ID}/block|schedules/${ID}/pause)$`)],
 ]
 /* La réponse de l'assistant arrive par morceaux : elle est transmise de même. */
 const AU_FIL = 'questions'
@@ -38,7 +38,6 @@ export default defineEventHandler(async (event) => {
     body = await readRawBody(event) ?? '{}'
     if (body.length > MAX) return repondre(refus(413, 'too_large', 'Demande trop lourde.'))
   }
-  const session = getCookie(event, 'tamis_session')
   try {
     const r = await $fetch.raw<ArrayBuffer | ReadableStream>(`/v1/${chemin}`, {
       baseURL: analyseUrl, method: methode as 'GET', query: methode === 'GET' ? getQuery(event) : undefined, body,
@@ -46,8 +45,7 @@ export default defineEventHandler(async (event) => {
       headers: {
         ...entetesRelais(event, analyseSecret),
         ...(body !== undefined && { 'Content-Type': 'application/json' }),
-        // Une valeur inattendue pourrait glisser un autre cookie : elle n'est pas transmise.
-        ...(session && /^[\w-]{20,200}$/.test(session) && { Cookie: `tamis_session=${session}` }),
+        ...cookieSession(event),
       },
     })
     if (r.status === 502 || r.status === 503) return repondre(refus(503, 'waking', 'Le serveur démarre.'))

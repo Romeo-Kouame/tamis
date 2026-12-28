@@ -28,10 +28,10 @@ const garder = async (nom: string) => {
 }
 const lire = (texte: string | RegExp) => p.getByText(texte).first().waitFor({ timeout: 60_000 })
 
-test('chaque page exécute ses scripts, et aucun autre', async () => {
+test('chaque page exécute ses scripts, aucun autre, et garde le texte reçu', async () => {
   const page = await contexte.newPage(), bloques: string[] = []
-  page.on('console', m => { if (m.text().includes('Content Security Policy')) bloques.push(m.text()) })
-  for (const chemin of ['/', '/demo', '/etude-de-cas', '/partage', '/contact', '/demander-une-cle', '/documentation', '/essai', '/confidentialite', '/connexion', '/nulle-part']) {
+  page.on('console', m => { if (/Content Security Policy|Hydration/.test(m.text())) bloques.push(m.text()) })
+  for (const chemin of ['/', '/demo', '/etude-de-cas', '/partage', '/contact', '/demander-une-cle', '/documentation', '/essai', '/confidentialite', '/connexion', '/etat', '/en', '/en/docs', '/nulle-part']) {
     bloques.length = 0
     await page.goto(SITE + chemin)
     // Nuxt a pris la main : ses propres scripts passent.
@@ -142,7 +142,7 @@ test('du fichier au résultat, avec validation', async () => {
   assert.equal(await p.getByRole('heading', { name: 'Ligne par ligne' }).count(), 0)
   await p.getByRole('button', { name: 'Tout afficher' }).click()
   await p.getByRole('heading', { name: 'Ligne par ligne' }).waitFor()
-  const [image] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: /^Image/ }).first().click()])
+  const [image] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: /^Image\s:/ }).first().click()])
   assert.match(image.suggestedFilename(), /^tamis-.+\.png$/)
   assert.equal(readFileSync(await image.path()).subarray(1, 4).toString(), 'PNG')
   await garder('tableau')

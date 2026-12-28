@@ -2,43 +2,16 @@
    Mêmes variables que parcours.test.ts, qui doit être passé avant. Sans 3D, comme visiteur.test.ts. */
 import assert from 'node:assert/strict'
 import { createServer as serveurHttp, type Server as ServeurHttp } from 'node:http'
-import { createServer, type Server } from 'node:net'
+import type { Server } from 'node:net'
 import { after, before, test } from 'node:test'
 import { type Browser, chromium, type Page } from 'playwright-core'
+import { tenirBoite } from './boite.ts'
 
 const { SITE = 'http://localhost:3111', EMAIL = 'moi@exemple.test', MOT_DE_PASSE = 'mot-de-passe-test' } = process.env
 const AWA = 'awa@exemple.test', KOFFI = 'koffi@gmail.com', MANGUE = 'une mangue bien mûre', PAPAYE = 'une papaye bien mûre'
 let navigateur: Browser, page: Page, boite: Server, google: ServeurHttp
 const erreurs: string[] = [], messages: string[] = []
 
-/* Le strict nécessaire du protocole SMTP. */
-const tenirBoite = () => createServer((prise) => {
-  let texte = '', corps = false
-  prise.write('220 essai\r\n')
-  prise.on('error', () => {})
-  prise.on('data', (d) => {
-    texte += d.toString()
-    if (corps) {
-      if (!texte.endsWith('\r\n.\r\n')) return
-      messages.push(texte)
-      corps = false
-      texte = ''
-      return void prise.write('250 recu\r\n')
-    }
-    for (let fin = texte.indexOf('\r\n'); fin >= 0 && !corps; fin = texte.indexOf('\r\n')) {
-      const ordre = texte.slice(0, fin).toUpperCase()
-      texte = texte.slice(fin + 2)
-      if (ordre.startsWith('EHLO')) prise.write('250-essai\r\n250 AUTH PLAIN\r\n')
-      else if (ordre.startsWith('AUTH')) prise.write('235 ok\r\n')
-      else if (ordre === 'DATA') {
-        corps = true
-        prise.write('354 ok\r\n')
-      }
-      else if (ordre === 'QUIT') prise.end('221 fin\r\n')
-      else prise.write('250 ok\r\n')
-    }
-  })
-})
 /* Google, réduit à ses deux adresses : le choix du compte, puis le jeton. */
 let compteGoogle = KOFFI, refuse = false
 function tenirGoogle() {
@@ -77,7 +50,7 @@ async function onglet() {
   return p
 }
 before(async () => {
-  boite = tenirBoite().listen(2525, '127.0.0.1')
+  boite = tenirBoite(messages)
   google = tenirGoogle().listen(2526, '127.0.0.1')
   navigateur = await chromium.launch({ channel: 'chrome', args: ['--disable-3d-apis'] })
   page = await onglet()

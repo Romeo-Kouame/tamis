@@ -175,7 +175,7 @@ async def create_job(
             except TimeoutError:
                 raise ApiError(408, "too_slow", "L'envoi a pris trop de temps.") from None
             job, created = await run_in_threadpool(
-                _register, shared, client, paths, names, options, idempotency_key
+                register, shared, client, paths, names, options, idempotency_key
             )
     if not created:
         response.status_code = 200
@@ -220,13 +220,14 @@ def _checked(path: Path, name: str | None) -> str:
         raise ApiError(REFUSED.get(error.code, 415), error.code, message) from None
 
 
-def _register(
+def register(
     shared: Services,
     client: Client,
     paths: list[Path],
     names: list[str],
     options: JobOptions,
     idempotency_key: str | None,
+    schedule: UUID | None = None,
 ) -> tuple[Job, bool]:
     several = len(paths) > 1
     if several and options.sheet:
@@ -278,13 +279,14 @@ def _register(
             days = shared.settings.retention_days
             db.execute(
                 "INSERT INTO jobs (id, client_id, mode, objective, ai_enabled, file_name,"
-                " file_format, file_bytes, file_sha256, idempotency_key, request_hash, expires_at)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now() + %s)",
+                " file_format, file_bytes, file_sha256, idempotency_key, schedule_id, request_hash,"
+                " expires_at)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now() + %s)",
                 [
                     id_, client.id, options.mode, options.objective or None, options.ai, name,
                     formats[0], sum(path.stat().st_size for path in paths), sha256.digest(),
-                    idempotency_key,
-                    request_hash, None if days is None else timedelta(days=days),
+                    idempotency_key, schedule, request_hash,
+                    None if days is None else timedelta(days=days),
                 ],
             )  # fmt: skip
             if options.sheet:

@@ -2,4 +2,6 @@
 *.xlsx binary
 *.png binary
 *.woff2 binary
+*.webp binary
+*.mp4 binary
 datasets/*.csv -text

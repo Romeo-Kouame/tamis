@@ -11,7 +11,8 @@ let scene: Awaited<ReturnType<typeof import('~/scene/tamis3d')['creerScene']>> |
 let taille: ResizeObserver | undefined
 let parti = false
 /* Avancement de la lecture, de 0 à 3 : il déplace le grain du repère en bas de l'écran. */
-const ETAPES = ['Le fichier brut', 'Le tri', 'Par produit', 'Par mois']
+const { t } = useLangue()
+const ETAPES = [t('Le fichier brut'), t('Le tri'), t('Par produit'), t('Par mois')]
 const lecture = ref(0)
 const course = () => racine.value!.getBoundingClientRect().height - innerHeight
 const rejoindre = (i: number) => scrollTo({ top: scrollY + racine.value!.getBoundingClientRect().top + course() * i / 3, behavior: calme() ? 'auto' : 'smooth' })
@@ -39,8 +40,8 @@ const pointer = (e: PointerEvent) => {
   const g = scene.pointer(x, y)
   bulle.value = g && {
     x: Math.min(r.width - 130, Math.max(130, x)), y,
-    titre: produits.values[g.produit]!.label + (g.mois === null ? '' : `, ${periode(cube.periods[g.mois]!, cube.period)}`),
-    detail: `${nombre(g.lignes)} ventes, marge ${nombre(total(g.produit, g.mois), marge.unit)}`,
+    titre: t(produits.values[g.produit]!.label) + (g.mois === null ? '' : `, ${periode(cube.periods[g.mois]!, cube.period)}`),
+    detail: t('{n} ventes, marge {marge}', { n: nombre(g.lignes), marge: nombre(total(g.produit, g.mois), marge.unit) }),
   }
 }
 
@@ -66,13 +67,13 @@ onMounted(async () => {
     if (parti) return
     const prete = await creerScene({
       toile: toile.value!, etiquettes: etiquettes.value!, grains: grainsDe(cube), doublons, devant: pire,
-      produits: produits.values.map(v => v.label), mois: cube.periods.map(m => periode(m, cube.period, true)),
+      produits: produits.values.map(v => t(v.label)), mois: cube.periods.map(m => periode(m, cube.period, true)),
       negatif: (p, m) => total(p, m) < 0,
       calme: matchMedia('(prefers-reduced-motion: reduce)').matches,
       cote: () => matchMedia(COTE).matches,
-      basTexte: () => [...textes.value!.children].map((t) => {
-        const fin = t.lastElementChild ?? t
-        return (fin.getBoundingClientRect().bottom - t.getBoundingClientRect().top) / (toile.value?.clientHeight || innerHeight)
+      basTexte: () => [...textes.value!.children].map((bloc) => {
+        const fin = bloc.lastElementChild ?? bloc
+        return (fin.getBoundingClientRect().bottom - bloc.getBoundingClientRect().top) / (toile.value?.clientHeight || innerHeight)
       }),
       affichee: () => { etat.value = 'volume' },
       echec: abandonner,

@@ -114,7 +114,7 @@ def main() -> int:
             wait(API + "/health")
             wait(SITE)
             # L'un après l'autre : ces fichiers se partagent la même base.
-            names = ("parcours", "resultats", "loin", "visiteur", "comptes")
+            names = ("parcours", "resultats", "loin", "visiteur", "comptes", "ensemble")
             files = [f"tests/parcours/{name}.test.ts" for name in names]
             test = [node, "--test", "--test-concurrency=1", *files]
             access = {

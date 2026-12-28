@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /* Une histoire complète sur le jeu de démonstration : tous les nombres sont lus dans ses résultats. */
+const { t } = useLangue()
 useSeoMeta({
-  title: 'Étude de cas : le savon qui coûtait un million',
-  description: 'Un commerce fictif, 1 234 ventes et une question. Comment Tamis nettoie le fichier, trouve le produit qui perd de l\'argent et le prouve.',
+  title: t('Étude de cas : le savon qui coûtait un million'),
+  description: t('Un commerce fictif, 1 234 ventes et une question. Comment Tamis nettoie le fichier, trouve le produit qui perd de l\'argent et le prouve.'),
 })
 const FORMES_SECTIONS: Forme[] = ['fichier', 'entonnoir', 'barres', 'coche', 'balance', 'code']
 const haut = useTemplateRef('haut'), corps = useTemplateRef('corps'), rang = ref(0), enHaut = ref(true)
@@ -33,12 +34,12 @@ const APPLIQUEES = ['duplicates', ...journal.filter(j => /écriture/.test(j.titl
 const refusees = journal.filter(j => j.status === 'refused')
 
 const vue = ref<'montant' | 'marge'>('montant'), garde = ref<number[]>([place])
-const barres = computed(() => [...par(mesures[vue.value])].flatMap(([i, g]) => i === null || i === produit.empty ? [] : [{ i, nom: produit.values[i]!.label, valeur: g.somme }]))
+const barres = computed(() => [...par(mesures[vue.value])].flatMap(([i, g]) => i === null || i === produit.empty ? [] : [{ i, nom: t(produit.values[i]!.label), valeur: g.somme }]))
 const basculer = (i: number) => garde.value = garde.value.includes(i) ? garde.value.filter(x => x !== i) : [...garde.value, i]
 const CHOIX = [
   ['Le code calcule, l\'IA explique', 'L\'IA ne reçoit ni ligne ni chiffre. Elle rédige avec des repères, que le code remplace par les valeurs calculées. Une phrase où elle écrirait un chiffre est rejetée.'],
   ['Un assistant qui cite ses sources', 'La bulle « Une question ? » cherche d\'abord dans la documentation, par mots et par sens, puis une IA rédige à partir des passages trouvés. C\'est un RAG. Sur 32 questions jamais utilisées pour le régler, la bonne source est trouvée plus de 9 fois sur 10.'],
-  ['Aucune conclusion sans test', `${resultatDemo.tests} comparaisons ont été testées ici. Plus on teste, plus le hasard trouve des coïncidences : le seuil est corrigé en conséquence.`],
+  ['Aucune conclusion sans test', t('{n} comparaisons ont été testées ici. Plus on teste, plus le hasard trouve des coïncidences : le seuil est corrigé en conséquence.', { n: resultatDemo.tests })],
   ['Chacun chez soi', 'La base de données elle-même refuse de montrer l\'analyse d\'un autre, même si le code se trompait.'],
   ['Un petit serveur suffit', '500 Mo de mémoire en tout. Chaque analyse tourne dans un processus séparé, avec sa limite de mémoire et de temps.'],
   ['Vérifié à chaque changement', 'Plus de 200 tests automatiques, dont des parcours complets dans un vrai navigateur, avant chaque mise en ligne.'],
@@ -60,14 +61,14 @@ const CHOIX = [
     <div ref="corps" class="corps">
       <section>
         <h2>Un fichier ordinaire, une vraie question</h2>
-        <p>Ce commerce vend six produits dans cinq villes. Son fichier contient un an de ventes, saisies par plusieurs personnes. Sa question : «&nbsp;<mark>{{ resultatDemo.objective }}</mark>&nbsp;»</p>
+        <p>Ce commerce vend six produits dans cinq villes. Son fichier contient un an de ventes, saisies par plusieurs personnes. Sa question : «&nbsp;<mark>{{ t(resultatDemo.objective) }}</mark>&nbsp;»</p>
         <p>À l'œil, rien ne choque. Pourtant, Abidjan y est écrite de trois façons, les dates suivent deux formats et des ventes figurent deux fois. Un total fait dans un tableur serait faux, sans que rien ne le signale.</p>
       </section>
 
       <section>
         <h2>Nettoyer sans rien cacher</h2>
         <p>Tamis propose, le propriétaire décide. Il a accepté ces corrections :</p>
-        <ul class="faites"><li v-for="j in APPLIQUEES" :key="j.id"><strong class="num">{{ nombre(j.count) }}</strong><span>{{ j.title }}</span></li></ul>
+        <ul class="faites"><li v-for="j in APPLIQUEES" :key="j.id"><strong class="num">{{ nombre(j.count) }}</strong><span>{{ t(j.title) }}</span></li></ul>
         <p>Il en a <mark>refusé {{ refusees.length }}</mark>. Des ventes très élevées étaient réelles, et une quantité absente vaut mieux qu'une quantité inventée. Au bout du compte, {{ nombre(flux.received) }} lignes reçues, {{ retirees }} retirées, {{ nombre(resultatDemo.rows) }} analysées.</p>
       </section>
 
@@ -75,9 +76,9 @@ const CHOIX = [
         <h2>Le chiffre d'affaires rassure, la marge alerte</h2>
         <p>Le savon parfumé rapporte {{ nombre(savon.montant, 'fcfa') }} de ventes. Rangez maintenant les mêmes produits par marge.</p>
         <div class="bascule" role="group" aria-label="Mesure affichée">
-          <button v-for="(m, id) in mesures" :key="id" class="btn" :class="{ principal: vue === id }" type="button" :aria-pressed="vue === id" @click="vue = id">{{ m.label }}</button>
+          <button v-for="(m, id) in mesures" :key="id" class="btn" :class="{ principal: vue === id }" type="button" :aria-pressed="vue === id" @click="vue = id">{{ t(m.label) }}</button>
         </div>
-        <CadreGraphique balise="h3" :titre="`${mesures[vue].label} par produit`" detail="Total sur l'année, en FCFA" :entetes="['Produit', mesures[vue].label]" :lignes="() => [...barres].sort((a, b) => b.valeur - a.valeur).map(b => [b.nom, nombre(b.valeur, 'fcfa')])">
+        <CadreGraphique balise="h3" :titre="t(`${mesures[vue].label} par produit`)" detail="Total sur l'année, en FCFA" :entetes="[t('Produit'), t(mesures[vue].label)]" :lignes="() => [...barres].sort((a, b) => b.valeur - a.valeur).map(b => [b.nom, nombre(b.valeur, 'fcfa')])">
           <GrapheBarres :barres="barres" :choix="garde" :ecrire="v => nombre(v, 'fcfa')" @basculer="basculer" />
         </CadreGraphique>
       </section>
@@ -85,8 +86,8 @@ const CHOIX = [
       <section>
         <h2>Une décision, et de quoi la vérifier</h2>
         <blockquote>
-          <p class="constat">{{ decision.title }}</p>
-          <p>{{ decision.evidence }}</p>
+          <p class="constat">{{ t(decision.title) }}</p>
+          <p>{{ t(decision.evidence) }}</p>
           <NiveauConfiance :niveau="decision.confidence" />
         </blockquote>
         <p>Sur l'année, le savon a coûté <mark>{{ nombre(-savon.marge, 'fcfa') }}</mark>. Sans lui, à ventes égales par ailleurs, la marge serait passée de {{ nombre(total(mesures.marge.id), 'fcfa') }} à {{ nombre(sans, 'fcfa') }}.</p>
@@ -96,7 +97,7 @@ const CHOIX = [
       <section>
         <h2>Ce que Tamis ne dit pas</h2>
         <p>Il ne dit pas pourquoi le savon perd de l'argent : prix trop bas, achat trop cher ou promotion. Il ne sait pas non plus si ce savon fait venir des clients qui achètent autre chose. <mark>La décision reste humaine.</mark></p>
-        <p>Il signale aussi ce qu'on ne lui demandait pas. {{ retard.title }}. Rien à voir avec le savon, mais cela mérite un appel au livreur.</p>
+        <p>Il signale aussi ce qu'on ne lui demandait pas. {{ t(retard.title) }}. Rien à voir avec le savon, mais cela mérite un appel au livreur.</p>
       </section>
 
       <section>

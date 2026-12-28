@@ -69,7 +69,7 @@ h3::before { content: counter(temps); font-weight: 800; color: var(--action); }
 li > p { color: var(--gris); }
 .image { display: grid; align-items: end; height: 250px; padding-bottom: 20px; border-bottom: 2px solid var(--action); }
 table { width: 100%; border-collapse: collapse; font: 14px/1.3 var(--mono); }
-th { padding: 0 14px 12px 0; font: 600 14px/1.3 "Atkinson Hyperlegible Next Variable", sans-serif; text-align: left; color: var(--gris); }
+th { padding: 0 14px 12px 0; font: 600 14px/1.3 var(--texte); text-align: left; color: var(--gris); }
 td { padding: 13px 14px 13px 0; border-top: 1px solid var(--trait); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :is(th, td):last-child { padding-right: 0; text-align: right; }
 .faute { background: linear-gradient(var(--s2), var(--s2)) 0 100% / 0 3px no-repeat; transition: background-size .5s var(--sortie) .2s; }
@@ -89,6 +89,7 @@ dd .vide { color: var(--gris); }
 .preuve :deep(rect) { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform .6s var(--sortie) calc(.4s + var(--n) * 60ms); }
 .vu .preuve :deep(rect) { transform: none; }
 @media (max-width: 1100px) { ol { grid-template-columns: minmax(0, 1fr); max-width: 620px; } .image { height: auto; } }
-@media (max-width: 480px) { :is(th, td):first-child { display: none; } }
+/* Avec le menu du propriétaire, la table manque aussi de place sur un petit ordinateur. */
+@media (max-width: 480px), (min-width: 1101px) and (max-width: 1400px) { :is(th, td):first-child { display: none; } }
 @media (max-width: 360px) { table { font-size: 13px; } :is(th, td) { padding-right: 6px; } }
 </style>

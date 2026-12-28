@@ -30,7 +30,7 @@ watch(ouvert, async (o) => {
       <div class="texte">
         <h2 id="titre-cookies" ref="titre" tabindex="-1">Acceptez-vous les cookies ?</h2>
         <p>Avec votre accord, Tamis <mark>compte ses visites</mark>. Pas de publicité, et rien sur vos fichiers. Ceux qui font marcher la connexion et l'essai restent toujours actifs. <NuxtLink to="/confidentialite#cookies">En savoir plus</NuxtLink></p>
-        <p v-if="choix" class="petit muet">Votre choix actuel : {{ choix === 'oui' ? 'accepté' : 'refusé' }}.</p>
+        <p v-if="choix" class="petit muet">Votre choix actuel : {{ choix === 'oui' ? $t('accepté') : $t('refusé') }}.</p>
       </div>
       <div class="reponses">
         <button class="btn non" type="button" @click="repondre('non')">Refuser</button>

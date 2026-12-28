@@ -252,7 +252,7 @@ test('une décision suivie est mesurée dans le fichier suivant, puis oubliée',
 
 test('un lien partagé s\'ouvre sans compte, en lecture seule, puis se coupe', async () => {
   await p.goto(`${SITE}/analyses/${analyses[1]}`)
-  await p.getByRole('button', { name: 'Partager' }).click()
+  await p.getByRole('button', { name: 'Partager', exact: true }).click()
   await p.getByText(/seront lisibles/).waitFor() // les colonnes visibles sont annoncées avant
   await p.getByRole('button', { name: 'Créer le lien' }).click()
   const lien = await p.locator('.secret code').innerText()

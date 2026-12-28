@@ -355,3 +355,7 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 7. **Un objectif se lit sans couleur** : « Atteint » ou « Pas atteint » en toutes lettres, un signe différent, une barre avec son repère.
 8. **Conseiller sans décider** : pour réunir des fichiers, la meilleure façon est cochée et marquée « Conseillé ». Rien ne part sans un clic.
 9. **Prévenir la personne** : le propriétaire lit le message avant de l'envoyer. Chez elle, la cloche porte un nombre en citron, et l'avis neuf un contour, jamais la couleur seule.
+10. **Une langue, un endroit** : « EN » et « FR » tiennent toujours la même place, à côté du thème. L'autre langue s'écrit dans sa propre langue : « Read in English ».
+11. **La vidéo attend** : une image et un bouton ; rien ne se charge avant le clic. Elle n'a pas de son, ses sous-titres et son texte sont toujours là.
+12. **Dire l'état sans couleur seule** : un signe et un mot (« En service », « En panne »). Un jour raté est aussi plus petit que les autres.
+13. **Moins lourd, pas moins bien** : en économie de données, les dessins et les polices disparaissent ; aucune fonction ne manque.

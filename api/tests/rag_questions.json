@@ -358,5 +358,33 @@
    "fiche#présenter-un-résultat-en-réunion",
    "01-PRD#f16-mode-présentation"
   ]
+ },
+ {
+  "question": "Je peux relancer la même analyse tous les lundis ?",
+  "sources": [
+   "fiche#planifier-une-analyse-automatique-chaque-semaine",
+   "01-PRD#f37-partager-et-être-prévenu"
+  ]
+ },
+ {
+  "question": "Vous m'envoyez un mail quand c'est fini ?",
+  "sources": [
+   "fiche#recevoir-un-e-mail-quand-lanalyse-est-prête",
+   "01-PRD#f37-partager-et-être-prévenu"
+  ]
+ },
+ {
+  "question": "Is there an English version ?",
+  "sources": [
+   "fiche#site-en-anglais-application-à-installer-et-connexion-lente",
+   "01-PRD#f38-un-site-pour-plus-de-monde"
+  ]
+ },
+ {
+  "question": "Ça ne répond plus, votre site est en panne ?",
+  "sources": [
+   "fiche#savoir-si-tamis-est-en-panne",
+   "fiche#le-site-est-lent-ou-ne-répond-pas"
+  ]
  }
 ]

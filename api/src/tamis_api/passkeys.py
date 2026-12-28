@@ -88,7 +88,8 @@ def entry(request: Request, member: Member, shared: Shared) -> Entry:
             [member.id, digest(request.cookies.get(COOKIE, ""))],
         ).fetchall()[0]["n"]
         choices = db.execute(
-            "SELECT password_hash IS NOT NULL AS has_password, mail_notices FROM clients"
+            "SELECT password_hash IS NOT NULL AS has_password, mail_notices, mail_jobs"
+            " FROM clients"
             " WHERE id = %s",
             [member.id],
         ).fetchall()[0]

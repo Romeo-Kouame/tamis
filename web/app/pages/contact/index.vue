@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { Send } from '@lucide/vue'
 
-useSeoMeta({ title: 'Contact', description: 'Une question, une idée ou un problème avec Tamis ? Écrivez à son auteur, il lit chaque message et répond par e-mail.' })
+const { t, l } = useLangue()
+useSeoMeta({ title: t('Contact'), description: t('Une question, une idée ou un problème avec Tamis ? Écrivez à son auteur, il lit chaque message et répond par e-mail.') })
 const { occupe, dort, souci, envoyer } = useEnvoi('messages', 'Vérifiez votre e-mail, et écrivez un message de dix caractères au moins.')
 const nom = ref(''), email = ref(''), message = ref(''), accord = ref(false), piege = ref('')
 async function partir() {
   if (await envoyer({ name: nom.value.trim(), email: email.value.trim(), body: message.value.trim(), consent: accord.value, website: piege.value }))
-    await navigateTo('/contact/merci', { replace: true })
+    await navigateTo(l('/contact/merci'), { replace: true })
 }
 </script>
 
@@ -25,12 +26,12 @@ async function partir() {
           <label class="champ">Votre nom<input v-model="nom" type="text" name="name" autocomplete="name" required maxlength="60"></label>
           <label class="champ">Votre e-mail<input v-model="email" type="email" name="email" autocomplete="email" required maxlength="254"></label>
         </div>
-        <label class="champ">Votre message<textarea v-model="message" name="message" rows="7" required minlength="10" maxlength="2000" /><span class="aide num">{{ message.length }} sur 2 000</span></label>
+        <label class="champ">Votre message<textarea v-model="message" name="message" rows="7" required minlength="10" maxlength="2000" /><span class="aide num">{{ message.length }} / 2 000</span></label>
         <!-- Piège à robots : invisible, et hors du parcours au clavier. -->
         <label class="piege" aria-hidden="true">Site web<input v-model="piege" type="text" name="website" tabindex="-1" autocomplete="off"></label>
         <label class="accord"><input v-model="accord" type="checkbox" required><span>J'accepte que mon nom, mon e-mail et mon message servent à me répondre. Ils sont effacés après la réponse, au plus tard au bout de 60 jours. <NuxtLink to="/confidentialite#contact">En savoir plus</NuxtLink></span></label>
         <AvisErreur v-model="souci" />
-        <button class="btn principal envoi" :class="{ parti: occupe }" type="submit" :disabled="occupe"><Send :size="20" :stroke-width="1.75" aria-hidden="true" />{{ dort ? 'Démarrage du serveur…' : occupe ? 'Envoi…' : 'Envoyer le message' }}</button>
+        <button class="btn principal envoi" :class="{ parti: occupe }" type="submit" :disabled="occupe"><Send :size="20" :stroke-width="1.75" aria-hidden="true" />{{ dort ? t('Démarrage du serveur…') : occupe ? t('Envoi…') : t('Envoyer le message') }}</button>
       </form>
       <aside aria-labelledby="titre-avant">
         <h2 id="titre-avant">Peut-être plus rapide</h2>

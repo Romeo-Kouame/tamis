@@ -76,7 +76,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.aide { position: fixed; inset: 0 auto auto 0; width: max-content; max-width: min(380px, calc(100vw - 24px)); margin: 0; padding: 14px 18px 16px; border: 1px solid var(--champ); border-radius: 14px; background: var(--surface); color: var(--encre); font: 400 15px/1.5 "Atkinson Hyperlegible Next Variable", sans-serif; }
+.aide { position: fixed; inset: 0 auto auto 0; width: max-content; max-width: min(380px, calc(100vw - 24px)); margin: 0; padding: 14px 18px 16px; border: 1px solid var(--champ); border-radius: 14px; background: var(--surface); color: var(--encre); font: 400 15px/1.5 var(--texte); }
 .aide:popover-open { display: grid; gap: 6px; animation: vient-aide .16s ease-out; }
 strong { color: var(--action); }
 p { text-align: left; hyphens: manual; }

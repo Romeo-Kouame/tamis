@@ -22,6 +22,8 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 | `/demander-une-cle`, `/demander-une-cle/merci` | Demande de clé, puis remerciement | Public |
 | `/contact`, `/contact/merci` | Écrire à l'auteur, puis remerciement | Public |
 | `/desinscription` | Ne plus recevoir les nouvelles | Public |
+| `/etat` | État du service et contrôles des 30 derniers jours | Public |
+| `/en`, `/en/case-study`, `/en/docs`, `/en/contact`, `/en/status` | Les pages publiques en anglais | Public |
 | `/partage` | Résultat ouvert par un lien, en lecture seule | Qui a le lien |
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales | Public |
 | `/connexion` | Connexion | Public |
@@ -40,7 +42,9 @@ Ce document décrit les écrans et ce qui se passe après chaque action. L'appar
 **Menu public** : Démo, Étude de cas, Documentation, Contact, Connexion.
 **Menu du propriétaire** : Tableau de bord, Analyses, Comptes, Clés API, Messages. « Comparer » et « Décisions suivies » s'ouvrent depuis Analyses. Sur ordinateur, dans ses pages privées, ce menu passe dans une barre sur le côté, avec Suivi, « Voir le site » et « Nouvelle analyse ».
 **Menu d'un compte** : Analyses, Suivi, Démo. À droite, dans cet ordre : « Nouvelle analyse », le thème, la cloche des avis et, tout au bout, la pastille du compte. Elle ouvre l'adresse, le nombre d'analyses restantes, « Mon compte » et « Déconnexion ». « Comparer » n'a pas d'onglet : il s'ouvre depuis la page Analyses dès que deux analyses sont terminées, et depuis chaque résultat.
-**Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas.
+**Pied de page** : inscription aux nouvelles, puis tout le site rangé en trois groupes (Découvrir, Utiliser, Informations). La page de connexion n'en a pas. On y trouve aussi « Économie de données », « Installer l'application » quand le navigateur le permet, et l'autre langue.
+
+**Langue** : « EN », en haut, ouvre la même page en anglais ; « FR » revient. Depuis une page sans traduction, « EN » mène à l'accueil anglais.
 
 **Annonce** : un bandeau sous le menu de toutes les pages, quand le propriétaire en a publié une. « Fermer » la fait disparaître sur cet appareil ; la suivante s'affichera.
 
@@ -166,7 +170,16 @@ Présent sur toutes les pages, sauf la connexion.
 | Situation | Résultat |
 |---|---|
 | Lien valable | Décisions, tableau de bord et qualité, sans export ni question |
+| Commentaires permis | Un nom, un texte, « Envoyer le commentaire ». Les réponses de la personne qui partage sont marquées |
 | Lien expiré, coupé ou incomplet | « Ce lien ne fonctionne plus », avec quoi faire |
+
+### 3.9 État du service
+
+| Situation | Résultat |
+|---|---|
+| Ouverture | Chaque partie est interrogée : site, serveur, base, IA, e-mails |
+| Le serveur dort | « Se réveille », puis la page regarde à nouveau toute seule |
+| Les 30 derniers jours | Un carré par jour : réussi, raté, ou aucun contrôle |
 
 ## 4. Écrans privés
 
@@ -185,6 +198,8 @@ Chacun ne voit que ses propres analyses. Le propriétaire ne voit ni celles des 
 | Clic sur une ligne | Ouvre l'analyse à l'étape où elle se trouve |
 | « Supprimer » | Demande confirmation, puis efface l'analyse et ses fichiers |
 | Analyse expirée | Reste visible avec la mention « Expirée » ; elle ne s'ouvre plus |
+| « Planifier une analyse » | Lien Google Sheets, nom, jour, question. La feuille est lue une fois pour vérifier ; la première analyse part au jour choisi |
+| « Mettre en pause », « Reprendre », « Supprimer » | Sur chaque planification. Une feuille illisible est signalée, avec la raison |
 
 ### 4.2 Nouvelle analyse
 
@@ -342,7 +357,8 @@ Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une 
 |---|---|
 | « Répondre » | Ouvre la messagerie du propriétaire, avec le message d'origine |
 | « Effacer » | Confirmation, puis suppression définitive |
-| « Copier les adresses », « Copier le modèle de message » | Prêts à coller dans la messagerie, adresses en copie cachée ; le modèle contient le lien de désinscription |
+| « M'envoyer un essai » | L'annonce part vers l'adresse du propriétaire seulement |
+| « Envoyer à … personnes » | Confirmation, puis un e-mail par personne. Une barre montre l'avancée ; un envoi coupé peut reprendre |
 | Questions de l'assistant | Réponses des 30 derniers jours, votes, passages à corriger, puis les questions transmises, à effacer une fois traitées |
 | Erreurs du site : « Copier le détail » | De quoi demander la correction |
 | Erreurs du site : « Effacer » | Retire la ligne ; si l'erreur revient, elle compte comme nouvelle |
@@ -390,6 +406,8 @@ Première page du propriétaire après sa connexion.
 | « Ajouter une clé » | L'appareil demande l'empreinte, le visage ou son code ; la clé s'ajoute à la liste, avec « Retirer » |
 | Cloche, dans l'en-tête | Compte les avis non lus ; l'ouvrir les montre et les marque comme lus |
 | « Changer » ou « Choisir », sur la ligne « Mot de passe » | Demande l'ancien s'il existe, puis le nouveau. Les autres appareils sont déconnectés |
+| « E-mails sur mes analyses » | Cochée : un e-mail quand une analyse est prête, et avant son effacement |
+| « Activer », sur « Double vérification » (propriétaire) | Mot de passe, code à scanner, code à six chiffres, puis les codes de secours à garder |
 | « Avis par e-mail », dans Préférences | Décochée, les avis n'arrivent plus que dans l'espace |
 | « Déconnecter », sur la ligne « Autres appareils » | Ferme toutes les autres sessions ; celle-ci reste ouverte |
 | « Supprimer mon compte », dans la « Zone dangereuse », tout en bas | Il faut recopier « supprimer » pour confirmer. Effacement immédiat et retour à l'accueil |
@@ -433,6 +451,15 @@ L'onglet se place entre « Tableau de bord » et « Et si ? ». Une question san
 | « Fixer un objectif », en haut du tableau de bord | Mesure, durée, sens, chiffre. Le niveau actuel est rappelé |
 | Fichier suivant | Les objectifs du même nom sont mesurés. Les autres sont comptés, pas affichés |
 | Résultat partagé | Ni objectif, ni « Modifier » |
+
+### 4.12 Prévenir et partager
+
+| Action ou situation | Résultat |
+|---|---|
+| « Me prévenir par e-mail », pendant l'analyse | L'accord est gardé pour les suivantes ; la page peut être fermée |
+| « Image », sur un résultat | L'image se dessine, puis « Partager » ou « Enregistrer » |
+| « Partager », avec les commentaires cochés | Qui a le lien peut écrire. Un avis arrive dans l'espace |
+| Glisser vers la gauche ou la droite, au doigt | Partie suivante ou précédente du résultat |
 
 ## 5. Parcours par API
 

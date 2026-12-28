@@ -1,15 +1,16 @@
 <script setup lang="ts">
+const { t, l, en } = useLangue()
 useSeoMeta({
-  title: 'Des données brutes aux décisions justifiées',
-  description: 'Donnez un fichier et une question. Tamis nettoie, analyse et recommande, en montrant chaque correction et chaque preuve.',
+  title: t('Des données brutes aux décisions justifiées'),
+  description: t('Donnez un fichier et une question. Tamis nettoie, analyse et recommande, en montrant chaque correction et chaque preuve.'),
 })
 useHead({
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Tamis', 'url': SITE, 'inLanguage': 'fr',
+      '@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Tamis', 'url': SITE + l('/').replace(/^\/$/, ''), 'inLanguage': en.value ? 'en' : 'fr',
       'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'isAccessibleForFree': true,
-      'description': 'Nettoie un fichier de données, l\'analyse et recommande des décisions avec leurs preuves.',
+      'description': t('Nettoie un fichier de données, l\'analyse et recommande des décisions avec leurs preuves.'),
       'author': { '@type': 'Person', 'name': 'Romeo Kouame' },
     }),
   }],
@@ -21,7 +22,7 @@ const prouver = () => navigateTo({ path: '/demo', query: { vue: 'tableau', m: de
 
 /* Le code met ces valeurs à la place des repères de l'IA. Elles viennent du résultat de la démo. */
 const constat = resultatDemo.findings.find(f => f.id === decision.finding)!
-const REFERENCES = constat.figures.slice(0, 3).map((f, i) => ({ nom: `r${i + 1}`, quoi: f.label, valeur: f.text }))
+const REFERENCES = constat.figures.slice(0, 3).map((f, i) => ({ nom: `r${i + 1}`, quoi: t(f.label), valeur: t(f.text) }))
 const valeurs = ref(false)
 const APPEL = `curl ${API}/v1/jobs \\
   -H "Authorization: Bearer $TAMIS_CLE" \\
@@ -53,6 +54,14 @@ const APPEL = `curl ${API}/v1/jobs \\
       </div>
     </SceneTamis>
 
+    <section class="bloc w film s-monte">
+      <div class="intro">
+        <h2>Soixante secondes pour comprendre</h2>
+        <p>D'un fichier de ventes mal tenu à une décision vérifiable, sans une seule formule.</p>
+      </div>
+      <VideoTamis />
+    </section>
+
     <section class="bloc w s-monte">
       <div class="intro">
         <h2>La décision contient sa preuve</h2>
@@ -67,14 +76,14 @@ const APPEL = `curl ${API}/v1/jobs \\
           <h2>Le code calcule, l'IA explique</h2>
           <p>Une IA peut se tromper en recopiant un chiffre. Dans Tamis, <mark>elle n'en écrit aucun</mark> : elle place des repères, et le code y met les valeurs qu'il a calculées.</p>
           <button class="btn" type="button" :aria-pressed="valeurs" @click="valeurs = !valeurs">
-            {{ valeurs ? 'Revoir le texte de l\'IA' : 'Insérer les valeurs calculées' }}
+            {{ valeurs ? t('Revoir le texte de l\'IA') : t('Insérer les valeurs calculées') }}
           </button>
         </div>
         <div class="preuve">
           <p class="phrase" aria-live="polite">
             Le savon parfumé se vend à perte :
             <span v-for="(r, i) in REFERENCES" :key="r.nom">
-              <span class="repere" :class="{ rempli: valeurs }" :style="{ '--n': i }"><Transition name="valeur" mode="out-in"><span :key="String(valeurs)">{{ valeurs ? r.valeur : `\{\{${r.nom}\}\}` }}</span></Transition></span>{{ [' de marge par vente en moyenne, contre ', ' pour les autres produits. Ce constat porte sur ', ' ventes.'][i] }}
+              <span class="repere" :class="{ rempli: valeurs }" :style="{ '--n': i }"><Transition name="valeur" mode="out-in"><span :key="String(valeurs)">{{ valeurs ? r.valeur : `\{\{${r.nom}\}\}` }}</span></Transition></span>{{ [t(' de marge par vente en moyenne, contre '), t(' pour les autres produits. Ce constat porte sur '), t(' ventes.')][i] }}
             </span>
           </p>
           <dl>
@@ -161,6 +170,7 @@ code { font-family: var(--mono); color: var(--action); margin-right: 8px; }
 .appel { --marque: #ffffff2b; background: radial-gradient(56% 66% at 78% 50%, var(--lueur), transparent 76%), var(--indigo); color: #fff; }
 .appel .w { display: grid; justify-items: start; gap: 20px; padding-block: clamp(64px, 9vw, 120px); }
 .appel h2 { font-size: clamp(36px, 6vw, 80px); }
+.appel .btn { align-self: start; }
 .appel p { max-width: 52ch; font-size: 18px; color: #dfe2ff; }
 /* Sur ordinateur : titres à gauche, texte à droite, et le bilan de la démo à côté du dernier appel. */
 @media (min-width: 1000px) {

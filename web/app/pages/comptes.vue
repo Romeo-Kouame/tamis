@@ -106,7 +106,7 @@ async function supprimer() {
 .chiffres { display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 8vw, 120px); }
 dt { color: var(--gris); }
 dd { font: 800 clamp(36px, 4vw, 60px)/1.1 var(--titres); }
-small { color: var(--gris); font: 400 18px/1 "Atkinson Hyperlegible Next Variable", sans-serif; }
+small { color: var(--gris); font: 400 18px/1 var(--texte); }
 .jauge { display: block; height: 6px; margin-top: 8px; overflow: hidden; border-radius: 3px; background: var(--trait); }
 .jauge i { display: block; height: 100%; background: var(--s1); transform-origin: left; }
 section { display: grid; justify-items: start; gap: 20px; }

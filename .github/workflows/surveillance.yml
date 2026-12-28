@@ -51,6 +51,37 @@ jobs:
           # Une clé bien formée mais inconnue : l'API doit interroger la base pour la refuser.
           controler base "Base" 401 "$API/v1/me" --header "Authorization: Bearer tamis_$(printf '0%.0s' {1..43})"
           exit "$panne"
+      # Pendant une panne, l'API ne peut rien noter : le contrôle attend dans la réserve de GitHub et part avec le suivant.
+      - name: Reprendre les contrôles restés en attente
+        if: always()
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: attente.json
+          key: controles-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: controles-
+      - name: Noter ce contrôle pour la page « État du service »
+        if: always()
+        continue-on-error: true
+        env:
+          JETON: ${{ secrets.MAINTENANCE_TOKEN }}
+        run: |
+          rate() { grep --quiet "^$1 " pannes.txt 2>/dev/null && echo false || echo true; }
+          [ -s attente.json ] || echo '[]' > attente.json
+          jq --compact-output --arg at "$(date --utc +%FT%TZ)" --argjson site "$(rate site)" \
+            --argjson api "$(rate api)" --argjson base "$(rate base)" \
+            '(. + [{$at, $site, $api, $base}])[-60:]' attente.json > tous.json
+          jq --compact-output '{checks: .}' tous.json > envoi.json
+          code=$(printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
+            curl --config - --silent --output /dev/null --write-out '%{http_code}' --max-time 60 \
+              --header 'Content-Type: application/json' --data @envoi.json "$API/v1/maintenance/checks") || true
+          echo "Contrôle noté : réponse $code"
+          if [ "$code" = 204 ]; then echo '[]' > attente.json; else mv tous.json attente.json; fi
+      - name: Garder ce qui n'a pas pu être noté
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: attente.json
+          key: controles-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Panne simulée
         id: essai
         continue-on-error: true

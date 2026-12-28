@@ -30,7 +30,7 @@ onBeforeUnmount(() => clearTimeout(minuteur))
 <template>
   <button ref="bouton" class="copier" type="button" @click="copier">
     <span class="signe" aria-hidden="true"><Copy :size="18" :stroke-width="1.75" :class="{ vu: etat !== 'fait' }" /><Check :size="18" :stroke-width="2.25" :class="{ vu: etat === 'fait' }" /></span>
-    <span aria-live="polite">{{ etat === 'fait' ? 'Copié' : etat === 'echec' ? 'Copie refusée : sélectionnez le texte' : nom }}</span>
+    <span aria-live="polite">{{ etat === 'fait' ? $t('Copié') : etat === 'echec' ? $t('Copie refusée : sélectionnez le texte') : $t(nom) }}</span>
   </button>
 </template>
 

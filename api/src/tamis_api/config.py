@@ -19,6 +19,7 @@ class Settings:
     relay_secret: str = field(repr=False)
     ip_hash_secret: str = field(repr=False)
     web_origin: str
+    mail_url: str = ""  # route du site qui envoie les e-mails ; vide : aucun e-mail
     maintenance_token: str = field(default="", repr=False)  # vide : purge et sauvegarde refusées
     backup_public_key: str = ""
     online: bool = False
@@ -46,12 +47,14 @@ class Settings:
                 "access_key": _required("S3_ACCESS_KEY"),
                 "secret_key": _required("S3_SECRET_KEY"),
             }
+        origin = os.environ.get("WEB_ORIGIN", "http://localhost:3000").rstrip("/")
         return cls(
             database_api=_required("DATABASE_URL_API"),
             database_system=_required("DATABASE_URL_SYSTEM"),
             relay_secret=_required("RELAY_SECRET"),
             ip_hash_secret=_required("IP_HASH_SECRET"),
-            web_origin=os.environ.get("WEB_ORIGIN", "http://localhost:3000"),
+            web_origin=origin,
+            mail_url=f"{origin}/api/courrier",
             maintenance_token=os.environ.get("MAINTENANCE_TOKEN", "").strip(),
             backup_public_key=os.environ.get("BACKUP_PUBLIC_KEY", "").strip(),
             online=online,

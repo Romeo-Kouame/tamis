@@ -6,7 +6,7 @@ const { faits } = defineProps<{ faits: Fait[] }>()
 <template>
   <dl class="faits">
     <div v-for="f in faits" :key="f.nom">
-      <dt>{{ f.nom }}<span v-if="f.suite" class="muet">{{ f.suite }}</span></dt>
+      <dt>{{ $t(f.nom) }}<span v-if="f.suite" class="muet">{{ $t(f.suite) }}</span></dt>
       <dd class="num"><NombreAnime :valeur="f.valeur" :ecrire="v => nombre(Math.round(v))" /></dd>
     </div>
   </dl>
