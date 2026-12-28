@@ -95,17 +95,19 @@ La démo, sur des ventes fictives, est ouverte à tous, sans compte ni inscripti
 ## Analyser son propre fichier
 page: /connexion
 
-Il y a deux façons d'analyser son propre fichier. Depuis le site : ouvrir un compte avec son e-mail, sur la page Connexion, puis envoyer ou téléverser le fichier ; 5 analyses par jour. Depuis un programme : demander une clé d'API gratuite, que l'auteur donne à la main par e-mail ; 20 analyses par jour. Si la page Connexion ne propose pas de recevoir un code, les comptes sont fermés pour le moment : il reste la clé d'API.
+Il y a deux façons d'analyser son propre fichier. Depuis le site : ouvrir un compte avec son e-mail, sur la page Connexion, puis envoyer ou téléverser le fichier ; 5 analyses par jour. Depuis un programme : demander une clé d'API gratuite, que l'auteur donne à la main par e-mail ; 20 analyses par jour. Si la page Connexion ne propose pas de créer un compte, les comptes sont fermés pour le moment : il reste la clé d'API.
 
 ## Créer un compte, s'inscrire, se connecter
 page: /connexion
 
-On crée un compte sur la page Connexion, avec une adresse e-mail : Tamis y envoie un code à 6 chiffres, à recopier sur la page, et un lien qui évite de le recopier. Il n'y a ni mot de passe, ni numéro de téléphone. La première fois, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents. Si la page ne propose pas de code, les comptes sont fermés pour le moment.
+On crée un compte sur la page Connexion, bouton « Créer un compte », avec une adresse e-mail : Tamis y envoie un code à 6 chiffres, à recopier sur la page, et un lien qui évite de le recopier. On choisit ensuite un mot de passe de 10 caractères au moins. Aucun numéro de téléphone n'est demandé. Il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents. Si la page ne propose pas de créer un compte, les comptes sont fermés pour le moment.
 
 ## Revenir sur son compte, rester connecté
 page: /connexion
 
-On reste connecté 90 jours, prolongés à chaque visite. Au retour, la page Connexion propose un seul bouton, « Continuer ». On peut entrer avec un code reçu par e-mail, avec une clé d'accès, c'est-à-dire l'empreinte, le visage ou le code de son téléphone ou de son ordinateur, ou avec son compte Google si la page montre ce bouton. La même adresse ouvre toujours le même compte. Sur un appareil partagé, décochez « Rester connecté sur cet appareil ». La page Mon compte permet de retirer une clé d'accès et de déconnecter ses autres appareils.
+Pour se reconnecter, l'adresse e-mail et le mot de passe suffisent. L'adresse est déjà écrite sur un appareil connu. On reste connecté 90 jours, prolongés à chaque visite. On peut aussi entrer avec une clé d'accès, c'est-à-dire l'empreinte, le visage ou le code de son téléphone ou de son ordinateur, ou avec son compte Google si la page montre ce bouton. La même adresse ouvre toujours le même compte. Sur un appareil partagé, décochez « Rester connecté sur cet appareil ». La page Mon compte permet de retirer une clé d'accès et de déconnecter ses autres appareils.
+
+Mot de passe oublié, ou pas encore choisi : « Mot de passe oublié ? » envoie un code par e-mail, puis on en choisit un nouveau. Pour le changer sans l'avoir oublié : page Mon compte, rubrique Connexion.
 
 ## Code de connexion non reçu
 page: /connexion
@@ -135,7 +137,7 @@ Fichier CSV, TSV, Excel .xlsx, LibreOffice .ods ou JSON de 10 Mo, 200 colonnes e
 ## Nombre d'analyses par jour
 page: /conditions
 
-5 analyses par jour avec un compte, 20 par jour avec une clé d'API. Tous les comptes réunis ont aussi une limite commune de 30 par jour. Le compteur repart à minuit, heure UTC. Supprimer une analyse ne rend pas de crédit.
+5 analyses par jour avec un compte, 20 par jour avec une clé d'API, sauf si l'auteur a fixé un autre nombre. Tous les comptes réunis ont aussi une limite commune, 30 par jour au départ. Le compteur repart à minuit, heure UTC. Supprimer une analyse ne rend pas de crédit. L'auteur peut donner plus d'analyses à un compte, à demander depuis la page Contact ; la personne reçoit un avis dans son espace et par e-mail.
 
 ## Téléphone et application mobile
 page: /demo

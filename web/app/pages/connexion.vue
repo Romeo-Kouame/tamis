@@ -1,36 +1,41 @@
 <script setup lang="ts">
 /* Une page nue : ni pied de page, ni bouton flottant. Rien ne recouvre le formulaire.
-   Un visiteur entre avec un code ou un lien reçus par e-mail, avec Google, ou avec une clé d'accès ; le propriétaire garde son mot de passe.
-   Qui revient sur le même appareil retrouve sa façon d'entrer, en un clic. */
+   Qui a un compte entre avec son adresse et son mot de passe, et l'adresse est déjà écrite sur un appareil connu. Le code par e-mail
+   ne sert qu'à ouvrir un compte ou à choisir un mot de passe. Google et la clé d'accès évitent même le mot de passe. */
 import { Fingerprint, RotateCw } from '@lucide/vue'
 
 definePageMeta({ nu: true })
-useSeoMeta({ title: 'Connexion', description: 'Ouvrez votre espace Tamis avec votre adresse e-mail.', robots: 'noindex' })
+useSeoMeta({ title: 'Connexion', description: 'Ouvrez votre espace Tamis avec votre adresse e-mail et votre mot de passe.', robots: 'noindex' })
 const compte = useCompte(), route = useRoute(), ouverts = useOuverts(), google = useGoogle(), { appeler, patienter } = useApi(), cles = useCles()
-type Etape = 'email' | 'connu' | 'lien' | 'google' | 'code' | 'regles' | 'motdepasse' | 'cle'
-const choisie = ref<Etape>('email')
-const etape = computed<Etape>(() => ouverts.value === false && ['email', 'connu'].includes(choisie.value) ? 'motdepasse' : choisie.value)
+type Etape = 'entrer' | 'inscrire' | 'oubli' | 'code' | 'lien' | 'google' | 'regles' | 'nouveau'
+const etape = ref<Etape>('entrer')
 const email = ref(''), code = ref(''), motDePasse = ref(''), accord = ref(false), rester = ref(route.query.rester !== '0')
-const occupe = ref(false), dort = ref(false), souci = ref(''), attente = ref(0), renvoye = ref(false)
-const connu = ref<Connu | null>(null), empreinte = ref(false), parGoogle = ref(false)
+const occupe = ref(false), dort = ref(false), souci = ref(''), attente = ref(0), renvoye = ref(false), rate = ref(false)
+const connu = ref<Connu | null>(null), empreinte = ref(false), parGoogle = ref(false), dejaUn = ref(false)
 const forme = useTemplateRef('forme')
+/* Sur un réseau lent, on tape avant que la page soit prête : ce qui est déjà écrit reste. */
+if (import.meta.client && useNuxtApp().isHydrating) {
+  const deja = (nom: string) => document.querySelector<HTMLInputElement>(`form.verre input[name=${nom}]`)?.value ?? ''
+  email.value = deja('email')
+  motDePasse.value = deja('password')
+}
 const entrer = () => navigateTo(adresseInterne(route.query.suite, compte.value?.kind === 'owner' ? '/tableau-de-bord' : undefined), { replace: true })
 const versGoogle = computed(() => `/api/google/depart?${new URLSearchParams({ ...(typeof route.query.suite === 'string' && { suite: route.query.suite }), ...(!rester.value && { rester: '0' }) })}`)
-/* Le premier champ vide de l'étape reçoit le clavier. */
+/* Le premier champ vide de l'étape reçoit le clavier : le mot de passe, quand l'adresse est déjà là. */
 async function viser() {
   await nextTick()
   forme.value?.querySelector<HTMLInputElement>('input:invalid')?.focus()
 }
 function aller(e: Etape) {
-  choisie.value = e
-  renvoye.value = false
-  souci.value = ''
+  etape.value = e
+  renvoye.value = rate.value = false
+  souci.value = motDePasse.value = ''
   void viser()
 }
 
 const RETOURS: Record<string, string> = {
-  annule: 'Vous avez quitté Google avant la fin. Recommencez, ou entrez votre e-mail.',
-  panne: 'La connexion avec Google n\'a pas abouti. Recommencez, ou entrez votre e-mail.',
+  annule: 'Vous avez quitté Google avant la fin. Recommencez, ou entrez avec votre mot de passe.',
+  panne: 'La connexion avec Google n\'a pas abouti. Recommencez, ou entrez avec votre mot de passe.',
   code: 'Google ne gère pas lui-même cette adresse. Un code par e-mail confirmera qu\'elle est à vous.',
 }
 /* Déjà connecté ? Cet appel réveille aussi le serveur pendant la saisie. */
@@ -40,24 +45,21 @@ onMounted(async () => {
   if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
   empreinte.value = clePossible()
   connu.value = lireConnu()
-  if (/^\d{6}$/.test(lien.get('code') ?? '') && lien.get('email')) {
-    email.value = lien.get('email')!
+  email.value = lien.get('email') ?? (email.value || connu.value?.email || '')
+  if (/^\d{6}$/.test(lien.get('code') ?? '') && email.value) {
     code.value = lien.get('code')!
-    choisie.value = 'lien'
+    etape.value = 'lien'
   }
   else if (retour === 'ok') {
     parGoogle.value = true
-    choisie.value = 'google'
+    etape.value = 'google'
     return void envoyer()
   }
   else if (typeof retour === 'string' && RETOURS[retour]) {
-    email.value = lien.get('email') ?? ''
+    if (retour === 'code') etape.value = 'inscrire'
     souci.value = RETOURS[retour]!
   }
-  else if (connu.value) {
-    email.value = connu.value.email
-    choisie.value = connu.value.par === 'motdepasse' && !connu.value.cle ? 'motdepasse' : 'connu'
-  }
+  if (connu.value) void viser()
   try {
     compte.value ??= await appeler<Compte>('me')
     await entrer()
@@ -72,26 +74,49 @@ function patienterAvantRenvoi() {
   minuteur = setInterval(() => --attente.value || clearInterval(minuteur), 1000)
 }
 const dormir = (oui: boolean) => dort.value = oui
+const poster = (chemin: string, body: object) => patienter(() => appeler(chemin, { method: 'POST', body: body as Record<string, unknown> }), dormir)
 async function demanderCode() {
-  await patienter(() => appeler('codes', { method: 'POST', body: { email: email.value.trim() } }), dormir)
+  await poster('codes', { email: email.value.trim() })
   code.value = ''
   patienterAvantRenvoi()
   aller('code')
 }
+async function parMotDePasse() {
+  await poster('session', { email: email.value, password: motDePasse.value, remember: rester.value })
+  await ouvrir('motdepasse')
+}
+/** L'adresse est prouvée : reste à choisir le mot de passe des prochaines fois. */
 async function donnerCode() {
-  await patienter(() => appeler('codes/check', { method: 'POST', body: { email: email.value.trim(), code: code.value.replace(/\s/g, ''), consent: accord.value, remember: rester.value } }), dormir)
-  await ouvrir('code')
+  await poster('codes/check', { email: email.value.trim(), code: code.value.replace(/\s/g, ''), consent: accord.value, remember: rester.value })
+  await reconnaitre('code')
+  if (accord.value) return
+  dejaUn.value = (await appeler<{ has_password: boolean }>('entry')).has_password
+  aller('nouveau')
+}
+/* Le compte est créé avant son mot de passe : si le second échoue, le code, lui, ne sert plus. */
+async function creerCompte() {
+  if (!compte.value) await (parGoogle.value ? finirGoogle() : donnerCode())
+  if (!parGoogle.value) await choisir()
+}
+async function choisir() {
+  await poster('password', { password: motDePasse.value })
+  await ouvrir('motdepasse')
 }
 async function finirGoogle() {
-  await patienter(() => appeler('google', { method: 'POST', body: { consent: accord.value } }), dormir)
+  await poster('google', { consent: accord.value })
   await ouvrir('google')
 }
-async function ouvrir(par: Facon) {
+async function parCle() {
+  await cles.entrer(rester.value, dormir)
+  await ouvrir('cle')
+}
+async function reconnaitre(par: Facon) {
   compte.value = await appeler<Compte>('me')
   const moi = compte.value.email ?? '', cle = par === 'cle' || (connu.value?.email === moi && connu.value.cle)
   retenir(rester.value ? { email: moi, par, cle } : null)
-  // Après un code seulement : Google et la clé sont déjà rapides.
-  if (par === 'code' && rester.value && !cle && !cleRefusee() && await lecteurPresent()) return aller('cle')
+}
+async function ouvrir(par: Facon) {
+  await reconnaitre(par)
   await entrer()
 }
 /** Une action à la fois ; son erreur s'affiche au même endroit. */
@@ -109,72 +134,44 @@ async function agir(action: () => Promise<unknown>, rater: (e: unknown) => unkno
     occupe.value = false
   }
 }
-const envoyer = () => agir(async () => {
-  if (etape.value === 'email') await demanderCode()
-  else if (etape.value === 'connu') await reprendre()
-  else if (etape.value === 'cle') await ajouterCle()
-  else if (etape.value === 'motdepasse') {
-    await patienter(() => appeler('session', { method: 'POST', body: { email: email.value, password: motDePasse.value } }), dormir)
-    await ouvrir('motdepasse')
-  }
-  else await (parGoogle.value ? finirGoogle() : donnerCode())
-}, (e) => {
+const ACTIONS: Record<Etape, () => Promise<unknown>> = {
+  entrer: parMotDePasse, inscrire: demanderCode, oubli: demanderCode, code: donnerCode, lien: donnerCode, google: finirGoogle, regles: creerCompte, nouveau: choisir,
+}
+const envoyer = () => agir(ACTIONS[etape.value], (e) => {
+  const raison = e instanceof ErreurApi ? e.code : ''
   // L'adresse est vérifiée, mais aucun compte n'existe encore : il reste à accepter les règles.
-  if (e instanceof ErreurApi && e.code === 'consent_needed') return aller('regles')
-  if (cleAnnulee(e)) return
-  if (e instanceof ErreurApi && e.code === 'wrong_code') choisie.value = 'code'
-  if (parGoogle.value) {
-    parGoogle.value = false
-    choisie.value = e instanceof ErreurApi && e.code === 'password_only' ? 'motdepasse' : 'email'
+  if (raison === 'consent_needed') return aller('regles')
+  if (raison === 'wrong_code') {
+    etape.value = 'code'
+    code.value = ''
   }
-  motDePasse.value = ''
-  code.value = ''
+  if (etape.value === 'google' || (parGoogle.value && raison === 'google_expired')) {
+    parGoogle.value = false
+    etape.value = 'entrer'
+  }
+  rate.value = raison === 'wrong_credentials'
+  if (rate.value) motDePasse.value = ''
   souci.value = texteCle(e)
   void viser()
 })
-/** Le bouton « Continuer » reprend la façon d'entrer de la dernière fois. */
-const facile = computed<Facon>(() => connu.value?.cle && empreinte.value ? 'cle' : connu.value?.par === 'google' && google.value ? 'google' : 'code')
-async function reprendre() {
-  if (facile.value === 'cle') await parCle()
-  else if (facile.value === 'google') await navigateTo(versGoogle.value, { external: true })
-  else await demanderCode()
-}
-async function parCle() {
-  await cles.entrer(rester.value, dormir)
-  await ouvrir('cle')
-}
 const ouvrirParCle = () => agir(parCle, e => cleAnnulee(e) || (souci.value = texteCle(e)))
-async function ajouterCle() {
-  await cles.creer()
-  retenir({ email: compte.value!.email!, par: 'code', cle: true })
-  await entrer()
-}
-const plusTard = () => {
-  refuserCle()
-  return entrer()
-}
-function autreAdresse() {
-  retenir(null)
-  connu.value = null
-  email.value = ''
-  aller('email')
-}
 const renvoyer = () => attente.value || agir(async () => {
   await demanderCode()
   renvoye.value = true
 }, e => souci.value = texteErreur(e))
+/** Qui entrait par code n'a pas encore de mot de passe : mieux vaut le lui dire avant un refus. */
+const sansMot = computed(() => connu.value?.par === 'code' && email.value === connu.value.email)
 
 const TEXTES: Record<Etape, { titre: string, action: string, encours: string }> = {
-  email: { titre: 'Votre espace d\'analyse', action: 'Recevoir mon code', encours: 'Envoi du code…' },
-  connu: { titre: 'Bon retour', action: 'Continuer', encours: 'Ouverture…' },
+  entrer: { titre: 'Votre espace d\'analyse', action: 'Se connecter', encours: 'Connexion…' },
+  inscrire: { titre: 'Créez votre compte', action: 'Recevoir mon code', encours: 'Envoi du code…' },
+  oubli: { titre: 'Choisir un mot de passe', action: 'Recevoir mon code', encours: 'Envoi du code…' },
+  code: { titre: 'Regardez vos e-mails', action: 'Continuer', encours: 'Vérification…' },
   lien: { titre: 'Votre espace d\'analyse', action: 'Ouvrir mon espace', encours: 'Ouverture…' },
   google: { titre: 'Encore un instant', action: 'Ouverture…', encours: 'Ouverture…' },
-  code: { titre: 'Regardez vos e-mails', action: 'Ouvrir mon espace', encours: 'Vérification…' },
   regles: { titre: 'Une dernière chose', action: 'Créer mon compte', encours: 'Création…' },
-  motdepasse: { titre: 'Votre espace d\'analyse', action: 'Se connecter', encours: 'Connexion…' },
-  cle: { titre: 'Plus vite la prochaine fois', action: 'Activer', encours: 'Suivez votre appareil…' },
+  nouveau: { titre: 'Votre mot de passe', action: 'Enregistrer et entrer', encours: 'Enregistrement…' },
 }
-const FACONS: Partial<Record<Facon, string>> = { cle: 'Avec votre empreinte, votre visage ou le code de l\'appareil', google: 'Avec Google', code: 'Un code vous est envoyé par e-mail' }
 </script>
 
 <template>
@@ -182,46 +179,44 @@ const FACONS: Partial<Record<Facon, string>> = { cle: 'Avec votre empreinte, vot
     <div class="tamis"><SculptureGrains :forme="etape === 'code' ? 'lettre' : 'cadenas'" /></div>
     <form ref="forme" class="verre" :class="{ court: etape === 'lien' || etape === 'google' }" @submit.prevent="envoyer">
       <div>
-        <h1>{{ TEXTES[etape].titre }}</h1>
-        <p v-if="etape === 'email'">Sans mot de passe. 5 analyses gratuites par jour.</p>
+        <h1>{{ etape === 'entrer' && connu ? 'Bon retour' : TEXTES[etape].titre }}</h1>
+        <p v-if="etape === 'inscrire'">Gratuit : 5 analyses par jour. Un code vérifie votre adresse, une seule fois.</p>
+        <p v-else-if="etape === 'oubli'">Un code vérifie que cette adresse est à vous. Vous choisissez ensuite votre mot de passe.</p>
         <p v-else-if="etape === 'lien'">Vous allez ouvrir l'espace de <strong class="adresse">{{ email }}</strong>.</p>
         <p v-else-if="etape === 'google'" role="status">Google a confirmé votre adresse. Votre espace s'ouvre.</p>
         <p v-else-if="etape === 'code'" role="status">{{ renvoye ? 'Un nouveau message est parti vers' : 'Un message est parti vers' }} <strong class="adresse">{{ email }}</strong>. {{ renvoye ? 'Le code précédent ne sert plus.' : 'Touchez son bouton ou recopiez son code. Rien reçu ? Voyez les indésirables.' }}</p>
-        <p v-else-if="etape === 'regles'">Votre adresse est vérifiée. Vos fichiers restent les vôtres : ils sont effacés au bout de 7 jours.</p>
-        <p v-else-if="etape === 'cle'">Entrez avec votre empreinte, votre visage ou le code de cet appareil, sans attendre d'e-mail. Ils restent sur l'appareil : <b>Tamis</b> ne les reçoit jamais.</p>
-        <p v-else-if="etape === 'motdepasse'">Accès réservé au propriétaire de Tamis.</p>
+        <p v-else-if="etape === 'regles'">Votre adresse est vérifiée. {{ parGoogle ? 'Vos fichiers sont effacés au bout de 7 jours.' : 'Choisissez le mot de passe de vos prochaines visites.' }}</p>
+        <p v-else-if="etape === 'nouveau'">La prochaine fois, votre adresse et ce mot de passe suffiront.</p>
       </div>
-      <template v-if="etape === 'email'">
-        <template v-if="google || empreinte">
-          <div class="rapides">
-            <a v-if="google" class="btn blanc" :href="versGoogle"><LogoGoogle />Continuer avec Google</a>
-            <button v-if="empreinte" class="btn renvoi" type="button" :disabled="occupe" @click="ouvrirParCle"><Fingerprint :size="21" :stroke-width="1.75" aria-hidden="true" />{{ google ? 'Clé d\'accès' : 'Entrer avec ma clé d\'accès' }}</button>
-          </div>
-          <p class="ou"><span>ou</span></p>
-        </template>
+      <template v-if="etape === 'entrer' || etape === 'inscrire'">
+        <div v-if="google || (empreinte && etape === 'entrer')" class="rapides">
+          <a v-if="google" class="btn blanc" :href="versGoogle"><LogoGoogle />Continuer avec Google</a>
+          <button v-if="empreinte && etape === 'entrer'" class="btn renvoi" type="button" :disabled="occupe" @click="ouvrirParCle"><Fingerprint :size="21" :stroke-width="1.75" aria-hidden="true" /><span>{{ google ? 'Clé d\'accès' : 'Entrer avec ma clé d\'accès' }}</span></button>
+        </div>
+        <p v-if="google || (empreinte && etape === 'entrer')" class="ou"><span>ou</span></p>
       </template>
-      <label v-if="etape === 'email' || etape === 'motdepasse'" class="champ">Email<input v-model="email" type="email" name="email" :autocomplete="etape === 'email' ? 'email' : 'username'" required maxlength="254"></label>
-      <label v-if="etape === 'motdepasse'" class="champ">Mot de passe<input v-model="motDePasse" type="password" name="password" autocomplete="current-password" required maxlength="200"></label>
+      <label v-if="['entrer', 'inscrire', 'oubli'].includes(etape)" class="champ">Email<input v-model="email" type="email" name="email" :autocomplete="etape === 'entrer' ? 'username' : 'email'" required maxlength="254"></label>
+      <!-- Pour le trousseau du navigateur : il range le mot de passe avec la bonne adresse. -->
+      <input v-else-if="etape === 'nouveau' || etape === 'regles'" class="cache" type="email" name="email" :value="email" autocomplete="username" readonly tabindex="-1" aria-hidden="true">
+      <ChampMotDePasse v-if="etape === 'entrer'" v-model="motDePasse" />
+      <ChampMotDePasse v-else-if="etape === 'nouveau' || (etape === 'regles' && !parGoogle)" v-model="motDePasse" neuf />
       <label v-if="etape === 'code'" class="champ">Code<input v-model="code" class="code num" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*(\d\s*){6}" title="Les 6 chiffres reçus par e-mail" required maxlength="12"></label>
       <label v-if="etape === 'regles'" class="accord"><input v-model="accord" type="checkbox" required><span>J'ai 16 ans ou plus, ou l'accord de mes parents. J'accepte les <a href="/conditions" target="_blank" rel="noopener">conditions</a> et la <a href="/confidentialite#compte" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
-      <label v-if="etape === 'email' || etape === 'lien'" class="accord"><input v-model="rester" type="checkbox"><span>Rester connecté sur cet appareil</span></label>
-      <button v-if="etape === 'connu'" class="connu" type="submit" :disabled="occupe">
-        <span class="avatar" aria-hidden="true">{{ email[0]?.toUpperCase() }}</span>
-        <span class="qui"><strong>{{ dort ? 'Démarrage du serveur…' : occupe ? TEXTES.connu.encours : 'Continuer' }}</strong><span class="adresse">{{ email }}</span></span>
-        <span class="facon">{{ FACONS[facile] }}</span>
-      </button>
-      <button v-else-if="etape !== 'google'" class="btn citron" type="submit" :disabled="occupe"><Fingerprint v-if="etape === 'cle'" :size="21" :stroke-width="2" aria-hidden="true" />{{ dort ? 'Démarrage du serveur…' : occupe ? TEXTES[etape].encours : TEXTES[etape].action }}</button>
+      <label v-if="['entrer', 'inscrire', 'lien'].includes(etape)" class="accord"><input v-model="rester" type="checkbox"><span>Rester connecté sur cet appareil</span></label>
+      <button v-if="etape !== 'google'" class="btn citron" type="submit" :disabled="occupe">{{ dort ? 'Démarrage du serveur…' : occupe ? TEXTES[etape].encours : TEXTES[etape].action }}</button>
       <p v-if="dort" class="note" role="status">Le serveur s'endort quand personne ne l'utilise. Il répond en général en moins d'une minute.</p>
       <template v-else-if="etape === 'code'">
         <button class="btn renvoi" type="button" :disabled="!!attente || occupe" @click="renvoyer"><RotateCw :size="19" :stroke-width="2" aria-hidden="true" />Renvoyer le code<span v-if="attente" class="num">dans {{ attente }}&nbsp;s</span></button>
-        <p class="note duo"><button type="button" @click="aller('email')">Changer d'adresse</button></p>
+        <p class="note duo"><button type="button" @click="aller('entrer')">Changer d'adresse</button></p>
       </template>
-      <p v-else-if="etape === 'cle'" class="note duo"><button type="button" @click="plusTard">Plus tard</button></p>
       <p v-else-if="etape === 'regles'" class="note">Vous pourrez supprimer votre compte à tout moment.</p>
-      <p v-else-if="etape === 'connu'" class="note duo"><button v-if="connu?.par === 'motdepasse'" type="button" @click="aller('motdepasse')">Entrer avec mon mot de passe</button><button v-else-if="facile !== 'code'" type="button" :disabled="occupe" @click="agir(demanderCode, e => souci = texteErreur(e))">Recevoir un code</button><button type="button" @click="autreAdresse">Utiliser une autre adresse</button></p>
-      <template v-else-if="etape === 'lien' || etape === 'google'" />
-      <p v-else-if="ouverts" class="note duo"><button v-if="etape === 'email'" type="button" @click="aller('motdepasse')">J'ai un mot de passe</button><button v-else type="button" @click="aller('email')">Recevoir un code par e-mail</button><NuxtLink to="/demo">Voir la démo</NuxtLink></p>
-      <p v-else class="note">Pas de compte ? <NuxtLink to="/demo">Voyez la démo</NuxtLink> ou <NuxtLink to="/demander-une-cle">demandez une clé</NuxtLink>.</p>
+      <p v-else-if="etape === 'nouveau' && dejaUn" class="note duo"><button type="button" @click="entrer">Garder mon mot de passe actuel</button></p>
+      <p v-else-if="etape === 'oubli' || etape === 'inscrire'" class="note duo"><button type="button" @click="aller('entrer')">{{ etape === 'oubli' ? 'Revenir à la connexion' : 'J\'ai déjà un compte' }}</button></p>
+      <template v-else-if="etape === 'entrer'">
+        <p v-if="ouverts && (sansMot || rate)" class="note conseil">{{ rate ? 'Oublié ou jamais choisi ?' : 'On entre maintenant avec un mot de passe.' }} <button type="button" @click="aller('oubli')">Choisir mon mot de passe</button></p>
+        <p v-else-if="ouverts" class="note duo"><button type="button" @click="aller('inscrire')">Créer un compte</button><button type="button" @click="aller('oubli')">Mot de passe oublié&nbsp;?</button></p>
+        <p v-else class="note">Pas de compte ? <NuxtLink to="/demo">Voyez la démo</NuxtLink> ou <NuxtLink to="/demander-une-cle">demandez une clé</NuxtLink>.</p>
+      </template>
       <AvisErreur v-model="souci" />
     </form>
   </div>
@@ -249,10 +244,10 @@ const FACONS: Partial<Record<Facon, string>> = { cle: 'Avec votre empreinte, vot
 }
 h1 { margin-bottom: 8px; font-size: clamp(28px, 2.4vw, 36px); }
 p { text-align: left; hyphens: manual; }
-.champ input { border-color: #c5caf0a6; background: #ffffff1a; color: #fff; }
-.champ input:focus-visible { background: #ffffff2b; }
+.verre :deep(.champ input) { border-color: #c5caf0a6; background: #ffffff1a; color: #fff; }
+.verre :deep(.champ input:focus-visible) { background: #ffffff2b; }
 /* Un champ rempli par le navigateur garde la couleur du verre. */
-.champ input:is(:autofill, :-webkit-autofill) { -webkit-text-fill-color: #fff; caret-color: #fff; box-shadow: inset 0 0 0 40px #2b3270; }
+.verre :deep(.champ input:is(:autofill, :-webkit-autofill)) { -webkit-text-fill-color: #fff; caret-color: #fff; box-shadow: inset 0 0 0 40px #2b3270; }
 .btn { width: 100%; min-height: 52px; }
 .verre :focus-visible { outline-color: #fff; }
 /* En attente, il reste lisible : on voit qu'il existe et quand il servira. */
@@ -263,8 +258,9 @@ p { text-align: left; hyphens: manual; }
 .duo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
 .duo > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; color: #fff; font: inherit; font-weight: 600; text-decoration: underline 1px; text-underline-offset: 4px; cursor: pointer; }
 .duo > :disabled { color: #c5caf0; font-weight: 400; text-decoration: none; cursor: default; }
+.conseil button { padding: 6px 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; text-decoration: underline 1px; text-underline-offset: 4px; cursor: pointer; }
 .adresse { overflow-wrap: anywhere; }
-.champ .code { font-size: 28px; font-weight: 700; letter-spacing: .3em; }
+.verre .champ .code { font-size: 28px; font-weight: 700; letter-spacing: .3em; }
 .accord a { color: #fff; }
 /* --- Entrer sans attendre d'e-mail --- */
 .rapides { display: flex; gap: 10px; }
@@ -274,27 +270,27 @@ p { text-align: left; hyphens: manual; }
 .blanc:hover { background: #eef0fb; }
 .ou { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; color: #d3d8ff; font-size: 15px; line-height: 1; }
 .ou::before, .ou::after { content: ""; height: 1px; background: #ffffff40; }
-/* La personne reconnue : un seul grand bouton, qui dit aussi comment elle va entrer. */
-.connu { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 4px 16px; padding: 18px; border: 1px solid #ffffff66; border-radius: 18px; background: #ffffff1f; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: background .2s; }
-.connu:hover:enabled { background: #ffffff33; }
-.avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #d8f24a; color: #14173a; font: 800 27px/1 var(--titres); }
-.qui { display: grid; }
-.qui strong { font-size: 20px; }
-.facon { grid-column: 1 / -1; margin-top: 8px; padding-top: 12px; border-top: 1px solid #ffffff33; color: #d3d8ff; font-size: 15px; }
 .accord input { accent-color: var(--citron, #d8f24a); }
 @media (max-width: 999px) {
   .tamis { inset: 0 -20% 0 -20%; }
   .page { background: radial-gradient(90vw 74% at 50% 46%, var(--lueur), transparent 78%), var(--indigo); }
   .verre { justify-self: center; padding: 28px 24px; }
 }
-@media (max-height: 640px) {
-  .page { padding-block: 10px; }
-  .verre { gap: 12px; padding-block: 20px 14px; }
+@media (max-height: 780px) {
+  .page { padding-block: 6px; }
+  .verre { gap: 9px; padding-block: 16px 6px; }
+  .verre :deep(.champ) { gap: 3px; }
   .court { padding-bottom: 24px; }
   h1 { margin-bottom: 2px; font-size: 26px; }
-  .btn { min-height: 46px; }
+  .btn, .verre :deep(.champ input) { min-height: 46px; }
 }
-@media (max-width: 420px) { .rapides { flex-direction: column; } }
+@media (max-width: 420px) { h1 { font-size: 25px; } .rapides { flex-direction: column; } }
 @media (max-width: 420px) and (max-height: 640px) { .page { padding-block: 4px; } .verre { gap: 9px; padding-block: 16px 10px; } .rapides { gap: 8px; } }
+/* Petit téléphone : la clé d'accès se réduit à son icône, à côté de Google. */
+@media (max-width: 420px) and (max-height: 700px) {
+  .rapides:has(a + button) { flex-direction: row; }
+  .rapides a + button { flex: none; width: 52px; }
+  .rapides a + button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (prefers-reduced-transparency: reduce) { .verre { background: #171b48; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 </style>

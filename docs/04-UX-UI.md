@@ -336,11 +336,11 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 1. **Fond de page** : la maille du tamis et deux lueurs très légères, sur toutes les pages. Le milieu reste calme pour que le texte se lise.
 2. **Verre dépoli** : réservé au formulaire de connexion. Ailleurs, les surfaces restent pleines.
 3. **Pied de page** : aplat indigo, inscription aux nouvelles, trois groupes de liens.
-4. **Connexion en étapes** : e-mail, code, règles. Une seule question par écran, dans le même cadre. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.
-5. **Analyses restantes** : cinq ronds, pleins quand ils sont utilisés, avec le nombre écrit à côté.
+4. **Connexion** : adresse et mot de passe sur le même écran. L'inscription se fait en étapes, dans le même cadre : e-mail, code, puis mot de passe et règles. Le code s'écrit en grands chiffres espacés, et le clavier du téléphone passe en chiffres.
+5. **Analyses restantes** : un rond par analyse, plein quand elle est faite, et une barre au-delà de vingt, avec le nombre écrit à côté.
 6. **Ne pas répéter** : la présentation dit chaque chose une fois. La confiance n'y apparaît que si elle est moyenne ou faible.
 7. **Tableau de bord du propriétaire** : une barre latérale indigo, puis une grille de cartes, d'après un modèle choisi par le propriétaire. Ce qui attend une réponse passe avant tout le reste. Une seule carte est pleine, celle de la courbe : indigo, la période en citron, celle d'avant en pointillés. L'anneau des origines va du plus foncé au plus clair selon leur poids. Sur sept barres, seule la plus haute est en pleine couleur. Chaque carte porte un vrai chiffre ou une vraie action.
-8. **Revenir en un geste** : sur un appareil connu, la page de connexion n'a qu'un grand bouton avec l'initiale, l'adresse et la façon d'entrer. Le bouton Google garde son fond blanc et son logo officiel.
+8. **Revenir vite** : sur un appareil connu, l'adresse est déjà écrite et le curseur attend dans le mot de passe. Le bouton Google garde son fond blanc et son logo officiel.
 9. **Enseigner sans gêner** : une explication ne s'ouvre jamais seule et ne cache jamais ce qu'elle explique. Seule exception, la visite guidée, une fois, à la première connexion : la page s'assombrit sauf l'élément montré, et « Passer » la ferme pour de bon.
 
 ## 15. Choix du 27 décembre 2026
@@ -353,3 +353,4 @@ Motion était aussi validé. Le prototype l'a écarté : 62 Ko pour deux glissem
 6. **Le probable ne ressemble pas au mesuré** : trait plein pour le passé, pointillé orange et bande claire pour la suite. La fourchette s'écrit à côté de chaque valeur.
 7. **Un objectif se lit sans couleur** : « Atteint » ou « Pas atteint » en toutes lettres, un signe différent, une barre avec son repère.
 8. **Conseiller sans décider** : pour réunir des fichiers, la meilleure façon est cochée et marquée « Conseillé ». Rien ne part sans un clic.
+9. **Prévenir la personne** : le propriétaire lit le message avant de l'envoyer. Chez elle, la cloche porte un nombre en citron, et l'avis neuf un contour, jamais la couleur seule.

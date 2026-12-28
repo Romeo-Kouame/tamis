@@ -254,7 +254,7 @@ main { overflow-x: clip; }
 .reglage + .reglage { border-top: 1px solid var(--trait); }
 .reglage > svg { color: var(--action); }
 .reglage > .fleche { color: var(--gris); transition: transform .2s var(--sortie); }
-.reglage p { display: grid; gap: 1px; text-align: left; hyphens: none; }
+.reglage :is(p, .texte) { display: grid; gap: 1px; text-align: left; hyphens: none; }
 .reglage strong { font-weight: 650; }
 .reglage span { color: var(--gris); font-size: 15px; line-height: 1.45; }
 .reglage:is(a, button) { cursor: pointer; transition: background .15s; }

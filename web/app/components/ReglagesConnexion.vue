@@ -1,24 +1,14 @@
 <script setup lang="ts">
 /* Ce qui ouvre ce compte : les clés d'accès, les autres appareils connectés, et la session d'ici. */
-import { ChevronRight, Fingerprint, LogOut, MonitorSmartphone } from '@lucide/vue'
+import { ChevronRight, Fingerprint, KeyRound, LogOut, MonitorSmartphone } from '@lucide/vue'
 
 defineProps<{ sortie: boolean }>()
 const emit = defineEmits<{ quitter: [], souci: [string] }>()
+const acces = defineModel<Acces>()
 const compte = useCompte(), { appeler } = useApi(), cles = useCles()
-const possible = ref(false), occupe = ref(false), dit = ref(''), chargee = ref(false)
-const liste = ref<CleAcces[]>([]), autres = ref(0)
-onMounted(async () => {
-  possible.value = clePossible()
-  try {
-    const r = await appeler<{ passkeys: CleAcces[], other_sessions: number }>('entry')
-    liste.value = r.passkeys
-    autres.value = r.other_sessions
-    chargee.value = true
-  }
-  catch (e) {
-    emit('souci', texteErreur(e))
-  }
-})
+const possible = ref(false), occupe = ref(false), dit = ref(''), motDePasse = useTemplateRef('motDePasse')
+const chargee = computed(() => !!acces.value), liste = computed(() => acces.value?.passkeys ?? []), autres = computed(() => acces.value?.other_sessions ?? 0)
+onMounted(() => possible.value = clePossible())
 async function agir(action: () => Promise<void>) {
   if (occupe.value) return
   occupe.value = true
@@ -39,28 +29,37 @@ const noter = (cle: boolean) => {
   if (cle || connu) retenir({ email: compte.value!.email!, par: connu?.par ?? (compte.value!.kind === 'owner' ? 'motdepasse' : 'code'), cle })
 }
 const ajouter = () => agir(async () => {
-  liste.value.unshift(await cles.creer())
+  acces.value!.passkeys.unshift(await cles.creer())
   noter(true)
   dit.value = 'Clé ajoutée. À la prochaine connexion, un geste suffira.'
 })
 const retirer = (cle: CleAcces) => agir(async () => {
   await appeler(`passkeys/${cle.id}`, { method: 'DELETE' })
-  liste.value = liste.value.filter(c => c !== cle)
+  acces.value!.passkeys = liste.value.filter(c => c !== cle)
   if (!liste.value.length) noter(false)
   dit.value = 'Clé retirée : elle n\'ouvre plus votre compte. Vous pouvez aussi l\'effacer dans les réglages de votre appareil.'
 })
 const deconnecter = () => agir(async () => {
   await appeler('sessions', { method: 'DELETE' })
-  autres.value = 0
+  acces.value!.other_sessions = 0
   dit.value = 'Vos autres appareils sont déconnectés.'
 })
+function changer() {
+  dit.value = acces.value!.has_password ? 'Mot de passe changé. Vos autres appareils sont déconnectés.' : 'Mot de passe enregistré. La prochaine fois, il suffira avec votre adresse.'
+  acces.value = { ...acces.value!, has_password: true, other_sessions: 0 }
+}
 </script>
 
 <template>
   <div class="reglages">
+    <div v-if="compte?.kind === 'account'" class="reglage">
+      <KeyRound :size="22" :stroke-width="1.75" aria-hidden="true" />
+      <p><strong>Mot de passe</strong><span>{{ !chargee ? 'Lecture…' : acces!.has_password ? 'Avec votre adresse, il ouvre votre espace.' : 'Vous n\'en avez pas encore. Choisissez-en un pour entrer sans attendre d\'e-mail.' }}</span></p>
+      <button class="btn" type="button" :disabled="!chargee" @click="motDePasse?.ouvrir()">{{ acces?.has_password ? 'Changer' : 'Choisir' }}<span class="cache"> mon mot de passe</span></button>
+    </div>
     <div class="reglage">
       <Fingerprint :size="22" :stroke-width="1.75" aria-hidden="true" />
-      <p><strong>Empreinte, visage ou code de l'appareil</strong><span>{{ possible ? 'Une clé d\'accès remplace le code par e-mail. Votre empreinte ne quitte jamais l\'appareil.' : 'Ce navigateur ne sait pas créer de clé d\'accès.' }}</span></p>
+      <p><strong>Empreinte, visage ou code de l'appareil</strong><span>{{ possible ? 'Une clé d\'accès remplace le mot de passe. Votre empreinte ne quitte jamais l\'appareil.' : 'Ce navigateur ne sait pas créer de clé d\'accès.' }}</span></p>
       <button v-if="possible" class="btn" type="button" :disabled="occupe || !chargee" @click="ajouter">Ajouter une clé</button>
     </div>
     <div v-for="c in liste" :key="c.id" class="reglage cle">
@@ -74,6 +73,7 @@ const deconnecter = () => agir(async () => {
     </div>
     <button class="reglage" type="button" :disabled="sortie" @click="emit('quitter')"><LogOut :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>{{ sortie ? 'Fermeture…' : 'Fermer ma session' }}</strong><span>Sur cet appareil seulement</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></button>
     <p class="dit" role="status">{{ dit }}</p>
+    <ChangerMotDePasse v-if="acces" ref="motDePasse" :existe="acces.has_password" @fait="changer" />
   </div>
 </template>
 

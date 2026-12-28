@@ -61,6 +61,7 @@ const fermer = () => {
       <button ref="bouton" class="menu" type="button" :aria-expanded="ouvert" aria-controls="menu" :aria-label="ouvert ? 'Fermer le menu' : 'Ouvrir le menu'" @click="ouvert = !ouvert">
         <component :is="ouvert ? X : Menu" :size="24" :stroke-width="1.75" aria-hidden="true" />
       </button>
+      <ClocheAvis v-if="compte?.kind === 'account'" />
       <MenuCompte v-if="compte" :compte="compte" :sortie="sortie" @quitter="quitter" />
     </div>
     <AvisErreur v-model="souci" />

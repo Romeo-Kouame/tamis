@@ -198,7 +198,7 @@ def test_login_attempts_are_limited_even_when_simultaneous(tamis: Tamis) -> None
         visitor = {**RELAY, "X-Visitor-IP": "203.0.113.7"}
         answer = tamis.http.post("/v1/session", json=login, headers=visitor)
         if answer.status_code == 401:
-            assert answer.json()["error"]["message"] == "Identifiants incorrects."
+            assert answer.json()["error"]["message"] == "Adresse ou mot de passe incorrect."
         return answer.status_code
 
     with ThreadPoolExecutor(8) as pool:
@@ -227,7 +227,7 @@ def test_a_login_during_a_password_change_opens_nothing(
         tamis.sql("UPDATE clients SET password_hash = %s", hash_password("un-autre-mot-de-passe"))
         return found
 
-    monkeypatch.setattr("tamis_api.accounts.password_matches", slow)
+    monkeypatch.setattr("tamis_api.passwords.password_matches", slow)
     login = {"email": "moi@exemple.org", "password": PASSWORD}
     answer = tamis.http.post("/v1/session", json=login, headers=RELAY)
     assert answer.status_code == 401 and "set-cookie" not in answer.headers
@@ -244,9 +244,9 @@ def test_an_ipv6_subscriber_counts_once(tamis: Tamis) -> None:
     assert [attempt(f"2001:db8:1:2::{i}") for i in range(6)] == [401] * 5 + [429]
     assert attempt("2001:db8:1:3::1") == 401
     assert [attempt("::ffff:192.0.2.7"), attempt("192.0.2.7")] == [401, 401]
-    assert tamis.sql(
-        "SELECT max(n) FROM (SELECT count(*) AS n FROM login_failures GROUP BY ip_hash) AS t"
-    ) == [(5,)]
+    # Cinq par abonné ; et les huit essais, venus de partout, comptent pour l'adresse visée.
+    counted = "SELECT count(*) AS n FROM login_failures GROUP BY ip_hash ORDER BY n DESC LIMIT 2"
+    assert tamis.sql(counted) == [(8,), (5,)]
 
 
 def test_file_tokens_work_once_and_for_one_use(tamis: Tamis, sales: bytes) -> None:

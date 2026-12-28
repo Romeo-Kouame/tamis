@@ -215,8 +215,9 @@ Ajouté le 26 décembre 2026.
 
 Ajouté le 26 décembre 2026, à la demande du propriétaire.
 
-- **Entrer** : une adresse e-mail, puis un code à 6 chiffres reçu à cette adresse. Ni mot de passe, ni numéro de téléphone. À la première connexion, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents.
-- **Analyser** : 5 analyses par jour et par compte, 30 par jour pour tous les comptes réunis, afin de rester dans les offres gratuites. Mêmes écrans que le propriétaire ; chacun ne voit que ses analyses.
+- **S'inscrire** : une adresse e-mail, vérifiée par un code à 6 chiffres, puis un mot de passe. Aucun numéro de téléphone. Il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents.
+- **Entrer** : l'adresse et le mot de passe (F25).
+- **Analyser** : 5 analyses par jour et par compte au départ (F35), 30 par jour pour tous les comptes réunis, afin de rester dans les offres gratuites. Mêmes écrans que le propriétaire ; chacun ne voit que ses analyses.
 - **Partir** : un bouton supprime le compte, ses analyses et ses fichiers. Un compte inutilisé pendant un an est supprimé.
 - **Suivre** : le propriétaire voit les comptes et leur nombre d'analyses, jamais leurs fichiers. Il peut bloquer ou supprimer un compte.
 - **Fermé par défaut** : sans boîte d'envoi réglée, le site ne propose pas de compte.
@@ -275,13 +276,14 @@ Ajouté le 26 décembre 2026.
 
 ### F25. Revenir facilement
 
-Ajouté le 26 décembre 2026 : se reconnecter demandait un nouvel e-mail et un code à recopier.
+Ajouté le 26 décembre 2026 : se reconnecter demandait un nouvel e-mail et un code à recopier. Simplifié le 28 décembre, à la demande du propriétaire : une adresse déjà remplie et un mot de passe.
 
+- **Mot de passe** : 10 caractères au moins, sans autre règle. Oublié ou pas encore choisi, il se choisit avec un code reçu par e-mail. Le changer déconnecte les autres appareils.
 - **Rester connecté** : 90 jours, prolongés à chaque visite, un an au plus. La case est cochée au départ ; décochée, la session se ferme avec le navigateur. L'en-tête reconnaît la personne dès l'accueil.
-- **Continuer** : l'appareil retient l'adresse et la façon d'entrer. Au retour, un seul bouton. « Utiliser une autre adresse » oublie l'ancienne.
+- **Adresse déjà remplie** : l'appareil la retient, et le curseur attend dans le mot de passe.
 - **Lien dans l'e-mail** : un bouton ouvre l'espace, sans recopier le code. La page montre l'adresse avant d'entrer.
 - **Google** : « Continuer avec Google ». Même adresse, même compte. Tamis ne demande à Google que l'adresse.
-- **Clé d'accès** : empreinte, visage ou code de l'appareil, proposée après un code. Le propriétaire peut aussi en créer une, dans le quart d'heure qui suit son mot de passe.
+- **Clé d'accès** : empreinte, visage ou code de l'appareil, à ajouter depuis « Mon compte ». Le propriétaire peut aussi en créer une, dans le quart d'heure qui suit son mot de passe.
 - **Garder la main** : « Mon compte » liste les clés, les retire, et ferme les autres sessions.
 
 ### F26. Commencer sans effort
@@ -361,6 +363,14 @@ Au moins ou au plus un chiffre, par jour, semaine, mois, année, ou pour le fich
 - **Identifiants jamais gardés** : ils servent à une lecture, puis sont oubliés.
 - **Prudence** : un modèle de compte limité à la lecture est fourni, et les colonnes qui désignent des personnes sont décochées d'avance.
 
+### F35. Nombre d'analyses réglable, et avis
+
+Ajouté le 28 décembre 2026, à la demande du propriétaire.
+
+- **Régler** : depuis « Comptes », le propriétaire donne de 1 à 100 analyses par jour à une personne. Il lit d'avance le message qu'elle recevra.
+- **Prévenir** : un avis dans son espace, sous la cloche, et un e-mail. Le propriétaire voit si l'e-mail est parti.
+- **Choisir** : la personne peut arrêter ces e-mails, depuis le message ou « Mon compte ». L'avis reste dans son espace pendant 90 jours.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |
@@ -393,7 +403,7 @@ Au moins ou au plus un chiffre, par jour, semaine, mois, année, ou pour le fich
 - Droits vérifiés côté serveur, RLS activée sur PostgreSQL, HTTPS et CORS configurés.
 - Secrets uniquement dans les variables d'environnement.
 - Connexion du propriétaire : mot de passe haché, session qui expire, nombre de tentatives limité, message d'erreur générique.
-- Connexion d'un compte : code à usage unique, valable 10 minutes, 5 essais ; seule son empreinte est gardée. Google ou une clé d'accès peuvent remplacer le code.
+- Connexion d'un compte : mot de passe haché, mêmes limites et même message que pour le propriétaire. Le code de vérification sert une fois, dure 10 minutes et accepte 5 essais ; seule son empreinte est gardée. Google ou une clé d'accès peuvent remplacer le mot de passe.
 - Type réel et taille des fichiers vérifiés, y compris la taille une fois décompressés.
 - Exports CSV protégés contre l'injection de formules dans les tableurs.
 - Fichiers en ligne supprimés après 7 jours, ou à tout moment sur demande de leur propriétaire.

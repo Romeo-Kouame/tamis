@@ -42,6 +42,7 @@ export function useApi() {
   }
 
   async function appeler<T>(chemin: string, options: { method?: 'GET' | 'POST' | 'DELETE', body?: object, query?: Record<string, string | undefined>, responseType?: 'stream' } = {}): Promise<T> {
+    const qui = compte.value
     try {
       return await $fetch<T>(`/api/v1/${chemin}`, { retry: 0, timeout: 30_000, ...options } as object) as T
     }
@@ -50,9 +51,11 @@ export function useApi() {
       const erreur = (e.data as { error?: { code: string, message: string, request_id?: string } } | undefined)?.error
       if (!e.status) throw new ErreurApi('offline', 'Connexion impossible. Vérifiez votre réseau, puis réessayez.', 0)
       if (e.status === 401 && erreur?.code !== 'wrong_credentials') {
+        // Quelqu'un vient de fermer sa session pendant cette lecture : il sort, on ne le renvoie pas à la connexion.
+        const sorti = qui && !compte.value
         compte.value = null
         const ici = router.currentRoute.value
-        if (ici.path !== '/connexion') void navigateTo({ path: '/connexion', query: { suite: ici.fullPath } })
+        if (!sorti && ici.path !== '/connexion') void navigateTo({ path: '/connexion', query: { suite: ici.fullPath } })
       }
       throw new ErreurApi(erreur?.code ?? 'internal', erreur?.message ?? 'Une erreur est survenue. Réessayez dans un instant.', e.status, erreur?.request_id)
     }

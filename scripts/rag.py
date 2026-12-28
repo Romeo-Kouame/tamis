@@ -315,7 +315,7 @@ def main() -> None:
         for title, ranks in measure(
             open_index(), "rag_control" if asked.controle else "rag_questions"
         ).items():
-            parts = ", ".join(f"{share(ranks, n):.0%} dans les {n} premiers" for n in (3, 5, 7))
+            parts = ", ".join(f"{share(ranks, n):.0%} dans les {n} premiers" for n in (3, 5, 8))
             print(f"{title:16} : {share(ranks, 1):.0%} en tête, {parts} ({len(ranks)} questions)")
         return
     if asked.action == "mots":

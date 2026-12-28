@@ -320,7 +320,10 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/me` | Son accès et sa consommation du jour |
 | `POST /v1/keys`, `GET /v1/keys`, `PATCH /v1/keys/{id}`, `DELETE /v1/keys/{id}` | Gérer les clés (propriétaire) |
 | `POST /v1/file-tokens` | Jeton à usage unique pour un envoi ou un téléchargement (propriétaire et comptes) |
-| `POST /v1/session`, `DELETE /v1/session` | Connexion par mot de passe (propriétaire), déconnexion (tous) |
+| `POST /v1/session`, `DELETE /v1/session` | Connexion par mot de passe (propriétaire et comptes), déconnexion (tous) |
+| `POST /v1/password` | Choisir ou changer son mot de passe (comptes) |
+| `POST /v1/accounts/{id}/quota` | Changer le nombre d'analyses par jour d'un compte (propriétaire) |
+| `/v1/notices` | Avis d'un compte : les lire, les marquer comme lus, choisir l'e-mail |
 | `POST /v1/codes`, `POST /v1/codes/check` | Créer un code de connexion, puis le vérifier : seul le relais du site peut les appeler |
 | `DELETE /v1/me` | Supprimer son compte, ses analyses et ses fichiers (comptes) |
 | `GET /v1/accounts`, `POST /v1/accounts/{id}/block`, `DELETE /v1/accounts/{id}` | Voir, bloquer ou supprimer un compte (propriétaire) |
@@ -427,29 +430,29 @@ flowchart LR
   Q --> S[Recherche par sens] --> F
   I --> M
   I --> S
-  F -->|7 passages| G[IA] --> R[Réponse et sources]
+  F -->|8 passages| G[IA] --> R[Réponse et sources]
 ```
 
 1. **Découpage.** Des fiches courtes (`connaissances.md`), cinq documents du projet et deux pages légales sont coupés à leurs titres, en passages de 1 100 caractères au plus.
 2. **Questions types.** Une IA écrit d'avance cinq questions auxquelles chaque passage répond. Un visiteur demande « ça coûte combien ? » alors que la documentation dit « gratuit ».
 3. **Recherche par mots** (BM25) : elle retrouve les termes précis, comme « Parquet ».
 4. **Recherche par sens** (vecteurs de 128 nombres) : elle rapproche « effacer » et « supprimer ». Les vecteurs viennent de `potion-multilingual-128M` (licence MIT), réduit de 512 à 4,5 Mo en gardant le vocabulaire français.
-5. **Fusion** des deux classements par rang (RRF), puis envoi des 7 meilleurs passages à l'IA.
+5. **Fusion** des deux classements par rang (RRF), puis envoi des 8 meilleurs passages à l'IA.
 
 - **Pourquoi pas de base vectorielle ?** Tamis n'en utilise pas : l'index tient dans un fichier de 300 Ko et une recherche prend quelques millisecondes. Avec des milliers de documents, il faudrait en ajouter une, par exemple l'extension `pgvector` de PostgreSQL.
 - **À relire quand une fonction, une limite ou une condition change** : `connaissances.md` et les questions fréquentes de `web/app/utils/questions.ts`. Ensuite, `uv run --env-file .env.production scripts/rag.py questions`. Un test échoue si l'index n'est plus à jour.
 
 #### Mesures de la recherche
 
-Le 27 décembre 2026, sur 218 passages. La bonne source est-elle parmi les 7 passages donnés à l'IA ?
+Le 28 décembre 2026, sur 221 passages. La bonne source est-elle parmi les 8 passages donnés à l'IA ?
 
 | Recherche | 48 questions de réglage | 32 questions de contrôle |
 |---|---|---|
-| Par mots seulement | 92 % | 88 % |
-| Par sens seulement | 73 % | 56 % |
+| Par mots seulement | 94 % | 91 % |
+| Par sens seulement | 73 % | 59 % |
 | Les deux | 96 % | 91 % |
 
-Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : quatre fois, des textes neufs l'ont fait descendre sous 90 %. Les deux premières, ils ont été rangés dans leurs propres sections, puis la fusion a été réglée de nouveau, sur le premier jeu seulement. La troisième, à 88 %, les réglages n'ont pas bougé : cinq fiches ont été réduites à trois, une section du guide de l'API a rejoint sa voisine, et les listes datées de choix de design ont quitté l'index. Le contrôle est remonté à 91 %, mais il a donc guidé cette mise en ordre : il est un peu moins indépendant qu'avant. La quatrième, à 88 % encore, deux fiches ont repris les mots des visiteurs et les réglages ont été choisis de nouveau sur le premier jeu : le titre compte quatre fois. Le contrôle n'a servi qu'à vérifier, trois fois. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies font mieux que les mots seuls sur le premier jeu (deux questions de plus) et sur le second (une question de plus). Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : cinq fois, des textes neufs l'ont fait descendre sous 90 %. Les deux premières, ils ont été rangés dans leurs propres sections, puis la fusion a été réglée de nouveau, sur le premier jeu seulement. La troisième, à 88 %, les réglages n'ont pas bougé : cinq fiches ont été réduites à trois, une section du guide de l'API a rejoint sa voisine, et les listes datées de choix de design ont quitté l'index. Le contrôle est remonté à 91 %, mais il a donc guidé cette mise en ordre : il est un peu moins indépendant qu'avant. La quatrième, à 88 % encore, deux fiches ont repris les mots des visiteurs et les réglages ont été choisis de nouveau sur le premier jeu : le titre compte quatre fois. Le contrôle n'a servi qu'à vérifier, trois fois. La cinquième, à 88 % toujours, la pénalité des longs passages a été relevée sur le premier jeu, sans effet sur le second. L'IA lit donc 8 passages au lieu de 7, parce que la documentation a grandi de moitié : environ 300 jetons de plus par question. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies font un peu mieux que les mots seuls sur le premier jeu (une question de plus) et aussi bien sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
 
 ### Questions sur un résultat
 
@@ -460,11 +463,11 @@ Le moteur (`ask.py`) reconnaît seul les colonnes, les catégories, les dates et
 | Sujet | Mesure |
 |---|---|
 | Clés API | 256 bits aléatoires, préfixe visible `tamis_`, seule l'empreinte SHA-256 est stockée |
-| Mot de passe | Argon2id ; réservé au propriétaire, créé en ligne de commande |
+| Mot de passe | Argon2id, un calcul à la fois pour ménager la mémoire. Celui du propriétaire se crée et se change en ligne de commande seulement, ce que la base impose aussi. Celui d'un compte : 10 caractères au moins, l'ancien est demandé pour le changer, sauf dans le quart d'heure qui suit une connexion |
 | Code de connexion | 6 chiffres, 10 minutes, une seule utilisation, 5 essais. Empreinte calculée avec un secret absent de la base. Par heure : 5 codes par adresse e-mail, 10 codes et 30 vérifications par adresse IP. En tout, 200 codes par jour |
 | Réponse à une demande de code | Toujours la même : elle ne dit ni si l'adresse a un compte, ni si c'est celle du propriétaire |
 | Session | Cookie `HttpOnly`, `Secure`, `SameSite=Strict`, 12 heures pour le propriétaire ; pour un compte, 90 jours prolongés à chaque visite, un an au plus, ou le temps d'ouverture du navigateur s'il ne veut pas rester connecté. Révocable côté serveur. Bloquer un compte coupe ses sessions |
-| Connexion | 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture |
+| Connexion | 5 essais par quart d'heure et par adresse IP, 20 par adresse e-mail, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture |
 | Limites par adresse | Un abonné IPv6, qui dispose de milliards d'adresses, compte pour un seul visiteur |
 | Isolation | RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables |
 | Envoi | Un fichier à la fois et 60 par heure pour chaque clé, y compris les fichiers refusés |
@@ -506,9 +509,10 @@ Accepté pour l'instant : les sauvegardes sont chiffrées, mais pas signées (il
 3. Le message contient aussi un lien qui évite de recopier le code. Le code y est placé après le dièse : ni Vercel ni aucun journal ne le voit. Le lien seul n'ouvre rien, il faut encore toucher un bouton : un antivirus qui visite les liens n'use pas le code.
 4. L'e-mail part d'une boîte Gmail, avec un « mot de passe d'application » : il se révoque sans changer le mot de passe de la boîte.
 
-- **Réglage** : `NUXT_COURRIER_ADRESSE` et `NUXT_COURRIER_MOT_DE_PASSE`, saisies dans Vercel par le propriétaire. `NUXT_COURRIER_HOTE` et `NUXT_COURRIER_PORT` ne changent que pour les essais. Sans ces variables, les comptes sont fermés et la page de connexion ne propose que le mot de passe.
+- **Réglage** : `NUXT_COURRIER_ADRESSE` et `NUXT_COURRIER_MOT_DE_PASSE`, saisies dans Vercel par le propriétaire. `NUXT_COURRIER_HOTE` et `NUXT_COURRIER_PORT` ne changent que pour les essais. Sans ces variables, les inscriptions sont fermées et la page de connexion ne propose que d'entrer.
 - **Limites** : Gmail accepte quelques centaines d'envois par jour ; Tamis s'arrête à 200. Un code peut arriver dans les indésirables, ce que l'écran rappelle.
-- **Pas de lien de désinscription** dans ce message : il ne part que lorsqu'une personne demande un code. Il l'explique et ne contient aucune publicité.
+- **Avis** : le changement du nombre d'analyses part par la même boîte, vers la seule personne concernée. Ce message porte un lien pour ne plus en recevoir. S'il échoue, l'avis reste dans l'espace et le propriétaire le voit écrit.
+- **Pas de lien de désinscription** dans le message du code : il ne part que lorsqu'une personne demande un code. Il l'explique et ne contient aucune publicité.
 - **Limite acceptée** : quelqu'un peut demander des codes pour l'adresse d'un autre, 5 par heure au plus. Il ne peut pas les lire.
 - **Dépendance** : nodemailer est figé à une version éprouvée plutôt qu'à la toute dernière.
 
@@ -527,7 +531,7 @@ OpenID Connect par le serveur du site, avec `state`, `nonce` et PKCE. Seules les
 - **Réglage** : `NUXT_GOOGLE_ID` et `NUXT_GOOGLE_SECRET`, saisies dans Vercel par le propriétaire. Sans elles, le bouton est caché. `NUXT_SITE` donne l'adresse de retour ; elle ne vient jamais de la demande.
 - **Le propriétaire** n'entre jamais par Google : mot de passe ou clé d'accès seulement.
 
-**Quotas** : 20 analyses par jour et par clé, 5 par compte et 30 pour tous les comptes réunis, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.
+**Quotas** : 20 analyses par jour et par clé, 5 par compte et 30 pour tous les comptes réunis. Le propriétaire peut donner de 1 à 100 analyses par jour à un compte ; ce qu'il accorde au-delà de 5 s'ajoute à la limite commune. S'y ajoutent 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.
 
 ### Lien Google Sheets et formats
 

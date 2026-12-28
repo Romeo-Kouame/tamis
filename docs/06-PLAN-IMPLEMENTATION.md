@@ -176,6 +176,7 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Simulateur, mode présentation, comparaisons qui changent de forme
 - [x] Résumé du fichier, explications au survol, frise de la démo, contact et nouvelles
 - [x] Comptes par e-mail : code à 6 chiffres, 5 analyses par jour, page « Comptes » du propriétaire
+- [x] Connexion simple : adresse déjà remplie et mot de passe ; nombre d'analyses réglable par compte, avec avis dans l'espace et par e-mail
 - [x] Présentation PowerPoint, images des graphiques, choix de nettoyage retenus, erreurs du site signalées
 - [ ] Régler la boîte d'envoi dans Vercel (propriétaire), puis essayer un vrai code
 
@@ -204,7 +205,7 @@ Les clés et mots de passe sont saisis par le propriétaire dans `.env` ou dans 
 | Surveillance et sauvegardes | 9 |
 | SEO et accessibilité | 5 et 9 |
 
-**Non applicables à ce projet** : paiement, remboursement, avis clients, fiche d'entreprise locale. Depuis les comptes, l'adresse est confirmée par le code reçu ; ce message n'a pas de lien de désinscription, car il ne part qu'à la demande de la personne.
+**Non applicables à ce projet** : paiement, remboursement, avis clients, fiche d'entreprise locale. Depuis les comptes, l'adresse est confirmée par le code reçu. Les avis par e-mail portent un lien pour les arrêter ; le message du code n'a pas de lien de désinscription, car il ne part qu'à la demande de la personne.
 
 **Mesure des visites** : absente à l'ouverture, ajoutée le 25 décembre 2026 avec un bandeau de choix.
 

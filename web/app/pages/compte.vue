@@ -6,6 +6,18 @@ import { BookOpen, ChartNoAxesColumn, ChevronRight, CircleHelp, CirclePlay, Comp
 definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Mon compte', robots: 'noindex' })
 const compte = useCompte(), { appeler } = useApi(), sombre = useSombre()
+const acces = ref<Acces>()
+async function choisirMails(mail: boolean) {
+  const avant = acces.value!.mail_notices
+  acces.value!.mail_notices = mail
+  try {
+    await appeler('notices/mail', { method: 'POST', body: { mail } })
+  }
+  catch (e) {
+    acces.value!.mail_notices = avant
+    souci.value = texteErreur(e)
+  }
+}
 const { ouvert: cookies, choix } = useCookies(), { sortie, souci, quitter } = useSortie()
 const reste = computed(() => compte.value?.daily_quota ? Math.max(0, compte.value.daily_quota - compte.value.used_today) : null)
 const RUBRIQUES = computed(() => [
@@ -27,6 +39,12 @@ function suivre() {
 /* Le compte gardé en mémoire date de l'ouverture du site : le nombre d'analyses a pu changer. */
 onMounted(async () => {
   addEventListener('scroll', suivre, { passive: true })
+  try {
+    acces.value = await appeler<Acces>('entry')
+  }
+  catch (e) {
+    souci.value = texteErreur(e)
+  }
   compte.value = await appeler<Compte>('me').catch(() => compte.value)
 })
 onBeforeUnmount(() => removeEventListener('scroll', suivre))
@@ -59,20 +77,22 @@ async function supprimer() {
         <h2 id="titre-utilisation">Utilisation</h2>
         <div class="reglages jour">
           <p class="gros"><strong>{{ reste ? `Il vous reste ${compter(reste, 'analyse')} aujourd'hui` : 'Vos analyses du jour sont faites' }}</strong></p>
-          <p class="jauge" aria-hidden="true"><i v-for="i in compte.daily_quota!" :key="i" :class="{ pris: i <= compte.used_today }" /></p>
+          <p v-if="compte.daily_quota! <= 20" class="jauge" aria-hidden="true"><i v-for="i in compte.daily_quota!" :key="i" :class="{ pris: i <= compte.used_today }" /></p>
+          <p v-else class="barre" aria-hidden="true"><i :style="{ transform: `scaleX(${Math.min(1, compte.used_today / compte.daily_quota!)})` }" /></p>
           <p class="muet">{{ compte.used_today }} sur {{ compte.daily_quota }}. Le compteur repart chaque nuit, à minuit UTC : l'heure d'Abidjan.</p>
         </div>
       </section>
 
       <section id="connexion" aria-labelledby="titre-connexion">
         <h2 id="titre-connexion">Connexion</h2>
-        <ReglagesConnexion :sortie="sortie" @quitter="quitter" @souci="t => souci = t" />
+        <ReglagesConnexion v-model="acces" :sortie="sortie" @quitter="quitter" @souci="t => souci = t" />
       </section>
 
       <section id="preferences" aria-labelledby="titre-preferences">
         <h2 id="titre-preferences">Préférences</h2>
         <div class="reglages">
           <div class="reglage"><Palette :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Apparence</strong><span>{{ sombre ? 'Thème sombre' : 'Thème clair' }}</span></p><BoutonTheme /></div>
+          <label v-if="compte.kind === 'account'" class="reglage"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><span class="texte"><strong>Avis par e-mail</strong><span>Si votre nombre d'analyses change. L'avis reste toujours visible dans votre espace.</span></span><input type="checkbox" :checked="acces?.mail_notices ?? true" :disabled="!acces" @change="choisirMails(($event.target as HTMLInputElement).checked)"></label>
           <button class="reglage" type="button" @click="cookies = true"><Cookie :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Cookies</strong><span>Mesure des visites {{ choix === 'oui' ? 'acceptée' : choix === 'non' ? 'refusée' : 'sans réponse' }}</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></button>
         </div>
       </section>
@@ -82,7 +102,7 @@ async function supprimer() {
         <div class="reglages">
           <NuxtLink class="reglage" to="/analyses"><FileClock :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Fichiers et résultats</strong><span>Gardés 7 jours. Vous pouvez les effacer avant, depuis vos analyses.</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
           <NuxtLink class="reglage" to="/suivi"><Target :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Décisions suivies</strong><span>Votre note, le nom du groupe et ses moyennes, gardés un an après leur dernière mesure.</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
-          <div class="reglage"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Adresse e-mail</strong><span>Elle sert à vous reconnaître et à recevoir vos codes, rien d'autre.</span></p></div>
+          <div class="reglage"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Adresse e-mail</strong><span>Elle sert à vous reconnaître, à recevoir vos codes et vos avis, rien d'autre.</span></p></div>
           <div v-if="compte.kind === 'account'" class="reglage"><Timer :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Compte oublié</strong><span>Sans visite pendant un an, il est supprimé.</span></p></div>
           <NuxtLink class="reglage" to="/confidentialite#compte"><ShieldCheck :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Politique de confidentialité</strong><span>Tout ce que <b>Tamis</b> garde, et pourquoi</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></NuxtLink>
         </div>
@@ -131,7 +151,11 @@ h2 { padding-left: 4px; font-size: 21px; font-weight: 700; letter-spacing: -.01e
 .jour p { text-align: left; }
 .gros { font-size: 20px; line-height: 1.3; }
 /* Un grain par analyse du jour. */
-.jauge { display: flex; gap: 10px; }
+.reglage input { width: 24px; height: 24px; accent-color: var(--action); cursor: pointer; }
+.reglage:has(input) { cursor: pointer; }
+.jauge { display: flex; flex-wrap: wrap; gap: 10px; }
+.barre { width: min(420px, 100%); height: 12px; overflow: hidden; border-radius: 6px; background: var(--trait); }
+.barre i { display: block; height: 100%; background: var(--action); transform-origin: left; }
 .jauge i { width: 28px; height: 28px; border: 2px solid var(--action); border-radius: 50%; }
 .jauge .pris { background: var(--action); }
 /* --- Ce qui ne se rattrape pas --- */

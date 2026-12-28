@@ -35,6 +35,7 @@ from tamis_api.access import (
     bearer,
     current_client,
     limit,
+    shared_limit,
     unauthorized,
     use_file_token,
 )
@@ -339,7 +340,7 @@ def _count_usage(shared: Services, db: Connection, client: Client) -> None:
         open_ = system.execute(
             "INSERT INTO accounts_daily AS a (jobs) VALUES (1)"
             " ON CONFLICT (day) DO UPDATE SET jobs = a.jobs + 1 WHERE a.jobs < %s RETURNING jobs",
-            [shared.settings.accounts_daily_jobs],
+            [shared_limit(system, shared.settings)],
         ).fetchone()
     if open_ is None:
         message = (

@@ -20,12 +20,14 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <h2>Quand vous partagez un résultat</h2>
     <p>La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas, et les lignes du fichier ne s'y ouvrent pas. Rien n'est téléchargeable.</p>
     <h2 id="compte">Quand vous ouvrez un compte</h2>
-    <p>Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. <mark>Ni mot de passe, ni nom, ni numéro de téléphone.</mark> L'adresse sert à vous reconnaître et à vous envoyer vos codes de connexion, rien d'autre.</p>
+    <p>Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. <mark>Ni nom, ni numéro de téléphone.</mark> L'adresse sert à vous reconnaître, à vous envoyer vos codes et vos avis, rien d'autre.</p>
     <ul>
-      <li>Chaque code part de la boîte Gmail de Tamis, au moment où quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur n'en garde qu'une empreinte, effacée au bout de deux jours au plus.</li>
+      <li>De votre mot de passe, le serveur ne garde qu'une empreinte : <mark>personne ne peut le relire</mark>, pas même l'auteur. Oublié, il se remplace avec un code reçu par e-mail.</li>
+      <li>Si l'auteur change votre nombre d'analyses par jour, vous recevez un avis dans votre espace et par e-mail. Un réglage de « Mon compte » et un lien dans chaque message arrêtent ces e-mails. Un avis s'efface au bout de 90 jours.</li>
+      <li>Codes et avis partent de la boîte Gmail de Tamis, un code seulement quand quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur ne garde du code qu'une empreinte, effacée au bout de deux jours au plus.</li>
       <li>Vos fichiers et leurs résultats suivent les mêmes règles qu'avec une clé, décrites plus bas : <mark>7 jours</mark>, et vous seul les voyez dans Tamis.</li>
-      <li>L'auteur voit la liste des comptes et leur nombre d'analyses, pas leurs fichiers. Il peut bloquer un compte qui nuit au service.</li>
-      <li>Le bouton « Supprimer mon compte » efface aussitôt l'adresse, les analyses et les fichiers. Un compte inutilisé pendant un an est supprimé. Une trace de l'adresse et des analyses peut rester 14 jours dans les sauvegardes chiffrées.</li>
+      <li>L'auteur voit la liste des comptes et leur nombre d'analyses, qu'il peut changer, pas leurs fichiers. Il peut bloquer un compte qui nuit au service.</li>
+      <li>Le bouton « Supprimer mon compte » efface aussitôt l'adresse, les analyses et les fichiers. Un compte inutilisé pendant un an est supprimé. Une trace de l'adresse, de l'empreinte du mot de passe et des analyses peut rester 14 jours dans les sauvegardes chiffrées.</li>
       <li>Il faut avoir 16 ans, ou l'accord de ses parents.</li>
     </ul>
     <p>Vous avez reçu un code sans l'avoir demandé ? Quelqu'un a saisi votre adresse, peut-être par erreur. Ignorez le message : sans le code, aucun compte n'est ouvert.</p>

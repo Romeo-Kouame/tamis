@@ -7,7 +7,17 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request, Response
 
-from tamis_api.access import COOKIE, Member, Owner, RelayOnly, Services, Shared, address, limit
+from tamis_api.access import (
+    COOKIE,
+    Member,
+    Owner,
+    RelayOnly,
+    Services,
+    Shared,
+    address,
+    limit,
+    shared_limit,
+)
 from tamis_api.database import Connection
 from tamis_api.errors import ApiError, not_found
 from tamis_api.overview import count_event
@@ -207,9 +217,10 @@ def list_accounts(owner: Owner, shared: Shared) -> Accounts:
         day = db.execute(
             "SELECT jobs FROM accounts_daily WHERE day = (now() AT TIME ZONE 'UTC')::date"
         ).fetchone()
+        limit_ = shared_limit(db, shared.settings)
     return Accounts(
         used_today=day["jobs"] if day else 0,
-        daily_limit=shared.settings.accounts_daily_jobs,
+        daily_limit=limit_,
         accounts=[Account(**row) for row in rows],
     )
 

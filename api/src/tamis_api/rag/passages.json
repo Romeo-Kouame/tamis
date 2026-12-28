@@ -293,15 +293,15 @@
   "title": "Analyser son propre fichier",
   "url": "/connexion",
   "page": "/connexion",
-  "text": "Il y a deux façons d'analyser son propre fichier. Depuis le site : ouvrir un compte avec son e-mail, sur la page Connexion, puis envoyer ou téléverser le fichier ; 5 analyses par jour. Depuis un programme : demander une clé d'API gratuite, que l'auteur donne à la main par e-mail ; 20 analyses par jour. Si la page Connexion ne propose pas de recevoir un code, les comptes sont fermés pour le moment : il reste la clé d'API.",
+  "text": "Il y a deux façons d'analyser son propre fichier. Depuis le site : ouvrir un compte avec son e-mail, sur la page Connexion, puis envoyer ou téléverser le fichier ; 5 analyses par jour. Depuis un programme : demander une clé d'API gratuite, que l'auteur donne à la main par e-mail ; 20 analyses par jour. Si la page Connexion ne propose pas de créer un compte, les comptes sont fermés pour le moment : il reste la clé d'API.",
   "questions": [
-   "Comment analyser mon fichier ?",
-   "Puis-je envoyer mon fichier directement depuis le site ?",
-   "Quel est le quota quotidien avec un compte standard ?",
-   "Comment obtenir une clé API gratuite pour analyser plus souvent ?",
-   "Que faire si la page de connexion n’affiche pas de champ pour le code ?"
+   "Comment faire passer mon document au service ?",
+   "Puis-je le faire directement sur le site ?",
+   "Quel est le nombre d’examens autorisés quotidiennement via le web ?",
+   "Existe-t-il une option programme avec un jeton gratuit ?",
+   "Que faire si la section de connexion ne propose pas d’inscription ?"
   ],
-  "vectors": "7xHo2/3nAvjl9vLr9PYX8hT/G/MBAenz8PgH+vwDCfQJCwMPBgn6/f/s8xkJ+wEKCgMG9vn/8vUV9AUBBQoMAv75EP/sCe8C9AgE9P7/9QID8gEB9fkA9v75EP4FC/v2BPED8wMA/gIIAAr7+gQD+P/1+/T5+/759fz/DPfzAQDtAP7ZAfsD9eIGAPrw/BzwBe8K/QT99f33+/QD9vL/CREH+RgDB+4EAv/vEv7z9AUP/hv7BAv35wTpDP7/CQMHAv4RAPgD9xoAA/4E9wX+BPv4/AL49gH1CPkIAgII//oP8gj8/vf6BxH/+/nwAwkGDAX36wcA8f4HAPoN7+YC/PAU8+0K8wDx+vX29/zyE/wS+Q7qBQf/9vj4+wDw9xjyDBECDBEJ8/4DAuYL+fYI/REACfPy/OzxE+gLAgkHAv/5AhT25/gDBQYD+/7vAPUB/PgD9AD5AgL+6hX+AwUA7vzuD/b0/AIAE/YK+wATDfsKB/3wBgDxAPMD/gn59P396/8B9ATmCf7l+fH3BADz7wr3AfMI5AkD/gIM//gFFvUHDQADDBb79QgGDPsm+v0TAvwGABsS8hITCPf89f4J/Pv9/QLy/fr6/f8Q7/z1APQE8f72+/UD+AP8E/r3+wL9BQL67fMC+fYJ+Pj8+/MGBPD0BgQA+/8CBwMFBwfgBxLmEunw8+8D+tb4Aub3BCftAPIVFgj67e/n+gb9+A32BAr49/30BAX5//D0CgEG/wsL+gTv/+/0+Qb9/v/4BAMK/vUIAfYL7fz3Fwr7BvsACQf2+f/99gPyCQYC/gwM/v8I+AD7/fb5AwwCCvj2/PsA9/33+gH5AP4A/f4E7vf/+wAD7tv64gP/8gT86+IECQgNEBb2BxLv+vv5AwTy5v/2CRcGAwMG+QL09eILBfr/BwoO8gDz/Pz5DPb5Cgz39vnyBwj+APz4BPb7BQQH+AcA/vT5/ez//QEB9BYCBAcI9vb/CvT1DP/7E/wTBAAJCOv17gL8AQ3+8vkBAAL9DAUK"
+  "vectors": "7hPq2//nAvfj9fHs9PYV8xP9GvQB/uv17vUJ+PwFB/gJCgYLBgb6/f7v8R4I/gMJCAUI9vgB8/UV8gUBAgoNA/34Dv/tC+8A9QgG9P/+8wEC8AIB9PcA+QD5EPwFC/v2B/EC9AIB/QIHAQz7+gMG+f71/fb5/f/49/wAC/bz/gAKDe3b/uwQ+PwD0/H/5/f9Ff0BCPsHCfUB/fvv6gcDA/f8+f/8FPoE/Qb6GPL7BQ3xAPvu9fzpBwT49/YAAu4HB/0C/Qf+7P8RAPMB+wPzFgwI6wf67gAHFAAMBwoL/v0G+QXxDwD5+gX3APUABwL7/AT/9voBBPkD+gn4B/wB/v0V1/sJ9APr9fb38fj9HgAJ8QTxAvr79/fvCf3yAw/5+Q/78wgLBvj6+O0CBQQB6gkB/fnoAvP+FfQNBAECBfb3EQv98u8G8AgFC/r/CAP5AvcC/vX8/Pzy8BH7Bf7z4/r2E/L5/wQEFAEQ+vcHDgD5/PkE+Qf7/PAGAP/s/wL/IR//8w38/+7t7vL9+AASBgn/CQQA9+YgAO72/QMDAwQR+QEO/Qr5Bwz7+PUHDfkL7+QEBv708Qca+AMGCAEQDgMFEQ3wBv4CDP308vL7Be4G+AIA8Pn18QP/CgkOBAcABfr94wIE/gL3/wT8+vj5/ez1AQUECQH4/foCDPz/Cwb4/NrqBAH6/OPwAwEQ/wX7FvYIAPEC+vEABvcA/QcO9QD3AgAM9wn8CvMPHwQO/hMI8g/8BQET+ATp6v0KEA72EP8LB/z/AfUHCe7yAPcA/gv+FQ70AQP8/vgBCQodAvgGBgYNAQbzBwUJCP//BgH89/n08/kIAvzyAPkGCgkDGQkg29sO4vzu8wn99vn+DQYHDgb4ART/DfXzAPgB9gXt/RP9/v0QAgbn/+8S+/YDDAYF+gD7+gIIF/QBBP/78Pn/+/v3+wgM+Pj1DQEO/gj+9/4GAvkN9voABR/7AfQE9fP5APoBDgIU//f/AfwADfX59P79/Ab++v7xCf74C/YK"
  },
  {
   "id": "fiche#créer-un-compte-sinscrire-se-connecter",
@@ -309,15 +309,15 @@
   "title": "Créer un compte, s'inscrire, se connecter",
   "url": "/connexion",
   "page": "/connexion",
-  "text": "On crée un compte sur la page Connexion, avec une adresse e-mail : Tamis y envoie un code à 6 chiffres, à recopier sur la page, et un lien qui évite de le recopier. Il n'y a ni mot de passe, ni numéro de téléphone. La première fois, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents. Si la page ne propose pas de code, les comptes sont fermés pour le moment.",
+  "text": "On crée un compte sur la page Connexion, bouton « Créer un compte », avec une adresse e-mail : Tamis y envoie un code à 6 chiffres, à recopier sur la page, et un lien qui évite de le recopier. On choisit ensuite un mot de passe de 10 caractères au moins. Aucun numéro de téléphone n'est demandé. Il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents. Si la page ne propose pas de créer un compte, les comptes sont fermés pour le moment.",
   "questions": [
-   "Comment s'enregistrer ?",
-   "Je veux accéder, que faire ?",
-   "Quel numéro faut-il saisir ?",
-   "Dois-je créer un secret pour me connecter ?",
-   "Puis-je m'enregistrer si j'ai moins de 16 ans ?"
+   "Comment ouvrir un profil sur le site ?",
+   "Dois-je fournir mon numéro de portable pour m’inscrire ?",
+   "Quel type de code reçoit-on par e-mail ?",
+   "Quelle longueur minimale doit avoir le mot de passe ?",
+   "Quelles conditions d’âge sont requises pour créer un compte ?"
   ],
-  "vectors": "BB/f6wrnCvne7+3sAfcQ+QoPFvn/A//3+v8M+fYKCvUGDQP9Agr5Bv0D8hEIAvkWCQf9+PMA8Q0b/P0CCPoQBPn3FPT4+vP79f4O+QTx9AEA6vzz9goAAv/wEP7/APn4+Af/+PwG9wgCBRD7BQH79/j3+wL6AQL39QQKAvQH/Q0cEvHnIgf1/+3j3wP68gUi+QINAfQIBw/99vf69gcI9f0FCQUSAfUP9gjxDP76Dw77/A38//z+/QbxB/ACDvgRAPYGBf32/fcF9RIBAuID/vXuBPz+CfcE/v4V/wIBF/0DBvv4BAYAA/sDB/4EAfMI6wUFAgIBBwQCBvz7+f79DgMY3AIRDgDuAfAB5/P+EQ0WBAgXDfzvDe8GBPj47gPt9wIJ9/oQ/gMO/OwNCe4AA/v+BgT1+/4KJekCBPX/Bw8J+wUB9Qr0Aff+CQIA+A39/gH3+ADyBfb/9woD/P79/PD+/ez0A/gV9vQE+voEBQEB+v327Qby+PL3BAMIAAb/9hTy/fLvCu3oDvXlCvkDAwAODwgFBwMD9fz++uoRAvkE/vgHAQP89REL7wQG7/ANEQYLCAH87gMUDff7D+oKDPfvDPQD9PP98w0D7/ftBwT69Pzs/xYMBPPm//sFBfcE+w/+AgID+QQL+wX+AAvw/fkJ9PMEBQH19QwJ7vz/DggUAOPrBOPwCPzx7vv48QQIDv0OCQoGCOwA7gwC/Qv8CgYQ+/cECPUGAAv1GwAKD/j/Fe4B5QP/9wbv/Az1/gX//ewB9/sNBf4FCRUS//P1CPr5/vz5/wYD+PIS/+77CP0H+/MBCwbqGgMFCv4LAgUABvb/9wMABP/w9AcI8Ab0CgYg9QD+Dev95PDqCv3+AxDyBhsQ7PsDEgP9Auv5ChD/+QcGBwYK8xH/Ev8BCP4CEgABAQcKAwADBPsA8hIQ9QcL+Br2AQT78wH8FvoN5gL38uwFA/8DB/0LAw0GBgcI9wYI+PME+vYP+QoA9/4CABD4EQkRBP4GEvsGAPn6//kU"
+  "vectors": "BCHf7QvlCfvg6uvy//cL+AkHE/8E/QP79fwL+PYPCvsBDAX6BAf5BQAH7xgEB/wYBgcC+fEB9Aoe9wACBvwRCvr6EPX6/fT09QET/APw9gH+6f7x9gUAAQLxEPr/Aff3+wf8+foD9wkBBBH5Av//9vr5+wP3AQX59gUJAvUG+AsKAvXxDPIA8+7o9uUH9gYACfUH/PYV9fX66ADn/gP98wYSEf0P8gj0AgYAIQ8G/gEBCgbl+PgD/gz7EAYBCw4F7eYNF/MP+wD6DggA+PsFBPkBBQH18vgJBfwXCf8F9vH5Bv/yAgIK/Pn4Be39ABX8/QT/AvIB/v32+gEH7P/7BgYe3uUT+hEA2fD29RLw+vv9+xQJABj//fj6/PXvBQHuB/oA9AgM+fcMBfUYBAD5CwcKBfv8+/YAD/f8+QT9/wYD+QgB7eH7+P/1BQPx7wUF8+4B9QIUCwD/9RP8/gb8CPoIBf0HCP0KAQD9/vsL+vj1CgH8BgQA/QICD/YOA/sGFhL59QHn/gz98/XgFPUF9hUP//v/B/T3CA39BQITH/P2Av0NDA7vCP73/foD8PwLCQPwAfH7/AcJ+v//Cvn7+vr8Fvrv7QIF8vkE+fQR9wcKAPP7/wP97/DvDA3/Cvzw6/r6APv79gwG/wT7Ef3t9/397/L79w777Ab4Bwv1//wGHOcD6gf4C+H8CP8V8wTxDfMD8gbvAgH+Cg/55foBDA78/gL4CgACCgr4E+35BBsHBgoGCwUCARoA///+EhT5Bv4G/vwBA/zp+f77+gL9FvwGAPn3AQvtAwYPFAzr9/fxBP70+Pz9FQ/6D/4C8AcE+P79+uv2/AMKA/wKA/z8AgsY/fQU7/gH8eP1AvX4/fsGCwIMCewIAvP9D/P2CQQS/foL/fgD7QABCf4PCQ4BEPYCDwH0BgMKEfX7BvT4DQQD9Q4JB/7s6ff6HPoD7O3z/APzB/b6DAoW7xT8B/n6+/gI/P7t9QEP9QUS7gD2/PcA/AUR8vcHBQIF9gP9+/MG"
  },
  {
   "id": "fiche#revenir-sur-son-compte-rester-connecté",
@@ -325,15 +325,15 @@
   "title": "Revenir sur son compte, rester connecté",
   "url": "/connexion",
   "page": "/connexion",
-  "text": "On reste connecté 90 jours, prolongés à chaque visite. Au retour, la page Connexion propose un seul bouton, « Continuer ». On peut entrer avec un code reçu par e-mail, avec une clé d'accès, c'est-à-dire l'empreinte, le visage ou le code de son téléphone ou de son ordinateur, ou avec son compte Google si la page montre ce bouton. La même adresse ouvre toujours le même compte. Sur un appareil partagé, décochez « Rester connecté sur cet appareil ». La page Mon compte permet de retirer une clé d'accès et de déconnecter ses autres appareils.",
+  "text": "Pour se reconnecter, l'adresse e-mail et le mot de passe suffisent. L'adresse est déjà écrite sur un appareil connu. On reste connecté 90 jours, prolongés à chaque visite. On peut aussi entrer avec une clé d'accès, c'est-à-dire l'empreinte, le visage ou le code de son téléphone ou de son ordinateur, ou avec son compte Google si la page montre ce bouton. La même adresse ouvre toujours le même compte. Sur un appareil partagé, décochez « Rester connecté sur cet appareil ». La page Mon compte permet de retirer une clé d'accès et de déconnecter ses autres appareils.\n\nMot de passe oublié, ou pas encore choisi : « Mot de passe oublié ? » envoie un code par e-mail, puis on en choisit un nouveau. Pour le changer sans l'avoir oublié : page Mon compte, rubrique Connexion.",
   "questions": [
-   "Quelle durée de liaison est prévue ?",
-   "Je reviens, comment reprendre ma session ?",
-   "Puis-je m'identifier avec mon portable ?",
-   "Comment désactiver la persistance sur un appareil partagé ?",
-   "Où supprimer une empreinte d’accès ?"
+   "Comment garder ma session active pendant trois mois ?",
+   "Puis-je me connecter avec mon empreinte digitale ?",
+   "Que faire si je ne me souviens plus de mon mot de passe ?",
+   "Comment désactiver la persistance de connexion sur un appareil partagé ?",
+   "Où puis-je retirer une méthode d’accès depuis mon compte ?"
   ],
-  "vectors": "AhfQ4wTw/QHo6eLq9/4V+xALB/IC/vj+/QEKAfgCC+gKBwDwBQoI/Pz08xULAQQTBhDv//UE9f4fAgv9AAELCP35Bfz6/u8B+P4G+Qn4CAn/7/739PwKAPrxDf7/APv/+QL/9AoHAQYAAQv8/wH+9fX07gT4/v379QAHBAEF/AD8DeEFBv36+e79/vMA9e/7BwX+6PsM+wAJ9RT06vv9BQ0JEv7wHf/+Efj78wL58Az66gEoCRsJ+xX3/f8C+AoAAQAN9wT1/Pn7AQoFBwn9+v4GCwn6ERMC//ELBf4NDu8A/AQBEAwHEgL/CgEABQf//Ov3+Pf1Ag8KBvkQ/gD2Av8J4dsH+PT6CwDs/AH5Dhj0GRX8+A0CDhn6FvcN9gv4+PnyBP4N9gT4CuUGD/v7DfQBBQMG//0F/PL++f/3+/wa8vr5+hzx8/70A+0E/f38+fEDBe0F9wHzBff7/uwDCfYJAPsHDg0B+QfxAPD+AQX/AQoK/gX+BBACAfz8Af4FJAri7hH8E/v1/AcHAwn6/An7Bff2CPn/ChH2Bvbx+vsL9+bo/APxBRD++xMJAPUC/xb7C/D5A+gL/w//9v31+wgCCwrr7gr7CP4BFP4FGAYI8v7+AAgU8w//C/L6B/gJ/RD/+wf9/gwQAvYA+voN/fsJBgcF+/n/BuYC+Q39/vr/D+PbDQH//u0F/P/mBA7y/AwBB/UB+vgGCgP43gUE8QL+/uruAxD78vIABAMM7QEBE/ER9wH29hIBFOjz9PsEA/r8+f4KAgUQ/wAKCPf1B/zsEv0D+xb8/gABAAIADfkND/n6Egf+//v9CAT6+QzxAf74CfUCAQf/BgbtFgv9/xoE5OUZE/T34gb1AgL1CAMEA/UGCgYLBfAF9A0L8usG+wn8AwL4CwYaA/AV8fAAGwAG/wvv8/0IB/72BAQDBggF6//vBRP19gb0DP/5/RUI9P339/zz9PLw+vwCEAAAAQUN9gYFCQIC/fTy/vv2+fD77Qn/9wP/Afn4/QoK/vn7"
+  "vectors": "Bh3T6QPyAP7l7Obq+wMW+hYRDPX9A/4C+P4KAfMECfEKBAb3CgQE/wL67RcL+wATCg/0+/cD/QEhBAr+AgMMC//zBPjy//T++PsE+wv6Bw7+7Prz9gAI/ffwEv/+BgAB/gQD9wsKAAoCAAz8//0B+Pvu9AT6+wH9+AAJ/f8C/AHyAtzh3QfxBfoG6/P6/gj5DgkJCvcRE/UICxPw+P4I/AH3BfPzDvn88AECBRUD/AHtAfoP/wr0Bfn29f/8BAQED/YWAPcM//D7BQn4DvX8COv4CQPxCg//+wgQCf/x+Qf9DgPsCgn1CPQC8Af89PwF9/oPA/QBAQIHBgMM9//7/R/96PEM/AP+5fcG6uzm/PwO+/zkAAcB6wP2/Qv9CwsEBwj+5wIKDP4OCu8RAgMLBwcK5w7uEvv7GPwR9AMD/gAH+wfx5QoJEvz3EAwC/P39AfcF+vb5+/YA+wkPAfcH+wj7+AUPEPz+8/v7/gX/9AEB+vwFDfT8/wf3DwYEB/z8HAPfDOzvB+QN8/4KDwL3ACYO/gUMABEFCQsMBgP4BwsIBfj0/wsNBf8P5hHw8+sTCPkIAwb9AgQCC/oICQoSCAjwBfr8AvYCAPn9/Qz/Bhz/APbzBQ4A/QH8EAEDAxAOCAsC+P/8BQsFBv73AugL+w0CCQgB+QYBBwcK8vcBBgD/FeDXCvr9/PAG+f7mBw74/w4E//kH+/oCCAj35f4H7wMM/PLxDBT57e/7BgUL8gD/Ee8V8vz49Rf8EvLy8/0CAPn8+fgLAAgF/ggKEfr9BwHsEfv7ABH5/gELAP79DPUHBPr6Dg/9CPv2DQb6+w3xAvb8Bvf/AAP8/AnvCwr/AAUe6eEC9fj46frz+Rj+EfwY//36A/MAB/cPE/T8AQcG+P79/AP+8wD0+vUMBfYCDPcS+gL4+vQAEw3/AwT5EAkG6Q/38gH19fgE9vkKAwTv/OL6Aeb3F/EJ9gDtCgv8+A0F+/gMBwENBgcG//nx/Qb29/gL+wb8//cF+QIJ8fcN"
  },
  {
   "id": "fiche#code-de-connexion-non-reçu",
@@ -421,15 +421,15 @@
   "title": "Nombre d'analyses par jour",
   "url": "/conditions",
   "page": "/conditions",
-  "text": "5 analyses par jour avec un compte, 20 par jour avec une clé d'API. Tous les comptes réunis ont aussi une limite commune de 30 par jour. Le compteur repart à minuit, heure UTC. Supprimer une analyse ne rend pas de crédit.",
+  "text": "5 analyses par jour avec un compte, 20 par jour avec une clé d'API, sauf si l'auteur a fixé un autre nombre. Tous les comptes réunis ont aussi une limite commune, 30 par jour au départ. Le compteur repart à minuit, heure UTC. Supprimer une analyse ne rend pas de crédit. L'auteur peut donner plus d'analyses à un compte, à demander depuis la page Contact ; la personne reçoit un avis dans son espace et par e-mail.",
   "questions": [
-   "Quel est le nombre maximal d’analyses autorisées avec un compte ?",
-   "Combien d’analyses puis-je réaliser avec une clé API ?",
-   "Existe-t-il une limite globale pour tous les comptes réunis ?",
-   "À quelle heure le compteur quotidien se remet-il à zéro ?",
-   "Supprimer une analyse libère-t-il un crédit supplémentaire ?"
+   "Combien d'analyses puis-je faire chaque jour ?",
+   "Mon script API peut-il dépasser vingt vérifications quotidiennes ?",
+   "Que se passe-t-il quand le quota global atteint trente ?",
+   "Comment demander plus de crédits d’analyse pour mon compte ?",
+   "À quelle heure le compteur se réinitialise-t-il ?"
   ],
-  "vectors": "/gbp5wjl9wfg+OLo9fgA5foGEO//6/8F8f0Q9gQJBwgIAgT8BhD6+gbt8wgR9PMY+/IB/fkJ6wsFC/z7BgMH/wIG+v4GC+IB9f/+8QL9+vH77/oE+AEF9wIGC/4RBwELEQP+9w/+9vsHDAgFAfcF//ryDQD2BgD1+v0PBP72AfoTI/34Bvf689n8+PYHAA8A+vQDAwre6gPz9Aj8/QD/BgP4DgLv/P3+C/32/RcD8h/+/Q8A/gj++QT+9wL5Aw4G+AISBwEB/wL5CBL68/4A8QHv8AX2/vvxEQQC9AoWAvr7Dfv4Av3+DAEMCOr++gEJ7/8CBev9Dfb3+wQR9/X3DO4N9foH6AsD3Pn79fj8JPP88xMMAvHe//MNDgn6+vwCAf0IB/IO+/r44fQHFAMIDQT5AfsF/P7uDAMD/vcE/QQD9f79Awru9ekYCPwM+/H4Bfj58/35BfwHAAL7AxLzBgb+/PMF+vn+Cw8A/e3yAgXx/Pj3+fsI9Pb78wPz/AIB9wn1+g7x/ADk4+cA/xEE8wf//egF8f/u/OUW6wv8Cf76/QTt9BH09Pv78QUE/e4ZAwX3CPAN7QMPBO4F7fUOAvkEAAL3Cez/9vkI8gL57/gC7QT8//AG9/0GB/cA+gMHAgTuAQYQ8vX7FQ4ABPYBAwP9CQD6BgP7+gYGBAQJ/AsI9OsD/ADzBvz46PH7+RT3CQv9/gP5D/X8BwXz8wIH8hECCggWEQDxBwEKGBz8BQ3/APX9/ArjCQsQ/+sfBxPz+fzz9Pz57PwH/gn0//Hz//nnBe78BAz//gb0CQj1BgEUA/v9AQL/+REB/gUK//D79fgIE/sAAvz/DA79BfkQ9vIC8OcY8PYI3vr88fHqDuPu9Qn5GfP/8/sFAPAD+PENAgD4CwPz8QYb9v4M+On8FQMCCP7z+AwB+Pj7AAcQBP0PAPfv/xX4A/4Q9QD9BxT2+wHwCfIBBvv/BAADAwAB+BECBwIL+PgGBv0A9/zxAQD37Qr0/AMH9/v8AQbvAgMA"
+  "vectors": "ABns5AXm+QDZ9ebl+PoK5wgNFvIF8P0C7/QQ9QUQCQQCAAj8CQ76/wPw9w8M9vIW//4C+vYG7goTBwP9BQcHAAIC//gACOn89gAF7gQB+fAA8vQG9gIK8f8KCfsMCPkDCwP8+A8A/f8CCQsB/vsD/Pz0Avv2Agf09f0HAwPxBfvpDAgF+/QI8+H78u74/QvzAQER+Pvs6Pv0/wIA+wUIAAr8/w4PG/LwBesO/BsC+Bj98wUOFg38/AX8CAL+GQr2BvT+/ggI8gPzDwMHEgj39P/7+gPvCAf9DgIH+wQS8QcM9wP4CPoD+fgL+vnt8wIE9/wEAvwQAff7AfgO/+UF/ikL6gQM/QDuDPgV9PIEDgH/7A0ODPgB9vwH/AD3AAIR/gjzAO0W/AQJ+gYTCvsBBQbu+RH2FegKBfUJ/vYD/vsLCQ7s9P/q9vYN8+n7//T+/O4D/Qbx+PMF9woE/QEQBQP0DgD6+vL6//gF+wPsB/r2AAwH9/8N8PoFAfkF7fwI+AP3Bw79DAP2AfQC/SED+AcEDfj8+BXs9v4N/fX7EAECARLy+iEB+Qb88QAc+AUa+P3yEBAE9w8jCvEK8vsI9QHs/gT0Bvr0AgQK+f8E9fMD8fXy+/Mc7fz5Fvz38/wD9Qj8Aff98woKBwEA/fj+Cv35DPoH9f8C/AgE+/r//g4GF/jrGuUNA9zx9vXv7QXu+fwRARTh/PvpDA33AhID+wD9CP75//39EAEC/wjx9xUA+Qjx7wkEAgEB//kECg4DAfv/+vwI7f3sDgL+CPsD7AH49g3xAwP8CggC+vgH+wUGAA71+vX1Af0LD+/5+/sG8PgDAfAJB/z4AgYH7Pf7/fb67QIR6fcM+Prl7AwLC/YHBw/n+AMHAP4HC/4CEf39DvwF/foRC/sHCf8LCvD/EQQB+QMHFegOAw326R3sBfkGAvXvDO7pAfb//PP79PgB8/IC8gARDPwEAvoBEwcMBQ4G9QMLAAsADAMHCAf0+Qfw+wEN+xEA/AYDDPUBBQPv"
  },
  {
   "id": "fiche#téléphone-et-application-mobile",
@@ -885,15 +885,15 @@
   "title": "Quand vous ouvrez un compte",
   "url": "/confidentialite",
   "page": "/confidentialite",
-  "text": "Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. Ni mot de passe, ni nom, ni numéro de téléphone. L'adresse sert à vous reconnaître et à vous envoyer vos codes de connexion, rien d'autre.\n\nChaque code part de la boîte Gmail de Tamis, au moment où quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur n'en garde qu'une empreinte, effacée au bout de deux jours au plus.\n\nVos fichiers et leurs résultats suivent les mêmes règles qu'avec une clé, décrites plus bas : 7 jours, et vous seul les voyez dans Tamis.\n\nL'auteur voit la liste des comptes et leur nombre d'analyses, pas leurs fichiers. Il peut bloquer un compte qui nuit au service.\n\nLe bouton « Supprimer mon compte » efface aussitôt l'adresse, les analyses et les fichiers. Un compte inutilisé pendant un an est supprimé. Une trace de l'adresse et des analyses peut rester 14 jours dans les sauvegardes chiffrées.\n\nIl faut avoir 16 ans, ou l'accord de ses parents.",
+  "text": "Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. Ni nom, ni numéro de téléphone. L'adresse sert à vous reconnaître, à vous envoyer vos codes et vos avis, rien d'autre.\n\nDe votre mot de passe, le serveur ne garde qu'une empreinte : personne ne peut le relire, pas même l'auteur. Oublié, il se remplace avec un code reçu par e-mail.\n\nSi l'auteur change votre nombre d'analyses par jour, vous recevez un avis dans votre espace et par e-mail. Un réglage de « Mon compte » et un lien dans chaque message arrêtent ces e-mails. Un avis s'efface au bout de 90 jours.\n\nCodes et avis partent de la boîte Gmail de Tamis, un code seulement quand quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur ne garde du code qu'une empreinte, effacée au bout de deux jours au plus.\n\nVos fichiers et leurs résultats suivent les mêmes règles qu'avec une clé, décrites plus bas : 7 jours, et vous seul les voyez dans Tamis.",
   "questions": [
-   "Quelles données personnelles sont enregistrées à l’inscription ?",
-   "Mon mot de passe est-il requis pour le compte ?",
-   "Combien de temps les résultats restent-ils conservés ?",
-   "Comment puis-je supprimer mon profil immédiatement ?",
-   "Quel âge minimum est demandé pour s’inscrire ?"
+   "Quelles données le service conserve-t-il quand je crée un profil ?",
+   "Mon nom ou mon téléphone sont-ils enregistrés ?",
+   "Comment réinitialiser mon secret si je l’ai oublié ?",
+   "Le système garde-t-il les codes de vérification longtemps ?",
+   "Mes documents et leurs sorties restent-ils visibles pendant une semaine ?"
   ],
-  "vectors": "+Q/e6v3uBPXl7eXo+P0S9hMKD/YB+P7/7QEP/PQFCe8HBP0FBAb1AQT67xYF8PkeCAIB9/ED8/sZ/v4C+gEaBwT0Dvnz+vAA+AEF+AL++QT48PP49/4F9PrwEQD5EgH9AAIB+QkC+wn/BAb1Bvz99vz0+/T5+wT98/wFCvv2/wUJEvrfD/QA7en+CvL97QL3DQAH9/UA/gTv9AD6AAEH+PQL/QX3Avj/Cv38HhAJ/xMF9gX9AgIA9xL7ExP8CAgaAgIU9gEHDwn/9hDyDQT8AeH0AfkDEv/9BvseC/38EQoA/PXzABMKBwcFAf0F/gEH8AILBPzvBgQH9Q30/APsBvgL6PgL6RAK7e3z/gQCAPsaGwr8CNwIAvsNEfvz+gL8AwIN8/sACwgRC+4fCPX9FvwIEfz+EAD/EQr7APX/Fg8H6g4E+P/z9vT6BfsH9/cFAvfz//v9B/gUBBH9AgYEAfUL//Tv/vsBAwsK+wP3CQD9+AsK7gEN/wEDBP3+9foEEQ8C/AH7AvcA9PP5CAUFFQoJDgH76PD19/YJ+O0IBQECCfgJCRH1+w/kEPYG/vUX/vUBBREP9P79Cgz1CQoLEPrvAfcA9/YE+f4D+g0J6ufe5wbzAP0M+fkACQACG/fyAQ37AAYP/AUBGv769wkA9/X/CBAD//n9AQnuAwT/C/cEDffiCffn+Ob/+/kL8/71/P4LABQBA/3//vv8B+Lu8gMD9hET+f0NGw4GIf/69wgCCQv28/Dz+P33+wH9BgsP/f4H9wAa//kOAAv9APgUCvb6+Qbz+Ov/+AT//w/4AQYLDez7BPkKAvfr+QD2DQXv/vYQAPYMCAT1+gsC/g38ARIv9PsZ+OsA5vAF/Qr0//oHBQgKDAgGCuT4A/b5Bg37+PwQ+wgF9vn9CAYJCgj+EQoA//YHAfQOE/UM/gL+AQwRABMIA//37fL4E/8E6/z1+AMBAPcCBv8H+BkKBvUA+vMA/vnr+foX+voJ8vz///f2BAYG8P77BAEN/f4Q/vMO"
+  "vectors": "/A3i7fntAPvk6ujj/v4Z+xcUC/cC//r+9AIM/PwKCfIB/v4CCgfzCQX48RAH8fodCAX3+PP+/AEd/wL9/gEVAQP3DPLw9vD/9P4C9vwE9gr89/H3/v4D8vX0FAP4EgD8+QEA+QsD/wgABAr4DPv89P31+PAA9wj98f8BBgDyAgTx/uveAekF/urw8eT87Pr8D/0FAfX5BfD09Qvw7BUM9QISAPX+Cvn8BvP7IQMJBQgABPXz9fkB//z1BAP4BRIH+O4J+gALAQkG+QUIEQX2/ej/+vT9AQUD/wIY/fMTBwcHCvj6/goDEwMAFPn9DAX3+AEIBwL/BQQM9RIJ9gb4/hEf+uwH/vr29vf29QX3DPn9AQf/8gz6DPj1/vX9/gvo///8Bv/3+xLw+fUDCf74/gL1//75BfP3DwH4BgLv/w4I8Q/9AeMJCvr8Gv/66/v88+IF7PIb/Qb07hkKAQADAwQIAwULFQEP/AsJ+gzz8/n3CvcLB+wB/fj+C/MBB/gMGg/s+AH86/v5BP/+BgURDAYbDgEADQ0K+PgHDv779vcL+/oaFwP8BBIF9BgR9PYMDQPx8PrsDwELB/T9B/8LCg7qAPn2GQn8B/v8+A37AA7w+fv8BfkDEPXwFP/wDAgFEAf3/AcPAxMNBPr68vj+AwPzAgsH+gr+8vYH//v6AA0LB+P99PYN/fnm8vD7+xD3CPH6AgLwBev3DQTr6vv6B/8B5Qv+EOwH+P4R/g71Bg0NAO0A7v/97xEP8AL5/Bb4BwMO/vvy7/v0A+rzBv79CQED+gX2/vn47vMQ/v0JDQH8AAMAB/IAEAb+BgMS9Pj18vX69Af1BQDzCPz2EfUCCBcN1+YB+vXsEuz/6/kECwYO/Qf7+P0DBQf9CfsB+QsQ8Pb1/O8K8fgEA/P59vTuDfP87gbtGfzzCQL7APkQ+vkG/g3///rw+w8KA/v9+gEB/v4JAvvuCfj6AAwD+Pz+FwQD+f7tDPb///n6APwNBPDu9PYO/wzvAA8D/wgH6/QM"
  },
  {
   "id": "confidentialite#quand-vous-ouvrez-un-compte~2",
@@ -901,15 +901,15 @@
   "title": "Quand vous ouvrez un compte",
   "url": "/confidentialite",
   "page": "/confidentialite",
-  "text": "Vous avez reçu un code sans l'avoir demandé ? Quelqu'un a saisi votre adresse, peut-être par erreur. Ignorez le message : sans le code, aucun compte n'est ouvert.",
+  "text": "L'auteur voit la liste des comptes et leur nombre d'analyses, qu'il peut changer, pas leurs fichiers. Il peut bloquer un compte qui nuit au service.\n\nLe bouton « Supprimer mon compte » efface aussitôt l'adresse, les analyses et les fichiers. Un compte inutilisé pendant un an est supprimé. Une trace de l'adresse, de l'empreinte du mot de passe et des analyses peut rester 14 jours dans les sauvegardes chiffrées.\n\nIl faut avoir 16 ans, ou l'accord de ses parents.\n\nVous avez reçu un code sans l'avoir demandé ? Quelqu'un a saisi votre adresse, peut-être par erreur. Ignorez le message : sans le code, aucun compte n'est ouvert.",
   "questions": [
-   "Pourquoi ai-je reçu un code sans le demander ?",
-   "Dois-je ignorer ce message ?",
-   "Est-ce qu’un compte s’ouvre automatiquement avec ce code ?",
-   "Qui pourrait avoir tapé mon adresse par erreur ?",
-   "Que se passe-t-il si je ne saisis pas le code ?"
+   "Qui peut voir le nombre d'examens de chaque profil ?",
+   "Si je veux effacer mon compte, que se passe-t-il ?",
+   "Combien de temps les traces restent-elles dans les copies sécurisées ?",
+   "Quel âge minimum est requis pour s’inscrire, ou faut-il l’accord d’un tuteur ?",
+   "Que faire si je reçois un code que je n’ai pas demandé ?"
   ],
-  "vectors": "8Brj/v7oAQPf7eTjAvsI+hAUEv4JBAr29Pn98/P3Cu76CQMCBQcABBL/9QgO9P4WBwj39vX5/AgY+gcBBvkQAfr0E//4/fP38QcG+ff3+Q0I+vnz/fwH+/jqCgb4CgP49QsAAgL7+wUDBBHxCgL48vf/9ffz/gb+8f4FBv79AgztHOn9+PIGC+3u7fEH6wj8CA0UAA/4AOz3A/8BAgEW5/8F8Q4KEv0NBfkC+wf3/g0E/Pf29vn6/wrnDAEK+Ar7/fkV/gLy9fPy/AP99Pr9FQgR8PILAgLz+fQJE/oCAwHxBQEA8/H8AwwJBvoMA+73+Abt8f7+9f7zEv0IBvwHCPEW6/D4AOcJ6/gB+RUC/QEIGRD9/wwN8vIE4/kN8uvhCwv0BwQMAA8NDPf8BPYAChMN9fv8A/oJF/8I8/oABPcEAhDz/Q4D9QwJAQb2CvEO/enz9A7+9/v09AMU/f0I9/oG/v0G+fb6BfoG6hAGBfH/AQP8+vwIBQABCwUCB/j/CQri/gjtCAXh5OPfE/gB/w/0AfoA8gX3AvQF+ej5DQgFAQf6+wP++gUE9R0LBAIgCAH6+fn3/wgUBfj/CP0MA/b8FgL3++wE8wsK+vb6BgP/7wAB//oA/QT4CfcAFgUBBgcLA/37AwMNCw76Bf3/9vjzAgL7Bwv88AEDBfj59hj3F/P9Aw0j8ezz7gMEBAn3AB0f7woEAPfzBfb67/AAAAH3/woB/wX+Cf/yAv3z+wEKFfsC7/gEFBv7BwkK+A0A9AID++z1+QD0C/v+9voA/gUD8f719wf08eIDAPUH+vMDCAH/Awb+E/0FCf4K+u8A+Pfz9P0CBwL58wf57wUMFfv+6/7v1BX79A3u8Pv4BP4XGRUBA/8A/AMDBu7r+AYCAwL49O4J/wcPBvMFAu/5DRX8AgD9/gLzEAv1Awr6FfwB7hz5+wX+AOj8Bfn1+gMRAf308QEI/vcD8READQAGB/QNBvr+8QELEQsMDQD7+/39+vX4/P4J/PsGAfr+BAsS"
+  "vectors": "+hne7AHwBPfb8OLq+/0L9g8LFfgD9AT/7f4G+/H/B/MGCgEGBAX8BBL+8RUE7vofDQkE9/IC9v4X/AEE/QQYCgP1D/v4BfH7+QIH+QP3+wT78PX4+/oE8/vwCAAAD/77Agj//AX+/AoBBAjyAP398/v3/PjwAAb99f0GCv38/Qn9Df7oCPT/8PLd+f3z+xMOEv8T/v7/5BP78fX6DwIEBRftCf0O9fMTCwkEBAX99SD08goHBvb88AsECPsHAxYKBPgOAvYB+Qf3+vv6CfoM8vr49QLm+O0BDgQIAQsQAQ0I/vXrDAUHBO4BAvn+BAQD9Pv//gEOA/kA+gcJ/AIGAQUM0wcPAwr18OTs+O0BAw8bDAsCAPP1+/oQ+v7x+BUEDAEMBwDzAgUbDPAS/+fzFAoKCvT9Cf0BFvsACfYBEhIJ/g719Q70APj8CPoD+wIA/+/v+v78CPsIAAT9BQIA/wQO+/P+/PcO+wAG9QT4APkA8v7/7gIJ+f7/DgIG+f8DGxDp/wD2+fkFCPAMCgkc+wMDEwT86en5AfsJ/PoJBwsF+PP69Qr79BnwCPQX//AaBPfs/voE8fMXFgEJ7g0bCQfpBvXw+wQF9w4G8//5/A/8+gkEAwX6A/kB/QMJDv/4+g37/fX/AAP5CvgC+Pf9/fXzCAwHCP/+AP/uCAr6+P8NF+n6Iv36CN/2+fcKBg//GAAGEA/9Bwju9A768wwI/AL/CAACDfj6/hAGCQ8E+hUKAQwBBfjzExYGCfn+AP4IEfgKEwsJ+fHx+RD9AesG9v/9AgD7Bw79AfsVBQjxA+7xBf748fkBE/b1B/oC/wYD/AIIB+779wj+Dfv9Bvv3FO8M8hAT5AX38e/v5wDqBfUGGBH6C+zwAPoCAPLz/ADt7g3vBggN/QX3BPIABvEIAQUF+/Pz/vwJDvjzABfpEgEF+wwHB/Lx/+L9C/f/6/0G/Q38/AMD/fj7AQcL/gQKAv0T/P/v/Qf8DAgH+QAF9u/5AfX5+QkG/vsJAQkMDAcK"
  },
  {
   "id": "confidentialite#quand-vous-entrez-avec-google-ou-une-clé-daccès",
@@ -1205,15 +1205,15 @@
   "title": "Règles des comptes",
   "url": "/conditions",
   "page": "/conditions",
-  "text": "Il faut avoir 16 ans, ou l'accord de ses parents.\n\nUn compte par personne, avec une adresse qui vous appartient. Ne donnez votre code de connexion, ni le lien qui l'accompagne, à personne.\n\nN'envoyez que des fichiers que vous avez le droit d'utiliser.\n\nLe nombre d'analyses est limité à 5 par jour. Une limite commune à tous les comptes, 30 par jour, protège le serveur : les jours chargés, une analyse peut être refusée plus tôt.\n\nUn compte utilisé pour nuire au service, ou pour contourner ces limites, peut être bloqué ou supprimé.\n\nVous pouvez supprimer votre compte à tout moment, depuis la page « Mon compte ». Gardez une copie de vos résultats : ils sont effacés au bout de 7 jours.",
+  "text": "Il faut avoir 16 ans, ou l'accord de ses parents.\n\nUn compte par personne, avec une adresse qui vous appartient. Ne donnez votre mot de passe, un code reçu ou le lien qui l'accompagne à personne.\n\nN'envoyez que des fichiers que vous avez le droit d'utiliser.\n\nLe nombre d'analyses est limité à 5 par jour. L'auteur peut changer ce nombre pour un compte, qui en est prévenu. Une limite commune à tous les comptes, 30 par jour plus ce qu'il accorde en plus, protège le serveur : les jours chargés, une analyse peut être refusée plus tôt.\n\nUn compte utilisé pour nuire au service, ou pour contourner ces limites, peut être bloqué ou supprimé.\n\nVous pouvez supprimer votre compte à tout moment, depuis la page « Mon compte ». Gardez une copie de vos résultats : ils sont effacés au bout de 7 jours.",
   "questions": [
-   "Quel âge faut-il avoir pour créer un compte ?",
-   "Puis-je partager mon mot de passe avec un ami ?",
-   "Combien d’analyses puis-je lancer chaque jour ?",
-   "Que se passe-t-il si je dépasse la limite globale du serveur ?",
-   "Comment effacer mon compte et mes résultats ?"
+   "Quel âge faut-il avoir pour créer un profil ?",
+   "Dois-je partager mon secret avec d’autres ?",
+   "Quel est le quota d'examens quotidien par défaut ?",
+   "Comment l'administrateur peut-il modifier le plafond global ?",
+   "Que se passe-t-il avec mes sorties si j’efface mon profil ?"
   ],
-  "vectors": "/Bzl4wf0APvf8OHw9/sJ8woIDvMA6wL67/gQ8/0EBPQJDQcD+w79Aw718xAE/PEbBQIB+vP97wIV/v8B/voaB/7/C/j/Ae0A+vwC7QT2/fb77vX69PwB+gj2F/8L//z8BAYB7goH/wP9BBT1Avz//Pb1A//3BgH89QAICwH4AgwBIPUAA/P//ezn7vP6APv8DAUHCwr3Cvvt9Az89RsQE/r8DfoE/fAG+hH7GQAO/RL9EAUCAgH+CQ30Agf0/g4E+fcN/wEG8vP0CBT8A+/x9AHy+P718QoID+sI8gP88QH+Cvj86/T7F/sDFu4E+P76+PgCB/X8AgYBDwL++wD0DfIi5/Xp/RP/5/QDBQMIDvccHhb7Bgvz8wX/Dfz6+gr4GAUC6gsGDgj9Be4Y/gDvABECBAP9Bf/8DgIAAfgIFQcE8vn94xD///33+gsFAAEI//0B9wUAEecDBw0DCQP5AvwF/PX+AfUEAgUCAQX0DP4F+w/48QQBCgYGAfYCBAEM7g36+/PxBPjcAO3q8/wHBfQFDO/5/+Xv/vcI7vcF+wkHCAgCBxb29wryCfwaB/kRDfIIDg0P/vkJ8wP8+xQH9QXu9/UCBfcB+hcIDhMLAfz78/sJ7gENAhD9A/z9FPUDE/wC+gT2+//6Avz27/D8A/j5/v/5DPj79AL9B//pAQPx9+Xq7vQB8vjw8/4IAQEADgEI/ggDCuf58wnr++3++w0AB+f3Dfj/EPbwDg78/xEQAPX+8AcACxDz+Pzl+RT1Cfr8+uoC/AMH9/349wf4APwH8vz19gj4CwoRAwT3A/oCAfz8Cw/1BQgNHOsG7hEMBQAD/wYJBwzyDAYE/wD9BwQI7/Uf+gL66u3j/OoFAgsF/fvz/fT07P0M9g3+BRcGBgj/Egfj+QQOAvnz/u31GQ4BD/z6BPT4+/4HA/r3CRICCRf2Agv1BPj3BvQF/ffz/dr4APv6BPUF+v37Cgr89xAG9Pr/AvgCAAj9/Pz7+uv39/UH8gAI9PkFEQL8+Qn5"
+  "vectors": "AR/l5Aj1A/3c7ePu+/sI8w0HEPcD6gP48PYP9P4IBPULCwgA/Az9Bw/39BEE+/IeBgMC+fP/8AIV//8AAP4aB/79Cvj+AO//+vwC7gL3/Pb77/P79v4C9gj4FQENAfz9BQUA7woEAAL9BxH2BPz9/vn5AgD4BQT89QIGCgP3AQwBGf7yAfT4+PDm/Pb6/P74DAMKDQIG//fz7gf1+BYNEf4ADvsM/e8M+RQEHggP+gcADgb9A/sB/QvwBQT4Aw0G8+0P/wMOA/r1BRf/A+/z+f369/zs8gkLDe8L9QDy7//7DPP07fEEHvj2EOr+AQX8AP0JBvv7+AoECwT79wr4DPoB5ub06/L1BPP5C/71EfsVFRwJDQ/z7/3nChECCwQAAAX9Bw8I/vj/9f0WBgjjBgUE6f/2/vv0AAD3Cfj3CAUD9PwB8RIGBQgH/fsB8vf/9QYECwb0B/b2/A379gEGAwj77/sPBvAUBhL3+gQAAwgGBAv2BAoGCOT5+QsB9/cO8AMA7QUBBQvn8PAR6AUD+hH6A/oF5v8Q/AL7AgP2DP0VAv0UChP9/RkJBPgS9/cb+PINDBgH/AkYAgf7CP8O+QQB8vfvAfjzA/3x8PX9BPH4+v728PP7//oBFAQA+P79Eff+3gIC/fj6AvIEAPsAA/f1AvwLBPgBCPv9+gDzFAwN/AXe/AcIA+ECAPj9A/r8DeL1CQILC+4G9RD1+u4GAQACBgD7CPMB+Pj3Bw35B/wNEe38+gYEDBP3+fz1AgAX9gL99QIQ+/cQBgUSBu78+fAK9wXx7QHo//v65PflBgYA9/MJCAIBAvwPD/r67BEHAAAB8gAH/f33+g0BCAERAv0I6d0C9vz4+O/w+/IGDvkNEgv+9xT1+AoHAvj99BUDCfYO9Q70AAoP/wEOD/LqDRUNCewBEwHpAwX7//YIDQb98gv7/AoACAD7Aur+/wYL+/r3+O36C/kDBwkC+/f2C/kH8+v0AAMN9PL+8PEPBAUA7v0RAwQDBgT5C+z5CfUB"
  },
  {
   "id": "conditions#règles-de-lapi",
@@ -1877,15 +1877,15 @@
   "title": "Comptes par e-mail",
   "url": "",
   "page": "",
-  "text": "Ajouté le 26 décembre 2026, à la demande du propriétaire.\n\n- Entrer : une adresse e-mail, puis un code à 6 chiffres reçu à cette adresse. Ni mot de passe, ni numéro de téléphone. À la première connexion, il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents.\n- Analyser : 5 analyses par jour et par compte, 30 par jour pour tous les comptes réunis, afin de rester dans les offres gratuites. Mêmes écrans que le propriétaire ; chacun ne voit que ses analyses.\n- Partir : un bouton supprime le compte, ses analyses et ses fichiers. Un compte inutilisé pendant un an est supprimé.\n- Suivre : le propriétaire voit les comptes et leur nombre d'analyses, jamais leurs fichiers. Il peut bloquer ou supprimer un compte.\n- Fermé par défaut : sans boîte d'envoi réglée, le site ne propose pas de compte.\n- SMS écarté : chaque message est payant, ce que le budget de zéro franc ne permet pas.",
+  "text": "Ajouté le 26 décembre 2026, à la demande du propriétaire.\n\n- S'inscrire : une adresse e-mail, vérifiée par un code à 6 chiffres, puis un mot de passe. Aucun numéro de téléphone. Il faut accepter les conditions et avoir 16 ans, ou l'accord de ses parents.\n- Entrer : l'adresse et le mot de passe (F25).\n- Analyser : 5 analyses par jour et par compte au départ (F35), 30 par jour pour tous les comptes réunis, afin de rester dans les offres gratuites. Mêmes écrans que le propriétaire ; chacun ne voit que ses analyses.\n- Partir : un bouton supprime le compte, ses analyses et ses fichiers. Un compte inutilisé pendant un an est supprimé.\n- Suivre : le propriétaire voit les comptes et leur nombre d'analyses, jamais leurs fichiers. Il peut bloquer ou supprimer un compte.\n- Fermé par défaut : sans boîte d'envoi réglée, le site ne propose pas de compte.\n- SMS écarté : chaque message est payant, ce que le budget de zéro franc ne permet pas.",
   "questions": [
-   "Comment ouvrir un profil ?",
-   "Je peux me connecter sans mot de passe, c’est possible ?",
-   "Quel est le nombre maximal d’examens quotidiens par utilisateur ?",
-   "L’administrateur peut-il accéder aux documents des profils ?",
-   "Que devient un profil inactif pendant douze mois ?"
+   "Comment créer un nouveau profil ?",
+   "Quel code dois-je entrer pour vérifier mon courriel ?",
+   "Combien d'examens puis-je faire chaque jour au départ ?",
+   "Quel rôle a l’administrateur sur les profils et leurs quotas ?",
+   "Le service envoie-t-il des messages texte ?"
   ],
-  "vectors": "BR3l5QPyAvLZ7urv+/wM9wkDEwAI9f/59AQM9/kEFe4HAwj+Bgn+/Rf99hAG9vgcAgH++PQH+P4e/gL/AgMZDf39E///9/T88QgF+wP5+P7/6Pb59v4A9vv2DgQBCvj5CAT++wYB9AUECg70Afv59/j4+Pz1/Ab88QEIB/r5/wQKAfvxDPUA+/Dl+eUK9AAABvkEAvUV8ff+7gDn/wD79QoOEwAM8wf4BAoFIhQCAA34Bwbn/PcD/gMADgUECRAK898LEfUT9Aj0FAUE8vgJCfj/CgD78v0LBwERCPoH/P74Cfn1BP4H/vbzBOn9/hD8AQUB/vH//gH19gMH8f74CRIT3/js9QkE8f3z+QMJ/Q0aBwj1//8H7BENCPjx8QD8Gg/78/8UEgYFC+8S//0G/QoO8//wB/76EwEHAv0SBwEB8Qr18AwBAAQFCA8I/gQXCPj59/YKC/ICABwJ/vUI+PgAAvkJCvMO/vkOAwn3CvwC6/378PX7/P75D/n4CAAHGQ4I5AQI8Pfw9gAR+voL8w/0Av4I7+4V/PDu6QQFCQwM6wAHAQP2CRMC9QALC/MY9PAOAgAG9vcXAAH8CAYUDgH6Cf/w/vYBAgD89fP3CvD88/n37fX9+vgFEfsICAP7CvP35QAMAv3y9gP3+vcOBfn2AwQE9/7qAgEGBgv+DwMcDg3RGP0E9usE+vIC8gn4GvIGBAgN+wcA9wzvCfoH+wECDAT5AvITBwn3Dgz+/foJ/Prq9Ab1+Qz1CPzwCgQO8Pca+PUNBQUG/QH+B/75DPf/+gft5/b7CAgH8QHwAQb/+/f2+QwACfUBB/30BwsE+QsJBf0E8/IB7wwAB/wMAPEN6gIBE/T52PT/8Ov69/EHBfYBBvL7+Av6C+37/Bn8BQAW7fcB/vsHD/UMChPp/AAI9gsDAwICAf0L7A0MCP8S9g0ABAgZDwQDAwIR7/sA+Pv8++73CQIQ/RIB+wYDC/QT/O0KCwYS9AMC+P77/AYE+w0MAAH5+/r+DfzwCAL5"
+  "vectors": "BR7m5wXxAvLZ7eru+/wL9wkCEv4H9f/48gQK9/YBFfAHAwn+CAf+/Rj+9RME9vgcBAEC9PkH9/8e/wAAAwQXDv/+FP4B+PP68QcD+gb4+P7+5/P49f4B9vz2DgMCCvn7CAT++gYB9wUDCg71//v69vj3+fz0/gf98gIIBvv5/QTxCvPlDujv+e7o9+788/n+//cRB/oI++8F4Pry+Q8CBQIECvYR+PAF9xACHgoCB/UCCgv98wMI7grq9vD8BAX/6O75/wIQEfgB9A8F/fPyB/n3/fr2/vgJBv4M9v/4ABEB/Pj48vgGDPb7APYBBQsDBP8HCAAIAfwD+wUE5wX3DPoM7fD86/8O7+P4+xLrCvcMAg/3GAn47u8W4PwF/wbyBQz1EAkV/wUHCfkHAe8KCAAK/gXz+PQDEQP//gPwDQPuChb17/gA+O/3+uwK+AMJ/f0N+gj09Pz1+wwE/gX6A/T3/wP+9PcNCv7+DAr++vb19PT3+/UA9PQP/gIBAAj77QoA+v8BAQDt8eT89gAKAQwVDfX7+/MEAAP2A/36EQkU7A0EEhf0+AX0DAAPAP4i9+MTBxf49QkNBAkCCQsICRL6BP/8Aeb8+Qf49ggEAvkH/gAG7Pn7/Q0JBvoHEfILC/j97v0DCf3uDAAG8QEFAv33+P8FEvn5/Pr5ChPvBwIc+A7gG/sW/vH2/PgKAgfzEAABDwT4Ag8DAhz1Bv4P9Ar9EAb5F/UWChX3/CAC6/sTAP/1DgEK9wn9+gH4CBH+9fwE9fgHBQP6/QwF/vT++vb6+Aby8AD7AQUI7fbtAv/8AwD6+v4DEfsUAvT/BA8G/AIVCwIB+/4B9Q7+BfgNAf0P/eP89vL9Bvro+g79AwYmEg34B//w+/f+AvQBBv3vCvwECf4M+RIHBPgM9vUNEgsF/+b3/OgOHfcC+hIFAfQA/xP37wkCBQAM/wHnCe0SA/j2+AwB+/v/9gv5/w0C/vXsBQcM+QD8+vQE/A8GB+sOAgTxCv8C/vMBDQYH/gT5"
  },
  {
   "id": "01-PRD#f20-présentation-powerpoint-et-images",
@@ -1989,15 +1989,31 @@
   "title": "Revenir facilement",
   "url": "",
   "page": "",
-  "text": "Ajouté le 26 décembre 2026 : se reconnecter demandait un nouvel e-mail et un code à recopier.\n\n- Rester connecté : 90 jours, prolongés à chaque visite, un an au plus. La case est cochée au départ ; décochée, la session se ferme avec le navigateur. L'en-tête reconnaît la personne dès l'accueil.\n- Continuer : l'appareil retient l'adresse et la façon d'entrer. Au retour, un seul bouton. « Utiliser une autre adresse » oublie l'ancienne.\n- Lien dans l'e-mail : un bouton ouvre l'espace, sans recopier le code. La page montre l'adresse avant d'entrer.\n- Google : « Continuer avec Google ». Même adresse, même compte. Tamis ne demande à Google que l'adresse.\n- Clé d'accès : empreinte, visage ou code de l'appareil, proposée après un code. Le propriétaire peut aussi en créer une, dans le quart d'heure qui suit son mot de passe.\n- Garder la main : « Mon compte » liste les clés, les retire, et ferme les autres sessions.",
+  "text": "Ajouté le 26 décembre 2026 : se reconnecter demandait un nouvel e-mail et un code à recopier. Simplifié le 28 décembre, à la demande du propriétaire : une adresse déjà remplie et un mot de passe.",
   "questions": [
-   "Pendant combien de temps je reste connecté sans me reconnecter ?",
-   "Que se passe-t-il si je décoche la case « rester connecté » ?",
-   "Puis-je ouvrir le service avec mon compte Google ?",
-   "Comment créer une clé d’accès après mon mot de passe ?",
-   "Où puis-je voir et supprimer mes clés d’accès ?"
+   "Dois-je entrer un nouveau code à chaque connexion ?",
+   "Le champ du courriel se complète-t-il tout seul ?",
+   "Dois-je créer un nouveau code secret à chaque fois ?",
+   "Est-ce que je peux rester connecté sans saisir quoi que ce soit ?",
+   "Quand l’administrateur a-t-il changé la procédure d’accès ?"
   ],
-  "vectors": "8g7R5P7vAf/l5eXn+f4a9hIOD/n4B/8A9f8N9/kGDfUCBALzCP/5+gH47hcF9wQQBQfy+vf7AAcdAgD/BPwRCwb1C/j9+PD7+QEA9Qf6BAv2+fT58/oO+PbzCQAEAgD++wUA9AYG/g0GAQb3+AD6+fXz9P/3/AP99wIBAfkAAAIJGdn/BATuAPT47PD+ARUU/xYR8gHw+/sJ/xf+8PoO9wcH9v8OJQPwA/oABg0E/wcKBt0E+gQA+RYBCf38EP0CDvYA9/EH9v/wBQUQEfEE/PnvDfv1CwwF+gAQ//wB+foC/wEGEQ0ABvwDDP3+CAD8+fL8BPf29/38BAUGBQf8Af0Jzvj29gYD8frz9d7vDPwQIwfs+fTzCwb6Be7lBwr7DQoF7gv/BQAL8/AVAP0N//wU9gAAB/0GDQ4S/wAMFgkL9wT5Bfj6DAX+BAgK9QEQ8vz99fj/AfwHAAz0CfoB+Pf8CfYBCAIGCf0KA/0L/wH89PsA9vv8APwCAgT/BggJDQfv+wXqB//v6N7hB/wBAwn4AQP3DAHx8/kG5/kP//L5A/37BPgF8/v+9B8B/QwU8wb+7PT5/xQI/P0E9/sODgXyEhb2COMA+BICA/j5AAUG/f///+79BAz4DQn1FvoIBQD/AA8E//z4AgnuA/EE9fn++/rx/wT/8fwDC/b69gbvD+H5+ucEDvD18u8A/A33Ff4KBPn4B/n5+AL59QIACAgHE/EB/gQJ+AXqJP78DQ3/Bw7x7fII/A758QPwEREL9+gJ+vgR9fL2AAoC//r2EwH6AOr5/Q75AvkS+gn++AP4+v309f3zDAX/Dfn98wwB+O4E//v4AQIJ/P/47gj8/Q0I4vMM9e///f746/n6GfsH9wcGEv33Cej9//4F7uf3AAT6Df4CAwMJA/YT9+b5E/UGBfnr5Pv7AAXyBO4QCQf9+Qb9Axns8QwNAvkC9xQOAPP69/Pz9/fq9AcIHQH+CAAF8vz+/v0F+/YFAP37BPP27//78v0D///3/AEDBQH5"
+  "vectors": "+xfW8QnrAwTj6vrcBvMQ7wgMDwMIAPz2AwUN9fQMFPH0CgIGDQPz9hP49Af9+QQA+vv2/O4CCA0a+gH7DfsVDgf8BPcDAPkE/fn7+gj4+gn5Aufx+gUI9ff7DvwHBQb/AAb/+PsG/gkMAA74+Qf6/Ab59vb88QEH9wYNAfT3Bv75DN7uBef6++3u5ObzAAsDBgUW8/0Q/Pb+8/oA9/YD9RAR9/8FHPv28AX5CA78BgQHBvAP9vb/+Rj/7voC9gLz9/sB/vsK+wfy9AcED/UOEQL5Avr8BAHzAPwY+QUDBQnz8gL++QT/EP37BAQD9AD8/ej4AvoEBPDv9v8I7f8ICuYC+fHd4wMG6Pb4BRT2AgEQARL8EwTq5PIN+woDBBIAAwEGDwwL7gQD7ukLDPMABvgN+gPo9fv+FvkN+wIGEAb5//vp9gEH+fzx/v3+/PwEA+cB/gD4+AL5/hL99wv6+/P48wcDBvYDBf0JBQgJAfj/9wXz+/T/9/gOBf8G+/r57fnn+Pfa7v336O3q+/MJ/gsAFgQI+/3wAub8B/EN/QsEAvUEDgHmBfUL+RoEAQUFAgb6APX9BvII8eAAA/oN9vjzBPv/DAj6BPsDAfvs8Af4Avb8///6Av7wEPX7BgwPBv33Bvn7+RIHDP8ACfv9Av39AfsGCwr58v73Eu/8+gwJC9f9Aurv8PUC4/sF/xoZAhv9/wQBC/8M/A7z7gUI/QsK9ez7EgTzEgMECAH4/fsIE/0O/fv3+RH/EvL4CQwKA/kC/foD//74CA4IDu0JBPfpCPn7AwH58vgW/AT7Bfn//AH7DAj7Af72EAUBF/nz9f/xAPT19P76Bwb//QoABwkh7uYJAwX25wL8+AL9AvAO//4OAwwZA/4DC+zy9QUEBwkNBQADABkM8PgECff9/fz4/f3s/gMNH/b++wX/Chf+7g7nARD3+fz/+voN9gD99A//BPbvB+n6AAbyBPkGBwD3AQEGC/sZ9woI//vwEwj7+AMGAvrtAfb4BAEM+A0E"
+ },
+ {
+  "id": "01-PRD#f25-revenir-facilement~2",
+  "place": "Exigences produit",
+  "title": "Revenir facilement",
+  "url": "",
+  "page": "",
+  "text": "- Mot de passe : 10 caractères au moins, sans autre règle. Oublié ou pas encore choisi, il se choisit avec un code reçu par e-mail. Le changer déconnecte les autres appareils.\n- Rester connecté : 90 jours, prolongés à chaque visite, un an au plus. La case est cochée au départ ; décochée, la session se ferme avec le navigateur. L'en-tête reconnaît la personne dès l'accueil.\n- Adresse déjà remplie : l'appareil la retient, et le curseur attend dans le mot de passe.\n- Lien dans l'e-mail : un bouton ouvre l'espace, sans recopier le code. La page montre l'adresse avant d'entrer.\n- Google : « Continuer avec Google ». Même adresse, même compte. Tamis ne demande à Google que l'adresse.\n- Clé d'accès : empreinte, visage ou code de l'appareil, à ajouter depuis « Mon compte ». Le propriétaire peut aussi en créer une, dans le quart d'heure qui suit son mot de passe.\n- Garder la main : « Mon compte » liste les clés, les retire, et ferme les autres sessions.",
+  "questions": [
+   "Quel est le nombre minimal de caractères pour le code secret ?",
+   "Si j’oublie mon code, comment le récupérer ?",
+   "Combien de temps dure la connexion persistante si je coche la case ?",
+   "Puis-je me connecter avec mon compte Google sans créer de nouveau mot de passe ?",
+   "Comment supprimer ou désactiver les dispositifs d’authentification biométrique ?"
+  ],
+  "vectors": "9hPT5v7wBQLn5OPs+f4a9xQRDPz6AQMA8v0O9vUGDPkHAAfvBQL6AAT67BcE+AAXBgj2/fj9AAUeAQL/AP8RDQX2Dvj69vL5+AIB9wj7BAv79PPx8/0L9Pv0CwUCAwD9/QcC9wkF/A8FAgj4/Pv8+vjx9/34/AT7+P8A/v3//gME//zq8tXxBP33CPkH7Bn9EfcMBwvz8vz27QIG9wX3AQz+8hEOAPQOCgYBEAMA9R8D+Pj0/wL8+w4K6AsF+Aj/AP4O//T8DAry/wr+9fIGCPEE9vcG/Pbw/PoTAv4G/AkECu32AQX2FBYE/fwB9P3/Awf5+QcCEPDp/PgR/f/4AQUK2/L7/f0R8+vs5gEGA/kJHgb7BgwD+f0D9/z47wTuBgj9CwYB8/YWAucSCPn+Gw3+B/jw4AUGCvv6Bwb2CvgNAg327w4ACgDuA/D+/RIK7+v37Aj/B/758gX8/gn3Bv8O/vr5/QEGCwEJAfP9+vwG+/YLBPz8BP4BAf/+AxAD6gXj+P33AwX48vX57AYF8wQJB/MJ5fr99wMR+OT5EQIPCAL58hIQ9w3o+wUSCPQL+/v2CwX+/wUhAwX1AwABBgrxFPr26+r1AAUO8w8G9QIK+fz7/g0T8/oIAfgDC/b5AgAG6wMLBwr2AhT9BQEHA/PuBgMFBfrx9P4EBv4EAgAEEt/zAOT/Aefr4uv6A/sIEP4L/fz8DeIE9AP18wcD/wQF9+4GA/sC+g7qH/r7EQECDfoF7AwD/hf1+frzCAsE+fcJ//ULAPkA/BAPA/j3Dwbr9vb3/gf7CPcS/vv/BAoF9//9AwP2C/wECv0K9wb7//ACAvT+Avj9/AUD6wX4Du369OcrD+n95wb/9/L+Eez48/v+GPgBB/0UAQH5BPkBA/r4AvIBBAf4BP8a/AHw/PoE+Anh+fT5BPX87wD+Cf4MBQT3BBUA9w4M+w33+BMM9PgBAPwE9/79+vf2D/wIAQUI7QMH//r+C/XzAQn3/PT37AcN+QcKAfIA//MNDfkB"
  },
  {
   "id": "01-PRD#f26-commencer-sans-effort",
@@ -2096,6 +2112,22 @@
   "vectors": "/RXg7gjyAfXd6vb38/wV9QkEA+v47Pj3/usC9vr9Bw0L/vwB+gjy+gX76RkD8u4gBwMHBfcJ/AAaDf0CCAgQ8gz8B/UEAPf99fsC7wrz/fnw6O3/+gEJAgUBEfwCBAYDCf389Aj9BAkIA/77+/YK+/71+Pn+A/34+gMHBfn2Awz+M9n3A/z59ejv/fML8w38ChEE8v34A/gCA//5+vIJ//sL+/3/8QMMCuz8DAD5DgoHCgz/+g8G9Rb2BQEDCAwKDPgH9fgFBQsC7f4CBPf2C/bx/PIAD/jy/wELAQYDCwAFBALwDA4EDwEOAPUNBAgR9fYGEgX2AQf6Cw7u/AUABPYM8PH+4Pf92fv14v79DgXr+Qr6A+br5/3z+/X4EvwD/wICEwkG9/n9A/4BDPn/Egf8BAEDBBH1Dfv78wEQAPT89PLzBwsE9/L6/wEO/Pn2/ez8APYLBwsJAv7s+Q/xDBP97v/4+f8HAwkD+PD8B//08/0E+QoA+QoI/f/v9gULCAEG+Bv0D/jv/AP68e8OAQ8A9O37+fv+9OgI/+78FgwJ+gcC+AP19QL18xQY+PsaC/IQE/4I+gQRBREKBf8O/w75/wP4Cgv9+fgC/An9BN/5Au8J/vQc/ff4APsK9fsH//8A9QD/6wICAwf/7PoE8wHwEfYC+vMFCQsTCvUG+/8fAO35FQfz+PDy/QcNC/8IDP/5DAcD/fIO9Qf89fEBGQj9DfPpCAHs/QACCCT8/Bn45gsZ/hf5BgUDAPEKAxT8Bvb++/QFDP759wbwBwD76fP48Qn0+g4L+f0EDAXtCAMEBvT8BPj8A/sCBvn1/gsBDPYE/foI9v38EPoB+v74ARn65eT89AL99u7q+e8FCP4C+fnwAf7v8wcKE/AF9+/tBgn87fgK+gX7B/oFEPgPAf8M7QLrCvsDEAgEE+4EBOoE/gj28gz0Bff5Eg4M/hMK+uv5CPkND/n5BwwA/PkA8vXxB/YDCg0TCQAI/wz6Af/+7//0+wD7+PX4CQAGBvsO"
  },
  {
+  "id": "01-PRD#f35-nombre-danalyses-réglable-et-avis",
+  "place": "Exigences produit",
+  "title": "Nombre d'analyses réglable, et avis",
+  "url": "",
+  "page": "",
+  "text": "Ajouté le 28 décembre 2026, à la demande du propriétaire.\n\n- Régler : depuis « Comptes », le propriétaire donne de 1 à 100 analyses par jour à une personne. Il lit d'avance le message qu'elle recevra.\n- Prévenir : un avis dans son espace, sous la cloche, et un e-mail. Le propriétaire voit si l'e-mail est parti.\n- Choisir : la personne peut arrêter ces e-mails, depuis le message ou « Mon compte ». L'avis reste dans son espace pendant 90 jours.",
+  "questions": [
+   "Qui décide de la limite d’analyses par jour pour un compte ?",
+   "Comment le propriétaire sait-il si le courriel d’avertissement a bien été envoyé ?",
+   "Est-il possible de désactiver les notifications par e-mail depuis mon profil ?",
+   "Où les alertes restent-elles visibles dans l’interface et pendant combien de temps ?",
+   "Quel texte le propriétaire voit-il avant d’attribuer le quota à un compte ?"
+  ],
+  "vectors": "ABfv5vrz9/Tj6PflBP8c7wwNDAMB9/YN/v4Q9v8NEfX3/Q4DAgf+BBf5+AUL+PkS+gHpAfcIBQYbAQ/1/gUJEP0DCvn+8/X99Qn87gAB+PkA8ez4/QMB7vr+CwMLDAHyBQj5+Q8ABgwBAw72BPT49QD1/Pj38gkD8vsJBf/w+gDvEOjxDfP0+OH4BN3z9/zv+wcE5wrd/fn+8QgB///9+xX4EwH/D/z8B/YCCxH/7xoBAgsBBRYE/xH//vr09RT2+/4FDAQJ9f4KAgP2CAoD7AHx8Qf69fv5Ef8G9QoJ+f4B/Az3CAP5BfwLDPz09foN/fUEAv8IAfb4AAcCAO0EBQQd+uv29f318un/9xYBD/YVCg8EDhEH+fcM/wMDEBD6/QgEBQYAAgQM9ez/AvT29voH9vbv/AkFHv8gAQb4BQ30+wz79uQN7fwL/fMDAPj0APX78gLz9+v38gkJ+AD79Aj/+QYIAgAEDAUE+wcJ/PsA+vP79+MD/fP1EAIG+Pn26Bj63wHt7f/l+wPlDPT/7g8GB/fyCvUDAgn29f0GB+z/AA4aDwQIB/UGAQoJ+Pj5Cv/4A/MA+P0F+AXmCfr7C//wGvTvDRf5/AMM+wQA8gz99QYI+wHz/fgADwj6CwX/8vnv+/wACAb87/b7EAYD7wD+Bwr5/wgP/AEI9gsA+fsWIdj1DAEA9Pz59vb2ERILAf4E/QMC9QP3BfgN/QYEAwL6+fnoD/H2CPv68AkA8gsC/eb95xIE7hkJCAb0DQEG/fUCCu788vH1ARkSBAAI//v7Bgr69wXz+AAMBvkG/gb7B/8IA/f7DAYFCe3/+//v9+8AB/j2/Ab7/wcDBe3uBuoH9/IX7gz19N/17AwL//UT/g0BE/MOBfz4Gfr7ChH9Bv8K+gQL+wgaDfQCCfbwCvkF/PcA/QMGJQIJ/QH9/f38AAkIAvcAAfQCBfP68vvw+/jk+Aj7/+cPAQr3BAL07w8J+gAE+/8ADwUK9gL/BwLv+PwC9fkH/PnxCwkC9AEM"
+ },
+ {
   "id": "01-PRD#6-place-de-lia",
   "place": "Exigences produit",
   "title": "Place de l'IA",
@@ -2117,15 +2149,15 @@
   "title": "Sécurité et données personnelles",
   "url": "",
   "page": "",
-  "text": "- Droits vérifiés côté serveur, RLS activée sur PostgreSQL, HTTPS et CORS configurés.\n- Secrets uniquement dans les variables d'environnement.\n- Connexion du propriétaire : mot de passe haché, session qui expire, nombre de tentatives limité, message d'erreur générique.\n- Connexion d'un compte : code à usage unique, valable 10 minutes, 5 essais ; seule son empreinte est gardée. Google ou une clé d'accès peuvent remplacer le code.\n- Type réel et taille des fichiers vérifiés, y compris la taille une fois décompressés.\n- Exports CSV protégés contre l'injection de formules dans les tableurs.\n- Fichiers en ligne supprimés après 7 jours, ou à tout moment sur demande de leur propriétaire.\n- Aucune donnée de fichier dans les journaux techniques.",
+  "text": "- Droits vérifiés côté serveur, RLS activée sur PostgreSQL, HTTPS et CORS configurés.\n- Secrets uniquement dans les variables d'environnement.\n- Connexion du propriétaire : mot de passe haché, session qui expire, nombre de tentatives limité, message d'erreur générique.\n- Connexion d'un compte : mot de passe haché, mêmes limites et même message que pour le propriétaire. Le code de vérification sert une fois, dure 10 minutes et accepte 5 essais ; seule son empreinte est gardée. Google ou une clé d'accès peuvent remplacer le mot de passe.\n- Type réel et taille des fichiers vérifiés, y compris la taille une fois décompressés.\n- Exports CSV protégés contre l'injection de formules dans les tableurs.\n- Fichiers en ligne supprimés après 7 jours, ou à tout moment sur demande de leur propriétaire.\n- Aucune donnée de fichier dans les journaux techniques.",
   "questions": [
-   "Comment le serveur protège-t-il mes droits d’accès ?",
-   "Quel type de code utilise-t-on pour se connecter et combien de temps il dure ?",
-   "Est-ce que mon mot de passe est stocké en clair ?",
-   "Que se passe-t-il avec mes fichiers après une semaine ?",
-   "Les journaux contiennent-ils des informations sur le contenu de mes fichiers ?"
+   "Où sont stockées les clés secrètes utilisées par l’application ?",
+   "Combien de tentatives de connexion sont autorisées avant le blocage ?",
+   "Quelle durée de validité a le code de vérification envoyé par e-mail ?",
+   "Les fichiers téléchargés sont-ils supprimés automatiquement après un certain délai ?",
+   "Les journaux du système contiennent-ils des informations extraites des fichiers uploadés ?"
   ],
-  "vectors": "Fwjm4Qvt//D07vTz+vQS9hL+DPgB7fn39P0H7+z4CQAGAvUH+Q/9+RL06xMP+PISBvz/B+v2APMg/PwF+gAVCAj9D/b2/PP/+PsG7wb6/QT09vL69/cF8f7yGQEDBP/3BAEC9QEMAAwJAA32+fUIAvn3//n+9AD++vMBCAD6/gcG8urXAgEO9wH/+/0Q8wf4IgkMCAn/Bfny9xb+AwH87AILDfkCGAEPCOoEBAn4Bv4G/gP76/b6A//0/wLrABz6AvL2+Pn8AfoB9/jz+/EKBOsP+/ru+P79APkeCfz9BPr/+gLsAQcDAg79CfIE9w0D7wz//vsLDRAI9QEJCP8HCAwU4/4I+QAE9enq5fj1/e0K9AT5B/Tx9fEECvLk/gkFDwH19QEQ+QUI/Pj5EAz8BgQI5QH6AP33Gvz5+wEC/PgC7Qv56/jvBPYKEQMN/QX8//P79u4EHPf88w0BBQT69f4MCPcQBQANBAcP/QPz/Pv38PX4+/P98fMB/gkLAf0B8Pb49OXWEQvy+fj4AgUF9Q8EBv3+8Pzl/QT18uz0AQARBRbsAgIPBP33+hMHBQwUCg4OCvsODAcIHQH8+wgX+/jvBPfz+/4A+/EGAP4D/g4A/fv08wQE+/wAAv8EC//+9wDv7QIC9wUJAQUF9foD//8AHff+BfgRBvv9/AH4Ffz5DvPw9+sA6Avv/vv7BQr9GAUf9u8C9wEF+g776usUCA/++A0EDfn5BAjrC/fv9QoE9AL+/wz6ARP1/gnzEgcND/UX9wEP/wkBAPX/AwTz/fb7APLw9w3zAvoR//UGAQ0B/gr37AP3/gMD/wr8/BYFBOn8/QgB9QIRBQYP/vAGDBwHEfMa+ATz7/n9/fzx+QcU+Pj+/PT9BvDs+v74/wP7DgzpDv4Y6vYC7fEI+gzvAP74Ggb2DOruCQAEBwUPAgH3CAX9/ALx+xL99vb1CPwA/e4F/PHx+ffx5x4G/wT9+Af5CPzyEAX5B/UC9wL1DAkF/vP7AgUC8vr2+gkF9voF"
+  "vectors": "EA3m4wnx//H17vT5/fMU9REDDPkE7Pz29v4K7+z5C/8IBfcE+AwB/hT07BQQ9vEQBvz/Bez4APMj/gAD9wIWCgj9EPX2+vX9+v0B7gb8+wP29u/39/gC7f/xGQMCAwD0BQEC9QEK/gsHAA71+vYKBPn1Afn88gD/+vMDBv/5/wYWDQfdCd7u7QMM7Prv9hP1A+gC//396PzmDA329QDyBAT9+Pf37gb/CvLzCQ0QAAfvA//u8vsA7QgI9gDwARED/OkMB/sFAQkIDQ39CPr3CPP2+/759g0EA/EG+QITCfj2/fr1Bv8B/PYDA/f99fv8AAkNAAD0+PL4+AP7A/X7AiIj5PoJAP/39QX9AQkTDgPw+wfzBPf+CwLy+f/m6AL5EQ0KBfcVDvb+4fb6EAH+Ffn++gj2BAb+G/3xDPD3Cvj//QP6+QAD+vP7Ef0J/wMECvkDA/kB+fP8/RUGAAn/7v8XBfEHA/8O/gAK9wH1AP/59PgB/AEC//D29wcDBfgRCxXq+wD/Bf/46fvkB/UC+BX5BAIN9Pz2+Rb0A/gCEf35/AQQCBzxDAYADAH8+gAMCAH7D+kE/v8RAf//BvYGAwb9GPDv+fEB8APx6v8C9wwR/AL5/gIK6/LoCgkCBv748vMHBQD8BgsNCwz+DP/y6fD39vT57Av+8AT6CQkB+QIhI/MGEQj9APkF9Qn97QX9AucN9RPzAfT6+QP73vEGBwz6+w0CC/H6FAHpDvv0+RIJ+QwF8/v57h/1APv+Dg0LA/kM+fX+AgQC/AT97vkFBQLu//rv8AT7//gL+gELDPcCBg8N/wINAP8BAfz99g/6B+36+AH79gQA+AEIAfH5CB4IDvAc+ADs6v/09/n1BvsT/fLy+fL7APH29PjyBQAFCgHsD/8W9PID8PUE/AT0A/v0EQbwDfLoCQH8EAYSBv36Av/zAf/wABn/9/v1AQAE+eoB/e/x+/3z6R3/AggI9/0CAP/1CwEBBfQB+wTzCAUI/vP8Awv79/j3/wQJ7voJ"
  },
  {
   "id": "01-PRD#fiabilité",
@@ -2485,15 +2517,15 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "DELETE /v1/jobs/{id} : Supprimer la tâche et ses fichiers\nGET /v1/me : Son accès et sa consommation du jour\nPOST /v1/keys, GET /v1/keys, PATCH /v1/keys/{id}, DELETE /v1/keys/{id} : Gérer les clés (propriétaire)\nPOST /v1/file-tokens : Jeton à usage unique pour un envoi ou un téléchargement (propriétaire et comptes)\nPOST /v1/session, DELETE /v1/session : Connexion par mot de passe (propriétaire), déconnexion (tous)\nPOST /v1/codes, POST /v1/codes/check : Créer un code de connexion, puis le vérifier : seul le relais du site peut les appeler\nDELETE /v1/me : Supprimer son compte, ses analyses et ses fichiers (comptes)\nGET /v1/accounts, POST /v1/accounts/{id}/block, DELETE /v1/accounts/{id} : Voir, bloquer ou supprimer un compte (propriétaire)\nGET /v1/key-requests, DELETE /v1/key-requests/{id} : Lire et effacer les demandes de clé (propriétaire)\nGET /v1/messages, DELETE /v1/messages/{id}, GET /v1/subscribers : Lire et effacer les messages, lire les inscrits aux nouvelles (propriétaire)",
+  "text": "DELETE /v1/jobs/{id} : Supprimer la tâche et ses fichiers\nGET /v1/me : Son accès et sa consommation du jour\nPOST /v1/keys, GET /v1/keys, PATCH /v1/keys/{id}, DELETE /v1/keys/{id} : Gérer les clés (propriétaire)\nPOST /v1/file-tokens : Jeton à usage unique pour un envoi ou un téléchargement (propriétaire et comptes)\nPOST /v1/session, DELETE /v1/session : Connexion par mot de passe (propriétaire et comptes), déconnexion (tous)\nPOST /v1/password : Choisir ou changer son mot de passe (comptes)\nPOST /v1/accounts/{id}/quota : Changer le nombre d'analyses par jour d'un compte (propriétaire)\n/v1/notices : Avis d'un compte : les lire, les marquer comme lus, choisir l'e-mail\nPOST /v1/codes, POST /v1/codes/check : Créer un code de connexion, puis le vérifier : seul le relais du site peut les appeler\nDELETE /v1/me : Supprimer son compte, ses analyses et ses fichiers (comptes)\nGET /v1/accounts, POST /v1/accounts/{id}/block, DELETE /v1/accounts/{id} : Voir, bloquer ou supprimer un compte (propriétaire)",
   "questions": [
-   "Quelle URL supprime une tâche et ses fichiers ?",
-   "Comment récupérer ma consommation du jour via l’API ?",
-   "Quelle requête crée une nouvelle clé d’accès ?",
-   "Quel endpoint permet de bloquer un compte ?",
-   "Comment effacer les demandes de clé en attente ?"
+   "Comment supprimer une tâche et ses données associées via l’API ?",
+   "Quelle requête permet d’obtenir le solde d’utilisation quotidien d’un utilisateur ?",
+   "Comment créer ou mettre à jour une clé d’accès pour le propriétaire ?",
+   "Quelle route utilise-t-on pour bloquer un compte depuis l’interface d’administration ?",
+   "Comment un utilisateur peut-il effacer son compte et toutes ses analyses ?"
   ],
-  "vectors": "Cwfd4wvv8wED6fTX+PEM9wbyFQoDBPf8+xYC9vPzBeoHAfUBB/8BChYG9RQC8AYP9wQA+PD99fcb9vr6+wEE/vz6EgT5E/cFCAr39QDy/wwB8fT99gT5+QL4BfgT/gH2CAUFAfz9+wYC+Qv6BfgB8AT89//y9QP28fIAAgH5/wcJDd/1EP4G+wL//RcK8vn1/O8J8gz69wHt/A4C4foPCxH6CgXuA/gCBvrYHvUFABP//wT9+Pr1+hT19f/3Dwn+AP4HAf7y9wn5+/MA+QT39AH17gLr6gX4+PcA9PsPCgABBAwBAfX1Dw0IAvf69wT4/fX58/70Bvn87wUIBvMDA+sR6d/6+QgC8vPr6usD+OoGFgcHAgn6+P4aBOz3AQrqCQPkAAQF//EO8/EBBggA+/T8BQrvAfoM+/cL/vr+BwEJAfUE9RftAgb/CPwDCAj89er45wT3FPsGBAb2CAoBBvoA/A3v9vwBDvMB+fMD9wb8/gkM+vr1//f4CAAH+gz7+wji9h/q9gb78PXr9/IK9vwCCQT+6wP16O4I/QACAv3+DhL7AgT8/Pvp5hMNBQoL9wMB8eX/AQEb+/D3+PYL+fnrAv0KCfftAvsN+wTm/Q37/PvoBP8N/wT+FPwI/foH9+0D+fAEAQ0C/QT3BP8I/QH7/wTy+PkACvsABfT7/voKCNzmC/QJ/O/m+PoDAQz/7/MB9QzpBP4BAf0P7//27AkB//UA/AsF+gP9Cv39DxUB9gT67AgABx0Q8gPw9AUG/AgD/wQR7fQN/gsHAv8H/v3r/gP8+/n4+OgSCAsI+PkIFfntC/r3CwEEC/EA9/wA/Pf9//D/EPL2CP4CDQHyBxoE5AYWBP0K6fXr++jxDv0JAg4A+/zv++gE/AT6+wP9BhMfCvP4/PoH8fQBAvv/GREEAeLs+gD+Evz1/fsGDQwI/hsABQPj9v0HEfgH9PoDAw33AAf+BQX5BgwKBQIM/QACBe34//sB/f0C6wUGAPkI/Pf7+PYE/Q0DCgID+wLy"
+  "vectors": "CQjb5Avs+/386PHV+PUK9QbyFQoD/ff9/BUG9PH3BewJAvn8BwIECBUI9xUD7wIU9gUD/vIC9fob+vj6+gIHAPz9DgP3EPQHBQf29gXyAgf/7fcA9QP5+QX4BvUSAf/5CQcF/f//+wcE/Q/6AvIA8/76+v/x9gT28vIAAgD3/wkDGOHqCAUI8e8QAfv8+gjyC/MP+hD89Q/rCQj57/j4/QgF+wrrAQb9BfPYGAAMAw0HBP4C8fLw/xj8/Av6DvwDAQgE+f8a+v78DPj/AwgA/fn58QP67QL6/fT7/w8PEwoIAvkNAPz+ChADBwP//frt7/AI/P76Cf8B7w0F/f0DChgO5+sU/Pzu9/XxBPvuAOsF8vcCFu8B/vIHCfP9/gv0/f319QgFAfoE7vELDhEABe8HBP3wC/77IPsG/f77Dw39+QMG/f30BQD7C/L78wD19fbx8fXzG/oA/BH9BvUD8QjzBfMCBP79A+wL7vj0BvX2/AcA+Or4+AAEBPwQ8gUC9hfl8gDq+/7y5/Xs//MP9A70AAv6BQQF9fMP8PQPDgT9BRHrBf38/Af57xkEBQn68AoB+u7xEQIb+gYG8gkECvnxBQUHAPby+ggK+APw9v0D+fLt//wF7AH5FfwP+vj6FAT/9v4DAQoG+Qv1/v0EBPfx+AP67P79+ewKB/b7/f8LFOHeEfAF+e/39eYJAgn4APv46gECCgnwA/bz7u387w/8+/X7+AQL/vf0CgUHCwEJAfLq7QkJABfwAwbwAA0KBPcG9fIH/gcFBgYJBQ0SAP338//y+QD2AvgB9AAAAvr/Dgn4CgLvDgMKDu4F/wH8+vz3BfT7+uruA/kHDgH8DBsL9OoY/vv05/Pm/egLAfUM9AH7APP1+fIJ9v0HAw0FAQMGDQTkAQ0WBfYFB/r6DwsTBvDvDPnvEvYMBfkFERP//wz8/w/xCfr7DfwDAgX3++jzAvL8Cvj9AgX3CQX8/g38/PYL+f4I+f8K8vb0BPT18PkM7vcG7wT/Cv/++AMB"
  },
  {
   "id": "02-TRD#7-api~3",
@@ -2501,15 +2533,15 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "GET /v1/browser-errors, DELETE /v1/browser-errors/{id} : Lire et effacer les erreurs vues par les visiteurs (propriétaire)\nGET /v1/overview?days=30 : Tableau de bord : totaux par jour, ce qui attend, parcours, santé (propriétaire)\nGET /v1/announcements, POST /v1/announcements, DELETE /v1/announcements/{id} : Lister, afficher ou retirer une annonce (propriétaire)\nPOST /v1/browser-errors, /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/messages, /v1/subscribers, /v1/unsubscribe, /v1/visits ; GET /v1/visits, /v1/announcements/current : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service\nPOST /v1/followups, GET /v1/followups, DELETE /v1/followups/{id} : Suivre une décision, lister ses suivis, en arrêter un\nPOST /v1/jobs/{id}/rows : Les lignes derrière un chiffre, et ce chiffre recalculé (section 6.7)\nPOST /v1/jobs/{id}/followups : Mesurer les décisions suivies avec cette analyse\nPOST /v1/google : Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur",
+  "text": "GET /v1/key-requests, DELETE /v1/key-requests/{id} : Lire et effacer les demandes de clé (propriétaire)\nGET /v1/messages, DELETE /v1/messages/{id}, GET /v1/subscribers : Lire et effacer les messages, lire les inscrits aux nouvelles (propriétaire)\nGET /v1/browser-errors, DELETE /v1/browser-errors/{id} : Lire et effacer les erreurs vues par les visiteurs (propriétaire)\nGET /v1/overview?days=30 : Tableau de bord : totaux par jour, ce qui attend, parcours, santé (propriétaire)\nGET /v1/announcements, POST /v1/announcements, DELETE /v1/announcements/{id} : Lister, afficher ou retirer une annonce (propriétaire)\nPOST /v1/browser-errors, /v1/shared, /v1/demo/questions, /v1/key-requests, /v1/messages, /v1/subscribers, /v1/unsubscribe, /v1/visits ; GET /v1/visits, /v1/announcements/current : Pages publiques : seul le relais du site peut les appeler\nGET /health : État du service\nPOST /v1/followups, GET /v1/followups, DELETE /v1/followups/{id} : Suivre une décision, lister ses suivis, en arrêter un\nPOST /v1/jobs/{id}/rows : Les lignes derrière un chiffre, et ce chiffre recalculé (section 6.7)",
   "questions": [
-   "Comment récupérer les erreurs du navigateur ?",
+   "Comment récupérer la liste des demandes de clé ?",
+   "Je veux supprimer un message, c’est possible ?",
    "Quel endpoint donne le tableau de bord des 30 derniers jours ?",
-   "Quelle route permet de publier une nouvelle annonce ?",
-   "Quelles API sont réservées aux pages publiques ?",
-   "Comment lancer une session Google vérifiée ?"
+   "Est-ce que le site public peut créer une annonce ?",
+   "Y a-t-il une route pour vérifier l’état du service ?"
   ],
-  "vectors": "DAbd4QX29+sI7fXN//oP8fr4EAkAEPb5/hD27vTrBfIBAPL6AwH9CBL8/A0C6QQN+AD9//UI7f4V9PnzB/4C9Pz7EAT3CPwMDALu+AL2/AgB+PgH9Qz+Bwb4CPoN//z0AgQCBAEB/P3+/gn7/fwB8gEC+AP4+vnv9Pz7+vz3Bw4cCu3mCRMH//ny6vEAAQD9AxMDBPoHEPgC/e/6+fP5BQj88gYAB/f0FQ7pDP70/vgM/BMG5fr+/h72DPIC9wcR//cG7PMGCxIKAvgDCQkWBwLw8+v48xL5+e8H/PwB9PUEAf8G/vj+CgAGD/b79PsCA/kAB/v//f/15Pz9AP8IA+IG7/DwAf/2BQn27e4D/fsNCQ/0+ADrBBXvCPz2Ff75AwH+7AMJ+fkD+Aj+BPT2Fwr1/fsDEvPyAxD8AwwJCQACFAkKFRUE7RHwBe/9Af78/ffyEvn6CfX69xUCDAD7+vj2+u0SAQ0JCwr4Bwn/BQYC+xDvCvr+/fYLCBH77gQN/Pza3hvyBe3o5/PtCgID+vj9EwL2B/DvBvUR/vD+9AIE/vj9//r49fnu9wMA+vDu/f33AfYODfMRDe3uBwH59Pb5Avn5Bg37Fgjy9fcODvr7/vcFCAUN/v8IBPkKCf4JA/T+8AADBAT4AAn5AQcJAgby+QL1BPry9Ab3Efr5AfgQDwLmCvAg6eoCCgL6Awz5AgsYDP8K5AT4+hr19wLyBPH68gEH+vQAB+/qAv4N+wv69+/58Q3r7woK7ALxB/r7BgIIBPQN+PMKAQr1/PrxBPL1/gcM+vIFAg4L9Pv//vzyDvr2+Aj+7wAGBf8HDQsB+f4GC/8M/vr07wH4CgYEAQwS6OD24Pf3Cv/g8PL2+g/7BwP1/Bf24gv7EuwA+Pz96wP19v7+9gv8AfQHDP4J/QX4BA3zC/r4A+79BfPz/AEUBxb+/QTz9/4FDvgPAv8HCPcABeQKCf8EAPQK9/UIAAn4AwEPCAAJ+/nz/Pjy+f/2BAX59wHxAvoC8/v6BvsF"
+  "vectors": "Bwfg4gb28fMK6fnN/vYP8vv4EQkCEPb6/RH18fXwB/EDAvP+BgD/DRb//gwD6QQQ+QD8+fYF7/wW9Pn0B/8A9fr6EwT6Df4KDQXv9QHy+QoC9/UC+Qv8Bgb7CPsS/v3zAwMABPz9+/79+Qf7AQAC8QYD9wT49/zw9Pn+/P/4BQwBEeXtAeb7DPHt7Or87xD3AgYR+gT58/nlCQX1+AMF7PEIEAT9CvbuC/3mCgD2BRoF9grr6OYC+AkB+Pfy9QoHCAAQAQQG8PwE/QXyD/X+DQP8+vX//AoECQEQ/fsLAwPwBffx7P8B//8CA/fyBfj5DQb4BfP4/wAE/gQHAv0L+wMY5vX2A+f5/ez+9gr3AAcPCxEHHfX2/vgL9foA6PLy/wD1GQMEAxAVBu4R++/9BgMCBf309/4KFur6/AECBgEHBwr4+hf38AwIDAH5BgoJ/vnt/QP68f/07QMIC/4I+foM9wUA/P7+8/H++gsLA+UK9AHx+AoJB/cAAwcLBv7/4gbv8PAB//YFCfbt7gP9+w0JD/T4AOsEFe8I/PYV/vkDAf7sAwn5+QP4CP4E9PYXCvX9+wMS8/IDEPwDDAkJAAIUCQoVFQTtEfAF7/0B/vz99/IS+foJ9fr3FQIMAPv6+Pb67RIBDQkLCvgHCf8FBgL7EO8K+v799gsIEfvuBA37EPPnDuUE8uLt7e7+/AL7CfIUBP4LDfX74AHv/AwBCe8GCvMJ8fL+/QLsFO4FB/D7Bvr+6AAR/Afu8wPyAAD5+QcOCPr+AuQF/BQA+P/t9fX8AgP7/f4E/vwTAQH8/vMJ+/n59P37+gkDDPUEAw3zAfcH/PsFAwECAv/87Ab7/PEG5uwA9Qb9APXl5Qb/CvT/Agn5+fwI//Ua+e/qAAr7DP72AwAXBQL+8Q4P/vkB9/0CBPft++0I/AMAAALrAf8H+hD+A/L1BwAK3OsLBBMHBxX57PPx8QAQA/7/ARb4B/n1BvcR/gcN+P4LDgkAA/3++/359ffy/vcH+AoC/gn8"
  },
  {
   "id": "02-TRD#7-api~4",
@@ -2517,15 +2549,31 @@
   "title": "API",
   "url": "",
   "page": "",
-  "text": "/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions\nPOST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\nPOST /v1/jobs/{id}/formulas : Essayer des colonnes calculées, sans rien enregistrer\nPOST /v1/jobs/{id}/rerun : Refaire une analyse terminée avec d'autres réponses\nGET, POST /v1/goals, DELETE /v1/goals/{id} : Lister, fixer ou retirer un objectif\nPOST /v1/postgres/tables, POST /v1/postgres/table : Lister les tables d'une base, puis en lire une, rendue en CSV\n\n- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, assembly, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "text": "POST /v1/jobs/{id}/followups : Mesurer les décisions suivies avec cette analyse\nPOST /v1/google : Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur\n/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions\nPOST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\nPOST /v1/jobs/{id}/formulas : Essayer des colonnes calculées, sans rien enregistrer\nPOST /v1/jobs/{id}/rerun : Refaire une analyse terminée avec d'autres réponses\nGET, POST /v1/goals, DELETE /v1/goals/{id} : Lister, fixer ou retirer un objectif\nPOST /v1/postgres/tables, POST /v1/postgres/table : Lister les tables d'une base, puis en lire une, rendue en CSV",
   "questions": [
-   "Quelles actions puis-je réaliser avec l’API ?",
-   "Comment relancer une analyse déjà terminée ?",
-   "Quel statut indique qu’une tâche attend une validation ?",
-   "Comment éviter d’envoyer deux fois la même tâche ?",
-   "Quelles règles encadrent les filtres de requête ?"
+   "Comment lancer une nouvelle analyse avec d’autres réponses ?",
+   "Je peux lire une feuille Google en CSV, comment faire ?",
+   "Quel appel ouvre une session via Google ?",
+   "Existe-t-il une API pour créer ou lister des objectifs ?",
+   "Comment accéder aux tables d’une base PostgreSQL ?"
   ],
-  "vectors": "JgTX6BTy/vX99fHi9fYVAvz/Ef71+e38+g0D9fPyCPoE+f/99gfwBg8A6xQJ6AEXAAQB/vAC9fcc//X4AQoC+QEFDwL+EfIGAv329wL7/Q387fUH/voBAPr0A/UGBAX1/wUIAgAA+gr8Agr8BPAF8v78/vj3APr6+Pz6AgT3BQr1F+rvBfsWB+QOA/n6Bx/3CAEFFf8H8AkLDwgFAPf+BwL7/PbpAgEM5PXiAAMQDfD++g8P8Pf9/QP1/e/7+v/7DAj++wMN9vD0CQn5Bvnl/fgE8/kQ7/P6APb9Av7//wEABvsHAvby/g7+8xX19vsB+vz/A/H0Afvq9vn9Av8CBSET6f0Z/v765f705vgDFw3kB/z09vDk6g3sCP0G//z+A/sMCPj38v0L7f7uEf0DBAQB///9/hL4DgUQ9AYNDgAO/vz5CBIBEP7z/AH/EgkC/u78Dvr9/AD7/vX59ALzAxL7/QMAAQUGAwb99fcJ+/396vcE9/v9+QYHBwPvAAQFASHP7xb0Ce76Cv4FBgP/EAnz/vUL+P8U7fz48vMCEvwJ9Bb86Qv0FPYB9QQBAQIO+wwKAu799gob/f8C+v/69gQFEwID/v4D9QP0+/z//vsC+/YA8+4H8gb3+f0IAQj7A/wP/AH0Ag8IAwv3DfkC9Of8AvgC+An6Af0ABQT5/hH0JNoD+AT+AP8B+QwSBQT8DAkN+Aj7/gvvA/b65QgEBRYBCwDy/QQEAwnbEfkDBw4PEgME/PLxAx75+PMQCAQD/v8B+PMEAP30D+7x/gj79/3y9vP85wH3/Oz8+gAEEPkIAgICCvQAC/39EPsE+fby9P/49QL5BAb3+AEKAvgDARX3++kb/AICBOv1//7lEALoAw71AOT6BekMGwH6/AX+AwTtBPwU+AsBBOgHCQDrEvj3DfbrA/v/DvP1+QTyCQoHBxcNCwH+8fr8+vz/4Qn29gv79wT8B/f8+f/3BPwG9/gCEf8A9AIL+foD9f/+/P8D9xL89fUBCgD0/P0P/gEH"
+  "vectors": "HfnY4hDv/PQD8vDY+PQYAPz5DQP4/+z5/A8E7PbuAfX89/f7+//zAAwB7hUB5QoP9wEE/fQD7/sO+/bz+gcF+wIDDQT1EfUKBQD1+gD9/wz/7/YO+QUCAf36APYDAQP1/wQHAgIC/AH4/wj7//EJ9P/9/fjxBvn09/38AAD4BAr5EfTo/Or18N4I+ujvBwgG8AkN9Pn+4+YD7//rCP3uCfsQAwj3/P4D/ewB9wv77/4T+/4CAAoD7hL3BeX4CQ3x/u/16wIEBwUDB/0KChMJDP7u+Aj9AwT4/fz69wAI+wMF9QgABfn7Cfj+9/X3+fz9+/T6AfgF8v32BQcA7vYMAwXv7wH/1wECCPP/8Oz8GQYJ+fnwAPvu9fID/fECBAcN/Qj1Cvn/8P8HBNsX6ej8CvoF//z+AP8M/Pf88vUZCPkGDBcM+P/8APr7+vP6AQENCvLx9AXyEPX8/P4G8hH8AAXuBvkRAwL7AP/1AvcFBgsDCf7xBgf//vr39Q8CAwEMAQDn3/ntCPr4/uXhAgYK9gQGD//yHv/3AvkJ9g3oCuz48/4A9gDx+PD85hcH+gUT8v70+vYE+g0D8AL+BPUACRr5EBb4BO329RAN+fz1/f0F/gr47Q8JA/4B+wkB+f//APoABQsK+v/8APP6/f7+/f0FDf79BvMBBP33+/EB+wf6C+/vBOv1/d/2/u4B/xPzA/j7/fgJ6QH29hfr8Az1D/f9A/Dz//IB8Qz/GAEEDwsM/xIL7/n/+Pn1/wLs+Pn4Agb++PQP//AD/RP/CfHk+/rv8QEK6v4J9fb9+/z+Bv78CvsK9ADzBQgHCwj7APv0/PgL8PAJ+/b2B/kH+gb8DSD+/OgW+RDr8QT1+/UGDQD4/P0EBQTtAPAGBvPvAvvh5voF7vwB7vj6/PEHCvcGBAL99Pjr9fUEDAMME+r3/vr8Cgv/ARP1CffzCAIS/gwA8u79F/v6A/v5Bgj8+AIA9+v1Afz0CQYYBQYK+/jxAvn3+QQD8xH2Av/0BQkB+v4I"
+ },
+ {
+  "id": "02-TRD#7-api~5",
+  "place": "Choix techniques",
+  "title": "API",
+  "url": "",
+  "page": "",
+  "text": "- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, assembly, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
+  "questions": [
+   "Quels sont les statuts possibles d’une tâche ?",
+   "Si une tâche attend une feuille, où est indiqué quoi ?",
+   "Comment éviter d’envoyer deux fois la même requête ?",
+   "Quel format d’erreur renvoie l’API ?",
+   "Peut-on filtrer avec n’importe quel SQL ?"
+  ],
+  "vectors": "KBnf8Q/5BfXx/fT6+v8L/wQMFPz4+vX+9QYDBPb3C/8LAQf/7w/vCQ346gwT+PMSDgT8A+kDAfktAf4BCQYB+QMEDv4GBe/69/79+wP9/wn88/T4AOsB+vfsCvwGCgb4/gEKAgT+/BIHCA35CvH98/r9/fgB9P0F9/35AwL5BwYPGef2BPUI8gkS/xkOBP0KBvQA7v3w+Rr09gns5g4HDxDxDwHmA/cSAv7wCQAH9gf8Dg4A9fr1Bxj77wX7B+70+wYMAQP6AwP3CPgA+vL3/fn/7Aby6P33Cfb78QAPBf0EBQsA8/r7EAUFCPQL9/r29AIC+gEBAv0A+AMFBvcDEfEl2PgW9gME/AQGDwIACgEF8gbuAf/2C+X4//LyAhcGCPsLBu76+fzv+t8P/gMAE/4JFv/9BvwAFgAFAQkF//MABQYDDe/8/Pn38Pb2Cvr+/+z3+PLfCfr77/f7/woKAfgBCgEL9ggJBAD7Bfn7APr2/QH+Af0FAgH7/wkI8/gIAiHnCAYD/fn58/X/DfoH+gciDAEU8wgG6Qb6APf9AvwLB/0BAggGAggF3QT1/AAQBwUBAvX57wMZ9QDzF/ASCQf8BvjxBPjw/Av97QX0+wH09vTrDusC9gDyCfz99ArvAvwEAgX9BP/78hL1CAT09f0F++v49P8S9vr4BwL7/v0WCvrxDhIO8fjx/d0C9hoB+BsO+gkCBAP4E/kE/+cB/gT/7g4ICPYOBPnjAfnwBwQN/gLx+Pr5/x38AwMB+PgDAg0F8OcE9PD9A/n99/T9BgP9/vkJ6wYC9Ov/9wz9AOT+AvoJ+f7+CQ4BCv0F//P9AP789Av4/AT37AcC+gMHDRPi7+QH3gLw/PT2/Q3qA/f34AMCBwb33OYM+Qn49gH7DgIN/PcD/vURAfkCAPj/AxMDBfX2BfACBPYMCfn1AgL2/QYDBwf4Av37/focAQr79OsN9gv3AQICAvj6A/v7A//19/b88QATDQkI/gUECwUA7AgABQIADP7z9vsJAw39"
  },
  {
   "id": "02-TRD#exécution-des-tâches",
@@ -2629,15 +2677,15 @@
   "title": "Recherche dans la documentation (RAG)",
   "url": "",
   "page": "",
-  "text": "Le code est dans api/src/tamis_api/rag/.\n\n1. Découpage. Des fiches courtes (connaissances.md), cinq documents du projet et deux pages légales sont coupés à leurs titres, en passages de 1 100 caractères au plus.\n2. Questions types. Une IA écrit d'avance cinq questions auxquelles chaque passage répond. Un visiteur demande « ça coûte combien ? » alors que la documentation dit « gratuit ».\n3. Recherche par mots (BM25) : elle retrouve les termes précis, comme « Parquet ».\n4. Recherche par sens (vecteurs de 128 nombres) : elle rapproche « effacer » et « supprimer ». Les vecteurs viennent de potion-multilingual-128M (licence MIT), réduit de 512 à 4,5 Mo en gardant le vocabulaire français.\n5. Fusion des deux classements par rang (RRF), puis envoi des 7 meilleurs passages à l'IA.",
+  "text": "Le code est dans api/src/tamis_api/rag/.\n\n1. Découpage. Des fiches courtes (connaissances.md), cinq documents du projet et deux pages légales sont coupés à leurs titres, en passages de 1 100 caractères au plus.\n2. Questions types. Une IA écrit d'avance cinq questions auxquelles chaque passage répond. Un visiteur demande « ça coûte combien ? » alors que la documentation dit « gratuit ».\n3. Recherche par mots (BM25) : elle retrouve les termes précis, comme « Parquet ».\n4. Recherche par sens (vecteurs de 128 nombres) : elle rapproche « effacer » et « supprimer ». Les vecteurs viennent de potion-multilingual-128M (licence MIT), réduit de 512 à 4,5 Mo en gardant le vocabulaire français.\n5. Fusion des deux classements par rang (RRF), puis envoi des 8 meilleurs passages à l'IA.",
   "questions": [
-   "Où est le code qui gère l'exploration ?",
-   "Est-ce que c’est gratuit ?",
-   "Comment le système détecte-t-il les expressions exactes ?",
-   "Peut-on retrouver des notions proches même si les mots diffèrent ?",
-   "Quel type de représentation numérique est employé pour comparer les phrases ?"
+   "Où se situe le programme de l'API ?",
+   "Comment les fichiers sont-ils découpés en morceaux ?",
+   "Quel type de recherche trouve les mots exacts ?",
+   "De quelle façon les concepts similaires sont-ils rapprochés ?",
+   "Combien de sections sont transmises à l'intelligence artificielle ?"
   ],
-  "vectors": "GP/k5P/wDP3t7v/58fUX/QwMAv0K6uv7+P4I9P0GDgz5A+kI/wrrCvT05wv87e0UBe8CAPj38PAbBPz+BwII8g75Cu4H9Oz5/vwABAr5Awn/7er2/fgJ9QH+Bv8AAfX3A/4D8gUE9wr5CAny+fkDAv75+v0BBQf4+//7BAr+Bwsj+PQHCgUHDQnm8Ab1+hL8CAX5Ef0WC+n59/TpDAL5C/js7+8B8fv6/fH3BxD8BwgA/u0F+PYQCBL38AX88RLuCAEZAvf69wLyAgT0AAgEAQYC8gf3+A/09voI9fQJAP8PAwgJB/v3DREUDP37+gf89vT6+vr4Au7u+QIHBP76BvoD8vD5AO8A7f4D9w35B/YM/AQRBv3/6vj2+/v5DxXuAwD8Ahf/EPcPBQQK/PEEDgb/CuoI7wL6DevtCAMYEAb19AUL+QQN+Q4M8f757/0HCwMb/PQJ/PkEDxUQCRr29QQHBBL///0DCAf4BPz//+f6Avv1BwQGB/T+9wP2BBEZCPTa+Bf9+/30FegA8gcg+RTw+vkH5P31Ahb2BfcKBBH/6AD9+PQDBvf3+AQFAggJAef39vUBA+QEEP0EAxEWAAn9BPMAAfz/DQYCAAD5+wj9+u4A+fcO/vr1+QD6DQn3/wbxCAX99woB9A0BBPUP+ATvAfgLBPYN/wIJ7gkBAwDxB/zyEgH3/PXv/AIK/wn7GBDrB/Xo+/UF5wMA+Qj5BfsA5AH/+Pn27f7vE/fu1QwF+Ab89/71/xkP/APuBQrpC/v/+fb75vr2BggI/v4P/gH27vQC/gz8+/sH+/4CAQYBDf8C/vf/Avf/CQP/+A7uBen3/wD/BfsH7goO+f4A9x8R+NUL7P0D7/kI+fvx/f0Q7wAOCgv7+f789+33EP//AesE+vj++/sTBO4WBvvpBP4E/g3yDv3mDxcN6QAK/+/9EgP5/fryAu/2/wX/+PoF9vXtCPj9CvoD/v8EAPP9+wEJ/wcHBPr29gMFAvb1C/r9+QX7BvcJ9xMCEvgDCAj8"
+  "vectors": "GP3m5P/wDPzs7wD48PYX/QwMAv0J6+v8+P0H9PwGDwz5AukHAArrCvX05wr87O4VBe8CAfn48PEbBPz/CAII8g76Cu4H9Oz5/vsABAr5AgkA7ur0/fgJ9QD9BQAAAPb2A/0D8gUF9gr6CAjy+fgDAv75+P0BBAf3+/77Awn+BgoG/NzpEvQO3e8D/wvzCgf1CPH+Cv/79w/4BxD++uUDDADuCOn+8+3/9+4E/vv9B/wM6/r/AwEJ/BEFBwAFD/bvDQYTCOz17vj1AgX3/v8A9f0JAQv6+gL4APP+/wUYBgENBgoP//fxCv4KDP0BEAD7+ff2AP0BCPbv9foB/wr6Dg366/f9/hIE+/j9DensAOQQCP////bnCf/uAAPrBwf/CQXw+A/69PL5/uYT6/IAEPUBFQT8CO3wFPQEDAgNCw4D/QD0DgbwBxDu/wwA6v8GAfD68u/2/gP9+gb6AgsG/gMN/P8F+/kCDgUCBvkGAgcH9fjp+wT8BwH59RL+8gcI9vnp9v38//336v74DwQS8R73/AP54eP19vT3+wsM+w72DOH5APj9+v706RX+9/EM9/oAAPYB+fIQDvj3+P4K+w3+HQsA7+769gcIBwQFDv7/9/L9AfkN/PP9Bv3+Dfr8/QL99vf+/Qnw+QcP9vQY8gj0BvoD/wnz/wH6Av8BAfQPDAH7DvAS+v8QC/kH8wwf6hbz+v3w8gME7AIIBP8GAQTx4AEHA/H/BfvmAwjy9AD3IAQN7AcB+BUB/g4HDRL1Afv2CRAK7hP+BAMA//T8BgD0+AT0AAkJAAACBgYC6vzoEPsE8Pjx+fcDCgUA+QYB9PgJ8PsCB/sDAQX8//8BCSYLBPoL9fju4hgD+/AQEPcK+f3+BfT09/z7+A/38Pn5Bfj1+fIP+PUB9gQEFAXxCxEQ7AAMBvz0DvwBBPYB9gEAB/zw+PoC8fALAhL+BAb26vf++A76B/gK9fgHBw0QEwgB+Af/8vAR/xwA9gP2AQX1BAIKCAz9C/v+Avv/7vIC"
  },
  {
   "id": "02-TRD#recherche-dans-la-documentation-rag~2",
@@ -2677,15 +2725,15 @@
   "title": "Sécurité",
   "url": "",
   "page": "",
-  "text": "Sujet : Mesure\nClés API : 256 bits aléatoires, préfixe visible tamis_, seule l'empreinte SHA-256 est stockée\nMot de passe : Argon2id ; réservé au propriétaire, créé en ligne de commande\nCode de connexion : 6 chiffres, 10 minutes, une seule utilisation, 5 essais. Empreinte calculée avec un secret absent de la base. Par heure : 5 codes par adresse e-mail, 10 codes et 30 vérifications par adresse IP. En tout, 200 codes par jour\nRéponse à une demande de code : Toujours la même : elle ne dit ni si l'adresse a un compte, ni si c'est celle du propriétaire\nSession : Cookie HttpOnly, Secure, SameSite=Strict, 12 heures pour le propriétaire ; pour un compte, 90 jours prolongés à chaque visite, un an au plus, ou le temps d'ouverture du navigateur s'il ne veut pas rester connecté. Révocable côté serveur. Bloquer un compte coupe ses sessions\nConnexion : 5 essais par quart d'heure, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture",
+  "text": "Sujet : Mesure\nClés API : 256 bits aléatoires, préfixe visible tamis_, seule l'empreinte SHA-256 est stockée\nMot de passe : Argon2id, un calcul à la fois pour ménager la mémoire. Celui du propriétaire se crée et se change en ligne de commande seulement, ce que la base impose aussi. Celui d'un compte : 10 caractères au moins, l'ancien est demandé pour le changer, sauf dans le quart d'heure qui suit une connexion\nCode de connexion : 6 chiffres, 10 minutes, une seule utilisation, 5 essais. Empreinte calculée avec un secret absent de la base. Par heure : 5 codes par adresse e-mail, 10 codes et 30 vérifications par adresse IP. En tout, 200 codes par jour\nRéponse à une demande de code : Toujours la même : elle ne dit ni si l'adresse a un compte, ni si c'est celle du propriétaire\nSession : Cookie HttpOnly, Secure, SameSite=Strict, 12 heures pour le propriétaire ; pour un compte, 90 jours prolongés à chaque visite, un an au plus, ou le temps d'ouverture du navigateur s'il ne veut pas rester connecté. Révocable côté serveur. Bloquer un compte coupe ses sessions",
   "questions": [
-   "Quel est le format des codes d’accès générés ?",
-   "Combien de tentatives d’identification sont autorisées en 15 minutes ?",
-   "Comment sont protégés les biscuits de session ?",
-   "Quelle durée maximale peut avoir une période d’utilisation pour un compte standard ?",
-   "Que se passe-t-il si on change le code secret pendant une identification ?"
+   "À quoi ressemble une clé API tamis_ ?",
+   "Comment le mot de passe du propriétaire est-il créé ?",
+   "Combien de temps est valable un code de connexion ?",
+   "Que se passe-t-il si je bloque un compte ?",
+   "Quelle durée de session a un compte normal ?"
   ],
-  "vectors": "BgfW5vjgAvrr6uXr+PsS9RQHDwMG/PoB/gkK8vH/DPsHBQL8/A4CAQX47w0Q9/sSAgD0/vgE+QYe/P4BAfsUAgv3DPz49+737QEI9gj8/wP8+fPy8wb/7vv6EAoCCf/4AwkG+wkM/w0MAgf3BP35++7wAv72/fv89f0BBfv8+AQk/AL0CfUGAvXw8er17hUDCPX0BwD2/e8C+gL6+gQE+vID5gIIGfIL+gby/QLrABMIAAX+6vb99RD44BEEAg/z+v4V/fb87wPz9Qj86fj/BwD//fQC/AT+7egT9hEDAPT7BgYG8AP9Ewj8BAQGBAX8//n58AX/+vwABfkK9gUC+x0u9AAY+vP5+hMGCQsHCv76AwzzAPTtDQD2//309QwK/v7+BOob+AMJ7fz9HfztF/QFBwIEC/j1CwfxEfv7BQEAAgn9+Pb++Pb8Eu0A/wX3A/EL+v34CfsQ/gf8BQ4I7gIJ/PcCAPIFAQ77+PjyAAn0+v4GA/sDBvLt+QAD+/MNG/L05vvn8ff7/QgRAQ/z5vUVFwASEQMUE/kSBAoUAvb6Av8E7wbzCf8I/PkC+f8I+fYK/AYJ7fT77P4N+PwW/Qft/QAHBfbsAf4F8P4FAQHtCxL//BHtAvwGDQUF6Pz6AgsA+vwG/AT7BPUF9wb/++0FDgD8Af4BC//xAgAJ+Az4F+fr9/8B+e768fT99fj6+fIA9gbq/Pr7BQby5PYOEwLqBf0CB/QBDAIJ/Rz/Bhf8/wAEAA35+xT8+fP9AAoBCgAMBfEA8/n7/wn4/fz/6QX4/Pbw/B3wC/oM9Ar8/vL5BwLzCg37Cgn/De8B6gH/7vH7/O/o+/0ACAISB/30/QsD3Of+5u8A8gH46fbtAv4LBxf6/vQK7QIE9g31+gH+/RDwAQIK+A4MAA4YB/n1FgoL7/n1/gbyCw/wCv/+DAcQ+Q/59f4E8/j9+wED9AcG9wj3AggEAfIC8RT/AgUOEfr89AAKCPYbCwz7+Qj8+wMB/Qf+BwUN/+zzAwT9/fYO"
+  "vectors": "BAza6PbeAfnq6ejr/PoR8xICDgIK+P8B+AcK9esDCPoFBAH+AA0CAgT78A8O/PsVA/7y/fcE+wMf/wH/AvkVAgz7C/v69uv47P8I8w31/wT89+/v9QUA7Pz5EAUCC//6BQsD+wgJ/w0NAgj5Afv6/fDyAP33/f/79f4CBvr5+gTnF+IK8+X1+vjz+vTy+hjs/f4JDgf26AP4BBIF+gH2AAv8+f7t8fwC++bbEgUOAQQC+vP28QP9ABALCQPzB/38/Pn7//sA6+/rC/v+Bvr4DAL3/Pb78gQBBAIA/REUBgX3/QL1+wX8CRAHDPkC/AwA9vr7+v7zCvME8/0K8wL8/QEb9PX39wz7/esB+AcBBPQQAAcL+goR/AfxC+35CxQI/QoG6QXx+xIR/e8aAAgA9PQKAvrw/h76HPsNC/oGCA/36Qj7CPMI9vsCA/v99vn8Av7v5gMDAukJ/wsCCAD48xgM/gD+CPgMEAEO/QP5BgEC8wIE8vECBP/zCP3yAf0IABPq+vLtCf748vXg/woJDg/6E/oJ+e/4+gMI+u/7EPcHAQAOAiwB9wT6/fwQA/YTBPvqCfv/BgcX/fMDAvz7+ADyCQbwAOsA4QAT+xP0AwAG+gD18gkS9f8GDwEHCvv49wEB/P4G/wcGCw0HA/UA8fD0Af8EAwD98fz1CAUIBAH+BODr8uwN/Ovs+PECBQL78/kD6gXlDgb/+fUC6vUE6Av9E/YG+xAC/vj4DfIAExgMBAH1+RL/ChkO+g7r+hH7AP0M/v0F+fn+/gcC/gTzCAD3AwIACPv4APoSAwcCAgYAGQTsAAH/DwkPCfMH8vgB8/f9Au0BDvX3BP75Cvz5APQR6+T09fj4AwPg9Prt7PkICAz6AvgJBQn+F/36+RH3A+0M/PUP9AYADgQBFv/7Fv38AREDFfADBO//+vX3/wYS9xQC+Qrl8vX7F/D99/z1A/gMAesLCfkGB/wADPEA/vYG/v0GDQUG/wcE+Pbx/wPv+AcF8QgCAgkL/Aj49+8B"
  },
  {
   "id": "02-TRD#9-sécurité~2",
@@ -2693,15 +2741,15 @@
   "title": "Sécurité",
   "url": "",
   "page": "",
-  "text": "Limites par adresse : Un abonné IPv6, qui dispose de milliards d'adresses, compte pour un seul visiteur\nIsolation : RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables\nEnvoi : Un fichier à la fois et 60 par heure pour chaque clé, y compris les fichiers refusés\nFichiers : Limite appliquée pendant l'envoi, contenu réel vérifié. Excel : seule sa compression habituelle est acceptée, taille décompressée mesurée par petits morceaux et plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, où qu'elles soient rangées, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin\nMémoire : Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque. Il ne reçoit aucun secret et ne peut pas lire la mémoire de l'API\nDuckDB : Accès aux fichiers externes et installation d'extensions désactivés après l'import\nExport CSV : Cellules texte qui pourraient être une formule neutralisées : début par = ou @, ou par + ou - suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels",
+  "text": "Connexion : 5 essais par quart d'heure et par adresse IP, 20 par adresse e-mail, message unique ; cookie accepté seulement s'il vient du relais. Un changement de mot de passe ferme les sessions, même celles en cours d'ouverture\nLimites par adresse : Un abonné IPv6, qui dispose de milliards d'adresses, compte pour un seul visiteur\nIsolation : RLS sur les tables ; l'API utilise deux rôles PostgreSQL limités, non propriétaires des tables\nEnvoi : Un fichier à la fois et 60 par heure pour chaque clé, y compris les fichiers refusés\nFichiers : Limite appliquée pendant l'envoi, contenu réel vérifié. Excel : seule sa compression habituelle est acceptée, taille décompressée mesurée par petits morceaux et plafonnée à 100 Mo, 3 millions de cases au plus pour toutes les feuilles, où qu'elles soient rangées, positions lues par un vrai lecteur XML, nom de fichier jamais utilisé comme chemin\nMémoire : Chaque analyse tourne dans un processus à part, que Linux arrête avant l'API si la mémoire manque. Il ne reçoit aucun secret et ne peut pas lire la mémoire de l'API",
   "questions": [
-   "Combien de documents puis-je transmettre simultanément ?",
-   "Mon IP IPv6 est-il compté comme un seul visiteur ?",
-   "Que se passe-t-il si l’analyse dépasse la RAM disponible ?",
-   "Les calculs dans les exports CSV sont-ils neutralisés ?",
-   "Puis-je charger un tableur de plus de 100 Mo ?"
+   "Combien d’essais de connexion sont autorisés par IP ?",
+   "Un abonné IPv6 compte-t-il comme plusieurs visiteurs ?",
+   "Quel est le nombre maximum de fichiers qu’on peut envoyer par heure ?",
+   "Quelle taille maximale accepte-t-on pour un fichier Excel ?",
+   "Comment le système protège-t-il la mémoire de l’API ?"
   ],
-  "vectors": "CQnn3wXw/Pnm8+r19/ka6gX/CPkD7eL6/QcH+e/8Cf4J9vwD9Ar4/g736xID8vUQBfsC//X69fMc/gQDABMYAQ//Bv33AOz9/P79+gD7/Qf+7PT0+/UH9AD1D/7+DQTv+AD//AMM/w0MBQjz+vcIBfz4/fcB/fz88/wCDv7w/QoYKPzxD/4G/PUI5wMJ8AwME/oC9g34+fMAAAUB+vQNAgD5/QX7IfH2EAT2CQIC9Bj68fAH/gXs8xXu/wAHBPX3AfQA8usB8wX5E/L79/P8CwP19wD5AgcGCgMH/gkIC/4H9vvz/Qj1/fIH/f30A+wF8wYI+Qf6/AXxAAwMD/b2Cwr23gIR5B3s/PAS+wr9AQQQ/hz6Bhj49vIV/AD96vDr8vXy5AgTAf8JA/kJAQr19v0H8gAC+PIKEPULAAcN+/4MDPv8Avv0/PoKAvcK/AQECvzo8uz2Cv4B+g0EBQUD+fn/+gQBFAD/DAIMB/cGBQn59wL0AvsC8/r9Bwn5/Ar9+RDc5vbwBfzhAvfo+QAHA/EOCwMA7O3x/Af97ff1DAUD+gHt+fz/ChDw+RMM+vEZDf35CwEKBPgJ/v3+BRAZ9wDx/vf3CQAF8P7z//UX/QAL//j+8gEL7ggOBv0F/PsCAfsP+hD69gcFBQr28vQC//n9Bwr6Cf/9AQby+PHxAgIe9vzwC+QH+PoC6/j0BAYKDfAFGAXT/vUGEvX07hD2DwD/DAz1A/v3Cfv7/gTw8gIF+QIB9PIAAfkSAukBGw7/BgDx/Pv1/wDr+QX5BQcBAwTmDQYB9xH49/sC+/UGCwEDCPwC9gf/CgAHEvT9DQ4G/PcC/ggEAgMA9ggC+u3+AAsF+fX4+AAT/wDf6QP4//j+AQcBEwf34QQW9fPuDAH7FPED/vn7/QAIBfv1CfsVBhgA/xjyE+4S+wgG9v0a9PX/BPsI/Pv9/w/6/woL+wkIB/LxBvkOFPUODQL/Av748QgJ/fgLBQEABg768wT0+e0C+fH9+gj6+/YNBQwCAvMY"
+  "vectors": "CQ/i4gPt//vk7uv1/P0b7gsOC/kA+uX/+wYN9vT5DPsJ+f79+Az6+g317hIH8fUTBv////b89fwh/QIG/wkXBQ/6Bvn1/uv4+QD+/P//AAUB8PHx9/0H8Pv0Dgr/Dwbv9/wB/QYN+gwLBgX0//YDAvn3/vf++v778v0DDPr2/ggUEuv7Hu4E6eQL+gX2BwoGBRgG7wAK5wf8EPL+8/L1/AMD8Pr9Iwv1A/Hv9xYE+AD7+PYCBfX7BRnxBQv8/PcDAvoC+vH5CADtCAwBB/oI9gf5//DzAAL0/gEMBQQLBPL/BgDvCAj5DQAEEP35/wQD7/oBBPv6/vvw8vwMBP4OBBEb6fUA/xbt8OIM9QAMBvsLABkcEfkFAvQCA/v9Bw/x8AgF7gAKBP0I9/QF+//yC/gD/wX4BQH/DwUHAQQJDQj7Bw0J//ft/fIOAPcF//0FA/AK6e0E/v//AREBEQX79/3yAg75GhH+CQEI7PgF/wfz8/n/+P8M7gMFC/wG7fQH/Rz+6vbz7Pz78ffuDvED+RL8EfMKBeoA8vj9/e4AFAAc9A4MCQf0AAsW7xEJ+AAZDvQR+f7+5voN8+j7BgQLAwUADfju+vj6/gsB+Ov59Pv3+Pjt+v0H/f/2CgMMCwsB//z/+/cFAgkN+AX+Cwj/BgcFBPAAA/8C9f0KCAbx/vTqAurzAPn5Auv/+vv5/BP4/u8K9xHy8+8I/PQG7/EXCgv3EhbyAefpCwbsDAv5+xcN/wn+/AIA9A3yBfkACf0A+g8F//j39wr89P0B5/z49fv88e70+gP3C/8U+f0EAOn9///5+/rz/g35+/D9AREH+wP/6P318Pb5Bf4RAfH7BwsA6dr6AQX04/wEDQYDEPEOAfgFA/j09/0PEAj2//AFEPPzA/gEAgX07QcMEP0O+g/r8vj49An19QwA//8MDvQS//fx9BDv9AsB9QMQ/gUH8/7sBg359wQE9g/9BRoU/fgJ9P//+f0GEvP4BQbwBv3z+vwLDwYOBwb///8NAPsE"
  },
  {
   "id": "02-TRD#9-sécurité~3",
@@ -2709,15 +2757,15 @@
   "title": "Sécurité",
   "url": "",
   "page": "",
-  "text": "Pages du site : Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte\nPage /docs de l'API : Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé\nLien partagé : Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après #, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections\nDemande de clé : Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus\nContact et nouvelles : Mêmes protections : 3 messages et 6 inscriptions par heure et par adresse, 200 messages et 5 000 inscrits au plus. L'inscription et la désinscription répondent toujours la même chose : elles ne disent à personne qui est inscrit",
+  "text": "DuckDB : Accès aux fichiers externes et installation d'extensions désactivés après l'import\nExport CSV : Cellules texte qui pourraient être une formule neutralisées : début par = ou @, ou par + ou - suivi d'un calcul. « +225 07… » et « -5 kg » restent tels quels\nPages du site : Politique de contenu : seuls les scripts prévus à la construction s'exécutent, reconnus à leur empreinte\nPage /docs de l'API : Scripts extérieurs figés à une version et vérifiés par empreinte, car on y colle sa clé\nLien partagé : Jeton de 256 bits, dont seule l'empreinte est gardée. Placé après #, il n'apparaît dans aucune adresse envoyée, ni dans les journaux. Il s'arrête au plus tard avec l'analyse. Les colonnes dont les valeurs seront lisibles sont listées avant la création. Le serveur retire du résultat partagé tout ce que la page n'affiche pas, et les valeurs citées par les corrections\nDemande de clé : Accord exigé par le serveur, piège à robots, 3 demandes par heure et par adresse, 100 en attente au plus",
   "questions": [
-   "Quels programmes sont autorisés sur le site ?",
-   "Comment le lien partagé protège-t-il mon token ?",
-   "Combien de requêtes de token puis-je faire chaque heure ?",
-   "Y a-t-il une restriction au nombre de courriels que je peux envoyer ?",
-   "Les enregistrements affichent-ils qui est inscrit ?"
+   "Est-ce que les documents externes sont bloqués ?",
+   "Comment mes cellules qui commencent par = sont-elles traitées ?",
+   "Quel type de programmes peut-on exécuter sur les pages du site ?",
+   "Développeur : comment vérifier l’intégrité des scripts de l’API ?",
+   "Combien de requêtes de clé puis-je faire par heure ?"
   ],
-  "vectors": "GBHf3wrjAfDr7urw+fUW9w8KEPv8/gH48/sH+vMPAv3+BQr49gn8BwDu6woH+PoPDPb+/fME/Poh//z8/AYOAAb+Cff49vPw+P4N9QL89gzy8fT29fj19vDxFwsFCQn0/gUG+f8HA/0GBQX5CfoI/wD69/8DCAL7+wACBv77/ggjFfjpFPgJ7uX7AggC/wf9+vAFB/4C8gL67wX9AP7/A/39CPv++//8/+j7+BEOAPYK7Af1/vkJ+Ajw8wMFCgf8BBUfF/QCA/AO//3w9fEB9v/6CQT2+AP28e4DDRAGBfEADAwF/ff4D/oOD/IADgEE9vb8EfMC+vnv/fwOBQoFEBT92fYU/QcF/PjzEQMBDAUL9xb6AAL06hb5F/r6D/n1CBf8+AgdCQv28/T++AL3B/739Pb78gH2DAICCPP0E/T+/fED8AoHAAQIAP8H7Q//BQYL/gYAAwUC/xL7/gQH/fvy8/ACAf/6Fvn4A/n6CvXy9gYM+wEWBhD+9A8Q/AERAAv8DAj4AQX/8eIDCv8MAgcGJwYQ8PMH+QAP9/sCCvME/QAIDyj8+gP38vsWCQQd9vD/8wMH+QUZ/PYG+vIS9xP0+wYF/+3w9RAT/QjqAf31//n0/AgXAgoHBgQCCwH//Pz9AfsDAQAQDfz3APj2BPb+Bwn3CA4GAf75Cgv0Avn+FwXe9PHzBe3yB/gk7A/3AwkH+g398v3wCu0B/gkF7AoAAxUQBwMIBv3uAPzwAhUBCQD79/z2AxL3/gEI+BYC9ggM7Ob7D+35+wr6+gH19/v2CfkS/fMD/vQN/fkD/gPvBPoFCAb3BAL9BP4OEP/5/QQD9gD0CPfwBBH4C/n1/BwP+t8V+/P79wQG9fIDERD+DAYD/BMDAvr1/AUC8f/5/AMO6wX/+gr//fEPAvcKBgv9EfMBCgHrBekICQwB/wsCBBP7BPD9DAr5FAX/5Pjy7uIQ+/MU/AL2/BEC/wMZAAYFBvP6DQAE/wsF/AcEAgPxAQIIDfwAAAkV/+/7//oH"
+  "vectors": "FAPg3g3lBfLt8+Hv7/UY8w75Dfr88vz19wMC/O0JAAIEAgj79gr/AgLt5wgG9fwLCfUD/vAA+/Uc/Pv8/xAS+gcABfz6+PH1+vsJ8gL79gr08vn/++779/bzFAMDCwPw/wgH9P8IAwMJBgn2AvsKAQD0+P4CCfv7+/3+CPr2AQclDvjqAfwH+/X27Pj2/BP/+/P58/7sAgz79eH97e/3BAX9CQ0CBAUGEPL7DPb3BwwA/fzq8gLz7SQB8AL9/wj6+wITAQT79PwV9/33AQMCGgoNCAsI9fcMBAMNBwX49/8DC//w/QcC9v36+fH8HPUE9gf1BQUC9vb7APcA/vn+ABr5APwDAAsKAAjlHPX/Hv78+BHx7vDy/fEJ/fsTFPz6CvIIAc0D+vkA+PP/EAX0/QD5BQn/Avb2/hD+Aw4MKAYE9QEICA8CA/z5APUA9wgIAf71BgIA/QX78An4ABQH+O8EBfYFCAMR/gX4/P4C/f4K8QICCAD4/P4BAAH9/f0PIgb94hbvCPr09vcJ+/UC+g3sDPj/CPAA+v/3AQEM/RL/7wAHCPfwAAT49fwHAAH8F/f/+fAFBeoS6/cACg4K7/0PEgb/APn1CwQI5gf7/wX9+fQJ8/32+P7pFgQGCvDzBwoRAPr/9wL4CAIEAQsKAPXs8f3zDP7t8P33EAgEAAAIBeDoG+gJ+P36+QPx6wrw/PD7EhECAPXsAvIDAev+CA7/9fn1Af4O/vj9DwkIFf4N9AMN9P38BgfyDgz99gf9Bv0G7O//+AHwEvb59e78B/v6AvgC5vD/9AEV/wT+AQALAg4B7PIEBw8LEwwC+f0N8vz8+foE//nxBfQG/fv+CvoN/QkI7PwH++zs+wTzC/IBCRb9Ce7yB+ABEvr7AQX6Bf4SEQIcA/P/6vQJHAf/GPf2/e4BAfkEFgXv//73DwIO7QIGCfnn7vEOD/UN7PP/+/377vsEGQIDBwkIBAr3AQD8B/T9BQT+Bwv+8gT+AAb4/gIC/AEHAwL++gMC9wPz"
  },
  {
   "id": "02-TRD#9-sécurité~4",
@@ -2725,15 +2773,15 @@
   "title": "Sécurité",
   "url": "",
   "page": "",
-  "text": "Présentation PowerPoint : Chaque graphique contient un petit classeur : une valeur qui commence par « = » y reste un texte, jamais une formule ni un lien\nErreurs des visiteurs : 20 signalements par heure et par adresse, 200 erreurs différentes au plus. Le serveur masque les textes cités, les adresses et les longs nombres. L'e-mail d'alerte ne contient qu'un nombre, car son ticket est public. Les plans du code (« source maps ») ne sont pas publiés\nChoix retenus : Des noms de colonnes et des réponses. Une fusion cite des valeurs : seule son empreinte, calculée avec un secret absent de la base, est gardée\nJournaux : Identifiants et durées seulement, jamais de données ni de clés\nDépendances : Alertes et mises à jour automatiques par Dependabot",
+  "text": "Contact et nouvelles : Mêmes protections : 3 messages et 6 inscriptions par heure et par adresse, 200 messages et 5 000 inscrits au plus. L'inscription et la désinscription répondent toujours la même chose : elles ne disent à personne qui est inscrit\nPrésentation PowerPoint : Chaque graphique contient un petit classeur : une valeur qui commence par « = » y reste un texte, jamais une formule ni un lien\nErreurs des visiteurs : 20 signalements par heure et par adresse, 200 erreurs différentes au plus. Le serveur masque les textes cités, les adresses et les longs nombres. L'e-mail d'alerte ne contient qu'un nombre, car son ticket est public. Les plans du code (« source maps ») ne sont pas publiés\nChoix retenus : Des noms de colonnes et des réponses. Une fusion cite des valeurs : seule son empreinte, calculée avec un secret absent de la base, est gardée\nJournaux : Identifiants et durées seulement, jamais de données ni de clés\nDépendances : Alertes et mises à jour automatiques par Dependabot",
   "questions": [
-   "Les calculs dans les diagrammes PowerPoint sont-ils désactivés ?",
-   "Combien de bugs je peux signaler en une heure ?",
-   "Quelles données les logs conservent-ils ?",
-   "Les champs sensibles sont-ils partagés ?",
-   "Les mises à jour des bibliothèques sont-elles automatiques ?"
+   "Combien de courriels puis-je envoyer chaque heure ?",
+   "Comment mes diagrammes PowerPoint gèrent-ils les cellules qui débutent par = ?",
+   "Quel est le plafond de rapports d’erreurs par adresse ?",
+   "Développeur : comment la fusion conserve-t-elle uniquement le hash calculé ?",
+   "Les logs affichent-ils seulement les IDs et le temps ?"
   ],
-  "vectors": "Igvm5gnvAe7l9+zx9v0ZARMBB/gG6+/97vMA9fkJAwMG9/798wrwAgL68AwA9u4VDfkBAe8G+/EgD/gC+gUQ+gP/Cfj19u/2/f0L9AP++Qb58/z++voI8vX4FQD8Dv76AQIC/AQH/wwNBg31BPkA+ff0//wD/wb89PkLBP37AQkX/vXl//IRF/ANBfPm5QP4C/T79Qfk4QH+BPz/7Q3xAf/r/AX6ChYI7QLsDO/79fUB8voQ+QL18AT/+PcHEgHuBQIHAQ4MAQH+Avr+BPX1CO7yAgj9BPv+A/n4/AEOBA77Efr69Qr0CQEG/gb2Bgr+Bvr9CvgH+wAQ/gn2+P8EEfkK9vHw+ucD9PHk+PwRAfPt/g/yBQv9B/cA//Py/wv4E/jsCPoVBwcH/A7sGPP2FBbx9PYEDfMBCP0B6v4KB/YS/gX49Pn6+gAOBgT08wT1/PUCAP4TAAH09QIUDw4M+QQBDvL+/wYS9wABBPb39PoNCwoKBQsAAvf+BAkP9f3t+PXr4PrvBf/lA/Pm+fH9AhD38fLu8AH4/wYKAPIQ9/j7F/AK+wkA+gT28xP7/f0MDfL0/gD/BP/7AhEQ9hEPAf0ED/kABP4VBfsABxQT/vni9AABBv////gAFPsAERYGBwj++fYQAQwMAwz8/gv+8+3/BQkD8gcGCO8ECgD9+wEVB/Lv8vEA8/8CDRv5BQACDR4HAvj77vX47/v+8hcHBO4TDvvfCwT/Avjm/gv63gEKA/MK7+v3+AoABAT/Dgf6A+8EBQMC/gb/+AAACfoI/wz0Eu4V6P76+gUH/QkG/AQG/vn5/Qf1+ggEBQEI8xP3APwS+P0F/AAGAwb7EAMEBSAL9/z/A+744vL4BfcHFvcA9v4DBgXyEwT9CPDlFwQLAfQE7+4L8+wDA/wCAPv9DfwDAQv8A/3pGAj79/ASEfUMCf31ARHvAQUK+AT59wIB9vP/Bvz2/fb6+QAAAgQV9AH0B/359AgN7/P9/gX2DP0K9gIQEwIICOf0B/UF+gkM"
+  "vectors": "HxLk4gXs/PHk9u7y+foX/hIJC/gF8fH97vQA8/oOBgAB+gD/8AvyBwH78A0B9u4WDfj+//MG+fUiDfn//AQO/gb+C/b09/P1+P8M9wP++Aj18Pr59/8D8vP2GAL9DAL7/gEA/wQHAQkKBAv2CPsB+fn3AP4EAgj99fsMBAH7/QntFgf87fD9A+zo7Pce+AT3Eg0X+BQJ6vbrD/j//A4T9gX6BxAOG/n6Cfj2AxD0CBYAAgD5BQDxCBX3APwJBhMA/fsF6ev0++3uCAb5AAL2/vzzDvUDBAgF/PkDAfwM+v32+vwCAf74BAED/QYLCfz7+wH++gEEAv/3DAT9DPP97zD+/gAXAAAL/uoEF+brDQb7/vT8/gYC7v0GB/oBCfrzDuj+6OcCCPr6+PQOBPr5/Av38gABBfr7E/kA8w4MF+z4AAr8Cf72AQb7CfgC/v0C+/f1Ef/7Cg3z+AT3AxQC+fYDAu8DBfMeAAf9/PsEAPwF+wAIBf358QD6BQP9/wMVFQv23gsHHfvlBef0/AEJ+fkO/vTy/vYL8vkC+Pr0Cgf8/voB+Qv48QkB/vYI5vsGFhH89fgN8vcTCAr7CPwKDfr7+O36+Ab/9AYC+v/19fj/9+/18AEH9PbjAf35AQH4CgAI+/wB/QoBBwjxB/X6AwD78+f1CAEH9/EFA/D7ExEI9M3xAvUNB/Hz6wHtAQb7AvXoAgnx7u3w8/EB8f0RAQcP9vrv+/z1+wHtDvwFAggOBAII6QQR+v4LAPsG/Qv7/Pz9+Pn++Aj4/fQJEQL/7frsD/3v/A36+g0M6fkKCP0LBvb6+Av+Cf8KFPkEBAYAAu/7AP/+/f39BwgE+/76FP8K6fkK+/b++BD27O0IGQoN/Ab++QLu/hL4CvPt8+D5CAYH8w0S9gAECPYGCOv2DAr/Ae0KEfvtEPL3DgcNAAQECxD7B/Pq8//1CAT++v/3+eoFCfr5/AP/+AoKEwkOAgQBDfPq/vz6AwQBAPoEBOX0+gwLC/Xz8QMEA/wB+vv9"
  },
  {
   "id": "02-TRD#9-sécurité~5",
@@ -2805,15 +2853,15 @@
   "title": "Envoi des codes",
   "url": "",
   "page": "",
-  "text": "- Réglage : NUXT_COURRIER_ADRESSE et NUXT_COURRIER_MOT_DE_PASSE, saisies dans Vercel par le propriétaire. NUXT_COURRIER_HOTE et NUXT_COURRIER_PORT ne changent que pour les essais. Sans ces variables, les comptes sont fermés et la page de connexion ne propose que le mot de passe.\n- Limites : Gmail accepte quelques centaines d'envois par jour ; Tamis s'arrête à 200. Un code peut arriver dans les indésirables, ce que l'écran rappelle.\n- Pas de lien de désinscription dans ce message : il ne part que lorsqu'une personne demande un code. Il l'explique et ne contient aucune publicité.\n- Limite acceptée : quelqu'un peut demander des codes pour l'adresse d'un autre, 5 par heure au plus. Il ne peut pas les lire.\n- Dépendance : nodemailer est figé à une version éprouvée plutôt qu'à la toute dernière.",
+  "text": "- Réglage : NUXT_COURRIER_ADRESSE et NUXT_COURRIER_MOT_DE_PASSE, saisies dans Vercel par le propriétaire. NUXT_COURRIER_HOTE et NUXT_COURRIER_PORT ne changent que pour les essais. Sans ces variables, les inscriptions sont fermées et la page de connexion ne propose que d'entrer.\n- Limites : Gmail accepte quelques centaines d'envois par jour ; Tamis s'arrête à 200. Un code peut arriver dans les indésirables, ce que l'écran rappelle.\n- Avis : le changement du nombre d'analyses part par la même boîte, vers la seule personne concernée. Ce message porte un lien pour ne plus en recevoir. S'il échoue, l'avis reste dans l'espace et le propriétaire le voit écrit.\n- Pas de lien de désinscription dans le message du code : il ne part que lorsqu'une personne demande un code. Il l'explique et ne contient aucune publicité.\n- Limite acceptée : quelqu'un peut demander des codes pour l'adresse d'un autre, 5 par heure au plus. Il ne peut pas les lire.\n- Dépendance : nodemailer est figé à une version éprouvée plutôt qu'à la toute dernière.",
   "questions": [
-   "Comment configurer les identifiants d’envoi ?",
-   "Quel est le plafond quotidien d’envois ?",
-   "Pourquoi le message ne propose pas de désabonnement ?",
-   "Combien de demandes peut-on faire par heure ?",
-   "Quelle version du module d’envoi est utilisée ?"
+   "Quelles variables dois-je configurer pour activer les inscriptions ?",
+   "Comment savoir si mon code a atterri dans les spams ?",
+   "Quel est le nombre maximal d’envois quotidiens autorisé ?",
+   "Développeur : quelle version de la bibliothèque d’envoi de mails est verrouillée ?",
+   "Puis-je demander un code pour le courriel d’un ami ?"
   ],
-  "vectors": "+xfZ8QDqDfrq7vDt/PIR9A0PDvYA/Pf59AYE+foCBvMFAgEG/gsDAhb58Aj98/UXCAD59fQD+w0g+Pz0DAAWAP0BDfXv8vb19AH9+Pv+/Q8D9PHx/foA7vPvGP79CwX49wID/wUJ+gUAAQr6Cf4A9vj3+/L9//357wMICAH/AgsSD/P+I/wH+/H5AQD5/gMCEwX2/wET++8KBPYDA/8N+vf++fTm/u0NFwUCE/4P9A0TDhPz+Pvt8iYBDg77BwEVCwD9/Pb2AOn6Agn+9QAXDQfyAQL7Av7+BPH+A/4EAwn7+PsEAgzsDAL5CfMJ/f70+AUB/AHzEQL0AxEEAvbx/vsC+vL4Aw7/6gP58/r58/oUBfn2+QDt+Av0BgHuABP6BAkLAgIZ8OYD+goAAfH/DQUNCPELC+UHEwIKAhQHEhDv9fz7+vz+9wAQ+P/y8fcE//gJ9ffy//387/73//QKAvnmAu7yA/3r++/4/wP0/vsDAAPpBP/+CPgJEAcN6BQA0Rj38fcD+Qfi8fICAPMCAxENBQEN7fH///T2+/j89uQK/uwRBxsR//n+8Q7x9/cG9/HyAgH7AQEM+gDuBwEF7Aj8APkIBvzzBQMFCPgBAAr//QD9APQBBPj4BQwPEvr0/wTv/QT8/foE9QPt/wr/7Ab5/PMCBvYF8AQL9ggR/QX6GPsF+/sAA/Dy7PYF8/rzCQgZAAv99APgAwrv8wUK+fQBEAT7GwDzCvYF+x0C+h/97f3zBgX6CBH98PkB+RABEvoF/wry4+nqDQ73BPH39f4I/PnxDRYK/wkDDv8LBf77BAL69QAF/QMKAPb8BfcGAQgCBPoPBwUDBgMDCvUI9f0T6N3///728/Tl5wkAAekT9P7v/Qj36voZ9PP9+wv0Cfz8Af7v9wT98vn//QUODQcIC/Xy/P3zHe8GAxYAAwAD9gL56Pz4CQME7v72BvwLBPH9+gIFFfcB8Pj6Bv8I6/H4Cv77CAYL/fsG/wwB+/0DCAH9BQrz//H/AP0W+/f7"
+  "vectors": "/xvY8f/rCPbp6/Hs+/gV9Q4PDvgAAfT/8gMC+fwIB/cDAgH/AQkCBhX58Af+8fUYBwH09PT+AQkm+gD4CAMSAP8CDfby8vT29AL8+vr+/QwE9+/y//z/7fPxF/3/CwX29QUB/goF/wUBAgj4C/0A9/j2+PL8+//57gEHBv/+AgokC/TqFvsC8wX1D/L5+hkK/uEDEBEM9gHzCu74+Qb6Cwb7+vrz7vwO/QP4AwAD8wsR+RL9APwCCRf29Pvt/PEMFwEM8QEPEPv//xcIC+4KB+kA+g77Bfj5CQAQ/wII+gH3DQj9AQv4CQH9//0A9RP++gAIDAf9//EA+Af+/gb7Agj56+zu5QPo9wz38wzoEAIDAhALCgH8/vkE8wvwAPz8Af/0CRH//RkV/v0F9//0/hfy5wDv7u0FA/fy/REB9f/0+Q786QsF/fn4DvsCB/YQBuf5+Aj39Pz0+wIOAQv5//nq/gv59fgNCAn5/w4B9Pn0+f3t/foJ/Pv++gkE/wIHERv8+wMLBPXh/AH4EPYQ9hD/+gUM9O8BAOn98e8MDQMM9gsJ+hH07gn29vsFAPEX+/Ya+v377gkZ/PgJEQcPCvX6B/rx8gL4AhMB9+b5AgIC9QHz/vIE8ff4Bv8FCAf08Pn99vMC///59QPuAvwEAP0FCf0D8QD47wAIEA/vAgb1//XmAv0B/vnf7ecO+APsEAv+9QsR7fb+CvQABwcI+gj1BQP/AOsAA/z8CO31CQsLE/r/9AIG/xHvEfcHBw36AvkB8d7++wX8Cu8A+QT6FgPyBfb48/z7+O79//MCCe786Qj+7AMCB+73AQAQ/f4CCv788wj6DAnnA/0BBvj9B/AP/fLs6fwK4en/9xPpEvARBhf7HQbt8+oU+f8IBwjuAgfzEQ8N+Qv9+PT/AvkDAgEG+vb0/fsJFPEB/wbtFgP1BhDz6vf/8fLzBf0B9fsK/AAD+Qj8+P/7AA0F9wr+BPQE+wP5+/kGBQX/AA4N/PIAAvXz+fgB/v4PAwEG/gH6"
  },
  {
   "id": "02-TRD#clé-daccès",
@@ -2853,15 +2901,15 @@
   "title": "Entrée par Google",
   "url": "",
   "page": "",
-  "text": "Quotas : 20 analyses par jour et par clé, 5 par compte et 30 pour tous les comptes réunis, 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.",
+  "text": "Quotas : 20 analyses par jour et par clé, 5 par compte et 30 pour tous les comptes réunis. Le propriétaire peut donner de 1 à 100 analyses par jour à un compte ; ce qu'il accorde au-delà de 5 s'ajoute à la limite commune. S'y ajoutent 60 requêtes par minute, 5 tâches en attente au total, dont 3 par client.",
   "questions": [
-   "Combien d’analyses puis-je lancer par jour ?",
-   "Quel est le plafond total de demandes par minute ?",
-   "Y a-t-il une limite de travaux en attente par utilisateur ?",
-   "Quel nombre d’opérations est autorisé pour tous les comptes ensemble ?",
-   "Combien d’analyses sont permises par clé d’accès ?"
+   "Combien d’examens puis-je lancer chaque jour avec ma clé ?",
+   "Quel est le plafond de demandes par minute ?",
+   "Le propriétaire peut-il attribuer plus de 5 examens à un compte ?",
+   "Développeur : comment gérer les 5 jobs en file d’attente par client ?",
+   "Quel est le total de demandes autorisées pour tous les comptes ?"
   ],
-  "vectors": "GBb09gzvAA/z++P+9wD+9AgGCf396vX87gAQ+/0NDvX7CRb98xj69wL77QUR9P0Y9wD7A/kP7gAbBPYEBQgLAQ4GDhAIBOEC6/wM9wv77vn/8PT39vEE8QYDDfsCAPgBCQb87wMD8gEEGPvyAvgAAgD7Bv/8AAX+AAYHDP70AAPyDPnz9fL/+twJ8ujz+gIE8AgJ7PgD5Or/+Qfr+QT4AwMPCgYEF/76Cu8N+RoE9g4P8AkMDBL/+Af1Bf38EQD5AOz1+AEE+gH7GQkMDw78/Pzw+gru/w0GCv8AAPoP8wQU/AP1A/j8//sB+/bt9P0D+fz9/vsL9fr1A/0D/uoDAgwY7fL2/AEM4wX2/fjw8//8/Af//+7x/fT/Df/19Qn67goP9vcS8O3+BgL7D/f7GAcA/PH3EPH4CPr48Qb8EA0MAAoBFgXn7+8AC/r74vjyAAz2+OUC/wEJBQf+/vkK+/0E/PjqAvn8CQP98Pr69wUM+fns8QAHCf4BCgYC9QkBCQjq4P8M8P32/vX1BQT+5wf9CP74/v4I9u8H9fv9/QYWAxD3/AQKDwn17wILBv3/BhD+9e4MAf8n7e75BgX8BQb+FggCA/sQ8/gN9vb7+uX3EP/wBPUA9vkCCgQF/gP4/QIF9BQR/QgBARL5+PkICwDx+f7/6/n5/BQDAhLwDQf4FOzqA/EQ+dr15vsJ+wf5D/z//vb5BRD5+Qv3/AILBxL1EATx/AT8/fnrDRMD8xsA+Qz/7//2+QwD+Q0D8RAL9gUDBQcB8hHyDAXuDfT17fLwBP4D8vz+BQsM+AYGBQkFAv3vCwX4A/kVCPr++fr58v3+BfoACwLy+AoTAfX/CAQG+PUN7vr44f/1+/j8H+4EAA4ABOblAvEBDvv0+Pn8AAASBvAZD/QJ7P0FFej1HAX3A/MD+Ab5Cwr0A/gMBwT86A4EBAn1/e0TAvj+AP/8DfkA+fUDDPwFCwv7DBHzAff+AO8HAfoH+g8H9O31CwX3AP0D+AAA+gH99wX6+AH6"
+  "vectors": "FBzv9AbzAgjn8+X0+PkB6goACf3+7Pz78voP9v8LE/z8Cw/39BAA8wf07QUM+Pwa/f34BPoK9QcdBPz+AQgF/woGCQ0IA+gH7P4C+Ab58+797+728vYF7AsCDv8K/Pf5EQb99QkC9QUHFgHxA/n/AAH3BwL5+wD+/wEHC/vv+gbtA/f5++f6BePs4PPr9Q4LAQUN8Pn84v78+f35/wUADBb5FAcFFfcADfQCAw8KBhsD6QgAC/b7/goAAPr+DQkDCfAC/PYH7Pn+E/z+EfoDAQHzAwPv+gMHEAIK/woS+gcQ9v3hBAH9/PAB/fr69QQI9fX4/wUJ+vv6/f4JBfkE/g0W7e/3//8N5wT6/vbu8AP9AQf//vHu//EBEADx9Af86QwM9fYR9O8DAwL6Dff6FQcC/uz5DvL8Cvn38Qf3EQsIAwgEFwDk7fT8C/3+4fr1ARHz+ucCAQEGAgn/APkN+vz/AfbrAvr8CQT+7/z6+gML+vnr8P0FCv/7CgMB9wgCAAr55gv0Bfzz3/T7/vsD9gQFDgcHBf0NAwYJ+gUUGQAA9wb9/fz6CiMD9fsB+/oJ8f/4+vv2Cf4bDRsABvwCEAn/Dw0B9/YE9gj4+wjzAfAB9uYB+vrx5RUE//4PAfj4HAb97BAKAf7/Cw7zBfsACvf48w3z/Qb9APkODAD//AD9BODbCQEAEfbq7Pb05wD4Bfn9BvgYAvXv/QTw/gEL/wsFCffnBe4CB/jyBQ4HBgAJBPcG+f8L/hHxBPv+DQEBBvgV+/D47RP0EAsGAAwA9vYE8QH57v/78wIH+fvyA/kV/wnqAgP5BPwMDvP6+vcHCQH38wMHAAD8CwwQAf/9EQ0d+f0R8gr65fvn//r5AvgBAgn/C+j1Be79EO4CBAf0+gsP/e0J/PgL/vb/FP36HP34CfLvCe7/CgD2B/v3FxIABBj/CwLv/vIJEOn47PT7+fAHAv8A+gQPDQv7AQYLBPkJ9fDzAvz8/AoM7wQG+AD6CAQJ8AYHCP/9ChEA9gEI"
  },
  {
   "id": "02-TRD#lien-google-sheets-et-formats",
@@ -3253,15 +3301,15 @@
   "title": "Tables",
   "url": "",
   "page": "",
-  "text": "Table : Une ligne représente : Points importants\nclients : Le propriétaire, une clé API ou un compte (owner, key, account) : Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse et un quota, sans mot de passe.\nsessions : Une connexion à l'interface : Expire après 12 heures. lasting : 90 jours prolongés à chaque visite, un an au plus. La supprimer déconnecte.\nlogin_codes : Un code de connexion envoyé : Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes\naccounts_daily : Les analyses de tous les comptes pour un jour : Un total, sans adresse. Il ne baisse pas quand un compte est supprimé\nlogin_failures : Un échec de connexion : Adresse IP hachée avec une clé secrète, effacée après 24 heures\njobs : Une analyse : État, étape, options, empreinte du fichier, scores, dates. reruns : fois où elle a été refaite, 10 au plus\njob_reviews : Une réponse de validation : Une seule par type : feuille, réunion, types, corrections. Remplacée quand l'analyse est refaite",
+  "text": "Table : Une ligne représente : Points importants\nclients : Le propriétaire, une clé API ou un compte (owner, key, account) : Un seul propriétaire possible, un seul client par e-mail. Une clé a un nom, un quota et une date de révocation ; un compte a une adresse, un quota et un mot de passe haché, facultatif.\nsessions : Une connexion à l'interface : Expire après 12 heures. lasting : 90 jours prolongés à chaque visite, un an au plus. La supprimer déconnecte.\nlogin_codes : Un code de connexion envoyé : Empreinte seulement, essais comptés, une seule utilisation ; absent des sauvegardes\naccounts_daily : Les analyses de tous les comptes pour un jour : Un total, sans adresse. Il ne baisse pas quand un compte est supprimé\nlogin_failures : Un échec de connexion : Adresse hachée avec une clé secrète, effacée après 24 heures\njobs : Une analyse : État, étape, options, empreinte du fichier, scores, dates. reruns : fois où elle a été refaite, 10 au plus\njob_reviews : Une réponse de validation : Une seule par type : feuille, réunion, types, corrections. Remplacée quand l'analyse est refaite",
   "questions": [
-   "Combien de détenteurs peut avoir un client ?",
-   "Comment puis-je mettre fin à ma session ?",
-   "Quel est le délai de validité d’un code de connexion ?",
-   "Les échecs de connexion sont-ils supprimés après 24 h ?",
-   "Quel champ identifie une analyse de travail ?"
+   "Un seul responsable peut-il être associé à un même compte ?",
+   "Est-ce que ma connexion se coupe après 12 h ?",
+   "Peut-on réutiliser le même code d’accès plusieurs fois ?",
+   "Où sont conservées les données quotidiennes des comptes ?",
+   "Qui peut ajouter ou modifier les retours d’une analyse ?"
   ],
-  "vectors": "9hPc4w3hAvrl9uDq+v8Q+A8JDfcA+wAC9g0G+/j8DvkH/gQDAQ38/wv36AwL9PYaBAT0/fcAAPsZAQT+/AQL/gv5Cu3+Buz89/4F8wr//AP67O/28/wC8fz4EvkDBfr4/gD/9AMJAAoBBAP++fsC+Pbs//r59QL7+vMIB/X6AAbkB/T4+An4Dfb47PAI7f7pEQgaCAn68P7u/w75+AsV9PoADAPzFQLvFPEJCxED8wsLAPf/CgMEEA0GBAQDCvsPDvQO9APx9+3rCgD0A/r6APsD7vXzART8+BAL+wQG6fkN+v32BRD5/wUEBPLp9gAH9Af5+QgCBQT0B/4E/vz5AfMQ3eL77+f2AQDgCfz3BQUFBAQBAQsBAhAAHvn57hL4+fwH8/375wD0DPIFEPYID/gHDQgLCPr2+u0BB/z7+QMf/f/5BQ/07/v2FvL99vv7/PoAAvANCv/4B/oBCt4DAv4D/fcGCQII+fr1AAL8/wr8/Qr4/wn6//8BAgX6APcDBBXg9gT3BgLu+gLl9/MD/gzwBPEO+AUB+QYN+uv7CfcHA/wQAyX3+gL+BfkDAfcWAP/7EusHCAQa+/kBBPUKAgP2Dvz5AuwF7PYH8QX6Ag4R/v72+AMR7/v2FgQK/ADx8/sJ/P0IBQoKBxUMCPz67fHu9/z78f7/9vv+Bv4J/gYeC/wFDP74AwEO/QzvAQcIDgQJBQULBQb8/AMR8Pj1AgIUDBICCgz7BvXqAfP6/BcG/QL86eL58w4CAv78ARkF/wL+7wEY/vn/+f8DCgz3EOvi/f75Df7y7/oIAQX+BO3r9v/uBQb8AfDuCQ7tAwgECPEJBPoU9Qb39AP3+wED+ub9++QO5w0C4goA9vD/BA4M8gP2/ffwBun07gb5CvoJBv0EBuT59gwD7eoDC/v1AggZ9A359/b4BQ4M+wEW/PUOAQP9CgsACe7yAf/6DgT5AgX/APgBAPf8+AH+BAb7EPv0AP0L/wP9CA0LBvf++Pnt/wH68gcA5gMFAQPw5wsG"
+  "vectors": "9hPd4w7iA/rm9d/s9wEQ9w8HC/f/+QED9gwH+/n+EPsI/gcF/wz7/wv25wwM8/QaAwT0/fcBAvsYAQT+/QQM/wv4C+79Buz89/4C9An+/gP57O/28/wD8Pz4EfgCBfr5/wD/8wIIAAoBBAL9+vsD+Pfr/vr69QH8+/MIB/X7AAb5HunzAfIG9eH64/YE+QUDEQAG+hb5BgQNAAv3BQMTBgT9Cv7zCQkF+gLtDhMP9P0CHPUE9QIBBhT+//z/+hUQ9fkGCfPw/fb19QACB/v8/BHg9gUA+gv4DPgR8PcC+AABCP0IAwIR+gMMEvYC9/ME+fgAAQABBwD78BAF/vr6EgwG7vj/4w4N+/vr/fAY+P4KFgn5CA0CAP4AEwLu3w79/Bb8BfoLAPfz9PAHBwH8Av0K9xHx7PL5DfkC+v74CPoE+vrl7P/2BwD0CPsVBwUQAvT8APL/BQH+BxL+/gjy9ub6BQH/EfkM+/UODAD6Awfv6wQE/vnz/gD4CvfvBwYAzgwF7wny/Pb28OvaBgcU+Q0EBfUJ7/gECAf9++f4CP0B/On6BQICCfsO7QP99/kUBA33A/P0/voS++kDAf0L//f7CPbwBPMH+vj59f7yBAX09fPu+voE8wHwDAAMAgwA+gr7Awf3CgUMBQX//P35/PX67vb8/gTw+vcADAUGAwAOCAHwCPEK+e/97/Tz9fkDFQIF8wHs/P/y9wnx+gwK+AQQ/Qr5DPvrE/MAFAj8+RQA/wP+ABTrAQUKCg0ACBgM6wAL+PsC9xMFAQPuEgTt/NvoCAUC+gD9AAIU+f4PCg4G+vf1+g/5/QAKDfkC/fj28wEKEPsECQIS9QQJ+/j6Agga5OoGBAYB4P378QMDDub++gYIEen17vYD+/4NAfoA/Ajy/gf5Af4H7/QB/PX6GQQHCgj3/wX0EvEK8QsSAvgG++fu/QTxCf389gMHDQQF8/fsB/YC+/D+AwLpAAHyAQb9Af0S9Q0TBQj+8vcA+/3/9gkD+gr6/Pv2BPrj9gP6"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables~2",
@@ -3271,13 +3319,13 @@
   "page": "",
   "text": "recipes : Les choix retenus pour une famille de fichiers : Noms de colonnes, types et réponses ; une fusion n'est gardée que par son empreinte. 20 au plus par client\nfollowups : Une décision suivie : Note, date d'effet, sens espéré, chiffres de départ (target) et mesures (checks, 24 au plus). 30 au plus par client. Survit à l'analyse d'origine ; absente des sauvegardes\ngoals : Un objectif chiffré : Nom de la colonne, statut suivi, durée, sens et chiffre visé. 20 au plus par client. Aucune valeur du fichier\nfile_tokens : Un droit d'envoi ou de téléchargement : Valable 5 minutes, supprimé dès son utilisation\nusage_daily : Les analyses d'un client pour un jour : Sert au quota. Supprimer une analyse ne rend pas de crédit.\nllm_usage_daily : Les appels d'IA d'un jour : Sert à s'arrêter avant le quota de Groq\nshares : Le lien de lecture d'une analyse : Un seul par analyse ; seule l'empreinte du jeton est gardée\nkey_requests : Une demande de clé : Nom, e-mail et usage prévu ; une seule par e-mail\nmessages : Un message de la page Contact : Nom, e-mail et texte ; absent des sauvegardes",
   "questions": [
-   "Quel est le nombre maximal de recettes par client ?",
-   "Comment obtenir un jeton de téléchargement ?",
-   "Les objectifs sont-ils associés aux colonnes du fichier ?",
-   "Quelle limite s’applique aux appels d’IA chaque jour ?",
-   "Où sont enregistrées les demandes de clé ?"
+   "Combien de modèles de fichiers puis-je enregistrer ?",
+   "Est-ce que ma décision suivie reste après la suppression de l’analyse ?",
+   "Où sont stockées les cibles chiffrées que je définis ?",
+   "Quelle est la durée de validité d’un jeton d’envoi ?",
+   "Qui reçoit les messages envoyés depuis la page de contact ?"
   ],
-  "vectors": "AQni3AXo9fXi+Ofq+PcS8w/+Cvz+7PX17QEC+vwIDvcN+QILAA3yBQbz7AsF8PEgB/wDBfIB9v8X/f37/QgN/Ar0CPf4/fAB+/0P+QUC+f/37+339fwH+fv5FQEGCfj4/vz/9wkE+AEGA/35/QH/9vv1A/X9+v37/f0IBfjxAQkOC/7f//P4B/HzB/YR6xACB/sR/wTu6gLp+BYD/wgD/fr0+gn++uz4CwLzBAwGBQUD/wH69gv2/f/r9QQHAAkEAPkC+BL28gkA+Aj6B/8E6+r85/T0Dg/nBQgV+AUNC/kSA+4J+gbzDwUKBfT3A/QH+wcD9/n8Bf35BfUW8wX/EhkQ7/IXEv0KAP3q//z/DAIO/Q4DBgr94fgT/AH6ABTm/A7/8wwA/vIP9PoW7ggJDfr1Fhb58vzuEfX9BAH///wJAgQB9O0DDwT9/fzy6AjtDfj7A/TvAfQJ/P/qBgUB9gf8//3vAgXyBP0E7/j5+ggACvf3+f73//Hx+gP7+gEBFwD+5g3vBvvs/PUH9fsP+BPp8/z1+PwRBPcG9fn0EggPBwL+6BPu9fEA5Q8R+/cQBPYQDfkC+ucNBPoABQEHAwUCAPj2/QcMAPQECP/r8vsA8PAD9vIBDwHvEv0CBv35CQMGCP79+v4KAvn0+f0FBQz6+ub4DvL3+fcADO33/gf8Ev0A/AEJ9dwO/Or2Dhbi/QcM/wIF1fPu/gcJBuX69xHuBP7uDfXz+vLvDfoN9g39CPX49QvvEwf6BQP7/wT7HPn8Cv8E/AL4BAT8/vn//e/9+/P+Cg3/CfYT/ggC/vsB/QUFDADy//YGAvoD/vr2/wQN/Az77vf5/AMBDPgCCRcW8/sT7PQF9vX39PPoDfwD/gz//fX4CuT+AvT+Avz38QoZ++v/+/0A8PQKDQEKEwL4Bebx+gD1CQD5/fb9DxIK9xgEDv3v+foBFvUJ6fkGAfwF+gELAAYG/xsHBgMUAPj+AOjzCQP+AwcF8AsKAQQABPwG+/AMCAwDBv32Avv7"
+  "vectors": "AQni3AXo9fXi+Ofq+PcS8w/+Cvz+7PX17QEC+vwIDvcN+QILAA3yBQbz7AsF8PEgB/wDBfIB9v8X/f37/QgN/Ar0CPf4/fAB+/0P+QUC+f/37+339fwH+fv5FQEGCfj4/vz/9wkE+AEGA/35/QH/9vv1A/X9+v37/f0IBfjxAQkLCgflDgD0/uvk7QAE6AwBBe4T9Qf37QH8DgYC6QUX9AoE9w4JDO/8DAD2BxL5+RX5+Az9DQf45hT8/f0AEPoN/fEI//jsA/0F9gv9/ub3BPrr9/j6Cv8HDfoVAf4T/fwJCAXz9wMBAwAJCPn0+gEQ+wMA9w4K//7+Af0FA/EBBwsO4/IR9wTt5xAD//r8CejtBwMCCOQVBgAH/P4H4gEDAPsADvb+9wQK6Pn8+vHqGP7/Ag4GAQny/vr+8PoGGAUHB/76Bwb0+AEFAwIHEBD6A/HxCvn8/un19Pb+/AT6Av/8Df8Y+Qbw/gwC+O32/Pv07QP++QP1+wEC/vD7/gML6O8d/RPl/ffp+PL+7PcW+vr1Avj5/O3y8vz3/OMVEPkJ+/8H6//sAwP36/kV7wMIAAAQDfAMAQD/CgP99gj99gn/9An7Bwb3/+8U/goACO358OoBA/gNAff68/v8D+4F9gjzAAMB9v4A+wQA+fQBAQn+DOwB/gD+Bv/9BQUA+wkPC+IFBxUI+/vv+egA/QEAGP3+/gb5CPb7EAcD8wkP9ATzDwQIHu//EvwKAvUI/Rf//gsM7wj+Ahj6AgMMAQsGCPMO8vb36wP7B/Xz//3+BxD7BQD6/Rns/OwC/xME+fbx8wwB/AUBAAcMD/8L+/fs8vv09PntAgfxBP4NCAL0Agge/OP38/IJAPvv+Q4CAwMQJBH1Aw/78gADAP4PBgvk+BX/CQQMAAv99vr1C/gGAwv/+PjuBu0BF/oJAhH///f+9BH29PoCAf0NBP74FfEFCPH28v0G+wbx6wcG+wQI++Xy+QD+/AH89/kD+hIQ/vEOBvf+BwEE/u8CAwoH/wT0"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables~3",
@@ -3285,15 +3333,15 @@
   "title": "Tables",
   "url": "",
   "page": "",
-  "text": "subscribers : Un inscrit aux nouvelles : Seulement l'e-mail et la date ; absent des sauvegardes\nbrowser_errors : Une erreur différente vue sur le site : Message masqué, partie de la page, navigateur, nombre de fois ; ni adresse ni compte ; absente des sauvegardes\nevents_daily : Les demandes de clé ou les comptes ouverts d'un jour : Un total : il reste juste quand une demande est effacée ou un compte supprimé\nannouncements : Une annonce affichée sur le site : Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes\nvisitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\nvisits_sources : Les visites d'un jour venues d'une famille de sites : Un mot d'une liste fermée (whatsapp, search…), jamais une adresse\npasskeys : Une clé d'accès : Clé publique seulement, 10 au plus par client ; absente des sauvegardes",
+  "text": "subscribers : Un inscrit aux nouvelles : Seulement l'e-mail et la date ; absent des sauvegardes\nbrowser_errors : Une erreur différente vue sur le site : Message masqué, partie de la page, navigateur, nombre de fois ; ni adresse ni compte ; absente des sauvegardes\nevents_daily : Les demandes de clé ou les comptes ouverts d'un jour : Un total : il reste juste quand une demande est effacée ou un compte supprimé\nannouncements : Une annonce affichée sur le site : Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes\nvisitors : Un visiteur du jour : Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur\nvisits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\nvisits_sources : Les visites d'un jour venues d'une famille de sites : Un mot d'une liste fermée (whatsapp, search…), jamais une adresse\nnotices : Un avis à un compte : Deux nombres et une date, lus par cette personne seulement\npasskeys : Une clé d'accès : Clé publique seulement, 10 au plus par client ; absente des sauvegardes",
   "questions": [
-   "Quelles informations sont conservées pour un abonné ?",
-   "Comment les erreurs de navigateur sont-elles anonymisées ?",
-   "Quel attribut indique la provenance des visites ?",
-   "Y a-t-il une restriction du nombre de clés publiques par client ?",
-   "Les annonces peuvent-elles contenir un lien ?"
+   "Combien d’inscrits peuvent-ils être enregistrés ?",
+   "Pourquoi mon navigateur montre-t-il une erreur masquée ?",
+   "Où sont comptées les requêtes de clé du jour ?",
+   "Quelle limite de caractères a une notification affichée ?",
+   "Qui peut voir les clés d’accès publiques ?"
   ],
-  "vectors": "/BTd4fbm+ezu9e7i9/sR9RYJEv3/BgMC6fP79ff9CfkGBg8ACgLz/Qr18xUF7/YdBv/+9vkH+AMW+wH++AcP/APyE/n8AOz9A/8C9Q779gr1+Pn1/Pr9/P/6HAMGCvgBAfz99QEMAQMEBAn3+wYH9fj3BgQC/Qn3AfsEBPr4AAMtFQH3EfwH9+j9/PT5CAESDwEBFwn9+P7v7vn4/gsB/gEW9wD7Cf7yBNwCEPMC+wUHDwn58wj1BhALBP8NBAUK8v4A/f/z/wH6AvX3AAv+/uvyCu79AwP16PsSBPsOA+/7+/0K/hgJBg0DCegCAvsD+ff+CfQADAANA/39B/r4CwYHCe0LDPnx6/v18/8DCv4MCwQT8AEE/wbr7/4EAe8HCfr1AfP8+/8QB/gNCf7q+hEH/QbgBP4BI/YP9gEGFxj99AHt9gYSDgIDBAv9BQsNCfH4AfrzDPTz7REIAfwD/AwCCAAI/fkJCQUL8gv2/wT49A4B+wIH+fbg+fX9//8KBhbo5A4BBvH1AQ3v9AwU7iD/FAkSCQD/6fjzAw4KBPcDA+ryBQ4ABAHx9QoE8usS8vcIAfMGCgIGCQ0JCf/2+wTyBf4G6gABAP0C9AYNDQH49vrwAfwD+wP9BPwL/PQW7vkD+vUCCBMVAQLx9RIB+/EKDAkG//0BAfsCAfgA//UQEf7iEOEBAe3xCPYF8RXw++8PAfTw9Abq7gf19Qr5+Qf9DQYC/voBC/z3Av8A8xP1/Ovx6v789QMI4QDz/Q8GDvwUCQAFAvQEAg74AO768/T49fwDBwP2BAsU+wgE+gn8BfX0CA388/wIB+n//AME+gMK/f/5A/347Q78/AL5CgX97v0Y7/0I4PLk+Pv+Eg4F8RD79wfpAgH5BPP6Du0LERn2/eYJB/wAAOz87fftAP338QX9+gT4ChYB/QD2DRL6Ff8C+fj5/g8FAwkCAAgG/PsSCAn6+/j29hf8CQoK+O/89/X+/fv5AgcJ+A7+Buv/8AcI9voG9vkEAgj+/woM"
+  "vectors": "+xbe4vbm+evs9u/h+P0R9RcKE/3/BAED6fH99Pj/CfgEBQ4BCgL0/wv39RUE7vQeBv7/9/kH+AIW/AD/+AcP/QP0E/n8/+z9A/8D9A789gn19/j3/Pr+/AD7HAMGCvkCAf789QIMAgQCBQr4+wQH9ff4BgQB+wn4//sEBPv4/wMUJf73E/n79u/o+vkL9wb++AsKAPwDBQ75/AAA9wQR++8HDwD4EfoM8vb++BUC/AoE7AT9CAT59Af9BQH/B/kO/fIQAQHwBQXt+A4GDub2/PLkFen1EvYG/gAXBBAJEAIHBf39/xgGCvoQBvsA/f4L8AUACQT8BQP9Cfj2DgL8DAkCAgL2Ewf+997v8w38//8NBgz4AfQU8Pz47AP46OwECfb7BQX4/QMOAfAJ//n+ARILAgr1EAkJIPcR8gj2EAj45wns+vf6Af4I+AcJCA4GCQPy+vr9EADy5f8L+v/38wf4Cf8JBgEKDg0P+/74AP/t9AUKAfz2/vLu9Pb9BQYM9gD3BBnlAxL+9fT68ucO9gQGB/gB5vcB5wgP/wcG//YGBwsPAhED7vrm6RQPCgAL9PkE+vMB9wIS//r//QANCAbzAQAVDen7Bv4K8g/q9Az2A/H0BfcMBQcDHgUIAgIEA/AJ8fMLBPP/+gD2BwUH/v/6Cvv89gEAA/UEC/zxBfn6FPTXDuL0CPf7EvMM+Qj6AgH4AQcB+AL07O3///P2AQ4F/A8F/gEADAf7CAXx8xQQ8wn4+hH7AiIQ8f4K8P/4/AcSBfTwC/j7/QkE7PYF/PH+9PAF+O/x/AMPBwEA9wL2Aez+AQr9BA3x+/gF8Az2CQQGBBD5BAH0CQEGCAT9BRIR5vMa7Q32+vIF9vQBGf0Q9AwB/APpBu/0CvH+Afn+9wIJ+wUA/f3/+/UD++73E+v28vfq+fXuBRPj/uYKCwL98xII9gv3/AMMAfr88PwH+e0F+vn5CfT3BBH+CwT7DPP69PL7A/f69QEJ8QL9C/32+QEB9PzyAv7vA/T/AAH1"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables~4",
@@ -3303,13 +3351,13 @@
   "page": "",
   "text": "passkey_challenges : Un défi envoyé à un appareil : Empreinte seulement, une seule utilisation, 5 minutes\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
   "questions": [
-   "Quelle est la durée de validité d’un défi de clé ?",
-   "Comment le système gère-t-il un ami avec deux clés ?",
-   "Chaque tâche est-elle liée à la même catégorie d’entité ?",
-   "Les défis sont-ils limités à une utilisation unique ?",
-   "Quel critère permet d’identifier un client dans la base ?"
+   "Combien de fois un défi d’accès peut-il être utilisé ?",
+   "Est-ce que chaque appareil a besoin d’un nouveau défi chaque fois ?",
+   "Pourquoi les tâches sont-elles toujours liées à un même utilisateur ?",
+   "Un ami avec deux clés est-il considéré comme deux entités distinctes ?",
+   "Quels sont les critères d’expiration d’un défi envoyé ?"
   ],
-  "vectors": "/hne7Pzr9P/z9uzy+/sS8Q4BFPf/+vEB8f0U/e8KEv0E/Anz7QkACQnv8Q4K/v0M9w/1/PH3+vUhAP/69gMMDgz0BwAC+/D39/4D+wX1AwH+8enz9vcL7gj/CAEP/wD7BgAF9wsI+wb4Bgvq//X2//35+f319PcD+/MJC/72+gn+C+IDCgL7Cf/zBuPt7v/1C/P98g7oAfv3AgII7AAHBArxEwXzHPz6BfgCDP8D/hD+AP4N+QUH/A4H8vj0AgkDDu0I+fME6P35//nxBu36DBH8Afvx+hzyAvkFCRf/8P7//Av3/QECAQQMEfoJ/fvu6vv3/vPtAfr2BPsHBg/0BgEG9gII/PP39/D2B/H6NPgA+/4L/wYE7Ob+Dev/Cf74CuH38fcCBv/77P4IDvkN/Ab17/Tz7P7xEwHu+vUJEAAB/AQA9/j9/AgR/wEPBP0HCPX1CwD0DPD/Aw/0Dw8N+QP/9vEN/PEO7gIM9wzxBgUF9foABvz8Avn6AgAG+wAAAh70CQ38///8AfsS+AYJCRLnA+D49PgT7AAHAPUUCRMP+BD79AL4//n63hEJBwgPEBUFC+77+AAdAPr9/wn78P0HAwIK9/MB9f7sCAkFAvwOBPn88/AK+wjxAPUDCAb+/wMBBQf19A8ICQf/Bvj/8Pf6/AP/+gb3//cJAwbrDwoqFPr4FAjmC/f9BADu/f74/P315wj96PkE+Avw7/wDFQMD+/f2Aw/8Fv4DCxj6BAX7EfgH+wEH7AoF9vfy+A31FPfw8ewF/fL/8AQBAvAC9f/z9gTr8gsGCvz7/Qrw+P7+DAUC/QMHA/cCDfcC+fcH9gf7BvT0/uv4BQUCBwf8DhkG6+4b5wAC6/EJ+vfxFwQC8QL+DfX5/NwK/gUCCPf0AgP74uwD7AUC/gEQFAX5AQUH+/Pg+/7xDwAQA/j9+//7/gwBCv4B9AL8CPsP+hjzBgDoAfoLEfgBAxD/Bgz5+AAC/P3//PsGEvsP9vTzBfj8Afr1/gT8+f0B/QcB+/0F"
+  "vectors": "/hne7Pzr9P/z9uzy+/sS8Q4BFPf/+vEB8f0U/e8KEv0E/Anz7QkACQnv8Q4K/v0M9w/1/PH3+vUhAP/69gMMDgz0BwAC+/D39/4D+wX1AwH+8enz9vcL7gj/CAEP/wD7BgAF9wsI+wb4Bgvq//X2//35+f319PcD+/MJC/72+gnnH+jxAwLz+/UA9Ovs/v7rDQUB8Av89vv8Cvf14/8OAgMA9Pr7CRAEBfHuBA79/Avx/vwGCAD89hL68vz7//8CBOP59Ov6/P/y/AP9BO//8wHv9+7i9xgCD/75BAMA+fgFDv37BwcE//0EA/P58/8B8Af6/PgA9evyCP4BEP0FAewH6fsDAPX88e/t6+UDAfMIBAn1Bv3t+Qv9/QrZAwMDF/j28vsB8/X2+vYJD/wHBf8OAg4OCvDwHvn46vkACvYJ8ezy9v4A+Ar17wEJ8AMEAfv8++7/DAgU/P8ECPwPDAgABwYF9Qf66PoHAALz+wIBAvYH9QX39vwIBfwM+v0DCSjxA/wI9fsK+fAS/gUO9AnxCvf59OgS9AAH8PAXAwYO8AUJ7vsEDQcG4QcNEvz9BQr2BvX8/Pke9AL68w4LDvz0Av0ECPoI9vf+BQX6AQL6/vL/9u8H8/XuDAIDAwYFAfgI/AP0Bgr6DA/5+fwG9vvu/goC9vz6/gAUCQPwDxDyE/QN/vr28+r7BAfp+yn4C/gN8wjqAQTz+fcOExEIDgP7AQL2B/wA9fP3BwMB7QgDAQYH5+gG5xAH/Aj4EhL9/v76CgTx7fUDBQEBEwAGCAjx/AAD7Qr3/gcDAQcI/wL5AQT7DQrwB+oHCAIH9gAA/gT9+vrrBgIG7PkD9O4ICfsR8+oSB/kM8vX8+/fwAvYXFQz6DAn+8PkH6gLwAQ0GCfwFDO8N9foY/fX/Afr9EAD7CgD4CAYBGAIB9wn2DPIK6vfw9gT76fsI9/b/+f8HAfb7+fPtFAEA9f4H//ru9vj5Awnz8wkA/f0P/QMC+fMA9P/v9u/uB+oRBQgWCPL+"
  },
  {
   "id": "05-SCHEMA-BACKEND#4-fichiers-dune-tâche",
@@ -3381,15 +3429,15 @@
   "title": "Propriétaire",
   "url": "",
   "page": "",
-  "text": "1. Le compte est créé en ligne de commande. Le mot de passe est haché avec Argon2id.\n2. À la connexion, l'API compte les échecs de l'adresse IP. Au-delà de 5 en 15 minutes : 429.\n3. Email inconnu ou mot de passe faux : même message et même durée, grâce à un hachage fictif.\n4. En cas de succès, l'API crée un jeton aléatoire de 256 bits. Le navigateur le garde en cookie ; la base n'en garde que l'empreinte.\n\nL'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le relais transmet donc l'adresse du visiteur avec un secret partagé (RELAY_SECRET). Sans ce secret, l'adresse transmise est ignorée.",
+  "text": "1. Le compte est créé en ligne de commande. Le mot de passe est haché avec Argon2id. Un déclencheur refuse que l'application le change.\n2. À la connexion, l'API compte les échecs de l'adresse IP. Au-delà de 5 en 15 minutes : 429.\n3. Email inconnu ou mot de passe faux : même message et même durée, grâce à un hachage fictif.\n4. En cas de succès, l'API crée un jeton aléatoire de 256 bits. Le navigateur le garde en cookie ; la base n'en garde que l'empreinte.\n\nL'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le relais transmet donc l'adresse du visiteur avec un secret partagé (RELAY_SECRET). Sans ce secret, l'adresse transmise est ignorée.",
   "questions": [
-   "Comment le mot de passe est-il stocké ?",
-   "Que se passe-t-il après plusieurs tentatives ratées depuis la même IP ?",
-   "Pourquoi le message d’erreur est-il identique pour email inconnu ou mot de passe faux ?",
-   "Où est-ce que le token d’authentification est conservé côté serveur ?",
-   "Quel rôle joue le secret partagé dans la transmission de l’adresse du visiteur ?"
+   "Comment le mot de passe est-il protégé lors de la création du profil ?",
+   "Quel est le nombre maximal d’échecs autorisés depuis la même adresse avant d’être bloqué ?",
+   "Pourquoi les notifications d’erreur ne révèlent-elles pas si l’e-mail est connu ?",
+   "Quel type de jeton est généré après une connexion réussie ?",
+   "Comment le serveur vérifie-il l’adresse du visiteur lorsqu’il passe par le relais ?"
   ],
-  "vectors": "+QXa5v70AgPw+vvt9QEg/hEYEAACEPj4/wkNBPf7BvYACvz3/AoBAv7t5hQI+fYFBgnz9e3/+QEd/QcBAvoSDf/wBPPu9/v78AX/+/7++gL8+PH2+gEF6fv2FAf4Dwf0//z++wMJ8RMRAgr2BQD8//vwA/kA/QIE7PUEBvf/9AXzAPfu4vAO+vEA7/gFDPj/GggE9AH+/fISDvz44+0E+g/+C+UL/xYGCP70C/0FChAICxEDBREGBgodAAX+DRjz+OwJ9O75Av787wD/BwfyB/wA9PP+AAT2CP0F/PwM+wD5/vPuAAr7BwL9/gX79gD/AQMc/PQC+QwLAPnxAfgIAg8i3gsI9wz39g8JARgIDQz9GB3d8AL/BPb89/rq6fn8BvHy7wgHA/0M9uoHCvvwAwYD9vkB+fkCD/n7+/4ECPYB/Pvy8QYKBu8CAvwQCPgDAPXw+vT2C/4H9Bb+/QT/8wMEAfsAAPoJ+RAHBgP0AgT89PsC/vH+/wT1+vr9CwcDCRn1BPQB+wTq+vfxCggG/hMVC+sE/v/r+QfeBQboCfkJ+fkODAoADxoH7AkJ9/4KFAn9+vT9/gAl+gf+BfsJDvn7C+ryBwT57/v7/Qf6/AYH/Pv3//gL9vHoDQ/7AwH3+vDzAf76/QoGBAv6Cfz18f74BPoG+AcQ+vkF/fz+/xIT+uPvAfYA9wUB3/4HBQMTGvscGBUDA/z9Awr8AgEF8Q4TBfQBE/AOCPj8DP4CBQYEAgH16vv5Cwb0E/vq+gr9B/30CPQA9wIS/QACAv8CBuUA/f73+PoBAwoM/foCEfYC/PH3Bw36DxIKEugI+Qb88gYEBgUDFQb99PoNAQL9BggC3+MC+Af7C/v6/wIIFfQgIgwG/xUF9wEICf4BDBbvCwAM9/0O9AIJ9/YLBwLm/gQN9fjx9AX1EPsIAgb9CfsE8Qbv8PcBA/8O/wD8//j/CAj3B/sICfL1+hX4/gYK8/v8+/sICPQW/QkI6P39BwkC/BAAAgIGBusDDv7z8/oE"
+  "vectors": "9wba5P/2AQXv/Prr8/4f/A8XEQECEPr3/QsLAvf4BfUCCv74+wcCBAHs5RUI+fYFBAj09e0A+wMf/Ab+AfoRDALxAvTw+Pr68gT/+wD9+QP7+fD2+wAF6Pz2FAb6Dwfz/vz9/QQH8xIPAgv1BAD8/fvxA/j//QID6/UEBvgA9QbzAezm7+MWDejvAwgIA/X6ERAMCfkBC+oQ7QXxAwMBEQkME/UBAAEY+gEFHv78/AMHAxL49/oM6wf89vr/DA4E9eEB+/wEEPb89wX9/f34BPoK9/T0AfoFCAAT9/z++AD2Bvn5+P0CARDzBPn6BQf/+f4RBv4DDgIZ/QD5+wn+DRQZ9Pv3/wb36PL//gAMHfz4/wIHAvf6Ff7u8ATf/Pj/D/8jBAUGDwEK8fTtDgIGEwX2/+327v/+HAf6Bgb1Ewr5AQz6/v7+9v4C/gD7//wF+vT2+QAG//fx8g0OCw4H8vcL++0I+wYJ/gIE5vsK/Av7/vwD+/z9/uj+9wQFBP4L8Ant9gj79fzi7fDxDP8B7wkUBvf6/wIC7AHmBggEBP/+9gUfB//3Bwb/9wX/7OoEFwX2C/oDA/8RBQP4CPIFEvnrDfDn+gn5//wC+wAGAwQEAAH+A/f3+OfnCBL7DwH3++/0//z9AgsBAQb4EPL2+f34/gQM/QEP7vsK+P72/xcWGN0AFAD99gHv+AvxDwkJAAcA9/UECekC+x3y//oRAAII+ff6DAD7/+HoBgoOCP73CgEQ4/UD9xT6+gn+/A398foI+fn8BBLzAQz7Dg0B/wX2+/f6AQ71/fMQ8g4AA+sF+P/1AQv+EPv5CgH79wT3Aez9+wH6+P759AUE7QQCAfv74O3//RLsD/L47An6HwYZFRsCAgr6DugTDfQB9ADxBgEN8/QN+QAL9PcCCu75/hgFAPz1//QDCvMLAvf7DwAK8wHz/PD1BPwJ9/sABgYN/wnx/fcECPoJARIF/xEE/QAD/f4IDPgMCv0K7Qb3D/r3/fn+CggLCPb9DgjvAAP+"
  },
  {
   "id": "05-SCHEMA-BACKEND#comptes",
@@ -3397,15 +3445,15 @@
   "title": "Comptes",
   "url": "",
   "page": "",
-  "text": "1. L'API crée un code à 6 chiffres et n'en garde que l'empreinte, calculée avec un secret du serveur : la base seule ne permet pas de le deviner.\n2. Chaque essai est compté avant la comparaison. Au cinquième, le code ne sert plus.\n3. Un code juste ouvre une session. S'il n'y a pas encore de compte, il est créé dans la même transaction, avec l'accord de la personne. 500 comptes au plus.\n4. Une adresse vérifiée par Google suit le même chemin, sans code. Rien de plus n'est gardé : ni nom, ni photo, ni identifiant Google.\n5. Bloquer un compte remplit revoked_at et supprime ses sessions. Le supprimer efface aussi ses analyses et ses fichiers.",
+  "text": "1. L'API crée un code à 6 chiffres et n'en garde que l'empreinte, calculée avec un secret du serveur : la base seule ne permet pas de le deviner.\n2. Chaque essai est compté avant la comparaison. Au cinquième, le code ne sert plus.\n3. Un code juste ouvre une session, puis la personne choisit son mot de passe. Les fois suivantes, l'adresse et le mot de passe suffisent, avec les mêmes contrôles que pour le propriétaire. S'il n'y a pas encore de compte, il est créé dans la même transaction, avec l'accord de la personne. 500 comptes au plus.\n4. Une adresse vérifiée par Google suit le même chemin, sans code. Rien de plus n'est gardé : ni nom, ni photo, ni identifiant Google.\n5. Bloquer un compte remplit revoked_at et supprime ses sessions. Le supprimer efface aussi ses analyses et ses fichiers.",
   "questions": [
-   "Comment le code à six chiffres est-il protégé ?",
-   "Que se passe-t-il après cinq tentatives de connexion ?",
-   "Comment un compte est-il créé lorsqu’un code valide est entré ?",
-   "Quelles données Google conserve-t-elle après vérification ?",
-   "Que fait le système quand on bloque un compte ?"
+   "Comment le serveur stocke-t-il le code à six chiffres sans pouvoir le reconstituer ?",
+   "Après combien d’essais erronés le code devient-il invalide ?",
+   "Quelles informations sont conservées lorsqu’on crée un nouveau profil via Google ?",
+   "Que se passe-t-il quand un compte est désactivé ?",
+   "Le retrait d’un compte supprime-t-il aussi les examens et les documents associés ?"
   ],
-  "vectors": "BwTT7APlBvvo6+Xv8PER/AoAEP8I9gbu+gQM/voADv0FAvj5+wLuBQX57xYJ+v4ZCgP7/u4A+fkVCPYJ+/sUAQQDDvz7Ae8B7PoG9Anz9wL17u/87gEA/AEACQMBBQIHDgQC9Q0G9wcFCgzxAvT//fP7A/33BAj8+wP/CvwB9g0FAfT3+N4B8uj1//77+wPo+QIMBQfyDvAH/vj39QYGAPkMBw/9EPEK9vME7wYG6w0M6fH/Be74/gIW7AYUCBP3DAAL+fv1+AjmDQH0A/LxCPv5/vPyCP0JB/wIAfsH+w8BDPj/Bf37BBkCAADzDPUA7wn6Bw0BEPEGE/wDBfsJDgAi2/b/+gD5BQcHFPwQCwIHDRjt9AUAAQz3BO3v9RQGDBECBvkRDv/09ewGCfHwB/0E+Q76/f72GP8GBPkFDfoC+v328AwCCe0CCwEZAAIHAuj7/vD1BfP+/g4B/P//9Qj6CfAICvUW9gYJ/QPw/gEF6wIF/PL6AgT1//v7CvYJ+xPiBADrC/r05O7f9vP9Bg73EPkF9AXy+PYB+/0BCQD2AQrqAQvnEfkD+hAGAg4VAgz//fT7DPoJ8+8H+fwP/O/0FQAD/ev/7/kH+Pnx+AQE7/vsBv0M/wf8C/kIBPj/BQT/+vEA9AwNDA7/B+7/8/P6/Aj3Bwv5/P/9BvUH/BACB+fxAvMP9vTx9er3/QMAEvf/APzn/uT0C/b+7gIL+/MQ3w/6Afr4APD5FvT8BAT+9fAO8f35BAEEDATz/hILAxIZCPkB/QsBAe76Fxb5Ae74/AH+/wTx+O4K//EQEAcL+AAGDQYDAwUHB/b8APv46foFAwHyCAED8PwF+f/+A/cE6Ob15wL26e3z7AMGCffw7/rpBOIPAPv99v3l9wPpC/MJ/AcCCwH6+f8C/PsYEQb89vXvCwQAGAb6D/D7C/UB/Ab9Awb29QoBCAgF/fYBAvb8DQIB+/v89Q/9CAcL/wEW+vMA/f4QAAYL9BDx9f/1+PgC9wgH+PII/PcS9/r9"
+  "vectors": "BQzU7ADlCffp6+jx9PMS+Q4BEf8F9wjy+gUP+/gAD/0EBPr3+f/zBQn67RcK+fsVCAH+/O8B/PgWB/oH/PwWBgIAEPv6/fH/7f0D8gn0+wL37+r47wH/9gH/CwIEBQIFDQcC9g0F9wkGCg7xAfIA/fX4A/z1AQr8+QEAB/wA+Qvz8vHf9d8E4/f96PcC9AT+Df0MAg37DPkDAvrx8PIH9AcFCv0EFO8QBfUG9gYI9AkK/fT7+Pz3+wYI+Aj7+hHwEA8A8fL67Aj4+wjzAfLrEPL08fv2+/f9DP4GCf0L/ggFB/T2Agj3CRIEEPv9BAQB8xj9AwsPAAP9CggL+/wPBfEE6AkUBv3v3vzz7vb/DwQEDgoA7/YNAAYb2f/y8fQBB+37C/II+wISDv31Eu32FQsI9P4B9hD6Ef78Awf5Awb1+Qn7/Pj9CfH+9P4C+AT4Cf0E+///EfcH9gsEEAL4AA0LDf0K9wkA/AoPAwT2/fnsAPMI+gUFAv38+gX9/woVAgzw7xHf/vXw5PPiAQIABBH9DwDyAf3g8uDz7foI/vn5D/X9Cfzt/PzpAxsD+wX4AAn9/fAJ+/0Q9vjxB/8IDOz0BgYBBA0DCPsD/wUE9QLw9fTy+P4AAvv8EP/4BgUK/Pz2+/wHAQz6/wH3BAEF/f4BCBX+CPz8B/b6Bu4P9wfmEuX+/PIEC+D88uvr+gb2Eg0Q+QDr/wIFBA746/0C9QTxF/QEDREK/AHqGAYF9gb8B/gH+v78/QMA/PzzCBIKEvMU9P0W/AP5BAT+EPHzCQDv/vz5/An0EfwI/gQL/QsBEv31/Af8CAIFCAEG9QT3+/MID/AFCgT9AQzyBQD6ARoL6+Ai+wf14v7kAP7zCP8JAgL6DvAGBAQDBwkF/QMV/vIFCPwE/goS8/QO8/z0G+/z9PsG/vD9CwAB8wP9DwYB+Qn8+PTr+AL07PkA9fsKCO38CvLw8gMFCAbvBAP/BQQK9/UFC/z77g4A/fIG+gTz/gAA+ggE9wb2D/4B/AEH"
  },
  {
   "id": "05-SCHEMA-BACKEND#clés-api",
@@ -3445,15 +3493,15 @@
   "title": "Qui peut faire quoi",
   "url": "",
   "page": "",
-  "text": "Donnée : Propriétaire : Clé API ou compte\nSes propres analyses : Voir, créer, répondre, supprimer : Voir, créer, répondre, supprimer\nAnalyses des autres : Rien : Rien\nClés : Voir, créer, renommer, changer le quota, révoquer : Voir la sienne\nConsommation : Voir celle de tous : Voir la sienne\nLien de partage de ses analyses : Créer, voir, couper : Créer, voir, couper\nComptes : Voir l'adresse et la consommation, bloquer, supprimer : Un compte : voir et supprimer le sien\nDemandes de clé : Voir, effacer : Rien\n\nLimite à connaître : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.\n\nLa RLS protège contre un oubli dans une requête. Elle ne protège pas d'une prise de contrôle complète du serveur, qui détient les accès des deux rôles.",
+  "text": "Donnée : Propriétaire : Clé API ou compte\nSes propres analyses : Voir, créer, répondre, supprimer : Voir, créer, répondre, supprimer\nAnalyses des autres : Rien : Rien\nClés : Voir, créer, renommer, changer le quota, révoquer : Voir la sienne\nConsommation : Voir celle de tous : Voir la sienne\nLien de partage de ses analyses : Créer, voir, couper : Créer, voir, couper\nComptes : Voir l'adresse et la consommation, changer le quota, bloquer, supprimer : Un compte : voir et supprimer le sien\nAvis : Écrire, par un changement de quota : Un compte : lire les siens\nDemandes de clé : Voir, effacer : Rien\n\nLimite à connaître : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.\n\nLa RLS protège contre un oubli dans une requête. Elle ne protège pas d'une prise de contrôle complète du serveur, qui détient les accès des deux rôles.",
   "questions": [
-   "Qui peut créer une analyse pour soi ?",
-   "Puis-je voir les analyses d’un autre utilisateur ?",
-   "Quels droits ai-je sur mes propres clés API ?",
-   "Un admin peut-il accéder à toutes les données ?",
-   "La RLS empêche-t-elle un piratage complet du serveur ?"
+   "Qui peut afficher les analyses d’un autre utilisateur ?",
+   "Est-ce que je peux générer un lien de partage pour mes propres analyses ?",
+   "Quels droits possède un compte standard sur les clés d’accès ?",
+   "L’administrateur a-t-il le pouvoir de bloquer ou supprimer un compte ?",
+   "La RLS protège-t-elle contre une prise de contrôle totale du serveur ?"
   ],
-  "vectors": "Cwrb5xLvA//s5PDr/+8T+wgFEQYI+gf+8PwU7AADAvwOBf7+/fr8CQj38xr9+PIQ+woBAOz6CPcVAAX/7QEcAwX+APf9BOn0/AoF+QX6Af72+Or0+fMA8fT4EQIIBP8CCgf8/wT69AgIABLuAPwC+fPw/fv1+gQF/fkEBAT6AQjrCe7yAuL/9eX+8PP79Qz3APMFDf7z/vT98P7vEg7tFQD/+PP49vYF/vv2Ff4ACP4FBw4H+A4T8wTrDfT1ERT2/PUB/AYM+e3x/g8M/wT79Pz29/v3BP8E/Pj87QH88wEM8wIGBe3yCQgDBfzx/P748/0B9/8KAfUDBfz22/z5BxAY+OkBAPnn//gD9e4OD+wH9BH9BAL1CfH89u8S//sF/f3++wHqBhIF9vsGCAHxB/4QBwDuDgvgF/YT/fkLEQT8/wYDAgTzC/b+CwMIDwj1+vjx+Or4Dvf3AgoCDAEAAATxAgAS/AQL+PkO8O37Eff58vf88u/89gYG+v719A0I8fn95gXyDP/v+wj89PYa5g8BEv3+9eIA7PsbCP4O9vsCAfkL9hv/B/Xw+hAAAwkEAvUD8eXv9fkACfcI7gYKEP74BP76Df/v/AgC6P3m/g75/ADmBfYE+/b8BQMM+wgJ+QQB8fT6//kPAQL9Av78Bvf/BP7z8QH/B/D+/f8DAQr+DP3lFAX39dkJ+97z6gr9FPAB/g769gDu/g3/9wEJ7gAIAQAGFf/7/f/rEwAB/RMD+fkI+fH3/Q38CQ/3BQMNAwsJCfkWBA///A3xBgQAAe8E/wX3/gv6+vsdAwUIAwr68fj0+QwCEAP+Cfzw+Pz+8PUEB/T7+/8C6A0B+v/9+xru6ez/9xj1/wMM/iH9DP73HhEA+foT9fMDHwb6+/gPCvv/9AID/wsZB/MJDfz8/g0H+/zm+P/0B+sJ7+z5CvAD+v3/9/35BgYACf32BP8E/vn8/Pvy8/0D9g0U/Af9/A8BBf8HDf4JAAUM8Qn/C/0AB///AAkIFfn4+g4OBgMJ"
+  "vectors": "CAvb6BPsAQDq4+/r//IT/AkHEAYJ+Aj+8P0U7QEFA/0PB/////3+CQj79Rn/9vET/AoBAPD7CfoYAAT+7gIZAQX//fb9Benz+goF+AX3Afz2+On0/PP/7vP7EP8HBf4DCQf6/QP59QkHAg/vAfsF+vPw/vr2+wMF/fgDAwT5AgkjFgTgEAH26vcA/PbtDQ/qCPQHAwQI8APxA+72DPny//38BfkE7QIJCPn4DgAD+wUGEAbz7xQE4BP2EQUBCgoH+/wBAwQG9wf9AAoJAQcI/PL1+QTv+w71/f8H/AsBAPsH9AX1DfgBBv/9Cu3q/RTz+/L/A/fy+vIBCQAB8PUHBREI7OgU+wz66er8EenzGf4C+gTz9wzv3vb1GOkEGfcGDA319/oX/fz4/O8S9fnzCv0C/g3t//7yFfYFBgD+E/4C/f389QP8DQQHAwQGBP39CPcH8wUDC/Xy9/v2AwT6/g35AvYD9voDAwIH+fwBCO8E7wL89QD8AQID+gnr9QIH9Abw5RLp/Pzq+ffy++wP8hT6BfgI6vMA8/oP+voNC/P7/wb6/RUBBQj6/gYN9v0Y/wAJ9uz49gMLDvMC7wkVB/f0DAT2Bfz27gAL5/joEQL/+AHt8/kQ8AH0Ev0G+wD/8gIE8fwGAgYG/Q/xA/MCC+7/+wPw9gT8APf/AgX5AQgYBPvfBAMIAOj49vgP+wL3A/L9/xz8Ewb9/vz+/Ozu9xP9CxT6+QUVBAT8EfQACwQPBP3w7gIGCw399A7q/A4R+g0G8fgX8PIMCAIF/wADAfT1+Qj68u/p9PQDAgz6AQoNEfX9AwH4BgIIDPkI9gH49QEKB/QCBPX0/f8FFwQJ/w7u5+cA/BkABv/w9yHzDv77CAT+/egG7v8GEvgD7Pb2EQ0EAO8RBxIQ8P4ID/gG/wD+9//x/fr39vEF8+z/HfcC9Pb47fH4BAr3+Pn9C/z07/zwCfv16PP8/hIE+wD+AQH5BfUIAv0FBAEH9AH8BQD1CP8IBAoRCQ4CAwgL+QIF"
  },
  {
   "id": "05-SCHEMA-BACKEND#8-conservation",
@@ -3461,15 +3509,15 @@
   "title": "Conservation",
   "url": "",
   "page": "",
-  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nClés d'accès : Jusqu'à leur retrait, ou la suppression du compte\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé et messages : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir\nDécisions suivies : Jusqu'à leur arrêt, ou un an après la dernière mesure\nObjectifs : Jusqu'à leur retrait, ou un an sans être consultés\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nAnnonces : Jusqu'à leur retrait, ou 30 jours après leur fin\nTotaux des demandes et des comptes par jour : Conservés, sans donnée personnelle",
+  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nAvis : 90 jours\nClés d'accès : Jusqu'à leur retrait, ou la suppression du compte\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé et messages : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir\nDécisions suivies : Jusqu'à leur arrêt, ou un an après la dernière mesure\nObjectifs : Jusqu'à leur retrait, ou un an sans être consultés\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nAnnonces : Jusqu'à leur retrait, ou 30 jours après leur fin\nTotaux des demandes et des comptes par jour : Conservés, sans donnée personnelle",
   "questions": [
-   "Pendant combien de jours les fichiers restent-ils accessibles ?",
-   "Quand les réponses aux validations sont-elles effacées ?",
-   "Quelle est la durée de vie d’un compte inactif ?",
-   "Combien de temps les clés d’accès restent-elles valides ?",
-   "Quelles données sont conservées sans aucune information personnelle ?"
+   "Combien de jours les fichiers restent-ils stockés dans le bucket ?",
+   "Quand les réponses aux validations sont-elles supprimées ?",
+   "Quelle est la durée de conservation des sessions expirées ?",
+   "Un compte qui n’est pas connecté depuis un an est-il supprimé automatiquement ?",
+   "Après la fin d’une annonce, combien de temps reste-t-elle visible ?"
   ],
-  "vectors": "BRDl5g338/7l/uDx8fsG8AoNCfP96vn89gcM9/H/CwEHBAsN/Bn99wr0+gsK7/ci/vIEAfUG8PUOAwD/BAYVCxL6CPD+CO/8Av4D7g7++ALz5Pr89v8H+QD4FQAJAfsD/wb+9fwEAfn3Bwv/9voE+/jtBwEA/AH+/AEKCQXz/v4JEPXw/Qn3++4E+QDz8Az3DAMO8/3z8AX7AxEI7fgZAAIG8gT8KffqFgABCwjt+Br96/8C+gn69Az4AAr0HvoMDfcNBfT69P0DCP4KAvT1/Pv7Bvb5+w4CDfYX/QEG9AIBBv/39A0J/AAGA/jy9w8I/PL++gYE+AMD+fMQDfH8/QUF9wwQBQv6+v3v/e4AFAgD+voSCf7Z9v8S7w0ECCAD+vUGHgEQ/A/9+wLm/e7wCAn9/Pn8AvX5DgQIBusLIAkI+BH3Aw4ACPj5//MH+goQBQD9AAQF/fLx9fP+BQML7gX9CfUB7vwE+QIDAQj3CfT07AP/AvgLAPb4CPv8AQUE5BLw/gz//vfz8Anj9QIA+wv+/fgG8/sO/QIW//gIDQsO9hz09wn8CAX/BQYLDPIH+QvyEgkB9Q8H/wbw8QwEDAL4GAL4C/kP/Qn7+BDu8gAB8f4J+voO9RHvCPwLFP0M/AcQ+QUF/gIFEQj1+/f39vfrAw/uAwz+/wwKDAgE7fYHAuMH/QYD9f319+j0AB8RC/QL+/3j4QjxBgz79gv/AfLxC//vIfj2BwH+8w317RkD+vPz/foA+hAR7/7xDBMO+egKAPYG8f3yAv74AfMA/wvxBvv8/RD0/f4KAxIL9Pz3AwT2+/4AA/0QBP388v/99vwCCP74/f3+//3+A/3/ARIH+fME7gDw4gL56fnz/QkZ+gj29fP++evx/vbu/QT3Ag/3DfsG+/MR6wUcBQb3EQoF/AIC/Pr2BwsNBQUSDQr2Bw31/wgECwz9BPMOFfUI3/n6/wP+CP/2+x8I/AoPBf0F+wX9DwYLDgMQ9v0D/vXzBwkL9/kCBg/7AQH4CPkA"
+  "vectors": "Aw/m5gz38v7l/+Hw8fsH8AoOCvT96vj99gcM9/L/CwEHAwsN/Bn++Av0+woK7vYi/fEEAfYG8PYOBAEABAcUCxL7CPD/Ce/9Av4D7Q3/+QL05Pr79v8H+QH4FAAJAPsD/wf+9fwEAvn3Bwv/9voE+vjsBwEA/AH//AEKCQXy/v728Avu8vX0+Pbv5f7yAvn5/AAO6Ajy8Q/7DQgM5AcP+QgA+vwMFvvvDQYECAb4ABP26xT9CxTz/AD9Aw30DQL8A/kG+/z1/P4N+v8AEwDp+fn5AvgD+QgCE/4KCPkV+AULAPDw+gcK9P799wLv9gkLCQsC9wkF/goE/PYQFOf9/SkS/AoQ//3v9vz0+gHyCgr5/QMJD/Pw9+4F/AQF+wD69vX6FvYK9wwJ/wH89e76DggB+/j07vn0FQADBuUNJQMH9gzyChb9AgH7/PYBAQ0WCff+/wEG8vLl9Pb/EQEH9PsEBwAA/vr/9Qb/BAP6Der46AcFAwAKA/79Av8FBAcF/QHr5PoDAgQJAOQB9/H99gkNAAr3CwYFBQX67PkMCBkI+f8A+w7q9vr4Bf/86fAV/gD7I/gRCfT6+f0A/wcHBhv0EPX7Eu3yDP4D+QH4Au/sAgX77xEM/P/5+gAF9vju8QsCBAASAf0DCAr48v8DAfDsB/j89QsGAAL1Dgf88f0ZJ+UADPzz9+H05PcH+wELA+4E+RDwF/D6+gwA8PQA/QkGBPwLCAT9D/3vEQD9CgwKC/X/7/P0/Rj8CgL2CQ8M+vkK7/0LAP4BAhD9BfsMBf3nAv72/vj/9P0K9QoNCQIC/AIBCQwCB/v+DQMCCQTuAegHCfoAAvr6AAYCBf73D+4f3QYJ9/Tv6u755v8VEwYECBAEAfP4+gb3EP/o+RcI/PcFAQYC+PUQ8AP+CfjsF/n56v4FCQ3zCgz+/ggI/QUI9wYG/PLp+/MECAIHA/vu8/H5AvsAEfzz/AMMAQf+CP8E+fkJ+wL6CQ0G9fr6Avzw7gQD/AT5/PwJ/QsD9Pb3"
  },
  {
   "id": "05-SCHEMA-BACKEND#8-conservation~2",
