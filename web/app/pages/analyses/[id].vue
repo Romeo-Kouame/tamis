@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Commentaire } from '~/components/CommentairesAnalyse.vue'
 /* Une seule adresse par analyse : son contenu suit l'état donné par le serveur. */
 import { Rows3, RotateCcw, Scale } from '@lucide/vue'
 
@@ -27,7 +28,7 @@ async function oublier() {
   await nextTick()
   haut.value?.focus({ preventScroll: true })
 }
-const resultat = shallowRef<Resultat>(), cube = shallowRef<Cube>()
+const resultat = shallowRef<Resultat>(), cube = shallowRef<Cube>(), commentaires = ref<Commentaire[]>([])
 useSeoMeta({ title: () => tache.value ? tache.value.objective || tache.value.file.name : connu || 'Analyse', robots: 'noindex' })
 
 let minuteur: ReturnType<typeof setTimeout> | undefined
@@ -56,6 +57,12 @@ async function montrer(t: Tache) {
       resultat.value = propre<Resultat>(r)
       cube.value = c
       fermerRefaire()
+      // Sans eux, le résultat reste entier : leur absence ne le retarde pas et ne le cache pas.
+      void appeler<Commentaire[]>(`jobs/${id}/comments`).then(async (l) => {
+        commentaires.value = l
+        await nextTick()
+        if (route.hash === '#commentaires') setTimeout(() => document.getElementById('commentaires')?.scrollIntoView({ block: 'start' }), 400)
+      }).catch(() => {})
     }
   }
   const suite = change && !!tache.value
@@ -263,6 +270,7 @@ const titre = computed(() => {
       <template v-else-if="resultat && cube && tache.status === 'completed'">
         <p v-if="tache.error" class="avis attente" role="status">La dernière relance n'a pas abouti : {{ tache.error.message }} Vous voyez le résultat d'avant.</p>
         <ResultatAnalyse :resultat="resultat" :cube="cube" :fichiers="fichiers" :chercher="chercher" :questions="`jobs/${id}/questions`" :ia="tache.ai" :analyse="id" :lignes="lignes" :refaire="changer" />
+        <CommentairesAnalyse v-if="commentaires.length" v-model="commentaires" :analyse="id" />
       </template>
 
       <div v-else-if="tache.status === 'failed'" class="panne">

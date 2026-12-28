@@ -210,6 +210,8 @@ Les clés et mots de passe sont saisis par le propriétaire dans `.env` ou dans 
 
 **Mesure des visites** : absente à l'ouverture, ajoutée le 25 décembre 2026 avec un bandeau de choix.
 
+**Les cinq lots de la liste des cinquante** : revenir et commencer facilement, comprendre un chiffre, aller plus loin avec ses fichiers, l'assistant, puis partage, site et confiance (F37 à F39). Tous sont faits au 28 décembre 2026. Restent trois points qui ne sont pas du code : des testeurs, de vrais avis, un nom de domaine.
+
 ## 6. Si le temps manque
 
 À réduire dans cet ordre, sans toucher à la fiabilité des chiffres ni à la sécurité :
@@ -224,6 +226,6 @@ Les clés et mots de passe sont saisis par le propriétaire dans `.env` ou dans 
 |---|---|
 | **V2** | Connexion PostgreSQL en lecture seule, puis pipelines réutilisables |
 | **V3** | Prédictions comparées à une méthode simple |
-| **V4** | Analyses planifiées, puis alertes |
+| **V4** | Analyses planifiées (faites), puis alertes |
 
 Chaque version commence par la mise à jour des six documents.

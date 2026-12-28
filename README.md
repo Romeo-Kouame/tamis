@@ -22,6 +22,8 @@ Tamis transforme un fichier de données brut en décisions justifiées : il diag
 | Voir les décisions en plein écran, une par une | [Mode présentation](https://tamis-mocha.vercel.app/demo?vue=decisions&diapo=1) |
 | Envoyer un petit fichier sans compte | [Essai en direct](https://tamis-mocha.vercel.app/essai) |
 | Comprendre comment le projet a été construit | [Étude de cas](https://tamis-mocha.vercel.app/etude-de-cas) |
+| Lire le site en anglais | [English version](https://tamis-mocha.vercel.app/en) |
+| Voir ce qui marche en ce moment | [État du service](https://tamis-mocha.vercel.app/etat) |
 
 ## Ce que le projet montre
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { jumelle } from '~/langue/perimetre'
+
 /* Le cadre du clavier ne s'affiche pas après un clic, même quand la fenêtre revient au premier plan. */
 onMounted(() => {
   const racine = document.documentElement
@@ -8,6 +10,7 @@ onMounted(() => {
 })
 const route = useRoute(), router = useRouter(), { choix } = useCookies()
 useReconnaissance()
+const { t, en } = useLangue()
 /* La connexion n'a ni pied de page ni bouton flottant : elle tient dans l'écran. */
 const nue = computed(() => !!route.meta.nu)
 /* Les pages privées du propriétaire ont leur menu sur le côté, et pas le pied de page des visiteurs. */
@@ -30,11 +33,18 @@ onMounted(() => {
   }, 4000)
 })
 const adresse = computed(() => SITE + (route.path === '/' ? '/' : route.path.replace(/\/$/, '')))
-useHead({ link: [{ rel: 'canonical', href: adresse }] })
+/* Les deux langues d'une même page se citent l'une l'autre. */
+const langues = computed(() => {
+  const autre = jumelle(route.path)
+  if (!autre) return []
+  const fr = SITE + (en.value ? autre : route.path), anglais = SITE + (en.value ? route.path : autre)
+  return [['fr', fr], ['en', anglais], ['x-default', fr]].map(([hreflang, href]) => ({ rel: 'alternate' as const, hreflang, href: href!.replace(/(.\w)\/$/, '$1') }))
+})
+useHead({ htmlAttrs: { lang: () => en.value ? 'en' : 'fr' }, link: () => [{ rel: 'canonical', href: adresse.value }, ...langues.value] })
 useSeoMeta({
-  ogUrl: adresse, ogType: 'website', ogLocale: 'fr_FR', ogSiteName: 'Tamis',
+  ogUrl: adresse, ogType: 'website', ogLocale: () => en.value ? 'en_GB' : 'fr_FR', ogSiteName: 'Tamis',
   ogImage: `${SITE}/partage-tamis.png`, ogImageWidth: 1200, ogImageHeight: 630,
-  ogImageAlt: 'Tamis : des données brutes aux décisions justifiées. À droite, une décision de la démo : un savon qui fait perdre un million de FCFA.',
+  ogImageAlt: () => t('Tamis : des données brutes aux décisions justifiées. À droite, une décision de la démo : un savon qui fait perdre un million de FCFA.'),
   twitterCard: 'summary_large_image',
 })
 </script>
@@ -42,7 +52,7 @@ useSeoMeta({
 <template>
   <div :class="{ espace, reduit: espace && reduite }">
     <a class="btn passer-au-contenu" href="#contenu">Aller au contenu</a>
-    <BandeauSite v-if="!nue" />
+    <BandeauSite v-if="!nue && !en" />
     <EnTete />
     <BarreProprio v-if="espace" />
     <main id="contenu" tabindex="-1">
@@ -53,7 +63,8 @@ useSeoMeta({
     <template v-if="!nue">
       <PiedDePage v-if="!espace" />
       <RetourHaut />
-      <AssistantTamis />
+      <!-- L'assistant ne connaît que le français. -->
+      <AssistantTamis v-if="!en" />
       <ChoixCookies />
     </template>
     <BulleAide />

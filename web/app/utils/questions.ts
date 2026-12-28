@@ -9,6 +9,7 @@ export const PAGES_AIDE: Record<string, string> = {
   '/confidentialite': 'Lire la page Confidentialité',
   '/conditions': 'Lire les conditions',
   '/contact': 'Écrire à l\'auteur',
+  '/etat': 'Voir l\'état du service',
   '/mentions-legales': 'Voir les mentions légales',
 }
 

@@ -261,15 +261,15 @@
   "url": "/confidentialite",
   "page": "/confidentialite",
   "ask": "Comment partager un résultat ?",
-  "text": "Pour montrer un résultat à un patron, un collègue ou un client sans donner son compte, on le partage par un lien en lecture seule, valable 1, 3 ou 7 jours, qu'on peut couper à tout moment. La personne qui ouvre le lien ne peut ni télécharger les données, ni voir les autres analyses.",
+  "text": "Pour montrer un résultat à un patron, un collègue ou un client sans donner son compte, on le partage par un lien en lecture seule, valable 1, 3 ou 7 jours, qu'on peut couper à tout moment. La personne qui ouvre le lien ne peut ni télécharger les données, ni voir les autres analyses. On peut lui permettre d'écrire des commentaires sous le résultat. Autre moyen : le bouton « Image » dessine un résumé à envoyer sur WhatsApp.",
   "questions": [
-   "Combien de jours le lien reste-il actif ?",
-   "Puis-je empêcher le téléchargement du fichier ?",
-   "Comment partager un résultat sans révéler mon compte ?",
-   "Est-il possible de révoquer le lien avant son expiration ?",
-   "Le destinataire a-t-il accès aux autres analyses ?"
+   "Comment envoyer un résultat sans partager mon compte ?",
+   "Je veux que le lien expire après trois jours, c’est possible ?",
+   "Est-ce que le destinataire pourra télécharger les données ?",
+   "Peut-on ajouter des remarques au résultat partagé ?",
+   "Y a-t-il un moyen d’envoyer un aperçu par WhatsApp ?"
   ],
-  "vectors": "7hPa5/fzDgbq6PHw+OwG9hUEEfH9CPTn/fER9wUFBfsHBwf8+QwA+wv+8hUB/+UV+gr8B/T6/PYRAg0B/wIH/AoBB//7/vD++P4E+QP++P398v8B/AkZ9wP1EgQOBfcBAAD6/QMB+/kHCAr97wEI9Pv6/fb9AfUA+wMFDfT7ERn0EO0GCf71/OEG/e7zBCT5/AP98f7w7QwICBX2+AcP/w37DgEJIQcG+On8/AwM4g76/fYGDvgBBAr/AvwED/sBDQAG+/X7AAj5FwkBGe/z+AL5Cf7+ABT4BwMOCP0P+AQADQbwAgQEBAUH/wj4+wf6++0HCfgJ/gr3CQEPBPAABBgMEeAUBvgGBAX7Bvf4BvsJ+grxCgAC+gD/8gvr5gH5EgsAEwQB9PkJBe4d7vAFDQsEFgb89PbuEPD6//8C/P0IBg3/9AAEEA/39Qfo6P37AfoL8vby//gH7A3+BQYF8w79CQH4+wf3DvcA9v0CBwYPBwTtCAP6+ff58wgD9/4FACDl7hn0/uz74/Hw+fkJDwYMC/kE8vbtA/UKAgQBCfr8/AD9Cwr99QD9/hYBBO4R/wwBC/UH9vEGAAvx+/gMCvr/BwL9D/oD+/0A8QLw9fr82wb8BPQO7Qrt/vwIBPr8DQLu9/0I9wELDAf79foH8Pn7/g3zCgX99w4OBPjy/wvuAvIFG/8ABfLr6On9/hAR+wYPAgQH+fwGBvzx8wEBFBH/9BcSIwcXDfvy9gDz8A72Av8J9P0EAhX5BQAN8Q7/Cvz+7wkO6fsSDvT0BfYCCPMKAPYA9gb6/vsGAP8C9/D0+vsG/wv5Awb9AQT//wf4/+QBBvr2+Q3+AwEL/wPxDhAV8uoLAQP45RH+7/cKFfYXDgb6A//qAO/6AfUVCQLw9wkK//cG/AgR7Pj5Be0AEgwFAQTyCPj6GP0EBAcPEv8B8grx9v/yCPf//wXyGwIAB/78+fb9BfL8/wP1/gnx8fHrAQQM/QUY/AD68/r1AfT88/z18f/6//H6/QP58gv7"
+  "vectors": "9x7b5vvxA/7r6fL38u0K+xgHDPYDAPHu/OkN9gECBP4MAfz4/Q/9AAT96hz3++8W+wj/B/gA+fMb/hD8BQcE+AUAA/X5AP7+9v4G+fP/+/717Pv9AQEV9v7xE/gMBPn9A/4C/AL/+PsGCQr+9PwL8P//+PT8APj7+AYCCfj6DhLzJevmB+/+8PTq6/IA+fsEEAwP9QL+9uj9/QIC/AUQ7ggACPgMBvz+AgbyCfz+ARcKCAj/9gDv+g7xCvEA/QkL+QEM+/EK+QD2/gP2/gDx/P3cC/IM+gr2CeoC+QkD+/kA+vj3+wX3+ggGDAEECgHm+wD6AvEF/AXyEgn+/fMBBuYG3RDyDPv9AvQA6P37C/gZEhL0+APv9fkH/fDs/P4RDwEIBQEVDgcM8/MNB+rxDO/yAAv4AgEMEvb4EAbzFgYM/wz5+wrw+v79AO4K/voF/PkF9gr/Evn5+A4GA/j69/wCA/j6//z+7vwFEwQAAQP+6gT3A//6CQP7ABf7/wYF9RDq2w//C/fu+Pzv++Xy+BQLCegG+fDp7P/9/PwFEOwBB/wN+Q398xUB8xQA/wYIC/sBCgL79PQa+goMCA4OAwP/EfnmAQQWCvz9BPYH9gH8/AD1/f0Q/ATyDv8ADQT29PAAB/oKCQkKAP39Af/4+fv/CPIB/PsM9/MCBP34BQQDNN7pCvoA8/71///8+gjxBAYN/QQD8fH49AD4AQYKCfQP6/0O/gT29vLvBv/79BMCDRAQ9/f3/RHzAv36//f6/Qjw/AAJAQkA7vwGBAXz+vbpCfD6+Qv29wIJ/Qn/9voN/vz6EgUACgkL+vz/8BPwBvoHAvz89fwAC/308vAQCxQhDu8OB/rs6gDz9fz+CAkKBxEIEgfk6fMBCQnx6wPzDQDx+gsQ8AP2/ucF+PADCvD/A/T/E+v7DPkW/BMP+wkI9AIB5PcFBPkJAwX3BAEA+/kD+AL7AAr+5QUGAgr4+/MDBAX79vf7+AkF/wH9BPUJDvX1+wH++PsF+f0H9f/+"
  },
  {
   "id": "fiche#place-de-lintelligence-artificielle",
@@ -635,15 +635,49 @@
   "url": "/etude-de-cas",
   "page": "/etude-de-cas",
   "ask": "Qu'est-ce que Tamis ne fait pas encore ?",
-  "text": "Tamis n'envoie pas d'alertes automatiques et ne relance pas une analyse tout seul chaque semaine. Ces fonctions sont envisagées pour plus tard, sans date. Il ne lit pas d'autre base de données que PostgreSQL. Il ne traite ni images, ni sons, ni longs textes.",
+  "text": "Tamis n'envoie pas d'alerte quand un chiffre dépasse un seuil. Cette fonction est envisagée pour plus tard, sans date. Il ne lit pas d'autre base de données que PostgreSQL. Il ne traite ni images, ni sons, ni longs textes.",
   "questions": [
-   "Tamis envoie-t-il des notifications ?",
-   "Est-ce que je peux le faire tourner chaque semaine tout seul ?",
-   "Peut-il analyser des fichiers audio ou vidéo ?",
-   "Quels types de bases de données sont supportés ?",
-   "Un développeur peut-il ajouter un module d’alerte maintenant ?"
+   "Tamis m’avertit-il quand un chiffre dépasse un seuil ?",
+   "Je travaille avec MySQL, est-ce que ça fonctionne ?",
+   "Est-ce que le logiciel peut analyser des photos ?",
+   "Peut-on importer des fichiers audio pour les traiter ?",
+   "Les longs documents texte sont-ils supportés ?"
   ],
-  "vectors": "Fw7m/goAAfDqBOTo+Q4Z/gj3CPf18+/w/PcP/OsO+wEH/AP78hHw/gX97QD/9PUSCvv3A+oJ+/obBAUG/BIN8g79E/wBDvcJ+AALAwoA+QP17/sS/PsL8fz3D//1BAUIB/kOBQH1Bw0EAxD4Avr98fjz/P76+v0DAPsWA/f0/QcPGPDsFvf1++38++oTBfb+FxD4AvUP/Ab9BfkG/P4H7QQHDxj6/ff3+w/6BfbtAhIW/Qj87wDtDBP9Cf4a/vz+BPYV/e/zB+sBDQIC8gn4DAH3CgML//v+9PL7BAIJDwjw6/4I+/4I//v2+PoZ/QLwAwgCAgH4BA76CA8CBfT7/vP75QPt8P3yFOvm/Q8TDAIQ9SgJ9gP78QzlDPoA9wIKDuwH/AYW8u39/vIBAQX//fv+9g8DAAUIFvkBAgcHBPoXBADyEQfx/PsI+/0UAQL1/vgEAe//Du75+RH48gr6CgUG/vn5Avz9+gIJBwL9Bf726f0EAAP9+ggLAwsD+gEK/wsE2fry9Pb99wLj7AEP9w/2EPwNAer7BAP7BvT5+gkK+egCAgr3GPwG/QQC7gIA//0bAf0K++QA6Qb1AAEKBPoPEgMFDe0GBxECAvT++AL/8AP+9P/+AgHt/wgJ+wT3Efb/7fwB9wkSBv3x7gAHDwX98/f/+QAMBwT2AurxAfXrAvvc/vYD8uYA9ej39f72DPoB6wbq7gP6Cfz29RMB/vwL7wTvEPz48fb+CBb99wUP8AL29fHy3g71+RLtCgb5/AQIAP0GAQ0L+f76FQj/AP4O+Q/+AfsD/O8ZAwIN+/z6AQAB9v4G9Qf6E/ny/f77/P8L+Qf/BwMS8gAHA/v7/v4O0eUNBgkA4/Tl7P75AOQA8vz+BQP25vH69wAQ+AECDAj87/jv9/r4+/MIAxAHAhUNBA74/hIGEPUE/gv9COsB/AQA6gHyBQII+gz0/P8F9f4CAfsDBvz1AxH+CfwKARIBA/j7/Q0RCvgEAQb69AcGAP0A/hH8APcAAvr//PMK"
+  "vectors": "BQTeCA33/+zuAuzyAv8P9Av2Aer69f/r9PIJ+u4NAvkQ/wX38Q3w/Q8G7A0B8vQcCvv7CfAH8wQRCP4OBw0P6gT1Hvb4AvwQ9gMC/f/48wL17vYL/QMP/AT7EQn7/AgFB/cGBwYCAhALBQ/xBPr88/f7//0I+fj6AAAPAvj5/wn2Ad0JAvH75fP69/3+9RDz8+gKBhT9Ee/y9v0G+fwFBBMIAvn8DPr6E/jrARoB7RX7A/kP+gj2GQUG/vMM+wr69e0O9fr7BAbsAAH2+fn5+fzwBvT6AwkKCP4IBgL2/AsLB+0ICgjw/woGAO7/+wD0+PwHDhcA/vUADQT78/YCCvMJ5fMA8PoN9O7r8wP/BvYG7fUE/fD09fgBCfjt/BP/FPsSCOQFB/P79uwNBwkK4Pkc8vj4/fT5EgX8DgIE/vIPABb4CRDvFPD6CPYBCAj/9wACB/4AAf/2AP4NBP37Cv32BPIJ+gQJAAwOEPr19/j2+/f/8QL+AwQDCf8F8woI/QLx0/Dz/fjoARDr9gAU6v7kBAz9C9/1AQUA9wAEAf0T+PQCBvoIBAP3/AYK8v38B/cQ+QsRA90K+Qn7BRMICAAADfb6CAEOCgQA9PYHAP749PcO7/UHAwD6/gEECwwDFgcJBwbu/AX5/wj77/8HAQQI7/wD+f31DAT9+fv4AAcl+fjjFQMCBQMK9P8B/g79EusR+wwRAPMABwIE6wz++Rfx6vn1EfYYDwP6C/30+wn8BQsF/Qfx8v/4AQH2CP76+gAK+QP78RER/Pf+//b++AHr/PH+AAv2CP4E8AbxCvsK+vzo+AX/CgkGCuoE/QELEvjx7Qf7/gjz/gAC+fAI8fsHAO0K9/r7+Avi+wPtAv4Z+/Xo/ujp/wjpBOoEAe4T9gr9EPAL8BQICv0I7O3/DgP9Ae/9BOf7GfD19/oR+OoFBw3//AL8DBH/+wDw9/QMBAf1Awvz9fsL+Q36AP359/z4Bf4C/f/2Bff++/QMAwT8Cgb1Bwj88An3//8F+wIG"
+ },
+ {
+  "id": "fiche#site-en-anglais-application-à-installer-et-connexion-lente",
+  "place": "Tamis en bref",
+  "title": "Site en anglais, application à installer et connexion lente",
+  "url": "/demo",
+  "page": "/demo",
+  "ask": "Le site existe-t-il en anglais ou en application ?",
+  "text": "Oui. « EN », en haut du site, ouvre les pages publiques en anglais : accueil, étude de cas, documentation, contact. La démo, l'espace privé et les pages légales restent en français. Tamis s'installe aussi comme une application, sur téléphone ou ordinateur, depuis le bas de page ou le menu du navigateur. Pour une connexion lente ou un petit forfait, « Économie de données », en bas de page, retire les dessins 3D, les animations et les polices.",
+  "questions": [
+   "Le site est-il disponible en anglais ?",
+   "Je veux installer Tamis sur mon téléphone, comment faire ?",
+   "Qu’est-ce qui change quand j’active l’économie de données ?",
+   "Est-ce que les pages privées restent en français même en mode anglais ?",
+   "Les animations disparaissent-elles avec la connexion lente ?"
+  ],
+  "vectors": "GQ3vzAbx+u/f/OTq6/8R9A76COzsAPEAAPwE8vYC//38Be76A/4IAAPy9BUABf4ABfz3/vr9Avgd8Ar//wQHAwf/FwUH+/n/AwAA/QH2AwH6+PcC8QED/Pr2Egb38fry+wQH/AMG/vr5ARH59QYK/f379/7/BQP09PMIAP8ACAz/Efru8e7t9u346vACCQb7//cL/+4I9PUI9/f8CxD3/+sF+P73///5BOL/Cv4OBPkSBAgA8QQGBhLf9foIBgHzCwULFwru9u4E9gH/BfIG9Q30Bv/w9QHsB/8A/+z88vH1/wH2AAcI/ff8AgIADAr7+gPzBAAYAA7z/vwMAwIY8QAP2OkHB/328/X8+PH5D/wE8hAA9g3uBfkU8P7y5wjsA//w9fABAwkPAPgKCvME6wgD9/oJ/wj8HO8KBP8C+hYWCAkA/u0ABPUFCA3x8gL6A/P89fsOBQf76Qb79vz97gELBwwJ+AMP+PQB9wL2+f4DA/f4Cfbu//X6BQkI+QUH/QoL4RAB8/zn+ejq8fj+8vrvAPX58QcAAA3x+e4TDfUM/P4QDAQb7QnuCPgNCfoEAwXyBP/2DAn+BfoEAhkC/wAKBgIIFgAD+QoI/BsD6ATu//IVDQIHAvgCBg4OAwIY+fX+B/4F9v4HCAYG7gcC/gQDDQz8Agb1A/MA/fX/CPwEBw7k5/D67/P4/wj7/wr5CAUL+Ojz7vIJ9gb6AA33E/sC5/8K//gHCfH6CQwU8QQKAQX++A8E+hTu9PwGChcKEPsJBwn19e79/Ab+BfUOA/3u9vv1+f34BgAJ+ezv6Qj2AwnwCAMQ+vX2/gQEEP4GAfr5/AQR/Q7o9gQEDggR/P0H2ebx++b09Pb1+u0MHgz4CwXv8gj39gX9DgcE/PQFCA757e0KDQP3/e/89gr9CAkB9Rr79QTvFQMA9//6BPL2BQr7+wMACPsEBQX99P8M9vYG+/76Bvf27gUMDgAL/PvtBgwBAPQK+/8X/fj8BfcE6wb2+PkK+/v3FPP8CPQF"
+ },
+ {
+  "id": "fiche#savoir-si-tamis-est-en-panne",
+  "place": "Tamis en bref",
+  "title": "Savoir si Tamis est en panne",
+  "url": "/etat",
+  "page": "/etat",
+  "ask": "Comment savoir si Tamis est en panne ?",
+  "text": "La page « État du service », en bas du site, interroge le serveur, la base de données, l'IA et l'envoi des e-mails, et montre les contrôles des 30 derniers jours, y compris ceux qui ont échoué. Quand personne ne l'utilise, le serveur s'endort : son réveil prend moins d'une minute, ce n'est pas une panne.",
+  "questions": [
+   "Où voir si le service est en panne ?",
+   "Mon tableau indique-t-il les contrôles qui ont échoué ?",
+   "Le serveur met-il du temps à redémarrer après une période d’inactivité ?",
+   "Comment la page d’état interroge-t-elle la base de données ?",
+   "Un réveil de moins d’une minute signifie-t-il aucune panne ?"
+  ],
+  "vectors": "8xne7/P4/PDw7OH5+/P6/hgYDPj8Afj88Ar++e8BBPP+AQv5+w77BgHq9g8H+/4EDwb08+YB8gIT9BgB/fwU+BL+A/Xx9un9/P8C8QUG+Af59Pn+7P0C+vv1Dg0DAQD9/vUB9wMEAQoECBD7DPYG+fn//fgBAAv++QMQCAX2Bf/1BNz65/kV6v35//n19uwZ9w4i/eoJ+QT1Cg306vcF8voE8/MB/BIG6/ADC/D2BwgFDe759P8CDPcC+QT88/3tBwwI+gTz7gkCCPMCBAP8BBEK/vz4//EF9voIGAr/+Qr+9/4KCf0BBQIECwD7+AD4+Pz0/PQC/QL+BxkBCQYJ+wYW6AEU9w/9BAfyBez/Af8TAvnwAvnvEfsD0/wEBgMHFP0F/wQC/QH08un4CeQAEA4FBgPwBvnzGRMM9BX6F//uDxL4/PsAAfsF+/L4AQL09/H5BP7+7/L/9/37EQARCPj/AvkN/wMKCf4E//4ABvz49Q0K+gAIAfoJ/wUA9QIO5gP52vn4BvoIAPL4Dv8bFQwJDQcAAAMRBAoO5fb7AwMS8A/6/gTuC/0E9PEcBPX1/P38APj1/goO7v7+/wAABRfs//3+FfoK+AEG/g4A+APzCPoQ++8T9gYFDQoP/vv/AAME9wUX7wAKCgr/Bv8P7/j6AwME9f0F/QIKBO7+Bfb7FfznC/z96uT77u3p9/r2DAX95AT3+f7gAfn7/wD9+/4J+Pz0GP74+vb6GhMN+fgHCPTw8gHv+hEEIhn69A7wCQwK+goF+ADy/wD1D/3+AvAA9/zyBAUF+/wIAQQF/f74/ArsBfsM/wsBDfsDDQL/9vwF+wEIAvcNAfz+AvUCA+8X2wXsB+v+9fX6AfYC9AbyFA/66uoH+wL//w7q5f39//j+Cv/+C//48gUO+/8OBxIB8QUBBv8MAA77+AkFAecbDgEK/gbk+fT7Cfn39gEFDPcB9/EDCv/49wYNBvj8AQX//woC9QYWDQP/AP7vBPL6+f4N7/wF9P8DFQn/CQT/"
  },
  {
   "id": "fiche#accessibilité-du-site",
@@ -712,6 +746,40 @@
    "Que se passe-t-il si la feuille est privée ?"
   ],
   "vectors": "8AfV9v/u/fzo8Pf28voT8Qr8Aun4CPHq7P0S8P0ICP/7Cuz+BAD9/wX34B3x/e8T/Az79/oGAPUh9gD/9gQSAgQEDgH9A/b9BPzy/f729woF9vX7/+wM+fv0CP31CAL1/vsE8BIAAv0EAfgF/QUC//r/Avf+BPr8/fr7DAH+/Av3BPDt9fEB+uX+AvbyEB/7/vD/+PMC3+Xq9/33AgEBDPz86A0A/Pz99fnkEPP69AQCCQjzBA4D/wnuBvn+AwsBBgUaEQIE/P8ABPv7Awz8EAv06gT86gXv//P5+/QL/wIF8gb1FAD++/8F8gjxBfgBAgL59AIL9v8G+/UJ9fX+/iEW4eMaARX+7f3w9ffzFwH1A/r7Bfzt+u8BEPjp/gL/BgL0/AD4/vcA/u8U/BT3C/4P+QoH/PUEGQEI+AD0BwD+Dfj+Bgf1EPcB+f0E9AH4/v339AgHDuz3+gPwEewD/fwDDPYM8wL6AQIS8QL7BfcA/QD4AQT5AfcACQENAQMP+xn39v8C/QDt8u/xBuf98R30+vUD8QzrA/jvBvPyAQv1DOkHBfT9Cwfx7BXwAg0S/QoLC/UJ/foQ7Pv9DADt8f0H+vkEDPUDEfTzA/716w0DAvMMBv38/wQAAPgMBgT1Cf/++Qv+BvoF/vv8Ahz9CfsQAhD/Cv7o8vgB9wAJ9gTuBuzxAfD67N0H8e7rCh0A+v4E7Prt6f8EBAbv9/3/B/sB/fcLBAoKAuT38/oA9BUFBvsIAQMJ+A4HEfgDBBXx/P4A9vX59Az0/vwHDg788wH2/gH9BAT6+/r/9/AL9Pj+8QL6Gv0AAgMEBP7sAP338fcDAfQG8P0DAvcC5vEFDPMH6PP56wz49vkRBv0EBfYNAAr58wbn8u38GPbz/xQPCf8EBwf+9/cTBPMh/gbsFAAK/egMCgj1CQAJDfEMEwMI6xH0+/wI+QMA8PT7AvwT/PLx8/nxEPkF+gz99wr5Cv0FAe4QB/sGBQb3Cf0B/g4EAQn19/0GBAPxAv7++/EH"
+ },
+ {
+  "id": "fiche#planifier-une-analyse-automatique-chaque-semaine",
+  "place": "Tamis en bref",
+  "title": "Planifier une analyse automatique chaque semaine",
+  "url": "/connexion",
+  "page": "/connexion",
+  "ask": "Tamis peut-il refaire une analyse tout seul ?",
+  "text": "Oui, pour une feuille Google Sheets. Avec un compte, en bas de la page « Analyses », le bouton « Planifier une analyse » demande le lien, le jour et la question. Tamis relit alors la feuille et relance la même analyse toutes les semaines, par exemple tous les lundis. Trois planifications par compte, à mettre en pause ou à supprimer quand on veut. Dans ce cas, le lien est gardé, chiffré. Un fichier Excel ou CSV ne se planifie pas.",
+  "questions": [
+   "Comment programmer une vérification chaque semaine ?",
+   "Est-ce que je peux mettre en pause une planification ?",
+   "Peut-on automatiser un fichier Excel ou CSV ?",
+   "Quelles données faut-il entrer pour créer la tâche ?",
+   "Combien de programmations un compte autorise-t-il ?"
+  ],
+  "vectors": "9grh8wDk/+7o8u/u7wQX/AL9COz37Ob67wIR9ez+BQwCAvsL/Q72/P704RT/8vkOAgX9AQEI/f4Z8gT8/gQOAQ4IEP4H/+/w/fX9+AoD+wMA7/IF+fcGAf78Avb8DgT9Cv4J/A70+P75Cf8M9goE+/TzAvn7DQLx/wACDfj1Aw8AD+rr+u4J8AvaAvn/AQwFDvYeDf/39vQAA/oA9vQNDQXy+RAGEPYC//4ABQYAA/oG+O8X+QkCAwv2CQH5CAX3Gg4T+Q4E9gLzBvjvDwMF+/YADgL1Awrv/PEKAu0MDw8Q/goD+vL6/PwL/wUB/g356+36+wEBCPMDBfkPCvQCEhUd2u779fb6+/fwDAUPAfsCE/cB//j5C/z/CfXf9/oU+v4EAAAC+PTtAvkM/PQHBP0K+BMP+w4LF/n0+fn5CPEZHAD/+/r36QbrDP0E/gIFAfgAC/v2AQn1CwP3BAMF/BMHAwwTAfAG+RABAAP++fj08gb4/wD/+fAICP8AAf0I9usH6AfgAPP9/ers8PgUBA/yAQgU9/v3BRLwB+j8CQwJCQoL+wzr+g0P3hMG8PoDB/wJ+PX1+vsF9A/rABDzFfcPEfj8Bf4J/PUI/vH4/gb79v77A/4L/gP8BwIDCQr5BfD+AAL/9wgJ+wP8+gATBAgJ//ANBPr7/gL9B/vzBQ/+GtvyCgALAPUA9gL/7/sFCvYI7fz2/AXl8/zz6RcICgcCDffyBP78/xPeJgIKCwwGDwkG+Pb/AR30/AP5DgH8+wIEAQkQ/gLzAwH8AgX3//T9+Pf27g79AvEA/AQKCgkEAgAG9PX4EQoDDfT89wD08PQA/QD7BgEA+QgC8/oDBBUS/esR7g724Pbw/Af2/AAJ+g4LCPTz/PkCDgLt/wf9BesO/P0R/wIIAgMHGP0GEgX6+gQPCw/5BvP0APsCBf0GCQ//8wXyA+gHEv7/8/31+fIDBvwBCf8K/f0A9hgOABIQ/QMB9fgD9h0S7vwEBATt//MB/wwS/e4JAgUI/PMS"
+ },
+ {
+  "id": "fiche#recevoir-un-e-mail-quand-lanalyse-est-prête",
+  "place": "Tamis en bref",
+  "title": "Recevoir un e-mail quand l'analyse est prête",
+  "url": "/confidentialite",
+  "page": "/confidentialite",
+  "ask": "Peut-on être prévenu quand l'analyse est prête ?",
+  "text": "Oui, avec un compte. Pendant l'analyse, « Me prévenir par e-mail » envoie un message à la fin : on peut fermer la page. Un rappel part aussi un ou deux jours avant l'effacement des résultats. Rien ne part sans accord, l'e-mail ne dit rien du fichier, et un lien l'arrête.",
+  "questions": [
+   "Comment être averti quand le traitement se termine ?",
+   "Est-ce que je peux fermer la page pendant le calcul ?",
+   "Quel rappel arrive avant la suppression des résultats ?",
+   "Le mail contient-il des infos sur mon fichier ?",
+   "Puis-je désactiver le lien d’arrêt dans le courriel ?"
+  ],
+  "vectors": "7Bbg5A3y+v7e8e3sBfsYAAsQDPf8B/T3+QUFCPUFGfsIBAUQDQ33CP7z9QL87vYaCgL9/Pz7+wIR9RLzBQMGBAb0DPPzAP0A9ff48/0L9QT98P78Av0C9fLwDgn+DAfs9Pf/+Qr/Af/6AAT9CQn4+P7sAPr+9QEC/AwGDPbz+QX4BejuDxIX+fL59+sKCRn8BfQs/vn0Cf7z9g3/+/L18xACAAvxBvATAPQA8hT3Awr89PwY/QDxDvUB/wH++gD9C/UUGP8N8wAMC/3/Agf/9gAD9Pb49g/2BPAD+/71+QAKBwACFQcA+fX2CvX3+PrzBvfz+g0E/QH//wL8APj5+fP8693u8QcJ8PD0Av7uFQPt7xT3DQgM9+H4+/nuBAL3DAf6Egj//fr6EP/67vz/+Qj4+PEF/PQHBQAHAhAM9fP/8fMLFAEN+PUF7/wM/QH36fQIBwf7BQgI+AEBDwkB9QAO8vP+AA/5CwsRCvcFCAP17wwI8gEE9QUKAQII+AME/g7i1gv2+AbxCwLyEQMB+OkNCAj+Bgz4Bf/9F/rh//kE/fkN/Q36Bf/1+AX87fccAfUIFwH49vTu+f/6/v4KDAsEBOsEAvjqAPAE5wQMBP3v8fr3/Pzy8+35AAgSBQb/AgX3CfwDA/YH+/r+AAMB8AD5CwgG//v8/QwE+gQBEfr0A/voDeH7+uPy6gX89g/7HP4D7Qb49AL4Av39/wIX+AUK+xgECO4BBQTuFfrz9wUF/A/6/wHp6w3vCPwDAfwQ/v8H7uj6/gsG+O/29wTyAf38B/P77/33+fEXBfwP/u/19QP/8An6Bg/7/fsGAQP9CQEH7wb2AP35B/4O+/b5AfcQ9eL7/fEP6wn49wLxH/X9Bf3nCQX+/vUe9vj0APj5AwABBw8SEQ747vYG9fj8/vUH+Ar48fgIEQAO+//4BgoBDgzh8PsH+wgADAUA8wIKAvEYBBMA/P7x/gsH/g76+PUB+f0RCvkBBvX/DwMLBOgB8P4B9/sEBPkSAfIC/fkB"
  },
  {
   "id": "fiche#vérifier-un-chiffre--voir-les-lignes-qui-le-donnent",
@@ -941,15 +1009,15 @@
   "url": "/confidentialite",
   "page": "/confidentialite",
   "ask": "",
-  "text": "La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas, et les lignes du fichier ne s'y ouvrent pas. Rien n'est téléchargeable.",
+  "text": "La personne qui crée un lien choisit sa durée, sept jours au plus, et peut le couper à tout moment. Quiconque possède le lien voit les décisions, le tableau de bord, la qualité et le nom du fichier. Les colonnes personnelles repérées par Tamis n'y figurent pas, et les lignes du fichier ne s'y ouvrent pas. Rien n'est téléchargeable.\n\nSi cette personne l'a permis, vous pouvez laisser un commentaire. Le nom que vous donnez et votre texte sont alors lus par quiconque a le lien. Ils sont effacés avec l'analyse, au plus tard au bout de 7 jours, et ne sont pas copiés dans les sauvegardes. Pour en faire retirer un, demandez à la personne qui partage. L'image à partager, elle, est dessinée dans votre navigateur : elle ne passe pas par notre serveur.",
   "questions": [
-   "Combien de temps l'URL reste-t-elle active ?",
-   "Puis-je annuler le partage à tout moment ?",
-   "Qu’est-ce que les visiteurs voient sur l’interface ?",
-   "Les champs privés du document sont-ils cachés ?",
-   "Est-il possible de télécharger les données depuis l’URL ?"
+   "Combien de temps un lien partagé reste-il actif ?",
+   "Puis-je couper l’accès à tout moment ?",
+   "Qu’est-ce qui est visible par les personnes qui ont le lien ?",
+   "Les colonnes contenant des données personnelles sont-elles masquées ?",
+   "Peut-on télécharger les fichiers depuis le lien ?"
   ],
-  "vectors": "+Qfj7g/tAf/v5vn39fUU9Qb3Fer7/vj1AvQY9/cECQcJC/79AxPt/QIF5xwCBN0YAfwPBvoAAfAf+QQFDPwNAAUGB/YD+fj/BgUC+v3wA/j58f719/kK//7vFgQGD/cAAP4F+QkN/gYFAgsB+fYJ/gb1+Pn9+vP7/fsEBwD1Agb+Gez/A/31+e/27+wFDhj5/ggH/QHq7wb8AxD57QUVBQjxD/8DGAL4/e75+AgX5xT/AO4ECfv//xT+/vQAEgIFAvIF/uz07ADsDAkCDfbv8v3yAAj6/xP2+wcJB/4V7wH9DAz1CQX5AQQSAAL3/fr78vEFB/f9/v30BPoKBvn6+hIc5vr+CQT+5/f4+PcIBAL9DhMIAgUB4wTvDAMJ+wjyDw0a/QYI+vEGDPMO8QDuCgf////t/P0DHeMI9goB/P8GCvsA9g3j/wjxAAUL9vf7AfoLCQkBBejx9gf9DfH49gf99fUO/QT5+BMGAQgBAP76+Qv98gD+APn9C/oHDQEMBQfZ6P37/vUY9BnsAQgIBBkHEPYBFwMI+Ajy+Rr3Auf6C/Xg+AMDAgj9+wEa9vL9/f7z9fcSDPAN+hADABIBCAX3Cf8IAQMFBAoFCQAICgEFCvbs/f71A/sNDAIN+AD8/PoFBPEI9AQJ9/r69AYOAwD4AP0L+v7qBv/9AgMGAgUk/wzv/O4XBgQAAwnw9+8GEw0VAPf28vr+8gUC6QH+EfUOBgv0+e8EEwLpDQz16QXz//f66vD07wwI/Pf5Cv8IEfMEBwb8//0FC/f9+fP3E/vz+Av/7PwNBvcDAgsC+wAM+QHv/Avz8wgBCfgADwj6/AYQAAAD/PP98vf+C/bz/vQV9d8G/f/29f7r5vzo+/UG+Q7pBfb46u39/Pru/g/zAAr3DgIQBO4K/e4MAQb8CAD1/Az+7/bvGfIaDgAPDwb++w0A5QUBEwX+BfsBAfX6/Pj/DPcCD/n7+RX+AwsIA/r3CAL5CgUADgkG/vsE9vb7+gPxAvb1Af/u/QX1/f4F"
+  "vectors": "9Avh6gXsAfrv6vT49fQN8xMGFe//+/n4AO0V8PUBAQIHC/z/Aw/yAQYH6SL5/98TBf8KBPX+//Ql9wYFBwAR+QcBBfH//voCCAEA+Pn4//348vv3+vkJ/QD5GAEJDPgBAP0E9QwI+gYDAhT++fkQ/wX3+vz6+/z7/f4EBQL3BQv9HuT+DvX8+ez++/f4DCMEAQID+AD87gcH/xTz7w8RAwcADPoKGgMA9/H0+gwR2wn8Au0EB/T+/Bj9BPj/CPz/BPr+/u4B/QX1CAsDFe359Qf2D/wB+xf2/gkKBgAQ+P4CDAL1CQP7BQYO/QD6/Av6AO8NCfYC/QX6DAAIBvMFCA/+5vr98Qsf9fjq7/0LCewZCwcWDQv/9wT7DQD9+fv+Ag3++AgOA/wJD/4M/Pb1DgEJCQ3x8eoKGPgCAvv59AcE/Pnv/wvm9wPyAPn/6gYL+vcDA/b9CPbu/Rb+Ev/tBPID+QQKBPcO/gYKDPj99Qj68PYE7/fu/AH+CPsGDAT79Rne8vr56v8A8gfy9wIeAgX+/PH1E/z9/QEQ8A8LAgnxFAT68AcCDgEG9gLz/d4K8/vrDer6A+sLCgoT/wkLCv8JDQH28/X3/BIJAAj6Bfz9BAYB/QMI/vb7DgcK+QgW/AL+/wD4/f4L8wUC9fwV7/X2Awj4/QL/APj5Awfw/g39/wjx/PIS9N7v9/7y7wfzEPgL+ubs9QL69gH2/wj/9fgL9QboCfbwBv7uEQ4N6w8B//sIAwUG7RQPEBMCChkY+wIB9QQIBQ0B/BH2Dgr9Ee/79AQGBQD/AfEbB/wOBAQD/fjwBwoABAcG//j/+f//+ff+/fj3AAAF7wr5+/32AvMP+ukP+vMAAP30//TnE/4H8RDpBA70+PgBBPXy8wr6DBXxDQ4O9wQKDO8O8vD9BwH0CQYC8fHkFe4IC/0ICAUC+xL07f4AFgwB8wn46///C/cK9/f5AwT/8g/8/g8I8fz0Bgb4/wgBDf4BBPkKCQEP/QXyC/7x/vz69gv68wgL"
  },
  {
   "id": "confidentialite#quand-vous-ouvrez-un-compte",
@@ -958,15 +1026,15 @@
   "url": "/confidentialite",
   "page": "/confidentialite",
   "ask": "",
-  "text": "Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. Ni nom, ni numéro de téléphone. L'adresse sert à vous reconnaître, à vous envoyer vos codes et vos avis, rien d'autre.\n\nDe votre mot de passe, le serveur ne garde qu'une empreinte : personne ne peut le relire, pas même l'auteur. Oublié, il se remplace avec un code reçu par e-mail.\n\nSi l'auteur change votre nombre d'analyses par jour, vous recevez un avis dans votre espace et par e-mail. Un réglage de « Mon compte » et un lien dans chaque message arrêtent ces e-mails. Un avis s'efface au bout de 90 jours.\n\nCodes et avis partent de la boîte Gmail de Tamis, un code seulement quand quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur ne garde du code qu'une empreinte, effacée au bout de deux jours au plus.\n\nVos fichiers et leurs résultats suivent les mêmes règles qu'avec une clé, décrites plus bas : 7 jours, et vous seul les voyez dans Tamis.",
+  "text": "Le compte garde votre adresse e-mail, la date d'ouverture, celle de votre dernière connexion et votre nombre d'analyses par jour. Ni nom, ni numéro de téléphone. L'adresse sert à vous reconnaître, à vous envoyer vos codes et vos avis, rien d'autre.\n\nDe votre mot de passe, le serveur ne garde qu'une empreinte : personne ne peut le relire, pas même l'auteur. Oublié, il se remplace avec un code reçu par e-mail.\n\nSi l'auteur change votre nombre d'analyses par jour, vous recevez un avis dans votre espace et par e-mail. Un réglage de « Mon compte » et un lien dans chaque message arrêtent ces e-mails. Un avis s'efface au bout de 90 jours.\n\nVous pouvez demander un e-mail quand une analyse est prête, et avant son effacement. Il ne part qu'avec votre accord, et ne contient ni le nom du fichier ni un résultat. Le même réglage et le même lien l'arrêtent.",
   "questions": [
-   "Quelles données le service conserve-t-il quand je crée un profil ?",
-   "Mon nom ou mon téléphone sont-ils enregistrés ?",
-   "Comment réinitialiser mon secret si je l’ai oublié ?",
-   "Le système garde-t-il les codes de vérification longtemps ?",
-   "Mes documents et leurs sorties restent-ils visibles pendant une semaine ?"
+   "Quelles données le compte conserve-t-il ?",
+   "Mon mot de passe est-il stocké en clair ?",
+   "Comment récupérer un mot de passe oublié ?",
+   "Que se passe-t-il si le nombre d’analyses change ?",
+   "Comment arrêter les notifications par mail ?"
   ],
-  "vectors": "/A3i7fntAPvk6ujj/v4Z+xcUC/cC//r+9AIM/PwKCfIB/v4CCgfzCQX48RAH8fodCAX3+PP+/AEd/wL9/gEVAQP3DPLw9vD/9P4C9vwE9gr89/H3/v4D8vX0FAP4EgD8+QEA+QsD/wgABAr4DPv89P31+PAA9wj98f8BBgDyAgTx/uveAekF/urw8eT87Pr8D/0FAfX5BfD09Qvw7BUM9QISAPX+Cvn8BvP7IQMJBQgABPXz9fkB//z1BAP4BRIH+O4J+gALAQkG+QUIEQX2/ej/+vT9AQUD/wIY/fMTBwcHCvj6/goDEwMAFPn9DAX3+AEIBwL/BQQM9RIJ9gb4/hEf+uwH/vr29vf29QX3DPn9AQf/8gz6DPj1/vX9/gvo///8Bv/3+xLw+fUDCf74/gL1//75BfP3DwH4BgLv/w4I8Q/9AeMJCvr8Gv/66/v88+IF7PIb/Qb07hkKAQADAwQIAwULFQEP/AsJ+gzz8/n3CvcLB+wB/fj+C/MBB/gMGg/s+AH86/v5BP/+BgURDAYbDgEADQ0K+PgHDv779vcL+/oaFwP8BBIF9BgR9PYMDQPx8PrsDwELB/T9B/8LCg7qAPn2GQn8B/v8+A37AA7w+fv8BfkDEPXwFP/wDAgFEAf3/AcPAxMNBPr68vj+AwPzAgsH+gr+8vYH//v6AA0LB+P99PYN/fnm8vD7+xD3CPH6AgLwBev3DQTr6vv6B/8B5Qv+EOwH+P4R/g71Bg0NAO0A7v/97xEP8AL5/Bb4BwMO/vvy7/v0A+rzBv79CQED+gX2/vn47vMQ/v0JDQH8AAMAB/IAEAb+BgMS9Pj18vX69Af1BQDzCPz2EfUCCBcN1+YB+vXsEuz/6/kECwYO/Qf7+P0DBQf9CfsB+QsQ8Pb1/O8K8fgEA/P59vTuDfP87gbtGfzzCQL7APkQ+vkG/g3///rw+w8KA/v9+gEB/v4JAvvuCfj6AAwD+Pz+FwQD+f7tDPb///n6APwNBPDu9PYO/wzvAA8D/wgH6/QM"
+  "vectors": "/Bfl6AXz//na8eXjAPsc/RISDPf+/vgA9gAM/P4HC/MG/gUIDwT1DQXz9A4H9fccCQn6+/X//AQc/wb8/gATAwP3Bu/v+PP/8vwA9f8D+QX99/T3/AAB8vL3EgT5Ef75+f3/+AsI/QoAAwn3C/z+8/zz+/b/+Af78v4GA/31AAb2AOvnBO4M/OH48ej38fYDFQD+9wDkAvvyAwsD7g4M9v8M+v/1Bf3vC/b0F/kF/RMB//QCAAP/BvsGDQj3BRMI9wMK/vYD+AwB/v4EFg359OHv+gIE/Qf5AfsT9fkbDgYECfv+/A3/BwgOE/cACfn57v0CCfr7EAEG9gYM/vv0BPD2+PTl1hEL8vn4+AIFBfUPBAb9/vD85f0E9fLs9AEAEQUW7AICDwT99/oTBwUMFAoODgr7DgwHCB0B/PsIF/v47wT38/v+APvxBgD+A/4OAP379PMEBPv8AAL/BAv//vcA7+0CAvcFCQEFBfX6A///AB33/gX4EQb7/fwB+BX8/x/g8eoJCQn1/vL6BhMGAA8hDf3/DxL8/gj+/vryB/QJA/8EEwEAABcK5xME7/gUC/sN+ffrD/4PCP4AAQYMCAzxAfLxDwUDBvP79QkECRH18fjnA/wO/vz6EP36DvsBAQz5+/oDAgoH/gID7/UC/Qr2BQ8C9gAEBPwH+Pz7CwQFG/Lk/fv88uT8//H//An2AQIY/fDu+fz0APnz+wj3/xAJCgAG8w4JDfcEEgP16yAM/wgEAQUD9hUE9vz/DBoFDPP9+QALAv30/P8CEwT6+/z95wL8C/ztCgQG/hYV9xL9+f/7EgYAEPkRAfX2+QUFB/oLAv0EBvL8/AP86PYI/wYb9OEH8+sC8Aj57BoGBfoDE/r6+AcEDgAI8Ar39/7wBQABIAj/BgEACwgKAO8EAg0DBgX9/vUWCwEA8Afz+wwH/xHz5vsM6wgBBvn1BfsF/vYK/hL57Pfm8woPBgwCBfTz8wIIBv/5+PP3AxIC9vED+gr+BvoEBvcNAPsN//YG"
  },
  {
   "id": "confidentialite#quand-vous-ouvrez-un-compte~2",
@@ -975,15 +1043,15 @@
   "url": "/confidentialite",
   "page": "/confidentialite",
   "ask": "",
-  "text": "L'auteur voit la liste des comptes et leur nombre d'analyses, qu'il peut changer, pas leurs fichiers. Il peut bloquer un compte qui nuit au service.\n\nLe bouton « Supprimer mon compte » efface aussitôt l'adresse, les analyses et les fichiers. Un compte inutilisé pendant un an est supprimé. Une trace de l'adresse, de l'empreinte du mot de passe et des analyses peut rester 14 jours dans les sauvegardes chiffrées.\n\nIl faut avoir 16 ans, ou l'accord de ses parents.\n\nVous avez reçu un code sans l'avoir demandé ? Quelqu'un a saisi votre adresse, peut-être par erreur. Ignorez le message : sans le code, aucun compte n'est ouvert.",
+  "text": "Codes, avis et nouvelles partent de la boîte Gmail de Tamis, un code seulement quand quelqu'un le demande. Google reçoit donc votre adresse et ce message, et la boîte peut en garder une copie. Notre serveur ne garde du code qu'une empreinte, effacée au bout de deux jours au plus.\n\nVos fichiers et leurs résultats suivent les mêmes règles qu'avec une clé, décrites plus bas : 7 jours, et vous seul les voyez dans Tamis.\n\nL'auteur voit la liste des comptes et leur nombre d'analyses, qu'il peut changer, pas leurs fichiers. Il peut bloquer un compte qui nuit au service.\n\nLe bouton « Supprimer mon compte » efface aussitôt l'adresse, les analyses et les fichiers. Un compte inutilisé pendant un an est supprimé. Une trace de l'adresse, de l'empreinte du mot de passe et des analyses peut rester 14 jours dans les sauvegardes chiffrées.\n\nIl faut avoir 16 ans, ou l'accord de ses parents.\n\nVous avez reçu un code sans l'avoir demandé ? Quelqu'un a saisi votre adresse, peut-être par erreur. Ignorez le message : sans le code, aucun compte n'est ouvert.",
   "questions": [
-   "Qui peut voir le nombre d'examens de chaque profil ?",
-   "Si je veux effacer mon compte, que se passe-t-il ?",
-   "Combien de temps les traces restent-elles dans les copies sécurisées ?",
-   "Quel âge minimum est requis pour s’inscrire, ou faut-il l’accord d’un tuteur ?",
-   "Que faire si je reçois un code que je n’ai pas demandé ?"
+   "D’où provient le code d’activation ?",
+   "Google garde-t-il mon adresse e-mail ?",
+   "Combien de temps les traces d’un compte supprimé restent-elles ?",
+   "Quel âge faut-il avoir pour créer un compte ?",
+   "Que faire si je reçois un code sans l’avoir demandé ?"
   ],
-  "vectors": "+hne7AHwBPfb8OLq+/0L9g8LFfgD9AT/7f4G+/H/B/MGCgEGBAX8BBL+8RUE7vofDQkE9/IC9v4X/AEE/QQYCgP1D/v4BfH7+QIH+QP3+wT78PX4+/oE8/vwCAAAD/77Agj//AX+/AoBBAjyAP398/v3/PjwAAb99f0GCv38/Qn9Df7oCPT/8PLd+f3z+xMOEv8T/v7/5BP78fX6DwIEBRftCf0O9fMTCwkEBAX99SD08goHBvb88AsECPsHAxYKBPgOAvYB+Qf3+vv6CfoM8vr49QLm+O0BDgQIAQsQAQ0I/vXrDAUHBO4BAvn+BAQD9Pv//gEOA/kA+gcJ/AIGAQUM0wcPAwr18OTs+O0BAw8bDAsCAPP1+/oQ+v7x+BUEDAEMBwDzAgUbDPAS/+fzFAoKCvT9Cf0BFvsACfYBEhIJ/g719Q70APj8CPoD+wIA/+/v+v78CPsIAAT9BQIA/wQO+/P+/PcO+wAG9QT4APkA8v7/7gIJ+f7/DgIG+f8DGxDp/wD2+fkFCPAMCgkc+wMDEwT86en5AfsJ/PoJBwsF+PP69Qr79BnwCPQX//AaBPfs/voE8fMXFgEJ7g0bCQfpBvXw+wQF9w4G8//5/A/8+gkEAwX6A/kB/QMJDv/4+g37/fX/AAP5CvgC+Pf9/fXzCAwHCP/+AP/uCAr6+P8NF+n6Iv36CN/2+fcKBg//GAAGEA/9Bwju9A768wwI/AL/CAACDfj6/hAGCQ8E+hUKAQwBBfjzExYGCfn+AP4IEfgKEwsJ+fHx+RD9AesG9v/9AgD7Bw79AfsVBQjxA+7xBf748fkBE/b1B/oC/wYD/AIIB+779wj+Dfv9Bvv3FO8M8hAT5AX38e/v5wDqBfUGGBH6C+zwAPoCAPLz/ADt7g3vBggN/QX3BPIABvEIAQUF+/Pz/vwJDvjzABfpEgEF+wwHB/Lx/+L9C/f/6/0G/Q38/AMD/fj7AQcL/gQKAv0T/P/v/Qf8DAgH+QAF9u/5AfX5+QkG/vsJAQkMDAcK"
+  "vectors": "+A7b7/zrBPni6OTp+P4Q9hQMEPcG9gL77gEK/vIEBvMDB/oEAwf2BAz+7hMF7fgfCgIA9vEB9/sb/P8B/QIYBgP2Efr4/vD++f8F+f76+Af78/H3/fkF8/vvDgD9DwL8AAcB+gf9/gf/BQj0Bf389v33+PL2/QX+8wABDv72AAcjAOn2EvQFAevwBOH6BAj9CvcFAP75/vYFCP0N+/wK9wEMAwD2Cg8c8QMAAP4MAAH+AvgC++oFD//15/sS8gXvCPEbBgEJ+A31BQ36/+4GEgIGDvH6+gL9Ae/8AAQPAQr1DgYBAfQHExMGCQICBPLtAf71EPz0DQf4+/sL+Q4GCfwD9e/0+Q0A8PP17wAGDfcWDAD+9xUE8/AFAvH+DQT06P3yBAn/8Pzy7/UF/fMRCgcJ7fr1+gUOFAL7+vf6Eg/9/REB4u39+u8G8/cBDfcL/wf0+u78/vDr9g4I6RX5+fv3AvsN/vUQCAH4/BD+8PQA9fvt/+8GA/kD/vwD+wL/Ehju/QkI+Pv6AugFCf8TAv/+G/n65vz98/kEAPYF/QEH7f7/BwT7/B31/gYD+ussAgH0/PsF8/cRDgMI8gwWDgTtAfH4Cfby8/wM/Q77BgPz7v/9/QkDAfz8+vsOF/sE+hH9AfsG/P/5EwH+8/4B8/rvDgz8CAL3/gb2CAvz8wEBIPUAA/P//ezn7vP6APv8DAUHCwr3Cvvt9Az89RsQE/r8DfoE/fAG+hH7GQAO/RL9EAUCAgH+CQ30Agf0/g4E+fcN/wEG8vP0CBT8A+/x9AHy+P718QoID+sI8gP88QH+Cvj86/T7F/sDFu4E+P76+PgCB/X8AgYBDwL++wD0DegO7hQH5v7w6vbq4QPvCv4HFBYCDu70+foA//Tt/ALu8QnvBggRAQf8CPQGBPEHBQYJ+fT0+f4ID/b4AhLzFAEE+xEIBff0+eb+CfX76fcOAQj7+gH/Afv7AwoK/QAJAfwV/QLz/AQACQEL+P8I9vP1APP79wYCAP0KBwkMCQgK"
  },
  {
   "id": "confidentialite#quand-vous-entrez-avec-google-ou-une-clé-daccès",
@@ -1009,15 +1077,32 @@
   "url": "/confidentialite",
   "page": "/confidentialite",
   "ask": "",
-  "text": "Notre serveur lit la feuille chez Google, qui voit l'adresse de notre serveur et non la vôtre. Le lien n'est pas gardé. La feuille devient un fichier comme un autre : elle est effacée au bout de 7 jours. Le regard sur votre fichier avant l'envoi, lui, se fait dans votre navigateur.",
+  "text": "Notre serveur lit la feuille chez Google, qui voit l'adresse de notre serveur et non la vôtre. Le lien n'est pas gardé, sauf si vous planifiez une analyse. La feuille devient un fichier comme un autre : elle est effacée au bout de 7 jours. Le regard sur votre fichier avant l'envoi, lui, se fait dans votre navigateur.",
   "questions": [
-   "Qui voit mon adresse de serveur quand Tamis lit la feuille ?",
-   "Le lien que je fournis est-il conservé ?",
-   "Combien de temps la feuille reste-t-elle sur les serveurs ?",
-   "Où le fichier est-il supprimé ?",
-   "Le prévisualisation du fichier se fait-elle dans mon navigateur ?"
+   "Comment Tamis lit-il une feuille Google ?",
+   "Mon adresse apparaît-elle chez Google quand je partage ?",
+   "Le lien est-il conservé après l’analyse ?",
+   "Quand le fichier issu de la feuille est-il supprimé ?",
+   "Où se fait la prévisualisation du fichier avant l’envoi ?"
   ],
-  "vectors": "7/nh7/33A/v78/D28fgT/xv9BfP7Fvr09P4Q+/cDC/4KC/4FDgftAwX94hny7fULBAIH9/MB+f0W6QwG+AIQAgf9DPv48foCCvzwA/v8+A4B/O349OoI+wPyDQXyEQf2AvMJ9wwF/AAF/An7AQUPAwQCAekLBP//+fj9F/30BAHu/OLt+ucG+AH1+/AG/hD+FvwP9f8X9gLkBRz49AIK/AIKDPYLB/IFDP/yDgHt/AQIBgDu+wT8BQbmEgTw+w73CPUB+/7t9/4I+vT+/fz6DQAC6Pvy8Qj7/PEMBvIUBPYCAgf0Cwz6BgcFBvkD/wz/Awv87AgOCQX59QkT+/0B+yUH6f8ZAAkA7vPvBP3zBA8M+wMF+gn06/LyF+TzCwYEBiD9+/cO//8M7AAG4/r9Bf0BC/74AvH8BQMRBgj7EgH6/ff49Oz1/gb+9/0AAgP86vkM/wb1C/7u+AwD8hAM9wAKAQAIBQAJCP8L+wENBPIA+QAT9/cGAAr78gz4Cf8JBQLo+f/0Ce8C8+//AvwdDw8CDQEF/ugC5AIZ8+wBFwAH+Af7/hny9hTz9gEJBO8PCAHy8gQG+/UT9QT88g8J+g/0+/v38+0D/vj8BAn59QL/8vb19u0HAfz6CQv3GP7+BgYG9hIL+gP/Fgnz/PwFBv4G/vcNDgAI9/8FEQH59/wPAQPvEP74+fME/Qj76gb6BO4F9w//Efrz/PwM8+UGAxEC+RkN/ewBFwDmHefs+xURBhP29PD26wnv/wn2DwgDAQAN9QAJ/wgM8/gB8PQBBfj7+fL19vr99/gMAAsKBfsDAQMH+gb9/wf2/AL1BRH6E/gE8AUA+foE/fgPA/f7BQjs+eYOAgbz8/oV+v/++wQJ8/sN/gAHBQH59Prn6v8TBwAFDQUG6/4FAuoc/O3z9QH1EwXxBAX5EeUD8wEMDgYL7Bn78v0KDgb5/w34Bwv8CwD2+u/y//v8+RoH/QMM+gcEAQcEAvsMDP0L8f37DgwQ+gP4Avz+8frx8wX79vgK"
+  "vectors": "7fng7v/zBfjz8/L27vkUABn+B/L7EPfz8/4O+vYBCP8KCgAHDQftAQT74Rn17vEMBQII+PUD+vsW6gwE+gMQAAr+Cv358/sCCfnxA/7++Q0B/On68+oH/QLyDAPyEgb3BPMK9xAC+gEDAAv8/QYNAgMAAeoIBQD7+fn9FfjzBAL3+O8BA+v1Dff9A/n3DBP2/u734OoP6+js/RT8Aw4HDfUB6wIK9fj+/wPsGuny+gr+BQL7Cw4DBAX1AgL5Bwb9CAUWDQX8AvwG+PP+9/v2DAv56Pn/6A37/vH9/vELBAAC9Qn4FwL/9wEA7w32BPwBCQkG8wYF/vcC9PcSAwH7AQIf+PL86Q729Ofz7/QHDuwQEwz5+Rv87e/1/vT1Cwrs8QDu+A76AvL7/e0I/fT5CPsC6AXoBf8SGvUGCvvwDAj++wcR+fb3BPf9+wL/9wAHCAL2+fv8Cuv15/cB+g0AAwP2/PsMC/wF/wj8/PgDBfb9+wD5AQj7/fv9+vzyBgv+EQ3u+wTzBPnpA/vx9AYPCQj7Cvr69fLt9fcG7AEA8goFGvgJAP79DAHe/wHx8/cM/Aj9Av4G//0BBB71CwUZB/j5/fH7//sPAQb2Ag8Y/fTm9QIB/v4E9/L+CfX2Dv71+fkIAhb9+AkJBwn49ggA9PD0Aw/3APv2DvrwBOT/AgsC/fr8D/L2+/IDAQf39Qn6BfMB8AcF/Pbp+wAH8+kRCBD7+hIKA+r9EwXgGuru9BcLDg/qA/z57grtAQv2EQr5AvUR9QoDAAAN8vD99fj/CgD28vD57QT8+fIJ/gAPBfz+AAX+AwT++QP69wvzCgwCEAIF8QkF+vsG+PkSAvb3A/n07/IRAwrx6fYF8wEGBP4UAwAEBwb79QAC+f7j9BINCQMXDAMU6gAF/PMR++X9GAP7Gvf67vnzD+X//A4QDQYQ7Q/96fX8BPz2//7wA/oC//0G//fy//v+9Q4GAQQP+vj4/Qr5/P4G/vcE9gkABAQQBfrxCv76A/sEBBD96fkK"
+ },
+ {
+  "id": "confidentialite#quand-vous-planifiez-une-analyse",
+  "place": "Politique de confidentialité",
+  "title": "Quand vous planifiez une analyse",
+  "url": "/confidentialite",
+  "page": "/confidentialite",
+  "ask": "",
+  "text": "Le serveur garde le lien de la feuille, chiffré, avec le nom, le jour et la question que vous avez choisis. Il s'en sert une fois par semaine pour relire la feuille. « Supprimer » efface tout cela aussitôt. Après deux mois sans visite, les relectures s'arrêtent d'elles-mêmes. Une trace, toujours chiffrée, peut rester 14 jours dans les sauvegardes.",
+  "questions": [
+   "Combien de temps mes données restent-elles stockées?",
+   "Est-ce que le serveur conserve mon fichier?",
+   "Que se passe-t-il si j’efface l’analyse?",
+   "Puis-je récupérer mon lien après deux mois d’inactivité?",
+   "Le serveur reconsulte-il ma feuille chaque semaine?"
+  ],
+  "vectors": "3vzW/gH1+fH29ev4+f0kAgYWDPD3+PD79PcX9ff4EwUK/v4LBAPv/gTw6xEB9O0SAwoFBP4H+/8N+P0B8ggU+hb1Af39//L6CPby+wwA/Az19fX7/PQCAPX4BgD3EQD+//4E8A8DAAH6AgcF8wcI/fX0AvkDAgD9A/0JDPz2AAPhAQTt9wD+7+/96O/79gkACfwM7/Tw6QP5AgL+5hUN/P/0/QIBHQrtE/0C9hUM8hz/9PYLDwv6+hIQBgj2DgsE9/b9+/UF+gH2+A/5EgTz+Oz+AP//Aw4BAf0EBwAeAQf/+vn4Ag0F/wMOAv/x/fT8+v4RAQT+/QcH+v4CA+7+//Px7N/26wr3A/jxAwXyBAkeAAsICAYIAfQEB//v8gr6Dg8CAv4F5AAN9e0S9PkFAQkCAfn1/Pz+/eoMAe4BCfwD/P/79fP4EA/18g//AfgA6P36/ffxAP0E/hgD+BUI8QsEAvn+CvsIDQUU7wcFEgEBDPzyDgQGC/z8Ahj99wEB7ALm6f/4CvnhAfP95AkZ/QYKBfr59u73+wv0/gn2EA0D+QkIAfUBDwz08wgG8OsNFw8F8wIUAvUF/xEA+xEU/QzxCP78CwAA9Pb79wEWAgT7BOUE7v8H9v0B/v7+/fMJ/PkD+Av1+wn5B/jw8foFAPnw/QH/Af72CAAG8+j9/gDpHezn+P3xB+r/6/UGEBX7AQD8APkBAgMDFw709wIRAgkB/v0AAwT8/wbq7wUF6//w+gUO+94DAQv3//QHAwAFE/kR/PsVBBj4D/78DgD+DP33AQL8+RH/CQAFBfYH+QH0C/v6Bgb5AP4BAhLrBAX3AvP1FPTq+gP9+wQD6/cIB+/z6u/06ALvDvPv+QQHEQ0VCBT9+wPyAu70FPoB8hMDCv8D/wIW7/kC9uMK//34BAIK+/gABQAGCO8KAfABD+sX+QD1Df73BArx+fkGA/YL8vzzAPfu//kG9xH88A8CAQEAA/b9Cvv9/wUFAwEDFP79Avn3DxcFBQkBCx0B9gMJ"
  },
  {
   "id": "confidentialite#quand-vous-lisez-une-base-postgresql",
@@ -1077,15 +1162,15 @@
   "url": "/confidentialite",
   "page": "/confidentialite",
   "ask": "",
-  "text": "L'inscription garde votre e-mail et la date, rien d'autre, jusqu'à votre désinscription, qui les efface aussitôt. Chaque envoi contient ce lien. L'auteur écrit depuis sa messagerie, sans montrer votre adresse aux autres inscrits et sans mesurer si vous ouvrez le message. Si vous recevez ces nouvelles sans les avoir demandées, quelqu'un a donné votre adresse à votre place : la désinscription suffit.",
+  "text": "L'inscription garde votre e-mail et la date, rien d'autre, jusqu'à votre désinscription, qui les efface aussitôt. Chaque envoi contient ce lien. L'envoi part de la boîte Gmail de Tamis, un message par personne, sans montrer votre adresse aux autres inscrits et sans mesurer si vous ouvrez le message. Si vous recevez ces nouvelles sans les avoir demandées, quelqu'un a donné votre adresse à votre place : la désinscription suffit.",
   "questions": [
-   "Comment puis-je arrêter de recevoir les courriels ?",
-   "Mes coordonnées sont-elles partagées avec d’autres personnes ?",
-   "Est-ce que l’on sait si j’ai ouvert le bulletin ?",
-   "Qu’est-ce qui est conservé quand je m’inscris ?",
-   "Si je n’ai jamais demandé, pourquoi je reçois des messages ?"
+   "Où sont conservées mes informations d’inscription?",
+   "Comment puis-je me désinscrire?",
+   "Est-ce que mon adresse est visible par les autres abonnés?",
+   "Le service sait-il si j’ai ouvert le mail?",
+   "Que faire si je reçois la newsletter sans l’avoir demandée?"
   ],
-  "vectors": "+xrh+Aby+Pnb7ervAPIUACEVD/wIAwD68PEI7/YLCvv3AP4CBgzuDQT88BL+7/gRAwX+/P0E9AMe+wv7CQULAQD2/fLu9v358gX++fj7/Ar59/vy/AEG8O72FQP6Bgn3+Pf+/wMAAgj4+wD5CwME8/71+/X9+QEC9AQGAAj3/QEGHvfn+/j2C/f88AId9w4DAxcC+xIJ//j9E+kH/AMJ7/kE+xIGDgYDCfH+BQLqAgYBDwkC9fL5CxD2DwD7/Q0G/AgL6+T0Bu8G9w/59gT5AwHvC/wV+fP28fcOCv8G+ADy//MCCgLx+vX4/QIKEPPzAvv+9AHxAfvxFAD6CP/1+wMZ7/L0/g/z8vP1BwD0HPEIEwcA7A/3DO/yBPIFCxP77xEK++z2/O4A8/EEDAfbCwv78gf0/P3zGA/1EfwCDRYDAgL17vMGB/j0CPkC+v37+v0G+AIFDvv36g76CQD2AgIE+/kD//sC+gT/9/z3EwAM/AAA/vQFAPUBBfkC/QIP/Qzn6wXj8/Dn8OnjAQYD/wD8//T7EQgDAu4C+P8JAfr/DwUECwcC6/j68g4HAvkH+vr75gMDBQL+CADx/wQG/fXxBBL1BfXyBg349O78+BTwAxb+8/4HBe7+HhL2EgD87wAFAAEJAfz+8vv5BwoH8wUHBfr3AP/9AfEEAAHsCQg1DPoKEOgD+f71/fUJ/fUWDQ4ACQL9Afnw6Pj08f76/AILBPkA/+8NBvYGCfvxCQ7/EAT0CQjzCvoFBwAHBwkM+OsA+wT2/gsI9wb+DAP4+Nrz//cI+AD38/4a9/4LB/X9DAAFAwX9EfoLCfkEDAcF8wQNEwT9BfsL9/ACBwr4AN4f//708+39/PH9AhX7BgERKBz5Eezs9vsDA/n2+f3u+v/sFAsPBRP//fgICvALAQf8/PL5CPkGFvML/AT6Cwj+7Qr6Agf59vYMDAUB+vQRBP3x9wj/+v/7+wkN+wkO/vf/9f72/wT88gED9gYGCO4O/Qj8AQD6BPkCCgYECf8D"
+  "vectors": "9hff9gLz+/nd6urv//oQ/iAVCvsHBv748/oJ9vMMDfP3/wABAwrwBwb98RH98vkXBQL8+voA8wIc+Ar6BwINBgD5APPr8Pz28wT9+vn++w369/3y/AAI8/HvFAX4CAr68vj/AAD/+wf3///3DgQB8wD2+fT89gAE8wcHAwT0+QEoDfbzEucA+fP+AvMK/QMWFQsCAv4F+QHk7en1AgT7/PsR+QL6/PABAusLF/f7/wkLDQvz/wTwCQYACQIJBPcP+/4B+Ab6DgAH+f70Cwn8+tf2+/cFBfT+9AEaBvoFDfvvCfsH/Q4GBQUIAPcKAAb+8QUGE/4CA/4N/fv+AwzyB/Dy8/sR9+77+gAJ9PDODfIFDgv3++kIC/bk/vXxAPX8BfcG/fgKEh3///Yf6vcGDvoB+/0M+v3/7wbx9wX1+QMIAAL7BA4FCff3BwL59foQ9/cF8gUI+vcBBQv5AwIB/f0D+gLrBQUC9vf/BQT+FQj0/QP4ABMMBwX1/vUMBP/7CRDx4f0C+/Tq9gXl9gsc+Q4IEQ4FD/MI8/39/QYFCfD0EQUB/AAK/P/5+gAA9/4C/vv/9un89QEVCPoQCP4IE/H3Dwbw7/v38gz9AgL7Cg/+AQPx9gn38eHsDQYFCwYO+vP3Cf8VBwcQ/PTr+AMJ/f/wAPv2Bvz/A/4F8AH5AAH6EObw+OT7++f66eER9Qj9EwT///kT//z9AAnr/BcK+PoJBQELBwn5/vL8EggAAgT3BPjl+PcBD/3+//X//QUJAugH+fAD9Pj6Dvf39v/2DAIJCPb6+PYD8v4UEO4Y+Prt/wMDCQj8CPr2BPMKAgDvBP788/XwAwP1/Q0BAO///N4Z9xAR9Pbm8//l6Qr3AAP6GCH+CPjy9Oz8BvnuBPPu6wzyBgAB/v4C9PITBvUB/w8M/AIBC/8JCwD8Agf4FPMAARD8Dfv79f0F+PL/9/EQ+woD/woCBfwCDAgQAAYK9PgH9AHsBwH7+fn+8/4H//78CPgG9/34+wcJDQcKCAsA"
  },
  {
   "id": "confidentialite#quand-vous-lancez-lessai-en-direct",
@@ -1213,15 +1298,15 @@
   "url": "/confidentialite",
   "page": "/confidentialite",
   "ask": "",
-  "text": "Un cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nLe fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.\n\nVotre niveau de lecture, simple ou détaillé, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
+  "text": "Un cookie nommé tamis-essai, seulement si vous lancez l'essai. Il sert à autoriser l'envoi et expire au bout de 15 minutes.\n\nLe fait que vous avez vu la visite guidée, dans le stockage du navigateur, pour ne pas la rouvrir. Il ne nous est jamais envoyé.\n\nVotre choix d'économie de données, dans le stockage du navigateur, seulement si vous utilisez l'interrupteur. Il ne nous est jamais envoyé.\n\nUne page qui dit « Pas de connexion », gardée pour les moments sans réseau, et rien d'autre. Installer l'application n'ajoute aucune collecte.\n\nVotre niveau de lecture, simple ou détaillé, dans le stockage du navigateur, seulement si vous utilisez le bouton. Il ne nous est jamais envoyé.\n\nCes éléments sont nécessaires à une fonction que vous demandez : ils ne dépendent pas de votre réponse. Il n'y a ni publicité, ni revente de données.",
   "questions": [
-   "Quel type de petit fichier est créé quand j’essaie le service ?",
-   "Combien de temps ce fichier reste-il valable ?",
-   "Est-ce que les infos sur la visite guidée sont envoyées au serveur ?",
-   "Mes préférences de lecture sont-elles conservées localement ?",
-   "Y a-t-il de la publicité ou de la revente de mes données ?"
+   "Quel cookie est créé quand je lance l’essai?",
+   "Combien de temps le cookie dure-t-il?",
+   "Est-ce que mon niveau de lecture est transmis au serveur?",
+   "Puis-je utiliser l’app hors ligne?",
+   "Les paramètres que je choisis sont-ils partagés avec Tamis?"
   ],
-  "vectors": "DwrV5QX7/vfq5+Ls8QgCAxwKCf4G/PoCBwgE+u///v4D9vf6BgH6Agv79hf6+QIJCAsL/u0R/QIf+wEDB/0QAgb8EPL39/jzBQQBBwcMBwkG7/Xw/fkJ+fz1CQn6Bf74BPYP+RECAQwJ/g/s+/wB9/X0Af/38/r28fn6CgD/+AHzEPfwA+b+/v7z9v/x9gvtEPwP+/YKAvwF9/757BATFQoE9wAP/+MCAvnvI/n7BgUACRH28vYB8xTh+Qz8CAD6+/QM+QT/+QMI7gMI8PX3Bf8EAOP8+wIHDPIXBQIN+/oT/gT4+wb0EQb3CP0E/hH+CgMD8gP9+/oC/gAP9vj8/vcO8/r9/gr29vP88AAEEQ0M+wv3CerwA/wBBf7n+x8FCu0GEgwf7vMW9/YMAv3sGw75Av0GBgP5Evn3/f8R+QEH9AkH8fXnCvX9/wIC7vbz/fr+8PX6FPgGAw4HCBL39QECBP7++/z+CBAE+/z4CQD4AwD2CgLzAfYC8RQH9/oBFRDl7gDu//AL+PD4DgUEBScWHAMAGP0C6vwE8wruA+72CQrt/gLy/f35+wAM6wX7C/399vIB8fsF6wQI/fgHABH/C/X28/YCBgX2+QIQ/xkAB/cD/vb8AQP8Bg4DDQIA9PYI/PsCCggKABP1AwEO/v0FAPMMCAcK8gEMEPn3/v4lE+nv+AAEAvTm8xH++AgFDgcCAu8A4wn49ArsCRj9DvsKCQL6APX3DO39Cfb98hL7AwD6AQcGC/oOBQPr/A4AC/b5BQL37wME/f4EAw8QBu71/QAB/gXv+AgO/QEEBfAIEAEAD/7+FhAEAO0OBgv5/gMJ/wMMC/4C9fPrAgz7CwX86+MI/wX87voC5fjt///9+xXxDfP8CfwABwb1CQf88fvtCAUHEfoi9O8U+wPtB/wD+gDyCxv+AwHtAwr5CAwFFw38CP0J/gj7CgIFDQT1+/b0BwEG+vb19BcG+wAHCwPzBgb5A/vzEg4A6fP6BO/89QoJBQAL+gT6Bg/wB/L+"
+  "vectors": "Ew7U4Qn4+/Xj6uHr8AQGAhUCCPwC//7/AQf/+uv+//oH+fbzBgX9+Q758xP9/QMFCA0DAuwJAf8g+wQGBwYMAAYBCvT2+/r7AwQDDAoLAwoE7/fy/PoM+fv0DAf8AgL2A/cM/RECAA8J/BPx/PkA+fv1Afz48vn28vX8CAIA+wL8A/UFBN39HPTz6v3kBvv4EBMN+AH//wcZ8/vrAAL/Df4G9/UC9/4LA/b4C/oABgUMCBUC8ggFCRHpAAv1/A/8//YG9wsCBvIE9Q8FAwkJ9/r1B+4CCvsECP7+EfYE+vsT/Bb8CAH2EQXyAfkHAfT17/cQF/UH8vUE+fQJ7gr2A+37/g/78gMf9O/v+/r59eMSBBr+Ee/6DAL5Dvzv+RIDCPn4/wMKCP0I9A75BwLvFQr7BgIQFvIRE/v8AfkFCQoK+AL9Bfb18/gBDf4ODgDv/PoC//kOAPIFAwMR/Azx/QkDEf4LCQMGAAEA+AH88/vu8BIX/QXw8v/+7Av///b4+QLo0ez2//sH+uj8B/sJDBkHDPsGB/35/AYM8Qr4+PcHBRb67xXyBwj+AvsL6AX+Bv76AvD27gME7hH99PwG6A/29/fv+vb8BQL+CfAJ+QX6/f0I9AICAAUICQj9/wL4Bfr58v8QAwkGBBHsDv8SA/4G/u4IEgQS8QUICgT///3sEe/e/f3u/fME7eP8BgXr//UQ/fYR6+/tA/z08fvy/QgG6fUHAAYKBQXyBvkPBvzxC//1/wX3/RLoDgD48AEIA/4IB+4F+wsECgsB+/kE9/7y/gj+9QoLEPwFBQn8AOXz+Ar+A/34APH5Dwj4+wjt+g4BAQn4+vECAgjyE/0JBy0X9OwQ8BTp9vMGDPjyCAQKBwcDBP3p+fL4Cf7tCgwG9gUA+/EK+/D7/vcDCQLjB/34ChDuBPvvHf77AAb4CAX49vsJ+wMKBPjzCxQH+Q39CfAD9f/1Bvj++A/0Bwb7//oNA/wJ//gQCAAF+fftFQEN+gP49wD/+fsKAAAIBQYH"
  },
  {
   "id": "confidentialite#pays-de-traitement",
@@ -1298,15 +1383,32 @@
   "url": "/conditions",
   "page": "/conditions",
   "ask": "",
-  "text": "Il faut avoir 16 ans, ou l'accord de ses parents.\n\nUn compte par personne, avec une adresse qui vous appartient. Ne donnez votre mot de passe, un code reçu ou le lien qui l'accompagne à personne.\n\nN'envoyez que des fichiers que vous avez le droit d'utiliser.\n\nLe nombre d'analyses est limité à 5 par jour. L'auteur peut changer ce nombre pour un compte, qui en est prévenu. Une limite commune à tous les comptes, 30 par jour plus ce qu'il accorde en plus, protège le serveur : les jours chargés, une analyse peut être refusée plus tôt.\n\nUn compte utilisé pour nuire au service, ou pour contourner ces limites, peut être bloqué ou supprimé.\n\nVous pouvez supprimer votre compte à tout moment, depuis la page « Mon compte ». Gardez une copie de vos résultats : ils sont effacés au bout de 7 jours.",
+  "text": "Il faut avoir 16 ans, ou l'accord de ses parents.\n\nUn compte par personne, avec une adresse qui vous appartient. Ne donnez votre mot de passe, un code reçu ou le lien qui l'accompagne à personne.\n\nN'envoyez que des fichiers que vous avez le droit d'utiliser.\n\nLe nombre d'analyses est limité à 5 par jour. L'auteur peut changer ce nombre pour un compte, qui en est prévenu. Une limite commune à tous les comptes, 30 par jour plus ce qu'il accorde en plus, protège le serveur : les jours chargés, une analyse peut être refusée plus tôt.\n\nUne analyse planifiée compte dans les analyses du jour. Si la limite est atteinte, elle repart la nuit suivante.\n\nUn compte utilisé pour nuire au service, ou pour contourner ces limites, peut être bloqué ou supprimé.\n\nVous pouvez supprimer votre compte à tout moment, depuis la page « Mon compte ». Gardez une copie de vos résultats : ils sont effacés au bout de 7 jours.",
   "questions": [
-   "Quel âge faut-il avoir pour créer un profil ?",
-   "Dois-je partager mon secret avec d’autres ?",
-   "Quel est le quota d'examens quotidien par défaut ?",
-   "Comment l'administrateur peut-il modifier le plafond global ?",
-   "Que se passe-t-il avec mes sorties si j’efface mon profil ?"
+   "Quel âge minimum est requis pour créer un compte?",
+   "Puis-je avoir plusieurs comptes avec le même courriel?",
+   "Combien d’analyses puis-je lancer chaque jour?",
+   "Que se passe-t-il si je dépasse la limite d’analyses?",
+   "Comment récupérer mes résultats avant qu’ils soient supprimés?"
   ],
-  "vectors": "AR/l5Aj1A/3c7ePu+/sI8w0HEPcD6gP48PYP9P4IBPULCwgA/Az9Bw/39BEE+/IeBgMC+fP/8AIV//8AAP4aB/79Cvj+AO//+vwC7gL3/Pb77/P79v4C9gj4FQENAfz9BQUA7woEAAL9BxH2BPz9/vn5AgD4BQT89QIGCgP3AQwBGf7yAfT4+PDm/Pb6/P74DAMKDQIG//fz7gf1+BYNEf4ADvsM/e8M+RQEHggP+gcADgb9A/sB/QvwBQT4Aw0G8+0P/wMOA/r1BRf/A+/z+f369/zs8gkLDe8L9QDy7//7DPP07fEEHvj2EOr+AQX8AP0JBvv7+AoECwT79wr4DPoB5ub06/L1BPP5C/71EfsVFRwJDQ/z7/3nChECCwQAAAX9Bw8I/vj/9f0WBgjjBgUE6f/2/vv0AAD3Cfj3CAUD9PwB8RIGBQgH/fsB8vf/9QYECwb0B/b2/A379gEGAwj77/sPBvAUBhL3+gQAAwgGBAv2BAoGCOT5+QsB9/cO8AMA7QUBBQvn8PAR6AUD+hH6A/oF5v8Q/AL7AgP2DP0VAv0UChP9/RkJBPgS9/cb+PINDBgH/AkYAgf7CP8O+QQB8vfvAfjzA/3x8PX9BPH4+v728PP7//oBFAQA+P79Eff+3gIC/fj6AvIEAPsAA/f1AvwLBPgBCPv9+gDzFAwN/AXe/AcIA+ECAPj9A/r8DeL1CQILC+4G9RD1+u4GAQACBgD7CPMB+Pj3Bw35B/wNEe38+gYEDBP3+fz1AgAX9gL99QIQ+/cQBgUSBu78+fAK9wXx7QHo//v65PflBgYA9/MJCAIBAvwPD/r67BEHAAAB8gAH/f33+g0BCAERAv0I6d0C9vz4+O/w+/IGDvkNEgv+9xT1+AoHAvj99BUDCfYO9Q70AAoP/wEOD/LqDRUNCewBEwHpAwX7//YIDQb98gv7/AoACAD7Aur+/wYL+/r3+O36C/kDBwkC+/f2C/kH8+v0AAMN9PL+8PEPBAUA7v0RAwQDBgT5C+z5CfUB"
+  "vectors": "/B3j5gn2BPra8eft+f0G8wgIEPX+6QH57vYR9/0HAfgMCgn//Q3/BA/y9BAI+PAdBgQD/fQB8AAWAAL/Av0aBAH9Cfr+Au0A+/sD7QP5+fT67/H99fwD9gf7E/8NA/v+BgMC8Q4B/wP+BxD4BP38/fj3Af/3BgX79gIGCgH3AwsHGPz7Eu7qDOnl+f3/+AL2CgUIEQrsCgbz+g719hMLDvr5EfUCAfL/BRYBFQgFBhL6DAkE+AL+CA/1/ATzAAb/B/gMBwQK7+3y/hz9/+7y9AP6/Ab49wgDEPMP/AP39vr7Bvf66/H1FQMEEvMA9QL3+f8CEPD+BgIECPoH/vvwDOsb/fLw6wID4uruBhP5C/gMBA73Fff4/PESAvoBERD3Af8BCgEM//0J+O0GB/H0EgALBP71Bu8GEP4LBv37GAnpBwru8fj6/vD9B+4K+e8A9uAJAP32+AYFBgr59Qb3Cf/49PwEBfMA+A8I+wsG+Pz3APj8+PsH+/7/DAYD9vj67g36+/PxBPjcAO3q8/wHBfQFDO/5/+Xv/vcI7vcF+wkHCAgCBxb29wryCfwaB/kRDfIIDg0P/vkJ8wP8+xQH9QXu9/UCBfcB+hcIDhMLAfz78/sJ7gENAhD9A/z9FPUDE/wC+gT2+//6Avz27/D8A/j5/v/5DPj79AL9B//pAQMEDefy+QD7/OYD/gP8/wry+AUL+AXr9/D+9v3x+fXzEA0ICPHyCwYEEfv6CQ717CIOAAQA/hIF+A4A+/38Axf6AvoK+PMQBQTz//L39hH/9AcA6vbyAgTxChEJ/hH39fz9/wwDEwXuDQgJE+z56gQMBu8HBPr8AP/5C/b6+/QCCwsY5fYG+vvq8vXm+gD3Cgb7AAcGEPkN6fgECAT98gn9/AfvAgIB9AAW8ucI9/D3HATzFwX03/nwBQP/AfsBEQ8MAAruBw0BAQLvAfH+BQv/8Or47Prz//zw+f33CAb8/P0K8gb0AwAB9/79BvIBBO8K9f0K+v36AfsEAgUD/xL+"
+ },
+ {
+  "id": "conditions#règles-des-commentaires",
+  "place": "Conditions d'utilisation",
+  "title": "Règles des commentaires",
+  "url": "/conditions",
+  "page": "/conditions",
+  "ask": "",
+  "text": "Restez poli, et n'écrivez rien de privé sur vous ou sur d'autres. La personne qui partage un résultat peut effacer un commentaire.",
+  "questions": [
+   "Dois-je éviter de publier des infos personnelles?",
+   "Qui peut supprimer un commentaire sur mon résultat?",
+   "Quel ton est attendu dans les commentaires?",
+   "Est-ce que je peux écrire mon adresse dans un commentaire?",
+   "Le partage d’un résultat donne-t-il le droit de modérer les commentaires?"
+  ],
+  "vectors": "+xbz5Ar1//b34gP4BPga9g8fE/Xu9+v3/vMI+Qf4Av8C+/QeD///BQXt/R38BOsQAQ0J9/36/P8K+/YCCAsBAvoPCvYGDQYA+Pr78vf8+P329/7zDQcL6/EJB/EE8fUFBAP5+BUCAvoA/QP9DfEL+P8BAgHy/fIA+Ab79AT9CAAGE+7rEfAM6tvsAQYR/gXrEAITBvQF+/7x7gP3+P/zBAEP9w38AP72Ef/8EggJ8gALA/wEBP73+xMI/gIIAQ0aAgYJ7/AUBv0HC/zlCAb//uz3AvsF+gbu9/gRBvz0/QQLBO7wAggHAwHyCff89v4H9/8H+vn0BwPw9Ar3Agv3APkV/OQE/uUB9gH98QP4APgB/QoBCPkE9v/98AYJ3u//Bf7pIhD3/gsJ8wAV8fECDf0CGgD4/fsC/fD1/v8N/wf8CQX0ExcF/Q3++gL6CwYB+OgC8//3+/bs9PgDEQH3BA4C8AgICgL6BwL6AwL7DeUA+gQE9AD8//0R+vUCAhT8DRTz9QMJ+QbtAfr6+QEMCw4MFxH7BPwI/+sFCyH1E/0CDAcA+xD4C/jzAfcL7gQX/gz/EPcCDQgV/w4DCBPw9PQBBwMPAfkD/fwCDvUWAQvv+hD6Ce/39/r/CPj/BAAQAf8I/gUJAfr2Ag/wE/MIBP8ECfHw+Pv99xfu6P/+AAAFIQXmAer6Bf79BPMD9xMCFhYOAQAM6wrz6/P+CgD+/wH6BA8N/gIQ/AcBHPnzEAIFBwbrAQP6HxP1/wYEDfr29f/67/EFDfn0CP778f8ECvr+9vkJA//j6wQJ6PkB+w7+9QcHBAALAQAE+wER9Ar7BP7/9fcBA/n/CP7tBwkC+eYH+eT8BAUH//MC9P/jEfAgBgv7/vYC5/zvB/UKCwn2Cwj0AwYDCQD78PQC+QTyCAcABw38BfnxCAP6/P8KCAjuAQL7BQUHDfXv/vLoBAMG+AIEA/z6FeL68Qr6CPj68/39/u0I/QL9FxL6/A75B/z8+gz09vb5A/YFAPf98hcX"
  },
  {
   "id": "conditions#règles-de-lapi",
@@ -1587,15 +1689,15 @@
   "url": "/documentation",
   "page": "",
   "ask": "",
-  "text": "POST /v1/sheets avec {\"url\": \"https://docs.google.com/spreadsheets/d/…\"} rend la feuille en CSV, à envoyer ensuite avec POST /v1/jobs. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : 422, code sheet_private. 30 lectures par heure.",
+  "text": "POST /v1/sheets avec {\"url\": \"https://docs.google.com/spreadsheets/d/…\"} rend la feuille en CSV, à envoyer ensuite avec POST /v1/jobs. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : 422, code sheet_private. 30 lectures par heure. La relecture automatique, chaque semaine, se règle depuis un compte, sur le site.",
   "questions": [
-   "Comment transformer une feuille Google en CSV ?",
-   "Dois-je rendre le doc public pour l’importer ?",
-   "Que se passe-t-il si le lien est privé ?",
-   "Y a-t-il une limite de lectures par heure ?",
-   "Quelle requête POST dois-je appeler ?"
+   "Comment obtenir les données d’un tableur en ligne au format CSV ?",
+   "Je peux-je lire un fichier privé ?",
+   "Quel est le quota horaire pour les extractions ?",
+   "Comment programmer une relecture chaque semaine ?",
+   "Quel code d’erreur apparaît si le lien n’est pas public ?"
   ],
-  "vectors": "A/Xf8APh9/MC9Ons7OgO9Az5Au/2BOTv+AYI9fgGCwX5BPIC+wX5BggF5Br18/oP8QT59PwI8voN9/L6/RAF9gEHFgz4//H/CALs+PD++BED8fL7/fcL//n2AQH6CQf0+vkN+ggDAfoDAPkEAQoAAgEI/e8BB/vz/fb3CgP//QQg4/P3/eYCBhL89fTqBQ8NDeYC+v788OH7CPL39QcNCP8L9v/0APr6CADmFPHoAP/+B/H+8f0AAv3vBvD6EAL6Bw0IAvwB/P4A8Pr5/P32EQb17/MH/An5AvX1Av0QCQT99v73Ggz9//0I+QLzBgcNEgYD+wME+f379/4K/wz8CQP2AeAfAA717/fw8AXjAvYd9gP6/QcI+gkE9wYFAQD0/Pb3/AH79BAECOUF8gMKC/fy+vQHCu3+/vf+9fAC/fYJ9wkG//n5ABH08e/59fUPAvv5/BvsCvsWAw/6Af0IAfv49vf7AAL8BRAX8AEIBQAF/gb8+w/zAfnw/fX98fj56wzg7/v2Bvv09QYB//wG+xMAF+/0DPL4Agcb5/cF+w4QDQEAFA4DDBD99yEB+O4N/fnz9wf6BvUPCgkP8v8VCg36EfHs/AL9/Bb7/gL+Awj/AgD5+wsLAwkIFAb+AvcF+wH88RAJ+gwMBAcGBAEFBwfyDP/1+gEI//b///P5+xD/DPns7fzrEgH17/oKAwf4BgEF7AIM9QX37Q/xDwTyEA70FAH9GgYCBAgCABLu+hkC/f/5Bgn8Cwb97ff9/Q3oEgr8BPoE5+YABP/17wID/Pr4AfryEBT78Az2DRP4/vX6AQYECQ//CQsF/PoN//sS+/EL+xEICP33Bvj4CAQEBCQV9vsYBQ/6/AAEAP/6DfL0FxICC/z8BOgFCAAL7APu9AEIEAMD+AX7+eAD9wABCPcD/PLwEO8RG/4C9QbgAwIR+QII+v/t+wADDPr/4gID8AP3+AsEBfcE+Q38/fn9//X+BQP+/wH/CQAE9A/99+4FBgH37Pj8CQAECfQF9AT/"
+  "vectors": "/vvd7wTi+fD87+Ln7usT+Ar4BPD3/ejy+QAN8vUEDQf8/vX//gn4AwcE4Rf5+PsQ8QP69/wK8/8V9/P3/w8G9gIJFwf9/vP9BALx9fX++Aj/8PH4/fcN+vz2BP77Cgj0+/oP+Af/AfsDAf0EAgcDAf0C/vIAC/vy//j6DQP9+wj/9/Hg/t8H9PwD9tf14gUCEvQF9Qv4+fLwBfLx9QwHAfwR+wX6EvL4BgfpEgHw9Q0D8gMG8/bz/QX3DQD2BfoGAhoP/O8GAAwE8hPyAAP+//n99gYD/A3++f4QBgkDAfP79/z3+BDxCgX+BPrwAQgK/AgC9gYBAAUA+wYM+/8EBuMB9+YG9AAA+O0QAP72CewL/A7rBQT5/gL7B/v7+QYNEggAGxAD6QMW/vIk//L1DAkDDfoH/gDtA/YACfIRDfsK/hcE7vr5DAMI9fjy9/79+vn69Pv7BfwMCBQK/wjyAAv1AvwAAv4CDvn5+gMFCBIKCgHlBPn6Avnx+g799vsJHvf//AnqDgr5+Ob5ERH58BEB/v3/BAP79AL9B+z+Bf8EDgEP+xwF6wMQ+foW+AMUA/EMCBcC/AIJBeYGEPkG5wz9Avv//+n3CgQE9fT9CPbvAQrw9f0U9/UB/P349//9AQX//Pv99woODe8H9QEA//D1/gD+DPEDEPcI+PrqCAHs/ubo++8B+wbi8vr5/RINBPsc//UG8gIP9gz9APgHDQTh/gURCfj8+wLr/wEBBv/+9usQ/AsQDg/5Bv8BEgL0GggA9AwI+gn2AwMBBAAF8uoACAH9BBPz/vsH/PEQDA4PCAMA9PX7/f4NAAYBBAr+9e759v8J/fUHCgEVDAAADhgL9vwM/AED8Ozq4fj4EvEEBA7i/g4N8vwG8fMA8voH/gH1CQwK+BcGDPT66/L0DQYA8gTw+wEBFfzxC/3qBP32CxP77vr8AvkA+v746wUGAQYKAQP8Cf7y6QgHAQQH9vz3+AID/v4DEQQTAgH8/e379PX//w0BA/Tt+v/3BAoU"
  },
  {
   "id": "API#fichiers-réunis-colonnes-calculées-objectifs-et-bases",
@@ -2295,6 +2397,57 @@
   "vectors": "+iPp7v/59vLw8PvoAAYR8B8HDwAK8v/y+AQQ+wMKCfoA//8AAgn4FQkB9g359PwHBwf9+/IA9f4m+Ar0AwME+gT+BewD+voD+gzw//sE/AcC8On0BP4P6/f3CvgM/PvtCf0F+Rv6/gcG/A7z+vwM+vL2Afj7+gIC8PsF+wX7DP4SIf7nHQb/Af38A/r5/wQVABT6/wr19v/3GfT7JP8J/AUC9BABBgESDAISDgv3AAkG/wb+BPb+AgMEG/X5CQfwB/H6/PcBA//z9/L+BAIFCf79/v32AP3vAATy7gL97QMF+w3zA+wHBP0J+fr5+g4A7Pr8+/oH+BL5DAzkBAAZ+uci4/0KAfn+7QYB+vntCAIPGwLtFOD9+AcHB/oS/wb69wT+DvYJ/gf68wMS+/0AAf0B//0AEfwBFgcF9gAKFAYB9P/tBvX8A/UHAPr5CQMR//3w8AgBBursAfX8+/r78v4KBPYEAQPz+gQJ7wQGCv3x9gfzAQP3GPEHDfIFCA/77Brf+PnzDej2/P0J/QAI5ggaCwr++PrxChAI9gL1Bff0DvIC/wQCC/r5Cf4D+/j0/ff7BgUB7+oV+gP0BAcOCQrwBPr99fwJ9v8FBgAO+Rj9/P0E/QgD/fP//wH//fjs9gAF/hr4BvPqBv/p8/8C/enr9gAGBvsRAQQH/wvvEP8FEuHsAPcjBQAH7gsHAAkVBPUG+wMT9PP+Ag3g/QcOBg7tBwP9//ER9xXtCfMM8gX9BwP/EQz7Aw0E+QADBfX5CO79+AEO7//9Cwb/DfoK+AD/8gjz8Qfv+goOBQP/6/YEDQD0GfcEBQAIEvf78gj69/f78vr9AQf0BQsA+/r8BfsX8eMB8AIB5Ar96v8JEvAbEhr6Ff/1//f/CfkRBPn3/Q3+AAYQARD6+wQWAf4J/gsb/uj6+vcDHPr3/AAREQAF9QLq9gYF//0F9fP8BfkGCQEE+wUKDfL4AfrvCPfz8wP2/vcK/Qn6BfQBBvQAC/3+9/3+BAAIBfoH/fYQARb8"
  },
  {
+  "id": "01-PRD#f37-partager-et-être-prévenu",
+  "place": "Exigences produit",
+  "title": "Partager et être prévenu",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "Ajouté le 28 décembre 2026. C'est le cinquième lot de la liste des cinquante.\n\n- Être prévenu : un e-mail quand l'analyse est prête, seulement après un accord explicite. Il ne dit rien du fichier, pas même son nom. Un lien l'arrête.\n- Rappel : deux jours au plus avant l'effacement, un seul avis par personne, dans son espace et par e-mail si elle l'a accepté.\n- Image résumé : l'essentiel d'un résultat sur une image à envoyer dans une conversation. Elle est dessinée dans le navigateur.\n- Commentaires : sur un résultat partagé, si la personne qui partage l'a permis. 50 au plus, effacés avec l'analyse.\n- Planifier : une feuille Google Sheets relue et analysée chaque semaine. 3 planifications par compte. Chaque passage compte dans les analyses du jour.\n- Annonces : le propriétaire écrit aux inscrits depuis « Messages », après un essai vers sa propre adresse. Chacun reçoit son e-mail, avec un lien de désinscription.",
+  "questions": [
+   "Comment être averti quand mon analyse est terminée ?",
+   "Je veux recevoir un rappel avant la suppression, c’est possible ?",
+   "Est-ce qu’on peut partager un aperçu visuel du résultat ?",
+   "Combien de commentaires sont autorisés sur un partage ?",
+   "Puis-je planifier plusieurs analyses hebdomadaires par compte ?"
+  ],
+  "vectors": "/yLp4Afn+/Ph7vHw8AIV9xUQDv37AOz6//MI/PwKEwUE/wMHBg/5BAT36g8B6vIQ/QD6BvcIAPwh+w37BQYNAgMBDPn7//4B+vgA8wUK9v8B6PL29vkE8fj5Df4EBwf4A/v/8RH/9//7BQb6/f8A+QT2APb6/AL++AkDCfr2/QoFFvP/Ew8J8ef4+N3qFRz49vYYCADr9vL48gUDAuj2/goACAf0+vQLDuX+6RnzAQr9A/kF/A4C9QEFFPcFBAj4EfYICAEV/P4CAQD3/RD8AQD5/QUC9APzAPn4/P8C8wMQ/gICFAMDAgAJ+QP2AP/4+fgG/AIC+fQLBAIC6/kF+v4X0ugG+/wF9/gE8BX6/gj7Dg8TCwEI/AMF/An45wXy+v39Ff0ZAgAJ9/AP+uPwD/sCBw/z8f75Aun//PsCCwkNBQDy+ATx5//4DuwCBQgA9P/w/AIG9fT1+gUJBQAMAPUP9gL6+gH0+fL/8ggE9/X9+gX6/f8DAPsJ/gAN/P8BCgja8A3/BOYU5hvr7AgODgvzBQgJBfDx/voA/gLzCAcK//DtBQX9Au/96wUB7+8O7f0OFvQOAOkP9Q39CgkDBfMDAP/4AvwJBfwE//f7Be3++gb79/T8/frrAAQE/PQA/wH1BPwA7f4RCgAE8fcB9AIF9/v6APj5CAsDAv72CQkDLAD3APQL+Ofz//wH9hH2BhQQCQ3+7Pn27gv79wQU+AMIAAgDFQfxBef5+hT/5hP79/0BA///BBT+/A4ABfj79gUDBP0MBQf3AwEC8/Tz9wX4D+kI+Qrw+gb++QcD+gMADP30Cv///wATCef68g8K+AIFBfUC+gLwCfP8D/oGEDESAfMC7gjz5u/wBgQABgQA8wn//ffpBfT4ChD6AvwE9gH8CvcO6+/8APcC//zyCP4ECwYDGP//EAD9+wIHGfgGBQ4F//rv+vgHCPMVBvb0/+z5EfX8BAAMCQLz+RH+Bw3/BgUQ9v0C8BAADAD8A/zx8vsC8hAO8AMOCQH+9wIC"
+ },
+ {
+  "id": "01-PRD#f38-un-site-pour-plus-de-monde",
+  "place": "Exigences produit",
+  "title": "Un site pour plus de monde",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "- Anglais : l'accueil, l'étude de cas, la documentation, le contact et l'état du service, sous /en. La démo, l'application, l'assistant et les pages légales restent en français, et le site le dit.\n- Application : le site s'installe sur un téléphone ou un ordinateur. Sans réseau, il le dit ; rien n'est gardé pour être lu hors ligne.\n- Économie de données : ni dessin 3D, ni animation, ni police à charger.\n- Au doigt : glisser d'une partie du résultat à la suivante.\n- Vidéo : soixante secondes de vraie démo, chargées seulement au clic, avec sous-titres et texte.",
+  "questions": [
+   "Le site propose-t-il une version anglaise ?",
+   "Est-ce que l’application fonctionne sans connexion ?",
+   "Quelles ressources sont évitées pour économiser la bande ?",
+   "Comment passer d’un résultat à l’autre avec le doigt ?",
+   "Quand la démo vidéo se charge-t-elle ?"
+  ],
+  "vectors": "Cwru2QLw8O7sCurc6fQX6Rn3Dev39fPw/vkA9PAEAfcK+ev3AQMFBQbz9QoD/gP0BQT+/vf/9fYe8QP8BQgIAQcGFQMC+v0ECwT9+Pb7+Af6+PcA+wIG/ADwEQr+9/zy/PcH+Qn89fsFAxD99/8K+/wE9v0A/wH29AYJ/Pv9CQ8JDADx//j57/D39+3/AQjwAPkW+PEN6/oN8PEAEgDn//UL+P7++AP1A+T/CPgHCPgWBPz/9BAJAw/k7ekTAQTwBw0HFAn1/u8L+vf2B/L2+xH7AQP9+/3zCgEB8/n+7+z+8wjzAwEHBvX0AQIBEQP+/gb3Bv8V+wzt/wkF/AoN/vcd4OEF8vjz8gbq6/YFDPwI8fr9+QX79fQRCPD06xT0GQn3//ACEAL4+vAIAwkL9fsM8QH1/v31F/IGAPj+/PsG9A8EAAr2D/IGCAcIAAcGCPz8//ECDfsAAQ0IAv8J8ff3B/0K/vwM9/cVAfj7/+n6+vr68fH9/PQADPgCAwUJ+/n17w0NCvPr8OD9/QUGDf8S/f776fgi/v31BvsYBRAAAPEEFBD94QH89/D+BPcKFgvuCPD8C/QD/u3+/gT99/4L/gD3+e32AAL/9QIE++vk+gEG/QMEDfn39foL/voHDRELCQP5+AcWDwcB+Af0/QQTA/v9AQD3/QP6AwcACP3zCOIG/wEK9e8AA/b08gHnCPnz6esADuIQ+/8T9wf5DQTu9e0JBAP/A/DyBvv99xEG9gsLBQP0+AP2Bev5BPoM/goQ9g78/Qb8B/0BAxT4/PLx/+X6/gjyC/EFCwv+BO37//fzEA/4CQcI9AD8/wPwBP79Afz+7gECBwD99PkeA+gR+Pj09vkNDPL91/H1+gUIBRHuBvwK9AoP8gTj/QfyBfID+wn7/hgC+v34/+8P/PcJAgkA/vT9BPD9/wgJBwnz/fcWBQb17hMS+gP8/PEIBu/9Aej/CAYK8gAYAQH5/w4EC/wIBPcEGwcA+Oz6EAD5+PYF+gH5BwP/Avr8AfIK"
+ },
+ {
+  "id": "01-PRD#f39-confiance",
+  "place": "Exigences produit",
+  "title": "Confiance",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "- État du service : ce qui marche en ce moment, et les contrôles des 30 derniers jours, ratés compris.\n- Double vérification : le propriétaire peut exiger, après son mot de passe, un code de son téléphone. Huit codes de secours servent une fois chacun.",
+  "questions": [
+   "Où voir l’état actuel du service ?",
+   "Quel historique de contrôles est affiché ?",
+   "Comment activer la vérification en deux étapes ?",
+   "Combien de codes de secours sont disponibles ?",
+   "Les codes de secours peuvent-ils être réutilisés ?"
+  ],
+  "vectors": "DhPf8PLuAQQB8+jyBf8N8RAKBvsB8AX7/AUB+PH+Ef8FBvz68gwFBgj0/AgL8vIIAfz+9O0C9QEUDfv3/fQZBRQCFPYD8/P79gLq4wP8+QMEAezuBQz/9gHsIQcDAfkFBQoE/wv1AAABBBAHBPH//e/z/Pv48gX5+fgEAwL4BQDkDuADA/YC7fQA4OHyDw8JC/gA//AUCg4ICfPw9QgKCwjyBPYNEPUA/uwVAA7w/ATvBf4B7/38//oKEfv59/oACQL/+gj86f0FBvH78PX//gIM+fv07Pz/AvoPCgQXBhH99vz0Dv0KAfv0CgMKDPn8BAsJ+AAAAQH8BAUCA/4G8w4Y9O8P6wb7AgP+8v4DDfgC9vf18gYP/fv24f3y5wMO/AD5/f7/Av4O7/8GEfwE/+rtC/zrEv/w+hf++g73DA/1+/74EPnz//0V8e8DC//8/PfuBAD94+z0BgwJBAIKCPf/BwL7AvwNDwYK/Pz3/Ozp/Q0LBgQC8QcI/wn+//8GJBXi+QwEBvnz+PX89f4b+gj5BQ0G/vf4AxbzCfz5EQ8EAQoG+vf5CO4CCwAFAQT7CvsRG/D17gQT/QL4Bvz8BAwAF/YBDPcJBhDz6xb3/REQBgcI/Pr98QnyAf8IAgb+BP8G+wPz8RTw+/799vMGC/T0AAj36P4D/Pr3+/7z/gURBO4A/N8B//H12/UC7Ab0AgcNCQrx9Pb9BxH49fj++AYE8gv6EvH5/vkD9Afz7xQC8f789vb5/AoE7gL59Qf1DQD+9/Xw7fvjB//z9vkJ+AENBPkDBgQOCO8S/AUO9goGCgIBAO4D8w8FDAT1/v7//fTo/gEODPf0BPoGFAkDAP/t8QUF6P39+//a+AX5BfP/FAb4AeL6AAUJDvgD++sEAAPmDO4N+v32/vn5/uj4/gf2BPrq9/f2AwLp+gTzDPsO+QL4+vfw+/j6+fPw+Q4B/QoB+RII9QsE7BH9EgQCEgMMAgb+7f75CvoODPkD/fkC9ukA+goK9AH4AgEHGQX/"
+ },
+ {
   "id": "01-PRD#6-place-de-lia",
   "place": "Exigences produit",
   "title": "Place de l'IA",
@@ -2743,15 +2896,15 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "POST /v1/followups, GET /v1/followups, DELETE /v1/followups/{id} : Suivre une décision, lister ses suivis, en arrêter un\nPOST /v1/jobs/{id}/rows : Les lignes derrière un chiffre, et ce chiffre recalculé (section 6.7)\nPOST /v1/jobs/{id}/followups : Mesurer les décisions suivies avec cette analyse\nPOST /v1/google : Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur\n/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions\nPOST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\nPOST /v1/jobs/{id}/formulas : Essayer des colonnes calculées, sans rien enregistrer\nPOST /v1/jobs/{id}/rerun : Refaire une analyse terminée avec d'autres réponses\nGET, POST /v1/goals, DELETE /v1/goals/{id} : Lister, fixer ou retirer un objectif\nPOST /v1/postgres/tables, POST /v1/postgres/table : Lister les tables d'une base, puis en lire une, rendue en CSV",
+  "text": "POST /v1/followups, GET /v1/followups, DELETE /v1/followups/{id} : Suivre une décision, lister ses suivis, en arrêter un\nPOST /v1/jobs/{id}/rows : Les lignes derrière un chiffre, et ce chiffre recalculé (section 6.7)\nPOST /v1/jobs/{id}/followups : Mesurer les décisions suivies avec cette analyse\nPOST /v1/google : Ouvrir une session avec une adresse vérifiée par Google : seul le serveur du site peut l'appeler, le relais la refuse au navigateur\n/v1/passkeys, /v1/entry, DELETE /v1/sessions : Clés d'accès, ce qui ouvre le compte, fermeture des autres sessions\nPOST /v1/sheets : Lire une feuille Google Sheets publique, rendue en CSV\nPOST /v1/jobs/{id}/formulas : Essayer des colonnes calculées, sans rien enregistrer\nPOST /v1/jobs/{id}/rerun : Refaire une analyse terminée avec d'autres réponses\nGET, POST /v1/goals, DELETE /v1/goals/{id} : Lister, fixer ou retirer un objectif\nGET, POST /v1/schedules, POST /v1/schedules/{id}/pause, DELETE /v1/schedules/{id} : Lister, créer, suspendre ou retirer une analyse planifiée",
   "questions": [
-   "How can I add a follow-up entry for a decision?",
-   "Which route lets me upload rows to a job and recalculate its total?",
-   "Is there an endpoint to test calculated columns without saving them?",
-   "How do I trigger a re-run of a completed analysis with new answers?",
-   "Where can I list all tables from a PostgreSQL database as CSV?"
+   "Which endpoint lists all follow-up records?",
+   "How to add new rows to an existing job result?",
+   "Is there an API to rerun a completed analysis with new inputs?",
+   "What call opens a Google-verified session and why is it server-only?",
+   "How to pause a scheduled analysis via the API?"
   ],
-  "vectors": "GP7U5A/u+fMF8/LW+fQW+/b4CwH4/+/5/g8B7fPsAvX9+vX8/QDzAQwA7xQB5ggT9gEE//YC7P0O+/Pz/gYE+gADDAD0D/cMBQH1+gD8/Q387PcQ+gcABv/6AfcDAgD3/AUFAwAC+/76AAj7/fUH8/79+/r1Bvjx+QD8/QD3Bg32JtX0D/MEA/bz/OEF9/bq8/wJ//77A/wDEfUN8vgG+/4I/voBBwH29fD/BwT5DQj2/AgAAPYDBwH27fT1Ae0C7AHnBw4J+O0MBf0MFvsT+AHy+Af/AA/6CgEA9QEC+QH3Afv/BuoAB/YC9wD7AgUT9vT48wUA7wIBAP/qAP4NAvby5QcP7w0VA//k1xELC/npB/Pq8+/2AgESDwTzBQj/B+0AAAAP6QDsAO37BQD9+/EM+AD//gkKCA75AggU/fsB+Qr2C/wBEvsH/PPyCf8BAgL4BPv4+wkL+/j2/Q73/vYI8Pb3+PoU9QsAAf0LAgAE7/oB9Qb/7gMGCQb/BgoHEwDc+QDqAfwGAd/s9PwDBwDqBQD+5u/2ABcCEvYX+/gC9fMFBQX3Cff7CQH06/sVAO///PrxBvb6Cgn9CgH6+QYJB/sDDP7y+fr17RL1D/n8/fn6+/QGBfv9/vcDCv8BDvYF7gv29RD8CfgA+PUbA/7u9vf3+gD7BBIA+/X3Cwbw+/HyGPbwAPcY9+EADh3t6BESBgL1+fAL8/v3Bvr0Bff07w/1Fv0R6e73CRnsFvoJ9/8GBgT5/gED/fj/Bf7yCO35/gYDBgXsAPb6BwQJBQLr+gAIBfT1CQT9AA708/8DAwD8+wX5Bez+9gb4AgMB+gLxCPkG8QMBA/0B+vwI/yHu/vMK2hPv+fzv5/H6BQwK+wPyBPXyCfYF+frpC/7x8PoJA/kF7uwJD+4G/Oj/B/j37ADz8/0D+AAM/e4G9fn8Egz9+w31Cvv0D/kIBwIH6/D9CgkEEfz7BwkF+QYHA/j8AwL+EQESAg0BAPH6CgH8AgYAAQf7BwD3Awr/AP8R"
+  "vectors": "FADR5w7u9PAE8/HX+fMU+fT3CwH2/vH6+hAB8PPpAfgA+fT+///0AwwB8hMC6AgT9wUFAfcC7/0T+vLzAgQG+wEBC/71D/gICAHz/f/5+Q797PgO+Qb+CP75//UGBP/3/wYDAgIA+P/4AAb+/PgF8P76+vz0Avjw+wH7+f/4BA30EvHoD+b7//gC+OX/Cw7y+fn8+O7/7gAJ/g8F/RP9Bu/+8PcHCPb++Pz5CgHqABn96gP85gMA9/0N9wHs+vECBQAL+A4I7fIQ+g0CDvLxCu/h+wkBAwYI9fUcC/MDCwP/APb+Cg8ACPoGAv77B/0H/Pn8+/b6+vkIB/r4AfwDEfcU3Owc8/gN8PXe1wgLA/L8A/MH+wL7+QUKAArnDgIE/QL39f0B4gH9//EF+wj//PkRBQr98gv8//8EAfMT6fgD/v/vEAr6+PTzAwEB//v49fz0CAj//Pn49wQEBvv+AfTx+vT8+vsK+w4A/foFAvwB+fX2AA39+Pn7BxL28wsK+vzu9B39BvXlEPHs/Acl8t8RDR3/9PAOCAkO+wP8/Ab79O4C9hT2DfHu8wMV7//6CfkBCPkIAvMHBBL0/RHwBQXw+vcECPcD+gYB+/UBAwEB9fwFDvn1AAAH9QER+QoIAQT++vkF8gUA/wAOAQUGAwDz9P7//fH9AAb6APP4+wPg//bo++H7+wnx4N8G/AcAAAENAPYRAuYK/QsB+PT/8Pr67w/9AfYO9gj1DQ/wCA/0CfP+/P/+C/zw+gbx8/oCEfMSEAEX7Ov7AhD6AfL3CA8H/Pz1D/0K//v+C/8A/QL8/O8GCgAF//n88v/x/QP8+QkJ/PoJ+wECAAED8wL+BPAF5/rv9frm/hQA8+wWG+EAEgoXBPbiCPoHBvjy7ukG/vX1DPUK+wzp7/b1Eez6AwMDAAME/QgCGP0I+P0F/vwK/QP6/Q3v7vUA/Qz8CAIAB/QJBgH09gX3CQIFDAcH9///+gYJBukCBAcCBPn++/nu+/7///n19/8F+ff2AfcD"
  },
  {
   "id": "02-TRD#7-api~5",
@@ -2760,15 +2913,32 @@
   "url": "",
   "page": "",
   "ask": "",
+  "text": "GET, POST /v1/jobs/{id}/comments, DELETE /v1/jobs/{id}/comments/{id} ; POST /v1/shared/comments : Commentaires d'un résultat partagé ; le dernier vient du relais\nGET, POST /v1/mailings, DELETE /v1/mailings/{id} : Annonces aux inscrits (propriétaire) ; les lots partent par le serveur du site\nGET /v1/second-factor, POST …/start, /confirm, /stop, POST /v1/session/second : Double vérification du propriétaire\nGET /v1/status ; POST /v1/maintenance/checks, /v1/maintenance/schedules : État du service ; contrôles et planifications, appelés par GitHub Actions\nPOST /v1/postgres/tables, POST /v1/postgres/table : Lister les tables d'une base, puis en lire une, rendue en CSV",
+  "questions": [
+   "Comment ajouter un commentaire à un résultat partagé ?",
+   "Quelle méthode sert à supprimer un mailing ?",
+   "Comment obtenir l’état du service via l’API ?",
+   "Quelle route permet de lister les tables d’une base de données ?",
+   "Les contrôles de maintenance sont-ils lancés par GitHub ?"
+  ],
+  "vectors": "FArc3gbv9/EM8fbU/fgS/P34Egn1CfX4BxYB8+r2DPD5/vP6AAX9DAr+/ggC5AT/8/sABvID8/oM7/Tz/Qj49/wFDg34Cv0PB/vv+wYA+gz/9v8P/wPz/Pz9A/UG/wP3/wIIBf0EAAb9/w/7AvAM9AME/AHw9QP1+P3+AATxBQvvLOTgBfL9/Pf2AfL6+gPwCgcR/gEI8+3+8/b///4KBPoM7wMS/QL49fT3DPz+/w7/BxQI9fr6/RHs+/4BCvb+8wXyAQEOBAz+8fkG/gT2+/zlD+0A+w/5+wEJ+Qn/+P8N9fX7DwgAAw4I9/cD9hb0BQAGAfv79gAAEv3z+fMVCwYF4ejx/Oz88fzuDh7nFwcE8/r9Du/9+PcRC/7//u0TAf3sDv717g76/PkQ7/cBA/YSCQD18PYB+vr4+gAGCwQO/wz2+g0E6RIE+QMEAxT29/PzBO72AvD68Pj+CAED/BgC/AQSA/oEBfz8Avz0Av/6+AX2Bgf9AfAD8wYC/gMJ6Q/07P76EOvmBO7f+gYT+Qj+ExcDGAIA9xsJ9e8EBPj9+fLw9RME/vjlAwcA/AX8/fj/9erv7Qf+AgIK9fLqBwwCBPwBAuj++wf1+vPw/PwECvXzAez3/AwG/v8BEQME9Pz0/QX58wEG9goHBwb7AvwI/vcC9fwA/fsEAvz+APkI+OnbAvkA9u7++OMA7xT5/vj63fz44wHsBBDz5hX39Pf9/vb9CPTx9wL3Dvr49QcM/fz09Pn36gEACRH2AAH99wgN/AAJAREO/QH2GQ0CBP327goD/gcC/wQH/AARDAD2AwAC/w0CDAQGDwD1/AD4+fYB+/AH9fsE+vgMAv//CBcE7eQS6+UR+/7u+fsTBPr58fb77Q4N5v8CC/Ll+AD8AQ3m+PQHCwD38/f+B+4T6vj5+wvvBgP4E+v+8vj7FgT/+gP97AEDBgEK+fcFA/wA9gEEAwLx8fjz//37/AsHDggAAfT3+P8KBwoR/v4BBvgD/P4G9PoE+gn++QAO//YM"
+ },
+ {
+  "id": "02-TRD#7-api~6",
+  "place": "Choix techniques",
+  "title": "API",
+  "url": "",
+  "page": "",
+  "ask": "",
   "text": "- États d'une tâche : queued, running, awaiting_review, completed, failed, expired.\n- Attente : avec awaiting_review, le champ waiting_for précise ce qui est attendu : sheet, assembly, types ou corrections.\n- Double envoi : l'en-tête Idempotency-Key renvoie la tâche existante.\n- Erreurs : format unique avec code, message lisible et identifiant de requête.\n- Filtres : seuls les colonnes et opérateurs connus sont acceptés, valeurs passées en paramètres. Aucun SQL libre.",
   "questions": [
-   "Quels sont les statuts possibles d’une tâche ?",
-   "Si une tâche attend une feuille, où est indiqué quoi ?",
-   "Comment éviter d’envoyer deux fois la même requête ?",
-   "Quel format d’erreur renvoie l’API ?",
-   "Peut-on filtrer avec n’importe quel SQL ?"
+   "Quels statuts peut prendre une tâche ?",
+   "Comment savoir ce qui est attendu pendant l’attente ?",
+   "Comment éviter la création d’une tâche en double ?",
+   "Quel format ont les messages d’erreur renvoyés ?",
+   "Est-il possible d’utiliser du SQL libre dans les filtres ?"
   ],
-  "vectors": "KBnf8Q/5BfXx/fT6+v8L/wQMFPz4+vX+9QYDBPb3C/8LAQf/7w/vCQ346gwT+PMSDgT8A+kDAfktAf4BCQYB+QMEDv4GBe/69/79+wP9/wn88/T4AOsB+vfsCvwGCgb4/gEKAgT+/BIHCA35CvH98/r9/fgB9P0F9/35AwL5BwYPGef2BPUI8gkS/xkOBP0KBvQA7v3w+Rr09gns5g4HDxDxDwHmA/cSAv7wCQAH9gf8Dg4A9fr1Bxj77wX7B+70+wYMAQP6AwP3CPgA+vL3/fn/7Aby6P33Cfb78QAPBf0EBQsA8/r7EAUFCPQL9/r29AIC+gEBAv0A+AMFBvcDEfEl2PgW9gME/AQGDwIACgEF8gbuAf/2C+X4//LyAhcGCPsLBu76+fzv+t8P/gMAE/4JFv/9BvwAFgAFAQkF//MABQYDDe/8/Pn38Pb2Cvr+/+z3+PLfCfr77/f7/woKAfgBCgEL9ggJBAD7Bfn7APr2/QH+Af0FAgH7/wkI8/gIAiHnCAYD/fn58/X/DfoH+gciDAEU8wgG6Qb6APf9AvwLB/0BAggGAggF3QT1/AAQBwUBAvX57wMZ9QDzF/ASCQf8BvjxBPjw/Av97QX0+wH09vTrDusC9gDyCfz99ArvAvwEAgX9BP/78hL1CAT09f0F++v49P8S9vr4BwL7/v0WCvrxDhIO8fjx/d0C9hoB+BsO+gkCBAP4E/kE/+cB/gT/7g4ICPYOBPnjAfnwBwQN/gLx+Pr5/x38AwMB+PgDAg0F8OcE9PD9A/n99/T9BgP9/vkJ6wYC9Ov/9wz9AOT+AvoJ+f7+CQ4BCv0F//P9AP789Av4/AT37AcC+gMHDRPi7+QH3gLw/PT2/Q3qA/f34AMCBwb33OYM+Qn49gH7DgIN/PcD/vURAfkCAPj/AxMDBfX2BfACBPYMCfn1AgL2/QYDBwf4Av37/focAQr79OsN9gv3AQICAvj6A/v7A//19/b88QATDQkI/gUECwUA7AgABQIADP7z9vsJAw39"
+  "vectors": "KBnf8Q/5BfXx/fT6+v8L/wQMFPz4+vX+9QYDBPb3C/8LAQf/7w/vCQ346gwT+PMSDgT8A+kDAfktAf4BCQYB+QMEDv4GBe/69/79+wP9/wn88/T4AOsB+vfsCvwGCgb4/gEKAgT+/BIHCA35CvH98/r9/fgB9P0F9/35AwL5BwYFF+L2CPUN8gIR/REO/vwNBPf/8f7zAhfs9Qns5Q8KCRDzEP7m/fUWAf7vDPsH9Q39EBAB/vbzCRX+8wX0B/L2/wMJ/wD2BQb2BPf/+/T3+fr76QHu6AP0Bvj88QEO//4BBwwB+fj6DwIBBPAJ9vP1+gQC/AH9Af//+QMBBvQGFRAM3P8IGv744Aby+u8D/QwGBxYI+AABBP/zDxEP7wcDBRcQ8vgX8v/29wr4AgP/FQsK8wvwCgkFFP0K9hAN9P4CABoK/u7r+/kCAAoBEQP46AkN/w3v+wP9+wgK/AMHA/r+BPoGC/4F9fwI9Az9+wb9/gby/f0AAgER+gAE+foE+hLT+fcAAgr6AfYLB//99QT9CgAA/AUF7/D08+4NAx0OARL77foDBgUG4iL8EA8KBBUHCvj5/wMZ8ezyCwn9+f78AvgBBf729Qv28fsB+vL++f3u9Of++P3u//sABgf/Bwf+DP73/Q0E/hH+AfT79PT7+wIF/gsIAfj/B/b4BQjvAf3o+QbzAQnt7+cQ9RAPCyUO9Av5+fv9Fez4CPcF/AUA8hMJEv4SBgTwBgTlBQgH/gXz+AD3+iH//vz//AAH+gYK7+oHAP0GDgIB7gb4DATw+PME9v4I+OYK/wr/APD++/gA/v3+BfX4BP8K/wHyDfn39g/9Agny8/8J/f8CBRP+7eP45PHl//Dz+QH2CPf+6wT4+/7i4/IECAHv+QUADAUE/AYDCvUJ/+kPAvz4/f4PAfbr+vz4EOn/B/b6DgH8/xYJ+RQA+QQE/QsJ+AP1+OwD/vv0CPb6/QUACQUG8/gOCAQL9AEO/PwW+fb3A/X68gEDBPgBBf/29fsSBQ0K"
  },
  {
   "id": "02-TRD#exécution-des-tâches",
@@ -3179,6 +3349,74 @@
   "vectors": "DhLg6QPp++/v+/f39vca+AwSCvgH9Pj/8PwD/Af2/vcGAgL79Q74BwTu8BYM/fYHBPz9/OME7fUkBAgK9QQW+Qr+C/f2/PP8+v4F+Qb8AQ0G7/b5+gIE8f8ADgP5Aw3x+/D99wUV+Q8M/gz2/vcH//jy/vP/+PwD8PsGA/35/gv7BubhAfMB9+4B6t/v8AD/Dfz+7QMB9v/xBg358wwF7QUT+/X0Ggzu9fP1FgsDCgAPAev67/b0+QT8BBTx/QX4BAAN8v4N/RP/+AP+HAD7CQAD+/75CgIDAf4XCfcIBgb69AEACQ8ICAX1Fv75Avz0/v39+fz6/wAC9hH+9wP9AfME6ffq6wwR9AAB/w4IDvoVGRD4Ae4G2f4C+vTy7gABCwYQAuwSBgsB+gAVBuv8Bgf/AQbv//n6CAT9/wUICQn/5wLq6gYD/f0K/gfxA/0TB/oC+wAJCPz7AQsDAgAR+vkA9vj6AvkIBAcY/P74CP8F9iD3/fr3EvwECgQBAQT35QPk+vX69gDm/Ano+vUQ9P77/98P4vP4APME9esCAwsI+AEQ8wX47gkN9QwP/fsYCfsCEwYGAe8Q/f8BARAR7v8MBf7vB/4J9wb/9/4F/fL2//Hv/AUE9gYHE/0EBQL7Cvv3+f4IAP8T9/7vAfkFBe/+/O329Pz++/0FEAIB+wELEdfzAer46usI+fn2BRwABg/15ff8+gb2BAHr+uz9+AsA9fL9Dgby/O8FDQsIAwMQCuv89PwO7Bb/AQn7Cw71DAf8+vT8+gH8AwYJEvwC8gTz/P35AQH2+/gU9QH+DvH7+fQBBA3/F/vzFwEC/AD5AfL8/f/8AP3y/wX5A/b+BjUP7QIV+wn97QwI/fsCAw8UBvcI/AL8+/n69vr/9wb87w/v8+kH9wkV8AMWBAnzCAQPBvj7Afb2EBEJBvsNChX88wH8/vz39wL6Avr+BBH28PEE+fz+/fn1+g0B+AwGA/8J+gcHCPAZCgII8wD+/vfvAwoS+vYN/Qbx/AEFAPQB"
  },
  {
+  "id": "02-TRD#e-mails-planifications-et-annonces",
+  "place": "Choix techniques",
+  "title": "E-mails, planifications et annonces",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "- Qui envoie : Railway n'ouvre pas de liaison vers une messagerie. L'API écrit la lettre en base, puis appelle /api/courrier sur le site avec RELAY_SECRET. Trois essais sur deux jours, puis abandon.\n- Plafonds : la boîte gratuite sert à tout. 200 codes, 150 lettres et 100 annonces par jour au plus.\n- Contenu : ni nom de fichier, ni objectif, ni résultat. Le lien demande de se connecter.\n- Planifier : GitHub Actions appelle l'API chaque nuit, après la purge, et recommence tant qu'il reste des feuilles dues. 60 planifications en tout. Une feuille illisible trois semaines de suite, ou 60 jours sans visite, suspendent la planification, et un avis le dit.\n- Lien gardé : chiffré avec une clé du serveur. Seuls les liens Google Sheets sont acceptés : garder les identifiants d'une base serait plus risqué.\n- Annonces : par lots de 5. Chaque inscrit est marqué avant l'envoi : une page rechargée ne lui écrit pas deux fois. Les adresses ne vont jamais au navigateur.",
+  "questions": [
+   "Qui gère l’envoi des courriels sur le site ?",
+   "Quel est le plafond quotidien pour les lettres et annonces ?",
+   "Que contient le corps du message envoyé (nom de fichier, objectif…) ?",
+   "Comment les planifications nocturnes sont-elles déclenchées ?",
+   "Pourquoi seuls les liens Google Sheets sont acceptés ?"
+  ],
+  "vectors": "BwXc7ALr+/fk9fLm/gAi+wsSCvj1BOr79wAX/PUI/gMGAgH9+hL7AQDw5Rb/7PkNBvv5+/UA+AEhAgAB/wYTAwsFD/n2+fb1/gL6+wYA8AwA6/f4//MA9vj3DQH4DQr2AfsC/AL+/AIAAwYEBAMC+gL5AO/8/AT78AMDFPz3AgcKB/r8CQYE/fTo8wcL9Rj/FA4BBQwcA+buBfvxBxML6vf2AgAFBP/2BurxBv/yDAMJCgHz8/TwCyLxCQEHAxMC8AUP8ebpCPL8AgbxAgv2Bwf0Bwf+9QD5+fYK/vsC+/D58QL+AADyCP8FAQEQCgn3Af78+Qbz//vyCQwDBPn99gcDBOTz9wYA3QcC8vf2BfYC8QDy/P3k/wDjDvj4+gABABACCgcS++4F8wgJA+/2BQj++/IQEvcFEhX89QQEEA35Dwv+Cf8E/g0K9gH38vf68Pv/9P3//gL1/Q36//wIB/zu8+vuAQPo9u/2AADtA/4L/ATs/v8D//4HDAgH8xkB9P/07Ajv9QTy7+sM+QMK/CIG+QIB8/cBAwIFAAL8DvcO+gME8v/zD/sK7g7//fYMEPEKAO8A5fMc/A4ECAYDBAH0//Dm7Qv9Afv+/ez/9/j57fP7/O4JBwHsHQP+DP799PkDCwQF9QUH+/vzBAkG8wsAA+79AwMF6QkKDgD49QAA9f4F/Qz6BP0A7xLw7/z67QoICtv47hb69gD++RHwBv33Cwb0/Pj19/rtBRnz5PX1//sQ/wMA7gMZ8PQJAxkAEwDq///6/gMMAQfzAfv4A/j69A39Bv8B8wv79wEPCAEIAP4OBen7DQAKAwkCBf/v/+oF/fwQGQn9AAwCA/0BBA4Q6QgD+Pbx9P/mB/P8HP37AQT0+fzw8/L6EvMKFfT98Azx+/gTCQEK8OoOAfHoCPH2/AXu//gDG/oACesABxUDCw4SCfry/AX7+wwE+P0AE/r2+wX4APHy8AkF/QAL8/r3BgD8Af78+Ab6/PcEBQH7+v0BCALt8PL68Qv1CQsL"
+ },
+ {
+  "id": "02-TRD#double-vérification",
+  "place": "Choix techniques",
+  "title": "Double vérification",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "- Code : TOTP (RFC 6238), une période de 30 secondes, une d'écart acceptée. Un code déjà utilisé est refusé.\n- Ordre : le mot de passe juste ne donne pas de session, mais un ticket de 5 minutes. Le code ouvre la session. Clé d'accès, elle, vaut déjà deux preuves et n'en demande pas d'autre.\n- Stockage : secret chiffré avec une clé du serveur, codes de secours hachés, 8 codes faux en 15 minutes au plus.\n- Téléphone perdu : un code de secours, puis uv run --env-file .env.production tamis-admin sans-double-verification.",
+  "questions": [
+   "Quel type de code est utilisé pour la double vérification ?",
+   "Combien de temps le ticket reste valable après le mot de passe ?",
+   "Comment les secrets et codes de secours sont-ils protégés ?",
+   "Combien de codes de secours peuvent être générés en 15 minutes ?",
+   "Que faire si le téléphone est perdu ?"
+  ],
+  "vectors": "BQLS6/Ps/P3+99zm/PMM9QUEFP8F+Pv2AAcB/vDuE/gI/f4D9gv4Cwf48gwN8PoXAf4A9fL/7/UL+u0A//gV+RYBEwT48uX78PoL6fr3/AQBAvz3+gEIAvvzDwIHAAj5/wID9wX//wQECg78/fb+/Pb2+vsB+/8B9wL7B/f5+wgKGuDx+vD9+gDp8OL5+QHoAeUG/wXv9+n3FOfy6wIRCwD+6wUBAfwVA/n8BgcI//z6BPcJ8vv37A3+9PsI9QP9AAQWBvzu9Qn7BPnvBAQHBAj6+vj6AQf1AukIAQcACfz8BwcBEAILCAQBBfwB7/z37/z6+/rzC/L2/fMEAPYDAfYQ4gPz/w7//fz47Q0YDQsRCR77Auz9+wYKC//o+RH5BeoOAg0bBPQO+fwPBPfwHQPx/PoEDgkACwX4/AAGBAn/+Av/9/Pj/vgKAgUT+v//Af368gIAGfUBEAoHDgb38/cA+vj9+fr7/hQL///3AgHr+gQEBgX/CfwK+/cIAPwGKO7r+ADf+P0B/vQRAvIB8gAQDA0M9Pz2BPMUAgME7AcCDPEO8Qz3APr1A/z99+wEBPb88+rs9+4GCu0C/PQW/gz2A/r4+v35/AT18PT5Bf/1EvwCCwDzDvvoEvkDCAAKAwcEAgLwAAQSAgQEAAj6/f359wACBRP3+fn7Bw8KAwcVCv8D/+z4/v335Qv/9Qj5+hEL/gXq9vQBAhj8+///BPz/6wnyH/b+9/D59gnw9hH/+gT99f3v9gn84AgE+g/2AwED+Pny5vzqBAno+/oB+PwCDe8FBw0RDu4O9xYQ+vwKBAIAAPT69goICwXz+QMA/e/1AP0QBPf5/voD/gcB+wIV8/XnE/8M+wL0//gBCe35BRnq+g8G7/8FAP758gblBgPuBwQE/gcIA/z+A+b7//8K9vD79P4AEf8F7gPyBAcW8Rj/+/QCA/cCDQDy/gMFA/gA+e4MDA7t7QUB7f/jAfoJAxcJ//n+9QILDAP28usJCgEPAvX7Cf39DPj+APwQ"
+ },
+ {
+  "id": "02-TRD#version-anglaise",
+  "place": "Choix techniques",
+  "title": "Version anglaise",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "- Une seule source : à la compilation, chaque texte des pages traduites devient un appel au dictionnaire web/app/langue/en.ts. Le français reste écrit dans les pages.\n- Rien d'oublié : les pages anglaises sont écrites à la construction. Un texte sans traduction arrête la construction, et un test liste ceux qui manquent.\n- Poids : le dictionnaire ne se charge que sous /en.",
+  "questions": [
+   "D’où provient le texte affiché en anglais ?",
+   "Que se passe-t-il si une traduction manque lors de la compilation ?",
+   "Où se charge le dictionnaire de langue anglaise ?",
+   "Le français reste-t-il dans les pages ou dans le même fichier ?",
+   "Comment le build signale-t-il les traductions absentes ?"
+  ],
+  "vectors": "ChH86/72+/7tBuX+9wkP8Q4GFO377/D4/ev6+QQI7hMJ+/kN/wn1Cgbz8hLs9wQHBgYA//gP9/so8fr7EBMO6xMG/QX++voB+//9+v7y/AEI6vj9BQH99gv/Bej0+vb2/vsN+gkCDv/5AAMGAQES9/33+/0HDv/78f7+BAj8FAzzCP7qDgD48vv18fj7DAcBEAAL+vHz9PX/6+z7FQzqD/r6+fzzBPsNEuz/D/H8/gT6AAP8+wr1DRT1/fEb/QXrDwANCxXx+v0C+fwB7vMB9Pzx//cD8wHyCAgB9usB9//0+v72DPUB/f/0BP39DwXw/gX/+g0T+gD4+QMRBQ0eABUO7PQC8hEU8AjwEwoM/vgOBRP/BvAJ7wUAAPv48PYECQEI9/kO8vr/+voN7+kCDwEGABH2CQjsFvkFDxEPFvITB/Pv8QgDD/UB8/8E+AIGC/T+8QgIDPwR/v7oA+oK+QMAA/kC+QAK+hsH+gH8Ef4H9P8ACQUDDPz4/fj4+/8JCwcJ9e0C9ATu/PT98f4A9wIAAe3zA/D8Ce3/8RER5BACB/4O+wACAw3o+QrzDQQED/sGB/0N+QkU9PTsDgkJ+RcJERER8PT1/wf7/wnvC/gS7gf+9gMP7BIH9gHs+fID9/MIAA4EAwf69wb9CgUL+QH09vkGDgAM9/wNDgn8DAHxBQLl/fAB8vD6/gnw9xr7DwkE7fzr9gT+9P398PwcEQQB8AoPB/EABv/pFfQC7AoUAxD6/gn16hft/QECDwsK/gcGAQH59Q779PYE/Pf7/Pvu8Pf49vr/BfYXAvf39foF/BD3APwN9wT5Av/wDAkHCf3z8gwH+P7yAPwPAfkFBB0D8+jw/Pn09Rr5+vcFEgAG+gb8BAEKAAAF7P8E7fr1D/ME+fUC9QP77gb77OjoExcF/v/8AhH1GfgL8QsFFfMRAQv7AALwBvf3APfn+QcIBgIFAA4FAQD2+gL8Au0FA/n2Bfz9DBMK7fwOBgAOA+8D/QUYCvYDBQb8A/4K9/0B"
+ },
+ {
+  "id": "02-TRD#application-installée",
+  "place": "Choix techniques",
+  "title": "Application installée",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "sw.js ne garde qu'une page, celle qui dit qu'il n'y a pas de réseau. Aucun fichier, résultat ni réponse du serveur n'est mis en réserve : une page ouverte vient toujours du site.",
+  "questions": [
+   "L'application marche-t-elle sans connexion ?",
+   "Que se passe-t-il si je rafraîchis la page hors ligne ?",
+   "Est-ce que les données sont stockées localement ?",
+   "Peut-on accéder à un affichage déjà vu quand le réseau est coupé ?",
+   "Le site garde-t-il une copie des fichiers ?"
+  ],
+  "vectors": "8Afj3/vw9eP7++3u+fQUABIGEvr1CALz7gYM9PHxAfcLBAEC+wbu+ALo7w77AQX3Awn/+PEB+PYc7f3+8QEJ8APwBQYC8vwOBff9AgIG+Qf3//gB8fX//gL0FAn1DADl/AIP7P0F+AIPAgr1AQEU+AID/v8G/gAF9AADBAD+Awj6F+nb9Pzz+/EP8/QEBw8HDgEC+PoH+P/sDwPu9ekPAwoKAe72Agr/7+vrAwICBgz2BPQC8QUBBhX/Df3pAAT0D/IRA/cDAAj0/wQLEPwKEgT4+/nxBRD5CgUUB/cBBvD3+AgA/P78CfLxEgH3AAft+/QI+/X2+vbz+Ab4Af/+COb48vr16Qjn8QHy7QL6D/sDExHl4wnz9vDqBvXz+vwFBBH5/AgBDA0EBvEMCvz9ABgHEPL+Du/0FPoECAcFAvv+8AP+9wgB+vz1+fr/AP7/B/79+wL8+gkODQr/CPb57fICCeHvAPb8AgYNDvUBG/v1/AMGBgoIAgT/A/0BCAj96/v82PX2BOrl/u3s9u/9+gfr+ubw9+0IBQEC8uQOD/32B/3xCAYH5g719wMADAIMBfv+Af0EAwoLCAsR7/oD9wMJEQX/Av0VDPQH+g4O/fn3Bf0E+/sK8wv9Bv4BDwcJCP/wBAMHBQMS+gYFAP3+/P8SCPwEAwYQEO8C/fT9+QAUC973DvkI/fPu8N/tCw0FBAMOARAH9wX7+RMA8OsO+wj8BvAHCvryAvHg/wX46vb9EfoG8PT18xz0BwcIAQP4BfoM+fT3+Q//+QMLBPcHBgj+9fz09Pr8+fwJDAMH+wT2+wjt/AfyE//zC/4A9wAH+vgA/Qf79QDzCw/7/wP4CQP88fD+6gwD9fIG9fj7EPQS/Qf5BAkP7/T8Dvfy/Af9AQvqA///6vT++uoV+PX/DBMTBPDw8/LuIgD2BOgNE/z4ABIE7fHzCwf58fD7++wB9P75/vHw9gH7ART//Qj26///Cvr69v8IBgICAQEDC//+/vj0CfsCAgX9+gEB7gID"
+ },
+ {
   "id": "02-TRD#10-données-et-conservation",
   "place": "Choix techniques",
   "title": "Données et conservation",
@@ -3202,15 +3440,15 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "- Tests automatiques à chaque envoi de code ; déploiement seulement s'ils passent.\n- Sauvegarde : copie quotidienne de la base, déclenchée par GitHub Actions et faite par l'API, chiffrée avant stockage dans l'espace privé de Railway, conservée 14 jours. GitHub n'a donc aucun accès à la base. Le serveur ne peut pas rouvrir les copies. Restauration testée avant la mise en ligne, puis chaque trimestre : guide.\n- Surveillance : contrôle du site, de /health et de la base deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard.\n- Alerte : un contrôle ou une purge qui échoue envoie un e-mail de GitHub au propriétaire. Pour vérifier qu'il arrive : onglet Actions, « Surveillance », « Run workflow », cocher « Simuler une panne ».\n- Limite à connaître : GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans activité. Il faut alors les réactiver dans l'onglet Actions. L'accès aux fichiers expirés reste refusé, mais ils ne sont plus effacés.",
+  "text": "- Tests automatiques à chaque envoi de code ; déploiement seulement s'ils passent.\n- Sauvegarde : copie quotidienne de la base, déclenchée par GitHub Actions et faite par l'API, chiffrée avant stockage dans l'espace privé de Railway, conservée 14 jours. GitHub n'a donc aucun accès à la base. Le serveur ne peut pas rouvrir les copies. Restauration testée avant la mise en ligne, puis chaque trimestre : guide.\n- Surveillance : contrôle du site, de /health et de la base deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard. Chaque contrôle est envoyé à l'API pour la page /etat ; un contrôle fait pendant une panne est gardé par GitHub et envoyé au suivant.\n- Alerte : un contrôle ou une purge qui échoue envoie un e-mail de GitHub au propriétaire. Pour vérifier qu'il arrive : onglet Actions, « Surveillance », « Run workflow », cocher « Simuler une panne ».",
   "questions": [
-   "Le site fait-il des sauvegardes automatiques ?",
-   "Que se passe-t-il si une vérification échoue ?",
-   "Combien de temps les copies de la base sont conservées ?",
-   "Qui reçoit les notifications de panne ?",
-   "Comment réactiver les tâches planifiées après 60 jours ?"
+   "Les mises à jour sont-elles automatisées ?",
+   "Comment les sauvegardes sont-elles protégées ?",
+   "Qui reçoit le mail quand le site plante ?",
+   "À quelle fréquence le système vérifie-t-il l’état du serveur ?",
+   "Où sont-ils conservés les copies de la base ?"
   ],
-  "vectors": "CAfW3Avw/f7t+d/x+AIS+QkFBPX1/v78/gkJ9uX3DfsOBfr8+AQAAQDq6xMG9QEDAAr7Cen69gEb+QX2/QYT+xEADvvq/+4B/Qb98AX98v729/z+/O758vb9CQUCBwD3BfkC9wb7ABAHBw3++/kA9//0+gD1+gX+9wMECQXz/goQA+rp9Pz55OYB8fMABAkEDfL7EAz8Bf/3+hH82/wIDAoO/fwCBQT1BfjxEwEFCgUQAAj5+/D8+Rj+//bzDhAC+wQL9PsIAfoO/wP7DQjwB+zyCfkC9ev///MJ8g0VAvP99QbwBPkJDAH/CgL4/Bb/A/v6Eg8EBQQRBgjwA/8CBwcW4A0MAQn7B+7uC/D+/voUDQACA/f1B/0W3gD9CBMUEAQLBwkG/hMH8QAGBuj/CBcH/w3tBvf8GQwI/vQGFgQHCg719fn5AfsJ8e8FBPwTBvsJ9vIM+vQJ9P0BBgAS//71APwF9QgDAv36+gDxBv729AoB9fUQAP7+Bu79+gEGGhEEBPntCwb18vryBgYMBBMIDggL8O/28fkM9u4NAwUHCf3/+g3y8Q/vBQgG+fsWAQT19v4D7fYQCgMIAA4O/fry/fD49ukI+vwF7g727PHo6QH6A/0CA/UGB/v/Fvjr9hH6CQIBAgH7Ewz3/AX8++/+BAsGD//8CP3lAAz/+/4KHOrqB/T8/PAEBPYJ/eUL9yMK+ukG/wICBwYJ+/cV6vUN+RAAAAb+8fz/Affp/gUT/PYK8g7zEgj/BwEK+fnsBv4XCADoBAAFBgUF8xL2AAz+AQYACPf68fn5FAT7CP/r7e8J/PT//fwD+fwQ9/n8+wn5C/kBBwX3AAsBCvsH/fAV9/QQBv0G/Qz5AAP8DwADAgXy7+/kCPwKA+7wDBAFE/QTCu8HCvry/ecDFAUBAwAF/Av7AvADEQDz+A4VCAAjCggGAxP/AgED+fEJ/eMG/vfzB/ntBv8M+fz4BAoCBgIK/wMC7wEH+hD9Eu39+vj79wAN/gEQBP8KEwkE7wgA"
+  "vectors": "CwHZ3ATuAQLx9uHx9gIK+AwFCPj3AgH1/Q0L/ej3CvsNCvP3+QX9A/3o7hMG9QsCAwn2B+j8+AEY+Qv5/AIV+QgCDffj+u7//Ar67AUD9f/39/38//P18fP/BwEDBwH5AvUB9gb5ABEJCRD8//z/+P/0+wD3/AT5+wIECwj0AQnsBf79CQPq79/86vf/Bhb5AgX1CwT1+vj+AgX93RMFFPf2EOnuA/T0AP/z9RUC/QT8AAYO/PwA8hsJCP/6FgwH/AkC8wkP+gX+ABED9wH/Afv0BBQI7gH98fcV/hQIEAQG9f72AvgBEfv5BwAGAQT9BfUBDAgCAfzz+Qv/APMADwn75Pn1+Abq8/sDEQQB+v4BDgMPAQH4A/T3DQD7BgAT+gQAC+3/9fQD8fsJ+v/9DA4F+AAC8ADzARH0AuUTIAEI8vz59QQC/wT1//sCB/oQ6v0PCAT76gT66wztABkC8vEBBuoGAAcODgAA+v0HBvj/9gUPBvIbBhQAA/QPAQMSFBPx8AftC/f1+/fxDgYM+wkPDO/tA/ry7/8R/AUaG+zxCgH9AQT9/urz/f72+/rxBv7y//fyAAwP6xUCAAb+7/b1Fwv79xH6CfL9AAkL8AEEB/gAA/z++fryCA77DgXk7fEBAQT7AgX4AwIA/Qv2AfwA9/oFAf/36gULBwDu9vnq+O/i9P0G4Anz8/UE+BgJEPsG//nx//7kEwT19vEG+xT8+/jxFf0MAvII+hX9+gEY/gAD9f/pAwLtBgT28w3wDfn79gX++AMACP7/+vcBA/gA+APw/AL+EfsL/f0PEfoA//X3EQfxDAb8CPQS8wj4/wT4/BQJCBD1AwcB9vkC+DIDAfz86Q8H+vYB8gEEBwMLBf4NCvb59PL8Bfj6Df4DAhL59vH39PkH8f4S9fYFCQQS/vXs/e3zAgsJCf4IFv35/wDv/fbzEgn5/u4I+u/65eoDAAv19ADwAAn2/Qn/6fMO+wwBAAMF/QYP9wEM/PXzA/8KAA4B/Qz56f4EBvkH"
  },
  {
   "id": "02-TRD#11-déploiement-et-exploitation~2",
@@ -3219,15 +3457,15 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "- Erreurs : journaux JSON avec identifiant de requête. L'utilisateur ne voit que cet identifiant.\n- Dépenses : aucune carte bancaire enregistrée chez Railway, donc aucun dépassement facturable.",
+  "text": "- Limite à connaître : GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans activité. Il faut alors les réactiver dans l'onglet Actions. L'accès aux fichiers expirés reste refusé, mais ils ne sont plus effacés.\n- Erreurs : journaux JSON avec identifiant de requête. L'utilisateur ne voit que cet identifiant.\n- Dépenses : aucune carte bancaire enregistrée chez Railway, donc aucun dépassement facturable.",
   "questions": [
-   "Que vois-je quand il y a une erreur ?",
-   "Où puis-je trouver l’identifiant de la requête ?",
-   "Le service peut-il me facturer quelque chose ?",
-   "Y a-t-il des frais cachés chez Railway ?",
-   "Les journaux sont-ils lisibles par les utilisateurs ?"
+   "Que faire si les tâches planifiées s’arrêtent ?",
+   "Comment obtenir le code d’erreur d’une requête ?",
+   "Est-il possible de voir les journaux détaillés ?",
+   "Y a-t-il un risque de facture inattendue ?",
+   "Les fichiers expirés sont-ils effacés automatiquement ?"
   ],
-  "vectors": "Lg3w8hwBB/zk+uv58f7/9/v/+vb1/QkD8gf18u79DvcD+v32+gf+Bxru8A0KFvYR/AYH/O8NAfEXBAsC/AMICgcACvn/AOz79wUE9wP9CgH+5/f+8wYL+vv1CAP3AAf5DPoF+wII+wgP/xXuAvAF//j7/QL++wYB9foJAwz08wwDA+oUBwwC9gbk+979BQ76ARYT9Qr+EQP6B+fx8esDAQL5/AL2CgIJDxD2+wXV+wQLB/8I//4HBBz9Bv39+gcF8vkH9PwI+Ab+BPoAB/UI9gUD/v/9+Q8B9OAAAf3+/PMNBvoABPMDBwAADgQF+foC+Pz3/QsH/QcC5QMD/gILGyQY5wQn/AcA9P0ICff2BwYBBfv5BvUDAvP9/AUK8A367Ajr9fMG8AQQ++0NBRXvDPoD//n1Av/xHQcKAvHyBQoOAQkIBPfv6vj8DP4A8Rj6AP329fz9CfoH+QoI9QcABQf7/wgA//YNDP0E8f36+vH4BQgB+PAMBvv4AwEC9vcE+g/i+PzxGQD26twD9f8O/wH7DwX+BAT24vUR8PISGv8L9w4BBQUG/xP38RkB/PMRBAkB9PYN9A0A+wf4//8K/wP4+vcG6vP/7vcDAgf4/AX/9+/89foM/RABAQP1EAYKEgcCBQYKAP4EEgH3Av7+/fr79+4HAPv7Bfsa+gn//QEV7QoABvUAFQb29ff7AR798hoD/O738Af5Bhv66AgWAhP9/AAE+P/wEvMBBQ304gb1CwfwAgYF9v4R/v4GBAgW/u/u/wDv8vLtBfUK/PwJCgn1A/0C/wj39gn2/f//Cf0D/wjw8wAID/f1DxD9Cwn7BfoABAcGAfr59gYHBOcGBR7/CvkKBfbq8fj8+fr3+/MBAPj48gL2C/jz+t78Cff7/Pr9+/4S+AQX7+f1BBTs+vf3EArsEvzpEgP9A/oR/QQD/An48gDqBAUBBP35BAoD/esA//TzAf/m8RUOCP0B+QX+C/T+CAf2A/UJ9vzvEQQDAPb7BQD67AP2AgcP+AMI"
+  "vectors": "FRTk6R////jfAOT59P4O+/0D/PHw+AgG+Qf68Ov6EfcE+QMC+AYFBRHx6Q8GCPEM+wgIAekG+vYb/AH9AQoJCRH/Df3+B+389wME/AD3//767PYA9fQG+f7zCgn5AAP3CP8D+gIE+gkMAxH2+fMD/fv5/P/4+AgG8P8GBAjx9Q4eGfL2Gv4CAQAU9Q78BAkOAPz/8fX27g/vAf0C5AgEABL6HgHv/gf7/v3rDQ4GCQMOEAIK/v36CRsA8/wHDP8BFAoDBQIGA/wM9P39/fr4/P398BH86/MH+/f4+gMOBgwLBwP/Ffz/CvcZBg37A/nz+fEBAP8FC/3+DgsJBPsOChoK7gAaAg0E9e7r7v3tCvb/Ewj6FfUR+ugF9Pv/7Qf9/AD9BgMN+f8JBOz9/vQCEwYBAADs9/8DHPn3AwbkCAMCCBH+/PnzA/X6B/b+4wD/+Qfv9QXzD/T+6gcA//n78AT+AgX59QAFDwMQ9gb87fb4Afb4+fz/CfTz+wX9AgYSHxAGBwYFC+76/Qn5+fP7CQsB+QD0/PcH9Oj38Pb8AAcJ9vUGDBH09/vk8P8JCOoA7vgSDvUL+fMREAAGChP99gEEBfv8/OH7Cg/89fcIAAMB+v8D8fnx/ublEw8BAQf8B/sI9PgHA/f+7gf5+/IPBf3/7/UACQH0+vv+BRHv/wjn/9/pIAINBPrs6QT7CAUJ9Q3/9AXtAQnu/Qn5/PkcAhT2CAMBAA/6Gf/mBwX07Q8PC/36+BT+F/0A/P0IAwsD8vwEEALv9/ns/QL/BP/+/fn6BALu9gb3CwEK+wIPBvsVAwD++wgO/QQMAPgHBPAJ+/b5+Q8B/vwJBQH4Bfv3CdoHCvMhB/3y9u7eCvj0EQkGCvz1BfDy/Az98f3q/xgOBwACEAUH/vgRBO0KAOb6AgL9FQLv/PjpCvv7EQcOAxQE8w3wAwD2AwT7AAH0+An/+vD9+v3w9vsB+gv+/wgN9gb7BgP6/f8OBv4DAfUECQEH9QHzB/UDB//2/wT87vcG"
  },
  {
   "id": "04-UX-UI#1-direction",
@@ -3542,15 +3780,15 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "login_failures, llm_usage_daily, key_requests, messages, subscribers, visitors, visits_daily, login_codes, accounts_daily, browser_errors, events_daily, visits_sources, announcements, answers_daily, answer_votes et open_questions sont indépendantes.",
+  "text": "login_failures, llm_usage_daily, key_requests, messages, subscribers, visitors, visits_daily, login_codes, accounts_daily, browser_errors, events_daily, visits_sources, announcements, answers_daily, answer_votes, open_questions, mailings et status_checks sont indépendantes.",
   "questions": [
-   "Est-ce que les tables sont liées entre elles ?",
-   "Les données sont-elles séparées ?",
-   "Puis-je croiser les infos de login_failures avec events_daily ?",
-   "Chaque table fonctionne-t-elle toute seule ?",
-   "Y a-t-il des dépendances entre les tables ?"
+   "Les tables de la base sont-elles liées entre elles ?",
+   "Puis-je croiser les données de login_failures avec visits_daily ?",
+   "Chaque tableau fonctionne-t-il de façon autonome ?",
+   "Y a-t-il des dépendances entre key_requests et events_daily ?",
+   "Est-ce que les informations sont isolées dans chaque table ?"
   ],
-  "vectors": "BBH33+7s6/f89+3Y9/sI4A0RDvT/CfH6/f7y8AX7BfIDCfj+ARf/C/z++QkU7/kLAuv4BAEM+/0K8wYA7wsK7Pv7Fv4FCvP9CQMH+QgI9RT7+gL0+/38/AP/EwUL+/YF9/79+/n8CPb39QAE+gEB8vH/DQEB/v76A/EFB/z2CgAJDPcI/PwA9gUC7gT6+RwE/fkI7vUS3wvzAgntASHtAfj0/P/z/PDx/Pfq7wUA6QsIA/ARAv337QQaAAnn+gwFAgcAAAUNAQP29AAJCQcGDAH3/xcA+AP+8QQGBAUCBfbo/wMGAwX5DvYDBfUH/wAABe8FAQAEAwAB8AkP8/YJGQsO9/z7BwHs8Qf09+npCe0BAgHx8Pn0BvP9Av79AgcC/P39A+n4/eYR+vgNDgjpFgr39A4DB/nrDhUDGu0NGgsEAgX5/g8DCfv1Df0GDAMN9/0LBgb3A/3/8A8FAAkMEf/1APwFDfUJDQoMA/z69PwC7AIE//gHBAjxDAD77vkQDAzy5wDw7wT2/eb37v8H7g8VCOvmBPL6BPDw8/buA/sM9wn98xP+AP0D+QkL5PP3APQOBfz//fr+8gUF8wb8+f4ABvECEPD9Bgf/+hAV7Qz38wcC+vcBBAH9EQYN9/r9AwTy9+7+BvT17gIRB/X8+fP8Cg8C9gAJ+vQQCfMLBwztCNsF+/YL8Pbr4O4BBxH5CuUB9f738/L1+Abz8fMYAhj2APb5/Pby/fnqDf0OCv8BF/UB/QD09RIB9/z9BgvzDwkN8w4K7wf5/QMFBAQH/gT79Qj5/g/2/v8HAxAIAfv4/QT9EvoEDgIHCvz/7/b39vv5++/7+Qn2CQkHBgMEDTEEBu0KB/nyCxv9A+31AAj6/AD3BvrvDP0PBvT1CvXy8/nzDfT9+/MC8v7+//7uEAIT8/8FA/fyCQIAD+f3CvkK/AUADgv89fz///8XAQkAAugCFAUBDQQHDgL5A/37/uwECwAADgAaBQUN5wIGBQj+Av8IAhD/AAb+BAnz/g4M"
+  "vectors": "BRL44O7q6ff8+O3Y9vwJ4QsRDfT8B+76/f/z7gL+BvICCvn/ABj+DPv+/QgU7vkKAuv4BQAN+/0J8wb/7w0H6/v7GP8GCvP9CQMH+gkH9RP8+QL2/Pv6+wP+FAUI+/cH9/39+/n8CPf29f8D+wEC8/L/DgIB/v75BPEFCP32Cv/7BvQH9QAA9f/86wL3+R//+PsB9fUP3QzwBwLyBiLxA/j2//bo9vLz9/zs9wkF8AcMAe8I/fv15gUX/BDl/BQF/gX++wUJAALy8QABDP4GDQP5/xQA+AH88fwGAwQJA/Ho/QQCA/0DCf4CDPgC/v34Be8G//4GA/wB9wYF9/UDGQgH9d/x9PYB/gP96PD4Bt8JFAnp9wT//f/+9+4C+QvxBgX//vkTDf8EA/sQE+/4AQTzCAgABwL2CfkODOcLEPv3/w/5/Bj/BgX9BPIfGfQD+vX19/38/AQDAxMEBf39FQH++fnwDAr3//MKCfUBAPjx+gkG//wB+gfuBQ3z/Qf6/RDm+Pv9Eu7yAurn/BQIAxjo/vv99Oz2A/wI9e/2EQki9/Ty8/j58vL48hQGDfwBCxr+AQIE+/ggAgH8AwIG9gQDEfsQE/4A+QMC/vr9DfYE+fQJ//cD+AUCAAMNDAME//4J+A7/+g8KARMH/vv4//cA+gH4B/4E8g4KBQX7CRMWEfzqB/zqAggD7vDn6/z4FBAKAPj68f8BCQMF9wMC+f/+/Af4FPrv9vHzCQn88Qv2+f8I+QP6/gPmAgXk+AD3AO0M+w0K6ecJEhD+EfrvFu7/Dgb/AgwCDQgVBwn3+/38AQb1+fn/+/jtBQINB/j+9wcLCwEAAgEE/BAH+PoDCAMJ7woC3wTv6wb+8v7/FgQTAgni8gbnCurz5/ED9uj4//vz9PsG6uT+9AYIFQz1BhMS+/EG/vn3Dvv9Cf0KC/ITGAP7C///9AD+APYJBwLw//f3//0FB/gD9gr8AAMP/voA9wj6DAUFBQIG+f30/Qb6AwL/9QQMAP/8BQ3/9voH"
  },
  {
   "id": "05-SCHEMA-BACKEND#3-tables",
@@ -3610,15 +3848,32 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "visits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\nvisits_sources : Les visites d'un jour venues d'une famille de sites : Un mot d'une liste fermée (whatsapp, search…), jamais une adresse\nnotices : Un avis à un compte : Deux nombres et une date, lus par cette personne seulement\npasskeys : Une clé d'accès : Clé publique seulement, 10 au plus par client ; absente des sauvegardes\npasskey_challenges : Un défi envoyé à un appareil : Empreinte seulement, une seule utilisation, 5 minutes\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
+  "text": "visits_daily : Le nombre de visites d'un jour : Seul chiffre conservé pour le compteur de l'accueil\nvisits_sources : Les visites d'un jour venues d'une famille de sites : Un mot d'une liste fermée (whatsapp, search…), jamais une adresse\nnotices : Un avis à une personne : Sorte (nombre d'analyses, analyse prête, effacement proche, planification, commentaire), lu par cette personne seulement\nschedules : Une feuille relue chaque semaine : Lien chiffré, nom, question, jour, prochaine date, échecs, pause. 3 au plus par compte\nletters : Un e-mail à envoyer : Sorte et analyse ; ni adresse, ni texte. L'adresse n'est lue qu'au départ. Absente des sauvegardes\nshare_comments : Un commentaire sous un résultat partagé : Nom et texte ; 50 au plus par analyse, effacés avec ses fichiers ; absente des sauvegardes\nmailings : Une annonce envoyée aux inscrits : Titre, texte, envois réussis et ratés. Une seule en cours à la fois\nstatus_checks : Un contrôle automatique : Trois réponses par oui ou non : site, serveur, base",
   "questions": [
-   "Quel chiffre on conserve pour le compteur d’accueil ?",
-   "Comment on classe les sources de visites d’une journée ?",
-   "Qu’est-ce qu’un avis lié à un compte ?",
-   "Combien de clés publiques un client peut-il posséder au maximum ?",
-   "Quel est le délai de validité d’un défi envoyé à un appareil ?"
+   "Quel chiffre conserve-t-on pour le compteur d’accueil ?",
+   "Comment sont-classées les visites provenant de WhatsApp ?",
+   "Qui peut lire le contenu d’un avis envoyé ?",
+   "Combien de feuilles de planification peut-on avoir par compte ?",
+   "Les commentaires partagés sont-ils sauvegardés ?"
   ],
-  "vectors": "/hne4vHi9vfz+PXk+wAU7BUJGfr8APQE6vcO9vYGD/UCBQv6/wf9AAbz9xIK9PgW/gH5+/QA9vsWAf7/8wcMCQbzD/4B++v7AQMD8hH4/Ab67+/0+fwC9wkAEgMPBvkFAgH+9gQM/wL7BQvx+v3/+/X7AwL69f76/vcFBPn4/gIOAuXn+ej/AvL28/b4BAj8Bv0FCv/8BP3y9wEK9QsQ9gwXCP3///z0EPP3CQj3/hcFBPH6+wfpF/oSB/UXAAT88PQB7wTn9Rf1Av7/BPn+9uviAPgGCgQBBgUC+gYPAQEMEOgABAf6AhMQCPQFCPv67gD7DA4CBfsCDgn++wIJAvcI7ODo+QD+DfoG7/3+DvEVEQHu7vz8Bv77/P0JAgH+C/YA/wEd7uz3A/YCDvf/EPnt/Q8IDPMG+AX4/wYK/O0X8RMLAPv59BQCAPAMGfQQ/AHx8f8HAwAAAwUWCPH2C/vwCfnvCAX6BPn3BvT7A/rz/BAHBgn59Qv9AQQB/A/79RbwFBXs/Pnn9fXj+AcVAQkHBuwMBu8Q+gkk8P4R9gX9CxH7//4EDhH2AQMC6vYT/Q4FCwQD/gAMChIH8wEIBfwJDv36++/98gUB/gf3BfcM8gAF+/b2AAz/A/D+EgT7BhAA/QgDCwICDhv2BPYD9/L/BPrz/ggAAQAI/vz19f8YFgH7De0DAOjv+Qj+9w73CvARCAT15fX8/g706wkBAPX9DQP+E/L4FAH9AAr88w32+/D58fwD9AAN7f3vDvkDB/MKDPYEAPbxFg72/uv4/vn38fX8BRb1CBEU+gED8v/+APHs/gX28vsIBukB9AEH/Ab/+fn8/QP1+QgLBPf1/wYa5PUMCwEI7PsC6vDw/fgV+QH0Dv8B9wAMBQTf/wn6CvYGAfsZ+PsJ+gT5APz+EwIHBAv1D/0CH/0I8wb6CAUO7P708fTy9vv99fP1/PkPDvn99fj3HPoA8gEQCfkE9vn9CQIE/AcA+gcUBQoA9u/2+/D/9+/0AfMFBf8SBfX/"
+  "vectors": "8hvk4fnk++rx+e3k/AQW8hcVE/b5/uz+6vIF9vr/C/wIAw4HCAH2AwL08xAD5/QXCf8E/PsJ9QIX+QH+/QoQ9QH/Evb8+vcA/Pv79QgJ8gb57Pb8//r89fn4EPsDCvkAAPcA+QcE/wX+BAb7/AMH+PX4BfwAAwP1/wIBAPz3BwYOAuXn+ej/AvL28/b4BAj8Bv0FCv/8BP3y9wEK9QsQ9gwXCP3///z0EPP3CQj3/hcFBPH6+wfpF/oSB/UXAAT88PQB7wTn9Rf1Av7/BPn+9uviAPgGCgQBBgUC+gYPAQEMEOgABAf6AhMQCPQFCPv67gD7DA4CBfsCDgn++wIJAhYR+eIC/A/8BgMZ6fwRDPwVAhkI8g7w/vP8BvcTAPT7/P749fsH/QgMAvkGCPHwCfT4+Qb1Fvj69woG/PgAAQAT7RcKFf4FBAf7AeoSDA0ABgnu+Qz97xQNAAcJDA0CBvL1CBD09QEA9wT9CfwHCvH4/wsK//8E8g38/f8LCAX65A/o8gbw+v/i6/zs/wUQBBYWDf0K/+sH/fj/ABQG+/v+DQL+/Qz0EgkE+APx7gYKAgsS//n3+/4T/g8FDhoK7/kABwP0Affy+hTv9fQKAv8Q9gX6BfD/8fL9Bwn6DPX5/fQABgAAEAcDAwj2CgEB9/0D9+r49/8B7AH+CQkCC/kPEwH7CfAF+ujz8wMJBAP4APwM/Pv26QXmAxb86w8XCAn+Awn7E/nv+wT4FQP96BYCA/7/Fg0BAAj3/Ab1BAn8AQAHAwXy//P58wL0E/fuBgTl7QD58wMEDQH17/cY/AYACP76BPcB/vIV/wXuBPsJ/Qf//fwUDPv6BAUMC/TzDO8R9ez49wT8DfQD+vL1EwgSFgkGAA3q9/zsAO/zCwf/6gbt+/38C+3/6/cO/u7sBwAO+w37/O38Gfv8/vYNB/X5Bv4A/wwJEwX2Aff+//sFDvQN/g/1BvH0Cf/zAf31CAcK/fkCEAL7+Qfz7QjwHv8CAAX8+PQDBfsO/fAG+xIM"
+ },
+ {
+  "id": "05-SCHEMA-BACKEND#3-tables~5",
+  "place": "Schéma de la base",
+  "title": "Tables",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "second_factors : La double vérification du propriétaire : Secret chiffré, codes de secours hachés, dernier code utilisé ; absente des sauvegardes\nlogin_tickets : Un mot de passe juste, en attente du code : Empreinte seulement, 5 minutes\npasskeys : Une clé d'accès : Clé publique seulement, 10 au plus par client ; absente des sauvegardes\npasskey_challenges : Un défi envoyé à un appareil : Empreinte seulement, une seule utilisation, 5 minutes\n\nUne seule table clients : une tâche appartient toujours à un client, que ce soit le propriétaire, une clé ou un compte. Les règles d'accès sont donc les mêmes pour tous. Un ami avec deux clés est vu comme deux clients séparés.",
+  "questions": [
+   "Quelles tables contiennent les données de vérification à deux facteurs ?",
+   "Comment les tickets de connexion sont-ils limités dans le temps ?",
+   "Est-ce que les informations des clients sont séparées pour chaque identifiant ?",
+   "Combien d’identifiants peut-on associer à un même utilisateur ?",
+   "Où sont stockés les défis envoyés aux appareils ?"
+  ],
+  "vectors": "/RPX6fTm9v3y9ejx+PkT7xEBEwD/+fn99AEM/OwAEAAFAwj89gn8Cwvy8hIH9/wW/wrz9/H4//IaAPb69wMPBw30E//++un5+AAC9wX4AAr99vHv/PcF8AX7EP0OAP78BwAF9QkI/gr9Bw3w+vv9+/n0+//58AACAPcCBP72+AcaFwH0CQUT7Pb7+Pn98QYEDe4B+RLf+u/qDf387hESAQMH6xjvDvz9/Pj1Af4F6QMJ+wcSAgLt8PYAEw/8AA3+/w0OAAwE+voC//f7EQ//Afn3/Qv4AAv5+/QU9wQHBwEB/QoKBQ4HCvgBBPD89Pv77PYD+QL+APn/6/UE7/z3AAMX7Ov99/MGBQf9+v0REwYHBRjq/wj0/wLzG/vt9//8Bw4K/QIkCvEA//sCEPH3Efz79An1BQLqFvUACPf1BP39CgT59gHl/fsEFQIWAAn7CPgF/f4DBPv2ChYECvwD7PP2/gD2DwAJ9P4WBP8JAP718g8ECv79/wL2Bev9BAADHR3wBBHqAvflAAj7+fsK/wYBBPr6AvwD8/n3AQT2Cv70APDz5gHs/Rn1Aw8UF+UJCQv6/fYC+OwXBwEM+AsIEBECCPkH//fu+vcI+QYDFwAH/P359gb+/AT3CwT4CQEOB/j3BQcL8wkPBQT3/+3z/fb4/wP6+gwC/vcJB//x7wwgG/cEFv3+7uT/AwP5BgvxEf8ABQkAAQH9Bvv3AfkP/PP+7vjtBvwPFP/4CxIe5AYOCfz3AAT+7R8BBQnxBfsX+/gEAfn++Pbu/w0HBvcQ8wfsAfH4BxL/BP0NBvoHAAMOAfj+CQP2CAUCBvH19Qb/8/wCBwD3Dvj7+QUBDPX7CiX9EeQRA/T27wfvAOsEAP0OCv/5BAXk/QQO9/fiAwb8BgUE6OoIDPoL9f7wBPcPBwEKAQL8DuvwFAcI+vr6CvYH8vH16fIA9v32+QID+fcA+uX9+/fu/w4B8PIG/AAJBwIA/QYB+QkD7f0G/gUI9/wDCvcA+v7y//sECAMRBAD3"
  },
  {
   "id": "05-SCHEMA-BACKEND#4-fichiers-dune-tâche",
@@ -3695,15 +3950,15 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "1. Le compte est créé en ligne de commande. Le mot de passe est haché avec Argon2id. Un déclencheur refuse que l'application le change.\n2. À la connexion, l'API compte les échecs de l'adresse IP. Au-delà de 5 en 15 minutes : 429.\n3. Email inconnu ou mot de passe faux : même message et même durée, grâce à un hachage fictif.\n4. En cas de succès, l'API crée un jeton aléatoire de 256 bits. Le navigateur le garde en cookie ; la base n'en garde que l'empreinte.\n\nL'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le relais transmet donc l'adresse du visiteur avec un secret partagé (RELAY_SECRET). Sans ce secret, l'adresse transmise est ignorée.",
+  "text": "1. Le compte est créé en ligne de commande. Le mot de passe est haché avec Argon2id. Un déclencheur refuse que l'application le change.\n2. À la connexion, l'API compte les échecs de l'adresse IP. Au-delà de 5 en 15 minutes : 429.\n3. Email inconnu ou mot de passe faux : même message et même durée, grâce à un hachage fictif.\n4. En cas de succès, l'API crée un jeton aléatoire de 256 bits. Le navigateur le garde en cookie ; la base n'en garde que l'empreinte.\n\n5. Si la double vérification est active, le mot de passe ne donne qu'un ticket de 5 minutes ; un code du téléphone, ou de secours, ouvre la session.\n\nL'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le relais transmet donc l'adresse du visiteur avec un secret partagé (RELAY_SECRET). Sans ce secret, l'adresse transmise est ignorée.",
   "questions": [
-   "Comment le mot de passe est-il protégé lors de la création du profil ?",
-   "Quel est le nombre maximal d’échecs autorisés depuis la même adresse avant d’être bloqué ?",
-   "Pourquoi les notifications d’erreur ne révèlent-elles pas si l’e-mail est connu ?",
-   "Quel type de jeton est généré après une connexion réussie ?",
-   "Comment le serveur vérifie-il l’adresse du visiteur lorsqu’il passe par le relais ?"
+   "Comment le mot de passe est-il protégé lors de la création du compte ?",
+   "Que se passe-t-il après plusieurs tentatives de connexion échouées ?",
+   "Quel type de jeton est généré à la connexion réussie ?",
+   "Comment la double authentification limite-t-elle la durée d’un ticket ?",
+   "Comment l’API obtient-elle l’adresse IP réelle du visiteur ?"
   ],
-  "vectors": "9wba5P/2AQXv/Prr8/4f/A8XEQECEPr3/QsLAvf4BfUCCv74+wcCBAHs5RUI+fYFBAj09e0A+wMf/Ab+AfoRDALxAvTw+Pr68gT/+wD9+QP7+fD2+wAF6Pz2FAb6Dwfz/vz9/QQH8xIPAgv1BAD8/fvxA/j//QID6/UEBvgA9QbzAezm7+MWDejvAwgIA/X6ERAMCfkBC+oQ7QXxAwMBEQkME/UBAAEY+gEFHv78/AMHAxL49/oM6wf89vr/DA4E9eEB+/wEEPb89wX9/f34BPoK9/T0AfoFCAAT9/z++AD2Bvn5+P0CARDzBPn6BQf/+f4RBv4DDgIZ/QD5+wn+DRQZ9Pv3/wb36PL//gAMHfz4/wIHAvf6Ff7u8ATf/Pj/D/8jBAUGDwEK8fTtDgIGEwX2/+327v/+HAf6Bgb1Ewr5AQz6/v7+9v4C/gD7//wF+vT2+QAG//fx8g0OCw4H8vcL++0I+wYJ/gIE5vsK/Av7/vwD+/z9/uj+9wQFBP4L8Ant9gj79fzi7fDxDP8B7wkUBvf6/wIC7AHmBggEBP/+9gUfB//3Bwb/9wX/7OoEFwX2C/oDA/8RBQP4CPIFEvnrDfDn+gn5//wC+wAGAwQEAAH+A/f3+OfnCBL7DwH3++/0//z9AgsBAQb4EPL2+f34/gQM/QEP7vsK+P72/xcWGN0AFAD99gHv+AvxDwkJAAcA9/UECekC+x3y//oRAAII+ff6DAD7/+HoBgoOCP73CgEQ4/UD9xT6+gn+/A398foI+fn8BBLzAQz7Dg0B/wX2+/f6AQ71/fMQ8g4AA+sF+P/1AQv+EPv5CgH79wT3Aez9+wH6+P759AUE7QQCAfv74O3//RLsD/L47An6HwYZFRsCAgr6DugTDfQB9ADxBgEN8/QN+QAL9PcCCu75/hgFAPz1//QDCvMLAvf7DwAK8wHz/PD1BPwJ9/sABgYN/wnx/fcECPoJARIF/xEE/QAD/f4IDPgMCv0K7Qb3D/r3/fn+CggLCPb9DgjvAAP+"
+  "vectors": "+QbU4Pn0/gf0/fbq9f0c9g8XFP8ADvr2AAwLAPj2CfICCwD79ggDA//u5xcK+PYIAwb09+8B9wEc/QL/A/kSCgb1CPXx+Pb88AcA9//8+gX8/PP5+gQG6/31FAj9CwX0/fz++wUF9A8OAgr4Av78/vrwBfz//QMD7vgEAvn/9AfzCePz8eIdEuPv9QQIB/L9EhIKCAHzFe0K8Qr2/wkFFAUIE/P6/wIT+//8HPf8/g0EBhL99v8J9wn/8/36BxEC+ugA+vr+/+/7+gT6/vz1//0B+PX8APwCC/oR8/4I+QL5Bv0A9f76/RL+C/sA/AH88fkMCPgDF/8WAf77/wD5DgUp2AQG/wX8AwH6GvkLDPsRDw309Qb7DwL88Pj3/A0NGAYKAwENBf767ef9Be70DwYI9xDw/wX8HvoD//kBGAD6/QH36gkCCvcBDf8SBgEN/PMF++z9A/UK+xL8AgIL+P/7//kFAwAK+f0DBQDxA/8D6v7++vIDAf3zBvn2Bf4GGRPd+xX/+/kB7vgL7wsIDAAG/Pb3BQbr//sd8QL9EP8CCPv0+REA+QHh6AkJDwn++QwCEeT3BPcU/foL/f4L+/P8B/n6+QQR8wIO+w4JA/0H+Pv4+v8N9P30EvIOAgTrB/n+9P4N/hT8+AoC/foE9QTu/vkB+/v9+PUDBe8DAgLu/+LsAg/pBvcN8vD8A/vk+/gS9xL8Af35AQYP+f4MBgP2E/n7JAQDAwoCDwP58hj87f8J8QoBAA7x9fb89fn8BQsYDfn/5fgNCfb8//YF/QcI//cBAAf1Bg8C/wv0CO/59PL8Agn5CAIGE/gA+f4K8PMF/Qj2Dwb4Avf7Cfn3CyED7AIg/hLv9v8I9QcEEgEACgn6AR34FfgNCAMC8v/08vju8/IF/PMN8/ARDxf/BQH57Pr2/+4HEf8ZAgf59PwQ+/7/AOruAvUPCwD+/wEC/wDu+vb1Cuz4+wMEAQ4A+vYFAwb/CvMFDwsI+f0D//v59v/37/wJ9PX2/wTyBwD+"
  },
  {
   "id": "05-SCHEMA-BACKEND#comptes",
@@ -3763,15 +4018,32 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "Donnée : Propriétaire : Clé API ou compte\nSes propres analyses : Voir, créer, répondre, supprimer : Voir, créer, répondre, supprimer\nAnalyses des autres : Rien : Rien\nClés : Voir, créer, renommer, changer le quota, révoquer : Voir la sienne\nConsommation : Voir celle de tous : Voir la sienne\nLien de partage de ses analyses : Créer, voir, couper : Créer, voir, couper\nComptes : Voir l'adresse et la consommation, changer le quota, bloquer, supprimer : Un compte : voir et supprimer le sien\nAvis : Écrire, par un changement de quota : Un compte : lire les siens\nDemandes de clé : Voir, effacer : Rien\n\nLimite à connaître : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.\n\nLa RLS protège contre un oubli dans une requête. Elle ne protège pas d'une prise de contrôle complète du serveur, qui détient les accès des deux rôles.",
+  "text": "Donnée : Propriétaire : Clé API ou compte\nSes propres analyses : Voir, créer, répondre, supprimer : Voir, créer, répondre, supprimer\nAnalyses des autres : Rien : Rien\nClés : Voir, créer, renommer, changer le quota, révoquer : Voir la sienne\nConsommation : Voir celle de tous : Voir la sienne\nLien de partage de ses analyses : Créer, voir, couper : Créer, voir, couper\nComptes : Voir l'adresse et la consommation, changer le quota, bloquer, supprimer : Un compte : voir et supprimer le sien\nAvis : Lire les siens ; en créer un par un changement de quota : Un compte : lire les siens\nPlanifications, commentaires de ses analyses : Voir, créer, retirer : Un compte : les siens seulement\nAnnonces aux inscrits : Écrire, envoyer, effacer : Rien\nDemandes de clé : Voir, effacer : Rien\n\nLimite à connaître : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.",
   "questions": [
-   "Qui peut afficher les analyses d’un autre utilisateur ?",
-   "Est-ce que je peux générer un lien de partage pour mes propres analyses ?",
-   "Quels droits possède un compte standard sur les clés d’accès ?",
-   "L’administrateur a-t-il le pouvoir de bloquer ou supprimer un compte ?",
-   "La RLS protège-t-elle contre une prise de contrôle totale du serveur ?"
+   "Qui peut voir et créer ses propres analyses ?",
+   "Est-ce que je peux modifier les analyses d’un autre utilisateur ?",
+   "Quelles actions sont autorisées sur les identifiants API ?",
+   "Comment les comptes peuvent-ils gérer leur quota ?",
+   "Qui a le droit d’envoyer des annonces aux inscrits ?"
   ],
-  "vectors": "CAvb6BPsAQDq4+/r//IT/AkHEAYJ+Aj+8P0U7QEFA/0PB/////3+CQj79Rn/9vET/AoBAPD7CfoYAAT+7gIZAQX//fb9Benz+goF+AX3Afz2+On0/PP/7vP7EP8HBf4DCQf6/QP59QkHAg/vAfsF+vPw/vr2+wMF/fgDAwT5AgkjFgTgEAH26vcA/PbtDQ/qCPQHAwQI8APxA+72DPny//38BfkE7QIJCPn4DgAD+wUGEAbz7xQE4BP2EQUBCgoH+/wBAwQG9wf9AAoJAQcI/PL1+QTv+w71/f8H/AsBAPsH9AX1DfgBBv/9Cu3q/RTz+/L/A/fy+vIBCQAB8PUHBREI7OgU+wz66er8EenzGf4C+gTz9wzv3vb1GOkEGfcGDA319/oX/fz4/O8S9fnzCv0C/g3t//7yFfYFBgD+E/4C/f389QP8DQQHAwQGBP39CPcH8wUDC/Xy9/v2AwT6/g35AvYD9voDAwIH+fwBCO8E7wL89QD8AQID+gnr9QIH9Abw5RLp/Pzq+ffy++wP8hT6BfgI6vMA8/oP+voNC/P7/wb6/RUBBQj6/gYN9v0Y/wAJ9uz49gMLDvMC7wkVB/f0DAT2Bfz27gAL5/joEQL/+AHt8/kQ8AH0Ev0G+wD/8gIE8fwGAgYG/Q/xA/MCC+7/+wPw9gT8APf/AgX5AQgYBPvfBAMIAOj49vgP+wL3A/L9/xz8Ewb9/vz+/Ozu9xP9CxT6+QUVBAT8EfQACwQPBP3w7gIGCw399A7q/A4R+g0G8fgX8PIMCAIF/wADAfT1+Qj68u/p9PQDAgz6AQoNEfX9AwH4BgIIDPkI9gH49QEKB/QCBPX0/f8FFwQJ/w7u5+cA/BkABv/w9yHzDv77CAT+/egG7v8GEvgD7Pb2EQ0EAO8RBxIQ8P4ID/gG/wD+9//x/fr39vEF8+z/HfcC9Pb47fH4BAr3+Pn9C/z07/zwCfv16PP8/hIE+wD+AQH5BfUIAv0FBAEH9AH8BQD1CP8IBAoRCQ4CAwgL+QIF"
+  "vectors": "BQ/f6xTm+v/n4u/r+/EVAQkFEwcI/gX/7/sQ7AAKBQIPB/7+Avn6CAQB9Bn69PET/QwCAvP+DPoYAAUA7wUTAwQEAPcAB+rz+AkI+gX4/v369e3x/fYA8fP7Cv4IB/8FCwj2AAH19ggGAw/yAfwF+Pbu/vf1+wID+vwDAgH7AgoGEeH0CvIO/e/p///2+A3/BPMPBf378fXw7An0AxH5HAEDA/T7+usK+Qv/Hfv5BgjzEBEK5QcM6wjtAgTzDxUBA/n9/gIB+/r/AxAE/Qvy///28PH09vcB8/f6/AAB9w0QAgQI/PL2Cf/9DPX3/f/r+fL69vb+/wYGAfkA6/v8AxQSAeD/CPX06vr8BvgHCN8M6AUHBvb9AfYD8/QKAfYF/AX6/gPsBQ8L7PQMCAr0DAQTCQPvDQzpF+0K+/4JCAcD/v34BAn5C/32CQEPBgf99frq//T/EOz6Bgf3Cv77+gf4BfsY/AcQ9/oK7u/7EgAE8AEF9/X99AD9//70+woBGhv2ABH8DvjdGAv89gkU+wQF/wn8A/EGBAb/CAPw/QD5A+z21wYAE/306wQPHvT8BfwP+vb0/PcMBvwD8gT9DQUICwUBCvvo+QIM9fb3AQIG/f4BC/n0/Ab++gUECQsA+Qr6BAP57g0R/PwB//j9APICCw/48AwC8/IDBAX79gvvEfbqEfAIDOro6AsDAv/+Cv39Agf5EwHsCBnxAQoI+gYFBwP3HAX7Bgr5/R/79hIG+f0EBAn2ABH//f/59gsF8gMB+PT/8gHwCwvxCwD97vHn+/748f37AQgD6/r2/QwMAPvs/wnwBv8ZCPUD+fn88voDA/sJCAX69Q0KA/kDDhgQBtsd9fv+6PX93QXyCv0PBQ37AQD+AvTr//4AEArs/gEUAQkMBQ79Au4D8fcG/gf2CfLy8/wABP4A6wcDAA/5BBcAAfYI+fAB+vr8+QEI6/oM9AYI+AD0+hoGEPEPAPL3APv2AQP7BPcF/A4T+f78Bw/1+QL/Cf4HAv0HAAMN"
+ },
+ {
+  "id": "05-SCHEMA-BACKEND#qui-peut-faire-quoi~2",
+  "place": "Schéma de la base",
+  "title": "Qui peut faire quoi",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une prise de contrôle complète du serveur, qui détient les accès des deux rôles.",
+  "questions": [
+   "À quoi sert la RLS ?",
+   "La RLS empêche-t-elle un piratage complet du serveur ?",
+   "Quel type d’erreur la RLS corrige-t-elle ?",
+   "Pourquoi la RLS ne suffit pas si le serveur est compromis ?",
+   "Qui détient les accès en cas de prise de contrôle totale ?"
+  ],
+  "vectors": "Ifnk6xANE/8F+PX4F/UJ8gEY/AH66gr5/gMb/gby/PIHBwYE8Q8JFBDp/A0S/QEC/P4A+u/2/fUD+QH29gAe9Qny+fv19/b7BwD99P77Av/o/O8I//Pz+Pv9Hf77/P33/fsK9gcF/goB+wf1AfoEAfIFBQ39Aw0MDfsA/wv5/wIN3/b0Bv4D+g8J5vQf4S0M0RXy+vzp9wb/CBX1EQP8DPYA8Aj+FQMKEgcG+wn7/P8H+P0B/f35/wD4Avr5Af7z/fsE/Pvt7wER+QcG+AMACPn8AgUE+gX6//gHC/cA/gAI9wL8AP77Afj+BAL+BQkC+AMEBvn6BQgC+fz7+wP9/xru6ez/9xj1/wMM/iH9DP73HhEA+foT9fMDHwb6+/gPCvv/9AID/wsZB/MJDfz8/g0H+/zm+P/0B+sJ7+z5CvAD+v3/9/35BgYACf32BP8E/vn8/Pvy8/0D9g0U/Af9/A8BBf8HDf4JAAUM8Qn/C/0AB///AAkIFfn4+g4OBgMJH/35/BECCwcB++viEPQe8dwZ/O7+6wD//AX+7wPw+QsB/uoQ/Av4BBkH9QAG8AQKEgYBB//++v8T+/z0A/j9+fgFAPLw9/P9AgL8/gP/AwL++gEFAfIL+fTiBwMM+PfwDPcEBAX7BA34/gsC//j89//89gMBBgQD/ub8+PoDAA///+bu+PIQ/fn57QEb+Bj9/RH9BgbfAAX7/RXr+u75+QX9/f78HvgKG/sC/wbw9gAH9/sE9f3/BQ7vDADr8w/3COzs/P398vz98Q0A+f0BCPz89gn/8AP/BfkVEgIE/+8R+AT0AwX/Bf8JHPcH+hP+AQQB9wAI/w74/AIH/fz7AwIM7ukL/QkL8w3x7/v/CvoN/fv8+ukS9QIU/Pby+An0BA0A+OQKGAcI+PoHCvb7DfD7+wjwAfb7B/sL+vf7Fwv89RD89Pr//QAC++rxBwbo+e3zAPv38uvyAgvuBfj9B+4J/fcODf4SAAoF/wD68Q/79/kS9f0F8wn+APoP8AQJ"
  },
  {
   "id": "05-SCHEMA-BACKEND#8-conservation",
@@ -3780,15 +4052,15 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nAvis : 90 jours\nClés d'accès : Jusqu'à leur retrait, ou la suppression du compte\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé, messages et questions transmises : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir\nDécisions suivies : Jusqu'à leur arrêt, ou un an après la dernière mesure\nObjectifs : Jusqu'à leur retrait, ou un an sans être consultés\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nAnnonces : Jusqu'à leur retrait, ou 30 jours après leur fin",
+  "text": "Donnée : Durée en ligne\nFichiers et résultats dans le bucket : 7 jours\nRéponses aux validations : 7 jours, effacées avec les fichiers\nFiche de l'analyse (nom, objectif, état, scores) : 90 jours\nCompteurs d'utilisation : 90 jours\nSessions et jetons expirés, échecs de connexion : 24 heures au plus après expiration\nComptes : Jusqu'à leur suppression, ou un an sans connexion\nCodes de connexion : 10 minutes utiles, effacés par la purge après un jour\nAvis : 90 jours\nPlanifications : Jusqu'à leur retrait, ou la suppression du compte\nCommentaires : 7 jours au plus, effacés avec les fichiers de l'analyse\nE-mails à envoyer : 30 jours\nAnnonces envoyées aux inscrits : Un an\nContrôles du service : 90 jours\nDouble vérification : Jusqu'à son arrêt ; un jour si elle n'est pas confirmée\nClés d'accès : Jusqu'à leur retrait, ou la suppression du compte\nLiens de partage : 1, 3 ou 7 jours, jamais plus que l'analyse\nDemandes de clé, messages et questions transmises : Jusqu'à la réponse, 60 jours au plus\nChoix de nettoyage retenus : Jusqu'à leur oubli, ou un an sans servir",
   "questions": [
-   "Combien de jours les fichiers restent-ils dans le bucket ?",
-   "Après combien de temps les jetons expirés sont-ils supprimés ?",
-   "Quelle est la durée de conservation des comptes inactifs ?",
-   "Pendant combien de temps les annonces restent-elles affichées ?",
-   "Quand les erreurs du site sont-elles effacées ?"
+   "Combien de temps les fichiers sont-ils conservés ?",
+   "Quand les sessions expirées sont-elles supprimées ?",
+   "Quelle est la durée de vie des avis ?",
+   "Après combien de jours les e-mails programmés sont-ils effacés ?",
+   "Quel est le délai de suppression des identifiants d’accès inactifs ?"
   ],
-  "vectors": "AQ/l5Az47/7m/+Hx8v4K7wgOC/P86vj79wkL+fL9CgEIAgoO/Br/+Qn1/AgL7Pch/fACAPUF8fQNAwAABAcSChT6CPD+CvD8A/4B7g0A+gP45Pr69gAH+QD3EgAKAPkA/gj+9vwDA/n1BwkA9fkE/PfqBgAB/AD++gMJCAbx/v389gX39fz1APrr6wHxAPr1+wUQ5Qfx9hL2DA4S7QcS+wsD+gQLGPTuDQcDEgf1+BL55RH5DhL1+QD1Aw71DwEGC/wH+f35/AAPAPsCEv/r/Pv8Bfn/+g3/FP8QCv0R+QULAffy9wUK9P//+QHy9A4NCgf/9g4CAgUA//oTFOn7/fsH+hAQEf/38fjdDAX+FAoEFxQA++YE9vwJAP/tBgL4APn9CRAaAAIk7vQBBAD4HPrzCQL6AvzuC//zCggFCAMG6P3lBgDr7vYBCPYB/Qr49O74APn7/gD1/f75Bw37/v4OBAUBDPnv9wz8/vH1Cvz78wX8AwQB/vwB+AIM9/n//g777wz3CwTu//D67QT/9wD/+QH/6v8K/QQP8PMUEgoMAwv69Ar1/gb5AwIH+OUV/Aj9EPsL+QUBB/zy+wkOBgb3Fvz/BPkEAAb9+xDw7vHj4wwB+QAF+gv7Avb/EfgI9xD+/QAM//wMHRPx/QX79fTyDhP0/BYKAAD9EgT/8//0FvL0Bwj79eT05/D6/xkHAgYaAvH/6wT79vv68QACAfj9+//8EgDrGPb+9w727Q367en+BRII7RIU+PkDBgINAfwFAQXu8/LzBwQOAPz/8+bxDAP9BQcH+/0SDgARAP76A/j0AQAH/f8OAvX9/Qjw/vUSBQQA/gIBEQENBP0A+/r/8Q0NGAz87vzZAu8DHfMCBQD/8w71/Pz84gL6BhIUBvQFDwAGAPwLAunw/vHvAxsMBP76B/r2FQEDAvoFCw74/v759QIJAfz0CfYM+Qb8+AH3/P36DPvz5ggCBQP95hH+CfkC7wQH+QQOAAfz/v758v8CAwME/ffqB/zxAAMK"
+  "vectors": "BRDq4gv07//q/uLx9vcJ8QgNC/T97PP69g0F+fQADfwGAgsU+h3+/Qn1+goI7fgd+/ACAfME7/MKAAICAwwSChT9C+79CfH9AAAA7AwE9wb75P77+f/+9f/3EwAHBf8E/QMC+fsDA/z1BAoB+fwF+PnqCP0B+QX++gQGCAjt//0cDwoABPgD+wD1+P8F+QMLGf8SAgf07Pr08wv23/8PAREJ+REGFe71FPYHDgD19hQB+wf6DAzu9QgDAgD/EwgR+esG+Pf48gsC/v/9Cfzs7+Lv//T79QX++/8Q//4c/vgCDQIC/QX4CgMRA/b5BQcHAQEIBgr++/0I+O4JCvf++vkE7vYF//X2+wHaCwDrDPwBCA0M/RIDBPoH9vcHA/gMA+wBC/sC8PsPAesC/+TvHQgJ+w33AfrrAvv7FPkHFA8P9QfuCR/w9AT5D+788Q8D+v/+APIG/QDt/vz/EfUB9/gIAf39EP4B7/39Cvb1Cfj86Qr4AgX//QP/AQQB/Pf/6QnnB/oL+O4C8RHZ8QUK+xUSCvr//O4X8/sS/fgDBRIB9g/6+BP7DQb6FwUH+fkJ+Pz0FAkC+wcKBAr/8BYABwL8EPj7D/AN/Qvu+f/9A/4MAf4H/f8M+v/yAAQKDPsAAwMN+xIJCAT/ChD0+fP59PPyA/ju+P8BBQn/AwsF+O3jChb6BP/69u3w9QgM8wD2GAsG9f394fr/Df0B9gsV+wTtExwLDvv/Bvr6/wro8w/79fr5/QkF+vzvCP8AFgsSBPcR8eoFBALwAATzCArzAPvqBf/8AP7+9vYGEPERCvwB+P7/9f73B/AGBgQHCPoB/+337wP2B//3A/oKC/T4AA8U5/EdAf8E2iEQ+/fyBPsF9vT/CQEICwED//337AH8/P73A+cY+wob//gGCAfjEgALBAX7/fr8Ef/6/fsNBhIL9Qj6BQ395vv4B/L49xAHA/sA+fb+APL39AYIBQcIC/kKAgL/BPoEDP0B/gDzA/j37hMM/vkHAAP9AwAL/Pf2"
  },
  {
   "id": "05-SCHEMA-BACKEND#8-conservation~2",
@@ -3797,14 +4069,31 @@
   "url": "",
   "page": "",
   "ask": "",
-  "text": "Totaux des demandes et des comptes par jour : Conservés, sans donnée personnelle\nInscrits aux nouvelles : Jusqu'à la désinscription\nEmpreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour, et par origine : Conservé, sans donnée personnelle\nSauvegardes chiffrées de la base : 14 jours\n\n- Purge quotidienne : effacer les fichiers, puis passer la tâche en expired. Si l'effacement échoue, la tâche reste à purger le lendemain.\n- Fichiers orphelins : la purge efface aussi les dossiers sans tâche correspondante, s'ils ont plus d'un jour. Elle n'y touche pas si la base ne contient aucun client : c'est le signe d'une base perdue ou pas encore restaurée.\n- Suppression demandée : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.\n- En local : expires_at est vide, donc rien n'expire.",
+  "text": "Décisions suivies : Jusqu'à leur arrêt, ou un an après la dernière mesure\nObjectifs : Jusqu'à leur retrait, ou un an sans être consultés\nErreurs du site : Jusqu'à leur effacement, 30 jours au plus après leur dernière apparition\nAnnonces : Jusqu'à leur retrait, ou 30 jours après leur fin\nTotaux des demandes et des comptes par jour : Conservés, sans donnée personnelle\nInscrits aux nouvelles : Jusqu'à la désinscription\nEmpreintes des visiteurs : Le jour même, effacées à la purge suivante\nTotal des visites par jour, et par origine : Conservé, sans donnée personnelle\nSauvegardes chiffrées de la base : 14 jours",
   "questions": [
-   "Qu’est-ce qui est conservé chaque jour sans données personnelles ?",
-   "Combien de temps les sauvegardes chiffrées de la base sont-elles gardées ?",
-   "Que se passe-t-il si la suppression d’un fichier échoue ?",
-   "Comment les dossiers orphelins sont-ils gérés lors de la purge ?",
-   "Que signifie que le champ expires_at est vide en local ?"
+   "Combien de temps les infos restent-elles gardées ?",
+   "Est-ce que mes infos seront supprimées après un an ?",
+   "Que se passe-t-il si un problème survient ?",
+   "Les consultations sont-elles archivées sans mes détails ?",
+   "Les copies de secours sont-elles chiffrées pendant deux semaines ?"
   ],
-  "vectors": "CgbV7w37BPzw++z99vcG8g0PCfj5/vsF7fv/9Ov+EAQTBAIJAQDt/hL07SIA8fwfDwgCCO0C9PoNBAUB9hESBhL8DfMCCPEHBvj36gv89gLq9/n59u/7/Pf0EAAHBgT/BP/+Afv/BQMB/AP2+AQD8Pj0AgYF/f0CCP4LCgr3/wP9CPjv+fMM7en4/+z77fn9Fv4I+/b0/PT08Af39gUL+QkL9woFCvTvD/AFIAsS/w78/gEHBQT9/wkDFQv+FhwS/QII8/wN/w8M/QX1Ew/3Adv4+/oAAgj5AfseB/8GBwoH/vn6BQsCCAX9CPr8A/sB9AAPCPfzAv8F7QYAAfv0A+T9+AfzAwb0+PDuAvkAD/4NCgUMBAT1/un9DPXmEwsLCgL9CfsJ6vIG8vgFEvECGRMB+gAK+frvEQr2Cu8RFgwC7ff19wLu+Oz9/vgT/fUA6/cKAfz8AP/5+gP/BSL78vcDAu0G+wQIBQUN/fb+BfX89AAAB/oL/gwF/f8O9wID/P/y7gr6/AL5B+4U8vH67xALAPcFBQ0QAQjpCPrwCw8ZAgUVCgzyCw/56BTx4fsVFgoJBfkA//EL9fcK9RUTBwIGCurxB/sCCP77AfD4/Q73/Pvw8QD88gT1BAIRBg//AvoC+/v7APYQ9vr6/voOAgv4EvYB/gf9BAD+/gb6/gga4v35FgQbAfXr8QgP6g3x/w73DuoNBwLv8gHk8fH6+ADu9QfwDQUG///2JRj7AhcQ9v0L6fb7+/4HAQHyCQMDBvsC+f78/AYMCPjuBwQABwj0AAX58PkD+/QB/QT1AQAKBAEJ8QcA/fUD//n5Agr/+vn//wQE+gIH+gsDDQMGAA4Q/Pv77PwBAvbw8vQA+QkYCg0IAgv69Qn89APmCP4QBPoDEwb94gwQ7fb8Aff1Dgj67gfyBxQN/AD+DwXu9/4U+/oACQXj/w75+Pv49Q37C/L79vnzBv//8wsCEwbv8/EH9fz5AAkBDgANDgv6Fvjy+RL5/PcBEvgN+gP9C/UE"
+  "vectors": "ERbm8hH/A/bk/fDu8fkF7RESBvn38gX89PUD9u8AEAcKCAoDAgb29grr/xIF6vQgBfcFDP0M8vsIBgb2BAwUDg71CvQCAvUBBvb+6xD79AHj7/n7/f0A/vn6GQMMAfsF/QT5+voHCP36Bgf79QQA+PXzCAoF//78BAMMCwX2+QD+CfwJ/gj9+vLy5P8CBxoKFBMR+u7/7ALy8gfz7hEA//vw+wb/HPfwBvMO8xry8RAJ+vP9Fv/x6xYS8Qr9CQoVAPH8+/f96/juBPv4CgL3/vH/Bf35BQUA+v0ICwUb+/v1BwHz/AQB/wANAvz+/QL99vkOAAX5A/75DPwFCPcBACAb8hMV+/7m3v7l+w/7CgQBAQ3///cG++/19wDu8fz+/f4DCgEA9wUK+vMA8evwDwr6C/n45OvuBvf2B/wNDQ8KAgb6AxL8+w7+9wP9DAgN9vf4APn49f7l9P0FEAMGA/gH+wf/DPz59v/+BgH4DPgA7QcEAgICBAgF/wUAEv3/DA/d/vHw9ukK/vH1//z6+/gLDPv58Qr49BMD/uzv+QwOAPH68f4NEBHnAAX+9e0BCwXsC/f5AQYI+gb76v0X8Qn0Cvn4C/8A/fL0BwEJAQAHA/746+0J9wL5BgsQ/AP1CAb9+xH9AQ37Agzm9gHyAgrx+Qv2Cg8FAAoN+woICAP4BO349vwK9OsH7fPxBSTwEgIPEe396h3m5ADwBgQDCvUP/A73C/UKAObz/BP49g4ABfD3/hH69BEIA/P7+hQLEfwCAwAC8fsCCv77+/D5+wf++Pv7CvIDAwf5/QgQAAQCA/v0+fP2B/cF+QYF+QQN/v399wn8/AIKAf749vv/CfH+6gLz8PsCCvfzBfX3HewADxcK+v3+9fYBCwAECgsNCwT2CeX89/UD++ny/O3wDQgDAQjv/+zzFf75/vMGEQYe/fPx+vvx/P4F9ur6/Qn48QcRBRD8AQ0E8AX3DQj8+P37/wAE9fzw7fsOC/cD//3/5/L/AwUG+gX/+wsE/f8F"
+ },
+ {
+  "id": "05-SCHEMA-BACKEND#8-conservation~3",
+  "place": "Schéma de la base",
+  "title": "Conservation",
+  "url": "",
+  "page": "",
+  "ask": "",
+  "text": "- Purge quotidienne : effacer les fichiers, puis passer la tâche en expired. Si l'effacement échoue, la tâche reste à purger le lendemain.\n- Fichiers orphelins : la purge efface aussi les dossiers sans tâche correspondante, s'ils ont plus d'un jour. Elle n'y touche pas si la base ne contient aucun client : c'est le signe d'une base perdue ou pas encore restaurée.\n- Suppression demandée : arrêt du traitement, effacement des fichiers, puis de la ligne. Une trace peut rester 14 jours dans les sauvegardes.\n- En local : expires_at est vide, donc rien n'expire.",
+  "questions": [
+   "Le nettoyage quotidien supprime-t-il les documents obsolètes ?",
+   "Et si mon effacement échoue, que se passe-t-il ?",
+   "Les répertoires sans tâche sont-ils éliminés après 24 h ?",
+   "Comment le système gère-il les bases de données non récupérées ?",
+   "Les empreintes restent-elles 14 jours dans les copies de secours ?"
+  ],
+  "vectors": "BgPR7g39AQL0/OgF/P4K8gUNCPf6APoI8AH99+j4DQcW/f8MAfztARP46yD+8QAcFBAAA+j8+foPAgMD8w8OARUBDfb/CfIEC/nx7QX++wH0+fb68+v7+/buB/0DBQL5BAL+Af76BAIB/QL2+QAE8fry/gIE/fwGBP8MBwz5AAXp9uvyAwAC/uQC6w8M7P3sEvD4+AL3/gIE+QkC+QP/EgML9wr1BfPsCuvvK/36BQjx+v0BBw/5AQAG9wH/BBwGAwMB/Aj5/PsUBfrm/gT8Bf77+fr07Pv+8fkK9wP2AgkJ/gD7Af/7+/fu6wHx+QD69/oA/QT++OwI/Aj/Fu4RAe4B5wUHAwQE9fXiEuMBBwAWF/f2+An1EP8O5gkGCB4VDvkVBRD3+hUJ9Oz/Auf3DR8QAvr2CAMAFf8GBvcPEgQD/gf78wP9//37//v7A/8Q9QT2+fAEA/0E/PgEBfwM/vj/9/cE9gf//f318wL4BAUC8gEE/PoIAgYADPH+AvkC/hTpGgr9/gEDDv0TDQIJDgv7A/v2+fcN9vgD/+cJCw4D9RIP8QzwBPYD4hb6/QoPBAUCBfX4AfYe9vXvBgcE+AL4BAAG//sG+QHr/PsD7/3x6fD38/kN9/7wBALxCxD7AQgMAgv19AsNEBL5+vf6+fXyAAXwDPwDBPYNB/34CvsZCvv3Ewn/9vH38Pvs9hgA+APz+AH+Cu/sAwTp+QsC9fvz7PP0AgDv/u/2DB/5CAYF6vX57e//6RQA/gztBRL3BAUQ9/34CA4L/AHzDwv/Af757xT59wf4/vgW9P8NEPgBB/UCBvv+CAEFEQAF+P32Avj+BggA9wYB8xD/CPz9BiEH6vsEBfsABQHvFvLzEfoAHgP77fz7AfYAAgIQDvcTDAT39+j6+PkH/vED+vDsHPz//gnu/fHzFgn7/PsBCwgX7Prw9P36BPz1DuP79/4C7gIN+BEA+woB7wsBCQb4/wICBAkD+ATs+Pb8A/QA9/wD8vwKDAYA9QD7+ggH+fwB"
  }
 ]

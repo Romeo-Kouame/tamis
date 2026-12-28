@@ -1,32 +1,16 @@
+import { fileURLToPath } from 'node:url'
+import { transformations } from './app/langue/compilateur.ts'
+import { PAGES_EN } from './app/langue/perimetre.ts'
+
 const api = process.env.NUXT_PUBLIC_FILES_URL ?? 'http://127.0.0.1:18080'
 const analyse = process.env.NUXT_PUBLIC_ANALYSE_URL ?? 'http://127.0.0.1:8000'
 const prive = { ssr: false, headers: { 'X-Robots-Tag': 'noindex' } }
 
 const entetes = {
-  'Content-Security-Policy': `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${api} ${analyse}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`,
+  'Content-Security-Policy': `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ${api} ${analyse}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`,
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(self), geolocation=()',
-}
-
-/* Typographie française : dans les textes des pages, un signe double ne passe jamais seul à la ligne. */
-const TEXTE = 2 // type d'un texte pour le compilateur de Vue
-interface Noeud { type: number, tag?: string, content?: unknown, children?: Noeud[], loc?: unknown }
-const insecable = (noeud: Noeud) => {
-  if (noeud.type === TEXTE && typeof noeud.content === 'string') noeud.content = noeud.content.replace(/ (?=[:;?!»])|(?<=«) /g, '\u00a0')
-}
-
-/* Dans une phrase, le nom du projet est en gras. Les titres et le logo le sont déjà ; un texte calculé passe par TexteTamis. */
-const ELEMENT = 1
-const nommer = (noeud: Noeud) => {
-  if (noeud.type !== ELEMENT || !/^(p|li|legend|summary)$/.test(noeud.tag!)) return
-  noeud.children = noeud.children!.flatMap((enfant) => {
-    if (enfant.type !== TEXTE || typeof enfant.content !== 'string' || enfant.content.trim() === 'Tamis') return [enfant]
-    const { loc } = enfant
-    return enfant.content.split(/\b(Tamis)\b(?! Titres)/).map((content, i) => i % 2
-      ? { type: ELEMENT, ns: 0, tag: 'b', tagType: 0, props: [], children: [{ type: TEXTE, content, loc }], loc }
-      : { type: TEXTE, content, loc }).filter(n => n.type === ELEMENT || n.content)
-  })
 }
 
 export default defineNuxtConfig({
@@ -38,12 +22,18 @@ export default defineNuxtConfig({
   // Tout le style est dans la page : le premier affichage n'attend aucun autre fichier.
   features: { inlineStyles: true },
   hooks: {
+    // Sous /en, les mêmes pages, en anglais.
+    'pages:extend'(pages) {
+      for (const p of Object.values(PAGES_EN)) pages.push({ name: p.en.slice(1).replaceAll('/', '-'), path: p.en, file: fileURLToPath(new URL(`./app/pages/${p.fichier}`, import.meta.url)) })
+    },
     // Ces fichiers répètent un style déjà dans la page ; le script les demande lui-même en changeant d'écran.
     'build:manifest'(manifeste) {
       for (const part of Object.values(manifeste)) if (!part.isEntry) part.css = []
     },
   },
-  vite: { vue: { template: { compilerOptions: { nodeTransforms: [nommer, insecable] as never } } } },
+  // Une page à la fois : la langue des nombres est un réglage commun à toutes les pages en cours d'écriture.
+  nitro: { prerender: { concurrency: 1 } },
+  vite: { vue: { template: { compilerOptions: { nodeTransforms: transformations() as never } } } },
   runtimeConfig: {
     apiUrl: 'http://127.0.0.1:18080',
     relaySecret: '',
@@ -60,6 +50,7 @@ export default defineNuxtConfig({
     public: { filesUrl: api, analyseUrl: analyse },
   },
   routeRules: {
+    ...Object.fromEntries(Object.values(PAGES_EN).map(p => [p.en, { prerender: true }])),
     '/**': { headers: process.env.NODE_ENV === 'production' ? entetes : {} },
     '/': { prerender: true },
     '/essai': { prerender: true },
@@ -79,6 +70,9 @@ export default defineNuxtConfig({
     '/demander-une-cle/merci': { prerender: true },
     '/demo': { prerender: true },
     '/contact': { prerender: true },
+    '/etat': { prerender: true },
+    // Le navigateur relit ce programme à chaque visite : une correction arrive tout de suite.
+    '/sw.js': { headers: { 'Cache-Control': 'no-cache' } },
     '/contact/merci': { prerender: true },
     '/desinscription': { prerender: true },
     '/mentions-legales': { prerender: true },
@@ -89,9 +83,10 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'fr' },
       titleTemplate: '%s | Tamis',
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-      // Avant l'affichage, pour éviter un éclair de l'autre thème.
-      script: [{ innerHTML: 'try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}' }],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }, { rel: 'manifest', href: '/application.webmanifest' }, { rel: 'apple-touch-icon', href: '/icone-apple.png' }],
+      meta: [{ name: 'theme-color', content: '#2a349f', media: '(prefers-color-scheme: light)' }, { name: 'theme-color', content: '#080a1c', media: '(prefers-color-scheme: dark)' }],
+      // Avant l'affichage : pas d'éclair de l'autre thème, et rien de lourd ne part en mode économie.
+      script: [{ innerHTML: 'try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;const e=localStorage.getItem("economie");if(e=="1"||e!="0"&&navigator.connection&&navigator.connection.saveData)document.documentElement.dataset.economie=1}catch{}' }],
     },
   },
 })

@@ -41,10 +41,15 @@ erDiagram
   clients  ||--o{ file_tokens : "obtient"
   jobs     ||--o{ job_reviews : "reçoit"
   jobs     ||--o{ file_tokens : "concerne"
+  clients  ||--o{ schedules : "planifie"
+  clients  ||--o{ letters : "reçoit par e-mail"
+  clients  ||--o| second_factors : "se protège avec"
+  schedules ||--o{ jobs : "lance"
+  jobs     ||--o{ share_comments : "reçoit"
   jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily`, `browser_errors`, `events_daily`, `visits_sources`, `announcements`, `answers_daily`, `answer_votes` et `open_questions` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily`, `browser_errors`, `events_daily`, `visits_sources`, `announcements`, `answers_daily`, `answer_votes`, `open_questions`, `mailings` et `status_checks` sont indépendantes.
 
 ## 3. Tables
 
@@ -76,7 +81,14 @@ erDiagram
 | `visitors` | Un visiteur du jour | Empreinte d'adresse qui change chaque jour, illisible sans le secret du serveur |
 | `visits_daily` | Le nombre de visites d'un jour | Seul chiffre conservé pour le compteur de l'accueil |
 | `visits_sources` | Les visites d'un jour venues d'une famille de sites | Un mot d'une liste fermée (`whatsapp`, `search`…), jamais une adresse |
-| `notices` | Un avis à un compte | Deux nombres et une date, lus par cette personne seulement |
+| `notices` | Un avis à une personne | Sorte (nombre d'analyses, analyse prête, effacement proche, planification, commentaire), lu par cette personne seulement |
+| `schedules` | Une feuille relue chaque semaine | Lien chiffré, nom, question, jour, prochaine date, échecs, pause. 3 au plus par compte |
+| `letters` | Un e-mail à envoyer | Sorte et analyse ; ni adresse, ni texte. L'adresse n'est lue qu'au départ. Absente des sauvegardes |
+| `share_comments` | Un commentaire sous un résultat partagé | Nom et texte ; 50 au plus par analyse, effacés avec ses fichiers ; absente des sauvegardes |
+| `mailings` | Une annonce envoyée aux inscrits | Titre, texte, envois réussis et ratés. Une seule en cours à la fois |
+| `status_checks` | Un contrôle automatique | Trois réponses par oui ou non : site, serveur, base |
+| `second_factors` | La double vérification du propriétaire | Secret chiffré, codes de secours hachés, dernier code utilisé ; absente des sauvegardes |
+| `login_tickets` | Un mot de passe juste, en attente du code | Empreinte seulement, 5 minutes |
 | `passkeys` | Une clé d'accès | Clé publique seulement, 10 au plus par client ; absente des sauvegardes |
 | `passkey_challenges` | Un défi envoyé à un appareil | Empreinte seulement, une seule utilisation, 5 minutes |
 
@@ -144,6 +156,8 @@ Si une étape échoue, tout est annulé, y compris le compteur. Le fichier déj�
 3. Email inconnu ou mot de passe faux : même message et même durée, grâce à un hachage fictif.
 4. En cas de succès, l'API crée un jeton aléatoire de 256 bits. Le navigateur le garde en cookie ; la base n'en garde que l'empreinte.
 
+5. Si la double vérification est active, le mot de passe ne donne qu'un ticket de 5 minutes ; un code du téléphone, ou de secours, ouvre la session.
+
 L'interface étant relayée par Vercel, l'API y voit l'adresse de Vercel. Le relais transmet donc l'adresse du visiteur avec un secret partagé (`RELAY_SECRET`). Sans ce secret, l'adresse transmise est ignorée.
 
 ### Comptes
@@ -182,7 +196,9 @@ Au début de chaque transaction, l'API indique le client avec `set_config('app.c
 | Consommation | Voir celle de tous | Voir la sienne |
 | Lien de partage de ses analyses | Créer, voir, couper | Créer, voir, couper |
 | Comptes | Voir l'adresse et la consommation, changer le quota, bloquer, supprimer | Un compte : voir et supprimer le sien |
-| Avis | Écrire, par un changement de quota | Un compte : lire les siens |
+| Avis | Lire les siens ; en créer un par un changement de quota | Un compte : lire les siens |
+| Planifications, commentaires de ses analyses | Voir, créer, retirer | Un compte : les siens seulement |
+| Annonces aux inscrits | Écrire, envoyer, effacer | **Rien** |
 | Demandes de clé | Voir, effacer | **Rien** |
 
 **Limite à connaître** : cette séparation est garantie dans l'application. En tant qu'administrateur de Neon et de Railway, le propriétaire garde techniquement accès à la base et aux fichiers. La politique de confidentialité devra le dire aux amis.
@@ -201,6 +217,12 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Comptes | Jusqu'à leur suppression, ou un an sans connexion |
 | Codes de connexion | 10 minutes utiles, effacés par la purge après un jour |
 | Avis | 90 jours |
+| Planifications | Jusqu'à leur retrait, ou la suppression du compte |
+| Commentaires | 7 jours au plus, effacés avec les fichiers de l'analyse |
+| E-mails à envoyer | 30 jours |
+| Annonces envoyées aux inscrits | Un an |
+| Contrôles du service | 90 jours |
+| Double vérification | Jusqu'à son arrêt ; un jour si elle n'est pas confirmée |
 | Clés d'accès | Jusqu'à leur retrait, ou la suppression du compte |
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
 | Demandes de clé, messages et questions transmises | Jusqu'à la réponse, 60 jours au plus |

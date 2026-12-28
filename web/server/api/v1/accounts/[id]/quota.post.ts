@@ -10,10 +10,9 @@ export default defineEventHandler(async (event) => {
   if (!/^[0-9a-f-]{36}$/.test(id)) return refuser(404, 'not_found', 'Adresse inconnue.')
   if (!getHeader(event, 'content-type')?.startsWith('application/json') || Number(getHeader(event, 'content-length') ?? 0) > 1000)
     return refuser(415, 'bad_request', 'Demande refusée.')
-  const session = getCookie(event, 'tamis_session')
   const r = await $fetch.raw<{ email: string, before: number, after: number, mail: boolean }>(`/v1/accounts/${id}/quota`, {
     baseURL: analyseUrl, method: 'POST', body: await readRawBody(event) ?? '{}', retry: 0, timeout: 25_000, ignoreResponseError: true, redirect: 'manual',
-    headers: { ...entetesRelais(event, analyseSecret), 'Content-Type': 'application/json', ...(session && /^[\w-]{20,200}$/.test(session) && { Cookie: `tamis_session=${session}` }) },
+    headers: { ...entetesRelais(event, analyseSecret), 'Content-Type': 'application/json', ...cookieSession(event) },
   }).catch(() => null)
   if (!r || r.status >= 502) return refuser(503, 'waking', 'Le serveur démarre.')
   if (r.status !== 200) {

@@ -381,6 +381,30 @@ Ajouté le 28 décembre 2026. C'est le quatrième lot de la liste des cinquante.
 - **Dicter** : un micro à côté du champ, dans l'assistant et sur un résultat. Le navigateur écrit le texte, que la personne relit avant d'envoyer. Sans cette fonction dans le navigateur, le bouton n'apparaît pas.
 - **Transmettre** : quand la réponse manque ou n'aide pas, la personne peut envoyer sa question à l'auteur, sans nom ni adresse. Rien ne part sans son clic. Le propriétaire la lit dans « Messages ».
 
+### F37. Partager et être prévenu
+
+Ajouté le 28 décembre 2026. C'est le cinquième lot de la liste des cinquante.
+
+- **Être prévenu** : un e-mail quand l'analyse est prête, seulement après un accord explicite. Il ne dit rien du fichier, pas même son nom. Un lien l'arrête.
+- **Rappel** : deux jours au plus avant l'effacement, un seul avis par personne, dans son espace et par e-mail si elle l'a accepté.
+- **Image résumé** : l'essentiel d'un résultat sur une image à envoyer dans une conversation. Elle est dessinée dans le navigateur.
+- **Commentaires** : sur un résultat partagé, si la personne qui partage l'a permis. 50 au plus, effacés avec l'analyse.
+- **Planifier** : une feuille Google Sheets relue et analysée chaque semaine. 3 planifications par compte. Chaque passage compte dans les analyses du jour.
+- **Annonces** : le propriétaire écrit aux inscrits depuis « Messages », après un essai vers sa propre adresse. Chacun reçoit son e-mail, avec un lien de désinscription.
+
+### F38. Un site pour plus de monde
+
+- **Anglais** : l'accueil, l'étude de cas, la documentation, le contact et l'état du service, sous `/en`. La démo, l'application, l'assistant et les pages légales restent en français, et le site le dit.
+- **Application** : le site s'installe sur un téléphone ou un ordinateur. Sans réseau, il le dit ; rien n'est gardé pour être lu hors ligne.
+- **Économie de données** : ni dessin 3D, ni animation, ni police à charger.
+- **Au doigt** : glisser d'une partie du résultat à la suivante.
+- **Vidéo** : soixante secondes de vraie démo, chargées seulement au clic, avec sous-titres et texte.
+
+### F39. Confiance
+
+- **État du service** : ce qui marche en ce moment, et les contrôles des 30 derniers jours, ratés compris.
+- **Double vérification** : le propriétaire peut exiger, après son mot de passe, un code de son téléphone. Huit codes de secours servent une fois chacun.
+
 ## 6. Place de l'IA
 
 | L'IA fait | L'IA ne fait pas |
@@ -402,7 +426,7 @@ Ajouté le 28 décembre 2026. C'est le quatrième lot de la liste des cinquante.
 | **V1** | F1 à F11, fichiers CSV et Excel |
 | **V2** | Connexion à PostgreSQL en lecture seule, pipelines enregistrés et réutilisables. Faits le 27 décembre 2026 |
 | **V3** | Prédictions, toujours affichées avec leur marge d'erreur et comparées à une méthode simple |
-| **V4** | Analyses planifiées, alertes par email ou Telegram |
+| **V4** | Analyses planifiées. Faites le 28 décembre 2026, pour les feuilles Google Sheets. Restent les alertes quand un chiffre dépasse un seuil |
 
 **Hors périmètre** : MongoDB et autres bases, connexion par SMS, paiement, travail collaboratif, données en temps réel, images, sons et textes longs, application mobile.
 

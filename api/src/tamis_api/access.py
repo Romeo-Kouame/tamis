@@ -53,6 +53,7 @@ class Services:
         self.passkeys = RateLimiter(60, 3600)
         self.passwords = RateLimiter(10, 3600)
         self.sheets = RateLimiter(30, 3600)
+        self.comments = RateLimiter(10, 3600)
         self.postgres = RateLimiter(20, 3600)
         self.postgres_turn = asyncio.Semaphore(1)  # une base lue à la fois : peu de mémoire
 

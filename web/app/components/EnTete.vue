@@ -2,8 +2,9 @@
 /* Un seul ordre pour tous : le logo, les pages, puis à droite l'action principale, le thème et, tout au bout, le compte.
    Les pages changent selon que l'on est visiteur, titulaire d'un compte ou propriétaire. Sur téléphone, elles s'ouvrent sous l'en-tête. */
 import { Menu, Plus, X } from '@lucide/vue'
+import { jumelle } from '~/langue/perimetre'
 
-const compte = useCompte(), route = useRoute(), { sortie, souci, quitter } = useSortie()
+const compte = useCompte(), route = useRoute(), { sortie, souci, quitter } = useSortie(), { en } = useLangue()
 const NOUVELLE = '/analyses/nouvelle'
 const ouvert = ref(false)
 const bouton = useTemplateRef('bouton'), menu = useTemplateRef('menu')
@@ -28,7 +29,7 @@ const fermer = () => {
 </script>
 
 <template>
-  <header :class="{ accueil: route.path === '/', defile, ouvert }" @keydown.esc="fermer">
+  <header :class="{ accueil: route.path === '/' || route.path === '/en', defile, ouvert }" @keydown.esc="fermer">
     <div class="w">
       <NuxtLink class="logo" to="/" aria-label="Tamis, accueil"><LogoTamis /></NuxtLink>
       <nav id="menu" ref="menu" :class="{ ouvert, proprio: compte?.kind === 'owner' }" aria-label="Menu principal">
@@ -51,17 +52,18 @@ const fermer = () => {
           <NuxtLink to="/demo">Démo</NuxtLink>
           <NuxtLink to="/etude-de-cas">Étude de cas</NuxtLink>
           <NuxtLink to="/documentation">Documentation</NuxtLink>
-          <NuxtLink to="/contact" :class="{ ici: route.path.startsWith('/contact') }">Contact</NuxtLink>
+          <NuxtLink to="/contact" :class="{ ici: route.path.includes('/contact') }">Contact</NuxtLink>
           <NuxtLink class="entrer tel" to="/connexion">Connexion</NuxtLink>
         </template>
       </nav>
       <NuxtLink v-if="compte && route.path !== NOUVELLE" class="btn citron ordi" :to="NOUVELLE"><Plus :size="20" :stroke-width="2.25" aria-hidden="true" /><span>Nouvelle analyse</span></NuxtLink>
+      <NuxtLink v-if="!compte" class="langue" :to="jumelle(route.path) ?? '/en'" :lang="en ? 'fr' : 'en'" :hreflang="en ? 'fr' : 'en'" :title="en ? 'Lire en français' : 'Read in English'">{{ en ? 'FR' : 'EN' }}</NuxtLink>
       <BoutonTheme />
       <NuxtLink v-if="!compte" class="entrer ordi" to="/connexion">Connexion</NuxtLink>
-      <button ref="bouton" class="menu" type="button" :aria-expanded="ouvert" aria-controls="menu" :aria-label="ouvert ? 'Fermer le menu' : 'Ouvrir le menu'" @click="ouvert = !ouvert">
+      <button ref="bouton" class="menu" type="button" :aria-expanded="ouvert" aria-controls="menu" :aria-label="ouvert ? $t('Fermer le menu') : $t('Ouvrir le menu')" @click="ouvert = !ouvert">
         <component :is="ouvert ? X : Menu" :size="24" :stroke-width="1.75" aria-hidden="true" />
       </button>
-      <ClocheAvis v-if="compte?.kind === 'account'" />
+      <ClocheAvis v-if="compte" />
       <MenuCompte v-if="compte" :compte="compte" :sortie="sortie" @quitter="quitter" />
     </div>
     <AvisErreur v-model="souci" />
@@ -83,6 +85,9 @@ nav > .router-link-exact-active, nav > .ici { font-weight: 650; }
 /* La connexion est une action : elle a l'allure d'un bouton. */
 .entrer { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 46px; padding: 0 20px; border-radius: 12px; background: #fff; color: #1d2580; font-weight: 650; text-decoration: none; transition: background .15s; }
 .entrer:hover { background: #dfe3ff; }
+/* L'autre langue du site : discrète, mais toujours au même endroit. */
+.langue { display: grid; place-items: center; flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; color: #fff; font-weight: 650; font-size: 15px; text-decoration: none; transition: background .15s; }
+.langue:hover { background: #ffffff17; }
 .btn.ordi { flex: none; min-height: 44px; padding: 0 16px 0 13px; }
 .tel { display: none; }
 .menu { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; cursor: pointer; }

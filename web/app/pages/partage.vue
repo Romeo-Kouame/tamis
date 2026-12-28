@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { Commentaire } from '~/components/CommentairesAnalyse.vue'
+
 /* Un résultat ouvert par un lien. Le jeton est après « # » : le navigateur ne l'envoie jamais dans une adresse. */
 useSeoMeta({ title: 'Résultat partagé', robots: 'noindex' })
-interface Partagee { name: string, expires_at: string, result: Resultat, cube: Cube }
+interface Partagee { name: string, expires_at: string, result: Resultat, cube: Cube, comments: Commentaire[] | null }
 const route = useRoute(), { appeler, patienter } = useApi()
-const vue = shallowRef<Partagee>(), souci = ref(''), perdu = ref(false), dort = ref(false)
+const vue = shallowRef<Partagee>(), souci = ref(''), perdu = ref(false), dort = ref(false), commentaires = ref<Commentaire[] | null>(null)
 async function ouvrir() {
   vue.value = undefined
   souci.value = ''
@@ -11,6 +13,7 @@ async function ouvrir() {
   try {
     const r = await patienter(() => appeler<Partagee>('shared', { method: 'POST', body: { token: route.hash.slice(1, 101) } }), oui => dort.value = oui)
     vue.value = { ...r, result: propre<Resultat>(r.result) }
+    commentaires.value = r.comments
   }
   catch (e) {
     if (e instanceof ErreurApi && e.status === 404) perdu.value = true
@@ -43,6 +46,7 @@ const forme = computed<Forme>(() => ({ tableau: 'barres', comprendre: 'question'
         </div>
       </div>
       <ResultatAnalyse :resultat="vue.result" :cube="vue.cube" :fichiers="[]" />
+      <CommentairesAnalyse v-if="commentaires" v-model="commentaires" :jeton="route.hash.slice(1, 101)" />
       <p class="pied">Tamis nettoie un fichier, l'analyse et recommande, en montrant chaque preuve. <NuxtLink to="/etude-de-cas">Voir comment</NuxtLink></p>
     </template>
   </div>

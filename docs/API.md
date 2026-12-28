@@ -215,7 +215,7 @@ Toutes les erreurs ont la même forme :
 
 ## Lire une feuille Google Sheets
 
-`POST /v1/sheets` avec `{"url": "https://docs.google.com/spreadsheets/d/…"}` rend la feuille en CSV, à envoyer ensuite avec `POST /v1/jobs`. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : `422`, code `sheet_private`. 30 lectures par heure.
+`POST /v1/sheets` avec `{"url": "https://docs.google.com/spreadsheets/d/…"}` rend la feuille en CSV, à envoyer ensuite avec `POST /v1/jobs`. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien ». Sinon : `422`, code `sheet_private`. 30 lectures par heure. La relecture automatique, chaque semaine, se règle depuis un compte, sur le site.
 
 ## Fichiers réunis, colonnes calculées, objectifs et bases
 

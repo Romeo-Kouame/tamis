@@ -9,6 +9,9 @@ from threading import Lock
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+from tamis_api.config import Settings
 
 KEY_PREFIX = "tamis_"
 FILE_PREFIX = "fichier_"
@@ -32,6 +35,20 @@ def digest(secret: str) -> bytes:
 
 def hash_address(address: str, secret: str) -> bytes:
     return hmac.digest(secret.encode(), address.encode(), "sha256")
+
+
+def _sealing_key(settings: Settings) -> bytes:
+    return hmac.digest(settings.ip_hash_secret.encode(), b"tamis:sceau", "sha256")
+
+
+def seal(settings: Settings, text: str) -> bytes:
+    """Chiffre ce que l'API doit pouvoir relire. Une copie de la base seule ne le révèle pas."""
+    nonce = secrets.token_bytes(12)
+    return nonce + AESGCM(_sealing_key(settings)).encrypt(nonce, text.encode(), None)
+
+
+def open_sealed(settings: Settings, sealed: bytes) -> str:
+    return AESGCM(_sealing_key(settings)).decrypt(sealed[:12], sealed[12:], None).decode()
 
 
 def hash_password(password: str) -> str:

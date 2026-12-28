@@ -6,20 +6,21 @@ import { ArrowLeft, BarChart3, Grid3x3, Sigma, SlidersHorizontal, Table2 } from 
 type Vue = 'chaleur' | 'periodes' | 'total'
 const { cube, decision, preuve, balise = 'h3', explorer = 'Explorer dans le tableau de bord' } = defineProps<{ cube: Cube, decision: Decision, preuve: Preuve, balise?: 'h2' | 'h3', explorer?: string }>()
 const emit = defineEmits<{ prouver: [] }>()
+const { t } = useLangue()
 
 const { mesure, dimension, series, cachees } = preuve
-const UNITE = ({ day: 'jour', week: 'semaine', month: 'mois', year: 'année' } as Record<string, string>)[cube.period ?? ''] ?? 'période'
+const UNITE = ({ day: t('jour'), week: t('semaine'), month: t('mois'), year: t('année') } as Record<string, string>)[cube.period ?? ''] ?? t('période')
 /* Des moyennes ou des parts ne s'additionnent pas : pas de total pour elles. */
 const FORMES = [
-  { id: 'chaleur' as const, nom: 'Chaleur', icone: Grid3x3 },
-  { id: 'periodes' as const, nom: `Par ${UNITE}`, icone: BarChart3 },
-  ...(mesure.role === 'sum' ? [{ id: 'total' as const, nom: 'Total', icone: Sigma }] : []),
+  { id: 'chaleur' as const, nom: t('Chaleur'), icone: Grid3x3 },
+  { id: 'periodes' as const, nom: t('Par {unite}', { unite: UNITE }), icone: BarChart3 },
+  ...(mesure.role === 'sum' ? [{ id: 'total' as const, nom: t('Total'), icone: Sigma }] : []),
 ]
-const ecrire = (v: number | null, unite = true) => v === null ? 'vide' : mesure.role === 'rate' ? `${nombre(Math.round(v * 1000) / 10)}\u00a0%` : nombre(v, unite ? mesure.unit : null)
-const nomMesure = mesure.role === 'rate' ? lier(`Part « ${mesure.value ?? 'Oui'} »`) : mesure.label
+const ecrire = (v: number | null, unite = true) => v === null ? t('vide') : mesure.role === 'rate' ? `${nombre(Math.round(v * 1000) / 10)}\u00a0%` : nombre(v, unite ? mesure.unit : null)
+const nomMesure = mesure.role === 'rate' ? lier(`Part « ${mesure.value ?? 'Oui'} »`) : t(mesure.label)
 
 const N = cube.periods.length
-const cases = series.flatMap((l, rang) => l.valeurs.map((v, m) => ({ rang, m, v, nom: l.nom, vise: l.vise })))
+const cases = series.flatMap((l, rang) => l.valeurs.map((v, m) => ({ rang, m, v, nom: t(l.nom), vise: l.vise })))
 const toutes = cases.map(c => c.v ?? 0)
 const plafond = Math.max(0, ...toutes), plancher = Math.min(0, ...toutes), force = Math.max(plafond, -plancher) || 1
 const visee = series.find(l => l.vise)!
@@ -133,10 +134,10 @@ const infos = computed(() => {
   return { x: Math.min(cadre.value.large - 100, Math.max(100, f.x + f.l / 2)), y: f.y, titre: `${c.nom}, ${periode(cube.periods[c.m]!, cube.period)}`, valeur: ecrire(c.v) }
 })
 const phrase = computed(() => ({
-  chaleur: `${negatifs ? `${visee.nom} : négatif ${negatifs} fois sur ${N}. ` : ''}Une couleur plus forte indique une valeur plus grande.`,
-  periodes: `La même échelle pour toutes les lignes.${plancher < 0 ? ' Les barres sous la ligne sont négatives.' : ''}`,
-  total: `Toutes les périodes mises bout à bout : ${visee.nom} termine à ${ecrire(visee.total)}.`,
-})[forme.value] + (cachees ? ` ${cachees} valeurs moins fréquentes ne sont pas dessinées.` : ''))
+  chaleur: `${negatifs ? `${t('{nom} : négatif {n} fois sur {total}.', { nom: t(visee.nom), n: negatifs, total: N })} ` : ''}${t('Une couleur plus forte indique une valeur plus grande.')}`,
+  periodes: `${t('La même échelle pour toutes les lignes.')}${plancher < 0 ? ` ${t('Les barres sous la ligne sont négatives.')}` : ''}`,
+  total: t('Toutes les périodes mises bout à bout : {nom} termine à {total}.', { nom: t(visee.nom), total: ecrire(visee.total) }),
+})[forme.value] + (cachees ? ` ${t('{n} valeurs moins fréquentes ne sont pas dessinées.', { n: cachees })}` : ''))
 
 let taille: ResizeObserver | undefined
 onMounted(() => {
@@ -154,10 +155,10 @@ onBeforeUnmount(() => taille?.disconnect())
     <ToileFormes v-if="cadre.l" class="toile" :formes="formes" :largeur="cadre.large" :hauteur="cadre.toile" :actif="ouvert ? actif : null" @survol="i => actif = ouvert ? i : null" />
     <div ref="contenu" class="contenu">
       <div class="texte">
-        <component :is="balise" ref="titre" class="titre">{{ decision.title }}</component>
+        <component :is="balise" ref="titre" class="titre">{{ t(decision.title) }}</component>
         <template v-if="!ouvert">
-          <p>{{ decision.explanation ?? decision.evidence }}</p>
-          <p class="action">{{ decision.action }}</p>
+          <p>{{ t(decision.explanation ?? decision.evidence) }}</p>
+          <p class="action">{{ t(decision.action) }}</p>
           <NiveauConfiance :niveau="decision.confidence" />
           <div class="rang"><button ref="ouvrir" class="btn" type="button" @click="basculer(true)">Voir la preuve</button><slot /></div>
         </template>
@@ -169,24 +170,24 @@ onBeforeUnmount(() => taille?.disconnect())
       </div>
       <div ref="zone" class="zone" />
       <div v-if="ouvert" class="voir">
-        <button class="lien" type="button" :aria-expanded="tableau" @click="tableau = !tableau"><Table2 :size="20" :stroke-width="1.75" aria-hidden="true" />{{ tableau ? 'Masquer le tableau' : 'Voir en tableau' }}</button>
+        <button class="lien" type="button" :aria-expanded="tableau" @click="tableau = !tableau"><Table2 :size="20" :stroke-width="1.75" aria-hidden="true" />{{ tableau ? t('Masquer le tableau') : t('Voir en tableau') }}</button>
         <button class="lien" type="button" @click="emit('prouver')"><SlidersHorizontal :size="20" :stroke-width="1.75" aria-hidden="true" />{{ explorer }}</button>
       </div>
-      <p v-if="ouvert" class="muet petit">{{ decision.evidence }}</p>
-      <CadreTableau v-if="tableau" :nom="`${nomMesure} par ${dimension.label} et par ${UNITE}`">
+      <p v-if="ouvert" class="muet petit">{{ t(decision.evidence) }}</p>
+      <CadreTableau v-if="tableau" :nom="t('{mesure} par {dimension} et par {unite}', { mesure: nomMesure, dimension: t(dimension.label), unite: UNITE })">
         <table>
-          <thead><tr><th scope="col">{{ dimension.label }}</th><th v-for="m in mois" :key="m" scope="col" class="num">{{ m }}</th><th scope="col" class="num">{{ mesure.role === 'sum' ? 'Total' : 'Ensemble' }}</th></tr></thead>
-          <tbody><tr v-for="l in series" :key="l.i"><th scope="row">{{ l.nom }}</th><td v-for="(v, m) in l.valeurs" :key="m" class="num">{{ ecrire(v, false) }}</td><td class="num"><strong>{{ ecrire(l.total, false) }}</strong></td></tr></tbody>
+          <thead><tr><th scope="col">{{ t(dimension.label) }}</th><th v-for="m in mois" :key="m" scope="col" class="num">{{ m }}</th><th scope="col" class="num">{{ mesure.role === 'sum' ? t('Total') : t('Ensemble') }}</th></tr></thead>
+          <tbody><tr v-for="l in series" :key="l.i"><th scope="row">{{ t(l.nom) }}</th><td v-for="(v, m) in l.valeurs" :key="m" class="num">{{ ecrire(v, false) }}</td><td class="num"><strong>{{ ecrire(l.total, false) }}</strong></td></tr></tbody>
         </table>
       </CadreTableau>
     </div>
 
-    <svg v-if="cadre.l" class="dessin" :role="ouvert ? undefined : 'img'" :aria-hidden="ouvert" :aria-label="ouvert ? undefined : `${nomMesure}, ${visee.nom}, par ${UNITE}${negatifs ? ` : négatif ${negatifs} fois sur ${N}` : ''}`">
+    <svg v-if="cadre.l" class="dessin" :role="ouvert ? undefined : 'img'" :aria-hidden="ouvert" :aria-label="ouvert ? undefined : `${nomMesure}, ${t(visee.nom)}, ${t('Par {unite}', { unite: UNITE })}${negatifs ? `. ${t('{nom} : négatif {n} fois sur {total}.', { nom: t(visee.nom), n: negatifs, total: N })}` : ''}`">
       <g class="reperes" :class="{ vu: !ouvert }">
         <text v-for="m in reperes.fermes" :key="m.m" :x="m.x" :y="m.y" text-anchor="middle">{{ m.m }}</text>
       </g>
       <g class="reperes" :class="{ vu: ouvert }">
-        <text v-for="n in reperes.noms" :key="n.i" :x="n.x" :y="n.y" dy=".35em" text-anchor="end" :class="{ vise: n.vise }">{{ abreger(n.nom) }}</text>
+        <text v-for="n in reperes.noms" :key="n.i" :x="n.x" :y="n.y" dy=".35em" text-anchor="end" :class="{ vise: n.vise }">{{ abreger(t(n.nom)) }}</text>
       </g>
       <g class="reperes" :class="{ vu: ouvert && forme !== 'total' }">
         <text v-for="(m, i) in reperes.mois" v-show="reperes.pas > 44 || i % 3 === 0" :key="m.m" :x="m.x" :y="m.y" text-anchor="middle">{{ m.m }}</text>
@@ -195,7 +196,7 @@ onBeforeUnmount(() => taille?.disconnect())
         <line v-for="z in reperes.zeros" :key="z.y" :x1="z.x1" :x2="z.x2" :y1="z.y" :y2="z.y" />
       </g>
       <g class="reperes totaux" :class="{ vu: ouvert && forme === 'total' && cadre.l >= 560 }">
-        <text v-for="t in reperes.totaux" :key="t.y" :x="t.x" :y="t.y" dy=".35em" text-anchor="end">{{ t.texte }}</text>
+        <text v-for="somme in reperes.totaux" :key="somme.y" :x="somme.x" :y="somme.y" dy=".35em" text-anchor="end">{{ somme.texte }}</text>
       </g>
     </svg>
     <p v-if="infos" class="bulle" aria-hidden="true" :style="{ left: `${infos.x}px`, top: `${infos.y}px` }"><strong>{{ infos.valeur }}</strong>{{ infos.titre }}</p>

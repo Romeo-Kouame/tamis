@@ -344,6 +344,11 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `POST /v1/jobs/{id}/formulas` | Essayer des colonnes calculées, sans rien enregistrer |
 | `POST /v1/jobs/{id}/rerun` | Refaire une analyse terminée avec d'autres réponses |
 | `GET`, `POST /v1/goals`, `DELETE /v1/goals/{id}` | Lister, fixer ou retirer un objectif |
+| `GET`, `POST /v1/schedules`, `POST /v1/schedules/{id}/pause`, `DELETE /v1/schedules/{id}` | Lister, créer, suspendre ou retirer une analyse planifiée |
+| `GET`, `POST /v1/jobs/{id}/comments`, `DELETE /v1/jobs/{id}/comments/{id}` ; `POST /v1/shared/comments` | Commentaires d'un résultat partagé ; le dernier vient du relais |
+| `GET`, `POST /v1/mailings`, `DELETE /v1/mailings/{id}` | Annonces aux inscrits (propriétaire) ; les lots partent par le serveur du site |
+| `GET /v1/second-factor`, `POST …/start`, `/confirm`, `/stop`, `POST /v1/session/second` | Double vérification du propriétaire |
+| `GET /v1/status` ; `POST /v1/maintenance/checks`, `/v1/maintenance/schedules` | État du service ; contrôles et planifications, appelés par GitHub Actions |
 | `POST /v1/postgres/tables`, `POST /v1/postgres/table` | Lister les tables d'une base, puis en lire une, rendue en CSV |
 
 - **États d'une tâche** : `queued`, `running`, `awaiting_review`, `completed`, `failed`, `expired`.
@@ -449,12 +454,12 @@ flowchart LR
 
 #### Mesures de la recherche
 
-Le 28 décembre 2026, sur 221 passages. La bonne source est-elle parmi les 8 passages donnés à l'IA ?
+Le 28 décembre 2026, sur 241 passages. La bonne source est-elle parmi les 8 passages donnés à l'IA ?
 
-| Recherche | 48 questions de réglage | 32 questions de contrôle |
+| Recherche | 52 questions de réglage | 32 questions de contrôle |
 |---|---|---|
 | Par mots seulement | 94 % | 91 % |
-| Par sens seulement | 73 % | 59 % |
+| Par sens seulement | 79 % | 56 % |
 | Les deux | 96 % | 91 % |
 
 Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : cinq fois, des textes neufs l'ont fait descendre sous 90 %. Les deux premières, ils ont été rangés dans leurs propres sections, puis la fusion a été réglée de nouveau, sur le premier jeu seulement. La troisième, à 88 %, les réglages n'ont pas bougé : cinq fiches ont été réduites à trois, une section du guide de l'API a rejoint sa voisine, et les listes datées de choix de design ont quitté l'index. Le contrôle est remonté à 91 %, mais il a donc guidé cette mise en ordre : il est un peu moins indépendant qu'avant. La quatrième, à 88 % encore, deux fiches ont repris les mots des visiteurs et les réglages ont été choisis de nouveau sur le premier jeu : le titre compte quatre fois. Le contrôle n'a servi qu'à vérifier, trois fois. La cinquième, à 88 % toujours, la pénalité des longs passages a été relevée sur le premier jeu, sans effet sur le second. L'IA lit donc 8 passages au lieu de 7, parce que la documentation a grandi de moitié : environ 300 jetons de plus par question. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies font un peu mieux que les mots seuls sur le premier jeu (une question de plus) et aussi bien sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
@@ -463,7 +468,7 @@ Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : cinq 
 
 Trouver le bon passage ne suffit pas : l'IA peut mal le lire. Trente questions posées à la vraie IA, avec pour chacune les faits que la réponse doit contenir et ceux qu'elle ne doit jamais contenir (`api/tests/assistant_reponses.json`). La note est donnée par du code, pas par une autre IA. Commande : `uv run --env-file .env.production scripts/rag.py reponses`, environ 15 minutes à cause des limites de Groq.
 
-Le 28 décembre 2026 : **28 réponses justes sur 30**. Les cinq questions hors sujet, dont une tentative de détourner la consigne, ont toutes été refusées.
+Le 28 décembre 2026 : **28 réponses justes sur 30**. Les cinq questions hors sujet, dont une tentative de détourner la consigne, ont toutes été refusées. Mesure faite avant l'ajout des fiches sur les planifications, les e-mails et l'anglais ; à refaire.
 
 - Les deux ratées venaient de la recherche : « Qui a fait ce site ? » et « Comment montrer le résultat à mon patron sans lui donner mon compte ? » n'avaient pas reçu la bonne fiche. Les deux fiches ont été complétées, et ces deux questions, reposées, ont reçu une réponse juste. Les 28 autres n'ont pas été reposées après cette correction.
 - Le jeu a donc servi à corriger : il est maintenant une alerte, pas une preuve indépendante.
@@ -562,6 +567,32 @@ OpenID Connect par le serveur du site, avec `state`, `nonce` et PKCE. Seules les
 - **Isolation** : la connexion se fait dans un processus séparé, sans aucun secret du serveur, arrêté après 45 secondes.
 - **Identifiants** : reçus dans le corps d'une requête directe à l'API, jamais écrits en base, dans les journaux ni dans le navigateur.
 
+### E-mails, planifications et annonces
+
+- **Qui envoie** : Railway n'ouvre pas de liaison vers une messagerie. L'API écrit la lettre en base, puis appelle `/api/courrier` sur le site avec `RELAY_SECRET`. Trois essais sur deux jours, puis abandon.
+- **Plafonds** : la boîte gratuite sert à tout. 200 codes, 150 lettres et 100 annonces par jour au plus.
+- **Contenu** : ni nom de fichier, ni objectif, ni résultat. Le lien demande de se connecter.
+- **Planifier** : GitHub Actions appelle l'API chaque nuit, après la purge, et recommence tant qu'il reste des feuilles dues. 60 planifications en tout. Une feuille illisible trois semaines de suite, ou 60 jours sans visite, suspendent la planification, et un avis le dit.
+- **Lien gardé** : chiffré avec une clé du serveur. Seuls les liens Google Sheets sont acceptés : garder les identifiants d'une base serait plus risqué.
+- **Annonces** : par lots de 5. Chaque inscrit est marqué avant l'envoi : une page rechargée ne lui écrit pas deux fois. Les adresses ne vont jamais au navigateur.
+
+### Double vérification
+
+- **Code** : TOTP (RFC 6238), une période de 30 secondes, une d'écart acceptée. Un code déjà utilisé est refusé.
+- **Ordre** : le mot de passe juste ne donne pas de session, mais un ticket de 5 minutes. Le code ouvre la session. Clé d'accès, elle, vaut déjà deux preuves et n'en demande pas d'autre.
+- **Stockage** : secret chiffré avec une clé du serveur, codes de secours hachés, 8 codes faux en 15 minutes au plus.
+- **Téléphone perdu** : un code de secours, puis `uv run --env-file .env.production tamis-admin sans-double-verification`.
+
+### Version anglaise
+
+- **Une seule source** : à la compilation, chaque texte des pages traduites devient un appel au dictionnaire `web/app/langue/en.ts`. Le français reste écrit dans les pages.
+- **Rien d'oublié** : les pages anglaises sont écrites à la construction. Un texte sans traduction arrête la construction, et un test liste ceux qui manquent.
+- **Poids** : le dictionnaire ne se charge que sous `/en`.
+
+### Application installée
+
+`sw.js` ne garde qu'une page, celle qui dit qu'il n'y a pas de réseau. Aucun fichier, résultat ni réponse du serveur n'est mis en réserve : une page ouverte vient toujours du site.
+
 ## 10. Données et conservation
 
 - **PostgreSQL** : propriétaire, comptes, sessions, clés, tâches, réponses aux validations, compteurs. Détail dans le [schéma backend](05-SCHEMA-BACKEND.md).
@@ -573,7 +604,7 @@ OpenID Connect par le serveur du site, avec `state`, `nonce` et PKCE. Seules les
 
 - **Tests automatiques** à chaque envoi de code ; déploiement seulement s'ils passent.
 - **Sauvegarde** : copie quotidienne de la base, déclenchée par GitHub Actions et faite par l'API, chiffrée avant stockage dans l'espace privé de Railway, conservée 14 jours. GitHub n'a donc aucun accès à la base. Le serveur ne peut pas rouvrir les copies. Restauration testée avant la mise en ligne, puis chaque trimestre : [guide](SAUVEGARDE.md).
-- **Surveillance** : contrôle du site, de `/health` et de la base deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard.
+- **Surveillance** : contrôle du site, de `/health` et de la base deux fois par jour, pour ne pas réveiller le service en permanence. Une panne peut donc être signalée avec plusieurs heures de retard. Chaque contrôle est envoyé à l'API pour la page `/etat` ; un contrôle fait pendant une panne est gardé par GitHub et envoyé au suivant.
 - **Alerte** : un contrôle ou une purge qui échoue envoie un e-mail de GitHub au propriétaire. Pour vérifier qu'il arrive : onglet Actions, « Surveillance », « Run workflow », cocher « Simuler une panne ».
 - **Limite à connaître** : GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans activité. Il faut alors les réactiver dans l'onglet Actions. L'accès aux fichiers expirés reste refusé, mais ils ne sont plus effacés.
 - **Erreurs** : journaux JSON avec identifiant de requête. L'utilisateur ne voit que cet identifiant.

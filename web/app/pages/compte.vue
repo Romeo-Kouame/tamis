@@ -1,23 +1,23 @@
 <script setup lang="ts">
 /* Mon compte, rangé comme des réglages de téléphone : le profil en haut, les rubriques à gauche, une ligne par réglage.
    Ce qui ne se rattrape pas est seul, tout en bas. */
-import { BookOpen, ChartNoAxesColumn, ChevronRight, CircleHelp, CirclePlay, Compass, Cookie, FileClock, KeyRound, Mail, Palette, ShieldCheck, Target, Timer, TriangleAlert } from '@lucide/vue'
+import { BookOpen, ChartNoAxesColumn, ChevronRight, CircleHelp, CirclePlay, Compass, Cookie, FileClock, KeyRound, Leaf, Mail, MailCheck, Palette, ShieldCheck, Target, Timer, TriangleAlert } from '@lucide/vue'
 
 definePageMeta({ layout: 'prive' })
 useSeoMeta({ title: 'Mon compte', robots: 'noindex' })
 const compte = useCompte(), { appeler } = useApi(), sombre = useSombre()
 const acces = ref<Acces>()
-async function choisirMails(mail: boolean) {
-  const avant = acces.value!.mail_notices
-  acces.value!.mail_notices = mail
+async function choisirMails(quoi: 'mail_notices' | 'mail_jobs', oui: boolean) {
+  acces.value![quoi] = oui
   try {
-    await appeler('notices/mail', { method: 'POST', body: { mail } })
+    await appeler('notices/mail', { method: 'POST', body: { [quoi === 'mail_jobs' ? 'jobs' : 'mail']: oui } })
   }
   catch (e) {
-    acces.value!.mail_notices = avant
+    acces.value![quoi] = !oui
     souci.value = texteErreur(e)
   }
 }
+const { actif: economie, basculer: changerEconomie } = useEconomie()
 const { ouvert: cookies, choix } = useCookies(), { sortie, souci, quitter } = useSortie()
 const reste = computed(() => compte.value?.daily_quota ? Math.max(0, compte.value.daily_quota - compte.value.used_today) : null)
 const RUBRIQUES = computed(() => [
@@ -92,7 +92,10 @@ async function supprimer() {
         <h2 id="titre-preferences">Préférences</h2>
         <div class="reglages">
           <div class="reglage"><Palette :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Apparence</strong><span>{{ sombre ? 'Thème sombre' : 'Thème clair' }}</span></p><BoutonTheme /></div>
-          <label v-if="compte.kind === 'account'" class="reglage"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><span class="texte"><strong>Avis par e-mail</strong><span>Si votre nombre d'analyses change. L'avis reste toujours visible dans votre espace.</span></span><input type="checkbox" :checked="acces?.mail_notices ?? true" :disabled="!acces" @change="choisirMails(($event.target as HTMLInputElement).checked)"></label>
+          <label v-if="compte.kind === 'account'" class="reglage"><Mail :size="22" :stroke-width="1.75" aria-hidden="true" /><span class="texte"><strong>Avis par e-mail</strong><span>Si votre nombre d'analyses change. L'avis reste toujours visible dans votre espace.</span></span><input type="checkbox" :checked="acces?.mail_notices ?? true" :disabled="!acces" @change="choisirMails('mail_notices', ($event.target as HTMLInputElement).checked)"></label>
+          <label v-if="compte.email" class="reglage"><MailCheck :size="22" :stroke-width="1.75" aria-hidden="true" /><span class="texte"><strong>E-mails sur mes analyses</strong><span>Quand l'une est prête, et deux jours avant qu'elle soit effacée. Le nom du fichier n'y est jamais.</span></span><input type="checkbox" :checked="acces?.mail_jobs ?? false" :disabled="!acces" @change="choisirMails('mail_jobs', ($event.target as HTMLInputElement).checked)"></label>
+          <label class="reglage"><Leaf :size="22" :stroke-width="1.75" aria-hidden="true" /><span class="texte"><strong>Économie de données</strong><span>Sans dessin 3D, ni animation, ni police à charger. La page se recharge pour l'appliquer.</span></span><input type="checkbox" :checked="economie" @change="changerEconomie"></label>
+          <BoutonInstaller reglage />
           <button class="reglage" type="button" @click="cookies = true"><Cookie :size="22" :stroke-width="1.75" aria-hidden="true" /><p><strong>Cookies</strong><span>Mesure des visites {{ choix === 'oui' ? 'acceptée' : choix === 'non' ? 'refusée' : 'sans réponse' }}</span></p><ChevronRight class="fleche" :size="20" aria-hidden="true" /></button>
         </div>
       </section>

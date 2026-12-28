@@ -32,6 +32,7 @@ def main() -> int:
     key.add_argument("--quota", type=int, default=20, help="analyses par jour")
     revoke = commands.add_parser("revoquer", help="révoquer une clé")
     revoke.add_argument("cle", help="la clé, ou ses 10 premiers caractères : tamis_Ab3x")
+    commands.add_parser("sans-double-verification", help="téléphone perdu : entrer sans code")
     commands.add_parser("cle-sauvegarde", help="créer la clé qui ouvre les sauvegardes")
     again = commands.add_parser("restaurer", help="remplir une base neuve avec une sauvegarde")
     again.add_argument("--fichier", type=Path, help="par défaut : la dernière, demandée à l'API")
@@ -46,6 +47,8 @@ def main() -> int:
     with psycopg.connect(url) as db:
         if options.command == "proprietaire":
             return _owner(db)
+        if options.command == "sans-double-verification":
+            return _no_second_factor(db)
         if options.command == "cle":
             return _key(db, options.nom, options.quota)
         if options.command == "restaurer":
@@ -68,6 +71,14 @@ def _owner(db: psycopg.Connection) -> int:
     )
     db.execute("DELETE FROM sessions")
     print("Compte enregistré. Les sessions ouvertes sont fermées.")
+    return 0
+
+
+def _no_second_factor(db: psycopg.Connection) -> int:
+    if not db.execute("DELETE FROM second_factors").rowcount:
+        return _fail("La double vérification n'était pas active.")
+    db.execute("DELETE FROM sessions s USING clients c WHERE c.id = s.client_id AND kind = 'owner'")
+    print("Double vérification arrêtée. Reconnectez-vous, puis réactivez-la depuis Mon compte.")
     return 0
 
 

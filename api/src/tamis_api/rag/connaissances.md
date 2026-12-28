@@ -96,7 +96,7 @@ Le bouton « Suivre cette décision » d'un résultat note ce que vous avez déc
 page: /confidentialite
 question: Comment partager un résultat ?
 
-Pour montrer un résultat à un patron, un collègue ou un client sans donner son compte, on le partage par un lien en lecture seule, valable 1, 3 ou 7 jours, qu'on peut couper à tout moment. La personne qui ouvre le lien ne peut ni télécharger les données, ni voir les autres analyses.
+Pour montrer un résultat à un patron, un collègue ou un client sans donner son compte, on le partage par un lien en lecture seule, valable 1, 3 ou 7 jours, qu'on peut couper à tout moment. La personne qui ouvre le lien ne peut ni télécharger les données, ni voir les autres analyses. On peut lui permettre d'écrire des commentaires sous le résultat. Autre moyen : le bouton « Image » dessine un résumé à envoyer sur WhatsApp.
 
 ## Place de l'intelligence artificielle
 page: /confidentialite
@@ -229,7 +229,19 @@ On s'inscrit aux nouvelles de Tamis en bas de chaque page, avec son e-mail. L'au
 page: /etude-de-cas
 question: Qu'est-ce que Tamis ne fait pas encore ?
 
-Tamis n'envoie pas d'alertes automatiques et ne relance pas une analyse tout seul chaque semaine. Ces fonctions sont envisagées pour plus tard, sans date. Il ne lit pas d'autre base de données que PostgreSQL. Il ne traite ni images, ni sons, ni longs textes.
+Tamis n'envoie pas d'alerte quand un chiffre dépasse un seuil. Cette fonction est envisagée pour plus tard, sans date. Il ne lit pas d'autre base de données que PostgreSQL. Il ne traite ni images, ni sons, ni longs textes.
+
+## Site en anglais, application à installer et connexion lente
+page: /demo
+question: Le site existe-t-il en anglais ou en application ?
+
+Oui. « EN », en haut du site, ouvre les pages publiques en anglais : accueil, étude de cas, documentation, contact. La démo, l'espace privé et les pages légales restent en français. Tamis s'installe aussi comme une application, sur téléphone ou ordinateur, depuis le bas de page ou le menu du navigateur. Pour une connexion lente ou un petit forfait, « Économie de données », en bas de page, retire les dessins 3D, les animations et les polices.
+
+## Savoir si Tamis est en panne
+page: /etat
+question: Comment savoir si Tamis est en panne ?
+
+La page « État du service », en bas du site, interroge le serveur, la base de données, l'IA et l'envoi des e-mails, et montre les contrôles des 30 derniers jours, y compris ceux qui ont échoué. Quand personne ne l'utilise, le serveur s'endort : son réveil prend moins d'une minute, ce n'est pas une panne.
 
 ## Accessibilité du site
 page: /demo
@@ -254,6 +266,18 @@ page: /connexion
 question: Peut-on analyser une feuille Google Sheets ?
 
 Oui, avec le lien de partage. La feuille doit être ouverte à « Tous les utilisateurs disposant du lien » : dans Google Sheets, bouton Partager. Tamis en lit une copie, une seule fois ; il ne modifie rien dans le compte Google et ne garde pas le lien. Une feuille privée est refusée.
+
+## Planifier une analyse automatique chaque semaine
+page: /connexion
+question: Tamis peut-il refaire une analyse tout seul ?
+
+Oui, pour une feuille Google Sheets. Avec un compte, en bas de la page « Analyses », le bouton « Planifier une analyse » demande le lien, le jour et la question. Tamis relit alors la feuille et relance la même analyse toutes les semaines, par exemple tous les lundis. Trois planifications par compte, à mettre en pause ou à supprimer quand on veut. Dans ce cas, le lien est gardé, chiffré. Un fichier Excel ou CSV ne se planifie pas.
+
+## Recevoir un e-mail quand l'analyse est prête
+page: /confidentialite
+question: Peut-on être prévenu quand l'analyse est prête ?
+
+Oui, avec un compte. Pendant l'analyse, « Me prévenir par e-mail » envoie un message à la fin : on peut fermer la page. Un rappel part aussi un ou deux jours avant l'effacement des résultats. Rien ne part sans accord, l'e-mail ne dit rien du fichier, et un lien l'arrête.
 
 ## Vérifier un chiffre : voir les lignes qui le donnent
 page: /demo

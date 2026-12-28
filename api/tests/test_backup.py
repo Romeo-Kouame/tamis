@@ -78,6 +78,11 @@ def test_back_up_then_restore(
         "INSERT INTO goals (client_id, measure, per, direction, target)"
         " SELECT id, 'Marge', 'month', 1, 0.1 FROM clients LIMIT 1"
     )
+    tamis.sql(
+        "INSERT INTO schedules (client_id, name, link, ai_enabled, weekday, next_run)"
+        " SELECT id, 'Ventes', '\\x00ff', true, 1, '2027-01-04' FROM clients LIMIT 1"
+    )
+    tamis.sql("UPDATE jobs SET schedule_id = (SELECT id FROM schedules)")
     tamis.sql("INSERT INTO visits_daily (day, visits) VALUES ('2026-12-25', 7)")
     tamis.sql("INSERT INTO events_daily (kind) VALUES ('request')")
     tamis.sql("INSERT INTO visits_sources (day, source) VALUES ('2026-12-26', 'linkedin')")
@@ -98,7 +103,7 @@ def test_back_up_then_restore(
             ]
 
     before = everything(tamis.url)
-    assert [len(rows) for rows in before] == [2, 2, 1, 2, 1, 1, 1, 1, 1, 1]
+    assert [len(rows) for rows in before] == [2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1]
     with psycopg.connect(empty) as db:
         assert admin._restore(db, key[0], file) == 0
     assert everything(empty) == before

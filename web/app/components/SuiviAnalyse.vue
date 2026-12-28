@@ -28,6 +28,7 @@ const phrase = computed(() => t.status === 'queued'
         </li>
       </ol>
       <p class="muet">Vous pouvez fermer cette page : l'analyse continue sur le serveur.</p>
+      <PrevenirAnalyse />
       <button class="btn" type="button" @click="emit('annuler')">Annuler l'analyse</button>
     </div>
   </div>

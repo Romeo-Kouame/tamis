@@ -4,6 +4,14 @@ useSeoMeta({ title: 'Ne plus recevoir les nouvelles', description: 'Retirez votr
 const { occupe, dort, souci, envoyer } = useEnvoi('unsubscribe', 'Cette adresse ne semble pas valide. Vérifiez-la, puis réessayez.')
 const email = ref(''), retiree = ref('')
 const merci = useTemplateRef('merci')
+/* Le lien de l'e-mail remplit le champ. L'adresse quitte aussitôt la barre du navigateur. */
+const route = useRoute(), router = useRouter()
+/* La page est écrite d'avance : Nuxt ne rend la fin de l'adresse qu'une fois la page prête. */
+onMounted(() => watch(() => route.hash, (h) => {
+  if (!h) return
+  email.value ||= new URLSearchParams(h.slice(1)).get('email') ?? ''
+  void router.replace({ hash: '' })
+}, { immediate: true }))
 async function retirer() {
   if (!await envoyer({ email: email.value.trim() })) return
   retiree.value = email.value.trim()

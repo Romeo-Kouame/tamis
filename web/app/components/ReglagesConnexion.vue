@@ -66,6 +66,7 @@ function changer() {
       <p><strong>{{ c.name }}</strong><span>Ajoutée le {{ dateLongue(c.created_at) }}{{ c.last_used_at ? `, utilisée le ${dateLongue(c.last_used_at)}` : '' }}</span></p>
       <button class="btn" type="button" :disabled="occupe" :aria-label="`Retirer la clé ${c.name}, ajoutée le ${dateLongue(c.created_at)}`" @click="retirer(c)">Retirer</button>
     </div>
+    <DoubleVerification v-if="compte?.kind === 'owner'" @dit="t => dit = t" />
     <div class="reglage">
       <MonitorSmartphone :size="22" :stroke-width="1.75" aria-hidden="true" />
       <p><strong>Autres appareils</strong><span>{{ !chargee ? 'Lecture…' : autres ? `${compter(autres, 'autre session ouverte', 'autres sessions ouvertes')}. Un doute ? Fermez-les.` : 'Aucune autre session ouverte.' }}</span></p>

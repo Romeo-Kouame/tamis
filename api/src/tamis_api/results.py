@@ -25,6 +25,7 @@ from tamis_engine.rows import UnknownField, find_rows
 
 from tamis_api.access import Anyone, RelayOnly, Services, Shared, address
 from tamis_api.assistant import PUBLIC_SHARE
+from tamis_api.comments import comments_of
 from tamis_api.errors import ApiError, invalid, not_found
 from tamis_api.explain import Question
 from tamis_api.jobs import chosen_periods, completed
@@ -228,14 +229,21 @@ def share_job(job_id: UUID, asked: NewShare, client: Anyone, shared: Shared) -> 
     token = new_secret(SHARE_PREFIX)
     with shared.database.client(client.id) as db:
         row = db.execute(
-            "INSERT INTO shares (token_hash, job_id, expires_at)"
-            " SELECT %(hash)s, id, least(now() + %(days)s * interval '1 day', expires_at)"
+            "INSERT INTO shares (token_hash, job_id, comments, expires_at)"
+            " SELECT %(hash)s, id, %(comments)s,"
+            "  least(now() + %(days)s * interval '1 day', expires_at)"
             " FROM jobs WHERE id = %(job)s"
             " ON CONFLICT (job_id) DO UPDATE SET token_hash = %(hash)s, created_at = now(),"
+            "  comments = %(comments)s,"
             "  expires_at = (SELECT least(now() + %(days)s * interval '1 day', j.expires_at)"
             "   FROM jobs j WHERE j.id = %(job)s)"
-            " RETURNING created_at, expires_at",
-            {"hash": digest(token), "job": job_id, "days": asked.days},
+            " RETURNING created_at, expires_at, comments",
+            {
+                "hash": digest(token),
+                "job": job_id,
+                "days": asked.days,
+                "comments": asked.comments,
+            },  # fmt: skip
         ).fetchone()
     if row is None:
         raise not_found()
@@ -248,7 +256,8 @@ def get_share(job_id: UUID, client: Anyone, shared: Shared) -> Share | None:
     completed(shared, client, job_id)
     with shared.database.client(client.id) as db:
         row = db.execute(
-            "SELECT created_at, expires_at FROM shares WHERE job_id = %s AND expires_at > now()",
+            "SELECT created_at, expires_at, comments FROM shares"
+            " WHERE job_id = %s AND expires_at > now()",
             [job_id],
         ).fetchone()
     return Share(**row) if row else None
@@ -268,14 +277,16 @@ def open_shared(asked: SharedToken, shared: Shared) -> dict[str, Any]:
         raise lost
     with shared.database.system() as db:
         row = db.execute(
-            "SELECT j.id, j.file_name, s.expires_at FROM shares s JOIN jobs j ON j.id = s.job_id"
-            " JOIN clients c ON c.id = j.client_id WHERE s.token_hash = %s AND s.expires_at > now()"
+            "SELECT j.id, j.file_name, s.expires_at, s.comments FROM shares s"
+            " JOIN jobs j ON j.id = s.job_id JOIN clients c ON c.id = j.client_id"
+            " WHERE s.token_hash = %s AND s.expires_at > now()"
             " AND j.status = 'completed' AND j.files_deleted_at IS NULL"
             " AND c.revoked_at IS NULL",
             [digest(asked.token)],
         ).fetchone()
-    if row is None:
-        raise lost
+        if row is None:
+            raise lost
+        said = comments_of(db, row["id"]) if row["comments"] else None
     files = {
         name: json.loads(read(shared.storage, row["id"], f"{name}.json"))
         for name in ("result", "cube")
@@ -283,6 +294,7 @@ def open_shared(asked: SharedToken, shared: Shared) -> dict[str, Any]:
     return {
         "name": row["file_name"],
         "expires_at": row["expires_at"],
+        "comments": said,  # None : fermés
         "result": _readable(files["result"]),
         "cube": _public(files["cube"]),
     }

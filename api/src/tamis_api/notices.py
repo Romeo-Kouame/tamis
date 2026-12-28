@@ -1,4 +1,4 @@
-"""Les avis : ce que le propriétaire a changé pour un compte, montré dans l'espace de celui-ci."""
+"""Les avis montrés dans l'espace de chacun : nombre d'analyses, suppression, commentaires…"""
 
 from uuid import UUID
 
@@ -48,8 +48,8 @@ def set_quota(account_id: UUID, asked: NewQuota, owner: Owner, shared: Shared) -
 def list_notices(member: Member, shared: Shared) -> list[Notice]:
     with shared.database.client(member.id) as db:
         rows = db.execute(
-            "SELECT id, kind, before, after, created_at, read_at IS NOT NULL AS read FROM notices"
-            " ORDER BY created_at DESC, id LIMIT %s",
+            "SELECT id, kind, before, after, job_id, due, detail, created_at,"
+            " read_at IS NOT NULL AS read FROM notices ORDER BY created_at DESC, id LIMIT %s",
             [MOST],
         ).fetchall()
     return [Notice(**row) for row in rows]
@@ -64,4 +64,8 @@ def read_notices(member: Member, shared: Shared) -> None:
 @router.post("/notices/mail", status_code=204)
 def choose_mail(asked: MailChoice, member: Member, shared: Shared) -> None:
     with shared.database.system() as db:
-        db.execute("UPDATE clients SET mail_notices = %s WHERE id = %s", [asked.mail, member.id])
+        db.execute(
+            "UPDATE clients SET mail_notices = coalesce(%s, mail_notices),"
+            " mail_jobs = coalesce(%s, mail_jobs) WHERE id = %s",
+            [asked.mail, asked.jobs, member.id],
+        )

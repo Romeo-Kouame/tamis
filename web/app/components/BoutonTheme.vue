@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const sombre = useSombre()
-const nom = computed(() => sombre.value ? 'Passer au thème clair' : 'Passer au thème sombre')
+const sombre = useSombre(), { t } = useLangue()
+const nom = computed(() => sombre.value ? t('Passer au thème clair') : t('Passer au thème sombre'))
 
 function changer(e: MouseEvent) {
   const racine = document.documentElement

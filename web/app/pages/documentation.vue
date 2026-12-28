@@ -1,7 +1,8 @@
 <script setup lang="ts">
+const { t } = useLangue()
 useSeoMeta({
-  title: 'Documentation de l\'API',
-  description: 'Envoyer un fichier à Tamis depuis un programme, suivre l\'analyse, valider les corrections et lire les décisions. Exemples en curl et en Python.',
+  title: t('Documentation de l\'API'),
+  description: t('Envoyer un fichier à Tamis depuis un programme, suivre l\'analyse, valider les corrections et lire les décisions. Exemples en curl et en Python.'),
 })
 const SOMMAIRE = [['commencer', 'Commencer'], ['envoyer', 'Envoyer un fichier'], ['suivre', 'Suivre l\'analyse'], ['lire', 'Lire le résultat'], ['valider', 'Valider les corrections'], ['ia', 'Ce que l\'IA reçoit'], ['limites', 'Limites'], ['erreurs', 'Erreurs']] as const
 /* Le dessin quitte le haut de page, suit la lecture et prend une forme par section. */
@@ -115,7 +116,7 @@ const ERREURS = [
       <div class="colle">
         <ul>
           <i class="marqueur" :style="{ transform: `translateY(${rang * 44}px)` }" aria-hidden="true" />
-          <li v-for="([id, nom], i) in SOMMAIRE" :key="id"><a :href="`#${id}`" :aria-current="rang === i ? 'location' : undefined">{{ nom }}</a></li>
+          <li v-for="([id, nom], i) in SOMMAIRE" :key="id"><a :href="`#${id}`" :aria-current="rang === i ? 'location' : undefined">{{ t(nom) }}</a></li>
         </ul>
         <div class="petit-dessin"><SculptureGrains :forme="FORMES_SECTIONS[rang]!" :actif="!enHaut" /></div>
       </div>

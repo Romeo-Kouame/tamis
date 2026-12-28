@@ -37,6 +37,8 @@ export async function envoyerCode(event: H3Event, a: string, code: string) {
   })
 }
 
+const pied = (raison: string, lien: string, texte: string) => `<p style="margin:0;font-size:14px;line-height:1.5;color:#6a6e92">${raison.replace(/\bTamis\b/g, '<b>Tamis</b>')} <a href="${lien.replace(/&/g, '&amp;')}" style="color:#2a34a0">${texte}</a>.</p>`
+
 /** Le propriétaire a changé le nombre d'analyses d'un compte. Rien d'autre que deux nombres. */
 export async function envoyerQuota(event: H3Event, a: string, avant: number, apres: number) {
   const { site } = useRuntimeConfig(event), analyses = `${apres} analyse${apres > 1 ? 's' : ''}`
@@ -50,6 +52,62 @@ export async function envoyerQuota(event: H3Event, a: string, avant: number, apr
     subject: `Vous avez maintenant ${analyses} par jour sur Tamis`,
     text: `${phrases.join('\n\n')}\n\nLancer une analyse : ${lien}\n\nNe plus recevoir ces messages : ${fin}\n`,
     html: page('Votre nombre d\'analyses a changé', grand(`${analyses} par jour`) + phrases.map(p).join('') + bouton(lien, 'Lancer une analyse')
-      + `<p style="margin:0;font-size:14px;line-height:1.5;color:#6a6e92">Vous recevez ce message parce que vous avez un compte sur <b>Tamis</b>. <a href="${fin}" style="color:#2a34a0">Ne plus recevoir ces messages</a>.</p>`),
+      + pied('Vous recevez ce message parce que vous avez un compte sur Tamis.', fin, 'Ne plus recevoir ces messages')),
+  })
+}
+
+/** Ce que l'API demande d'envoyer à une personne qui l'a accepté. Le nom de son fichier n'y est jamais. */
+export interface Lettre { kind: 'ready' | 'failed' | 'expiry' | 'schedule', email: string, job: string | null, count: number | null, due: string | null }
+export function redigerLettre({ kind, job, count, due }: Lettre, site: string) {
+  const analyse = job ? `${site}/analyses/${job}` : `${site}/analyses`
+  if (kind === 'ready') return {
+    objet: 'Votre analyse est prête', titre: 'Votre analyse est prête',
+    phrases: ['Les décisions, leurs preuves et le tableau de bord vous attendent sur Tamis.', 'Vos fichiers sont effacés au bout de 7 jours : téléchargez avant ce que vous voulez garder.'],
+    lien: analyse, action: 'Voir le résultat',
+  }
+  if (kind === 'failed') return {
+    objet: 'Votre analyse s\'est arrêtée', titre: 'Votre analyse n\'a pas abouti',
+    phrases: ['Tamis n\'a pas pu aller au bout. La page de l\'analyse dit ce qui a manqué et ce que vous pouvez faire.'],
+    lien: analyse, action: 'Voir ce qui a manqué',
+  }
+  if (kind === 'schedule') return {
+    objet: 'Votre analyse de la semaine n\'a pas pu se faire', titre: 'La feuille n\'a pas pu être lue',
+    phrases: ['Tamis relit chaque semaine une feuille que vous avez choisie. Cette fois, il n\'y est pas arrivé.', 'Vérifiez qu\'elle existe toujours et qu\'elle est ouverte à toute personne disposant du lien.'],
+    lien: `${site}/analyses#planifiees`, action: 'Voir mes analyses planifiées',
+  }
+  const plusieurs = (count ?? 1) > 1, combien = plusieurs ? `${count} analyses` : 'Une analyse'
+  const jour = due ? new Date(due).toLocaleDateString('fr-FR', { timeZone: 'Africa/Abidjan', weekday: 'long', day: 'numeric', month: 'long' }) : 'bientôt'
+  return {
+    objet: `${combien} bientôt effacée${plusieurs ? 's' : ''}`, titre: `${combien} bientôt effacée${plusieurs ? 's' : ''}`,
+    phrases: [`Tamis garde vos fichiers 7 jours. ${plusieurs ? 'Les premiers partent' : 'Ceux-là partent'} ${due ? `le ${jour}` : jour}.`, 'Un rapport ou un tableau nettoyé vous sert encore ? Téléchargez-le avant.'],
+    lien: `${site}/analyses`, action: 'Ouvrir mes analyses',
+  }
+}
+export async function envoyerLettre(event: H3Event, lettre: Lettre) {
+  const { site } = useRuntimeConfig(event), { objet, titre, phrases, lien, action } = redigerLettre(lettre, site)
+  const fin = `${site}/compte#preferences`
+  await ouvrirBoite(event).sendMail({
+    ...adresses(event, lettre.email),
+    subject: `Tamis : ${objet.charAt(0).toLowerCase()}${objet.slice(1)}`,
+    text: `${phrases.join('\n\n')}\n\n${action} : ${lien}\n\nNe plus recevoir ces messages : ${fin}\n`,
+    html: page(titre, phrases.map(p).join('') + bouton(lien, action) + pied('Vous recevez ce message parce que vous avez demandé à être prévenu de vos analyses.', fin, 'Ne plus recevoir ces messages')),
+  })
+}
+
+/** Le texte du propriétaire est écrit tel quel : aucune balise ne passe. Une adresse web y devient un lien. */
+const sur = (t: string) => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+export function redigerAnnonce(texte: string) {
+  return texte.split(/\n{2,}/).map(bloc => p(sur(bloc.trim()).replace(/\n/g, '<br>').replace(/https:\/\/[^\s<]+[^\s<.,;:!?)]/g, u => `<a href="${u}" style="color:#2a34a0">${u}</a>`))).join('')
+}
+export async function envoyerAnnonce(event: H3Event, a: string, objet: string, texte: string) {
+  const { site } = useRuntimeConfig(event)
+  // L'adresse est après le dièse : elle n'entre dans aucun journal.
+  const fin = `${site}/desinscription#${new URLSearchParams({ email: a })}`
+  await ouvrirBoite(event).sendMail({
+    ...adresses(event, a),
+    subject: objet,
+    list: { unsubscribe: { url: `${site}/desinscription`, comment: 'Se désinscrire' } },
+    text: `${texte}\n\nNe plus recevoir les nouvelles : ${fin}\n`,
+    html: page(sur(objet), redigerAnnonce(texte) + pied('Vous recevez ce message parce que vous vous êtes inscrit aux nouvelles de Tamis.', fin, 'Me désinscrire')),
   })
 }

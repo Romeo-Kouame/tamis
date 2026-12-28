@@ -14,7 +14,7 @@ concurrency: purge
 jobs:
   purger:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,6 +43,30 @@ jobs:
             echo "purge echecs-$echecs" >> pannes.txt
             exit 1
           fi
+      # Les feuilles relues chaque semaine. La file du serveur est courte : il en prend quelques-unes à chaque appel.
+      - name: Lancer les analyses planifiées
+        id: plans
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        env:
+          JETON: ${{ secrets.MAINTENANCE_TOKEN }}
+        run: |
+          for tour in $(seq 1 12); do
+            code=$(printf 'header = "Authorization: Bearer %s"\n' "$JETON" |
+              curl --config - --silent --show-error --request POST --retry 3 --retry-delay 20 --retry-all-errors \
+                --max-time 240 --output plans.json --write-out '%{http_code}' \
+                https://tamis-api-production.up.railway.app/v1/maintenance/schedules) || true
+            if [ "$code" != 200 ]; then
+              echo "purge planifications-$code" >> pannes.txt
+              echo "::error::Analyses planifiées non lancées (réponse $code)."
+              exit 1
+            fi
+            echo "Tour $tour : $(jq --compact-output . plans.json)"
+            # Le reste attendra demain si le serveur ne prend plus rien.
+            if [ "$(jq .waiting plans.json)" = 0 ]; then break; fi
+            sleep 45
+          done
       # Seulement des nombres : ni nom, ni adresse. Le ticket est public.
       - name: Signaler les demandes de clé, les messages et les erreurs du site
         if: steps.purge.outcome == 'success'
@@ -62,7 +86,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          REUSSI: ${{ steps.purge.outcome == 'success' }}
+          REUSSI: ${{ steps.purge.outcome == 'success' && steps.plans.outcome == 'success' }}
         run: |
           if [ "$REUSSI" = true ]; then python3 scripts/alerte.py purge --reussi
           else python3 scripts/alerte.py purge --pannes pannes.txt; fi

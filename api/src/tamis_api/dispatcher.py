@@ -22,8 +22,9 @@ from tamis_engine.export_names import EXPORTS
 
 from tamis_api.assistant import Assistant
 from tamis_api.config import Settings
-from tamis_api.database import Database
+from tamis_api.database import Connection, Database
 from tamis_api.explain import Question
+from tamis_api.letters import Postman, post_letter
 from tamis_api.logs import log_failure, write
 from tamis_api.storage import Missing, Storage
 
@@ -54,6 +55,7 @@ class Dispatcher:
         self._database = database
         self._storage = storage
         self._assistant = assistant
+        self.postman = Postman(settings, database)
         self._wake = Event()
         self._stopping = False
         self._thread: Thread | None = None
@@ -298,12 +300,28 @@ class Dispatcher:
                     "id": job["id"], "attempts": job["attempts"],
                 },
             ).rowcount  # fmt: skip
+            if saved and not waiting and not job["reruns"]:
+                self._announce(db, job["id"], "failed" if error else "ready")
             gone = (
                 not saved
                 and not db.execute("SELECT 1 FROM jobs WHERE id = %s", [job["id"]]).fetchone()
             )
+        if saved and not waiting:
+            self.postman.wake()
         if gone:  # supprimée pendant l'enregistrement
             self._storage.delete(job["id"])
+
+    def _announce(self, db: Connection, job: UUID, kind: str) -> None:
+        """Un e-mail à qui l'a demandé. Une analyse planifiée laisse aussi un avis dans l'espace."""
+        row = db.execute("SELECT client_id, schedule_id FROM jobs WHERE id = %s", [job]).fetchone()
+        if row is None:
+            return
+        post_letter(db, row["client_id"], kind, job=job)
+        if row["schedule_id"] and kind == "ready":
+            db.execute(
+                "INSERT INTO notices (client_id, kind, job_id) VALUES (%s, 'ready', %s)",
+                [row["client_id"], job],
+            )
 
     def _give_back(self, job: dict[str, Any], code: str) -> None:
         """Une relance échouée ne coûte pas le résultat précédent : ses fichiers sont intacts."""

@@ -219,11 +219,13 @@ async function supprimer() {
       <AvisErreur v-model="souci" />
       <button v-if="suite" class="btn suite" type="button" :disabled="plus" @click="suivantes">{{ plus ? 'Chargement…' : 'Voir les analyses plus anciennes' }}</button>
     </div>
+    <div v-if="taches" class="w planifications"><AnalysesPlanifiees /></div>
     <ConfirmerAction ref="confirmation" titre="Supprimer cette analyse ?" :texte="`« ${visee?.objective || visee?.file.name} » et tous ses fichiers seront effacés. Cette action est définitive.`" action="Supprimer" :faire="supprimer" />
   </div>
 </template>
 
 <style scoped>
+.planifications { padding-bottom: 64px; }
 /* --- La scène : un aplat de bord à bord, la toile du tamis derrière, les lignes à droite --- */
 .scene {
   --encre: #fff; --gris: #d3d8ff; --action: #d3d8ff; --brume: #ffffff1f; --surface: transparent; --champ: #aab1ff;

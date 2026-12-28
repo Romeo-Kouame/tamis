@@ -1,11 +1,13 @@
 """Entrer avec son adresse et son mot de passe ; en choisir un, ou le changer."""
 
 from fastapi import APIRouter, Request, Response
+from fastapi.responses import JSONResponse
 
 from tamis_api.access import COOKIE, Client, Member, RelayOnly, Services, Shared, address, limit
 from tamis_api.database import Connection
 from tamis_api.errors import ApiError, invalid
-from tamis_api.schemas import Login, NewPassword
+from tamis_api.schemas import Login, NewPassword, SecondNeeded
+from tamis_api.second_factor import give_ticket, is_active
 from tamis_api.security import digest, hash_address, hash_password, password_matches
 from tamis_api.sessions import SHORT_HOURS, give_cookie, open_session, welcome
 
@@ -14,8 +16,11 @@ MAX_MAIL_FAILURES = 20  # par adresse e-mail : des essais venus de partout s'arr
 router = APIRouter()
 
 
-@router.post("/session", status_code=204, tags=["Propriétaire"], summary="Se connecter")
-def log_in(login: Login, request: Request, response: Response, shared: Shared) -> None:
+@router.post(
+    "/session", status_code=204, tags=["Propriétaire"], summary="Se connecter", response_model=None,
+    responses={200: {"model": SecondNeeded, "description": "Un code du téléphone est attendu."}},
+)  # fmt: skip
+def log_in(login: Login, request: Request, response: Response, shared: Shared) -> Response | None:
     """La même réponse pour une adresse inconnue, un compte sans mot de passe ou un mot faux."""
     email = login.email.strip().lower().replace("\0", "")
     secret = shared.settings.ip_hash_secret
@@ -40,11 +45,15 @@ def log_in(login: Login, request: Request, response: Response, shared: Shared) -
             "SELECT revoked_at FROM clients WHERE id = %s AND password_hash = %s FOR UPDATE",
             [found["id"], stored],
         ).fetchone()
-        token = ""
-        if still and still["revoked_at"] is None:
+        token = ticket = ""
+        if still and found["kind"] == "owner" and is_active(db, found["id"]):
+            ticket = give_ticket(db, found["id"])
+        elif still and still["revoked_at"] is None:
             token = open_session(db, found["id"], lasting)
     if still is None:
         raise wrong_credentials()
+    if ticket:
+        return JSONResponse(SecondNeeded(ticket=ticket).model_dump())
     if not token:
         message = "Ce compte est bloqué. Écrivez à l'auteur depuis la page Contact."
         raise ApiError(403, "blocked", message)
@@ -52,6 +61,7 @@ def log_in(login: Login, request: Request, response: Response, shared: Shared) -
         give_cookie(response, shared, token, SHORT_HOURS * 3600)
     else:
         welcome(response, shared, token, lasting)
+    return None
 
 
 def _count_try(db: Connection, mark: bytes, most: int) -> None:

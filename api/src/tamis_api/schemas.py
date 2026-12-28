@@ -423,11 +423,13 @@ class Goal(BaseModel):
 
 class NewShare(Input):
     days: Literal[1, 3, 7] = 3
+    comments: bool = Field(default=False, description="Qui a le lien peut laisser un mot.")
 
 
 class Share(BaseModel):
     created_at: datetime
     expires_at: datetime = Field(description="Jamais après la suppression des fichiers.")
+    comments: bool = False
 
 
 class CreatedShare(Share):
@@ -436,6 +438,58 @@ class CreatedShare(Share):
 
 class SharedToken(Input):
     token: str = Field(max_length=100)
+
+
+class Reply(Input):
+    body: Annotated[Text, Field(min_length=1, max_length=1000)]
+
+
+class NewComment(Reply, SharedToken):
+    name: Annotated[Text, Field(min_length=1, max_length=60)]
+    website: Trap = ""
+
+
+class Comment(BaseModel):
+    id: UUID
+    author: str | None = Field(description="`null` : la personne qui partage.")
+    body: str
+    created_at: datetime
+
+
+# --- Planifications ---
+
+
+class NewSchedule(Input):
+    name: Annotated[Text, Field(min_length=1, max_length=60)]
+    url: Annotated[str, Field(max_length=2000)]
+    objective: Annotated[Text, Field(max_length=500)] = ""
+    ai: bool = True
+    weekday: Annotated[int, Field(ge=1, le=7, description="1 : lundi.")] = 1
+    consent: Literal[True]
+
+
+class Pause(Input):
+    paused: bool
+
+
+class Schedule(BaseModel):
+    id: UUID
+    name: str
+    objective: str | None
+    ai: bool
+    weekday: int
+    next_run: date
+    last_error: str | None
+    paused: Literal["asked", "failures", "away"] | None
+    created_at: datetime
+    last_job: UUID | None
+    last_run: datetime | None
+
+
+class ScheduleRun(BaseModel):
+    started: int
+    failed: int
+    waiting: int = Field(description="Dues, mais la file est pleine : à rappeler.")
 
 
 # --- Clés et session ---
@@ -536,6 +590,60 @@ class Unsubscription(Input):
     email: Email
 
 
+class NewMailing(Input):
+    subject: Annotated[Text, Field(min_length=3, max_length=120, pattern=r"^[^\n]+$")]
+    body: Annotated[Text, Field(min_length=10, max_length=5000)]
+
+
+class Mailing(BaseModel):
+    id: UUID
+    subject: str
+    body: str
+    created_at: datetime
+    sent: int
+    failed: int
+    finished_at: datetime | None
+    left: int = Field(description="Inscrits qui ne l'ont pas encore reçue.")
+
+
+class MailingBatch(BaseModel):
+    subject: str
+    body: str
+    emails: list[str]
+    left: int
+    tomorrow: bool = Field(description="La limite du jour est atteinte.")
+
+
+class MailingReport(Input):
+    sent: Annotated[int, Field(ge=0, le=100)]
+    failed: Annotated[int, Field(ge=0, le=100)]
+
+
+class Check(Input):
+    at: AwareDatetime
+    site: bool
+    api: bool
+    base: bool
+
+
+class Checks(Input):
+    checks: Annotated[list[Check], Field(max_length=100)]
+
+
+class StatusDay(BaseModel):
+    day: date
+    checks: int
+    site: int
+    api: int
+    base: int
+
+
+class ServiceState(BaseModel):
+    ai: bool
+    last: datetime | None
+    days: list[StatusDay]
+
+
 class Subscriber(BaseModel):
     email: str
     created_at: datetime
@@ -618,6 +726,7 @@ class Entry(BaseModel):
     other_sessions: int
     has_password: bool
     mail_notices: bool
+    mail_jobs: bool
 
 
 class Account(BaseModel):
@@ -646,6 +755,41 @@ class Login(Input):
     remember: bool = Field(default=False, description="Rester connecté. Comptes seulement.")
 
 
+class SecondNeeded(BaseModel):
+    ticket: str = Field(description="À rendre avec le code du téléphone, sous 5 minutes.")
+
+
+class SecondStep(Input):
+    ticket: str = Field(max_length=100)
+    code: str = Field(min_length=6, max_length=20)
+
+
+class FactorCode(Input):
+    code: str = Field(min_length=6, max_length=20)
+
+
+class PasswordOnly(Input):
+    password: str = Field(max_length=200)
+
+
+class StopFactor(PasswordOnly, FactorCode):
+    pass
+
+
+class FactorState(BaseModel):
+    confirmed_at: datetime | None
+    spares: int = Field(description="Codes de secours restants.")
+
+
+class FactorSecret(BaseModel):
+    secret: str
+    uri: str
+
+
+class SpareCodes(BaseModel):
+    codes: list[str]
+
+
 class NewPassword(Input):
     password: str = Field(min_length=10, max_length=200)
     current: str | None = Field(default=None, max_length=200)
@@ -665,14 +809,18 @@ class QuotaChange(BaseModel):
 class Notice(BaseModel):
     id: UUID
     kind: str
-    before: int
-    after: int
+    before: int | None
+    after: int | None
+    job_id: UUID | None
+    due: datetime | None
+    detail: str | None
     created_at: datetime
     read: bool
 
 
 class MailChoice(Input):
-    mail: bool
+    mail: bool | None = Field(default=None, description="Nombre d'analyses par jour.")
+    jobs: bool | None = Field(default=None, description="Analyse prête, ou bientôt effacée.")
 
 
 class FileTokenRequest(Input):

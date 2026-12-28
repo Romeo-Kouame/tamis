@@ -166,6 +166,16 @@ async function finPresentation() {
   ouverteIci = false
   setTimeout(() => appelant?.focus({ preventScroll: true }), 60)
 }
+/* Au doigt, on tourne les parties comme des pages. */
+const rangs = Object.keys(ONGLETS) as Onglet[], sens = ref(0), aide = ref(false)
+watch(onglet, (v, avant) => sens.value = Math.sign(rangs.indexOf(v) - rangs.indexOf(avant)), { flush: 'sync' })
+useBalayage(() => contenu.value, (s) => {
+  const suivant = rangs[rangs.indexOf(onglet.value) + s]
+  if (!suivant) return
+  aide.value = false
+  void aller(suivant)
+})
+onMounted(() => aide.value = matchMedia('(pointer: coarse)').matches)
 const refus = computed(() => res.corrections.journal.filter(j => j.status === 'refused').length)
 const attente = computed(() => res.corrections.journal.filter(j => j.status === 'not_answered').length)
 const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.localeCompare(b.status)))
@@ -186,6 +196,7 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
     </nav>
     <div class="outils">
       <ChoixForme v-model="niveau" class="niveau" :options="NIVEAUX" nom="Niveau de lecture" />
+      <ImageResume :resultat="res" />
       <button class="btn citron presenter" type="button" @click="presenter"><Presentation :size="22" :stroke-width="2" aria-hidden="true" />Présenter</button>
     </div>
     </div>
@@ -196,7 +207,8 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
       <button class="lien" type="button" @click="niveau = 'detaille'; aller('qualite')">Voir lesquelles</button>
     </p>
 
-    <div ref="contenu" tabindex="-1" class="contenu">
+    <p v-if="aide" class="petit muet geste">Glissez vers la gauche ou la droite pour changer de partie.</p>
+    <div ref="contenu" tabindex="-1" class="contenu" :style="{ '--sens': sens }">
       <Transition name="vue" mode="out-in">
         <section v-if="onglet === 'decisions'" key="decisions"><ListeDecisions :resultat="res" :cube="cube" :analyse="analyse" @prouver="prouver" @simuler="essayer" /></section>
         <section v-else-if="onglet === 'tableau'" key="tableau"><ObjectifsFichier v-if="questions" :cube="cube" :garder="!!analyse" /><TableauDeBord v-model:mesure="mesure" v-model:forme="forme" v-model:selection="selection" v-model:lien="lien" :cube="cube" :resultat="res" /></section>
@@ -291,7 +303,8 @@ const tri = computed(() => [...res.corrections.journal].sort((a, b) => a.status.
 .exports h2 { font-size: 24px; margin-bottom: 6px; }
 .vue-enter-active { transition: opacity .28s, transform .28s var(--sortie); }
 .vue-leave-active { transition: opacity .1s; }
-.vue-enter-from { opacity: 0; transform: translateY(12px); }
+.vue-enter-from { opacity: 0; transform: translateX(calc(var(--sens) * 28px)); }
+.geste { margin-top: 12px; text-align: left; }
 .vue-leave-to { opacity: 0; }
 @media (max-width: 600px) {
   /* Six parties sur deux rangées : toutes se voient, sans rien faire défiler. */

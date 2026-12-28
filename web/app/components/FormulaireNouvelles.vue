@@ -20,7 +20,7 @@ async function inscrire() {
     <div class="ligne">
       <label class="cache" for="nouvelles-email">Votre e-mail, pour les nouvelles</label>
       <input id="nouvelles-email" v-model="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.com">
-      <button class="btn citron" type="submit" :disabled="occupe">{{ dort ? 'Démarrage…' : occupe ? 'Envoi…' : 'M\'inscrire' }}</button>
+      <button class="btn citron" type="submit" :disabled="occupe">{{ dort ? $t('Démarrage…') : occupe ? $t('Envoi…') : $t('M\'inscrire') }}</button>
     </div>
     <label class="piege" aria-hidden="true">Site web<input v-model="piege" type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <label class="accord"><input v-model="accord" type="checkbox" required><span>J'accepte de recevoir les nouvelles de Tamis à cette adresse. <NuxtLink to="/confidentialite#nouvelles">En savoir plus</NuxtLink></span></label>

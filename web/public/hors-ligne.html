@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hors connexion | Tamis</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; background: light-dark(#fff, #04050c); color: light-dark(#14173a, #f5f6ff); font: 18px/1.55 "Segoe UI", system-ui, sans-serif; }
+main { display: grid; justify-items: start; align-content: center; gap: 18px; min-height: 100svh; max-width: 620px; margin: auto; padding: 24px; box-sizing: border-box; }
+h1 { margin: 0; font-size: clamp(32px, 8vw, 48px); line-height: 1.1; letter-spacing: -.02em; }
+p { margin: 0; }
+button { min-height: 50px; padding: 0 22px; border: 0; border-radius: 12px; background: light-dark(#2a349f, #98a4ff); color: light-dark(#fff, #04050c); font: inherit; font-weight: 650; cursor: pointer; }
+:focus-visible { outline: 3px solid light-dark(#2a349f, #98a4ff); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<svg width="64" height="64" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2a349f"/><g fill="#fff"><circle cx="10.5" cy="10.5" r="4.5"/><circle cx="21.5" cy="10.5" r="4.5"/><circle cx="10.5" cy="21.5" r="4.5"/></g><circle cx="21.5" cy="21.5" r="4.5" fill="#d8f24a"/></svg>
+<h1>Pas de connexion</h1>
+<p><b>Tamis</b> a besoin d'internet pour analyser un fichier et montrer un résultat. Une analyse déjà lancée continue sur le serveur.</p>
+<button type="button" onclick="location.reload()">Réessayer</button>
+</main>
+<script>addEventListener('online', () => location.reload())</script>
+</body>
+</html>

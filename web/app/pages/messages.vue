@@ -27,8 +27,6 @@ async function effacer() {
   await appeler(`messages/${vise.value!.id}`, { method: 'DELETE' })
   messages.value = messages.value!.filter(m => m.id !== vise.value!.id)
 }
-/* Chaque envoi garde son lien de désinscription : le modèle le contient déjà. */
-const modele = `Bonjour,\n\n[votre nouvelle ici]\n\nRomeo Kouame\n${SITE}\n\nVous recevez ce message car vous vous êtes inscrit sur le site de Tamis.\nPour ne plus rien recevoir : ${SITE}/desinscription`
 </script>
 
 <template>
@@ -61,8 +59,8 @@ const modele = `Bonjour,\n\n[votre nouvelle ici]\n\nRomeo Kouame\n${SITE}\n\nVou
       <section class="nouvelles">
         <h2>{{ inscrits.length ? `${compter(inscrits.length, 'personne suit', 'personnes suivent')} les nouvelles` : 'Personne ne suit encore les nouvelles' }}</h2>
         <template v-if="inscrits.length">
-          <p>Dans votre messagerie, collez les adresses dans le champ « Cci » : ainsi, personne ne voit celles des autres. Gardez le lien de désinscription en bas du message.</p>
-          <div class="rang"><BoutonCopier :texte="inscrits.map(i => i.email).join(', ')" nom="Copier les adresses" /><BoutonCopier :texte="modele" nom="Copier le modèle de message" /></div>
+          <p>Écrivez-leur d'ici. Chacun reçoit son propre e-mail, avec un lien pour se désinscrire : personne ne voit l'adresse des autres.</p>
+          <AnnonceMail :inscrits="inscrits.length" />
           <details><summary>Voir les adresses</summary><ul class="adresses"><li v-for="i in inscrits" :key="i.email"><span>{{ i.email }}</span><span class="muet petit">depuis le {{ dateLongue(i.created_at) }}</span></li></ul></details>
         </template>
         <p v-else>Les visiteurs s'inscrivent en bas de chaque page. Leurs adresses apparaîtront ici.</p>
@@ -87,7 +85,6 @@ p { overflow-wrap: anywhere; }
 .dit { max-width: 72ch; margin-top: 8px; white-space: pre-line; text-align: left; hyphens: manual; }
 .nouvelles { padding: clamp(20px, 3vw, 36px); border-radius: 18px; background: var(--brume); }
 .nouvelles p { max-width: 68ch; }
-.nouvelles .rang > * { background: var(--bouton); color: var(--sur-bouton); }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .adresses li { padding-block: 10px; overflow-wrap: anywhere; }
 .rien { display: grid; justify-items: start; gap: 16px; padding: clamp(28px, 5vw, 56px); border-radius: 18px; background: var(--brume); }

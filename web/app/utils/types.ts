@@ -124,7 +124,7 @@ export interface Comparaison {
   dimensions: { label: string, values: { label: string, state: 'both' | 'new' | 'gone' | 'hidden_before' | 'hidden_after' }[], cells: [number | null, number | null][][] }[]
   only_before: string[], only_after: string[], warnings: string[], summary: string[]
 }
-export interface Partage { created_at: string, expires_at: string }
+export interface Partage { created_at: string, expires_at: string, comments: boolean }
 export interface CompteVisiteur { id: string, email: string, daily_quota: number, used_today: number, created_at: string, last_used_at: string | null, blocked: boolean }
 export interface Comptes { used_today: number, daily_limit: number, accounts: CompteVisiteur[] }
 /** Les choix retenus d'un fichier semblable, à proposer pour la validation en cours. */

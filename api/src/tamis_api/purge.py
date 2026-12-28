@@ -9,6 +9,7 @@ from datetime import UTC, datetime, timedelta
 from fastapi import APIRouter
 
 from tamis_api.access import MaintenanceOnly, Services, Shared
+from tamis_api.letters import post_letter
 from tamis_api.logs import log_failure, write
 from tamis_api.schemas import Purge
 
@@ -28,6 +29,13 @@ OLD_ROWS = (
     "DELETE FROM key_requests WHERE created_at < now() - interval '60 days'",
     "DELETE FROM messages WHERE created_at < now() - interval '60 days'",
     "DELETE FROM file_tokens WHERE expires_at < now()",
+    "DELETE FROM letters WHERE created_at < now() - interval '30 days'",
+    "DELETE FROM login_tickets WHERE expires_at < now()",
+    # Commencée puis abandonnée : le secret n'a jamais servi.
+    "DELETE FROM second_factors WHERE confirmed_at IS NULL"
+    " AND created_at < now() - interval '1 day'",
+    "DELETE FROM status_checks WHERE at < now() - interval '90 days'",
+    "DELETE FROM mailings WHERE created_at < now() - interval '1 year'",
     "DELETE FROM login_codes WHERE created_at < now() - interval '1 day'",
     "DELETE FROM open_questions WHERE created_at < now() - interval '60 days'",
     "DELETE FROM answers_daily WHERE day < (now() AT TIME ZONE 'UTC')::date - 90",
@@ -50,8 +58,32 @@ router = APIRouter()
 @router.post("/maintenance/purge", include_in_schema=False, dependencies=[MaintenanceOnly])
 def purge_now(shared: Shared) -> Purge:
     done = purge(shared)
+    remind(shared)
+    shared.dispatcher.postman.deliver()
     write(log, "purge", **done.model_dump())
     return done
+
+
+def remind(shared: Services) -> int:
+    """Un seul avis par personne, un ou deux jours avant, pour toutes ses analyses qui partent."""
+    with shared.database.system() as db:
+        rows = db.execute(
+            "WITH soon AS (UPDATE jobs j SET reminded_at = now() FROM clients c"
+            "  WHERE c.id = j.client_id AND c.kind <> 'key' AND c.revoked_at IS NULL"
+            "  AND j.status = 'completed' AND j.files_deleted_at IS NULL"
+            "  AND j.reminded_at IS NULL AND j.expires_at > now()"
+            "  AND j.expires_at < now() + interval '48 hours'"
+            "  RETURNING j.client_id, j.expires_at)"
+            " SELECT client_id, count(*)::int AS count, min(expires_at) AS due FROM soon"
+            " GROUP BY client_id"
+        ).fetchall()
+        for row in rows:
+            db.execute(
+                "INSERT INTO notices (client_id, kind, after, due) VALUES (%s, 'expiry', %s, %s)",
+                [row["client_id"], row["count"], row["due"]],
+            )
+            post_letter(db, row["client_id"], "expiry", count=row["count"], due=row["due"])
+    return len(rows)
 
 
 def purge(shared: Services) -> Purge:
@@ -70,6 +102,7 @@ def purge(shared: Services) -> Purge:
             shared.storage.delete(job)
             with shared.database.system() as db:
                 db.execute("DELETE FROM job_reviews WHERE job_id = %s", [job])
+                db.execute("DELETE FROM share_comments WHERE job_id = %s", [job])
                 db.execute(
                     "UPDATE jobs SET status = 'expired', waiting_for = NULL,"
                     " files_deleted_at = now() WHERE id = %s",

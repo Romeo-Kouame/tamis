@@ -3,7 +3,7 @@ const { lignes } = defineProps<{ lignes: readonly (readonly [string, string])[] 
 </script>
 
 <template>
-  <dl><div v-for="[terme, sens] in lignes" :key="terme"><dt>{{ terme }}</dt><dd>{{ sens }}</dd></div></dl>
+  <dl><div v-for="[terme, sens] in lignes" :key="terme"><dt>{{ $t(terme) }}</dt><dd>{{ $t(sens) }}</dd></div></dl>
 </template>
 
 <style scoped>

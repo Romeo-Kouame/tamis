@@ -142,6 +142,13 @@ def entretien(quoi: str, code: str) -> Panne:
             "Elle ne contient plus aucun compte. Les anciennes sauvegardes sont intactes.",
             [RESTAURER],
         )
+    if code.startswith("planifications-"):
+        return Panne(
+            "les analyses planifiées ne sont pas parties",
+            f"Tamis fonctionne, mais les feuilles prévues cette nuit n'ont pas été relues "
+            f"({lire(code.removeprefix('planifications-'))}). Elles le seront la nuit prochaine.",
+            [f"Pour ne pas attendre : {encore[0].lower()}{encore[1:]}"],
+        )
     if code.startswith("echecs-"):
         nombre = int(code.removeprefix("echecs-"))
         reste = f"{nombre} dossiers n'ont" if nombre > 1 else "Un dossier n'a"

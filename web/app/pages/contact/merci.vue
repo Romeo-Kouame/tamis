@@ -1,5 +1,6 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Message envoyé', robots: 'noindex' })
+const { t } = useLangue()
+useSeoMeta({ title: t('Message envoyé'), robots: 'noindex' })
 </script>
 
 <template>

@@ -48,7 +48,7 @@ defineExpose({
       </div>
       <div class="message">
         <p class="petit muet">Message envoyé dans son espace et par e‑mail</p>
-        <p>{{ juste && n !== vise.daily_quota ? direAvis({ before: vise.daily_quota, after: Number(n) }) : 'Changez le nombre pour voir le message.' }}</p>
+        <p>{{ juste && n !== vise.daily_quota ? direQuota(vise.daily_quota, Number(n)) : 'Changez le nombre pour voir le message.' }}</p>
       </div>
       <AvisErreur v-model="souci" />
       <div class="rang fin">

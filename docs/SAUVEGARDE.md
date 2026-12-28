@@ -6,7 +6,7 @@ Chaque nuit à 2 h 47 (UTC), GitHub Actions demande à l'API de copier la base. 
 
 | Gardé | Pas gardé |
 |---|---|
-| Compte du propriétaire, comptes ouverts par e-mail, clés API (empreintes seulement), analyses, réponses aux validations, choix de nettoyage retenus, compteurs | Fichiers envoyés et résultats (effacés au bout de 7 jours), sessions, jetons, clés d'accès, codes et échecs de connexion, erreurs du site, annonces, décisions suivies |
+| Compte du propriétaire, comptes ouverts par e-mail, clés API (empreintes seulement), analyses, réponses aux validations, choix de nettoyage retenus, planifications (lien chiffré), objectifs, compteurs | Fichiers envoyés et résultats (effacés au bout de 7 jours), sessions, jetons, clés d'accès, codes et échecs de connexion, erreurs du site, annonces, commentaires, e-mails à envoyer, double vérification, décisions suivies |
 
 La structure des tables n'est pas dans la copie : elle est dans les migrations du dépôt.
 
@@ -36,6 +36,8 @@ La dernière sauvegarde est téléchargée, ouverte et restaurée dans une base 
 5. Donnez un mot de passe aux rôles `tamis_api` et `tamis_system`, puis mettez les adresses `DATABASE_URL_API` et `DATABASE_URL_SYSTEM` à jour dans `.env.production` et sur Railway.
 6. **Révoquez à nouveau les clés révoquées depuis la sauvegarde** : elles sont redevenues actives. Si vous avez changé votre mot de passe entre-temps, changez-le encore.
 7. **Supprimez à nouveau les comptes supprimés depuis la sauvegarde** : ils sont revenus, eux aussi. Leurs propriétaires avaient demandé leur effacement.
+
+8. **Réactivez la double vérification** dans « Mon compte » : elle n'est pas dans la copie. D'ici là, le mot de passe suffit pour entrer. Si `IP_HASH_SECRET` a changé, les liens planifiés ne se lisent plus : recréez les planifications.
 
 Si l'API ne répond plus, téléchargez le fichier depuis Railway, puis ajoutez `--fichier CHEMIN` à la commande de l'étape 4.
 

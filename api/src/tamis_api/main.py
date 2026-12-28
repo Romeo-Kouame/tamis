@@ -19,6 +19,7 @@ from tamis_api import (
     accounts,
     backup,
     browser_errors,
+    comments,
     contact,
     feedback,
     followups,
@@ -27,6 +28,7 @@ from tamis_api import (
     helpdesk,
     jobs,
     links,
+    mailings,
     members,
     notices,
     overview,
@@ -36,7 +38,10 @@ from tamis_api import (
     purge,
     recipes,
     results,
+    schedules,
+    second_factor,
     sessions,
+    status,
     visits,
 )  # fmt: skip
 from tamis_api.access import Services, check_address
@@ -198,15 +203,20 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     v1.include_router(formulas.router)
     v1.include_router(recipes.router)
     v1.include_router(results.router)
+    v1.include_router(comments.router)
+    v1.include_router(schedules.router)
     v1.include_router(followups.router)
     v1.include_router(goals.router)
     v1.include_router(accounts.router)
     v1.include_router(passwords.router)
+    v1.include_router(second_factor.router)
     v1.include_router(members.router)
     v1.include_router(notices.router)
     v1.include_router(passkeys.router)
     v1.include_router(sessions.router)
     v1.include_router(contact.router)
+    v1.include_router(mailings.router)
+    v1.include_router(status.router)
     v1.include_router(browser_errors.router)
     v1.include_router(overview.router)
     v1.include_router(purge.router)
