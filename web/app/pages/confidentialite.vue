@@ -3,7 +3,7 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
 </script>
 
 <template>
-  <PageTexte titre="Politique de confidentialité" maj="27 décembre 2026" forme="bouclier">
+  <PageTexte titre="Politique de confidentialité" maj="28 décembre 2026" forme="bouclier">
     <p>En bref : pas de publicité, pas de revente, et <mark>aucune mesure de votre navigation sans votre accord</mark>. La démo se visite sans compte. Pour analyser vos fichiers, un compte ne demande qu'une adresse e-mail.</p>
     <h2>Quand vous visitez le site</h2>
     <p>Notre hébergeur, Vercel, reçoit comme tout serveur web votre adresse IP, la page demandée et le type de navigateur. Ces journaux servent à faire fonctionner et à protéger le site. Nous ne les croisons avec rien.</p>
@@ -14,7 +14,12 @@ useSeoMeta({ title: 'Politique de confidentialité', description: 'Quelles donn�
     <h2>Quand vous utilisez la démo</h2>
     <p>Vos clics et vos filtres restent dans votre navigateur. Les filtres apparaissent dans l'adresse de la page, pour que vous puissiez la partager.</p>
     <h2>Quand vous posez une question à l'assistant</h2>
-    <p>Les questions proposées ont une réponse déjà écrite : rien n'est envoyé. Une question que vous écrivez passe par notre serveur, hébergé par Railway, qui y cherche les passages utiles de sa documentation, puis par le service d'IA Groq, avec ces passages et vos trois derniers échanges. Tamis ne l'enregistre pas ; la conversation disparaît quand vous fermez la page. Votre adresse IP sert à limiter le nombre de questions par heure et n'est pas transmise à Groq. N'écrivez rien de personnel.</p>
+    <p>Les questions proposées ont une réponse déjà écrite : rien n'est envoyé. Une question que vous écrivez passe par notre serveur, hébergé par Railway, qui y cherche les passages utiles de sa documentation, puis par le service d'IA Groq, avec ces passages et vos trois derniers échanges. <mark>Tamis ne l'enregistre pas</mark> ; la conversation disparaît quand vous fermez la page. Votre adresse IP sert à limiter le nombre de questions par heure et n'est pas transmise à Groq. N'écrivez rien de personnel.</p>
+    <ul>
+      <li>Le serveur compte les réponses par jour, et les votes « Utile » ou « Pas utile » par passage de la documentation. Ces totaux ne disent ni qui, ni quelle question. Ils sont effacés au bout de 90 jours.</li>
+      <li>Quand la réponse manque ou n'aide pas, un bouton propose de transmettre votre question à l'auteur. <mark>Rien ne part sans ce bouton</mark>, et seule la question part : ni nom, ni adresse IP. Les e-mails, les liens et les longs numéros y sont masqués. Elle est effacée une fois traitée, au plus tard au bout de 60 jours, et n'est pas copiée dans les sauvegardes.</li>
+      <li>Si vous dictez au lieu d'écrire, le micro s'ouvre seulement après votre clic et votre accord. Tamis reçoit le texte, <mark>jamais le son</mark>. C'est votre navigateur qui transforme la voix en texte. Selon le modèle, il l'envoie pour cela à son éditeur, par exemple Google pour Chrome ou Apple pour Safari.</li>
+    </ul>
     <h2>Quand vous posez une question sur un résultat</h2>
     <p>Dans la démo comme dans une vraie analyse, votre question va à notre serveur, qui calcule la réponse et ne l'enregistre pas. S'il ne comprend pas vos mots, il demande à l'IA Groq quelle colonne regarder. Groq reçoit alors votre question et le nom des colonnes ; <mark>les catégories du fichier que Tamis reconnaît sont masquées, et aucun chiffre ne part</mark>. Une analyse envoyée sans IA n'utilise jamais Groq.</p>
     <h2>Quand vous partagez un résultat</h2>

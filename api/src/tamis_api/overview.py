@@ -92,7 +92,8 @@ def overview(
         waiting = db.execute(
             "SELECT (SELECT count(*) FROM key_requests)::int AS key_requests,"
             " (SELECT count(*) FROM messages)::int AS messages,"
-            " (SELECT count(*) FROM browser_errors)::int AS errors"
+            " (SELECT count(*) FROM browser_errors)::int AS errors,"
+            " (SELECT count(*) FROM open_questions)::int AS questions"
         ).fetchall()[0]
         sources = db.execute(
             "SELECT source, sum(visits)::int AS visits FROM visits_sources WHERE day >= %s"

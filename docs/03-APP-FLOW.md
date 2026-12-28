@@ -131,12 +131,16 @@ Présent sur toutes les pages, sauf la connexion.
 
 | Action | Résultat |
 |---|---|
-| Clic sur la bulle « ..?.. », dans le coin en bas à droite | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
+| Clic sur la bulle « .?. », dans le coin en bas à droite | Le panneau s'ouvre depuis le bouton ; sur téléphone, il couvre l'écran |
 | Clic sur une question fréquente | Réponse immédiate, avec un lien vers la page utile |
 | Question libre | « Tamis cherche… », ou « Le serveur se réveille… », puis les titres des passages trouvés, puis la réponse au fur et à mesure, signalée comme rédigée par une IA, avec ses sources |
 | Clic sur une source | Le passage utilisé s'ouvre, avec un lien vers la page du site quand elle existe |
 | IA indisponible | Les trois passages les plus proches s'affichent à la place de la réponse |
-| Question hors sujet ou sans réponse connue | L'assistant le dit et donne l'adresse de l'auteur |
+| Question hors sujet ou sans réponse connue | L'assistant le dit, donne l'adresse de l'auteur et propose « Transmettre ma question » |
+| « Utile » ou « Pas utile », sous une réponse de l'IA | « Merci. » ; après « Pas utile », il propose aussi de transmettre la question |
+| « Transmettre ma question » | « Question transmise. » Une seule fois par question ; un échec s'affiche au même endroit |
+| Clic sur une question de suite | Elle est posée aussitôt |
+| Micro | Le navigateur demande l'accord, puis le texte s'écrit dans le champ pendant qu'on parle. Un second clic arrête. Rien n'est envoyé sans « Envoyer ». Un refus ou un silence s'explique sous le champ |
 | Serveur en panne, ou plus de 30 questions en une heure | Message clair ; les questions fréquentes restent utilisables |
 | Clic sur un lien | La page s'ouvre ; la conversation est gardée, et le panneau se ferme sur téléphone |
 | Échap ou « Fermer » | Le panneau se referme et le clavier revient sur le bouton |
@@ -339,6 +343,7 @@ Une clé perdue n'est pas récupérable : il faut la révoquer et en créer une 
 | « Répondre » | Ouvre la messagerie du propriétaire, avec le message d'origine |
 | « Effacer » | Confirmation, puis suppression définitive |
 | « Copier les adresses », « Copier le modèle de message » | Prêts à coller dans la messagerie, adresses en copie cachée ; le modèle contient le lien de désinscription |
+| Questions de l'assistant | Réponses des 30 derniers jours, votes, passages à corriger, puis les questions transmises, à effacer une fois traitées |
 | Erreurs du site : « Copier le détail » | De quoi demander la correction |
 | Erreurs du site : « Effacer » | Retire la ligne ; si l'erreur revient, elle compte comme nouvelle |
 
@@ -358,6 +363,8 @@ Première page du propriétaire après sa connexion.
 
 | Action ou situation | Résultat |
 |---|---|
+| Ouverture | « Bonjour », « Bon après-midi » ou « Bonsoir », selon l'heure de l'appareil |
+| Défilement | La barre du haut reste en vue, avec la recherche, la cloche et le thème |
 | Rien n'attend | « Rien ne vous attend. » |
 | « Répondre », « Lire », « Voir » | Ouvre Clés API, Messages ou les erreurs du site |
 | « 7 jours », « 30 jours », « 90 jours » | Tous les chiffres suivent |

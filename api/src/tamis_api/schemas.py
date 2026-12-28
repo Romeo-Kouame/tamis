@@ -491,6 +491,41 @@ class SeenError(BaseModel):
     last_seen: datetime
 
 
+class Vote(Input):
+    useful: bool
+    passage: str = Field(min_length=1, max_length=160, description="Première source citée.")
+
+
+class SentQuestion(Input):
+    question: Annotated[Text, Field(min_length=2, max_length=300)]
+    reason: Literal["unknown", "useless"]
+
+
+class OpenQuestion(BaseModel):
+    id: UUID
+    question: str
+    reason: str = Field(description="`unknown` : sans réponse ; `useless` : réponse pas utile.")
+    created_at: datetime
+
+
+class VotedPassage(BaseModel):
+    title: str
+    place: str
+    useful: int
+    useless: int
+
+
+class AssistantReport(BaseModel):
+    days: int
+    answered: int = Field(description="Réponses rédigées par l'IA.")
+    unknown: int = Field(description="Questions dont la documentation ne parle pas.")
+    passages: int = Field(description="Questions posées pendant que l'IA ne répondait pas.")
+    useful: int
+    useless: int
+    weak: list[VotedPassage] = Field(description="Passages jugés pas utiles, le pire d'abord.")
+    questions: list[OpenQuestion]
+
+
 class Subscription(Input):
     email: Email
     consent: Literal[True]
@@ -692,6 +727,7 @@ class ToDo(BaseModel):
     key_requests: int
     messages: int
     errors: int
+    questions: int = Field(description="Transmises depuis l'assistant.")
 
 
 class Funnel(BaseModel):

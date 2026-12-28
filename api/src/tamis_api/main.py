@@ -20,6 +20,7 @@ from tamis_api import (
     backup,
     browser_errors,
     contact,
+    feedback,
     followups,
     formulas,
     goals,
@@ -210,6 +211,7 @@ def create_app(settings: Settings | None = None, *, background: bool = True) -> 
     v1.include_router(overview.router)
     v1.include_router(purge.router)
     v1.include_router(helpdesk.router)
+    v1.include_router(feedback.router)
     v1.include_router(visits.router)
     v1.include_router(backup.router)
     app.include_router(v1)

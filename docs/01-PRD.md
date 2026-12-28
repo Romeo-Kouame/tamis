@@ -153,7 +153,7 @@ Ajouté le 25 décembre 2026, à la demande du propriétaire.
 - Chaque réponse montre ses sources : le passage exact, et un lien quand il vient d'une page du site. Une réponse sans source n'est pas affichée.
 - L'attente est lisible : les passages trouvés apparaissent d'abord, puis le texte au fur et à mesure. Les passages que l'IA n'utilise pas disparaissent, les autres deviennent les sources.
 - Hors sujet ou réponse inconnue : l'assistant le dit et donne l'adresse de l'auteur. IA en panne : il montre les passages trouvés.
-- Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées.
+- Il ne voit ni fichier, ni compte, ni résultat d'analyse. Les questions ne sont pas enregistrées, sauf celles qu'un visiteur transmet lui-même (F36).
 
 ### F13. Suites d'un résultat
 
@@ -370,6 +370,16 @@ Ajouté le 28 décembre 2026, à la demande du propriétaire.
 - **Régler** : depuis « Comptes », le propriétaire donne de 1 à 100 analyses par jour à une personne. Il lit d'avance le message qu'elle recevra.
 - **Prévenir** : un avis dans son espace, sous la cloche, et un e-mail. Le propriétaire voit si l'e-mail est parti.
 - **Choisir** : la personne peut arrêter ces e-mails, depuis le message ou « Mon compte ». L'avis reste dans son espace pendant 90 jours.
+
+### F36. Un assistant qui s'améliore
+
+Ajouté le 28 décembre 2026. C'est le quatrième lot de la liste des cinquante.
+
+- **Mesurer** : un jeu de questions avec les faits attendus note les vraies réponses de l'IA. Le résultat est écrit dans le TRD, bon ou mauvais.
+- **Voter** : « Utile » ou « Pas utile » sous une réponse de l'IA. Le vote est compté sur le passage qui a servi : le propriétaire voit quel texte corriger.
+- **Enchaîner** : après une réponse, jusqu'à deux questions proches, dont la réponse existe.
+- **Dicter** : un micro à côté du champ, dans l'assistant et sur un résultat. Le navigateur écrit le texte, que la personne relit avant d'envoyer. Sans cette fonction dans le navigateur, le bouton n'apparaît pas.
+- **Transmettre** : quand la réponse manque ou n'aide pas, la personne peut envoyer sa question à l'auteur, sans nom ni adresse. Rien ne part sans son clic. Le propriétaire la lit dans « Messages ».
 
 ## 6. Place de l'IA
 

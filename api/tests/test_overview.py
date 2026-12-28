@@ -38,7 +38,7 @@ def test_figures(tamis: Tamis, sales: bytes) -> None:
     seen = see(tamis, owner)
     assert (seen["visits"]["now"], seen["jobs"]["now"], seen["own_jobs"]) == (2, 1, 1)
     assert seen["funnel"] == {"visits": 2, "asked": 1, "granted": 1, "active": 1}
-    assert seen["todo"] == {"key_requests": 1, "messages": 0, "errors": 0}
+    assert seen["todo"] == {"key_requests": 1, "messages": 0, "errors": 0, "questions": 0}
     assert seen["health"]["completed"] == 2
     assert seen["health"]["seconds"] > 0
     assert seen["daily"][-1]["visits"] == 2

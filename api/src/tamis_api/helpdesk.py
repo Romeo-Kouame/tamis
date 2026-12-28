@@ -2,7 +2,8 @@
 
 C'est un RAG : on cherche d'abord (rag/search.py), puis l'IA rédige à partir de ces seuls passages
 et dit lesquels. Sans IA, le visiteur reçoit les passages eux-mêmes.
-Il ne voit ni compte, ni fichier, ni résultat d'analyse. Les questions ne sont pas enregistrées.
+Il ne voit ni compte, ni fichier, ni résultat d'analyse. Les questions ne sont pas enregistrées :
+seul leur nombre l'est (feedback.py).
 """
 
 import json
@@ -15,9 +16,10 @@ from fastapi import APIRouter, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from tamis_api.access import RelayOnly, Shared, address, limit
+from tamis_api.access import RelayOnly, Services, Shared, address, limit
 from tamis_api.assistant import PUBLIC_SHARE, Helper, Unavailable
 from tamis_api.explain import Question
+from tamis_api.feedback import count_answer
 from tamis_api.rag.search import Passage, open_index, terms
 
 router = APIRouter(include_in_schema=False)
@@ -26,6 +28,7 @@ MAX_ANSWER = 900
 GIVEN = 8  # passages lus par l'IA : assez pour trouver, assez peu pour tenir dans le quota
 OWN = 4  # dont ceux de la recherche principale, quand la question en suit une autre
 SHOWN = 3  # passages montrés au visiteur
+NEXT = 2  # questions proposées après une réponse
 INTRODUCTION = "fiche#à-quoi-sert-tamis"
 
 RULES = """Tu es l'assistant du site Tamis, un outil qui nettoie et analyse des fichiers de \
@@ -72,6 +75,7 @@ class Asked(BaseModel):
 
 
 class Source(BaseModel):
+    id: str
     title: str
     place: str
     url: str
@@ -83,6 +87,7 @@ class Answer(BaseModel):
     answer: str | None = None
     page: str | None = None
     sources: list[Source] = []
+    next: list[str] = []
 
 
 @router.post("/questions", dependencies=[RelayOnly])
@@ -96,12 +101,20 @@ def answer_question(asked: Asked, request: Request, shared: Shared) -> Streaming
     return StreamingResponse(
         (
             f"data: {json.dumps(step, ensure_ascii=False)}\n\n"
-            for step in _steps(asked, passages, shared.helper)
+            for step in _counted(shared, _steps(asked, passages, shared.helper))
         ),
         # Ni compression, ni mise en attente sur le trajet : chaque étape part tout de suite.
         media_type="text/event-stream",
         headers={"X-Accel-Buffering": "no"},
     )
+
+
+def _counted(shared: Services, steps: Iterator[dict[str, Any]]) -> Iterator[dict[str, Any]]:
+    """Le compteur passe après la réponse : le visiteur ne l'attend pas."""
+    for step in steps:
+        yield step
+        if step["type"] == "done":
+            count_answer(shared, step["status"])
 
 
 def _steps(
@@ -145,7 +158,12 @@ def _steps(
         yield _done(Answer(status="unknown"))
         return
     page = next((p.page for p in used if p.page), None)
-    yield _done(Answer(status="answered", answer=sent, page=page, sources=_sources(used)))
+    yield _done(
+        Answer(
+            status="answered", answer=sent, page=page, sources=_sources(used),
+            next=_next(asked, passages, used),
+        )
+    )  # fmt: skip
 
 
 def _last_space(text: str) -> int:
@@ -156,6 +174,16 @@ def _used(header: str, passages: list[Passage]) -> list[Passage]:
     found = HEADER.match(header)
     numbers = dict.fromkeys(int(n) for n in re.findall(r"\b\d{1,2}\b", found[1] if found else ""))
     return [passages[n - 1] for n in numbers if 1 <= n <= len(passages)][:SHOWN]
+
+
+def _next(asked: Asked, passages: list[Passage], used: list[Passage]) -> list[str]:
+    """Ce que la recherche a trouvé sans servir à la réponse : deux questions proches, écrites
+    d'avance dans les fiches. Leur réponse existe, et l'IA n'est pas appelée pour les trouver."""
+    already = {" ".join(terms(q)) for q in (asked.question, *(e.question for e in asked.previous))}
+    # Les passages donnés à l'IA d'abord ; s'ils n'ont pas deux questions, les suivants.
+    near = [*passages, *open_index().search(asked.question, 2 * GIVEN)]
+    asks = [p.ask for p in near if p.ask and p.id != INTRODUCTION and p not in used]
+    return list(dict.fromkeys(q for q in asks if " ".join(terms(q)) not in already))[:NEXT]
 
 
 def _done(answer: Answer) -> dict[str, Any]:
@@ -192,4 +220,7 @@ def _without_ai(passages: list[Passage]) -> Answer:
 
 
 def _sources(passages: list[Passage]) -> list[Source]:
-    return [Source(title=p.title, place=p.place, url=p.url, text=p.text) for p in passages[:SHOWN]]
+    return [
+        Source(id=p.id, title=p.title, place=p.place, url=p.url, text=p.text)
+        for p in passages[:SHOWN]
+    ]

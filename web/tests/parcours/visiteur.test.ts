@@ -145,6 +145,10 @@ test('un message et une inscription arrivent au propriétaire, et une désinscri
   await page.getByRole('heading', { name: 'C\'est fait' }).waitFor()
   await aller('/messages')
   await page.getByRole('heading', { name: 'Personne ne suit encore les nouvelles' }).waitFor()
+  // Transmise depuis l'assistant, dans parcours.test.ts : le propriétaire la lit, puis l'efface.
+  await page.getByText('Je dois payer combien', { exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Effacer la question Je dois payer combien' }).click()
+  await page.getByText(/^Aucune question transmise/).waitFor()
 })
 
 test('le fichier choisi donne des questions à poser', async () => {

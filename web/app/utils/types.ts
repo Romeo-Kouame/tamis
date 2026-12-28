@@ -133,6 +133,12 @@ export interface Modele { id: string, file_name: string, updated_at: string, col
 export interface ErreurSite { id: string, message: string, place: string, page: string, browser: string, times: number, first_seen: string, last_seen: string }
 export interface MessageRecu { id: string, name: string, email: string, body: string, created_at: string }
 export interface Inscrit { email: string, created_at: string }
+/** Les réponses de l'assistant sur les derniers jours, et les questions transmises. */
+export interface BilanAssistant {
+  days: number, answered: number, unknown: number, passages: number, useful: number, useless: number
+  weak: { title: string, place: string, useful: number, useless: number }[]
+  questions: { id: string, question: string, reason: 'unknown' | 'useless', created_at: string }[]
+}
 export interface Annonce { id: string, text: string, link: string | null, starts_at: string, ends_at: string }
 interface Chiffre { now: number, before: number | null }
 export interface JourCompte { day: string, visits: number, jobs: number, keys: number, accounts: number }
@@ -140,7 +146,7 @@ export interface JourCompte { day: string, visits: number, jobs: number, keys: n
 export interface VueEnsemble {
   days: number, since: string, visits: Chiffre, jobs: Chiffre, keys: Chiffre, accounts: Chiffre, own_jobs: number
   daily: JourCompte[], previous: JourCompte[]
-  todo: { key_requests: number, messages: number, errors: number }
+  todo: { key_requests: number, messages: number, errors: number, questions: number }
   funnel: { visits: number, asked: number, granted: number, active: number }
   sources: { source: string, visits: number }[], sources_since: string | null
   health: { completed: number, failed: number, waiting: number, seconds: number | null }

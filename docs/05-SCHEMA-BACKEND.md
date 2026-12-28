@@ -44,7 +44,7 @@ erDiagram
   jobs     ||--o| shares : "est partagée par"
 ```
 
-`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily`, `browser_errors`, `events_daily`, `visits_sources` et `announcements` sont indépendantes.
+`login_failures`, `llm_usage_daily`, `key_requests`, `messages`, `subscribers`, `visitors`, `visits_daily`, `login_codes`, `accounts_daily`, `browser_errors`, `events_daily`, `visits_sources`, `announcements`, `answers_daily`, `answer_votes` et `open_questions` sont indépendantes.
 
 ## 3. Tables
 
@@ -67,6 +67,9 @@ erDiagram
 | `key_requests` | Une demande de clé | Nom, e-mail et usage prévu ; une seule par e-mail |
 | `messages` | Un message de la page Contact | Nom, e-mail et texte ; absent des sauvegardes |
 | `subscribers` | Un inscrit aux nouvelles | Seulement l'e-mail et la date ; absent des sauvegardes |
+| `answers_daily` | Un total de réponses de l'assistant | Par jour et par sorte : répondue, inconnue, sans IA. Effacé au bout de 90 jours |
+| `answer_votes` | Les votes sur un passage | Par jour, « utile » et « pas utile » ; ni question, ni personne. Effacés au bout de 90 jours |
+| `open_questions` | Une question transmise par un visiteur | Texte masqué et raison ; ni nom, ni adresse ; absente des sauvegardes |
 | `browser_errors` | Une erreur différente vue sur le site | Message masqué, partie de la page, navigateur, nombre de fois ; ni adresse ni compte ; absente des sauvegardes |
 | `events_daily` | Les demandes de clé ou les comptes ouverts d'un jour | Un total : il reste juste quand une demande est effacée ou un compte supprimé |
 | `announcements` | Une annonce affichée sur le site | Texte de 160 caractères au plus, lien facultatif, début et fin ; absente des sauvegardes |
@@ -200,7 +203,7 @@ La RLS protège contre un oubli dans une requête. Elle ne protège pas d'une pr
 | Avis | 90 jours |
 | Clés d'accès | Jusqu'à leur retrait, ou la suppression du compte |
 | Liens de partage | 1, 3 ou 7 jours, jamais plus que l'analyse |
-| Demandes de clé et messages | Jusqu'à la réponse, 60 jours au plus |
+| Demandes de clé, messages et questions transmises | Jusqu'à la réponse, 60 jours au plus |
 | Choix de nettoyage retenus | Jusqu'à leur oubli, ou un an sans servir |
 | Décisions suivies | Jusqu'à leur arrêt, ou un an après la dernière mesure |
 | Objectifs | Jusqu'à leur retrait, ou un an sans être consultés |
