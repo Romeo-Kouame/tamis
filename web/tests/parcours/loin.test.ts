@@ -22,7 +22,18 @@ before(async () => {
   await p.keyboard.press('Enter')
   await p.waitForURL('**/analyses/nouvelle')
 })
-after(() => navigateur?.close())
+after(async () => {
+  // Les autres parcours comptent les analyses du même compte : celles-ci s'en vont.
+  try {
+    await p?.evaluate(async () => {
+      const { items } = await fetch('/api/v1/jobs').then(r => r.json()) as { items: { id: string }[] }
+      for (const { id } of items) await fetch(`/api/v1/jobs/${id}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' } })
+    })
+  }
+  finally {
+    await navigateur?.close()
+  }
+})
 const garder = async (nom: string) => {
   if (!CAPTURES) return
   await p.waitForTimeout(400)
@@ -65,7 +76,8 @@ test('deux mois se réunissent, et une colonne calculée est essayée avant d\'�
   await lire('ligne 1 : 400')
   await garder('loin-formule')
   await p.getByRole('button', { name: 'Continuer', exact: true }).click()
-  await p.getByRole('button', { name: 'Appliquer et analyser' }).click()
+  // Rien à corriger dans ces fichiers : le bouton ne parle que d'analyser.
+  await p.getByRole('button', { name: 'Analyser', exact: true }).click()
   await fini()
   await p.getByRole('button', { name: 'Tableau de bord' }).click()
   await p.locator('.mesures button').filter({ hasText: 'Marge' }).waitFor()
@@ -102,8 +114,8 @@ test('une analyse terminée se refait avec une autre réponse, sans renvoyer le 
   const adresse = new URL(p.url()).pathname
   await p.getByRole('button', { name: /^Modifier/ }).click()
   await lire('Que voulez-vous changer ?')
+  // Une colonne existait : le formulaire est déjà ouvert.
   await p.getByRole('button', { name: 'Retirer Marge' }).click()
-  await p.getByRole('button', { name: 'Ajouter une colonne' }).click()
   await p.getByLabel('Nom de la colonne').fill('Taille')
   await p.getByLabel('Formule').fill('si([Montant] > 1300 ; "Grande" ; "Petite")')
   await p.getByRole('button', { name: 'Ajouter', exact: true }).click()

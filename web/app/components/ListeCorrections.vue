@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { corrections: toutes, colonnes, action = 'Appliquer et analyser', occupe = false, modele = null, oublier = undefined } = defineProps<{
+const { corrections: toutes, colonnes, action = undefined, occupe = false, modele = null, oublier = undefined } = defineProps<{
   corrections: Correction[], colonnes: string[], action?: string, occupe?: boolean
   /** Réponses d'un fichier semblable, et de quoi les oublier. Sans elles, la case « Retenir » disparaît : c'est la démo. */
   modele?: Modele | null, oublier?: () => Promise<void>
@@ -83,7 +83,7 @@ const montrer = (c: Correction) => c.examples.filter((e, i, t) => t.findIndex(x 
         {{ reste ? `${reste} ${reste > 1 ? 'réponses attendues' : 'réponse attendue'}` : 'Toutes les réponses sont données' }}
       </p>
       <button v-if="risquees.length" class="btn" type="button" :disabled="!reste || occupe" @click="toutRefuser">Tout refuser</button>
-      <button class="btn principal" type="button" :disabled="!!reste || occupe" @click="appliquer">{{ occupe ? 'Envoi…' : risquees.length ? action : 'Analyser' }}</button>
+      <button class="btn principal" type="button" :disabled="!!reste || occupe" @click="appliquer">{{ occupe ? 'Envoi…' : action ?? (risquees.length ? 'Appliquer et analyser' : 'Analyser') }}</button>
     </div>
   </div>
 </template>
