@@ -72,7 +72,8 @@
 }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + var(--repere) + 20px); }
 html:has(.frise) { --repere: 56px; }
-@media (max-height: 430px) { html:has(.frise) { --repere: 0px; } }
+html:has(.tete-figee) { --repere: 78px; }
+@media (max-height: 430px) { html:has(.frise, .tete-figee) { --repere: 0px; } }
 /* Une barre qui reste à l'écran ne cache jamais l'élément choisi au clavier. */
 html:has(.barre-fixe) { scroll-padding-bottom: 150px; }
 html:has(.barre-action) { scroll-padding-block: calc(var(--nav) + var(--repere) + 130px) 150px; }

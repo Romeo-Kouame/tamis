@@ -178,7 +178,8 @@ Fusion décidée le 25 décembre 2026 : les écrans privés sont construits dire
 - [x] Comptes par e-mail : code à 6 chiffres, 5 analyses par jour, page « Comptes » du propriétaire
 - [x] Connexion simple : adresse déjà remplie et mot de passe ; nombre d'analyses réglable par compte, avec avis dans l'espace et par e-mail
 - [x] Présentation PowerPoint, images des graphiques, choix de nettoyage retenus, erreurs du site signalées
-- [ ] Régler la boîte d'envoi dans Vercel (propriétaire), puis essayer un vrai code
+- [x] Assistant : réponses notées sur un jeu de questions, votes, questions de suite, dictée, questions transmises à l'auteur
+- [x] Régler la boîte d'envoi dans Vercel (propriétaire), puis essayer un vrai code
 
 **Terminé quand** : chaque nouveauté a son parcours automatique dans un vrai navigateur.
 

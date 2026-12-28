@@ -150,13 +150,13 @@
   ]
  },
  "fiche#partager-un-résultat-avec-quelquun": {
-  "mark": "27e6ba4252a2",
+  "mark": "118460bf0829",
   "questions": [
-   "Comment partager un résultat avec quelqu'un ?",
-   "Le lien peut-il expirer après un jour, trois ou sept jours ?",
-   "Puis-je couper l'accès à tout moment ?",
-   "Le destinataire peut-il télécharger les données partagées ?",
-   "Il voit-il d’autres analyses que celle partagée ?"
+   "Combien de jours le lien reste-il actif ?",
+   "Puis-je empêcher le téléchargement du fichier ?",
+   "Comment partager un résultat sans révéler mon compte ?",
+   "Est-il possible de révoquer le lien avant son expiration ?",
+   "Le destinataire a-t-il accès aux autres analyses ?"
   ]
  },
  "fiche#place-de-lintelligence-artificielle": {
@@ -250,13 +250,13 @@
   ]
  },
  "fiche#formats-et-taille-des-fichiers-acceptés": {
-  "mark": "530d7a98a100",
+  "mark": "2b1a6c317bf4",
   "questions": [
-   "Quels types de fichiers puis-je charger ?",
-   "Quelle est la taille maximale autorisée ?",
-   "Combien de colonnes puis-je inclure ?",
-   "Que faire si mon fichier dépasse les limites ?",
-   "Est-ce que les PDF sont acceptés ?"
+   "Quels formats sont acceptés ?",
+   "Puis-je importer une feuille de plus de 10 Mo ?",
+   "Comment réduire un document trop gros ?",
+   "Est-ce que les photos sont autorisées ?",
+   "Je n’ai que du PDF, que faire ?"
   ]
  },
  "fiche#nombre-danalyses-par-jour": {
@@ -340,13 +340,13 @@
   ]
  },
  "fiche#qui-a-créé-tamis": {
-  "mark": "f3aa5ee13b78",
+  "mark": "93a74a413308",
   "questions": [
-   "Qui a développé cet outil ?",
-   "Quel est le nom du concepteur ?",
-   "Est-ce un projet individuel ou d’une équipe ?",
-   "D’où vient l’idée de ce logiciel ?",
-   "Le créateur travaille-t-il seul ?"
+   "Qui a conçu Tamis ?",
+   "Est-ce un projet personnel ou une société ?",
+   "Quel est le nom du créateur du site ?",
+   "Le fondateur travaille-t-il sur d’autres outils similaires ?",
+   "Quelle était la motivation derrière la création de Tamis ?"
   ]
  },
  "fiche#contacter-lauteur": {
@@ -390,13 +390,13 @@
   ]
  },
  "fiche#comment-fonctionne-lassistant-du-site": {
-  "mark": "87cae2901532",
+  "mark": "7e115fc18d1f",
   "questions": [
    "Comment l’assistant trouve-t-il les infos ?",
-   "Est-ce qu’il garde mes questions ?",
-   "Peut-il analyser un fichier que je charge ?",
-   "Quel procédé utilise-il pour répondre ?",
-   "L’IA peut-elle faire des calculs ?"
+   "Est-ce que l’IA peut ouvrir mon fichier ?",
+   "Je veux que la réponse montre d’où elle vient, c’est possible ?",
+   "Que se passe-t-il si la réponse n’aide pas ?",
+   "Puis-je parler au lieu d’écrire ma demande ?"
   ]
  },
  "fiche#commencer-sans-fichier--exemples-modèles-et-tableau-collé": {
@@ -520,13 +520,23 @@
   ]
  },
  "confidentialite#quand-vous-posez-une-question-à-lassistant": {
-  "mark": "c807a84748d3",
+  "mark": "9241336317f8",
   "questions": [
-   "Est-ce que mes données sont enregistrées ?",
-   "Combien de fois puis-je poser une demande par heure ?",
-   "Qui voit ce que j’écris quand je parle à l’assistant ?",
-   "Mon identifiant réseau est-il partagé avec le service d’IA ?",
-   "Dois-je éviter de mettre des infos privées ?"
+   "Ma demande est-elle stockée quelque part ?",
+   "Combien de fois puis-je interroger le système chaque heure ?",
+   "Mon adresse IP est-elle visible par le service d’IA ?",
+   "Que devient mon message si je signale qu’il n’est pas utile ?",
+   "Après combien de temps les données sont-elles supprimées ?"
+  ]
+ },
+ "confidentialite#quand-vous-posez-une-question-à-lassistant~2": {
+  "mark": "b0c8e0b3e497",
+  "questions": [
+   "Dois-je accepter avant que le micro s’allume ?",
+   "Le contenu que je prononce est-il transmis à Tamis ?",
+   "Quel navigateur convertit ma parole en texte ?",
+   "Est-ce que le son reste sur mon ordinateur ?",
+   "Puis-je choisir entre Google et Apple pour la reconnaissance ?"
   ]
  },
  "confidentialite#quand-vous-posez-une-question-sur-un-résultat": {
@@ -1110,13 +1120,13 @@
   ]
  },
  "01-PRD#f12-assistant-du-site": {
-  "mark": "ca1f3e9f98cd",
+  "mark": "760225ece46b",
   "questions": [
-   "Un bouton d’aide apparaît-il partout ?",
-   "Comment poser une interrogation libre ?",
-   "C’est quoi la génération augmentée par recherche ?",
-   "Les réponses montrent-elles leurs sources ?",
-   "Que fait le système s’il ne comprend pas ma demande ?"
+   "Où se trouve le bouton pour poser une interrogation ?",
+   "Est-ce que je peux demander n’importe quoi sans IA ?",
+   "Comment voir les références d’une réponse ?",
+   "Que se passe-t-il si le système ne trouve aucune information ?",
+   "Les questions que je soumets sont-elles conservées ?"
   ]
  },
  "01-PRD#f15-simulateur--et-si": {
@@ -1327,6 +1337,16 @@
    "Est-il possible de désactiver les notifications par e-mail depuis mon profil ?",
    "Où les alertes restent-elles visibles dans l’interface et pendant combien de temps ?",
    "Quel texte le propriétaire voit-il avant d’attribuer le quota à un compte ?"
+  ]
+ },
+ "01-PRD#f36-un-assistant-qui-saméliore": {
+  "mark": "6d205492e596",
+  "questions": [
+   "Comment je peux évaluer la pertinence d’une réponse ?",
+   "Est-ce que je peux dire si une réponse me convient ?",
+   "Puis-je poser une ou deux questions de suivi après une réponse ?",
+   "Y a-t-il une fonction pour parler au lieu de taper ?",
+   "Que se passe-t-il si la réponse ne m’aide pas, puis-je contacter l’auteur ?"
   ]
  },
  "01-PRD#6-place-de-lia": {
@@ -1580,23 +1600,23 @@
   ]
  },
  "02-TRD#7-api~3": {
-  "mark": "ae7888084139",
+  "mark": "6a2dff444a9f",
   "questions": [
-   "Comment récupérer la liste des demandes de clé ?",
-   "Je veux supprimer un message, c’est possible ?",
-   "Quel endpoint donne le tableau de bord des 30 derniers jours ?",
-   "Est-ce que le site public peut créer une annonce ?",
-   "Y a-t-il une route pour vérifier l’état du service ?"
+   "Which endpoint lets me retrieve all key requests?",
+   "How do I remove a specific message via the API?",
+   "Is there a call to fetch browser error logs for visitors?",
+   "What URL provides a 30-day overview dashboard?",
+   "Can I publish a new announcement without authentication?"
   ]
  },
  "02-TRD#7-api~4": {
-  "mark": "3bebc1a8efcc",
+  "mark": "e8d8c9e8d1c8",
   "questions": [
-   "Comment lancer une nouvelle analyse avec d’autres réponses ?",
-   "Je peux lire une feuille Google en CSV, comment faire ?",
-   "Quel appel ouvre une session via Google ?",
-   "Existe-t-il une API pour créer ou lister des objectifs ?",
-   "Comment accéder aux tables d’une base PostgreSQL ?"
+   "How can I add a follow-up entry for a decision?",
+   "Which route lets me upload rows to a job and recalculate its total?",
+   "Is there an endpoint to test calculated columns without saving them?",
+   "How do I trigger a re-run of a completed analysis with new answers?",
+   "Where can I list all tables from a PostgreSQL database as CSV?"
   ]
  },
  "02-TRD#7-api~5": {
@@ -1660,13 +1680,23 @@
   ]
  },
  "02-TRD#assistant-du-site~2": {
-  "mark": "ff33b0f823ee",
+  "mark": "195091237b86",
   "questions": [
-   "Pourquoi le format texte remplace le schéma JSON strict ?",
-   "Combien de questions puis-je poser chaque heure ?",
-   "Quelle est la longueur maximale autorisée pour une question ?",
-   "Que se passe-t-il si le quota d’IA est épuisé ?",
-   "Les FAQ fonctionnent-elles quand l’IA ne répond pas ?"
+   "What is the maximum number of queries I can send per hour from one address?",
+   "How many characters are allowed in each query?",
+   "Can I vote more than thirty times an hour?",
+   "Is there a cap on how many unanswered submissions I can have at once?",
+   "Does the voice input run locally or does it go through your servers?"
+  ]
+ },
+ "02-TRD#assistant-du-site~3": {
+  "mark": "a8766651f93c",
+  "questions": [
+   "What appears when the AI model is unavailable?",
+   "Will the frequently asked questions still be usable if the quota is reached?",
+   "Do I still see the found excerpts even without a response?",
+   "Is there any fallback mode when the service limit is hit?",
+   "Can I continue browsing the site while the assistant is offline?"
   ]
  },
  "02-TRD#recherche-dans-la-documentation-rag": {
@@ -2050,13 +2080,13 @@
   ]
  },
  "05-SCHEMA-BACKEND#2-vue-densemble": {
-  "mark": "5f0ceae483f9",
+  "mark": "33a435e78a4a",
   "questions": [
-   "Les tables listées sont-elles toutes autonomes ?",
-   "Puis-je supposer qu’il n’y a pas de relations entre login_failures et events_daily ?",
-   "Quels noms de collections stockent les informations sur les annonces ?",
-   "Dans le modèle de données, comment les enregistrements de visites quotidiennes sont-ils séparés des sources ?",
-   "Est-ce que le tableau « browser_errors » dépend d’une autre entité ?"
+   "Est-ce que les tables sont liées entre elles ?",
+   "Les données sont-elles séparées ?",
+   "Puis-je croiser les infos de login_failures avec events_daily ?",
+   "Chaque table fonctionne-t-elle toute seule ?",
+   "Y a-t-il des dépendances entre les tables ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables": {
@@ -2080,23 +2110,23 @@
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~3": {
-  "mark": "8eb2d99d0e49",
+  "mark": "44016b595864",
   "questions": [
-   "Combien d’inscrits peuvent-ils être enregistrés ?",
-   "Pourquoi mon navigateur montre-t-il une erreur masquée ?",
-   "Où sont comptées les requêtes de clé du jour ?",
-   "Quelle limite de caractères a une notification affichée ?",
-   "Qui peut voir les clés d’accès publiques ?"
+   "Que contient la table des abonnés aux newsletters ?",
+   "Combien de temps garde-t-on les réponses quotidiennes de l’assistant ?",
+   "Les votes sur les réponses sont-ils supprimés après un certain délai ?",
+   "Comment sont traitées les questions ouvertes des visiteurs ?",
+   "Qu’est-ce qui est enregistré lorsqu’une erreur de navigateur apparaît ?"
   ]
  },
  "05-SCHEMA-BACKEND#3-tables~4": {
-  "mark": "530a3781b2c5",
+  "mark": "00e8b37acfc9",
   "questions": [
-   "Combien de fois un défi d’accès peut-il être utilisé ?",
-   "Est-ce que chaque appareil a besoin d’un nouveau défi chaque fois ?",
-   "Pourquoi les tâches sont-elles toujours liées à un même utilisateur ?",
-   "Un ami avec deux clés est-il considéré comme deux entités distinctes ?",
-   "Quels sont les critères d’expiration d’un défi envoyé ?"
+   "Quel chiffre on conserve pour le compteur d’accueil ?",
+   "Comment on classe les sources de visites d’une journée ?",
+   "Qu’est-ce qu’un avis lié à un compte ?",
+   "Combien de clés publiques un client peut-il posséder au maximum ?",
+   "Quel est le délai de validité d’un défi envoyé à un appareil ?"
   ]
  },
  "05-SCHEMA-BACKEND#4-fichiers-dune-tâche": {
@@ -2190,23 +2220,23 @@
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation": {
-  "mark": "4c2b1efa112d",
+  "mark": "b0780893101e",
   "questions": [
-   "Combien de jours les fichiers restent-ils stockés dans le bucket ?",
-   "Quand les réponses aux validations sont-elles supprimées ?",
-   "Quelle est la durée de conservation des sessions expirées ?",
-   "Un compte qui n’est pas connecté depuis un an est-il supprimé automatiquement ?",
-   "Après la fin d’une annonce, combien de temps reste-t-elle visible ?"
+   "Combien de jours les fichiers restent-ils dans le bucket ?",
+   "Après combien de temps les jetons expirés sont-ils supprimés ?",
+   "Quelle est la durée de conservation des comptes inactifs ?",
+   "Pendant combien de temps les annonces restent-elles affichées ?",
+   "Quand les erreurs du site sont-elles effacées ?"
   ]
  },
  "05-SCHEMA-BACKEND#8-conservation~2": {
-  "mark": "dae85cc93d64",
+  "mark": "6dcc7fdfe944",
   "questions": [
-   "Que se passe-t-il chaque jour avec les fichiers expirés ?",
-   "Comment les dossiers sans tâche associée sont-ils traités ?",
-   "Que signifie la \"suppression demandée\" pour une tâche ?",
-   "Combien de temps les sauvegardes chiffrées sont-elles gardées ?",
-   "Pourquoi les enregistrements locaux ne disparaissent-ils jamais ?"
+   "Qu’est-ce qui est conservé chaque jour sans données personnelles ?",
+   "Combien de temps les sauvegardes chiffrées de la base sont-elles gardées ?",
+   "Que se passe-t-il si la suppression d’un fichier échoue ?",
+   "Comment les dossiers orphelins sont-ils gérés lors de la purge ?",
+   "Que signifie que le champ expires_at est vide en local ?"
   ]
  }
 }

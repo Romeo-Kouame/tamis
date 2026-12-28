@@ -332,7 +332,8 @@ Préfixe `/v1`. Authentification des clients par `Authorization: Bearer <clé>`.
 | `GET /v1/browser-errors`, `DELETE /v1/browser-errors/{id}` | Lire et effacer les erreurs vues par les visiteurs (propriétaire) |
 | `GET /v1/overview?days=30` | Tableau de bord : totaux par jour, ce qui attend, parcours, santé (propriétaire) |
 | `GET /v1/announcements`, `POST /v1/announcements`, `DELETE /v1/announcements/{id}` | Lister, afficher ou retirer une annonce (propriétaire) |
-| `POST /v1/browser-errors`, `/v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits`, `/v1/announcements/current` | Pages publiques : seul le relais du site peut les appeler |
+| `GET /v1/assistant`, `DELETE /v1/open-questions/{id}` | Réponses comptées, votes et questions transmises (propriétaire) |
+| `POST /v1/browser-errors`, `/v1/votes`, `/v1/open-questions`, `/v1/shared`, `/v1/demo/questions`, `/v1/key-requests`, `/v1/messages`, `/v1/subscribers`, `/v1/unsubscribe`, `/v1/visits` ; `GET /v1/visits`, `/v1/announcements/current` | Pages publiques : seul le relais du site peut les appeler |
 | `GET /health` | État du service |
 | `POST /v1/followups`, `GET /v1/followups`, `DELETE /v1/followups/{id}` | Suivre une décision, lister ses suivis, en arrêter un |
 | `POST /v1/jobs/{id}/rows` | Les lignes derrière un chiffre, et ce chiffre recalculé (section 6.7) |
@@ -417,6 +418,10 @@ Un titre de colonne qui ressemble à une donnée (email, numéro) n'est pas envo
 - Le texte est limité à 900 caractères et part mot par mot. S'il contient une adresse web ou devient trop long, l'envoi s'arrête avant ce mot et le début déjà affiché est retiré.
 - Groq ne permet pas de combiner envoi progressif et schéma JSON strict (documentation relue le 26 décembre) : ce format texte remplace le schéma. Les analyses, elles, gardent le schéma strict.
 - 30 questions par heure et par adresse IP, 300 caractères par question, trois échanges de contexte.
+- **Questions de suite** : `done` contient jusqu'à deux questions, écrites à la main dans les fiches. Ce sont celles des passages trouvés et non utilisés. Aucun appel de plus à l'IA.
+- **Votes** : `POST /v1/votes` compte « Utile » ou « Pas utile » sur la première source citée. Un nom absent de l'index est refusé : la table ne peut pas recevoir de texte libre. 30 votes par heure et par adresse IP.
+- **Questions transmises** : `POST /v1/open-questions`, 5 par heure et par adresse IP, 300 en attente au plus. E-mails, liens et numéros de 8 chiffres ou plus sont masqués avant l'écriture.
+- **Voix** : `SpeechRecognition` du navigateur, en français. Rien ne passe par nos serveurs, et aucun service payant n'est ajouté. L'en-tête `Permissions-Policy` ouvre le micro au site seulement.
 - IA absente ou quota épuisé : les passages trouvés s'affichent seuls, et les questions fréquentes marchent toujours.
 
 ### Recherche dans la documentation (RAG)
@@ -453,6 +458,16 @@ Le 28 décembre 2026, sur 221 passages. La bonne source est-elle parmi les 8 pas
 | Les deux | 96 % | 91 % |
 
 Le jeu de contrôle a été écrit avant les réglages. Il sert d'alerte : cinq fois, des textes neufs l'ont fait descendre sous 90 %. Les deux premières, ils ont été rangés dans leurs propres sections, puis la fusion a été réglée de nouveau, sur le premier jeu seulement. La troisième, à 88 %, les réglages n'ont pas bougé : cinq fiches ont été réduites à trois, une section du guide de l'API a rejoint sa voisine, et les listes datées de choix de design ont quitté l'index. Le contrôle est remonté à 91 %, mais il a donc guidé cette mise en ordre : il est un peu moins indépendant qu'avant. La quatrième, à 88 % encore, deux fiches ont repris les mots des visiteurs et les réglages ont été choisis de nouveau sur le premier jeu : le titre compte quatre fois. Le contrôle n'a servi qu'à vérifier, trois fois. La cinquième, à 88 % toujours, la pénalité des longs passages a été relevée sur le premier jeu, sans effet sur le second. L'IA lit donc 8 passages au lieu de 7, parce que la documentation a grandi de moitié : environ 300 jetons de plus par question. Les fiches écrites pour les visiteurs comptent un peu plus que les documents techniques. Sur une documentation aussi courte, les deux recherches réunies font un peu mieux que les mots seuls sur le premier jeu (une question de plus) et aussi bien sur le second. Elles restent réunies pour les questions dont aucun mot ne figure dans la documentation. Le plus gros gain vient des questions types : à 5 passages, de 73 % à 84 % pour la recherche par mots, mesuré avec les 145 passages précédents. Commande : `uv run scripts/rag.py mesurer --controle`.
+
+#### Mesures des réponses
+
+Trouver le bon passage ne suffit pas : l'IA peut mal le lire. Trente questions posées à la vraie IA, avec pour chacune les faits que la réponse doit contenir et ceux qu'elle ne doit jamais contenir (`api/tests/assistant_reponses.json`). La note est donnée par du code, pas par une autre IA. Commande : `uv run --env-file .env.production scripts/rag.py reponses`, environ 15 minutes à cause des limites de Groq.
+
+Le 28 décembre 2026 : **28 réponses justes sur 30**. Les cinq questions hors sujet, dont une tentative de détourner la consigne, ont toutes été refusées.
+
+- Les deux ratées venaient de la recherche : « Qui a fait ce site ? » et « Comment montrer le résultat à mon patron sans lui donner mon compte ? » n'avaient pas reçu la bonne fiche. Les deux fiches ont été complétées, et ces deux questions, reposées, ont reçu une réponse juste. Les 28 autres n'ont pas été reposées après cette correction.
+- Le jeu a donc servi à corriger : il est maintenant une alerte, pas une preuve indépendante.
+- La note porte sur les faits attendus. Elle ne vérifie pas chaque phrase : une réponse notée juste peut contenir un détail maladroit.
 
 ### Questions sur un résultat
 

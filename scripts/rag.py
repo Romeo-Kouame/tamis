@@ -3,10 +3,12 @@
     uv run scripts/rag.py index      # après un changement dans la documentation
     uv run scripts/rag.py mesurer    # la bonne source est-elle trouvée ? (--controle)
     uv run --env-file .env.production scripts/rag.py questions
+    uv run --env-file .env.production scripts/rag.py reponses   # l'IA répond-elle juste ?
     uv run scripts/rag.py mots --modele DOSSIER --frequences fr_50k.txt
 
 « questions » demande à l'IA cinq questions types pour chaque passage nouveau ou modifié, puis
 refait l'index. Elle ne voit que le passage : ni les questions des visiteurs, ni celles des mesures.
+« reponses » pose de vraies questions à la vraie IA et cherche dans ses réponses les faits attendus.
 « mots » ne sert qu'à changer de modèle ou de vocabulaire. DOSSIER contient tokenizer.json et
 model.safetensors de minishlab/potion-multilingual-128M (Hugging Face, licence MIT, 512 Mo).
 """
@@ -21,11 +23,13 @@ import sys
 import time
 from array import array
 from base64 import b64encode
+from collections.abc import Iterator
 from hashlib import sha256
 from pathlib import Path
 
 from tamis_api.assistant import Groq, Unavailable
 from tamis_api.explain import Question
+from tamis_api.helpdesk import Asked, _steps, find
 from tamis_api.rag.search import HERE, Index, Passage, open_index
 from tamis_api.rag.vectors import START, Words, cut, words_of
 
@@ -36,7 +40,7 @@ SMALL_WORDS = 2  # les morceaux courts permettent de lire n'importe quel mot nou
 # Ce qui n'est pas encore fait, l'historique et les réglages du serveur n'aident pas un visiteur.
 SKIPPED = re.compile(
     r"^(\d+\. )?(versions|risques.*|choix validés.*|évolutions prévues|après la v1"
-    r"|si le temps manque|mesures de la recherche"
+    r"|si le temps manque|mesures de la recherche|mesures des réponses"
     r"|critères de réussite.*|variables d'environnement|vérifications effectuées|parcours type"
     r"|services et limites vérifiées|test de mémoire réalisé|organisation du code|index"
     r"|ce qui n'a pas de table|composants|mise en page|écrans|états.*|contenu de .*|tests"
@@ -134,17 +138,18 @@ def _from_page(name: str, place: str) -> list[Passage]:
         text = re.sub(r"\n\s*\n\s*", "\n\n", re.sub(r"[ \t]+", " ", text)).strip()
         for n, part in enumerate(_pieces(text)):
             identity = f"{name}#{_slug(title)}{f'~{n + 1}' if n else ''}"
-            found.append(Passage(identity, place, title, f"/{name}", part, f"/{name}"))
+            found.append(Passage(identity, place, title, f"/{name}", part, page=f"/{name}"))
     return found
 
 
 def _from_cards() -> list[Passage]:
     found = []
     for titles, body in _sections((HERE / "connaissances.md").read_text("utf-8")):
-        page = re.match(r"page: (\S+)\n", body)
+        page = re.match(r"page: (\S+)\n(?:question: (.+)\n)?", body)
         if page:
             slug, text = _slug(titles[-1]), _plain(body[page.end() :])
-            card = Passage(f"fiche#{slug}", "Tamis en bref", titles[-1], page[1], text, page[1])
+            card = Passage(f"fiche#{slug}", "Tamis en bref", titles[-1], page[1], text,
+                           page[2] or "", page[1])  # fmt: skip
             found.append(card)
     return found
 
@@ -170,7 +175,7 @@ def build() -> str:
         for text in (f"{p.title}. {p.text}", *asked):
             numbers.extend(round(x * 127) for x in words.vector(text))
         rows.append({"id": p.id, "place": p.place, "title": p.title, "url": p.url, "page": p.page,
-                     "text": p.text, "questions": asked,
+                     "ask": p.ask, "text": p.text, "questions": asked,
                      "vectors": b64encode(numbers.tobytes()).decode()})  # fmt: skip
     return json.dumps(rows, ensure_ascii=False, indent=1) + "\n"
 
@@ -301,12 +306,51 @@ def share(ranks: list[int], limit: int) -> float:
     return sum(1 for rank in ranks if 0 < rank <= limit) / len(ranks)
 
 
+def right(expected: dict[str, object], status: str, answer: str) -> bool:
+    """Tous les faits attendus, et aucun fait interdit. Un fait a plusieurs écritures possibles."""
+    text = " ".join(answer.lower().replace("’", "'").split())
+    facts: list[list[str]] = expected.get("all", [])  # type: ignore[assignment]
+    wrong: list[str] = expected.get("none", [])  # type: ignore[assignment]
+    if expected.get("unknown") and (status == "unknown" or not facts):
+        return status == "unknown"
+    # « non » ne se cherche pas dans « noncé » : un fait commence au début d'un mot.
+    return (
+        status == "answered"
+        and all(any(re.search(rf"(?<!\w){re.escape(w)}", text) for w in ways) for ways in facts)
+        and not any(re.search(rf"(?<!\w){re.escape(w)}(?!\w)", text) for w in wrong)
+    )
+
+
+def measure_answers() -> None:
+    """Par le même chemin que le site : recherche, consigne, vérification des sources."""
+    groq = Groq("openai/gpt-oss-20b", os.environ["GROQ_API_KEY"], seconds=30)
+
+    class Real:
+        def stream(self, question: Question, *_: object) -> Iterator[str]:
+            yield from (part for part in groq.stream(question) if isinstance(part, str))
+
+    questions = json.loads((ROOT / "api/tests/assistant_reponses.json").read_text("utf-8"))
+    good = 0
+    for asked in questions:
+        for _ in range(4):
+            time.sleep(25)  # le palier gratuit compte les jetons par minute
+            sent = Asked(question=asked["question"])
+            *_, last = _steps(sent, find(sent), Real())  # type: ignore[arg-type]
+            if last["status"] != "passages":
+                break
+        ok = right(asked, last["status"], last["answer"] or "")
+        good += ok
+        print(f"{'juste' if ok else 'FAUX '} | {asked['question']} | {last['status']}"
+              f" | {last['answer'] or ''}", flush=True)  # fmt: skip
+    print(f"{good} réponses justes sur {len(questions)}")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     reader = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    reader.add_argument("action", choices=["index", "mesurer", "questions", "mots"])
+    reader.add_argument("action", choices=["index", "mesurer", "questions", "reponses", "mots"])
     reader.add_argument("--controle", action="store_true", help="le jeu jamais utilisé pour régler")
     reader.add_argument("--modele", type=Path)
     reader.add_argument("--frequences", type=Path)
@@ -317,6 +361,9 @@ def main() -> None:
         ).items():
             parts = ", ".join(f"{share(ranks, n):.0%} dans les {n} premiers" for n in (3, 5, 8))
             print(f"{title:16} : {share(ranks, 1):.0%} en tête, {parts} ({len(ranks)} questions)")
+        return
+    if asked.action == "reponses":
+        measure_answers()
         return
     if asked.action == "mots":
         keep_words(asked.modele, asked.frequences)

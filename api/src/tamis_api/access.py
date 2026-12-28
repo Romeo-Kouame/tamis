@@ -41,6 +41,8 @@ class Services:
         self.per_address = RateLimiter(120)
         self.helper: Helper | None = open_helper(settings, database)
         self.questions = RateLimiter(30, 3600)
+        self.votes = RateLimiter(30, 3600)
+        self.open_questions = RateLimiter(5, 3600)
         self.ai_choices = RateLimiter(20, 3600)
         self.key_requests = RateLimiter(3, 3600)
         self.messages = RateLimiter(3, 3600)

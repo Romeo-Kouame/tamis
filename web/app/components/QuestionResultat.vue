@@ -5,11 +5,13 @@ const emit = defineEmits<{ voir: [{ mesure: string, choix: Choix }] }>()
 const { appeler, patienter } = useApi()
 
 const exemples = computed(() => exemplesQuestions(cube))
+const micro = useTemplateRef('micro'), champ = useTemplateRef('champ')
 const texte = ref(''), occupe = ref(false), dort = ref(false), souci = ref(''), posee = ref('')
 const reponse = shallowRef<ReponseQuestion>()
 async function demander(q = texte.value) {
   q = q.trim()
   if (occupe.value || q.length < 2) return
+  micro.value?.couper()
   texte.value = q
   occupe.value = true
   souci.value = ''
@@ -51,7 +53,8 @@ const voir = (i?: number) => {
     <form @submit.prevent="demander()">
       <label class="champ" for="question">Une question sur ces données ?</label>
       <div class="saisie">
-        <input id="question" v-model="texte" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" :placeholder="exemples[0]" aria-describedby="question-aide">
+        <input id="question" ref="champ" v-model="texte" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" :placeholder="exemples[0]" aria-describedby="question-aide">
+        <BoutonMicro ref="micro" v-model="texte" :disabled="occupe" @fini="champ?.focus()" />
         <button class="btn principal" type="submit" :disabled="occupe || texte.trim().length < 2">{{ dort ? 'Démarrage…' : occupe ? 'Calcul…' : 'Demander' }}</button>
       </div>
       <p id="question-aide" class="petit muet">{{ ia ? 'Le code calcule la réponse. S\'il ne comprend pas vos mots, l\'IA Groq l\'aide : elle reçoit la question, pas les chiffres.' : 'Le code calcule la réponse. L\'IA est désactivée pour cette analyse : rien ne sort du serveur.' }}</p>
@@ -84,7 +87,9 @@ const voir = (i?: number) => {
 .question { display: grid; gap: 16px; padding: clamp(18px, 2.4vw, 32px); border-radius: 18px; background: var(--brume); }
 form { display: grid; gap: 10px; }
 form .champ { font: 700 clamp(20px, 1.6vw, 26px)/1.2 var(--titres); letter-spacing: -.01em; }
-.saisie { display: flex; gap: 10px; }
+.saisie { display: flex; flex-wrap: wrap; gap: 10px; }
+.saisie :deep(.micro) { width: 52px; min-height: 52px; border-radius: 12px; background: var(--surface); }
+.saisie :deep(.actif) { background: var(--citron); }
 input { flex: 1; min-height: 52px; padding: 11px 16px; border: 1px solid var(--champ); border-radius: 12px; background: var(--surface); color: var(--encre); font: inherit; }
 input::placeholder { color: var(--gris); }
 .saisie .btn { min-height: 52px; }
@@ -99,5 +104,5 @@ p { text-align: left; }
 .reponse-leave-active { transition: opacity .12s; }
 .reponse-enter-from { opacity: 0; transform: translateY(14px); }
 .reponse-leave-to { opacity: 0; }
-@media (max-width: 600px) { .saisie { flex-direction: column; } }
+@media (max-width: 600px) { .saisie .btn { flex: 1 0 100%; } }
 </style>

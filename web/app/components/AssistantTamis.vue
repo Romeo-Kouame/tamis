@@ -1,19 +1,20 @@
 <script setup lang="ts">
 /* L'assistant : questions fréquentes sans IA, questions libres par l'API. La conversation reste dans cette page. */
-import { ArrowUp, X } from '@lucide/vue'
+import { ArrowUp, CircleCheck, ThumbsDown, ThumbsUp, X } from '@lucide/vue'
 
-interface Source { title: string, place: string, url: string, text: string }
+interface Source { id: string, title: string, place: string, url: string, text: string }
 /** Un passage trouvé par la recherche. Il garde son numéro : ceux que l'IA n'utilise pas tombent, les autres deviennent des sources. */
 interface Lu { n: number, titre: string, source?: Source }
-interface Tour { question: string, reponse: string, page?: string, lus: Lu[], etat: 'attente' | 'redige' | 'ia' | 'ecrite' | 'passages' | 'inconnue' | 'panne' }
+interface Tour { question: string, reponse: string, page?: string, lus: Lu[], etat: 'attente' | 'redige' | 'ia' | 'ecrite' | 'passages' | 'inconnue' | 'panne', suites?: string[], vote?: boolean, transmise?: 'envoi' | 'oui', souci?: string }
 type Etape = { type: 'found', titles: string[] } | { type: 'kept', numbers: number[], sources: Source[] } | { type: 'text', text: string }
-  | { type: 'done', status: 'answered' | 'unknown' | 'passages', answer: string | null, page: string | null, sources: Source[] }
-const { suivre, patienter } = useApi(), route = useRoute(), ouverts = useOuverts()
-const boite = useTemplateRef('boite'), bouton = useTemplateRef('bouton'), champ = useTemplateRef('champ'), fil = useTemplateRef('fil'), corps = useTemplateRef('corps')
+  | { type: 'done', status: 'answered' | 'unknown' | 'passages', answer: string | null, page: string | null, sources: Source[], next: string[] }
+const { suivre, appeler, patienter } = useApi(), route = useRoute(), ouverts = useOuverts()
+const boite = useTemplateRef('boite'), bouton = useTemplateRef('bouton'), champ = useTemplateRef('champ'), fil = useTemplateRef('fil'), corps = useTemplateRef('corps'), micro = useTemplateRef('micro')
 const id = useId()
 const ouvert = ref(false), dort = ref(false), texte = ref(''), tours = ref<Tour[]>([])
 const occupe = computed(() => ['attente', 'redige'].includes(tours.value.at(-1)?.etat ?? ''))
-const restantes = computed(() => FREQUENTES.filter(f => !tours.value.some(t => t.question === f.question)))
+/* Les questions de suite remplacent les questions fréquentes : elles sont plus proches de ce qu'on vient de lire. */
+const restantes = computed(() => tours.value.at(-1)?.suites?.length ? [] : FREQUENTES.filter(f => !tours.value.some(t => t.question === f.question)))
 const petit = () => matchMedia('(max-width: 720px)').matches
 
 async function ouvrir() {
@@ -27,6 +28,7 @@ async function ouvrir() {
 }
 const fermer = () => boite.value?.close()
 function fermee() {
+  micro.value?.couper()
   ouvert.value = false
   bouton.value?.focus({ preventScroll: true })
 }
@@ -54,16 +56,21 @@ function avancer(tour: Tour, e: Etape) {
   else if (e.type === 'kept') tour.lus = e.sources.map((s, i) => source(s, i, e.numbers))
   else if (e.type === 'text') Object.assign(tour, { reponse: tour.reponse + e.text, etat: 'redige' })
   // Le serveur a le dernier mot : un texte commencé mais refusé à la vérification disparaît.
-  else if (e.status === 'answered') Object.assign(tour, { reponse: e.answer, page: e.page ?? undefined, etat: 'ia' })
+  else if (e.status === 'answered') Object.assign(tour, { reponse: e.answer, page: e.page ?? undefined, suites: e.next, etat: 'ia' })
   else Object.assign(tour, { reponse: '', lus: e.sources.map((s, i) => source(s, i)), etat: e.status === 'passages' ? 'passages' : 'inconnue' })
   if (e.type === 'found') void montrer()
 }
-async function envoyer() {
+function envoyer() {
   const question = texte.value.trim()
   if (question.length < 2 || occupe.value) return
+  micro.value?.couper()
+  texte.value = ''
+  void poser(question)
+}
+async function poser(question: string) {
+  if (occupe.value) return
   const previous = tours.value.filter(t => t.reponse && t.etat !== 'panne').slice(-3).map(t => ({ question: t.question, answer: t.reponse }))
   tours.value.push({ question, reponse: '', lus: [], etat: 'attente' })
-  texte.value = ''
   void montrer()
   const tour = tours.value.at(-1)!
   try {
@@ -78,13 +85,31 @@ async function envoyer() {
   }
   void montrer()
 }
+/* Le vote porte sur le passage qui a servi. La question ne part que si la personne la transmet elle-même. */
+async function voter(t: Tour, utile: boolean) {
+  const passage = t.lus[0]?.source?.id
+  if (t.vote !== undefined || !passage) return
+  Object.assign(t, { vote: utile, souci: '' })
+  await appeler('votes', { method: 'POST', body: { useful: utile, passage } }).catch(e => Object.assign(t, { vote: undefined, souci: texteErreur(e) }))
+}
+async function transmettre(t: Tour) {
+  if (t.transmise) return
+  Object.assign(t, { transmise: 'envoi', souci: '' })
+  try {
+    await appeler('open-questions', { method: 'POST', body: { question: t.question, reason: t.etat === 'inconnue' ? 'unknown' : 'useless' } })
+    t.transmise = 'oui'
+  }
+  catch (e) {
+    Object.assign(t, { transmise: undefined, souci: texteErreur(e) })
+  }
+}
 </script>
 
 <template>
   <div class="assistant">
     <button ref="bouton" class="bulle" data-visite="aide" :class="{ ouvert }" type="button" :aria-expanded="ouvert" :aria-controls="id" :aria-label="ouvert ? 'Fermer l\'aide' : 'Aide'" title="Une question ?" @click="ouvrir">
       <X v-if="ouvert" :size="24" :stroke-width="2" aria-hidden="true" />
-      <span v-else class="points" aria-hidden="true"><i /><i /><b>?</b><i /><i /></span>
+      <span v-else class="points" aria-hidden="true"><i /><b>?</b><i /></span>
     </button>
     <dialog :id="id" ref="boite" :aria-labelledby="`${id}-titre`" @close="fermee" @keydown.esc.stop="fermer">
       <div class="tete">
@@ -114,6 +139,23 @@ async function envoyer() {
                 </template>
               </TransitionGroup>
               <NuxtLink v-if="t.page && t.page !== route.path" class="lien" :to="t.page">{{ PAGES_AIDE[t.page] }}</NuxtLink>
+              <div v-if="t.etat === 'ia' && t.vote === undefined" class="retour" role="group" aria-label="Votre avis sur cette réponse">
+                <button type="button" @click="voter(t, true)"><ThumbsUp :size="18" :stroke-width="1.9" aria-hidden="true" />Utile</button>
+                <button type="button" @click="voter(t, false)"><ThumbsDown :size="18" :stroke-width="1.9" aria-hidden="true" />Pas utile</button>
+              </div>
+              <div role="status" class="suite-avis">
+                <p v-if="t.transmise === 'oui'"><CircleCheck :size="19" aria-hidden="true" />Question transmise à l'auteur.</p>
+                <p v-else-if="t.vote !== undefined"><CircleCheck :size="19" aria-hidden="true" />{{ t.vote ? 'Merci !' : 'Merci. Ce texte sera relu.' }}</p>
+                <p v-if="t.souci">{{ t.souci }}</p>
+              </div>
+              <template v-if="(t.etat === 'inconnue' || t.vote === false) && t.transmise !== 'oui'">
+                <button class="lien" type="button" :disabled="!!t.transmise" @click="transmettre(t)">{{ t.transmise ? 'Envoi…' : 'Transmettre ma question à l\'auteur' }}</button>
+                <p class="muet petit">Seule la question part, sans votre nom ni votre adresse. Vous n'aurez pas de réponse personnelle.</p>
+              </template>
+              <div v-if="t.suites?.length && i === tours.length - 1" class="proches">
+                <p class="muet petit">Pour continuer :</p>
+                <button v-for="s in t.suites" :key="s" type="button" :disabled="occupe" @click="poser(s)">{{ s.replace(/ (?=[?!:;])/g, '\u00a0') }}</button>
+              </div>
             </div>
           </li>
         </ol></div>
@@ -124,20 +166,21 @@ async function envoyer() {
       <form @submit.prevent="envoyer">
         <label class="cache" :for="`${id}-champ`">Votre question</label>
         <input :id="`${id}-champ`" ref="champ" v-model="texte" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Posez votre question">
-        <button type="submit" :disabled="occupe || texte.trim().length < 2" aria-label="Envoyer la question"><ArrowUp :size="22" :stroke-width="2" aria-hidden="true" /></button>
+        <BoutonMicro ref="micro" v-model="texte" :disabled="occupe" @fini="champ?.focus()" />
+        <button class="partir" type="submit" :disabled="occupe || texte.trim().length < 2" aria-label="Envoyer la question"><ArrowUp :size="22" :stroke-width="2" aria-hidden="true" /></button>
       </form>
     </dialog>
   </div>
 </template>
 
 <style scoped>
-.bulle { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(var(--libre, 0px) + max(16px, env(safe-area-inset-bottom))); z-index: 8; display: grid; place-items: center; width: 68px; height: 52px; padding: 0; border: 0; border-radius: 26px 26px 6px; background: var(--action); color: var(--sur-action); box-shadow: 0 0 0 2px var(--fond), 0 12px 26px -12px #05071acc; cursor: pointer; transition: background .15s, transform .15s; }
+.bulle { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(var(--libre, 0px) + max(16px, env(safe-area-inset-bottom))); z-index: 8; display: grid; place-items: center; width: 60px; height: 52px; padding: 0; border: 0; border-radius: 26px 26px 6px; background: var(--action); color: var(--sur-action); box-shadow: 0 0 0 2px var(--fond), 0 12px 26px -12px #05071acc; cursor: pointer; transition: background .15s, transform .15s; }
 .bulle:hover { background: color-mix(in oklab, var(--action) 88%, var(--encre)); }
-/* Une bulle de discussion : deux points, la question, deux points. Ils se lèvent l'un après l'autre sous la souris. */
+/* Une bulle de discussion : un point, la question, un point. Ils se lèvent l'un après l'autre sous la souris. */
 .points { display: flex; align-items: center; gap: 4px; }
 .points i { width: 5px; height: 5px; margin-top: 11px; border-radius: 50%; background: currentColor; }
 .points b { font: 800 27px/1 var(--titres); }
-@media (hover: hover) { .bulle:hover .points > * { animation: saute .5s var(--sortie); } .points :nth-child(2) { animation-delay: .05s !important; } .points :nth-child(3) { animation-delay: .1s !important; } .points :nth-child(4) { animation-delay: .15s !important; } .points :nth-child(5) { animation-delay: .2s !important; } }
+@media (hover: hover) { .bulle:hover .points > * { animation: saute .5s var(--sortie); } .points :nth-child(2) { animation-delay: .07s !important; } .points :nth-child(3) { animation-delay: .14s !important; } }
 @keyframes saute { 40% { transform: translateY(-5px); } }
 .bulle:active { transform: scale(.97); }
 /* Le panneau sort du bouton et y retourne. */
@@ -184,14 +227,24 @@ details a { display: inline-flex; align-items: center; min-height: 44px; margin:
 .attente i:nth-child(3) { animation-delay: .28s; }
 .attente span { margin-left: 6px; }
 ul { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0; padding: 0; list-style: none; }
-ul button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--champ); border-radius: 10px; background: none; text-align: left; cursor: pointer; transition: background .15s; }
-ul button:hover:enabled { background: var(--brume); }
-ul button:disabled { color: var(--gris); border-color: var(--trait); cursor: default; }
-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--trait); }
+/* L'avis, puis la suite : des boutons discrets, la réponse reste ce qu'on lit d'abord. */
+.retour { display: flex; flex-wrap: wrap; gap: 8px; }
+.retour button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--champ); border-radius: 10px; background: none; cursor: pointer; transition: background .15s; }
+.retour button:hover { background: var(--brume); }
+.retour svg { color: var(--action); }
+.suite-avis { display: grid; gap: 4px; }
+.suite-avis:empty { display: none; }
+.suite-avis p { display: flex; align-items: center; gap: 8px; }
+.suite-avis svg { flex: none; color: var(--ok); }
+.proches { display: grid; justify-items: start; gap: 8px; margin-top: 6px; }
+.proches button, ul button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--champ); border-radius: 10px; background: none; text-align: left; cursor: pointer; transition: background .15s; }
+:is(.proches, ul) button:hover:enabled { background: var(--brume); }
+:is(.proches, ul) button:disabled { color: var(--gris); border-color: var(--trait); cursor: default; }
+form { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-top: 1px solid var(--trait); }
 input { flex: 1; min-height: 48px; padding: 10px 14px; border: 1px solid var(--champ); border-radius: 10px; background: var(--surface); color: var(--encre); font: inherit; }
 input::placeholder { color: var(--gris); }
-form button { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: 10px; background: var(--action); color: var(--sur-action); cursor: pointer; }
-form button:disabled { background: var(--brume); color: var(--gris); cursor: default; }
+.partir { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: 10px; background: var(--action); color: var(--sur-action); cursor: pointer; }
+.partir:disabled { background: var(--brume); color: var(--gris); cursor: default; }
 @keyframes monte { from { opacity: 0; transform: translateY(10px); } }
 @keyframes revele { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0 0 0); } }
 @keyframes passe { 0% { opacity: 0; transform: translateY(-9px); } 40%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(9px); } }

@@ -5,10 +5,10 @@ import { FetchError } from 'ofetch'
 const ID = '[0-9a-f-]{36}'
 const PERMIS: [string, RegExp][] = [
   ['GET', /^me$/],
-  ['POST', /^(session|keys|file-tokens|questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits|browser-errors|codes\/check|announcements|followups|goals|password|notices\/(read|mail)|passkeys(\/options|\/login(\/options)?)?)$/],
+  ['POST', /^(session|keys|file-tokens|questions|votes|open-questions|demo\/questions|shared|key-requests|messages|subscribers|unsubscribe|visits|browser-errors|codes\/check|announcements|followups|goals|password|notices\/(read|mail)|passkeys(\/options|\/login(\/options)?)?)$/],
   ['DELETE', /^(session|sessions|me)$/],
-  ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts|browser-errors|overview|announcements|followups|goals|entry|notices)$/],
-  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts|browser-errors|recipes|announcements|followups|goals|passkeys)/${ID}|jobs/${ID}/share)$`)],
+  ['GET', /^(jobs|keys|key-requests|messages|subscribers|accounts|browser-errors|assistant|overview|announcements|followups|goals|entry|notices)$/],
+  ['DELETE', new RegExp(`^((jobs|keys|key-requests|messages|accounts|browser-errors|open-questions|recipes|announcements|followups|goals|passkeys)/${ID}|jobs/${ID}/share)$`)],
   ['GET', new RegExp(`^jobs/${ID}(/(preview|corrections|recipe|result|dashboard|share))?$`)],
   ['POST', new RegExp(`^(jobs/${ID}/(decisions|questions|compare|share|followups|rows|rerun|formulas)|accounts/${ID}/block)$`)],
 ]

@@ -78,7 +78,7 @@ def test_an_answer(ask: Callable[..., Any]) -> None:
     assert [t["text"] for t in texts] == ["Oui,", " Tamis", " est", " gratuit."]
     assert (source["title"], source["text"]) == (first["titre"], first["texte"])
     assert source["url"] == "/conditions"
-    assert {k: v for k, v in last.items() if k not in ("type", "sources")} == {
+    assert {k: v for k, v in last.items() if k not in ("type", "sources", "next")} == {
         "status": "answered", "answer": "Oui, Tamis est gratuit.", "page": "/conditions",
     }  # fmt: skip
 
@@ -167,3 +167,13 @@ def test_without_a_key(tamis: Tamis) -> None:
     answer = done(tamis.http.post("/v1/questions", json=ASKED, headers=RELAY))
     assert answer["status"] == "passages"
     assert answer["sources"][0]["title"] == "Prix"
+
+
+def test_an_answer_leads_to_others(ask: Callable[..., Any]) -> None:
+    """Des questions dont la réponse existe : ni celle qu'on vient de lire, ni une déjà posée."""
+    first = done(ask(GOOD)[0])["next"]
+    assert len(first) == 2
+    assert "Est-ce gratuit ?" not in first
+    before = {"question": first[0], "answer": "Oui."}
+    assert first[0] not in done(ask(GOOD, {**ASKED, "previous": [before]})[0])["next"]
+    assert done(ask("SOURCES : aucune")[0])["next"] == []

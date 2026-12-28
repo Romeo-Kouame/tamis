@@ -199,6 +199,11 @@ test('le propriétaire arrive sur son tableau de bord et fait passer une annonce
   await p.keyboard.press('ArrowDown')
   assert.match(await p.evaluate(() => document.activeElement!.textContent!), /^Clés API/)
   await p.keyboard.press('Escape')
+  // La barre du haut reste en vue en bas de la page, avec la recherche et le thème.
+  await p.evaluate(() => scrollTo(0, document.body.scrollHeight))
+  await p.waitForFunction(() => scrollY > 500)
+  assert.ok((await p.getByRole('searchbox', { name: 'Chercher une analyse ou une page' }).boundingBox())!.y < 60)
+  await p.getByRole('heading', { level: 1, name: /^(Bonjour|Bon après-midi|Bonsoir) / }).waitFor()
   // La barre latérale se réduit à ses icônes, et s'en souvient.
   await p.getByRole('button', { name: 'Réduire le menu' }).click()
   await p.reload()
@@ -429,6 +434,17 @@ test('à l\'accueil, le titre reste sous le menu et le bouton reste visible, mê
 
 test('l\'assistant répond aux questions fréquentes, et reste utile sans IA', async () => {
   const page = await contexte.newPage()
+  // Un navigateur d'essai n'a pas de micro : la dictée est jouée, comme le ferait Chrome.
+  await page.addInitScript(() => {
+    class Ecoute {
+      onresult?: (e: object) => void
+      onend?: () => void
+      start() { setTimeout(() => this.onresult?.({ results: [[{ transcript: 'je dois payer combien' }]] }), 50) }
+      stop() { this.onend?.() }
+      abort() { this.onend?.() }
+    }
+    Object.assign(window, { SpeechRecognition: Ecoute })
+  })
   await page.goto(`${SITE}/confidentialite`)
   const ouvrir = page.getByRole('button', { name: 'Aide', exact: true })
   await page.waitForFunction(() => !!(document.querySelector('#__nuxt') as unknown as { __vue_app__?: object })?.__vue_app__, undefined, { polling: 50 })
@@ -447,6 +463,21 @@ test('l\'assistant répond aux questions fréquentes, et reste utile sans IA', a
   await boite.getByRole('link', { name: 'Lire les conditions' }).click()
   await page.waitForURL('**/conditions')
   await boite.getByText('Rien n\'est vendu sur ce site.').waitFor()
+  // Une réponse rédigée : on vote, on transmet sa question, puis on enchaîne. L'IA est jouée ici, le reste est vrai.
+  const source = { id: 'fiche#prix', title: 'Prix', place: 'Tamis en bref', url: '/conditions', text: 'Tamis est gratuit.' }
+  await page.route('**/api/v1/questions', r => r.fulfill({ contentType: 'text/event-stream', body: [
+    { type: 'found', titles: ['Prix'] }, { type: 'kept', numbers: [1], sources: [source] },
+    { type: 'done', status: 'answered', answer: 'Oui, rien à payer.', page: null, sources: [source], next: ['Combien d\'analyses par jour ?'] },
+  ].map(e => `data: ${JSON.stringify(e)}\n\n`).join('') }))
+  await boite.getByRole('button', { name: 'Dicter la question' }).click()
+  await page.waitForFunction(() => (document.querySelector('dialog[open] input') as HTMLInputElement).value === 'Je dois payer combien')
+  await boite.getByRole('button', { name: 'Envoyer la question' }).click()
+  await boite.getByRole('button', { name: 'Pas utile' }).click()
+  await boite.getByRole('button', { name: 'Transmettre ma question à l\'auteur' }).click()
+  await boite.getByText('Question transmise à l\'auteur.').waitFor()
+  await boite.getByRole('button', { name: /^Combien d'analyses/ }).click()
+  await boite.getByRole('button', { name: 'Utile', exact: true }).click()
+  await boite.getByText('Merci !').waitFor()
   await champ.focus()
   await page.keyboard.press('Escape')
   await boite.waitFor({ state: 'hidden' })

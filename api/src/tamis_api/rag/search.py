@@ -37,6 +37,7 @@ class Passage:
     title: str
     url: str
     text: str
+    ask: str = ""  # la question à proposer à un visiteur qui n'a pas encore lu ce passage
     page: str = ""  # la page du site qui aide à aller plus loin
     questions: tuple[str, ...] = ()
     vectors: tuple[tuple[float, ...], ...] = ()  # le texte, puis chaque question

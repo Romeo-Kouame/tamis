@@ -15,7 +15,7 @@ const GROUPES = computed(() => [
   { nom: 'Vos visiteurs', liens: [
     { nom: 'Comptes', vers: '/comptes', icone: Users },
     { nom: 'Clés API', vers: '/cles', icone: KeyRound, n: attente.value?.key_requests, quoi: 'à traiter' },
-    { nom: 'Messages', vers: '/messages', icone: Mail, n: attente.value && attente.value.messages + attente.value.errors, quoi: 'à lire' },
+    { nom: 'Messages', vers: '/messages', icone: Mail, n: attente.value && attente.value.messages + attente.value.errors + attente.value.questions, quoi: 'à lire' },
   ] },
   { nom: 'Le site', liens: [
     { nom: 'Voir le site', vers: '/', icone: Globe },

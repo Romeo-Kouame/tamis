@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* La première page du propriétaire : ce qui l'attend, comment va le site et où en sont ses analyses.
    Sur ses visiteurs, des totaux seulement, jamais une personne. */
-import { ArrowRight, Bell, CalendarDays, CalendarPlus, CircleCheck, Clock, FileSpreadsheet, KeyRound, Link2, Mail, Megaphone, ShieldCheck, TriangleAlert, UserPlus, Users } from '@lucide/vue'
+import { ArrowRight, Bell, CalendarDays, CalendarPlus, CircleCheck, Clock, FileSpreadsheet, KeyRound, Link2, Mail, Megaphone, MessageCircleQuestionMark, ShieldCheck, TriangleAlert, UserPlus, Users } from '@lucide/vue'
 
 definePageMeta({ layout: 'prive', proprietaire: true })
 useSeoMeta({ title: 'Tableau de bord', robots: 'noindex' })
@@ -57,6 +57,7 @@ const attente = computed(() => {
   return [
     { n: t.key_requests, texte: compter(t.key_requests, 'demande de clé', 'demandes de clé'), action: 'Répondre', vers: '/cles', icone: KeyRound },
     { n: t.messages, texte: compter(t.messages, 'message', 'messages'), action: 'Lire', vers: '/messages', icone: Mail },
+    { n: t.questions, texte: compter(t.questions, 'question sans bonne réponse', 'questions sans bonne réponse'), action: 'Lire', vers: '/messages#questions', icone: MessageCircleQuestionMark },
     { n: t.errors, texte: compter(t.errors, 'erreur sur le site', 'erreurs sur le site'), action: 'Voir', vers: '/messages#erreurs', icone: TriangleAlert },
   ].filter(x => x.n)
 })
@@ -76,10 +77,14 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', dehors))
 /* --- Le propriétaire --- */
 const nom = computed(() => compte.value?.name ?? ''), prenom = computed(() => nom.value.split(' ')[0])
 const initiales = computed(() => nom.value.split(/\s+/).filter(Boolean).map(m => m[0]).slice(0, 2).join('').toUpperCase())
-const maintenant = new Date(), aujourdhui = maintenant.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+/* La page peut rester ouverte toute la journée : l'heure est relue chaque minute, la salutation et la date suivent. */
+const maintenant = ref(new Date()), salut = computed(() => saluer(maintenant.value))
+const aujourdhui = computed(() => maintenant.value.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))
+let horloge: ReturnType<typeof setInterval>
+onMounted(() => horloge = setInterval(() => maintenant.value = new Date(), 60_000))
+onBeforeUnmount(() => clearInterval(horloge))
 const jourCourt = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-const heure = (iso: string) => new Date(iso).toDateString() === maintenant.toDateString() ? `à ${new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : dateHeure(iso)
-const salut = maintenant.getHours() >= 18 || maintenant.getHours() < 5 ? 'Bonsoir' : 'Bonjour'
+const heure = (iso: string) => new Date(iso).toDateString() === maintenant.value.toDateString() ? `à ${new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}` : dateHeure(iso)
 
 /* --- Ses analyses --- */
 const taches = shallowRef<Tache[]>(), autres = ref(false), panneTaches = ref('')
@@ -155,10 +160,10 @@ const tuile = (iso: string) => ({ jour: new Date(iso).getDate(), mois: new Date(
 
 <template>
   <div class="page">
-    <header class="tete">
+    <header class="tete tete-figee">
       <div>
-        <h1>Tableau de bord</h1>
-        <p class="muet">{{ salut }} {{ prenom }}. Voici où en est Tamis aujourd'hui.</p>
+        <h1>{{ salut.mot }} {{ prenom }}</h1>
+        <p class="muet">Voici où en est Tamis {{ salut.quand }}.</p>
       </div>
       <RechercheRapide class="cherche" :taches="taches ?? []" />
       <p class="date"><CalendarDays :size="24" :stroke-width="1.6" aria-hidden="true" /><span><strong>{{ aujourdhui }}</strong><small v-if="vue">Compté depuis le {{ dateLongue(`${vue.since}T12:00:00Z`) }}</small></span></p>
@@ -169,6 +174,7 @@ const tuile = (iso: string) => ({ jour: new Date(iso).getDate(), mois: new Date(
           <p v-else><CircleCheck :size="21" aria-hidden="true" />Rien ne vous attend.</p>
         </div>
       </div>
+      <BoutonTheme class="theme-haut" />
       <p class="qui"><i aria-hidden="true">{{ initiales }}</i><span><strong>{{ prenom }}</strong><small>Propriétaire</small></span></p>
     </header>
 
@@ -281,16 +287,24 @@ const tuile = (iso: string) => ({ jour: new Date(iso).getDate(), mois: new Date(
 </template>
 
 <style scoped>
-.page { container: page / inline-size; display: grid; gap: 18px; max-width: 1760px; margin-inline: auto; padding: 18px clamp(14px, 1.8vw, 30px) 0; }
+/* En colonne, et non en grille : dans une grille, la barre du haut ne pourrait pas quitter sa rangée. */
+.page { container: page / inline-size; display: flex; flex-direction: column; gap: 18px; max-width: 1760px; margin-inline: auto; padding: 18px clamp(14px, 1.8vw, 30px) 0; }
+@media (max-height: 430px) { .page .tete { position: relative; top: 0; } }
+/* Sans l'en-tête du site, qui porte déjà ce bouton. */
+@media (min-width: 1100px) { .tete .theme-haut { display: grid; } }
 .page :is(p, li) { text-align: left; hyphens: manual; }
 ul { margin: 0; padding: 0; list-style: none; }
-h1 { font-size: 30px; }
+h1 { overflow: hidden; font-size: clamp(24px, 7vw, 30px); text-overflow: ellipsis; white-space: nowrap; }
 h2 { font-size: 21px; line-height: 1.2; }
 h3 { font-size: 17px; }
 small { font-size: 14px; }
 
-.tete { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 22px; }
-.tete > div:first-child { display: grid; gap: 3px; }
+/* La barre du haut reste en vue : on cherche, on change de thème et on voit ce qui attend sans remonter.
+   Sur téléphone, seule la recherche reste, sous l'en-tête du site : deux rangées mangeraient l'écran. */
+.tete { --marge: clamp(14px, 1.8vw, 30px); --rangee: 68px; position: sticky; top: calc(var(--nav) - var(--rangee)); z-index: 6; display: grid; grid-template: 56px auto / minmax(0, 1fr) auto; align-items: center; gap: 12px 22px; margin: -18px calc(var(--marge) * -1) 0; padding: 10px var(--marge); background: var(--fond); }
+.tete::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--trait); }
+.theme-haut { display: none; }
+.tete > div:first-child { display: grid; gap: 1px; line-height: 1.25; }
 .cherche { grid-column: 1 / -1; order: 1; }
 :is(.date, .qui) { display: none; align-items: center; gap: 12px; line-height: 1.3; }
 :is(.date, .qui) span { display: grid; }
@@ -425,7 +439,7 @@ small { font-size: 14px; }
 
 @container page (min-width: 700px) {
   .cherche { grid-column: auto; order: 0; }
-  .tete { grid-template-columns: auto minmax(220px, 1fr) auto; }
+  .tete { top: var(--nav); grid-template: auto / auto minmax(220px, 1fr) auto auto; }
   .grille { grid-template: "chiffres chiffres" "courbe courbe" "semaine origines" "liste liste" "quota parcours" "profil sante" / repeat(2, minmax(0, 1fr)); }
   .chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .deux { grid-template-columns: 1.4fr 1fr; }
@@ -434,7 +448,7 @@ small { font-size: 14px; }
 @container page (min-width: 980px) {
   .qui { display: flex; }
   .tete > div:first-child { min-width: max-content; }
-  .tete { grid-template-columns: auto minmax(200px, 560px) auto auto; justify-content: space-between; }
+  .tete { grid-template-columns: auto minmax(200px, 560px) auto auto auto; gap: 12px 14px; justify-content: space-between; }
   .grille { grid-template: "profil chiffres chiffres chiffres" "profil courbe courbe origines" "semaine liste liste liste" "quota quota parcours parcours" "sante sante sante sante" / minmax(0, 27fr) minmax(0, 21.5fr) minmax(0, 21.5fr) minmax(0, 30fr); }
   .sante dl { grid-template-columns: repeat(4, 1fr); }
   .deux { grid-template-columns: 1fr; }
@@ -442,7 +456,7 @@ small { font-size: 14px; }
 @container page (min-width: 1240px) {
   .date { display: flex; }
   .sante dl { grid-template-columns: 1fr 1fr; }
-  .tete { grid-template-columns: auto minmax(200px, 520px) auto auto auto; }
+  .tete { grid-template-columns: auto minmax(200px, 520px) auto auto auto auto; }
   .grille { grid-template: "profil chiffres chiffres" "profil courbe origines" "semaine liste quota" "parcours parcours sante" / minmax(0, 25fr) minmax(0, 45fr) minmax(0, 30fr); }
   h1 { font-size: 34px; }
 }
