@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /* Le résultat d'une analyse, le même pour la démo et pour les vraies données. L'adresse garde l'onglet et les filtres. */
 import { AlignLeft, Check, Download, Presentation, RotateCcw, Rows3 } from '@lucide/vue'
+import { isNavigationFailure, NavigationFailureType } from 'vue-router'
 
 export interface FichierProduit { id: string, titre: string, quoi: string, format: string, octets?: number, href?: string, nom?: string }
 const { resultat: res, cube, fichiers, prete = true, chercher = undefined, questions = '', ia = true, analyse = '', lignes = undefined, refaire = undefined } = defineProps<{
@@ -53,7 +54,15 @@ const STATUTS = { applied: 'Appliquée', refused: 'Refusée', not_answered: 'Non
 const route = useRoute(), router = useRouter()
 /* L'adresse d'un résultat partagé porte sa clé après « # » : elle y reste. */
 const partage = route.path.startsWith('/partage')
-const avec = (query: Record<string, unknown>, partie?: Onglet) => ({ query: { ...route.query, ...query } as typeof route.query, hash: partie && !partage ? `#${ANCRES[partie]}` : route.hash })
+/* Une adresse met un instant à changer. Un second réglage fait entre-temps part donc de celle qui arrive, sinon il effacerait le premier. */
+let enRoute: Pick<typeof route, 'query' | 'hash'> | null = null
+onBeforeUnmount(router.afterEach((_vers, _de, echec) => {
+  if (!isNavigationFailure(echec, NavigationFailureType.cancelled)) enRoute = null
+}))
+const avec = (query: Record<string, unknown>, partie?: Onglet) => {
+  const { query: deja, hash } = enRoute ?? router.currentRoute.value
+  return enRoute = { query: { ...deja, ...query } as typeof route.query, hash: partie && !partage ? `#${ANCRES[partie]}` : hash }
+}
 const vers = (vue: Onglet, query: Record<string, unknown> = {}) => router.push(avec({ ...query, vue }, vue))
 const q = computed(() => prete ? route.query : {})
 const onglet = computed<Onglet>(() => typeof q.value.vue === 'string' && q.value.vue in ONGLETS ? q.value.vue as Onglet : (partage ? undefined : partieDe(prete ? route.hash : '')) ?? 'decisions')
