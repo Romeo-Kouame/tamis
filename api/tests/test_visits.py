@@ -37,3 +37,14 @@ def test_only_the_site_can_count(tamis: Tamis) -> None:
     assert tamis.http.post("/v1/visits").status_code == 404
     assert tamis.http.get("/v1/visits").status_code == 404
     assert total(tamis) == 0
+
+
+def test_only_the_owner_gets_a_marked_device(tamis: Tamis) -> None:
+    """Le site ne transmet pas les visites d'un appareil marqué, même déconnecté."""
+    owner = tamis.owner()
+    cookie = tamis.http.get("/v1/me", headers=owner).headers["set-cookie"]
+    assert cookie.startswith("tamis_proprietaire=1;")
+    assert "HttpOnly" in cookie and "SameSite=strict" in cookie
+    tamis.http.cookies.clear()
+    assert "tamis_proprietaire" not in str(tamis.http.delete("/v1/session", headers=owner).headers)
+    assert "set-cookie" not in tamis.http.get("/v1/me", headers=tamis.key()).headers

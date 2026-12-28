@@ -213,7 +213,7 @@ const tuile = (iso: string) => ({ jour: new Date(iso).getDate(), mois: new Date(
             <div><h2 id="t-courbe">{{ choisi.nom }}, jour par jour</h2><p>Cliquez sur un chiffre pour changer de courbe.</p></div>
             <div class="durees" role="group" aria-label="Période"><button v-for="d in DUREES" :key="d" type="button" :aria-pressed="duree === d" @click="duree = d">{{ d }} jours</button></div>
           </div>
-          <GrapheTendance :jours="jours" :avant="avant" :nom="choisi.nom" :quoi="choisi.quoi"><p class="petit">{{ choix === 'jobs' ? `Vos propres essais n'y sont pas : ${compter(vue.own_jobs, 'fichier')} sur la période.` : choix === 'visits' ? 'Une personne compte une fois par jour.' : '' }} {{ vue.previous.length ? '' : duree === 90 ? 'Sur 90 jours, la période d\'avant est déjà effacée.' : 'Pas assez de recul pour montrer la période d\'avant.' }}</p></GrapheTendance>
+          <GrapheTendance :jours="jours" :avant="avant" :nom="choisi.nom" :quoi="choisi.quoi"><p class="petit">{{ choix === 'jobs' ? `Vos propres essais n'y sont pas : ${compter(vue.own_jobs, 'fichier')} sur la période.` : choix === 'visits' ? 'Une personne compte une fois par jour. Vos propres visites n\'y sont pas.' : '' }} {{ vue.previous.length ? '' : duree === 90 ? 'Sur 90 jours, la période d\'avant est déjà effacée.' : 'Pas assez de recul pour montrer la période d\'avant.' }}</p></GrapheTendance>
         </section>
 
         <section class="carte origines" aria-labelledby="t-origines">

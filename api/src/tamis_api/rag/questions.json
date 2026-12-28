@@ -530,13 +530,13 @@
   ]
  },
  "confidentialite#quand-vous-visitez-le-site": {
-  "mark": "1c46a6fa7bca",
+  "mark": "74034ca5ae24",
   "questions": [
-   "L’hébergeur enregistre-t-il mon adresse réseau et le navigateur utilisé ?",
-   "Est-ce que mon appareil garde des traces de ma consultation ?",
-   "Comment le serveur évite-t-il de compter deux fois la même personne en une journée ?",
-   "Quels agrégats de provenance sont conservés quotidiennement sans lier à mon identité ?",
-   "Que se passe-t-il si je refuse les petits fichiers concernant la provenance ?"
+   "Comment le site calcule-il le nombre de visiteurs ?",
+   "Mon IP est-il conservé longtemps ?",
+   "Les visites de l’auteur sont-elles ignorées dans le total ?",
+   "Quel log le serveur crée-t-il quand je viens d’un réseau social ?",
+   "Quand je bloque les cookies, quelles infos d’origine sont encore transmises ?"
   ]
  },
  "confidentialite#quand-une-page-plante": {
@@ -750,23 +750,23 @@
   ]
  },
  "confidentialite#ce-qui-est-gardé-sur-votre-appareil": {
-  "mark": "ed5037b3da58",
+  "mark": "f108f49352bc",
   "questions": [
-   "Où sont conservés mes goûts d’apparence ?",
-   "Je reste lié, quelles infos restent sur mon explorateur ?",
-   "Quel est le délai d’expiration du jeton de séance ?",
-   "Comment effacer les repères d’accès enregistrés ?",
-   "Le jeton Google disparaît-il rapidement ?"
+   "Où sont-ils gardés mes réglages de thème ?",
+   "Est-ce que mon choix de couleur reste après fermeture du navigateur ?",
+   "Le site mémorise-t-il la dernière pub que j’ai fermée ?",
+   "Quelle durée a le cookie de session quand je reste connecté ?",
+   "Mes identifiants sont-ils stockés localement même après déconnexion ?"
   ]
  },
  "confidentialite#ce-qui-est-gardé-sur-votre-appareil~2": {
-  "mark": "09a9a3054a3a",
+  "mark": "bcb2d6f86d09",
   "questions": [
-   "Quel cookie est créé quand je lance l’essai?",
-   "Combien de temps le cookie dure-t-il?",
-   "Est-ce que mon niveau de lecture est transmis au serveur?",
-   "Puis-je utiliser l’app hors ligne?",
-   "Les paramètres que je choisis sont-ils partagés avec Tamis?"
+   "Quel cookie empêche le compteur de compter les visites du créateur ?",
+   "Si je viens via Google, quel petit fichier est créé ?",
+   "Le guide d’introduction se réouvre-t-il automatiquement ?",
+   "Quelle durée de vie a le cookie qui autorise l’envoi pendant l’essai ?",
+   "Y a-t-il de la publicité ou de la vente de mes données ?"
   ]
  },
  "confidentialite#pays-de-traitement": {

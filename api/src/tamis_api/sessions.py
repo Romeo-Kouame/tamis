@@ -10,6 +10,7 @@ from tamis_api.security import digest, new_secret
 
 LASTING_DAYS = 90  # sans visite ; chaque visite repart pour 90 jours
 MAX_DAYS = 365  # depuis la connexion : au-delà, il faut prouver à nouveau qui l'on est
+OWNER_MARK = "tamis_proprietaire"  # dit au site de ne pas compter les visites de cet appareil
 SHORT_HOURS = 12  # le propriétaire, ou un appareil où l'on ne reste pas connecté
 router = APIRouter()
 
@@ -38,8 +39,19 @@ def welcome(response: Response, shared: Services, token: str, lasting: bool) -> 
     give_cookie(response, shared, token, LASTING_DAYS * 86400 if lasting else None)
 
 
+def mark_owner(response: Response, shared: Services) -> None:
+    """Reste après la déconnexion : la session du propriétaire ne dure que 12 heures. Ne prouve
+    rien et n'ouvre rien : qui la recopie n'obtient que de ne pas être compté."""
+    response.set_cookie(
+        OWNER_MARK, "1", max_age=MAX_DAYS * 86400, httponly=True,
+        secure=shared.settings.online, samesite="strict",
+    )  # fmt: skip
+
+
 def extend(request: Request, response: Response, shared: Services, client: Client) -> None:
     """Au plus une écriture par jour et par session."""
+    if client.owner:
+        mark_owner(response, shared)
     token = request.cookies.get(COOKIE)
     if client.kind != "account" or not token:
         return

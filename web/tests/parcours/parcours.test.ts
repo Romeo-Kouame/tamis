@@ -65,6 +65,10 @@ test('une page privée renvoie à la connexion, puis revient', async () => {
   await p.waitForURL(u => u.pathname === '/cles')
   const cookie = (await contexte.cookies()).find(c => c.name === 'tamis_session')!
   assert.ok(cookie.httpOnly && cookie.sameSite === 'Strict')
+  // Le propriétaire n'est pas compté. Sinon, le test du lien marqué, plus bas, ne verrait pas LinkedIn : une adresse ne compte qu'une fois par jour.
+  assert.ok((await contexte.cookies()).find(c => c.name === 'tamis_proprietaire')?.httpOnly)
+  const visite = p.evaluate(() => fetch('/api/v1/visits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.status))
+  assert.equal(await visite, 204)
 })
 
 test('une clé est montrée une fois, puis révoquée', async () => {

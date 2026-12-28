@@ -169,7 +169,7 @@ Ajouté le 25 décembre 2026.
 
 - **Étude de cas** : une histoire complète sur les données fictives de la démo, dont tous les nombres viennent des résultats.
 - **Demande de clé** : un formulaire, une page de remerciement, et la liste des demandes chez le propriétaire, prévenu par e-mail.
-- **Compteur de visites** sur l'accueil : un vrai total, parti de zéro, une visite par personne et par jour, sans cookie. Il s'affiche à partir de 50 visites.
+- **Compteur de visites** sur l'accueil : un vrai total, parti de zéro, une visite par personne et par jour, sans cookie. Il s'affiche à partir de 50 visites. Les appareils du propriétaire ne comptent pas.
 
 ### F15. Simulateur « Et si ? »
 
