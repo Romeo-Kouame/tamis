@@ -35,7 +35,7 @@
     "vue-tsc": "^3.4.4"
   },
   "overrides": {
-    "minimatch": "^11.0.22",
+    "minimatch": "^11.0.31",
     "tar": "^8.0.2"
   },
   "engines": {
