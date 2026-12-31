@@ -1,5 +1,5 @@
 duckdb==2.0.1
-fastapi==0.168.4
+fastapi==0.169.1
 fpdf2==2.9.0
 matplotlib==3.11.2
 uvicorn==0.58.0
